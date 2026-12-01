@@ -14,6 +14,12 @@ RW holds row conditions on the element's own structural material: m (the mark, "
 condition written into the requirement file, {"structuralMaterialClass": [...]}) and rows {element type or RG id:
 [parameter ids]}.
 
+Classification codes: uf (UNIFORMAT II), mf (MasterFormat) and oc (OmniClass Table 23) list codes only; every code must be in the
+published tables in classifications/ (see classifications/README.md). The build adds CLS to the data: the whole
+UNIFORMAT II table, MasterFormat Levels 1 and 2 and OmniClass Table 23 Levels 1 to 3, each plus every deeper code
+an element type uses, and the sources (the full tables stay in classifications/);
+ufgrp and mfdiv (group names) come from the same tables.
+
 Usage: python3 lod/build_lod.py [--check]
 - Writes lod/spec-data.js, which the LOD specification page loads.
 - Rewrites the block between /*LOD*/ and /*/LOD*/ in app/bep-builder.html, so the
@@ -32,8 +38,45 @@ LEVELS = ['100', '200', '300', '350', '400', '500']
 KINDS = {'shape', 'place', 'open', 'zone', 'conn', 'part', 'rec'}
 
 
+CLS_DIR = os.path.join(root, 'classifications')
+
+
+def tables():
+    uf = json.load(open(os.path.join(CLS_DIR, 'uniformat2.json'), encoding='utf-8'))
+    mf = json.load(open(os.path.join(CLS_DIR, 'masterformat.json'), encoding='utf-8'))
+    oc = json.load(open(os.path.join(CLS_DIR, 'omniclass23.json'), encoding='utf-8'))
+    return uf, mf, oc
+
+
+def mf_current(mf):
+    """MasterFormat rows as OpenBEP lists them: the published table, with later renumbering applied.
+    A division with updates shows only its updated Level 2 rows (the old ones were renumbered)."""
+    up = {c: t for c, t, *_ in mf.get('updates', [])}
+    divs = {c[:2] for c in up}
+    rows = {c: t for c, t in mf['codes'] if not (c[:2] in divs and c[3:5] not in ('00', '01', '05', '08'))}
+    rows.update(up)
+    return rows
+
+
+def add_cls(d):
+    uf, mf, oc = tables()
+    ufr, mfr, ocr = dict(uf['codes']), mf_current(mf), dict(oc['codes'])
+    used = {x for c in d['C'] for x in c.get('mf', []) + c.get('oc', [])}
+    lvl2 = lambda c: len(c) == 8 and c.endswith(' 00')
+    d['ufgrp'] = {c: t for c, t in uf['codes'] if len(c) == 3}
+    d['mfdiv'] = {c[:2]: t for c, t in mfr.items() if c.endswith('00 00')}
+    d['CLS'] = {'uf': [[c, t] for c, t in uf['codes']],
+                'mf': [[c, mfr[c]] for c in sorted(mfr, key=lambda c: [int(x) for x in c.split()]) if lvl2(c) or c in used],
+                'oc': [[c, t] for c, t in oc['codes'] if len(c.split()) <= 3 or c in used],
+                'src': {k: {f: m['meta'][f] for f in ('name', 'edition', 'source', 'url')} for k, m in (('uf', uf), ('mf', mf), ('oc', oc))}}
+    errs = [f"{c['id']}: {x} is not in UNIFORMAT II (classifications/uniformat2.json)" for c in d['C'] for x in c.get('uf', []) if x not in ufr]
+    errs += [f"{c['id']}: {x} is not in MasterFormat (classifications/masterformat.json)" for c in d['C'] for x in c.get('mf', []) if x not in mfr]
+    errs += [f"{c['id']}: {x} is not in OmniClass Table 23 (classifications/omniclass23.json)" for c in d['C'] for x in c.get('oc', []) if x not in ocr]
+    return errs
+
+
 def validate(d):
-    errs = []
+    errs = add_cls(d)
     for c in d['C']:
         for x in c.get('gx', []):
             if x['f'] not in LEVELS: errs.append(f"{c['id']}: bad LOD {x['f']}")

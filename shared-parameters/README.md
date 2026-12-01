@@ -117,6 +117,12 @@ Owner ruling (2026-11-20): an IDS is used to check the Revit model itself, or a 
 - `revitParameters` (two or more names) means every one is required: an element counts as filled only when each has a real value. In a model table each name is a column; with only some of the columns the requirement is checked on those and the Builder names the missing column; with none, the requirement's usual column is read.
 - Workset and Design option are built-in parameters every element type can ask, optional and off by default, like the optional fire ratings.
 
+### Format 1.6 (v0.54)
+
+New key, optional (a reader of 1.5 that ignores it reads the file as before):
+
+- `classification` on each element type: the codes the plan gives it in three systems, after the project's own changes in the Builder. `uniformat` (UNIFORMAT II, e.g. `C1020`), `masterformat` (e.g. `08 11 00`), `omniclass` (OmniClass Table 23, e.g. `23-17 11 00`) and `omniclassRevit` (the same codes the way Revit's OmniClass Number stores them, `23.17.11.00`). The published tables and their sources are in `classifications/` (README there). The Assembly Code rule is unchanged: any well-formed UNIFORMAT II code still passes; a checker may compare the value with `classification.uniformat` and report a different code, without scoring it.
+
 ### Format 1.5 (v0.52)
 
 New keys, each optional (a reader of 1.4 that ignores them reads the file as before):

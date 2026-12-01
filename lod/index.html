@@ -178,12 +178,15 @@ const D=window.OPENBEP_LOD, ILL=window.OPENBEP_LOD_ILL, LV=['100','200','300','3
 const KIND=[['shape','Size and shape'],['place','Location and orientation'],['open','Openings and penetrations'],['part','Parts and layers'],['conn','Connections and supports'],['zone','Clearance and access zones'],['rec','As-built record']];
 const KN=Object.fromEntries(KIND);
 const RK={builtin:'Revit built-in',shared:'OpenBEP shared',family:'Family parameter'};
-const GRP={disc:'Discipline',uf:'Uniformat II',mf:'MasterFormat',az:'A to Z'};
+const GRP={disc:'Discipline',uf:'Uniformat II',mf:'MasterFormat',oc:'OmniClass',az:'A to Z'};
+// Code titles from the published tables (classifications/, built into D.CLS by lod/build_lod.py).
+const CT=Object.fromEntries(['uf','mf','oc'].map(k=>[k,new Map((D.CLS||{})[k]||[])]));
+const cl=(k,x)=>x+(CT[k].get(x)?' '+CT[k].get(x):'');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const byId=Object.fromEntries(D.C.map(c=>[c.id,c]));
 // The BEP Builder saves the project's levels per element type and stage here (same site, same browser).
 let PJ=null; try{PJ=JSON.parse(localStorage.getItem('openbep-lod-project')||'null')}catch(e){}
-const pjGrp=PJ&&PJ.cls&&(PJ.cls.includes('uf')?'uf':PJ.cls.includes('mf')?'mf':'');
+const pjGrp=PJ&&PJ.cls&&(PJ.cls.includes('uf')?'uf':PJ.cls.includes('mf')?'mf':PJ.cls.includes('omni')?'oc':'');
 const st={el:(location.hash.slice(1)&&byId[location.hash.slice(1)])?location.hash.slice(1):'door', upto:'500', uses:new Set(), q:'', grp:pjGrp||'disc', ifc:false};
 const lang=()=>document.documentElement.lang||'en';
 const tr=t=>{const L=lang(); if(L==='en'||typeof trText!=='function') return t; return trText(t,(window.OPENBEP_STRINGS||{})[L]||{},L)||t};
@@ -203,12 +206,13 @@ function groups(){const out=new Map(), add=(k,h,c)=>{if(!out.has(k)) out.set(k,[
     if(st.grp==='disc'){const g=D.groups[+c.grp-1]||''; add(c.grp,g.replace(/^\d+ /,''),c)}
     else if(st.grp==='uf'){const u=(c.uf[0]||'').slice(0,3); u?add(u,[u,D.ufgrp[u]],c):add('ZZ','No code in this system',c)}
     else if(st.grp==='mf'){const m=(c.mf[0]||'').slice(0,2); m?add(m,[m,D.mfdiv[m]],c):add('ZZ','No code in this system',c)}
+    else if(st.grp==='oc'){const o=(c.oc||[])[0]||'', g=o.slice(0,5); g?add(g,[g,CT.oc.get(g+' 00 00')||''],c):add('ZZ','No code in this system',c)}
     else add('','',c)});
   const name=c=>tr(c.n);
   return [...out.values()].sort((a,b)=>a[0].localeCompare(b[0])).map(g=>[g[0],g[1],g[2].sort((a,b)=>name(a).localeCompare(name(b),lang()))])}
-function code(c){return st.grp==='uf'?(c.uf[0]||'').slice(0,5):st.grp==='mf'?(c.mf[0]||''):''}
+function code(c){return st.grp==='uf'?(c.uf[0]||'').slice(0,5):st.grp==='mf'?(c.mf[0]||''):st.grp==='oc'?((c.oc||[])[0]||''):''}
 function list(){const q=st.q.toLowerCase();
-  const hit=c=>!q||[c.n,tr(c.n),c.ifc,...(c.rc||[]),...c.uf,...c.mf].join(' ').toLowerCase().includes(q);
+  const hit=c=>!q||[c.n,tr(c.n),c.ifc,...(c.rc||[]),...c.uf,...c.mf,...(c.oc||[]),...['uf','mf','oc'].flatMap(k=>(c[k]||[]).map(x=>CT[k].get(x)||''))].join(' ').toLowerCase().includes(q);
   $('#list').innerHTML=groups().map(([k,h,els])=>{els=els.filter(hit); if(!els.length) return '';
     return `${h?`<div class="g">${Array.isArray(h)?`<span data-notr>${esc(h[0])}</span> <span>${esc(h[1])}</span>`:esc(h)}</div>`:''}<ul>${els.map(c=>`<li><button type="button" data-el="${c.id}" aria-current="${c.id===st.el}">${code(c)?`<span class="mono tag" data-notr>${esc(code(c))}</span> `:''}${esc(c.n)}</button></li>`).join('')}</ul>`}).join('')||'<p class="note">No element type matches.</p>'}
 
@@ -256,7 +260,9 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   const pRows=(idRows.length?`<tr class="k"><td colspan="${nCol}">Identification and classification</td></tr>${idRows.map(pRow).join('')}`:'')+(other.length?`<tr class="k"><td colspan="${nCol}">Data, by the level it is first needed</td></tr>${other.map(pRow).join('')}`:'');
   $('#el').innerHTML=`<h2>${esc(c.n)}</h2>
   <p class="meta"><span>Revit categories:</span> <span data-notr>${esc((c.rc||[]).join(', '))}</span></p>
-  <p class="meta"><span>Uniformat II:</span> <span data-notr>${esc(c.uf.join(', ')||'–')}</span> · <span>MasterFormat:</span> <span data-notr>${esc(c.mf.join(', ')||'–')}</span>${st.ifc?` · <span>IFC:</span> <span data-notr>${esc(c.ifc)}</span>`:''}</p>
+  <p class="meta"><span>Uniformat II:</span> <span data-notr>${esc(c.uf.map(x=>cl('uf',x)).join(' · ')||'–')}</span></p>
+  <p class="meta"><span>MasterFormat:</span> <span data-notr>${esc(c.mf.map(x=>cl('mf',x)).join(' · ')||'–')}</span></p>
+  <p class="meta"><span>OmniClass:</span> <span data-notr>${esc((c.oc||[]).map(x=>cl('oc',x)).join(' · ')||'–')}</span>${st.ifc?` · <span>IFC:</span> <span data-notr>${esc(c.ifc)}</span>`:''}</p>
   ${projLine(c)}
   ${c.d2?`<div class="flag d2"><b>Can stay 2D.</b> <span>${esc(c.d2)}</span> <span>Mark it 2D in the BEP Builder's LOD matrix: the model checker and the IDS file then ask nothing of the model for it.</span></div>`:''}
   <p class="edit"><a class="btn" href="../app/bep-builder.html#el=${c.id}">Set its levels and edit these requirements for your project</a> <span class="note">These are the OpenBEP defaults. In the BEP Builder you can move a requirement to another level, drop it, reword what a valid value is or add your own; the result goes into the BEP, the model checker and the IDS file.</span></p>
@@ -280,11 +286,11 @@ function projBanner(){$('#proj').innerHTML=PJ&&PJ.el?`<div class="proj"><span>Sh
 
 function csv(els){const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   // Downloads follow the page language; Revit names, GUIDs and IFC targets stay as they are.
-  const L=[['Element type','Uniformat II','MasterFormat','Kind','Requirement','Required from LOD','Needed for','Revit parameter','Revit kind','Type or instance','GUID','IFC target (optional)'].map(tr).map(q).join(',')], us=u=>u.map(x=>tr(D.uses[x])).join('; ');
-  els.forEach(c=>{const uf=c.uf.join('; '), mf=c.mf.join('; '), n=tr(c.n);
-    (c.gx||[]).forEach(x=>L.push([n,uf,mf,tr('Geometry')+(lang()==='fr'?'\u00a0: ':lang()==='ja'?'：':': ')+tr(KN[x.k]),tr(x.t),x.f,us(x.u||[]),'','','','',''].map(q).join(',')));
-    c.r.filter(r=>D.P[r[0]]).forEach(r=>{const p=D.P[r[0]]; L.push([n,uf,mf,tr(D.idp.includes(r[0])?'Identification':'Parameter'),tr(p.l)+(r[3]?' ('+tr(r[3])+')':''),r[1],us(r[2]),p.rn||'',tr(RK[p.rk]),tr(p.sc==='type'?'Type':'Instance'),p.guid||'',p.ifc||''].map(q).join(','))});
-    (c.nx||[]).forEach(x=>L.push([n,uf,mf,tr('Not in the model'),tr(x.t),'','','','','','',''].map(q).join(',')))});
+  const L=[['Element type','Uniformat II','MasterFormat','OmniClass','Kind','Requirement','Required from LOD','Needed for','Revit parameter','Revit kind','Type or instance','GUID','IFC target (optional)'].map(tr).map(q).join(',')], us=u=>u.map(x=>tr(D.uses[x])).join('; ');
+  els.forEach(c=>{const uf=c.uf.map(x=>cl('uf',x)).join('; '), mf=c.mf.map(x=>cl('mf',x)).join('; '), oc=(c.oc||[]).map(x=>cl('oc',x)).join('; '), n=tr(c.n);
+    (c.gx||[]).forEach(x=>L.push([n,uf,mf,oc,tr('Geometry')+(lang()==='fr'?'\u00a0: ':lang()==='ja'?'：':': ')+tr(KN[x.k]),tr(x.t),x.f,us(x.u||[]),'','','','',''].map(q).join(',')));
+    c.r.filter(r=>D.P[r[0]]).forEach(r=>{const p=D.P[r[0]]; L.push([n,uf,mf,oc,tr(D.idp.includes(r[0])?'Identification':'Parameter'),tr(p.l)+(r[3]?' ('+tr(r[3])+')':''),r[1],us(r[2]),p.rn||'',tr(RK[p.rk]),tr(p.sc==='type'?'Type':'Instance'),p.guid||'',p.ifc||''].map(q).join(','))});
+    (c.nx||[]).forEach(x=>L.push([n,uf,mf,oc,tr('Not in the model'),tr(x.t),'','','','','','',''].map(q).join(',')))});
   return '﻿'+L.join('\r\n')}
 function dl(name,text){const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
