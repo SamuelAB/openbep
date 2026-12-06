@@ -117,6 +117,12 @@ Owner ruling (2026-11-20): an IDS is used to check the Revit model itself, or a 
 - `revitParameters` (two or more names) means every one is required: an element counts as filled only when each has a real value. In a model table each name is a column; with only some of the columns the requirement is checked on those and the Builder names the missing column; with none, the requirement's usual column is read.
 - Workset and Design option are built-in parameters every element type can ask, optional and off by default, like the optional fire ratings.
 
+### Format 1.7 (v0.61)
+
+New key, optional (a reader of 1.6 that ignores it reads the file as before):
+
+- `publicLayer`: what the plan lets leave the owner's hands in a lighter, read-only copy for a shared city model (step "Element requirements", section "Public layer"). `level` is `null` (not decided), `none`, `mass` (one simple volume per building, no element types, no parameters), `skin` (exterior walls, curtain walls, windows and roofs as geometry, no parameters) or `more` (the skin plus what `elements` lists, with the owner's `reason`). `elements` lists each element type in the public layer with `geometry: true` and `parameters`, the ids of its requirements the public layer also carries (always empty at `skin`). Anything not listed stays private. `fullModelAccess` states who may open the full model. OpenBEP does not make the public layer; a platform that does reads this key.
+
 ### Format 1.6 (v0.54)
 
 New key, optional (a reader of 1.5 that ignores it reads the file as before):

@@ -35,6 +35,12 @@ const walk = async () => { for (const ex of ['school', 'rail']) {
   }
 } };
 await walk();
+// Public layer: every level, with one extra element type and parameter ticked, then the plan text for each.
+{ const g = async i => { await page.locator(`#steps [data-step="${i}"]`).click(); await page.waitForTimeout(150); await openAll(); await page.waitForTimeout(150); };
+  await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
+  for (const l of ['', 'none', 'mass', 'more', 'skin']) { await g(6); await page.selectOption('#pub-lvl', l); await page.waitForTimeout(150); await openAll();
+    if (l === 'more') { await g(13); await g(6); await page.locator('[data-pubel="door"]').check(); await page.waitForTimeout(150); await page.locator('[data-lbsel="door"]').first().click(); await page.waitForTimeout(150); await page.locator('[data-pubpar]').first().check(); await page.waitForTimeout(150); await openAll(); }
+    await g(13); } }
 for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
 await page.selectOption('#langSel', 'fr');
 await walk();
