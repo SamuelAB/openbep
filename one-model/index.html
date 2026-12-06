@@ -44,11 +44,29 @@
   </ol>
   <p class="note" data-i18n>One disclosure: OpenBEP's founder works at VIM, a company that makes software that could store and show such a model. This page names no product for that job, and the plan rules it describes work with any tool.</p>
 
+  <h2 data-i18n>Which data counts as official</h2>
+  <p data-i18n>Many designers worry that their models will be used for things they never agreed to, and they hesitate to stand behind their parameter values. That is understandable: most models today were not made to any shared plan, so their data was never meant to be relied on. A shared model only works if everyone knows which values they can trust and who answers for them.</p>
+  <ul>
+    <li data-i18n><strong>Approved BIM uses make data official.</strong> The plan lists the BIM uses the owner approved. The parameters those uses need are official: the designer of record approves and stamps them, and is accountable if they are wrong. The BEP Builder's contract section already says models are fit only for the BIM uses in the plan, and that any other use is at the user's own risk.</li>
+    <li data-i18n><strong>Anything outside the approved uses stays out of the model.</strong> A sofa family does not need the length of each cushion; it needs its overall size. Many manufacturer families arrive with hundreds of parameters that no approved use asks for. Those are removed before handover, so what is left is data someone answers for.</li>
+    <li data-i18n><strong>One official parameter list per kind of equipment.</strong> For elevators, light fixtures, chillers and the rest, the national list says which parameters are needed. A family that does not fit is redone, by its manufacturer or by the designer who chose it.</li>
+  </ul>
+  <p class="note" data-i18n>Two tools would help, and are planned as separate work: a Revit add-in that strips unused types and parameters from families, and a standard family library that gives one best-practice way to model doors, walls, floors, roofs and their material layers while still allowing for different products and BIM uses.</p>
+
+  <h2 data-i18n>Moving existing models across</h2>
+  <p data-i18n>Many models already exist, made to many different standards or none. They can't all be redone by hand. The move would happen two ways at once, and each value would say where it came from.</p>
+  <ol class="steps">
+    <li data-i18n><strong>New work is stamped.</strong> When a building is renovated, whatever the project creates or changes follows the shared standard and is approved and stamped by its designers. Those values become official.</li>
+    <li data-i18n><strong>Old work is converted, and labelled as converted.</strong> Existing models can be mapped to the shared standard in bulk, most likely with the help of AI. Converted values are useful but not official: they are marked "converted, not stamped" until a later project checks and stamps them.</li>
+    <li data-i18n><strong>Everyone can see the difference.</strong> Anyone reading the shared model can tell a stamped value from a converted one, and decide how far to rely on it.</li>
+  </ol>
+
   <div class="box key">
     <h2 data-i18n>The idea in short</h2>
     <ul>
       <li data-i18n><strong>Public money, public model.</strong> A building paid for with taxes hands over its original model, and a safe public layer of it joins the city model.</li>
       <li data-i18n><strong>The duty passes with the building.</strong> Whoever owns or renovates it next keeps the public layer current.</li>
+      <li data-i18n><strong>Official data has an owner.</strong> Values needed by the approved BIM uses are stamped by the designers, who answer for them. Everything else stays out, and old data converted in bulk is labelled as not yet stamped.</li>
       <li data-i18n><strong>One set of names.</strong> The same parameter, with the same identifier, means the same thing on every project and from every firm.</li>
       <li data-i18n><strong>Layers, not one rulebook.</strong> International standards at the bottom, a national dictionary in the middle, and each owner's plan on top, choosing which BIM uses and levels of development it needs.</li>
       <li data-i18n><strong>One big model, built from many.</strong> Each building keeps its own native model as the master. The shared model is their public layers, joined by shared names, identifiers and survey coordinates.</li>
@@ -112,6 +130,7 @@
     <li data-i18n><strong>Publish the dictionary in bSDD</strong>, mapped to IFC properties, in English and French, so other software and other countries can find and reuse it.</li>
     <li data-i18n><strong>One city pilot.</strong> One city requires the same OpenBEP parameter set on its own projects for a few years. At each handover it keeps the original model, publishes the public layer, and checks that two buildings from two firms answer the same question the same way.</li>
     <li data-i18n><strong>Keep it current.</strong> Every renovation and every change of owner starts from the record model (the model updated to match what was built) and hands back an updated public layer. Otherwise the shared model goes stale at the first renovation, like any export.</li>
+    <li data-i18n><strong>Label every value.</strong> Add a status the shared model can read, so a stamped value, a converted value and an unknown one are never confused.</li>
     <li data-i18n><strong>Grow by adoption.</strong> Other owners in the province, then other provinces, adopt the same national layer. A body such as buildingSMART Canada, or a public agency, takes over its upkeep.</li>
     <li data-i18n><strong>Line up internationally.</strong> Map the Canadian dictionary to others in bSDD, so a firm working in Canada and Japan fills the same fields once.</li>
   </ol>
@@ -120,6 +139,8 @@
   <ul>
     <li data-i18n><strong>Security.</strong> A merged model of a city's prisons, hospitals and water plants is a sensitive thing. The plan must say who sees which layers, and some data should never leave the owner. Even the UK's definition of a national digital twin speaks of <q>securely shared data</q>.<sup><a href="#s5">5</a></sup></li>
     <li data-i18n><strong>Passing the duty to the next owner.</strong> A construction contract binds the people who signed it, not a future buyer. Making each new owner keep the public layer current would likely need a public rule, such as a city bylaw or a condition attached to permits. That is for cities and provinces to decide.</li>
+    <li data-i18n><strong>Stamping data.</strong> Designers already seal drawings. Standing behind parameter values is new for most firms and for their insurers, and needs clear limits: the approved uses and the level of development stated in the plan.</li>
+    <li data-i18n><strong>Bulk conversion can be wrong.</strong> AI can map old parameters to new names quickly, but it will make mistakes. That is why converted values stay labelled until a designer checks them.</li>
     <li data-i18n><strong>What counts as public.</strong> Even an exterior or a mechanical system can be sensitive for some buildings. Each owner, with the city, has to draw the line, building type by building type.</li>
     <li data-i18n><strong>Who owns the data.</strong> Models are made by firms under contract. The owner needs a licence to reuse and merge them; the BEP Builder's contract section already covers licences, confidentiality and personal data.</li>
     <li data-i18n><strong>Firms that do not use Revit.</strong> The list is written as Revit shared parameters. Firms on other software would deliver the same names through IFC property sets (named groups of data in an IFC file), and that route is not tested yet.</li>
