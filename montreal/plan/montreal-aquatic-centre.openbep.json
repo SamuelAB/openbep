@@ -1,0 +1,1306 @@
+{
+ "example": false,
+ "step": 1,
+ "weights": {
+  "method": 25,
+  "team": 25,
+  "capacity": 20,
+  "handover": 10,
+  "interfaces": 10,
+  "ai": 10
+ },
+ "need": {},
+ "lod": {
+  "t.ahu.ops": "500",
+  "t.pump.ops": "500",
+  "t.boiler.ops": "500",
+  "t.fan.ops": "500",
+  "t.heat_exchanger.ops": "500",
+  "t.water_heater.ops": "500",
+  "t.damper.ops": "500",
+  "t.valve.ops": "500",
+  "t.fire_alarm_device.ops": "500",
+  "t.distribution_board.ops": "500",
+  "t.transformer.ops": "500",
+  "t.elevator.ops": "500",
+  "t.door.ops": "500"
+ },
+ "project": {
+  "name": "Simulation: Montréal borough aquatic centre (City of Montréal as owner)",
+  "owner": "City of Montréal, buildings service (simulated owner)",
+  "juris": "qc",
+  "asset": "culture",
+  "renovation": false,
+  "stages": {
+   "plan": true,
+   "concept": true,
+   "prelim": true,
+   "final": true,
+   "constr": true,
+   "ops": true
+  },
+  "current": "prelim",
+  "sensitivity": "public",
+  "interfaces": true,
+  "deliv": "dbb"
+ },
+ "owner": {
+  "maturity": 1,
+  "goals": {
+   "cost": true,
+   "change": true,
+   "handover": true,
+   "carbon": true,
+   "transparency": true,
+   "capability": true
+  },
+  "review": 10,
+  "decide": 15,
+  "records": 30,
+  "rfi": 5,
+  "provides": {
+   "drawings": true,
+   "surveys": true,
+   "standards": true,
+   "asset": true,
+   "program": true,
+   "access": true,
+   "decider": true
+  },
+  "lead": {
+   "name": "M. Lavoie",
+   "org": "City of Montréal, buildings service, BIM team (simulated)",
+   "email": "m.lavoie@example.com",
+   "phone": "514-555-0100",
+   "yrs": 8,
+   "cert": true,
+   "pc": "ws",
+   "vr": true
+  },
+  "quality": "assess",
+  "tolerance": "",
+  "conseq": {},
+  "air": {
+   "classes": {
+    "mech": true,
+    "elec": true,
+    "plumb": true,
+    "fire": true,
+    "vert": true,
+    "doors": true
+   },
+   "system": "City's maintenance management system (CMMS), being acquired (simulated)",
+   "set": "owner",
+   "who": "contractor"
+  },
+  "ops": {
+   "name": "R. Gauthier",
+   "org": "Borough aquatic facilities operations (simulated)",
+   "email": "r.gauthier@example.com"
+  },
+  "design": {
+   "options": 2,
+   "hours": 120,
+   "rate": 165,
+   "show": "biweekly"
+  },
+  "cap": {
+   "have": 9,
+   "advName": "G. Lefebvre",
+   "advOrg": "BIM support mandate (simulated)",
+   "advH": 6,
+   "train": 16
+  }
+ },
+ "records": [
+  {
+   "type": "survey",
+   "disc": "civil",
+   "cover": "all",
+   "parts": "",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "2"
+  },
+  {
+   "type": "cad",
+   "disc": "civil",
+   "cover": "most",
+   "parts": "Water, sewer and CSEM conduits around the site; private utilities partly unknown",
+   "madeBy": "owner",
+   "made": "2019",
+   "updated": "2024",
+   "legib": "na",
+   "avail": "now",
+   "rel": "partial",
+   "err": "10"
+  },
+  {
+   "type": "pdf",
+   "disc": "geo",
+   "cover": "all",
+   "parts": "Geotechnical and environmental site studies",
+   "madeBy": "designer",
+   "made": "2025",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": ""
+  }
+ ],
+ "opts": {
+  "survey.cad": true,
+  "survey.topo": true,
+  "survey.sue": true,
+  "survey.control": true,
+  "site.context": true,
+  "site.geo": true,
+  "site.flood": true,
+  "site.climate": true,
+  "program.rooms": true,
+  "program.sheets": true,
+  "authoring.native": true,
+  "authoring.coords": true,
+  "authoring.share": true,
+  "doc2d.all": true,
+  "doc2d.check": true,
+  "review.meetings": true,
+  "review.viewer": true,
+  "review.issues": true,
+  "vr.sessions": true,
+  "vr.users": true,
+  "energy.each": true,
+  "energy.embodied": true,
+  "energy.wlc": true,
+  "code.plans": true,
+  "code.access": true,
+  "qto.main": true,
+  "qto.uniformat": true,
+  "qto.5d": true,
+  "qto.risk": true,
+  "coord.cycle": true,
+  "coord.trades": true,
+  "coord.rules": true,
+  "interfaces.register": true,
+  "interfaces.model": true,
+  "interfaces.report": true,
+  "commission.certs": true,
+  "commission.status": true,
+  "commission.fixed": true,
+  "change.versions": true,
+  "change.linked": true,
+  "change.public": true,
+  "asbuilt.redlines": true,
+  "asbuilt.verified": true,
+  "asbuilt.lod500": true,
+  "asbuilt.ops": true,
+  "handover.list": true,
+  "handover.checked": true,
+  "handover.import": true,
+  "handover.staged": true,
+  "space.list": true,
+  "space.data": true,
+  "maint.tasks": true,
+  "maint.access": true,
+  "monitor.meters": true,
+  "security.lifesafety": true,
+  "viz.line": true
+ },
+ "people": [
+  {
+   "name": "É. Côté",
+   "role": "bimm",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "BIM manager on 3 public recreation centres",
+   "email": "e.cote@example.com",
+   "phone": "514-555-0201",
+   "yrs": 12,
+   "yrsTool": 10,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Workstation GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "J. Tremblay",
+   "role": "coord",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 80,
+   "proof": "Coordination on 2 aquatic centres",
+   "email": "j.tremblay@example.com",
+   "phone": "514-555-0202",
+   "yrs": 9,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Workstation GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "V. Nguyen",
+   "role": "coord",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 60,
+   "proof": "MEP coordination, 4 institutional projects",
+   "email": "v.nguyen@example.com",
+   "phone": "514-555-0402",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Workstation GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "Architecture modelling team (4)",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "Named list in annex, sample model assessed",
+   "email": "",
+   "phone": "",
+   "yrs": 5,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "S. Nadeau",
+   "role": "mod",
+   "firm": 1,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "Structural models of pool basins",
+   "email": "s.nadeau@example.com",
+   "phone": "514-555-0301",
+   "yrs": 14,
+   "yrsTool": 11,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "MEP modelling team (3)",
+   "role": "mod",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "Named list in annex, sample model assessed",
+   "email": "",
+   "phone": "",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "P. Dubé",
+   "role": "mod",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 40,
+   "proof": "Civil 3D and Revit site models",
+   "email": "p.dube@example.com",
+   "phone": "514-555-0501",
+   "yrs": 8,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "L. Fortin",
+   "role": "energy",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 34,
+   "proof": "Energy models for 6 municipal buildings",
+   "email": "l.fortin@example.com",
+   "phone": "514-555-0403",
+   "yrs": 10,
+   "yrsTool": 9,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "C. Girard",
+   "role": "code",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 10,
+   "proof": "Code analyses for assembly occupancies",
+   "email": "c.girard@example.com",
+   "phone": "514-555-0203",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "A. Rousseau",
+   "role": "est",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 48,
+   "proof": "Model-based estimates by UNIFORMAT II",
+   "email": "a.rousseau@example.com",
+   "phone": "514-555-0601",
+   "yrs": 13,
+   "yrsTool": 7,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "H. Simard",
+   "role": "integ",
+   "firm": 5,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "Commissioning of pool and HVAC systems",
+   "email": "h.simard@example.com",
+   "phone": "514-555-0701",
+   "yrs": 16,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "B. Ouellet",
+   "role": "viz",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 10,
+   "proof": "Renderings and VR for public consultations",
+   "email": "b.ouellet@example.com",
+   "phone": "514-555-0204",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "N. Bélanger",
+   "role": "fm",
+   "firm": 6,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "City asset data lead; maintenance system configuration",
+   "email": "n.belanger@example.com",
+   "phone": "514-555-0102",
+   "yrs": 11,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "D. Morin",
+   "role": "fm",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 20,
+   "proof": "Asset data for 2 arenas",
+   "email": "d.morin@example.com",
+   "phone": "514-555-0404",
+   "yrs": 7,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "T. Haddad",
+   "role": "sec",
+   "firm": 6,
+   "skill": "senior",
+   "pct": 5,
+   "proof": "City security adviser for municipal buildings",
+   "email": "t.haddad@example.com",
+   "phone": "514-555-0103",
+   "yrs": 12,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "R. Pelletier",
+   "role": "scan",
+   "firm": "c",
+   "skill": "senior",
+   "pct": 25,
+   "proof": "Land surveyor (arpenteur-géomètre), as-built surveys to the City's DTNI-12A specification",
+   "email": "r.pelletier@example.com",
+   "phone": "514-555-0801",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  }
+ ],
+ "firms": [
+  {
+   "role": "Architect",
+   "name": "Architecture firm (simulated)",
+   "disc": "Architecture, landscape, BIM lead for the design team",
+   "contact": "É. Côté",
+   "email": "e.cote@example.com",
+   "phone": "514-555-0201",
+   "stations": 8,
+   "cpu": "16-core, 2025",
+   "ram": 64,
+   "gpu": "Workstation GPU, 16 GB",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "draft": true
+   },
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "É. Côté",
+   "auth": "revit"
+  },
+  {
+   "role": "Structural engineer",
+   "name": "Structural engineering firm (simulated)",
+   "disc": "Structure, pool basins and tanks",
+   "contact": "S. Nadeau",
+   "email": "s.nadeau@example.com",
+   "phone": "514-555-0301",
+   "stations": 3,
+   "cpu": "12-core, 2024",
+   "ram": 64,
+   "gpu": "Workstation GPU, 8 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "MEP engineer",
+   "name": "Mechanical and electrical engineering firm (simulated)",
+   "disc": "Mechanical, pool water treatment, plumbing, fire protection, electrical, controls, energy",
+   "contact": "K. Benali",
+   "email": "k.benali@example.com",
+   "phone": "514-555-0401",
+   "stations": 6,
+   "cpu": "16-core, 2025",
+   "ram": 64,
+   "gpu": "Workstation GPU, 16 GB",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "check": true
+   },
+   "access": "suggest",
+   "conn": "Revit add-in",
+   "host": "canada",
+   "checker": "K. Benali",
+   "auth": "revit"
+  },
+  {
+   "role": "Civil engineer",
+   "name": "Civil engineering firm (simulated)",
+   "disc": "Site works, water and sewer connections, stormwater retention",
+   "contact": "P. Dubé",
+   "email": "p.dube@example.com",
+   "phone": "514-555-0501",
+   "stations": 2,
+   "cpu": "12-core, 2024",
+   "ram": 32,
+   "gpu": "Workstation GPU, 8 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "Construction economist",
+   "name": "Construction economist (simulated)",
+   "disc": "Cost estimates at each milestone, change pricing",
+   "contact": "A. Rousseau",
+   "email": "a.rousseau@example.com",
+   "phone": "514-555-0601",
+   "stations": 2,
+   "cpu": "8-core, 2024",
+   "ram": 32,
+   "gpu": "Laptop GPU",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Quantity take-off from the models (no authoring)"
+  },
+  {
+   "role": "Commissioning agent",
+   "name": "Commissioning agent (simulated)",
+   "disc": "Commissioning of mechanical, pool and electrical systems",
+   "contact": "H. Simard",
+   "email": "h.simard@example.com",
+   "phone": "514-555-0701",
+   "stations": 2,
+   "cpu": "8-core, 2024",
+   "ram": 32,
+   "gpu": "Laptop GPU",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Reads the models; records tests in the CDE"
+  },
+  {
+   "role": "Owner",
+   "name": "City of Montréal, buildings service (simulated)",
+   "disc": "Owner BIM representative, asset data, security",
+   "contact": "M. Lavoie",
+   "email": "m.lavoie@example.com",
+   "phone": "514-555-0100",
+   "stations": 3,
+   "cpu": "16-core, 2025",
+   "ram": 64,
+   "gpu": "Workstation GPU, 16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Reviews and checks the models; does not author"
+  }
+ ],
+ "comm": {
+  "channel": "teams",
+  "shared": true,
+  "ownerIn": true,
+  "logged": true,
+  "respH": 24,
+  "cadence": "weekly",
+  "issues": "bcf",
+  "cde": "owner",
+  "cdeName": "City's Microsoft 365 project site (SharePoint and Teams), structured by ISO 19650 states (simulated)",
+  "keep": true,
+  "projAcct": true,
+  "kpNotice": 10,
+  "kpOverlap": 10,
+  "kpApprove": true,
+  "kpEqual": true,
+  "kpNote": true,
+  "holPause": true,
+  "absDays": 15,
+  "absCover": true,
+  "hol": [
+   {
+    "n": "Quebec construction holiday",
+    "f": "2027-07-18",
+    "t": "2027-07-31"
+   },
+   {
+    "n": "Christmas and New Year shutdown",
+    "f": "2027-12-24",
+    "t": "2028-01-04"
+   },
+   {
+    "n": "Quebec construction holiday",
+    "f": "2028-07-16",
+    "t": "2028-07-29"
+   },
+   {
+    "n": "Christmas and New Year shutdown",
+    "f": "2028-12-23",
+    "t": "2029-01-03"
+   },
+   {
+    "n": "Quebec construction holiday (expected dates)",
+    "f": "2029-07-15",
+    "t": "2029-07-28"
+   },
+   {
+    "n": "Christmas and New Year shutdown",
+    "f": "2029-12-22",
+    "t": "2030-01-03"
+   }
+  ]
+ },
+ "practices": {
+  "least": true,
+  "harness": true,
+  "approval": true,
+  "log": true,
+  "creds": true,
+  "untrusted": true,
+  "rollback": true,
+  "sensitive": true
+ },
+ "ms": {
+  "start": "2027-01-11",
+  "exist": "2027-02-26",
+  "concept": "2027-04-30",
+  "freeze": "2027-05-14",
+  "prelim50": "2027-06-18",
+  "prelim100": "2027-09-03",
+  "final50": "2027-11-05",
+  "ops60": "2027-11-26",
+  "final90": "2028-01-28",
+  "final100": "2028-03-10",
+  "award": "2028-05-26",
+  "cstart": "2028-07-03",
+  "subst": "2030-03-29",
+  "handover": "2030-04-26",
+  "ops12": "2031-04-25"
+ },
+ "award": "qp",
+ "resp": {
+  "arch": {
+   "des": "0",
+   "con": "c"
+  },
+  "str": {
+   "des": "1",
+   "con": "c"
+  },
+  "mech": {
+   "des": "2",
+   "con": "c"
+  },
+  "plumb": {
+   "des": "2",
+   "con": "c"
+  },
+  "fire": {
+   "des": "2",
+   "con": "c"
+  },
+  "elec": {
+   "des": "2",
+   "con": "c"
+  },
+  "civil": {
+   "des": "3",
+   "con": "c"
+  },
+  "land": {
+   "des": "0",
+   "con": "c"
+  },
+  "geo": {
+   "des": "3",
+   "con": "c"
+  }
+ },
+ "raci": {
+  "bep": "lead",
+  "fed": "lead",
+  "qc": "disc",
+  "cde": "owner",
+  "lod": "owner",
+  "asset": "owner",
+  "asb": "contractor",
+  "accept": "owner"
+ },
+ "info": {
+  "prec": "draw",
+  "crs": "mtm",
+  "naming": "iso",
+  "split": "One per discipline; site and civil in their own model",
+  "datum": "NAD83 / MTM zone 8 (EPSG:32188), tied to the City geodetic control; height datum as the City surveyor confirms"
+ },
+ "locks": {
+  "coords": true,
+  "units": true,
+  "grids": true,
+  "split": true,
+  "naming": true,
+  "ifc": true,
+  "cdeL": true,
+  "lodL": true
+ },
+ "mea": {
+  "elec.1": {
+   "by": {
+    "concept": "0",
+    "prelim": "0"
+   },
+   "at": "final90"
+  },
+  "str.1": {
+   "by": {
+    "concept": "0"
+   }
+  }
+ },
+ "abp": {
+  "arch": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Room finishes, doors, partitions moved on site"
+  },
+  "str": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Pool basin and slab openings as built, embedded items"
+  },
+  "mech": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Equipment tags, serial numbers, valve locations, pool water treatment as installed"
+  },
+  "plumb": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Concealed pipes, cleanouts, shut-off valves"
+  },
+  "fire": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Sprinkler heads, valves, alarm devices"
+  },
+  "elec": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Panel schedules, circuits, concealed conduits"
+  },
+  "civil": {
+   "scope": "all",
+   "meth": "scan",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Water and sewer connections, CSEM conduits, retention tank, surveyed to DTNI-12A",
+   "tol": 25
+  },
+  "_": {
+   "due": 30
+  }
+ },
+ "contract": {
+  "fund": "gov",
+  "fee": "incl",
+  "hold": 10,
+  "cont": 5,
+  "contBy": "owner",
+  "priceFmt": "both",
+  "coMk": 10,
+  "coLimit": 25000,
+  "coDays": 10,
+  "co": {
+   "coCause": true,
+   "coItem": true,
+   "coWritten": true
+  },
+  "coErr": "insurer",
+  "pay": {
+   "concept": 15,
+   "prelim100": 20,
+   "final100": 30,
+   "subst": 20,
+   "handover": 15
+  },
+  "lev": {
+   "bepPay": true,
+   "bepAcc": true
+  },
+  "pl": 2000000,
+  "plAgg": 4000000,
+  "insConfirm": true,
+  "insCert": true,
+  "ip": "licence",
+  "retain": 10,
+  "dl": {
+   "bim": 5,
+   "lead": 10,
+   "exec": 15,
+   "med": 30
+  },
+  "final": "arb",
+  "noStop": true,
+  "keepHist": true,
+  "annex": "narrow",
+  "bepSt": "binding",
+  "prec": "contract",
+  "form": "City of Montréal professional services agreement for the design team; the City's general administrative clauses for construction (CCAG, April 2026 edition) for the contractor, with this plan's BIM clauses added in the special clauses (CCAS)",
+  "flowDown": true,
+  "authUse": true,
+  "pubOnly": true,
+  "noWarr": true,
+  "titleWarr": true,
+  "moral": true,
+  "teamLic": true,
+  "ownerRead": true,
+  "exitHand": true,
+  "exitDays": 10,
+  "conf": true,
+  "secret": true,
+  "publicity": true,
+  "privacy": true,
+  "cureDays": 10,
+  "brNotice": true,
+  "brWithhold": true,
+  "brRecord": true,
+  "archOwner": true,
+  "destroy": true,
+  "noShift": true,
+  "consist": true,
+  "ownModel": true,
+  "scopeFixed": true
+ },
+ "ud": {
+  "survey": {
+   "tool": "Total station and GNSS on City geodetic control; ground-penetrating radar for utilities",
+   "by": "surveyor",
+   "chk": "owner",
+   "due": "exist",
+   "qa": "Closed traverse on City control points; utility locations checked by test pits at crossings",
+   "cont": "Missing control points re-established before modelling relies on them",
+   "fmts": {
+    "native": true
+   }
+  },
+  "site": {
+   "tool": "Revit site model linked to Civil 3D surfaces",
+   "by": "f3",
+   "chk": "owner",
+   "due": "exist",
+   "qa": "Site model checked against the survey within 25 mm",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "program": {
+   "tool": "Room data sheets in the CDE, written in integrated design workshops with the borough and the operators",
+   "by": "lead",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "Model room areas within 3 % of the program; every room data sheet complete",
+   "cont": "If the program is late, design proceeds on assumptions recorded in the decision log",
+   "fmts": {
+    "native": true
+   },
+   "writer": "lead",
+   "pdue": "freeze",
+   "tol": 3
+  },
+  "authoring": {
+   "tool": "Revit (native files are the contract models)",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Each firm runs the element requirements check before every upload",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "doc2d": {
+   "tool": "Revit sheets",
+   "by": "lead",
+   "chk": "owner",
+   "due": "final100",
+   "qa": "Model-to-sheet check before each issue",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "review": {
+   "tool": "Owner viewer accounts on the CDE; comments as BCF",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Every comment has an owner and a due date; closed comments are confirmed in the next model",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "vr": {
+   "tool": "VR sessions in the City integrated design room",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Operators and maintenance staff sign the session record",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "viz": {
+   "tool": "Line-work 3D views from the model",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "energy": {
+   "tool": "Energy model at each milestone; embodied carbon of structure and envelope",
+   "by": "f2",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Model inputs match the design; results reviewed by a second analyst",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "code": {
+   "tool": "Code analysis plans and accessibility checks from the model",
+   "by": "f0",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Every rule result reviewed by the code consultant",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "qto": {
+   "tool": "Quantities by UNIFORMAT II from the models",
+   "by": "f4",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Quantities reconciled with the estimate within 3 %; P50 and P90 ranges at every milestone",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "coord": {
+   "tool": "Clash tests every two-week sharing cycle",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "No open critical clash at the milestone; clash report reviewed by the BIM coordinator",
+   "cont": "If a discipline misses a cycle, its clashes are carried to the next cycle and reported to the owner",
+   "fmts": {
+    "native": true
+   }
+  },
+  "interfaces": {
+   "tool": "Interface register with the CSEM, the water service, the borough and Hydro-Québec, checked in the model each cycle",
+   "by": "f3",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Each interface has an owner, a date and the model element it touches",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "commission": {
+   "tool": "Test records linked to systems in the CDE",
+   "by": "f5",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "Fixed pass criteria; changes reported",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "change": {
+   "tool": "Change orders reference model versions and elements",
+   "by": "lead",
+   "chk": "owner",
+   "due": "cstart",
+   "qa": "Each change linked to elements and cost",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "asbuilt": {
+   "tool": "Record model from contractor changes; hidden services checked before close-in",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "Owner spot check against the as-built package",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "handover": {
+   "tool": "City asset data template, imported into the City's maintenance system",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "Data checked against the asset information requirements before acceptance; test import at 50 % of construction",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "space": {
+   "tool": "Room list and areas at handover, to the City room data standard",
+   "by": "lead",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "maint": {
+   "tool": "Maintenance tasks per equipment type; maintenance access checked in the model",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "Operators review access in the model before final design 90 %",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "monitor": {
+   "tool": "Meters located and tagged in the model",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "security": {
+   "tool": "Life-safety elements tagged for the fire department",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  }
+ },
+ "kpiA": {
+  "base": "past",
+  "rev": 6,
+  "ind": {
+   "co": true,
+   "rfi": true,
+   "slip": true,
+   "field": true,
+   "asset": true,
+   "fill": true,
+   "owner": true
+  }
+ },
+ "tender": {
+  "formula": "pts",
+  "model": "info",
+  "prequal": true
+ },
+ "coreEl": false,
+ "elUse": {
+  "light_fixture": true,
+  "door": true,
+  "wall_interior": true,
+  "wall_exterior": true,
+  "air_terminal": true,
+  "ahu": true,
+  "structural_column": true,
+  "plumbing_fixture": true,
+  "footing": true,
+  "pile": false,
+  "retaining_wall": false,
+  "slab": true,
+  "roof": true,
+  "beam": true,
+  "structural_member": true,
+  "rebar": false,
+  "curtain_wall": true,
+  "window": true,
+  "ceiling": true,
+  "stair": true,
+  "ramp": true,
+  "railing": true,
+  "furniture_casework": true,
+  "specialty_equipment": true,
+  "elevator": true,
+  "duct": true,
+  "damper": true,
+  "pipe": true,
+  "valve": true,
+  "pump": true,
+  "boiler": true,
+  "chiller": false,
+  "cooling_tower": false,
+  "fan": true,
+  "vav_box": false,
+  "heat_exchanger": true,
+  "water_heater": true,
+  "sprinkler": true,
+  "fire_alarm_device": true,
+  "distribution_board": true,
+  "transformer": true,
+  "generator": false,
+  "cable_carrier": true,
+  "wiring_device": true,
+  "comm_security_device": true,
+  "space": true,
+  "zone": true,
+  "site_terrain": true,
+  "paving_parking": true,
+  "utility_pipe": true,
+  "utility_structure": true,
+  "road_pavement": false,
+  "road_barrier": false,
+  "signage": true,
+  "rail_track": false,
+  "rail_turnout": false,
+  "rail_signal": false,
+  "ocs_support": false,
+  "rail_platform": false,
+  "bridge_superstructure": false,
+  "bridge_substructure": false,
+  "bridge_bearing": false,
+  "tunnel_lining": false,
+  "baggage_handling": false,
+  "boarding_bridge": false
+ },
+ "mrule": {
+  "unique-value": {
+   "on": true
+  },
+  "warnings-max": {
+   "on": true,
+   "p": {
+    "total": 250
+   }
+  },
+  "no-identical-instances": {
+   "on": true
+  },
+  "one-grid-set": {
+   "on": true
+  },
+  "one-level-set": {
+   "on": true
+  },
+  "elements-on-level": {
+   "on": true
+  },
+  "worksets-named": {
+   "on": true,
+   "p": {
+    "names": [
+     "Shared Levels and Grids",
+     "Links"
+    ]
+   }
+  },
+  "export-view-present": {
+   "on": true,
+   "p": {
+    "viewName": "OB-EXPORT-3D"
+   }
+  },
+  "no-in-place-families": {
+   "on": true,
+   "p": {
+    "maxCount": 5
+   }
+  },
+  "no-imported-cad": {
+   "on": true
+  },
+  "real-material": {
+   "on": true
+  }
+ }
+}

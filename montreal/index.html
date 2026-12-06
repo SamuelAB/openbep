@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montréal: BIM requirements, contracts and a full OpenBEP simulation</title>
+<meta name="description" content="What the City of Montréal has and does not have for BIM, how it buys design and construction, and a full simulation of a City project run with OpenBEP, from the first model to handover.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../why/why.css">
+<link rel="stylesheet" href="montreal.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../app/bep-builder.html?lang=en">OpenBEP</a>
+    <nav class="top-links">
+      <a href="requirements/">Draft City BIM requirements</a>
+      <a href="../compliance/">Compliance over time</a>
+      <a href="../app/bep-builder.html?lang=en">Open the BEP Builder</a>
+      <a href="fr/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="draft"><b>Case study by OpenBEP, from public sources.</b> This is not a City of Montréal document and the City did not review it. The project in the simulation is invented. OpenBEP's founder works at VIM, one of the platforms that can check models against a plan.</p>
+
+  <h1>Montréal: BIM requirements, contracts and a full OpenBEP simulation</h1>
+  <p class="lede">The City of Montréal has started BIM, but it has no published BIM standard and its construction contract says nothing about models. Here is what exists, how the City buys, what is missing, and what a City project would look like if it were run with OpenBEP from the first model to handover.</p>
+
+  <div class="links">
+    <a class="card" href="requirements/"><b>Draft City BIM requirements</b><span>What we would publish if we were the City: methodology, deliverables and contract clauses tied to its own rules.</span></a>
+    <a class="card" href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json"><b>The example plan in the Builder</b><span>A borough aquatic centre, design-bid-build, with the City as owner. Opens with no blocking issue.</span></a>
+    <a class="card" href="../compliance/?data=/montreal/data/montreal-design-series.json"><b>Dashboard: design</b><span>Four design firms, one Revit export per firm every Friday, checked against the plan.</span></a>
+    <a class="card" href="../compliance/?data=/montreal/data/montreal-construction-series.json"><b>Dashboard: construction and handover</b><span>The contractor and two trades, an export before each monthly payment, to handover.</span></a>
+  </div>
+
+  <h2>The short answer</h2>
+  <ul>
+    <li><b>No published City BIM standard.</b> We found no City BIM requirements document, BEP template or BIM contract clause on montreal.ca, on the City's public works tender site, or in the general administrative clauses for construction (CCAG, April 2026 edition with its September 2026 amendments). The words BIM, maquette, modélisation, Revit and IFC do not appear in the CCAG. As-built records are still red-marked PDF plans.<sup><a href="#s4">4</a></sup></li>
+    <li><b>But the City is not at zero.</b> It is one of the public owners in the Quebec government BIM roadmap. By 31 March 2025 it reported 19 building projects under way with a BIM and integrated design approach, two pilot buildings over 5 M$ run with BIM requirements (a BIM execution plan, PGB in French) and dedicated support, four road, structure and civil projects, and a BIM business plan being finalised. Its target for 2026 is five building projects over 10 M$ started or carried out with the City's own BIM requirements.<sup><a href="#s1">1</a></sup></li>
+    <li><b>Most of the 19 are tests</b> carried by outside professionals or contractors who chose to model, not owner-required BIM.<sup><a href="#s1">1</a></sup></li>
+    <li><b>One pilot is public:</b> the design-build of a new service yard in Plateau-Mont-Royal (tender IMM-15889), recommended for award in June 2025 for 42.75 M$ in total spending. The City told its contract review commission that this is a City BIM pilot and that it said so during the tender period.<sup><a href="#s3">3</a></sup></li>
+    <li><b>The team is small.</b> In November 2024 the City's BIM leads said on stage that they were two people, supported by consultants for the business plan, and were putting the BIM execution plan and LOD requirements in place for the 2025 pilots.<sup><a href="#s2">2</a></sup></li>
+    <li><b>Asset systems are coming.</b> The 2026 to 2035 capital plan funds a maintenance management system (CMMS) and an asset management system for the buildings service.<sup><a href="#s5">5</a></sup> Without asset information requirements now, those systems will be filled by hand from PDFs.</li>
+  </ul>
+  <p class="note">These are structural gaps, not anyone's fault. Much of what is above was published by the City itself, which is what makes it possible to help.</p>
+
+  <h2>What exists today</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>City BIM policy or standard</td><td>None published</td></tr>
+      <tr><td>BIM business plan (buildings, roads, water)</td><td>Being finalised in March 2025; not public<sup><a href="#s1">1</a></sup></td></tr>
+      <tr><td>BIM execution plan and LOD requirements</td><td>Used on two pilots; not public<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td>General administrative clauses for construction (CCAG)</td><td>No BIM. Red-marked PDF plans within 30 days of provisional acceptance; final payment and holdback release blocked without them (art. 5.1.5)<sup><a href="#s4">4</a></sup></td></tr>
+      <tr><td>Surveyed records of underground networks</td><td>Yes, and a good model to follow: georeferenced XYZ plans by a land surveyor to the City's DTNI-12A guide, field surveys at 25, 50 and 75 % progress payments, final plans within 30 days, final payment blocked without them (art. 5.1.6)<sup><a href="#s4">4</a></sup></td></tr>
+      <tr><td>Coordinate system of City geodata</td><td>NAD83 / MTM zone 8 (EPSG:32188) on the City's open datasets<sup><a href="#s9">9</a></sup></td></tr>
+      <tr><td>Maintenance and asset management systems for buildings</td><td>To be acquired (capital plan 2026 to 2035)<sup><a href="#s5">5</a></sup></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>How the City buys design and construction</h2>
+  <h3>The law changed on 1 April 2026</h3>
+  <ul>
+    <li>The <span lang="fr">Loi sur les contrats des organismes municipaux</span> (LCOM, CQLR c. C-65.01) replaced the contract rules spread over the Cities and Towns Act and the Montréal charter. The City's CCAG now cites it.<sup><a href="#s6">6</a></sup><sup><a href="#s4">4</a></sup></li>
+    <li>Thresholds since 1 January 2026: public tender from 139,000 $; written invitation to at least two firms from 25,000 $ to 138,999 $; below that, by agreement or as the City's contract management by-law provides.<sup><a href="#s6">6</a></sup></li>
+    <li>Procedures: lowest price; evaluation of criteria, with or without discussion; two envelopes (price known only after the quality score); price request to qualified firms; partnership contracts, one form of which needs the minister's authorisation; design competitions, which need the minister's approval until a regulation is adopted.<sup><a href="#s6">6</a></sup></li>
+    <li>Professional services always include a quality evaluation, never price alone.<sup><a href="#s6">6</a></sup></li>
+    <li>Two envelopes: at least 4 criteria, none worth more than 30 of 100 points; the price envelope is opened only at 70 points or more; a factor from 0 to 50 is set in advance and kept confidential until the bids are opened; final score = (score + factor) × 10,000 ÷ price.<sup><a href="#s6">6</a></sup></li>
+    <li>Performance evaluation can now happen at any time during the contract. A firm rated unsatisfactory in the last two years can be refused.<sup><a href="#s6">6</a></sup></li>
+  </ul>
+  <h3>The City's own rules</h3>
+  <ul>
+    <li>Supplier performance evaluation (directive C-OG-APP-D-21-001): mandatory for construction over 1 M$ and professional services over 500,000 $; pass mark 70 %; unsatisfactory firms are listed publicly for two years; every non-conformity during the contract is documented in notices copied to the firm; the standard grids can be "personalised" with criteria for the contract at hand.<sup><a href="#s7">7</a></sup></li>
+    <li>The CCAG grid for contractors weighs technical conformity 25 %, planning and schedule 25 %, contract administration 25 %, traffic and impacts 10 %, health and safety 15 % (art. 4.4.3). Written correction notices count in that evaluation (art. 4.4.4).<sup><a href="#s4">4</a></sup></li>
+    <li>When the contractor's schedule update is missing at a monthly payment, the City can withhold 0.5 % of that payment until it arrives, and keep it as a penalty if it is still missing at the next payment (art. 5.1.14.1). A 10 % holdback guarantees the work.<sup><a href="#s4">4</a></sup></li>
+    <li>Copyright in the plans and documents goes to the City (art. 4.2.6). The order of precedence of contract documents has no place for a model (art. 4.1.3).<sup><a href="#s4">4</a></sup></li>
+    <li>The inspector general oversees award and execution and can cancel a contract for a serious breach; the contract review commission reviews large contracts before award.<sup><a href="#s10">10</a></sup><sup><a href="#s3">3</a></sup></li>
+  </ul>
+  <p>The good news: every lever a BIM framework needs already exists in the City's own rules. Payment can wait for a deliverable (5.1.5, 5.1.6). A small share of a payment can be held while a living document is out of date (5.1.14.1). Evaluation grids can carry project criteria. Notices are documented. The <a href="requirements/">draft requirements</a> hook into exactly these.</p>
+
+  <h2>Seven gaps to close</h2>
+  <ol>
+    <li>No published requirement, so every firm models its own way. Two pilots cannot grow to five buildings a year without a standard package.</li>
+    <li>The construction contract and the professional services agreements say nothing about models: no status, no precedence, no delivery date, no licence, no link to payment. So nothing stops a model from contradicting the signed sheets (no fire rating in the model, a 2-hour rating on the sheet), a firm from handing over CAD for another firm to model, or a firm from narrowing its modelling scope after award. The <a href="requirements/">draft</a> makes each of these a contract obligation (clauses B-12 to B-14) and tightens the requirements every year.</li>
+    <li>As-built is a red PDF, while the City is buying systems that need structured asset data.</li>
+    <li>Price weighs heavily in selection, and competition concepts arrive largely set, which leaves little room to set BIM up at the start. A City speaker also said operators were not consulted early on one award-winning building.<sup><a href="#s2">2</a></sup></li>
+    <li>Evaluation grids could carry BIM criteria today, and notices could rest on model check results, but nothing defines a BIM non-conformity.</li>
+    <li>A BIM team of two needs checks that run by themselves, not manual reviews.</li>
+    <li>Interfaces with networks owned by others (underground conduits, water, transit, the electricity utility) have no shared model process.</li>
+  </ol>
+
+  <h2>If OpenBEP ran a City project</h2>
+  <p>We wrote the plan a City project manager would write in the <a href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json">BEP Builder</a>, for an invented borough aquatic centre: design-bid-build, City professional services agreements for the designers, the CCAG for the contractor with BIM special clauses. Four design firms, a construction economist, a commissioning agent and the City's own BIM, asset and security people. 21 BIM uses, 45 element types, 11 model rules, dates from January 2027 to handover in April 2030, Quebec construction holidays, the City's coordinate system and its future maintenance system. The plan opens with no blocking issue.</p>
+  <p>Then we invented the Revit models and exported them the way a firm would with the OpenBepSync add-in: one file per firm per export, every element with the values the plan asks for. A script checks each export against the plan's own requirement file, element by element, and fills the existing compliance dashboards. Nothing is hand-written in the results; every percentage is counted from the invented values.</p>
+
+  <h3>Design: what the City would have seen</h3>
+  <ul>
+    <li><b>Preliminary design 100 %, 3 September 2027.</b> The structural engineer meets the plan. The architect is 41 values short and the civil engineer 17. The MEP engineer is 2,792 values short, with 1,954 placeholders like TBD, and its model has 299 Revit warnings against a limit of 250. The milestone is not passed and MEP is named first.</li>
+    <li><b>The civil engineer's cost codes.</b> Through September and October the civil model's UNIFORMAT II codes are all wrong: written c1020 instead of C1020. Revit reads them with exact capitals, so none count. The check names them as wrong, not empty, so the fix is one search and replace, not new work.</li>
+    <li><b>Final design 50 %, 5 November 2027.</b> Every firm is above the 50 % target, but the milestone still fails on model rules: Revit warnings in the MEP and architecture models, 38 identical MEP elements stacked on each other, 7 in-place families in the architecture model. Neither the MEP engineer nor the architect meets the plan's payment conditions at that date, and the dashboard says exactly which rule holds each one back.</li>
+    <li><b>December and January.</b> Copied doors give the architecture model duplicate marks; the rule catches it within a week and it is gone by Final design 90 %, which every firm passes.</li>
+    <li><b>Final design 100 %, 10 March 2028.</b> Structure at 100 %. Civil 1 value short, architecture 2, MEP 163. Small, but the plan's target is 100 %, so the dashboard lists exactly which elements to fix before the tender documents go out.</li>
+  </ul>
+  <h3>Construction and handover</h3>
+  <ul>
+    <li>The contractor takes over the design models, which the City owns or holds a licence to (draft clause B-3). The handover milestone asks more than the design did: serial numbers, installation dates, warranties and asset ids on the equipment the City's maintenance system will track. These can only be filled once equipment is installed.</li>
+    <li>The record model is checked before each progress payment at 25, 50 and 75 %, the same moments the CCAG already uses for staged surveys of underground networks (art. 5.1.6.3).</li>
+    <li>The electrical trade starts near 60 % because the handover milestone asks for device data the design never carried; it climbs steadily and meets each payment target. The mechanical trade keeps its values up but its model carries more than 250 Revit warnings for most of 2029, and the contractor's own model goes over the limit too at the 50 % and 75 % payments. Values alone would have passed both; the model rules are what fail.</li>
+    <li><b>Handover, 26 April 2030.</b> 99.8 % of 162,733 required values are filled. The contractor is 8 values short, the mechanical trade 99 and the electrical trade 200. Under the draft clauses, the holdback is released when those are filled, as the CCAG already does for red-marked plans.</li>
+  </ul>
+  <div class="links">
+    <a class="card" href="../compliance/?data=/montreal/data/montreal-design-series.json"><b>Open the design dashboard</b><span>Firm by firm, every check, every week.</span></a>
+    <a class="card" href="../compliance/model/?file=/montreal/data/montreal-design-elements.json"><b>Final design 100 %, element by element</b><span>Which model, category, type and element is missing what.</span></a>
+    <a class="card" href="../compliance/?data=/montreal/data/montreal-construction-series.json"><b>Open the construction dashboard</b><span>Payments, provisional acceptance and handover.</span></a>
+    <a class="card" href="../compliance/model/?file=/montreal/data/montreal-construction-elements.json"><b>Handover, element by element</b><span>The 307 values still missing, and where.</span></a>
+  </div>
+
+  <h2>From Revit to the dashboard</h2>
+  <ol class="steps">
+    <li>The City writes the plan in the BEP Builder and exports its requirement file: which value each element type must carry at each milestone, and the model rules.</li>
+    <li>Each firm exports its model with the OpenBepSync add-in, by hand, on save, on sync, or every Friday. The add-in writes one snapshot file per model: every element and the values the plan names. It decides nothing.</li>
+    <li>A script, or any checking platform that reads the same files, compares each snapshot with the requirement file and writes the series the dashboards read. Every value is real, wrong or empty by the plan's own rule.</li>
+  </ol>
+  <p>The formats and the add-in work are written down so they can be built and tested: <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/SNAPSHOT.md">snapshot format and counting rules</a>, <a href="https://github.com/SamuelAB/openbep/blob/main/revit-addin/docs/continuous-check.md">add-in specification</a>, and the <a href="https://github.com/SamuelAB/openbep/tree/main/montreal/tools">simulation</a> that produced everything above.</p>
+
+  <h2>What this taught us about OpenBEP</h2>
+  <ul>
+    <li>The Builder's own model table check did not read columns named with the plan's own shared parameter names (OB_...) for 284 of 368 named requirements. Fixed with this case study.</li>
+    <li>Several element types share a Revit category (pumps, boilers and fans are all Mechanical Equipment). The plan cannot tell them apart yet, so the simulation models only air handling units in that category, and civil pipes are checked as building pipes. The Builder already flags this; it needs a rule per element type.</li>
+    <li>Payment-linked checkpoints during construction are not fields in the Builder yet. Here they come from a small header file next to the plan.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="s1">Gouvernement du Québec, <span lang="fr">Feuille de route gouvernementale pour la mise en œuvre de la modélisation des données du bâtiment, actualisée au 31 mars 2025</span>, section on the Ville de Montréal, p. 23. <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2025.pdf">sqi.gouv.qc.ca</a></li>
+    <li id="s2">CDP Génie 2024, <span lang="fr">« Avancées BIM à la Ville de Montréal »</span>, 15 November 2024, recorded talk. <a href="https://www.youtube.com/watch?v=p-DBAypFqEs">youtube.com</a></li>
+    <li id="s3">Ville de Montréal, Commission permanente sur l'examen des contrats, report SMCE259551001, 16 June 2025. <a href="http://ville.montreal.qc.ca/pls/portal/docs/page/commissions_perm_v2_fr/media/documents/rapport_cec_smce259551001.pdf">ville.montreal.qc.ca</a></li>
+    <li id="s4">Ville de Montréal, <span lang="fr">Cahier des clauses administratives générales, Exécution de travaux</span>, April 2026 edition with amendments 1 to 5 (September 2026). <a href="https://ville.montreal.qc.ca/executiontravaux/sites/default/files/ccag-modif-0405-20260924.pdf">ville.montreal.qc.ca</a></li>
+    <li id="s5">Ville de Montréal, <span lang="fr">Budget 2026 et PDI 2026-2035</span>, detailed project sheets (buildings service IT programme). <a href="https://ville.montreal.qc.ca/pls/portal/docs/PAGE/COMMISSIONS_PERM_V2_FR/MEDIA/DOCUMENTS/PR%C9SENTATION_BUDGET2026_BUDGET_PDI_20260112.PDF">ville.montreal.qc.ca</a></li>
+    <li id="s6">Ministère des Affaires municipales et de l'Habitation, <span lang="fr">Muni-Express, guide explicatif de la Loi sur les contrats des organismes municipaux</span>, and <span lang="fr">Régime général concernant l'attribution des contrats municipaux</span>. <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/muni_express/GUI_muni_express_lcom.pdf">guide</a>, <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/plainte_gestion_contractuelle/gestion_contractuelle/TAB_RegimeGeneralAdjudication.pdf">table</a></li>
+    <li id="s7">Ville de Montréal, directive C-OG-APP-D-21-001, <span lang="fr">Évaluation du rendement des adjudicataires</span>, 16 March 2021. <a href="https://ville.montreal.qc.ca/pls/portal/docs/PAGE/LE_GREFFE_FR/MEDIA/DOCUMENTS/DIRECTIVE_20210316.PDF">ville.montreal.qc.ca</a></li>
+    <li id="s8">Ville de Montréal, contract management by-law 18-038. <a href="https://ville.montreal.qc.ca/cultureloisir/fichiers/2020/09/reglement-cm18-038-gestion-contractuelle.pdf">ville.montreal.qc.ca</a></li>
+    <li id="s9">Données Québec, Ville de Montréal datasets published in NAD83 / MTM zone 8 (EPSG:32188), for example the agglomeration limits. <a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-limites-administratives-agglomeration">donneesquebec.ca</a></li>
+    <li id="s10">Ville de Montréal, Bureau de l'inspecteur général. <a href="https://montreal.ca/unites/bureau-de-linspecteur-general">montreal.ca</a></li>
+  </ol>
+</main>
+<footer><div class="wrap">OpenBEP. Text CC BY 4.0, code Apache-2.0. Simulated data: no real model, firm or City project was measured.</div></footer>
+</body>
+</html>
