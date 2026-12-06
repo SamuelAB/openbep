@@ -1,0 +1,25 @@
+# OpenBEP parameters for the buildingSMART Data Dictionary (bSDD)
+
+The bSDD is buildingSMART's free service where organisations publish their data dictionaries so that software can find them. These two files hold the OpenBEP parameter list in the bSDD import format, ready to upload. **Nothing has been uploaded yet.**
+
+| File | What it is |
+|---|---|
+| `openbep-bsdd-en.json` | The dictionary in English (Canada): every `OB_` shared parameter as a bSDD property (name, definition, data type, unit, example, allowed values, and its Revit GUID in `Uid`), and every element type of the LOD specification as a class, with its IFC class and the parameters it can carry in the property set `OpenBEP`. |
+| `openbep-bsdd-fr.json` | The French (Canada) names and definitions, as a language-only file for the same dictionary and version. |
+| `build_bsdd.py` | Writes both files from the shared parameter file, the lock, `lod/spec.json` and the translation dictionary. Run it after any change to those; CI checks the files are up to date. |
+| `ref/bsdd_codes.json` | The unit codes and IFC 4.3 class codes bSDD accepts, read from its public API on 2026-12-06, so the script only writes codes bSDD knows. |
+
+## What is checked, and what is not
+
+The script checks what it can without bSDD: unique codes, allowed characters, data types, known unit codes, known IFC classes, and that every class only uses properties of the dictionary. The files have **not** been through bSDD's own import check, which only runs when a registered organisation uploads them.
+
+Known gaps: 8 parameters have a unit bSDD has no code for (the unit is written in the definition instead); 2 element types have no single IFC class and carry none; the organisation code `openbep` is a proposal until bSDD confirms it at registration.
+
+## To publish (a person does this; it cannot be undone once a version is activated)
+
+1. Register the organisation at [manage.bsdd.buildingsmart.org](https://manage.bsdd.buildingsmart.org/) and note the organisation code bSDD gives. If it is not `openbep`, change `ORG` in `build_bsdd.py` and run the script again.
+2. Upload `openbep-bsdd-en.json`, then `openbep-bsdd-fr.json`. A new version always arrives with the status Preview: it can be looked at and still be replaced or deleted.
+3. Check it in the bSDD search, fix what the import report says, and upload again if needed.
+4. Activate the version. From then on it is public and its content can no longer be changed; a correction is a new version.
+
+The format is described in buildingSMART's [bSDD JSON import model](https://github.com/buildingSMART/bSDD/blob/master/Documentation/bSDD%20JSON%20import%20model.md).

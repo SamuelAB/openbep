@@ -1,0 +1,35 @@
+# How the OpenBEP parameter list changes
+
+The list only works if a name means the same thing on every project, this year and in twenty years. These are the rules that keep it that way, and how to ask for a change. They follow the idea of ISO 23386 (requests are made, reviewed and published as versions) in the lightest form a small open project can run.
+
+## The rules
+
+1. **A published name is never changed.** Once a parameter is in the lock ([`OpenBEP_Parameters_Lock.csv`](OpenBEP_Parameters_Lock.csv)), its name, its GUID and its data type stay as they are.
+2. **A published parameter is never deleted.** One that is no longer wanted is retired: it stays in the lock, marked `retired`, with the parameter that replaces it if there is one. Its name and GUID are never used for anything else.
+3. **A correction is a new parameter.** If a name is wrong or a data type must change, a new parameter is added and the old one is retired. Models that hold the old one keep working.
+4. **Labels and descriptions can be improved** at any time, in any language, as long as the meaning stays the same.
+5. **An owner may ask for less, or add its own parameters,** but may not rename a shared one or give an old name a new meaning. Owner additions do not start with `OB_`.
+6. **A new parameter is added only when a BIM use needs it.** The request says which use, on which element types, from which level of development.
+
+A check runs on every change to the repository (`python3 shared-parameters/freeze.py --check`). It fails if a locked name, GUID or data type changed, if a locked parameter disappeared, or if a new parameter was added without being locked.
+
+## Asking for a change
+
+Open an issue at [github.com/SamuelAB/openbep/issues](https://github.com/SamuelAB/openbep/issues) and say:
+
+- what you need to record, on which element types;
+- which BIM use needs it, and from which level of development;
+- the data type, the unit, and an example of a valid value;
+- whether an IFC property or a parameter already in the list covers it (if so, that one is used instead).
+
+Each request gets one of three answers, with the reason: added, already covered (with the parameter to use), or declined.
+
+## Versions
+
+- A new list version is published when parameters are added or retired. The lock records the version each parameter first appeared in.
+- The list is at version 0.1, a draft. The lock already applies to it: nothing published so far will be renamed. Version 1.0 will be the first one owners are asked to rely on in contracts.
+- The same list is prepared for the buildingSMART Data Dictionary in [`bsdd/`](bsdd/), so other software can find it.
+
+## Who decides
+
+Today, the OpenBEP maintainers. This is a starting point, not the end state: a shared national list should be kept by a body that owners and firms recognize, such as buildingSMART Canada or a public agency. When one takes it on, these rules and the lock go with it.
