@@ -58,7 +58,10 @@ def parameters():
             if r['Required from LOD'] and (not p['lod'] or lod_key(r['Required from LOD']) < lod_key(p['lod'])):
                 p['lod'] = r['Required from LOD']
             if r['Element type'] and r['Required from LOD']:
-                p.setdefault('req', {})[r['Element type']] = r['Required from LOD']
+                # The manifest can list an element type more than once (one row per BIM use): keep the earliest LOD.
+                q = p.setdefault('req', {})
+                if r['Element type'] not in q or lod_key(r['Required from LOD']) < lod_key(q[r['Element type']]):
+                    q[r['Element type']] = r['Required from LOD']
     spec = json.loads((ROOT / 'lod' / 'spec.json').read_text(encoding='utf-8'))
     by_rn = {}
     def walk(o):
