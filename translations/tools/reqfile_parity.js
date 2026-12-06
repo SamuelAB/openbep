@@ -144,8 +144,11 @@ function evaluate(F, T, mid) {
   return { cats, walls, why, whenOff };
 }
 
+// compliance/tools/reqeval.js (per-element states for the snapshot comparer) is tested against this evaluator.
+module.exports = { readTable, norm, holds, evaluate };
+
 // ---- The run. ----
-(async () => {
+if (require.main === module) (async () => {
   const launch = process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {};
   const browser = await pw.chromium.launch({ headless: true, ...launch });
   const page = await (await browser.newContext({ acceptDownloads: true })).newPage();

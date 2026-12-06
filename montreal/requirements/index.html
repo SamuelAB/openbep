@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft BIM requirements for the City of Montréal</title>
+<meta name="description" content="What OpenBEP would publish if it were the City of Montréal: BIM methodology, information requirements, checks and contract clauses tied to the City's own rules.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css">
+<link rel="stylesheet" href="../montreal.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../app/bep-builder.html?lang=en">OpenBEP</a>
+    <nav class="top-links">
+      <a href="../">Montréal case study</a>
+      <a href="../../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json">The example plan</a>
+      <a href="../../compliance/?data=/montreal/data/montreal-design-series.json">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="draft"><b>Draft by OpenBEP, not a City document.</b> This is what we would publish if we were the City of Montréal, written from the City's public rules. It is not legal advice; the City's legal services would adapt every clause. OpenBEP's founder works at VIM, one of the platforms named below as a possible checker. Article numbers refer to the City's general administrative clauses for construction (CCAG, April 2026 edition),<sup><a href="#s1">1</a></sup> the municipal contracts act (LCOM)<sup><a href="#s2">2</a></sup> and the City's supplier evaluation directive.<sup><a href="#s3">3</a></sup></p>
+
+  <h1>Draft BIM requirements for the City of Montréal</h1>
+  <p class="lede">One short package, published once, used on every capital project: what the City wants from models, when, how it checks, and what happens when a firm does not deliver. Built on levers the City already uses, so nothing here needs a new kind of contract.</p>
+
+  <h2>1. Scope and rollout</h2>
+  <ul>
+    <li><b>2027:</b> every building project over 10 M$ (the City's own 2026 target is five such projects<sup><a href="#s4">4</a></sup>). Professional services agreements and construction contracts both carry these requirements, the latter through the special administrative clauses (CCAS).</li>
+    <li><b>2028:</b> building projects over 5 M$, and the first road and water projects, starting with the record of underground networks the City already surveys (CCAG 5.1.6).</li>
+    <li><b>2029:</b> all capital projects of the buildings service, with the City's maintenance management system (CMMS) receiving asset data directly from handover.</li>
+    <li><b>Tighter every year.</b> The City publishes a new edition each January; a project uses the edition in force on its tender date. Each edition raises the bar, so firms know years ahead what will be asked:
+      <div class="tbl"><table>
+        <thead><tr><th>Edition</th><th>What becomes mandatory</th></tr></thead>
+        <tbody>
+          <tr><td>2027</td><td>Each discipline delivers its own native model. Fire ratings, acoustic ratings, room numbers and UNIFORMAT codes in the model must match the sheets. Asset data at handover. BIM capacity is a condition to bid.</td></tr>
+          <tr><td>2028</td><td>Tags and schedules on the sheets for those values are read from the model, never typed by hand. Weekly exports on every project over 5 M$. Record model at each progress payment.</td></tr>
+          <tr><td>2029</td><td>For the uses the plan names (quantities, coordination, asset data), the model ranks equal to the drawings. Milestone targets rise to 100 % at every design milestone.</td></tr>
+          <tr><td>2030</td><td>The model ranks first for the named uses; drawings are views of it. A firm with an unsatisfactory BIM evaluation in the last two years can be refused (LCOM).</td></tr>
+        </tbody>
+      </table></div></li>
+    <li>Each project gets its own BIM execution plan (PGB) written by the City in a plan builder before the tender. The City's BIM team reviews the plan, not every model: model checks run by software every week.</li>
+  </ul>
+
+  <h2>2. Principles</h2>
+  <ol>
+    <li><b>Uses first.</b> The City names what the models are for on each project (cost estimates, coordination, code review, energy, asset handover...). Every requirement traces back to a use. No use, no requirement.</li>
+    <li><b>One plan, versioned at each milestone.</b> The plan is a contract document. Changes are dated and agreed.</li>
+    <li><b>The authoring model is the working model.</b> Native files are delivered at each milestone. Open formats (IFC) are delivered where a use needs them and for the City's archive.</li>
+    <li><b>The model and the drawings say the same thing.</b> The drawings still take precedence on site, but a value the plan names (a fire rating, an acoustic rating, a size) must be the same in the model and on the sheets. A model that contradicts the sheets is a deliverable that does not conform, not a detail. Each year the model's status rises for more uses (section 1).</li>
+    <li><b>Each firm models its own work.</b> Every discipline delivers its own native model in the City's format. No firm hands over CAD drawings for another firm to import and rebuild.</li>
+    <li><b>The scope priced is the scope delivered.</b> What each firm models is fixed in the plan before bidding and priced in its bid. It cannot be reduced after award without a written change and a lower price.</li>
+    <li><b>Checks are automatic and the same for everyone.</b> Each firm exports its model weekly; the result is compared with the plan's requirement file, value by value, and shown firm by firm.</li>
+    <li><b>The City owns or holds a licence to all project information,</b> and keeps it for the life of the asset.</li>
+    <li><b>Nothing here changes professional responsibility.</b> A model check measures whether the requested information is present and well formed, not whether the design is right.</li>
+  </ol>
+
+  <h2>3. Roles</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Role</th><th>Who</th><th>Main duties</th></tr></thead>
+    <tbody>
+      <tr><td>City project manager</td><td>City</td><td>Owns the plan; signs off milestones; issues notices.</td></tr>
+      <tr><td>City BIM representative</td><td>City BIM team or its BIM support mandate</td><td>Writes and maintains the plan; reads the dashboard weekly; accepts or refuses milestone deliveries.</td></tr>
+      <tr><td>City asset data lead</td><td>Buildings service</td><td>Sets the asset information the CMMS needs; accepts the handover data.</td></tr>
+      <tr><td>Lead BIM coordinator (design)</td><td>Architect or prime consultant</td><td>Federates the design models; runs coordination; makes sure each firm's export reaches the City.</td></tr>
+      <tr><td>Contractor's BIM coordinator</td><td>Contractor</td><td>Keeps the record model and the asset data up to date during construction; flows the requirements down to trades.</td></tr>
+      <tr><td>Land surveyor</td><td>Retained by the contractor</td><td>Surveys underground networks to the City's DTNI-12A guide (CCAG 5.1.6) and ties them to the model.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>4. Information the City asks for</h2>
+  <ul>
+    <li><b>Coordinates:</b> NAD83 / MTM zone 8 (EPSG:32188), tied to the City's geodetic control, with the height datum the City's surveyor confirms, so building models line up with the City's own geodata.<sup><a href="#s5">5</a></sup></li>
+    <li><b>Classification:</b> UNIFORMAT II on every element type (Assembly Code, with exact capitals), so estimates, the CMMS and the capital plan speak the same codes.</li>
+    <li><b>Level of development per milestone:</b> set element type by element type in the plan, with the parameters each level asks for. The plan's requirement file lists them so any checking tool can read them.</li>
+    <li><b>Asset data at handover</b> for the classes the CMMS tracks (mechanical, electrical, plumbing, fire protection, vertical transport, doors): asset id, manufacturer, model, serial number, installation date, warranty start and period, expected service life, room or space served, system served.</li>
+    <li><b>Rooms and spaces</b> numbered by one rule set in the plan and named, with their program area.</li>
+    <li><b>Model rules</b> on every model: no duplicate marks in a category, Revit warnings under the plan's limit, no identical elements in the same place, one set of levels and grids, elements on a level, named shared worksets, the named 3D export view, few in-place families, no imported CAD, real materials.</li>
+    <li><b>Interfaces</b> with networks the City does not own (underground conduits, transit, electricity utility, water service): shared coordinates, the surveyed networks placed in the site model, and a register of interfaces reviewed at each milestone.</li>
+  </ul>
+
+  <h2>5. How a project runs</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Phase</th><th>What happens</th><th>What is checked</th></tr></thead>
+    <tbody>
+      <tr><td>Before the tender</td><td>The City writes the plan, assesses its existing records, publishes the plan and its requirement file with the tender documents.</td><td>The plan has no blocking issue (roles named, hours covered, dates set).</td></tr>
+      <tr><td>Tender (professional services)</td><td>BIM is one evaluation criterion; bidders submit a short plan response and their named team.</td><td>See section 7.</td></tr>
+      <tr><td>Design</td><td>Each firm exports its model every Friday. Coordination every two weeks. Milestones at preliminary design 100 % and final design 50, 90 and 100 %.</td><td>Share of required values filled against the milestone target; model rules pass; each firm separately.</td></tr>
+      <tr><td>Tender (construction)</td><td>The models go out for information with the drawings. Bidders confirm their BIM coordinator and their capacity.</td><td>Qualification (section 7).</td></tr>
+      <tr><td>Construction</td><td>The contractor takes over the City's models and keeps them as the record model. An export before each monthly payment.</td><td>Record model up to date at the 25, 50 and 75 % progress payments; asset data as equipment is installed.</td></tr>
+      <tr><td>Handover</td><td>Record model, open-format copy and asset data within 30 days of provisional acceptance.</td><td>100 % of the handover values, every model rule; the CMMS import is tested.</td></tr>
+      <tr><td>First year of operation</td><td>The City checks the data against the building as used.</td><td>Corrections under warranty.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>6. Checks and dashboard</h2>
+  <ul>
+    <li><b>What is measured:</b> for every element and every value the plan requires at the milestone in force, whether it holds a real value, a wrong one (a placeholder like TBD, a value outside the allowed list) or nothing. Plus each model rule, pass or fail.</li>
+    <li><b>Who it is measured for:</b> each firm on its own model. The City sees who holds others back, how late or ahead each firm is, and what to ask for at the next meeting.</li>
+    <li><b>Milestone gate:</b> passed when compliance reaches the plan's target and every model rule passes, judged on the last export on or before the milestone date. A missed export is a gap, never a zero.</li>
+    <li><b>Same screen for every project:</b> the dashboard has no project-specific code; it reads the plan and the results. See the <a href="../">simulation</a> for what it shows on a full project.</li>
+  </ul>
+
+  <h2>7. Who can bid, and how bids are evaluated</h2>
+  <ul>
+    <li><b>No BIM, no contract.</b> On a project covered by these requirements, a bid that does not commit to the plan, or that excludes any part of the modelling scope, is not conforming and is rejected. For professional services, the bidder names its BIM coordinator and confirms that each of its disciplines delivers its own native model. For construction, only qualified firms are invited (below).</li>
+    <li><b>Professional services, two envelopes</b> (LCOM: at least 4 criteria, none over 30 points, price opened at 70 points or more<sup><a href="#s2">2</a></sup>). Add a criterion "BIM execution and information management", up to 15 points: response to the City's plan, named BIM coordinator and modellers with their availability, a past model reviewed against the City's model rules. Weighting stays the City's choice.</li>
+    <li><b>Construction at lowest price:</b> use the qualification of firms (LCOM art. 22 to 25)<sup><a href="#s2">2</a></sup> to qualify contractors on BIM capacity once, then invite only qualified firms. Criteria: a named BIM coordinator, a record model delivered on a past project, the ability to export to the City's format.</li>
+    <li><b>Performance evaluation:</b> add BIM criteria to the standard grids, which the directive allows to be personalised per contract:<sup><a href="#s3">3</a></sup> under technical conformity (record model and asset data meet the plan) and contract administration (exports on time, notices answered).</li>
+  </ul>
+
+  <h2>8. Contract clauses</h2>
+  <p>Each clause names the existing City rule it copies. Professional services clauses go in the agreement; construction clauses in the CCAS. The Quebec public owners' harmonised BIM contract wording (GTDOP, version 1.01, June 2026) covers several of the same points and should be the base text where it does.<sup><a href="#s6">6</a></sup></p>
+
+  <div class="clause">
+    <h3>B-1. Status of the plan and the models<span class="tag">CCAG 4.1.3</span></h3>
+    <p>The BIM execution plan is a contract document. It ranks immediately after the tender's own drawings and specifications, so it never overrides them. The models are delivered for the uses the plan names. Unless the plan raises a model's status for a named use, the signed drawings and specifications take precedence over the models in case of conflict.</p>
+    <p class="why">Why: the CCAG precedence list has no place for a plan or a model today.</p>
+  </div>
+  <div class="clause">
+    <h3>B-2. Weekly exports and milestone deliveries<span class="tag">new</span></h3>
+    <p>Each firm that authors a model exports it to the City's project space every Friday, in the format the plan names (a model snapshot written by the add-in the plan names, or an equivalent export). At each milestone it delivers the native model, the open-format copy the plan asks for, and its own check result against the plan's requirement file.</p>
+  </div>
+  <div class="clause">
+    <h3>B-3. Ownership and licence<span class="tag">CCAG 4.2.6</span></h3>
+    <p>The City's rights in plans and documents extend to models, model data and exports. Where a firm keeps its rights, it grants the City a perpetual, royalty-free licence to use, copy and modify them for the design, construction, operation, maintenance, renovation and demolition of the asset, and to give them to other firms working for the City for those purposes. The firm waives its moral rights for those uses.</p>
+  </div>
+  <div class="clause">
+    <h3>B-4. Record model at progress payments<span class="tag">like CCAG 5.1.6.3</span></h3>
+    <p>With the progress payment requests at 25, 50 and 75 % of the work, the contractor delivers the record model updated with the work in place and with the asset data of the equipment installed, meeting the target the plan sets for that payment.</p>
+    <p class="why">Why: the CCAG already asks for a field survey of underground networks at exactly these payments.</p>
+  </div>
+  <div class="clause">
+    <h3>B-5. Withholding while the record model is out of date<span class="tag">like CCAG 5.1.14.1</span></h3>
+    <p>If the record model export is not delivered with a monthly payment request, or if it does not meet the plan's target for that date, the City may withhold 0.5 % of that payment until a conforming export is delivered. If it is still missing at the next payment, the City keeps the amount as a penalty and sends a notice of penalty.</p>
+    <p class="why">Why: the same mechanism the City uses for a missing schedule update.</p>
+  </div>
+  <div class="clause">
+    <h3>B-6. Final record model and asset data<span class="tag">like CCAG 5.1.5</span></h3>
+    <p>Within 30 calendar days of total provisional acceptance, the contractor delivers the final record model, its open-format copy and the asset data, meeting 100 % of the handover requirements and every model rule. Until it does, the City does not pay the final payment or release the holdback.</p>
+    <p class="why">Why: the CCAG already blocks final payment until the red-marked plans arrive; the record model replaces them over time.</p>
+  </div>
+  <div class="clause">
+    <h3>B-7. Correction notices and performance evaluation<span class="tag">CCAG 4.4.4, directive</span></h3>
+    <p>A deficiency shown on the City's dashboard that stays open past the date in a warning is a non-conformity. The City may issue a written correction notice (avis de redressement), which counts in the firm's performance evaluation. The firm answers with a recovery plan and a date.</p>
+  </div>
+  <div class="clause">
+    <h3>B-8. Professional services milestones<span class="tag">agreement; evaluation under LCOM art. 96 to 98</span></h3>
+    <p>A design milestone is accepted when the firm's own models meet the plan's target and model rules on the milestone date. If not, the firm submits a recovery plan within 10 working days, and the fee payment tied to that milestone is held until the gap is closed. Repeated misses are recorded in the performance evaluation.</p>
+  </div>
+  <div class="clause">
+    <h3>B-9. Security and personal information<span class="tag">new</span></h3>
+    <p>Models of City buildings are confidential project information. They are stored only in the City's project space or in services the City approves, hosted in Canada. Model exports carry no personal information about the people who made them. Security-sensitive parts (access control, cameras, critical equipment) are kept in a restricted model or workset that only named people can open.</p>
+  </div>
+  <div class="clause">
+    <h3>B-10. No implied warranty, responsibilities unchanged<span class="tag">GTDOP</span></h3>
+    <p>Model data delivered for information carries no warranty beyond the uses the plan names. Delivering models does not change any party's professional or contractual responsibility.</p>
+  </div>
+  <div class="clause">
+    <h3>B-11. Flow-down<span class="tag">new</span></h3>
+    <p>The contractor includes these requirements in its subcontracts for any trade that models or supplies asset data, and remains responsible for their delivery.</p>
+  </div>
+
+  <div class="clause">
+    <h3>B-12. The model and the sheets agree<span class="tag">new</span></h3>
+    <p>For every value the plan names, the model and the issued drawings, schedules and specifications show the same value. The firm checks this before each milestone and states it in its delivery. A disagreement found by the City is a non-conformity of the delivery: the firm corrects the model and, if needed, the sheets, at its own cost, within the date in the notice. A value of 0 or "none" for a rating the plan names (for example no fire rating) counts only where the code analysis on the sheets says so.</p>
+    <p class="why">Why: today a model can show no fire rating on a wall that the sheet calls a 2-hour separation, and nothing in the contract makes that a fault. The data in the model is then useless to everyone who relies on it after the firm.</p>
+  </div>
+  <div class="clause">
+    <h3>B-13. Each discipline delivers its own native model<span class="tag">new</span></h3>
+    <p>Each firm, and each discipline within it, models its own scope in the authoring software and version the plan names, and delivers that native model to the City's project space. Site, civil, landscape and every engineering discipline included. Delivering CAD drawings or PDFs for another firm to model does not meet this clause; if another firm has to model work that belongs to a firm, the City may deduct the cost from that firm's fees.</p>
+    <p class="why">Why: a site plan delivered as CAD makes the architect import and rebuild it, adds errors, and moves the work and the blame to the wrong firm.</p>
+  </div>
+  <div class="clause">
+    <h3>B-14. Modelling scope fixed at the bid<span class="tag">new; evaluation under LCOM art. 96 to 98</span></h3>
+    <p>The plan published with the tender sets what each firm models: the whole extent of the project, including existing elements that remain, to the level each milestone names. The bid price covers that scope. After award, the scope can be reduced only by a written change accepted by the City, with a matching reduction of the fee or price. Delivering less than the scope without such a change is a failure to perform the contract: the City may hold the related payment, issue a correction notice, record it in the performance evaluation, and use its other contractual and legal remedies.</p>
+    <p class="why">Why: a firm that bids the full scope and then models only what is modified or demolished delivers a fraction of what it was paid for and pushes the rest onto others. That is a contract question, not a BIM question.</p>
+  </div>
+
+  <h2>9. What the City needs to run this</h2>
+  <ul>
+    <li>A plan builder that writes the plan and its requirement file (OpenBEP's is free and open; any tool producing the same files works).</li>
+    <li>A project space with a folder per firm for weekly exports (the City's own Microsoft 365 environment is enough).</li>
+    <li>A checker that reads the exports and the requirement file and writes the dashboard data: a script, or a platform such as VIM Server.</li>
+    <li>Two hours a week of the BIM representative's time per project to read the dashboard and prepare the meeting, instead of manual model reviews.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="s1">Ville de Montréal, <span lang="fr">Cahier des clauses administratives générales, Exécution de travaux</span>, April 2026 edition with amendments 1 to 5. <a href="https://ville.montreal.qc.ca/executiontravaux/sites/default/files/ccag-modif-0405-20260924.pdf">ville.montreal.qc.ca</a></li>
+    <li id="s2">Ministère des Affaires municipales et de l'Habitation, <span lang="fr">Muni-Express, guide explicatif de la Loi sur les contrats des organismes municipaux</span>. <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/muni_express/GUI_muni_express_lcom.pdf">quebec.ca</a></li>
+    <li id="s3">Ville de Montréal, directive C-OG-APP-D-21-001, <span lang="fr">Évaluation du rendement des adjudicataires</span>, 2021. <a href="https://ville.montreal.qc.ca/pls/portal/docs/PAGE/LE_GREFFE_FR/MEDIA/DOCUMENTS/DIRECTIVE_20210316.PDF">ville.montreal.qc.ca</a></li>
+    <li id="s4">Gouvernement du Québec, <span lang="fr">Feuille de route gouvernementale BIM, actualisée au 31 mars 2025</span>, p. 23. <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2025.pdf">sqi.gouv.qc.ca</a></li>
+    <li id="s5">Données Québec, Ville de Montréal datasets in NAD83 / MTM zone 8 (EPSG:32188). <a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-limites-administratives-agglomeration">donneesquebec.ca</a></li>
+    <li id="s6">CO-BÂTIR (Quebec public owners), publications on policies, contracts and regulation, including the harmonised BIM contract wording and the BIM requirements template. <a href="https://www.sqi.gouv.qc.ca/co-batir/publications/politiques-contrats-et-reglementation">sqi.gouv.qc.ca</a></li>
+  </ol>
+</main>
+<footer><div class="wrap">OpenBEP. Text CC BY 4.0. A draft for discussion, not a City of Montréal document.</div></footer>
+</body>
+</html>
