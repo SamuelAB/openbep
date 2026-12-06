@@ -1,0 +1,12648 @@
+{
+ "format": "openbep-compliance-series",
+ "formatVersion": "0.6",
+ "example": true,
+ "note": "SIMULATED. A made-up aquatic centre with the City of Montréal as owner. Invented Revit models, made by montreal/tools/simulate.js and checked by compliance/tools/snapshots_to_series.js against the plan's requirement file. No real model, firm or City project was measured.",
+ "plan": {
+  "name": "Simulation: Montréal borough aquatic centre, construction and handover",
+  "owner": "City of Montréal, buildings service (simulated owner)",
+  "delivery": "Design-bid-build (CCAG April 2026 with BIM special clauses)",
+  "goals": [
+   {
+    "id": "cost",
+    "name": "Control cost and budget",
+    "uses": [
+     "Quantities and cost estimate by UNIFORMAT II",
+     "Phasing (new and existing)"
+    ]
+   },
+   {
+    "id": "change",
+    "name": "Reduce change orders",
+    "uses": [
+     "3D coordination",
+     "Design review in 3D",
+     "Code and barrier-free review",
+     "Drawings from the model"
+    ]
+   },
+   {
+    "id": "handover",
+    "name": "Better handover to the City's maintenance system",
+    "uses": [
+     "Asset data for the CMMS",
+     "Rooms and spaces",
+     "Commissioning",
+     "Record model"
+    ]
+   },
+   {
+    "id": "carbon",
+    "name": "Energy and carbon targets",
+    "uses": [
+     "Energy model",
+     "Embodied carbon (materials)"
+    ]
+   },
+   {
+    "id": "transparency",
+    "name": "Transparency to the public",
+    "uses": [
+     "Milestone exports for public reporting"
+    ]
+   },
+   {
+    "id": "capability",
+    "name": "Build the City's own BIM capability",
+    "uses": [
+     "Tracked with the project scorecard and the readiness test, not in the model"
+    ]
+   }
+  ],
+  "milestones": [
+   {
+    "id": "pay25",
+    "name": "Progress payment at 25 %: record model updated",
+    "date": "2029-01-26",
+    "targetPercent": 60
+   },
+   {
+    "id": "pay50",
+    "name": "Progress payment at 50 %: record model updated",
+    "date": "2029-06-29",
+    "targetPercent": 75
+   },
+   {
+    "id": "pay75",
+    "name": "Progress payment at 75 %: record model updated",
+    "date": "2029-11-30",
+    "targetPercent": 90
+   },
+   {
+    "id": "subst",
+    "name": "Provisional acceptance (substantial completion)",
+    "date": "2030-03-29",
+    "targetPercent": 98
+   },
+   {
+    "id": "handover",
+    "name": "Asset information handover",
+    "date": "2030-04-26",
+    "targetPercent": 100
+   }
+  ],
+  "holidays": [
+   {
+    "name": "Quebec construction holiday",
+    "from": "2028-07-16",
+    "to": "2028-07-29"
+   },
+   {
+    "name": "Christmas and New Year shutdown",
+    "from": "2028-12-23",
+    "to": "2029-01-03"
+   },
+   {
+    "name": "Quebec construction holiday (expected dates)",
+    "from": "2029-07-15",
+    "to": "2029-07-28"
+   },
+   {
+    "name": "Christmas and New Year shutdown",
+    "from": "2029-12-22",
+    "to": "2030-01-03"
+   }
+  ],
+  "roles": [
+   {
+    "code": "CON",
+    "role": "General contractor (architecture, structure, site)",
+    "firm": "General contractor (simulated, named at award)",
+    "document": "MTL-AQC-CON.rvt",
+    "from": null
+   },
+   {
+    "code": "MECH",
+    "role": "Mechanical and plumbing subcontractor",
+    "firm": "Mechanical subcontractor (simulated)",
+    "document": "MTL-AQC-MECH-SUB.rvt",
+    "from": null
+   },
+   {
+    "code": "ELEC",
+    "role": "Electrical subcontractor",
+    "firm": "Electrical subcontractor (simulated)",
+    "document": "MTL-AQC-ELEC-SUB.rvt",
+    "from": "2028-09-01"
+   }
+  ],
+  "escalation": [
+   "Warning from the City's representative at the site meeting, recorded in the minutes",
+   "Written correction notice (avis de redressement, CCAG 4.4.4), counted in the performance evaluation",
+   "BIM share of the monthly payment withheld until the record model is up to date (proposed special clause, modelled on CCAG 5.1.14.1)"
+  ]
+ },
+ "model": {
+  "server": "VIM Server or any checker (simulated)",
+  "project": "Montréal aquatic centre (simulation)",
+  "source": "MTL-AQC-RECORD.vim",
+  "schedule": "The contractor and its trades export their models with the OpenBepSync add-in every second Friday, before each monthly payment request.",
+  "cadenceDays": 14
+ },
+ "valueChecks": [
+  {
+   "id": "uniformat",
+   "goal": "cost",
+   "label": "UNIFORMAT II code (Assembly Code)",
+   "icon": "code",
+   "help": "The cost code ties every element to the City's estimate and to its asset classes. Revit reads it with exact capitals: c1020 is not C1020."
+  },
+  {
+   "id": "quantities",
+   "goal": "cost",
+   "label": "Sizes and quantities (areas, lengths, volumes)",
+   "icon": "value",
+   "help": "The numbers the construction economist measures from the model at each milestone estimate."
+  },
+  {
+   "id": "phase",
+   "goal": "cost",
+   "label": "Phase (new, existing, demolished)",
+   "icon": "value",
+   "help": "Tells new work from existing work, so quantities and drawings count the right things."
+  },
+  {
+   "id": "identity",
+   "goal": "change",
+   "label": "Type names, marks and descriptions",
+   "icon": "name",
+   "help": "Each element needs a name and a mark so drawings, schedules and site questions point to the same thing."
+  },
+  {
+   "id": "fire",
+   "goal": "change",
+   "label": "Fire ratings, fire separations and life safety",
+   "icon": "fire",
+   "usedBy": [
+    "MECH",
+    "ELEC"
+   ],
+   "help": "Fire ratings on walls, doors and dampers let the other trades place penetrations and dampers right the first time."
+  },
+  {
+   "id": "code",
+   "goal": "change",
+   "label": "Code and barrier-free data",
+   "icon": "value",
+   "help": "Clear widths, slopes, heights and barrier-free features, checked against the building code before the drawings are issued."
+  },
+  {
+   "id": "coordination",
+   "goal": "change",
+   "label": "Coordination data (sizes, mountings, systems)",
+   "icon": "clash",
+   "usedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "help": "Sizes and mountings the trades need to coordinate in 3D before construction."
+  },
+  {
+   "id": "design",
+   "goal": "change",
+   "label": "Design review data (finishes, appearance, lighting)",
+   "icon": "value",
+   "help": "What the City reviews at each milestone: finishes, colours and lighting."
+  },
+  {
+   "id": "energy",
+   "goal": "carbon",
+   "label": "Energy data (U-values, capacities, efficiencies)",
+   "icon": "value",
+   "help": "The energy model reads these values; without them the building's energy and carbon cannot be checked against the target."
+  },
+  {
+   "id": "asset",
+   "goal": "handover",
+   "label": "Asset data for the City's maintenance system (CMMS)",
+   "icon": "asset",
+   "usedBy": [
+    "CON"
+   ],
+   "help": "Manufacturer, model, serial number, warranty and the system served: what the City needs to maintain the equipment from day one."
+  },
+  {
+   "id": "rooms",
+   "goal": "handover",
+   "label": "Rooms and zones numbered and named",
+   "icon": "room",
+   "help": "Rooms need a number and a name so equipment, finishes and work orders can be tied to a place."
+  },
+  {
+   "id": "ifc",
+   "goal": "handover",
+   "label": "IFC class (for the open exchange)",
+   "icon": "code",
+   "help": "The open-format class each element exports to, so the City can read its data without the authors' software."
+  }
+ ],
+ "rules": [
+  {
+   "id": "unique-value",
+   "goal": "handover",
+   "label": "No duplicate Mark in a category",
+   "limit": 0,
+   "unit": "",
+   "limitText": "limit 0",
+   "direction": "lowerIsBetter",
+   "icon": "duplicate",
+   "help": "Two doors or two pumps with the same Mark cannot be told apart on site or in the maintenance system."
+  },
+  {
+   "id": "warnings-max",
+   "goal": "change",
+   "label": "Revit warnings in any one model",
+   "limit": 250,
+   "unit": "",
+   "limitText": "at most 250",
+   "direction": "lowerIsBetter",
+   "icon": "warning",
+   "help": "Warnings point to modelling errors that make quantities and coordination unreliable."
+  },
+  {
+   "id": "no-identical-instances",
+   "goal": "change",
+   "label": "Identical elements in the same place",
+   "limit": 0,
+   "unit": "",
+   "limitText": "limit 0",
+   "direction": "lowerIsBetter",
+   "icon": "duplicate",
+   "help": "A copy on top of another element is counted twice in quantities and in the asset list."
+  },
+  {
+   "id": "one-grid-set",
+   "goal": "change",
+   "label": "Duplicate grids",
+   "limit": 0,
+   "unit": "",
+   "limitText": "limit 0",
+   "direction": "lowerIsBetter",
+   "icon": "level",
+   "help": "Two grids for the same line put elements of two firms in different places."
+  },
+  {
+   "id": "one-level-set",
+   "goal": "cost",
+   "label": "Duplicate levels",
+   "limit": 0,
+   "unit": "",
+   "limitText": "limit 0",
+   "direction": "lowerIsBetter",
+   "icon": "level",
+   "help": "Two levels at the same height make elements land on the wrong floor in quantities."
+  },
+  {
+   "id": "elements-on-level",
+   "goal": "cost",
+   "label": "Elements on a level",
+   "limit": 95,
+   "unit": "%",
+   "limitText": "at least 95 %",
+   "direction": "higherIsBetter",
+   "icon": "level",
+   "help": "An element not tied to a level cannot be counted by floor."
+  },
+  {
+   "id": "worksets-named",
+   "goal": "change",
+   "label": "Worksets named in the plan missing",
+   "limit": 0,
+   "unit": "",
+   "limitText": "limit 0",
+   "direction": "lowerIsBetter",
+   "icon": "workset",
+   "help": "Every model needs the shared worksets so links and grids load the same way for everyone."
+  },
+  {
+   "id": "export-view-present",
+   "goal": "transparency",
+   "label": "Models without the OB-EXPORT-3D view",
+   "limit": 0,
+   "unit": "",
+   "limitText": "limit 0",
+   "direction": "lowerIsBetter",
+   "icon": "name",
+   "help": "The named 3D view is what the City exports at each milestone, for its own records and for public reporting."
+  },
+  {
+   "id": "no-in-place-families",
+   "goal": "cost",
+   "label": "In-place families in any one model",
+   "limit": 5,
+   "unit": "",
+   "limitText": "at most 5",
+   "direction": "lowerIsBetter",
+   "icon": "warning",
+   "help": "In-place elements carry no type data and cannot be scheduled or counted properly."
+  },
+  {
+   "id": "no-imported-cad",
+   "goal": "change",
+   "label": "Imported CAD files",
+   "limit": 0,
+   "unit": "",
+   "limitText": "limit 0",
+   "direction": "lowerIsBetter",
+   "icon": "warning",
+   "help": "Imported CAD files slow the model and hide lines that nobody can check; link them instead."
+  },
+  {
+   "id": "real-material",
+   "goal": "carbon",
+   "label": "Elements with a real material",
+   "limit": 95,
+   "unit": "%",
+   "limitText": "at least 95 %, from Final design 50%",
+   "direction": "higherIsBetter",
+   "icon": "material",
+   "help": "Embodied carbon and quantities need a real material on each element, not Default or By Category."
+  }
+ ],
+ "versions": [
+  {
+   "order": 1,
+   "label": "Version 1",
+   "tag": "v1",
+   "created": "2028-07-07T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH"
+   ],
+   "state": "checked",
+   "elementCount": 8737,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52040,
+     "wrong": 4,
+     "uploaded": true,
+     "elementsAdded": 3863,
+     "valuesFixed": 0,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67296,
+     "wrong": 61,
+     "uploaded": true,
+     "elementsAdded": 4874,
+     "valuesFixed": 0,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10190
+     ],
+     "MECH": [
+      12290,
+      12276
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4256
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3896
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2007
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      548
+     ],
+     "MECH": [
+      2339,
+      2334
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4657
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2192
+     ],
+     "MECH": [
+      24960,
+      17010
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 163,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 2,
+   "label": "Version 2",
+   "tag": "v2",
+   "created": "2028-08-04T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH"
+   ],
+   "state": "checked",
+   "elementCount": 8737,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52080,
+     "wrong": 32,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 40,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67319,
+     "wrong": 69,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 32,
+     "valuesBroken": 9,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12280
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      549
+     ],
+     "MECH": [
+      2339,
+      2331
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2230
+     ],
+     "MECH": [
+      24960,
+      17024
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 178,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 3,
+   "label": "Version 3",
+   "tag": "v3",
+   "created": "2028-08-18T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH"
+   ],
+   "state": "checked",
+   "elementCount": 8737,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52119,
+     "wrong": 11,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 39,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67332,
+     "wrong": 73,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 18,
+     "valuesBroken": 5,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12282
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      550
+     ],
+     "MECH": [
+      2339,
+      2332
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4659
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2268
+     ],
+     "MECH": [
+      24960,
+      17035
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 186,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 4,
+   "label": "Version 4",
+   "tag": "v4",
+   "created": "2028-09-01T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52167,
+     "wrong": 18,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 48,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67349,
+     "wrong": 89,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 21,
+     "valuesBroken": 4,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 19865,
+     "wrong": 95,
+     "uploaded": true,
+     "elementsAdded": 2196,
+     "valuesFixed": 0,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1156
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12281
+     ],
+     "ELEC": [
+      3680,
+      3039
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3584
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      640
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      594
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      551
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      640
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2560
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4658
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2315
+     ],
+     "MECH": [
+      24960,
+      17052
+     ],
+     "ELEC": [
+      6556,
+      3147
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 194,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 1,
+     "pass": false,
+     "byRole": {
+      "ELEC": 1
+     }
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 5,
+   "label": "Version 5",
+   "tag": "v5",
+   "created": "2028-09-15T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52190,
+     "wrong": 20,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 23,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67374,
+     "wrong": 92,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 29,
+     "valuesBroken": 4,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 19882,
+     "wrong": 154,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 17,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1156
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12280
+     ],
+     "ELEC": [
+      3680,
+      3039
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3584
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      644
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      599
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      552
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      640
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2560
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4657
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2337
+     ],
+     "MECH": [
+      24960,
+      17079
+     ],
+     "ELEC": [
+      6556,
+      3155
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 201,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 1,
+     "pass": false,
+     "byRole": {
+      "ELEC": 1
+     }
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 6,
+   "label": "Version 6",
+   "tag": "v6",
+   "created": "2028-09-29T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52240,
+     "wrong": 36,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 50,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67472,
+     "wrong": 88,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 99,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 20083,
+     "wrong": 107,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 201,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1156
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3039
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3634
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      654
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      611
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      552
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2560
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4658
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2387
+     ],
+     "MECH": [
+      24960,
+      17173
+     ],
+     "ELEC": [
+      6556,
+      3192
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 209,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 1,
+     "pass": false,
+     "byRole": {
+      "ELEC": 1
+     }
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 7,
+   "label": "Version 7",
+   "tag": "v7",
+   "created": "2028-10-13T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52283,
+     "wrong": 40,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 43,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67511,
+     "wrong": 81,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 40,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 20359,
+     "wrong": 109,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 276,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1156
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3039
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3637
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3896
+     ],
+     "ELEC": [
+      1800,
+      667
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      621
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      552
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2770
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2430
+     ],
+     "MECH": [
+      24960,
+      17211
+     ],
+     "ELEC": [
+      6556,
+      3232
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 217,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 1,
+     "pass": false,
+     "byRole": {
+      "ELEC": 1
+     }
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 8,
+   "label": "Version 8",
+   "tag": "v8",
+   "created": "2028-10-27T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52283,
+     "wrong": 40,
+     "uploaded": false,
+     "elementsAdded": 0,
+     "valuesFixed": 0,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67511,
+     "wrong": 81,
+     "uploaded": false,
+     "elementsAdded": 0,
+     "valuesFixed": 0,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 20562,
+     "wrong": 110,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 203,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1156
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3039
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3643
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3896
+     ],
+     "ELEC": [
+      1800,
+      681
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      724
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      552
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2770
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2430
+     ],
+     "MECH": [
+      24960,
+      17211
+     ],
+     "ELEC": [
+      6556,
+      3312
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 217,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 9,
+   "label": "Version 9",
+   "tag": "v9",
+   "created": "2028-11-10T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52379,
+     "wrong": 15,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 96,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67559,
+     "wrong": 111,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 48,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 20636,
+     "wrong": 107,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 74,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1156
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3039
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3648
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      701
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      734
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      554
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2770
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2524
+     ],
+     "MECH": [
+      24960,
+      17258
+     ],
+     "ELEC": [
+      6556,
+      3351
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 232,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 10,
+   "label": "Version 10",
+   "tag": "v10",
+   "created": "2028-11-24T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52427,
+     "wrong": 16,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 48,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67597,
+     "wrong": 228,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 39,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 20876,
+     "wrong": 112,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 241,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1248
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12282
+     ],
+     "ELEC": [
+      3680,
+      3039
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3653
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      760
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      743
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      554
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2770
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2572
+     ],
+     "MECH": [
+      24960,
+      17297
+     ],
+     "ELEC": [
+      6556,
+      3426
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 239,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 11,
+   "label": "Version 11",
+   "tag": "v11",
+   "created": "2028-12-08T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52489,
+     "wrong": 20,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 62,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67692,
+     "wrong": 266,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 95,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 21082,
+     "wrong": 112,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 206,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1248
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3039
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3660
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      817
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      760
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      555
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2862
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2633
+     ],
+     "MECH": [
+      24960,
+      17391
+     ],
+     "ELEC": [
+      6556,
+      3459
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 247,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 12,
+   "label": "Version 12",
+   "tag": "v12",
+   "created": "2028-12-22T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52529,
+     "wrong": 20,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 40,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 67812,
+     "wrong": 290,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 120,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 21332,
+     "wrong": 112,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 250,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1248
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3130
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3665
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      825
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      777
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      555
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2953
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2673
+     ],
+     "MECH": [
+      24960,
+      17511
+     ],
+     "ELEC": [
+      6556,
+      3497
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 255,
+     "pass": false,
+     "byRole": {
+      "MECH": 255
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 13,
+   "label": "Version 13",
+   "tag": "v13",
+   "created": "2029-01-05T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52585,
+     "wrong": 16,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 56,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 68105,
+     "wrong": 349,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 294,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 21437,
+     "wrong": 199,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 105,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1248
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3130
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3669
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      835
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      796
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      555
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      2953
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2729
+     ],
+     "MECH": [
+      24960,
+      17804
+     ],
+     "ELEC": [
+      6556,
+      3569
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 262,
+     "pass": false,
+     "byRole": {
+      "MECH": 262
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 14,
+   "label": "Version 14",
+   "tag": "v14",
+   "created": "2029-01-19T16:00:00-05:00",
+   "milestone": "pay25",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52608,
+     "wrong": 22,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 23,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 68288,
+     "wrong": 410,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 183,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 21799,
+     "wrong": 114,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 364,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1248
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3130
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3743
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      889
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      811
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      556
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3045
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2751
+     ],
+     "MECH": [
+      24960,
+      17987
+     ],
+     "ELEC": [
+      6556,
+      3696
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 270,
+     "pass": false,
+     "byRole": {
+      "MECH": 270
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 15,
+   "label": "Version 15",
+   "tag": "v15",
+   "created": "2029-02-02T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52638,
+     "wrong": 13,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 30,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 68454,
+     "wrong": 713,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 167,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 21960,
+     "wrong": 109,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 162,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1248
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3130
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3749
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      902
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      823
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      557
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3136
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2780
+     ],
+     "MECH": [
+      24960,
+      18153
+     ],
+     "ELEC": [
+      6556,
+      3735
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 277,
+     "pass": false,
+     "byRole": {
+      "MECH": 277
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 16,
+   "label": "Version 16",
+   "tag": "v16",
+   "created": "2029-02-16T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52681,
+     "wrong": 11,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 43,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 68667,
+     "wrong": 755,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 213,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 22021,
+     "wrong": 117,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 61,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1248
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3130
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3754
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      920
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      833
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      558
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3136
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2822
+     ],
+     "MECH": [
+      24960,
+      18366
+     ],
+     "ELEC": [
+      6556,
+      3763
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 284,
+     "pass": false,
+     "byRole": {
+      "MECH": 284
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 17,
+   "label": "Version 17",
+   "tag": "v17",
+   "created": "2029-03-02T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52711,
+     "wrong": 18,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 30,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 68667,
+     "wrong": 755,
+     "uploaded": false,
+     "elementsAdded": 0,
+     "valuesFixed": 0,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 22008,
+     "wrong": 294,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 79,
+     "valuesBroken": 92,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1156
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3130
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3760
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      938
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      851
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      560
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3136
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2850
+     ],
+     "MECH": [
+      24960,
+      18366
+     ],
+     "ELEC": [
+      6556,
+      3800
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 284,
+     "pass": false,
+     "byRole": {
+      "MECH": 284
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 18,
+   "label": "Version 18",
+   "tag": "v18",
+   "created": "2029-03-16T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52742,
+     "wrong": 25,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 31,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 69433,
+     "wrong": 550,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 767,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 22282,
+     "wrong": 217,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 368,
+     "valuesBroken": 94,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1248
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3130
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3859
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      959
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      865
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      561
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3044
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2880
+     ],
+     "MECH": [
+      24960,
+      19132
+     ],
+     "ELEC": [
+      6556,
+      3940
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 299,
+     "pass": false,
+     "byRole": {
+      "MECH": 299
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 19,
+   "label": "Version 19",
+   "tag": "v19",
+   "created": "2029-03-30T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52769,
+     "wrong": 21,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 27,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 69712,
+     "wrong": 394,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 281,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 22672,
+     "wrong": 298,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 390,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1291
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3130
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3898
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      986
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      885
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      562
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3228
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2906
+     ],
+     "MECH": [
+      24960,
+      19411
+     ],
+     "ELEC": [
+      6556,
+      4017
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 307,
+     "pass": false,
+     "byRole": {
+      "MECH": 307
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 20,
+   "label": "Version 20",
+   "tag": "v20",
+   "created": "2029-04-13T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52838,
+     "wrong": 23,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 69,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 69843,
+     "wrong": 384,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 132,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 23294,
+     "wrong": 262,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 624,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1426
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3222
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3941
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1018
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      996
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      563
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3319
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      2974
+     ],
+     "MECH": [
+      24960,
+      19542
+     ],
+     "ELEC": [
+      6556,
+      4135
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 314,
+     "pass": false,
+     "byRole": {
+      "MECH": 314
+     }
+    },
+    "no-identical-instances": {
+     "value": 1,
+     "pass": false,
+     "byRole": {
+      "MECH": 1
+     }
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 21,
+   "label": "Version 21",
+   "tag": "v21",
+   "created": "2029-04-27T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52880,
+     "wrong": 24,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 42,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 69964,
+     "wrong": 463,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 121,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 23773,
+     "wrong": 222,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 479,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1560
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3222
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      3956
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1047
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1103
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      564
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3410
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3015
+     ],
+     "MECH": [
+      24960,
+      19663
+     ],
+     "ELEC": [
+      6556,
+      4238
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 321,
+     "pass": false,
+     "byRole": {
+      "CON": 251,
+      "MECH": 321
+     }
+    },
+    "no-identical-instances": {
+     "value": 12,
+     "pass": false,
+     "byRole": {
+      "MECH": 12
+     }
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 22,
+   "label": "Version 22",
+   "tag": "v22",
+   "created": "2029-05-11T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 52961,
+     "wrong": 29,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 81,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 70304,
+     "wrong": 318,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 342,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 24170,
+     "wrong": 161,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 398,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1560
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3222
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4091
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1068
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1131
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      565
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3501
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3095
+     ],
+     "MECH": [
+      24960,
+      20003
+     ],
+     "ELEC": [
+      6556,
+      4360
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 329,
+     "pass": false,
+     "byRole": {
+      "CON": 257,
+      "MECH": 329
+     }
+    },
+    "no-identical-instances": {
+     "value": 22,
+     "pass": false,
+     "byRole": {
+      "MECH": 22
+     }
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 23,
+   "label": "Version 23",
+   "tag": "v23",
+   "created": "2029-05-25T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53013,
+     "wrong": 28,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 52,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 70554,
+     "wrong": 297,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 252,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 24546,
+     "wrong": 175,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 377,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1560
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3222
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4163
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1094
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1161
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      566
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3684
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3146
+     ],
+     "MECH": [
+      24960,
+      20253
+     ],
+     "ELEC": [
+      6556,
+      4425
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 336,
+     "pass": false,
+     "byRole": {
+      "CON": 262,
+      "MECH": 336
+     }
+    },
+    "no-identical-instances": {
+     "value": 15,
+     "pass": false,
+     "byRole": {
+      "MECH": 15
+     }
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 3,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 24,
+   "label": "Version 24",
+   "tag": "v24",
+   "created": "2029-06-08T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53061,
+     "wrong": 29,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 48,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 70683,
+     "wrong": 361,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 130,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 25177,
+     "wrong": 180,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 633,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1560
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3314
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4351
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1165
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1274
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      566
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3776
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3194
+     ],
+     "MECH": [
+      24960,
+      20382
+     ],
+     "ELEC": [
+      6556,
+      4500
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 337,
+     "pass": false,
+     "byRole": {
+      "CON": 267,
+      "MECH": 337
+     }
+    },
+    "no-identical-instances": {
+     "value": 9,
+     "pass": false,
+     "byRole": {
+      "MECH": 9
+     }
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 25,
+   "label": "Version 25",
+   "tag": "v25",
+   "created": "2029-06-22T16:00:00-05:00",
+   "milestone": "pay50",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53099,
+     "wrong": 23,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 38,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 70859,
+     "wrong": 475,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 178,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 25465,
+     "wrong": 275,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 289,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1651
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3314
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4362
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1191
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1291
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      566
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3804
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3232
+     ],
+     "MECH": [
+      24960,
+      20558
+     ],
+     "ELEC": [
+      6556,
+      4615
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 331,
+     "pass": false,
+     "byRole": {
+      "CON": 272,
+      "MECH": 331
+     }
+    },
+    "no-identical-instances": {
+     "value": 3,
+     "pass": false,
+     "byRole": {
+      "MECH": 3
+     }
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 26,
+   "label": "Version 26",
+   "tag": "v26",
+   "created": "2029-07-06T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53196,
+     "wrong": 40,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 97,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 70975,
+     "wrong": 600,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 119,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 25965,
+     "wrong": 235,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 503,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1695
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3405
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4415
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1222
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1315
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      568
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      3896
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3327
+     ],
+     "MECH": [
+      24960,
+      20674
+     ],
+     "ELEC": [
+      6556,
+      4780
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 325,
+     "pass": false,
+     "byRole": {
+      "CON": 277,
+      "MECH": 325
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 27,
+   "label": "Version 27",
+   "tag": "v27",
+   "created": "2029-08-03T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53414,
+     "wrong": 54,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 218,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 71470,
+     "wrong": 393,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 501,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 26841,
+     "wrong": 133,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 882,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1787
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3497
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4534
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1330
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1362
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      571
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4107
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3542
+     ],
+     "MECH": [
+      24960,
+      21169
+     ],
+     "ELEC": [
+      6556,
+      4987
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 312,
+     "pass": false,
+     "byRole": {
+      "CON": 288,
+      "MECH": 312
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 28,
+   "label": "Version 28",
+   "tag": "v28",
+   "created": "2029-08-17T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53478,
+     "wrong": 25,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 65,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 71666,
+     "wrong": 408,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 198,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 27106,
+     "wrong": 121,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 268,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1787
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3497
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4544
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1408
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1397
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      571
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      732
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4135
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3606
+     ],
+     "MECH": [
+      24960,
+      21365
+     ],
+     "ELEC": [
+      6556,
+      5101
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 306,
+     "pass": false,
+     "byRole": {
+      "CON": 293,
+      "MECH": 306
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 29,
+   "label": "Version 29",
+   "tag": "v29",
+   "created": "2029-08-31T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53550,
+     "wrong": 43,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 72,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 72009,
+     "wrong": 375,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 345,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 27614,
+     "wrong": 401,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 512,
+     "valuesBroken": 4,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1815
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3497
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4646
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1430
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1428
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      574
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      824
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4226
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3675
+     ],
+     "MECH": [
+      24960,
+      21708
+     ],
+     "ELEC": [
+      6556,
+      5243
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 300,
+     "pass": false,
+     "byRole": {
+      "CON": 298,
+      "MECH": 300
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 30,
+   "label": "Version 30",
+   "tag": "v30",
+   "created": "2029-09-14T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53671,
+     "wrong": 46,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 121,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 72212,
+     "wrong": 391,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 209,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 28292,
+     "wrong": 198,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 681,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1843
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3497
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4980
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1456
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1448
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      575
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      824
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4317
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3795
+     ],
+     "MECH": [
+      24960,
+      21911
+     ],
+     "ELEC": [
+      6556,
+      5422
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 304,
+     "pass": false,
+     "byRole": {
+      "CON": 304,
+      "MECH": 294
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 31,
+   "label": "Version 31",
+   "tag": "v31",
+   "created": "2029-09-28T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53746,
+     "wrong": 21,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 76,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 72212,
+     "wrong": 391,
+     "uploaded": false,
+     "elementsAdded": 0,
+     "valuesFixed": 0,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 28698,
+     "wrong": 322,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 408,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1962
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3497
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      4996
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1474
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1475
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      576
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      916
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4373
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3869
+     ],
+     "MECH": [
+      24960,
+      21911
+     ],
+     "ELEC": [
+      6556,
+      5500
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 309,
+     "pass": false,
+     "byRole": {
+      "CON": 309,
+      "MECH": 294
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 32,
+   "label": "Version 32",
+   "tag": "v32",
+   "created": "2029-10-12T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53788,
+     "wrong": 21,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 42,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 72593,
+     "wrong": 448,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 388,
+     "valuesBroken": 7,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 29303,
+     "wrong": 310,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 605,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1962
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3497
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5050
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1512
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1500
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      577
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1098
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4493
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3910
+     ],
+     "MECH": [
+      24960,
+      22292
+     ],
+     "ELEC": [
+      6556,
+      5686
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 299,
+     "pass": false,
+     "byRole": {
+      "CON": 299,
+      "MECH": 282
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 33,
+   "label": "Version 33",
+   "tag": "v33",
+   "created": "2029-10-26T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53855,
+     "wrong": 42,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 67,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 72779,
+     "wrong": 393,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 187,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 29571,
+     "wrong": 207,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 270,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1962
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3588
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5063
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1542
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1521
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      577
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1098
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4493
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      3977
+     ],
+     "MECH": [
+      24960,
+      22478
+     ],
+     "ELEC": [
+      6556,
+      5799
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 284,
+     "pass": false,
+     "byRole": {
+      "CON": 284,
+      "MECH": 276
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 34,
+   "label": "Version 34",
+   "tag": "v34",
+   "created": "2029-11-09T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53906,
+     "wrong": 42,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 51,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 72983,
+     "wrong": 402,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 207,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 29857,
+     "wrong": 220,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 295,
+     "valuesBroken": 9,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1962
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3588
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5074
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1568
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1536
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      577
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1098
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4675
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4028
+     ],
+     "MECH": [
+      24960,
+      22682
+     ],
+     "ELEC": [
+      6556,
+      5851
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 270,
+     "pass": false,
+     "byRole": {
+      "CON": 270,
+      "MECH": 270
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 35,
+   "label": "Version 35",
+   "tag": "v35",
+   "created": "2029-11-23T16:00:00-05:00",
+   "milestone": "pay75",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 53983,
+     "wrong": 20,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 77,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 73241,
+     "wrong": 541,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 260,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 30199,
+     "wrong": 233,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 348,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      1962
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3588
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5209
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1590
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1646
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      577
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1098
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4675
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4105
+     ],
+     "MECH": [
+      24960,
+      22940
+     ],
+     "ELEC": [
+      6556,
+      5926
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 263,
+     "pass": false,
+     "byRole": {
+      "CON": 255,
+      "MECH": 263
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 36,
+   "label": "Version 36",
+   "tag": "v36",
+   "created": "2029-12-07T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54025,
+     "wrong": 45,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 42,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 73430,
+     "wrong": 568,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 190,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 30600,
+     "wrong": 239,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 408,
+     "valuesBroken": 7,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2053
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5223
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1608
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1672
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      578
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1098
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4766
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4146
+     ],
+     "MECH": [
+      24960,
+      23129
+     ],
+     "ELEC": [
+      6556,
+      5996
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 257,
+     "pass": false,
+     "byRole": {
+      "MECH": 257
+     }
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 37,
+   "label": "Version 37",
+   "tag": "v37",
+   "created": "2029-12-21T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54052,
+     "wrong": 51,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 27,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 73875,
+     "wrong": 430,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 449,
+     "valuesBroken": 4,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 30924,
+     "wrong": 228,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 330,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2053
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5259
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1628
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1777
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      578
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1098
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4858
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4173
+     ],
+     "MECH": [
+      24960,
+      23574
+     ],
+     "ELEC": [
+      6556,
+      6067
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 250,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 38,
+   "label": "Version 38",
+   "tag": "v38",
+   "created": "2030-01-04T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54144,
+     "wrong": 49,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 92,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 74085,
+     "wrong": 393,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 213,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 31262,
+     "wrong": 266,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 345,
+     "valuesBroken": 7,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2124
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5308
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1654
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1796
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      580
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1098
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      4978
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4263
+     ],
+     "MECH": [
+      24960,
+      23784
+     ],
+     "ELEC": [
+      6556,
+      6120
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 244,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 39,
+   "label": "Version 39",
+   "tag": "v39",
+   "created": "2030-01-18T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54240,
+     "wrong": 22,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 96,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 74241,
+     "wrong": 357,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 157,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 31859,
+     "wrong": 130,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 601,
+     "valuesBroken": 4,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2124
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5347
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1689
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1920
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      580
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1189
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      5161
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4359
+     ],
+     "MECH": [
+      24960,
+      23940
+     ],
+     "ELEC": [
+      6556,
+      6245
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 237,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 40,
+   "label": "Version 40",
+   "tag": "v40",
+   "created": "2030-02-01T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54277,
+     "wrong": 22,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 37,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 74330,
+     "wrong": 346,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 93,
+     "valuesBroken": 4,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 32042,
+     "wrong": 134,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 186,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2168
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5361
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1717
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1952
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      583
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1189
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      5161
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4393
+     ],
+     "MECH": [
+      24960,
+      24029
+     ],
+     "ELEC": [
+      6556,
+      6310
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 230,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 41,
+   "label": "Version 41",
+   "tag": "v41",
+   "created": "2030-02-15T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54348,
+     "wrong": 24,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 73,
+     "valuesBroken": 2,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 74495,
+     "wrong": 391,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 171,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 32368,
+     "wrong": 125,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 329,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2168
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5400
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1745
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1977
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      583
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1189
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      5280
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4464
+     ],
+     "MECH": [
+      24960,
+      24194
+     ],
+     "ELEC": [
+      6556,
+      6425
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 224,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 42,
+   "label": "Version 42",
+   "tag": "v42",
+   "created": "2030-03-01T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54400,
+     "wrong": 37,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 52,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 74617,
+     "wrong": 360,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 127,
+     "valuesBroken": 5,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 32468,
+     "wrong": 292,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 143,
+     "valuesBroken": 43,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2168
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5412
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1731
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      1995
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      584
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1189
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      5308
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4515
+     ],
+     "MECH": [
+      24960,
+      24316
+     ],
+     "ELEC": [
+      6556,
+      6481
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 217,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 43,
+   "label": "Version 43",
+   "tag": "v43",
+   "created": "2030-03-15T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54453,
+     "wrong": 17,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 53,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 74735,
+     "wrong": 390,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 121,
+     "valuesBroken": 3,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 32733,
+     "wrong": 106,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 271,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5421
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1794
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      2010
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      584
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1189
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      5400
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4568
+     ],
+     "MECH": [
+      24960,
+      24434
+     ],
+     "ELEC": [
+      6556,
+      6539
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 210,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 44,
+   "label": "Version 44",
+   "tag": "v44",
+   "created": "2030-03-29T16:00:00-05:00",
+   "milestone": "subst",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54467,
+     "wrong": 10,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 14,
+     "valuesBroken": 0,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 74839,
+     "wrong": 380,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 151,
+     "valuesBroken": 47,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 32746,
+     "wrong": 102,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 18,
+     "valuesBroken": 5,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5423
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1795
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      2012
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      584
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1189
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      5400
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4582
+     ],
+     "MECH": [
+      24960,
+      24538
+     ],
+     "ELEC": [
+      6556,
+      6547
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 203,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 45,
+   "label": "Version 45",
+   "tag": "v45",
+   "created": "2030-04-12T16:00:00-05:00",
+   "milestone": "handover",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54484,
+     "wrong": 6,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 18,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 75038,
+     "wrong": 209,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 200,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 32748,
+     "wrong": 102,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 6,
+     "valuesBroken": 4,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5423
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1794
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      2013
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      584
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1189
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      5400
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4599
+     ],
+     "MECH": [
+      24960,
+      24737
+     ],
+     "ELEC": [
+      6556,
+      6549
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 197,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  },
+  {
+   "order": 46,
+   "label": "Version 46",
+   "tag": "v46",
+   "created": "2030-04-26T16:00:00-05:00",
+   "milestone": "handover",
+   "uploadedBy": [
+    "CON",
+    "MECH",
+    "ELEC"
+   ],
+   "state": "checked",
+   "elementCount": 10933,
+   "byRole": {
+    "CON": {
+     "elements": 3863,
+     "required": 54498,
+     "met": 54490,
+     "wrong": 5,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 7,
+     "valuesBroken": 1,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "MECH": {
+     "elements": 4874,
+     "required": 75287,
+     "met": 75188,
+     "wrong": 76,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 156,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    },
+    "ELEC": {
+     "elements": 2196,
+     "required": 32948,
+     "met": 32748,
+     "wrong": 104,
+     "uploaded": true,
+     "elementsAdded": 0,
+     "valuesFixed": 6,
+     "valuesBroken": 6,
+     "newRequired": 0,
+     "newMet": 0
+    }
+   },
+   "valueChecks": {
+    "uniformat": {
+     "CON": [
+      3017,
+      3017
+     ],
+     "MECH": [
+      4846,
+      4846
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    },
+    "quantities": {
+     "CON": [
+      10191,
+      10191
+     ],
+     "MECH": [
+      12290,
+      12283
+     ],
+     "ELEC": [
+      3680,
+      3679
+     ]
+    },
+    "phase": {
+     "CON": [
+      3721,
+      3720
+     ],
+     "MECH": [
+      4266,
+      4257
+     ],
+     "ELEC": [
+      1076,
+      1075
+     ]
+    },
+    "identity": {
+     "CON": [
+      9911,
+      9911
+     ],
+     "MECH": [
+      9194,
+      9194
+     ],
+     "ELEC": [
+      5424,
+      5424
+     ]
+    },
+    "fire": {
+     "CON": [
+      4869,
+      4869
+     ],
+     "MECH": [
+      3900,
+      3897
+     ],
+     "ELEC": [
+      1800,
+      1796
+     ]
+    },
+    "code": {
+     "CON": [
+      6922,
+      6922
+     ],
+     "MECH": [
+      2010,
+      2010
+     ],
+     "ELEC": [
+      2060,
+      2013
+     ]
+    },
+    "coordination": {
+     "CON": [
+      584,
+      584
+     ],
+     "MECH": [
+      2339,
+      2334
+     ],
+     "ELEC": [
+      1280,
+      1189
+     ]
+    },
+    "design": {
+     "CON": [
+      3360,
+      3360
+     ],
+     "MECH": [
+      1550,
+      1550
+     ],
+     "ELEC": [
+      5400,
+      5400
+     ]
+    },
+    "energy": {
+     "CON": [
+      1500,
+      1500
+     ],
+     "MECH": [
+      4662,
+      4660
+     ],
+     "ELEC": [
+      1280,
+      1234
+     ]
+    },
+    "asset": {
+     "CON": [
+      4610,
+      4605
+     ],
+     "MECH": [
+      24960,
+      24887
+     ],
+     "ELEC": [
+      6556,
+      6546
+     ]
+    },
+    "rooms": {
+     "CON": [
+      1950,
+      1948
+     ],
+     "MECH": [
+      396,
+      396
+     ]
+    },
+    "ifc": {
+     "CON": [
+      3863,
+      3863
+     ],
+     "MECH": [
+      4874,
+      4874
+     ],
+     "ELEC": [
+      2196,
+      2196
+     ]
+    }
+   },
+   "rules": {
+    "unique-value": {
+     "value": 0,
+     "pass": true
+    },
+    "warnings-max": {
+     "value": 190,
+     "pass": true
+    },
+    "no-identical-instances": {
+     "value": 0,
+     "pass": true
+    },
+    "one-grid-set": {
+     "value": 0,
+     "pass": true
+    },
+    "one-level-set": {
+     "value": 0,
+     "pass": true
+    },
+    "elements-on-level": {
+     "value": 100,
+     "pass": true
+    },
+    "worksets-named": {
+     "value": 0,
+     "pass": true
+    },
+    "export-view-present": {
+     "value": 0,
+     "pass": true
+    },
+    "no-in-place-families": {
+     "value": 4,
+     "pass": true
+    },
+    "no-imported-cad": {
+     "value": 0,
+     "pass": true
+    },
+    "real-material": {
+     "value": 98.5,
+     "pass": true,
+     "byRole": {
+      "CON": 83,
+      "MECH": 15
+     }
+    }
+   }
+  }
+ ]
+}

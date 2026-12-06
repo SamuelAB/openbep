@@ -155,6 +155,10 @@ from a real project without someone filling the gaps by hand:
 Items 1 to 4 are an addition to the requirement file (Builder). Items 5 and 6 are an addition to the result
 file (checker). With both, a small script turns a folder of results into this series, with no judgment calls.
 
+OpenBEP's own path closes all six today: the Revit add-in writes a model snapshot at each export, a small
+series header carries items 1 to 4, and `compliance/tools/snapshots_to_series.js` counts items 5 and 6 element by
+element. See [SNAPSHOT.md](SNAPSHOT.md); the Montréal simulation (`/montreal/`) runs a whole project through it.
+
 ## Element results: `openbep-compliance-elements` 0.1 (draft)
 
 The page `/compliance/model/` shows where in one model version the plan is not followed, down to the single element and the single required value, and colours the model in 3D. It reads one file and has no project-specific code.

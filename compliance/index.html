@@ -433,7 +433,9 @@ $('#fileIn').onchange=e=>{const f=e.target.files[0];if(!f) return;f.text().then(
 $('#exBtn').onclick=()=>{history.replaceState(null,'',location.pathname);load('example-school.json')};
 $('#fileIn').addEventListener('change',()=>history.replaceState(null,'',location.pathname));
 const q=new URLSearchParams(location.search).get('data');
-load(q&&!/^[a-z]+:/i.test(q)?q:'example-school.json');
+// Only a file on this site: a relative path or a same-origin address (never //other.site/...).
+const sameSite=u=>{try{return new URL(u,location.href).origin===location.origin}catch(e){return false}};
+load(q&&sameSite(q)?q:'example-school.json');
 
 const checked=v=>v&&v.state==='checked';
 let F=null; // one role code, or null for all firms
@@ -463,6 +465,8 @@ function init(data){
   if(problems.length) return fail(problems);
   if($('#app').querySelector('.err')||!$('#tiles')) $('#app').innerHTML=APP;
   $('.example').hidden=!data.example;
+  // The file's own note says what was invented; the default sentence describes the school example.
+  if(data.example&&data.note){const ex=$('.example'); ex.dataset.def=ex.dataset.def||ex.innerHTML; ex.innerHTML='<b>Example data, simulated.</b> '+esc(String(data.note).replace(/^SIMULATED\.\s*/,''))} else if($('.example').dataset.def) $('.example').innerHTML=$('.example').dataset.def;
   D=data;V=D.versions;ROLES=D.plan.roles;CODES=ROLES.map(r=>r.code);MS=D.plan.milestones;
   $('#pName').textContent=D.plan.name;
   $('#pSub').textContent=[D.model.server,D.model.source&&'model '+D.model.source,D.plan.delivery,D.model.schedule].filter(Boolean).join(' · ');

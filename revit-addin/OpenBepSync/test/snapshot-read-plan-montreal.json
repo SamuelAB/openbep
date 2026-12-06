@@ -1,0 +1,2252 @@
+{
+ "format": "openbep-snapshot-read-plan",
+ "formatVersion": "0.1",
+ "plan": "Simulation: Montréal borough aquatic centre (City of Montréal as owner)",
+ "fingerprint": "87105C97A98B",
+ "categories": [
+  {
+   "category": "Lighting Fixtures",
+   "revitId": "OST_LightingFixtures",
+   "elementTypes": [
+    "light_fixture"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_ColourRenderingIndex",
+    "Initial Color",
+    "OB_EmergencySecurityLightingType",
+    "OB_HeatGainToSpace_W",
+    "OB_IPRating",
+    "Manufacturer",
+    "Model",
+    "OB_MountingType",
+    "OB_NumberOfLightSources",
+    "Photometric Web File",
+    "OB_Placing"
+   ],
+   "lookups": [
+    {
+     "requirement": "lf_luminous_flux",
+     "anyOf": [
+      "lfluminousflux",
+      "contributedluminousflux",
+      "initialintensity",
+      "luminousflux(lumenoutput",
+      "initialintensity(luminousfluxoption",
+      "luminousfluxoption"
+     ]
+    },
+    {
+     "requirement": "lf_total_wattage",
+     "anyOf": [
+      "lftotalwattage",
+      "totalwattage",
+      "wattage",
+      "apparentload",
+      "apparentload/wattage(electricaldatafamilydependent",
+      "electricaldatafamilydependent"
+     ]
+    },
+    {
+     "requirement": "lf_rated_voltage",
+     "anyOf": [
+      "lfratedvoltage",
+      "ratedvoltage",
+      "voltage",
+      "voltage(connector",
+      "connector"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Doors",
+   "revitId": "OST_Doors",
+   "elementTypes": [
+    "door"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Width",
+    "Height",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_BarrierFree",
+    "OB_FireExit",
+    "OB_FireProtectionRating_min",
+    "OB_FrameMaterial",
+    "OB_HardwareSet",
+    "OB_LeafMaterial",
+    "OB_OperationType",
+    "OB_STC",
+    "Thermal Transmittance (U)",
+    "OB_SecurityRating",
+    "OB_BarcodeAssetLabel",
+    "OB_InstallationDate",
+    "Manufacturer",
+    "Model",
+    "OB_OwnerAssetIdentifier",
+    "OB_SerialNumber",
+    "OB_WarrantyDuration",
+    "OB_WarrantyStartDate"
+   ],
+   "lookups": [
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "space_ref",
+     "anyOf": [
+      "spaceref",
+      "ifcspatialcontainer",
+      "room/spaceservedorcontaining",
+      "component.space",
+      "room/space(calculated,readonly",
+      "room",
+      "space",
+      "calculated,readonly"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Walls",
+   "revitId": "OST_Walls",
+   "elementTypes": [
+    "wall_interior",
+    "wall_exterior",
+    "curtain_wall"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Area",
+    "Width",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_ASTC",
+    "OB_ExtendsToStructure",
+    "OB_FireCompartmentBoundary",
+    "OB_FireResistanceRating_min",
+    "Structural Usage",
+    "Material / Structural Material / compound structure",
+    "OB_STC",
+    "OB_ConcreteExposureClass",
+    "OB_ReinforcementRatio_kgm3",
+    "Volume",
+    "Thermal Transmittance (U)",
+    "OB_CombustibleConstruction",
+    "OB_AirLeakageRate_Lsm2",
+    "OB_BirdFriendlyGlazing",
+    "OB_CurtainWallSystem",
+    "OB_GlazingMakeUp",
+    "OB_PerformanceClass",
+    "Solar Heat Gain Coefficient - analytical properties",
+    "Visual Light Transmittance - analytical properties",
+    "Function",
+    "Structural Material Class"
+   ],
+   "lookups": [
+    {
+     "requirement": "wall_layers",
+     "anyOf": [
+      "walllayers",
+      "structure",
+      "layerbuildup",
+      "structure(compoundstructure",
+      "compoundstructure"
+     ]
+    },
+    {
+     "requirement": "col_material_grade",
+     "anyOf": [
+      "colmaterialgrade",
+      "strengthclass",
+      "structuralgrade",
+      "compressivestrength",
+      "materialgrade/strength",
+      "structuralmaterial(materialproperties",
+      "structuralmaterial",
+      "materialproperties"
+     ]
+    },
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "wall_layers",
+     "anyOf": [
+      "walllayers",
+      "structure",
+      "layerbuildup",
+      "structure(compoundstructure",
+      "compoundstructure"
+     ]
+    },
+    {
+     "requirement": "col_material_grade",
+     "anyOf": [
+      "colmaterialgrade",
+      "strengthclass",
+      "structuralgrade",
+      "compressivestrength",
+      "materialgrade/strength",
+      "structuralmaterial(materialproperties",
+      "structuralmaterial",
+      "materialproperties"
+     ]
+    },
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Air Terminals",
+   "revitId": "OST_DuctTerminal",
+   "elementTypes": [
+    "air_terminal"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "System Classification",
+    "Flow",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_FaceType",
+    "OB_FinishColour",
+    "Manufacturer",
+    "OB_MountingType",
+    "OB_NoiseCriterionAtDesignFlow",
+    "OB_Shape",
+    "OB_ThrowLength"
+   ],
+   "lookups": [
+    {
+     "requirement": "at_neck_size",
+     "anyOf": [
+      "atnecksize",
+      "neckarea",
+      "diameter",
+      "width",
+      "height",
+      "neck/connectionsize",
+      "connectordiameter/widthxheight",
+      "connectordiameter",
+      "widthxheight"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Mechanical Equipment",
+   "revitId": "OST_MechanicalEquipment",
+   "elementTypes": [
+    "ahu"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_DesignSupplyAirflow_Ls",
+    "OB_HeatingCapacity_kW",
+    "OB_TotalCoolingCapacity_kW",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_Construction",
+    "OB_ExternalStaticPressure_Pa",
+    "OB_FanArrangement",
+    "OB_FanMotorPower_kW",
+    "OB_FilterRating",
+    "OB_HeatRecoveryEffectiveness_pct",
+    "Manufacturer",
+    "OB_MinimumOutdoorAirflow_Ls",
+    "Model",
+    "System Name",
+    "OB_BarcodeAssetLabel",
+    "OB_ExpectedServiceLife",
+    "OB_InstallationDate",
+    "OB_OwnerAssetIdentifier",
+    "OB_SerialNumber",
+    "OB_WarrantyDuration",
+    "OB_WarrantyStartDate"
+   ],
+   "lookups": [
+    {
+     "requirement": "ahu_voltage_phase",
+     "anyOf": [
+      "ahuvoltagephase",
+      "ratedvoltage",
+      "numberofpoles",
+      "voltage",
+      "electricalsupply(v/phase",
+      "voltage/numberofpoles(connector",
+      "connector"
+     ]
+    },
+    {
+     "requirement": "space_ref",
+     "anyOf": [
+      "spaceref",
+      "ifcspatialcontainer",
+      "room/spaceservedorcontaining",
+      "component.space",
+      "room/space(calculated,readonly",
+      "room",
+      "space",
+      "calculated,readonly"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Structural Columns",
+   "revitId": "OST_StructuralColumns",
+   "elementTypes": [
+    "structural_column"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_ConcreteExposureClass",
+    "OB_FireResistanceRating_min",
+    "Volume",
+    "OB_ReinforcementRatio_kgm3"
+   ],
+   "lookups": [
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    },
+    {
+     "requirement": "col_profile",
+     "anyOf": [
+      "colprofile",
+      "profilename",
+      "sectionnamekey",
+      "section/profile",
+      "typename/sectionnamekey(structuralfamilies",
+      "typename",
+      "structuralfamilies"
+     ]
+    },
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "col_material_grade",
+     "anyOf": [
+      "colmaterialgrade",
+      "strengthclass",
+      "structuralgrade",
+      "compressivestrength",
+      "materialgrade/strength",
+      "structuralmaterial(materialproperties",
+      "structuralmaterial",
+      "materialproperties"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Plumbing Fixtures",
+   "revitId": "OST_PlumbingFixtures",
+   "elementTypes": [
+    "plumbing_fixture"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_BarrierFreeFixture",
+    "OB_FinishColour",
+    "OB_FlowRateFlushVolume",
+    "Manufacturer",
+    "Model",
+    "OB_MountingType",
+    "OB_NominalLength",
+    "OB_NominalWidth"
+   ],
+   "lookups": [
+    {
+     "requirement": "pf_fixture_units",
+     "anyOf": [
+      "pffixtureunits",
+      "fixtureunits",
+      "fixtureunits(dfu/wsfu",
+      "fixtureunits(plumbingconnector/family",
+      "plumbingconnector",
+      "family"
+     ]
+    },
+    {
+     "requirement": "pf_mounting_height",
+     "anyOf": [
+      "pfmountingheight",
+      "mountingoffset",
+      "elevationfromlevel",
+      "mounting/rimheight",
+      "elevationfromlevel/offset",
+      "offset"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Structural Foundations",
+   "revitId": "OST_StructuralFoundation",
+   "elementTypes": [
+    "footing"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "OB_ReinforcementRatio_kgm3",
+    "Foundation Thickness",
+    "Width",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "Elevation at Bottom",
+    "OB_ConcreteCover",
+    "OB_ConcreteExposureClass",
+    "OB_DesignBearingResistance_kPa",
+    "OB_FrostProtectionDepth",
+    "Volume"
+   ],
+   "lookups": [
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    },
+    {
+     "requirement": "col_material_grade",
+     "anyOf": [
+      "colmaterialgrade",
+      "strengthclass",
+      "structuralgrade",
+      "compressivestrength",
+      "materialgrade/strength",
+      "structuralmaterial(materialproperties",
+      "structuralmaterial",
+      "materialproperties"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Floors",
+   "revitId": "OST_Floors",
+   "elementTypes": [
+    "slab"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Area",
+    "Default Thickness",
+    "Material / Structural Material / compound structure",
+    "OB_ReinforcementRatio_kgm3",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_ASTC",
+    "OB_ConcreteCover",
+    "OB_ConcreteExposureClass",
+    "OB_DesignLiveLoad_kPa",
+    "OB_FireCompartmentBoundary",
+    "OB_FireResistanceRating_min",
+    "OB_IIC",
+    "Volume",
+    "OB_STC",
+    "Thermal Transmittance (U)"
+   ],
+   "lookups": [
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "wall_layers",
+     "anyOf": [
+      "walllayers",
+      "structure",
+      "layerbuildup",
+      "structure(compoundstructure",
+      "compoundstructure"
+     ]
+    },
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    },
+    {
+     "requirement": "col_material_grade",
+     "anyOf": [
+      "colmaterialgrade",
+      "strengthclass",
+      "structuralgrade",
+      "compressivestrength",
+      "materialgrade/strength",
+      "structuralmaterial(materialproperties",
+      "structuralmaterial",
+      "materialproperties"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Roofs",
+   "revitId": "OST_Roofs",
+   "elementTypes": [
+    "roof"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Material / Structural Material / compound structure",
+    "Area",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_FireResistanceRating_min",
+    "Thermal Resistance (R)",
+    "OB_RoofingMembraneSystem",
+    "Slope",
+    "OB_SolarReflectanceIndex",
+    "Thermal Transmittance (U)"
+   ],
+   "lookups": [
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "wall_layers",
+     "anyOf": [
+      "walllayers",
+      "structure",
+      "layerbuildup",
+      "structure(compoundstructure",
+      "compoundstructure"
+     ]
+    },
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Structural Framing",
+   "revitId": "OST_StructuralFraming",
+   "elementTypes": [
+    "beam"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Material / Structural Material / compound structure",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_CoatingCorrosionProtection",
+    "OB_DelegatedDesign",
+    "OB_FireProtection",
+    "OB_FireResistanceRating_min",
+    "Volume",
+    "OB_Span"
+   ],
+   "lookups": [
+    {
+     "requirement": "mem_length",
+     "anyOf": [
+      "memlength",
+      "length",
+      "cutlength",
+      "cutlength/length;length"
+     ]
+    },
+    {
+     "requirement": "col_profile",
+     "anyOf": [
+      "colprofile",
+      "profilename",
+      "sectionnamekey",
+      "section/profile",
+      "typename/sectionnamekey(structuralfamilies",
+      "typename",
+      "structuralfamilies"
+     ]
+    },
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    },
+    {
+     "requirement": "col_material_grade",
+     "anyOf": [
+      "colmaterialgrade",
+      "strengthclass",
+      "structuralgrade",
+      "compressivestrength",
+      "materialgrade/strength",
+      "structuralmaterial(materialproperties",
+      "structuralmaterial",
+      "materialproperties"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Structural Trusses",
+   "revitId": "OST_StructuralTruss",
+   "elementTypes": [
+    "structural_member"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Material / Structural Material / compound structure",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_CoatingCorrosionProtection",
+    "OB_DelegatedDesign",
+    "OB_FireResistanceRating_min",
+    "Start Connection",
+    "End Connection"
+   ],
+   "lookups": [
+    {
+     "requirement": "mem_length",
+     "anyOf": [
+      "memlength",
+      "length",
+      "cutlength",
+      "cutlength/length;length"
+     ]
+    },
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    },
+    {
+     "requirement": "col_material_grade",
+     "anyOf": [
+      "colmaterialgrade",
+      "strengthclass",
+      "structuralgrade",
+      "compressivestrength",
+      "materialgrade/strength",
+      "structuralmaterial(materialproperties",
+      "structuralmaterial",
+      "materialproperties"
+     ]
+    },
+    {
+     "requirement": "col_profile",
+     "anyOf": [
+      "colprofile",
+      "profilename",
+      "sectionnamekey",
+      "section/profile",
+      "typename/sectionnamekey(structuralfamilies",
+      "typename",
+      "structuralfamilies"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Windows",
+   "revitId": "OST_Windows",
+   "elementTypes": [
+    "window"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Height",
+    "Width",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_AirLeakageRate_Lsm2",
+    "OB_BirdFriendlyGlazing",
+    "OB_FireProtectionRating_min",
+    "OB_FrameMaterial",
+    "OB_GlazingMakeUp",
+    "OB_OperationPartitioning",
+    "Thermal Transmittance (U)",
+    "OB_PerformanceClass",
+    "Sill Height",
+    "Solar Heat Gain Coefficient - analytical properties",
+    "OB_STC",
+    "Visual Light Transmittance - analytical properties"
+   ],
+   "lookups": [
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Ceilings",
+   "revitId": "OST_Ceilings",
+   "elementTypes": [
+    "ceiling"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Area",
+    "Height Offset From Level",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_AccessibleCeiling",
+    "OB_CeilingSystem",
+    "OB_CombustibleConstruction",
+    "OB_Finish",
+    "OB_FireResistanceRating_min",
+    "OB_SoundAbsorption",
+    "OB_SurfaceFlameSpreadRating"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Stairs",
+   "revitId": "OST_Stairs",
+   "elementTypes": [
+    "stair"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_BarrierFreeFeatures",
+    "OB_FireResistanceRating_min",
+    "OB_Headroom",
+    "OB_NonSlipSurface",
+    "Actual Number of Risers",
+    "OB_PartOfAnExit",
+    "Material / Structural Material / compound structure",
+    "Actual Riser Height",
+    "Actual Tread Depth"
+   ],
+   "lookups": [
+    {
+     "requirement": "circ_clear_width",
+     "anyOf": [
+      "circclearwidth",
+      "clearwidth",
+      "actualrunwidth",
+      "width",
+      "actualrunwidth/width"
+     ]
+    },
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Runs",
+   "revitId": "OST_StairsRuns",
+   "elementTypes": [
+    "stair"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_BarrierFreeFeatures",
+    "OB_FireResistanceRating_min",
+    "OB_Headroom",
+    "OB_NonSlipSurface",
+    "Actual Number of Risers",
+    "OB_PartOfAnExit",
+    "Material / Structural Material / compound structure",
+    "Actual Riser Height",
+    "Actual Tread Depth"
+   ],
+   "lookups": [
+    {
+     "requirement": "circ_clear_width",
+     "anyOf": [
+      "circclearwidth",
+      "clearwidth",
+      "actualrunwidth",
+      "width",
+      "actualrunwidth/width"
+     ]
+    },
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Landings",
+   "revitId": "OST_StairsLandings",
+   "elementTypes": [
+    "stair"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_BarrierFreeFeatures",
+    "OB_FireResistanceRating_min",
+    "OB_Headroom",
+    "OB_NonSlipSurface",
+    "Actual Number of Risers",
+    "OB_PartOfAnExit",
+    "Material / Structural Material / compound structure",
+    "Actual Riser Height",
+    "Actual Tread Depth"
+   ],
+   "lookups": [
+    {
+     "requirement": "circ_clear_width",
+     "anyOf": [
+      "circclearwidth",
+      "clearwidth",
+      "actualrunwidth",
+      "width",
+      "actualrunwidth/width"
+     ]
+    },
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Ramps",
+   "revitId": "OST_Ramps",
+   "elementTypes": [
+    "ramp"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Ramp Max Slope (1/x)",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_BarrierFreeFeatures",
+    "OB_Headroom",
+    "OB_NonSlipSurface",
+    "OB_PartOfAnExit",
+    "Material / Structural Material / compound structure"
+   ],
+   "lookups": [
+    {
+     "requirement": "circ_clear_width",
+     "anyOf": [
+      "circclearwidth",
+      "clearwidth",
+      "actualrunwidth",
+      "width",
+      "actualrunwidth/width"
+     ]
+    },
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    },
+    {
+     "requirement": "load_bearing",
+     "anyOf": [
+      "loadbearing",
+      "structural",
+      "structural(walls",
+      "walls",
+      "structuralusage"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Railings",
+   "revitId": "OST_StairsRailing",
+   "elementTypes": [
+    "railing"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Railing Height",
+    "Length",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_DesignLoad_kNm",
+    "OB_HandrailDiameter",
+    "OB_InfillType",
+    "Material / Structural Material / compound structure"
+   ],
+   "lookups": [
+    {
+     "requirement": "is_external",
+     "anyOf": [
+      "isexternal",
+      "function",
+      "function(walls",
+      "walls",
+      "shared"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Furniture",
+   "revitId": "OST_Furniture",
+   "elementTypes": [
+    "furniture_casework"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_NominalDimensions",
+    "OB_SupplyInstallResponsibility"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Casework",
+   "revitId": "OST_Casework",
+   "elementTypes": [
+    "furniture_casework"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_NominalDimensions",
+    "OB_SupplyInstallResponsibility"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Furniture Systems",
+   "revitId": "OST_FurnitureSystems",
+   "elementTypes": [
+    "furniture_casework"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_NominalDimensions",
+    "OB_SupplyInstallResponsibility"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Specialty Equipment",
+   "revitId": "OST_SpecialityEquipment",
+   "elementTypes": [
+    "specialty_equipment"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_SupplyInstallResponsibility"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Medical Equipment",
+   "revitId": "OST_MedicalEquipment",
+   "elementTypes": [
+    "specialty_equipment"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_SupplyInstallResponsibility"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Food Service Equipment",
+   "revitId": "OST_FoodServiceEquipment",
+   "elementTypes": [
+    "specialty_equipment"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_SupplyInstallResponsibility"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Vertical Circulation",
+   "revitId": "OST_VerticalCirculation",
+   "elementTypes": [
+    "elevator"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_RatedLoad_kg",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_CarInsideDimensions",
+    "OB_DriveType",
+    "OB_FirefightersElevator",
+    "Manufacturer",
+    "Model",
+    "OB_RatedPassengers",
+    "OB_RatedSpeed_ms",
+    "OB_StopsOpenings",
+    "OB_BarcodeAssetLabel",
+    "OB_ExpectedServiceLife",
+    "OB_InstallationDate",
+    "OB_OwnerAssetIdentifier",
+    "OB_RegulatorDeviceNumber",
+    "OB_SerialNumber",
+    "OB_WarrantyDuration",
+    "OB_WarrantyStartDate"
+   ],
+   "lookups": [
+    {
+     "requirement": "el_load",
+     "anyOf": [
+      "elload",
+      "power",
+      "nominalpowerconsumption",
+      "apparentload",
+      "connectedelectricalload",
+      "apparentload(connector",
+      "connector"
+     ]
+    },
+    {
+     "requirement": "space_ref",
+     "anyOf": [
+      "spaceref",
+      "ifcspatialcontainer",
+      "room/spaceservedorcontaining",
+      "component.space",
+      "room/space(calculated,readonly",
+      "room",
+      "space",
+      "calculated,readonly"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Ducts",
+   "revitId": "OST_DuctCurves",
+   "elementTypes": [
+    "duct"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_CrossSectionShape",
+    "Size",
+    "System Name",
+    "Assembly Code",
+    "Flow",
+    "Insulation Type",
+    "Insulation Thickness",
+    "Lining Type",
+    "Lining Thickness",
+    "Length",
+    "Area",
+    "OB_PressureClass_Pa",
+    "Material / Structural Material / compound structure",
+    "OB_SealLeakageClass"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Flex Ducts",
+   "revitId": "OST_FlexDuctCurves",
+   "elementTypes": [
+    "duct"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_CrossSectionShape",
+    "Size",
+    "System Name",
+    "Assembly Code",
+    "Flow",
+    "Insulation Type",
+    "Insulation Thickness",
+    "Lining Type",
+    "Lining Thickness",
+    "Length",
+    "Area",
+    "OB_PressureClass_Pa",
+    "Material / Structural Material / compound structure",
+    "OB_SealLeakageClass"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Duct Fittings",
+   "revitId": "OST_DuctFitting",
+   "elementTypes": [
+    "duct"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_CrossSectionShape",
+    "Size",
+    "System Name",
+    "Assembly Code",
+    "Flow",
+    "Insulation Type",
+    "Insulation Thickness",
+    "Lining Type",
+    "Lining Thickness",
+    "Length",
+    "Area",
+    "OB_PressureClass_Pa",
+    "Material / Structural Material / compound structure",
+    "OB_SealLeakageClass"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Duct Accessories",
+   "revitId": "OST_DuctAccessory",
+   "elementTypes": [
+    "damper"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_ActuationOperation",
+    "OB_DynamicStaticRating",
+    "OB_FireProtectionRating_min",
+    "OB_LeakageWhenClosed_Ls",
+    "OB_NominalAirflow_Ls",
+    "OB_ReleaseTemperature_C",
+    "Size",
+    "System Name",
+    "OB_AccessDoorProvided",
+    "OB_BuildingAutomationReference",
+    "OB_BarcodeAssetLabel",
+    "OB_ExpectedServiceLife",
+    "OB_InstallationDate",
+    "Manufacturer",
+    "Model",
+    "OB_OwnerAssetIdentifier",
+    "OB_WarrantyDuration",
+    "OB_WarrantyStartDate"
+   ],
+   "lookups": [
+    {
+     "requirement": "space_ref",
+     "anyOf": [
+      "spaceref",
+      "ifcspatialcontainer",
+      "room/spaceservedorcontaining",
+      "component.space",
+      "room/space(calculated,readonly",
+      "room",
+      "space",
+      "calculated,readonly"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Pipes",
+   "revitId": "OST_PipeCurves",
+   "elementTypes": [
+    "pipe"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "System Name",
+    "Assembly Code",
+    "Flow",
+    "Fluid Type",
+    "Insulation Type",
+    "Insulation Thickness",
+    "Invert Elevation",
+    "OB_JointType",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "Slope",
+    "OB_WorkingPressureRating_kPa"
+   ],
+   "lookups": [
+    {
+     "requirement": "pp_nominal_size",
+     "anyOf": [
+      "ppnominalsize",
+      "nominaldiameter",
+      "size",
+      "diameter",
+      "nominalsize",
+      "size/diameter"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Flex Pipes",
+   "revitId": "OST_FlexPipeCurves",
+   "elementTypes": [
+    "pipe"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "System Name",
+    "Assembly Code",
+    "Flow",
+    "Fluid Type",
+    "Insulation Type",
+    "Insulation Thickness",
+    "Invert Elevation",
+    "OB_JointType",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "Slope",
+    "OB_WorkingPressureRating_kPa"
+   ],
+   "lookups": [
+    {
+     "requirement": "pp_nominal_size",
+     "anyOf": [
+      "ppnominalsize",
+      "nominaldiameter",
+      "size",
+      "diameter",
+      "nominalsize",
+      "size/diameter"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Pipe Fittings",
+   "revitId": "OST_PipeFitting",
+   "elementTypes": [
+    "pipe"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "System Name",
+    "Assembly Code",
+    "Flow",
+    "Fluid Type",
+    "Insulation Type",
+    "Insulation Thickness",
+    "Invert Elevation",
+    "OB_JointType",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "Slope",
+    "OB_WorkingPressureRating_kPa"
+   ],
+   "lookups": [
+    {
+     "requirement": "pp_nominal_size",
+     "anyOf": [
+      "ppnominalsize",
+      "nominaldiameter",
+      "size",
+      "diameter",
+      "nominalsize",
+      "size/diameter"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Pipe Accessories",
+   "revitId": "OST_PipeAccessory",
+   "elementTypes": [
+    "valve"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Size",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_FlowCoefficient",
+    "OB_NormallyOpen",
+    "OB_Operation",
+    "System Name",
+    "OB_ValveMechanism",
+    "OB_WorkingTestPressure_kPa",
+    "OB_BuildingAutomationReference",
+    "OB_ExpectedServiceLife",
+    "OB_InstallationDate",
+    "Manufacturer",
+    "Model",
+    "OB_OwnerAssetIdentifier",
+    "OB_WarrantyDuration",
+    "OB_WarrantyStartDate"
+   ],
+   "lookups": [
+    {
+     "requirement": "space_ref",
+     "anyOf": [
+      "spaceref",
+      "ifcspatialcontainer",
+      "room/spaceservedorcontaining",
+      "component.space",
+      "room/space(calculated,readonly",
+      "room",
+      "space",
+      "calculated,readonly"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Plumbing Equipment",
+   "revitId": "OST_PlumbingEquipment",
+   "elementTypes": [
+    "pump"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Flow",
+    "OB_DesignHead_kPa",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_BaseDriveArrangement",
+    "OB_ConnectionSize",
+    "Manufacturer",
+    "Model",
+    "OB_MotorNameplatePower_kW",
+    "OB_NominalSpeed_rpm",
+    "OB_OnEmergencyLifeSafetyPower",
+    "Panel",
+    "Circuit Number",
+    "System Name",
+    "OB_VariableFrequencyDrive",
+    "OB_BuildingAutomationReference",
+    "OB_BarcodeAssetLabel",
+    "OB_ExpectedServiceLife",
+    "OB_InstallationDate",
+    "OB_OwnerAssetIdentifier",
+    "OB_SerialNumber",
+    "OB_WarrantyDuration",
+    "OB_WarrantyStartDate"
+   ],
+   "lookups": [
+    {
+     "requirement": "ahu_voltage_phase",
+     "anyOf": [
+      "ahuvoltagephase",
+      "ratedvoltage",
+      "numberofpoles",
+      "voltage",
+      "electricalsupply(v/phase",
+      "voltage/numberofpoles(connector",
+      "connector"
+     ]
+    },
+    {
+     "requirement": "space_ref",
+     "anyOf": [
+      "spaceref",
+      "ifcspatialcontainer",
+      "room/spaceservedorcontaining",
+      "component.space",
+      "room/space(calculated,readonly",
+      "room",
+      "space",
+      "calculated,readonly"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Sprinklers",
+   "revitId": "OST_Sprinklers",
+   "elementTypes": [
+    "sprinkler"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "OB_SprinklerType",
+    "Type Mark",
+    "Assembly Code",
+    "OB_CoverageArea",
+    "OB_HazardClassification",
+    "OB_KFactor",
+    "OB_Response",
+    "System Name",
+    "OB_TemperatureRating_C"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Fire Alarm Devices",
+   "revitId": "OST_FireAlarmDevices",
+   "elementTypes": [
+    "fire_alarm_device"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "OB_DetectionSetPoint",
+    "OB_BarcodeAssetLabel",
+    "OB_DeviceAddress",
+    "OB_ExpectedServiceLife",
+    "OB_InstallationDate",
+    "Manufacturer",
+    "Model",
+    "OB_OwnerAssetIdentifier",
+    "OB_WarrantyDuration",
+    "OB_WarrantyStartDate"
+   ],
+   "lookups": [
+    {
+     "requirement": "space_ref",
+     "anyOf": [
+      "spaceref",
+      "ifcspatialcontainer",
+      "room/spaceservedorcontaining",
+      "component.space",
+      "room/space(calculated,readonly",
+      "room",
+      "space",
+      "calculated,readonly"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Electrical Equipment",
+   "revitId": "OST_ElectricalEquipment",
+   "elementTypes": [
+    "distribution_board"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Mains",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "Enclosure",
+    "OB_MainBoard",
+    "MCB Rating",
+    "Manufacturer",
+    "Model",
+    "Mounting",
+    "Max #1 Pole Breakers",
+    "OB_OnEmergencyLifeSafetyPower",
+    "Panel",
+    "Circuit Number",
+    "Number of Poles",
+    "Short Circuit Rating",
+    "OB_BarcodeAssetLabel",
+    "OB_ExpectedServiceLife",
+    "OB_InstallationDate",
+    "OB_OwnerAssetIdentifier",
+    "OB_SerialNumber",
+    "OB_WarrantyDuration",
+    "OB_WarrantyStartDate"
+   ],
+   "lookups": [
+    {
+     "requirement": "el_voltage",
+     "anyOf": [
+      "elvoltage",
+      "ratedvoltage",
+      "voltage",
+      "distributionsystem",
+      "voltage(connector"
+     ]
+    },
+    {
+     "requirement": "space_ref",
+     "anyOf": [
+      "spaceref",
+      "ifcspatialcontainer",
+      "room/spaceservedorcontaining",
+      "component.space",
+      "room/space(calculated,readonly",
+      "room",
+      "space",
+      "calculated,readonly"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Cable Trays",
+   "revitId": "OST_CableTray",
+   "elementTypes": [
+    "cable_carrier"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Assembly Code",
+    "OB_HasCover",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "Service Type",
+    "OB_TrayConduitType"
+   ],
+   "lookups": [
+    {
+     "requirement": "cc_size",
+     "anyOf": [
+      "ccsize",
+      "nominalwidth",
+      "nominalheight",
+      "nominaldiameter",
+      "width",
+      "height",
+      "diameter(tradesize",
+      "size",
+      "size;width/height/diameter(tradesize",
+      "diameter",
+      "tradesize"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Cable Tray Fittings",
+   "revitId": "OST_CableTrayFitting",
+   "elementTypes": [
+    "cable_carrier"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Assembly Code",
+    "OB_HasCover",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "Service Type",
+    "OB_TrayConduitType"
+   ],
+   "lookups": [
+    {
+     "requirement": "cc_size",
+     "anyOf": [
+      "ccsize",
+      "nominalwidth",
+      "nominalheight",
+      "nominaldiameter",
+      "width",
+      "height",
+      "diameter(tradesize",
+      "size",
+      "size;width/height/diameter(tradesize",
+      "diameter",
+      "tradesize"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Conduits",
+   "revitId": "OST_Conduit",
+   "elementTypes": [
+    "cable_carrier"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Assembly Code",
+    "OB_HasCover",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "Service Type",
+    "OB_TrayConduitType"
+   ],
+   "lookups": [
+    {
+     "requirement": "cc_size",
+     "anyOf": [
+      "ccsize",
+      "nominalwidth",
+      "nominalheight",
+      "nominaldiameter",
+      "width",
+      "height",
+      "diameter(tradesize",
+      "size",
+      "size;width/height/diameter(tradesize",
+      "diameter",
+      "tradesize"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Conduit Fittings",
+   "revitId": "OST_ConduitFitting",
+   "elementTypes": [
+    "cable_carrier"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Assembly Code",
+    "OB_HasCover",
+    "Length",
+    "Material / Structural Material / compound structure",
+    "Service Type",
+    "OB_TrayConduitType"
+   ],
+   "lookups": [
+    {
+     "requirement": "cc_size",
+     "anyOf": [
+      "ccsize",
+      "nominalwidth",
+      "nominalheight",
+      "nominaldiameter",
+      "width",
+      "height",
+      "diameter(tradesize",
+      "size",
+      "size;width/height/diameter(tradesize",
+      "diameter",
+      "tradesize"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Electrical Fixtures",
+   "revitId": "OST_ElectricalFixtures",
+   "elementTypes": [
+    "wiring_device"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Type Mark",
+    "Assembly Code",
+    "OB_CSAConfiguration",
+    "OB_GroundFaultProtected",
+    "Elevation from Level",
+    "OB_NumberOfGangs",
+    "OB_NumberOfSockets",
+    "OB_OnEmergencyLifeSafetyPower",
+    "Panel",
+    "Circuit Number",
+    "Mains",
+    "OB_SwitchFunction"
+   ],
+   "lookups": [
+    {
+     "requirement": "el_voltage",
+     "anyOf": [
+      "elvoltage",
+      "ratedvoltage",
+      "voltage",
+      "distributionsystem",
+      "voltage(connector"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Lighting Devices",
+   "revitId": "OST_LightingDevices",
+   "elementTypes": [
+    "wiring_device"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Type Mark",
+    "Assembly Code",
+    "OB_CSAConfiguration",
+    "OB_GroundFaultProtected",
+    "Elevation from Level",
+    "OB_NumberOfGangs",
+    "OB_NumberOfSockets",
+    "OB_OnEmergencyLifeSafetyPower",
+    "Panel",
+    "Circuit Number",
+    "Mains",
+    "OB_SwitchFunction"
+   ],
+   "lookups": [
+    {
+     "requirement": "el_voltage",
+     "anyOf": [
+      "elvoltage",
+      "ratedvoltage",
+      "voltage",
+      "distributionsystem",
+      "voltage(connector"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Communication Devices",
+   "revitId": "OST_CommunicationDevices",
+   "elementTypes": [
+    "comm_security_device"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "Elevation from Level",
+    "OB_PowerSource",
+    "OB_SecurityZone",
+    "OB_VideoResolution"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Data Devices",
+   "revitId": "OST_DataDevices",
+   "elementTypes": [
+    "comm_security_device"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "Elevation from Level",
+    "OB_PowerSource",
+    "OB_SecurityZone",
+    "OB_VideoResolution"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Security Devices",
+   "revitId": "OST_SecurityDevices",
+   "elementTypes": [
+    "comm_security_device"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "Elevation from Level",
+    "OB_PowerSource",
+    "OB_SecurityZone",
+    "OB_VideoResolution"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Nurse Call Devices",
+   "revitId": "OST_NurseCallDevices",
+   "elementTypes": [
+    "comm_security_device"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "Elevation from Level",
+    "OB_PowerSource",
+    "OB_SecurityZone",
+    "OB_VideoResolution"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Telephone Devices",
+   "revitId": "OST_TelephoneDevices",
+   "elementTypes": [
+    "comm_security_device"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Type Mark",
+    "Mark",
+    "Description",
+    "Assembly Code",
+    "Elevation from Level",
+    "OB_PowerSource",
+    "OB_SecurityZone",
+    "OB_VideoResolution"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Rooms",
+   "revitId": "OST_Rooms",
+   "elementTypes": [
+    "space"
+   ],
+   "parameters": [
+    "Export to IFC As",
+    "Phase Created",
+    "OB_ProgramArea",
+    "Name",
+    "Number"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Spaces",
+   "revitId": "OST_MEPSpaces",
+   "elementTypes": [
+    "space"
+   ],
+   "parameters": [
+    "Export to IFC As",
+    "Phase Created",
+    "OB_ProgramArea",
+    "Name",
+    "Number"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Areas",
+   "revitId": "OST_Areas",
+   "elementTypes": [
+    "space"
+   ],
+   "parameters": [
+    "Export to IFC As",
+    "Phase Created",
+    "OB_ProgramArea",
+    "Name",
+    "Number"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "HVAC Zones",
+   "revitId": "OST_HVAC_Zones",
+   "elementTypes": [
+    "zone"
+   ],
+   "parameters": [
+    "Export to IFC As",
+    "Name",
+    "OB_ZoneType"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Rooms grouped by parameter",
+   "revitId": "OST_Rooms",
+   "elementTypes": [
+    "zone"
+   ],
+   "parameters": [
+    "Export to IFC As",
+    "Name",
+    "OB_ZoneType"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Topography",
+   "revitId": "OST_Topography",
+   "elementTypes": [
+    "site_terrain"
+   ],
+   "parameters": [
+    "Export to IFC As",
+    "OB_CoordinateReferenceSystem",
+    "OB_GeotechnicalReport",
+    "OB_SiteArea",
+    "OB_CutFillVolumes"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Toposolid",
+   "revitId": "OST_Toposolid",
+   "elementTypes": [
+    "site_terrain"
+   ],
+   "parameters": [
+    "Export to IFC As",
+    "OB_CoordinateReferenceSystem",
+    "OB_GeotechnicalReport",
+    "OB_SiteArea",
+    "OB_CutFillVolumes"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Site",
+   "revitId": "OST_Site",
+   "elementTypes": [
+    "site_terrain"
+   ],
+   "parameters": [
+    "Export to IFC As",
+    "OB_CoordinateReferenceSystem",
+    "OB_GeotechnicalReport",
+    "OB_SiteArea",
+    "OB_CutFillVolumes"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Hardscape",
+   "revitId": "OST_Hardscape",
+   "elementTypes": [
+    "paving_parking"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Area",
+    "OB_PavementType",
+    "Assembly Code",
+    "OB_CrossSlope_pct",
+    "OB_CurbType",
+    "OB_ParkingStalls",
+    "OB_ParkingUse",
+    "OB_PavementMarking",
+    "OB_PavementThickness"
+   ],
+   "lookups": [
+    {
+     "requirement": "wall_layers",
+     "anyOf": [
+      "walllayers",
+      "structure",
+      "layerbuildup",
+      "structure(compoundstructure",
+      "compoundstructure"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Parking",
+   "revitId": "OST_Parking",
+   "elementTypes": [
+    "paving_parking"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "Phase Created",
+    "Area",
+    "OB_PavementType",
+    "Assembly Code",
+    "OB_CrossSlope_pct",
+    "OB_CurbType",
+    "OB_ParkingStalls",
+    "OB_ParkingUse",
+    "OB_PavementMarking",
+    "OB_PavementThickness"
+   ],
+   "lookups": [
+    {
+     "requirement": "wall_layers",
+     "anyOf": [
+      "walllayers",
+      "structure",
+      "layerbuildup",
+      "structure(compoundstructure",
+      "compoundstructure"
+     ]
+    }
+   ]
+  },
+  {
+   "category": "Generic Models",
+   "revitId": "OST_GenericModel",
+   "elementTypes": [
+    "utility_structure"
+   ],
+   "parameters": [
+    "Type Name",
+    "Mark",
+    "Export to IFC As",
+    "Phase Created",
+    "OB_ChamberSize",
+    "OB_UtilityService",
+    "Type Mark",
+    "Description",
+    "Assembly Code",
+    "OB_CoverFrame",
+    "OB_Depth",
+    "OB_DropStructure",
+    "OB_HasStepsLadder",
+    "OB_InvertElevation",
+    "Material / Structural Material / compound structure",
+    "OB_RimCoverElevation"
+   ],
+   "lookups": []
+  },
+  {
+   "category": "Signage",
+   "revitId": "OST_Signage",
+   "elementTypes": [
+    "signage"
+   ],
+   "parameters": [
+    "Type Name",
+    "Export to IFC As",
+    "OB_SignCategory"
+   ],
+   "lookups": []
+  }
+ ]
+}

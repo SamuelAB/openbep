@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montréal : exigences BIM, contrats et simulation complète avec OpenBEP</title>
+<meta name="description" content="Ce que la Ville de Montréal a et n'a pas en matière de BIM, comment elle achète la conception et la construction, et une simulation complète d'un projet de la Ville mené avec OpenBEP, de la première maquette à la remise des ouvrages.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css">
+<link rel="stylesheet" href="../montreal.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../app/bep-builder.html?lang=fr">OpenBEP</a>
+    <nav class="top-links">
+      <a href="../requirements/fr/">Exigences BIM de la Ville (ébauche)</a>
+      <a href="../../compliance/">Conformité dans le temps</a>
+      <a href="../../app/bep-builder.html?lang=fr">Ouvrir le BEP Builder</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="draft"><b>Étude de cas réalisée par OpenBEP à partir de sources publiques.</b> Ce n'est pas un document de la Ville de Montréal et la Ville ne l'a pas révisé. Le projet de la simulation est fictif. Le fondateur d'OpenBEP travaille chez VIM, une des plateformes qui peuvent vérifier des maquettes par rapport à un plan.</p>
+
+  <h1>Montréal : exigences BIM, contrats et simulation complète avec OpenBEP</h1>
+  <p class="lede">La Ville de Montréal a amorcé le virage BIM, mais elle n'a publié aucune norme BIM et son contrat de construction ne dit rien des maquettes. Voici ce qui existe, comment la Ville achète, ce qui manque, et à quoi ressemblerait un projet de la Ville mené avec OpenBEP, de la première maquette à la remise des ouvrages.</p>
+
+  <div class="links">
+    <a class="card" href="../requirements/fr/"><b>Exigences BIM de la Ville (ébauche)</b><span>Ce que nous publierions si nous étions la Ville : méthodologie, livrables et clauses contractuelles arrimées à ses propres règles.</span></a>
+    <a class="card" href="../../app/bep-builder.html?lang=fr&amp;plan=/montreal/plan/montreal-aquatic-centre.openbep.json"><b>Le plan type dans le Builder</b><span>Un centre aquatique d'arrondissement, en mode traditionnel (conception-soumission-construction), avec la Ville comme donneur d'ouvrage. S'ouvre sans aucun problème bloquant.</span></a>
+    <a class="card" href="../../compliance/?data=/montreal/data/montreal-design-series.json"><b>Tableau de bord : conception</b><span>Quatre firmes de conception, un export Revit par firme chaque vendredi, vérifié par rapport au plan.</span></a>
+    <a class="card" href="../../compliance/?data=/montreal/data/montreal-construction-series.json"><b>Tableau de bord : construction et remise</b><span>L'entrepreneur et deux sous-traitants, un export avant chaque paiement mensuel, jusqu'à la remise des ouvrages.</span></a>
+  </div>
+  <p class="note">Les tableaux de bord et le contenu du plan type sont encore en anglais. Le Builder s'affiche en français.</p>
+
+  <h2>En bref</h2>
+  <ul>
+    <li><b>Aucune norme BIM publiée par la Ville.</b> Nous n'avons trouvé aucun document d'exigences BIM, aucun gabarit de plan de gestion BIM (PGB) ni aucune clause contractuelle BIM sur montreal.ca, sur le site des travaux publics de la Ville ni dans le Cahier des clauses administratives générales (CCAG, édition d'avril 2026 avec ses addenda de septembre 2026). Les mots BIM, maquette, modélisation, Revit et IFC n'apparaissent pas dans le CCAG. Les plans tels que construits sont encore des PDF annotés en rouge.<sup><a href="#s4">4</a></sup></li>
+    <li><b>Mais la Ville ne part pas de zéro.</b> Elle fait partie des donneurs d'ouvrage publics de la feuille de route gouvernementale BIM. Au 31 mars 2025, elle déclarait 19 projets de bâtiment en cours avec une approche BIM et de conception intégrée, deux bâtiments pilotes de plus de 5 M$ menés avec des exigences BIM (un PGB) et un accompagnement dédié, quatre projets de voirie, de structures et de génie civil, et un plan d'affaires BIM en voie d'être finalisé. Sa cible pour 2026 : cinq projets de bâtiment de plus de 10 M$ amorcés ou réalisés avec les exigences BIM de la Ville.<sup><a href="#s1">1</a></sup></li>
+    <li><b>La plupart des 19 projets sont des essais</b> portés par des professionnels ou des entrepreneurs externes qui ont choisi de modéliser, et non du BIM exigé par le donneur d'ouvrage.<sup><a href="#s1">1</a></sup></li>
+    <li><b>Un projet pilote est public :</b> la conception-construction d'une nouvelle cour de services dans le Plateau-Mont-Royal (appel d'offres IMM-15889), recommandée pour octroi en juin 2025 pour une dépense totale de 42,75 M$. La Ville a indiqué à la Commission sur l'examen des contrats qu'il s'agit d'un projet pilote BIM et qu'elle l'avait annoncé pendant l'appel d'offres.<sup><a href="#s3">3</a></sup></li>
+    <li><b>L'équipe est petite.</b> En novembre 2024, les responsables BIM de la Ville ont dit en conférence qu'ils étaient deux, appuyés par des consultants pour le plan d'affaires, et qu'ils mettaient en place le PGB et les exigences de niveau de développement (LOD) pour les projets pilotes de 2025.<sup><a href="#s2">2</a></sup></li>
+    <li><b>Des systèmes de gestion d'actifs s'en viennent.</b> Le PDI 2026-2035 finance un système de gestion de l'entretien (GMAO) et un système de gestion des actifs pour le Service de la gestion et de la planification des immeubles.<sup><a href="#s5">5</a></sup> Sans exigences d'information sur les actifs dès maintenant, ces systèmes seront remplis à la main à partir de PDF.</li>
+  </ul>
+  <p class="note">Ce sont des retards structurels, pas la faute de qui que ce soit. Une bonne partie de ce qui précède a été publiée par la Ville elle-même, et c'est justement ce qui permet de l'aider.</p>
+
+  <h2>Ce qui existe aujourd'hui</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Élément</th><th>État</th></tr></thead>
+    <tbody>
+      <tr><td>Politique ou norme BIM de la Ville</td><td>Aucune publiée</td></tr>
+      <tr><td>Plan d'affaires BIM (bâtiments, voirie, eau)</td><td>En voie d'être finalisé en mars 2025; non public<sup><a href="#s1">1</a></sup></td></tr>
+      <tr><td>PGB et exigences de LOD</td><td>Utilisés sur deux projets pilotes; non publics<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td>Cahier des clauses administratives générales (CCAG)</td><td>Rien sur le BIM. Plans PDF annotés en rouge dans les 30 jours suivant la réception provisoire; paiement final et libération de la retenue bloqués sans eux (art. 5.1.5)<sup><a href="#s4">4</a></sup></td></tr>
+      <tr><td>Relevés des réseaux souterrains</td><td>Oui, et c'est un bon modèle : plans XYZ géoréférencés par un arpenteur-géomètre selon le devis DTNI-12A de la Ville, relevés au chantier aux paiements progressifs de 25, 50 et 75 %, plans finaux dans les 30 jours, paiement final bloqué sans eux (art. 5.1.6)<sup><a href="#s4">4</a></sup></td></tr>
+      <tr><td>Système de coordonnées des données géographiques de la Ville</td><td>NAD83 / MTM fuseau 8 (EPSG:32188) dans les données ouvertes de la Ville<sup><a href="#s9">9</a></sup></td></tr>
+      <tr><td>Systèmes de gestion de l'entretien et des actifs immobiliers</td><td>À acquérir (PDI 2026-2035)<sup><a href="#s5">5</a></sup></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Comment la Ville achète la conception et la construction</h2>
+  <h3>La loi a changé le 1<sup>er</sup> avril 2026</h3>
+  <ul>
+    <li>La Loi sur les contrats des organismes municipaux (LCOM, RLRQ, c. C-65.01) a remplacé les règles contractuelles dispersées dans la Loi sur les cités et villes et la Charte de la Ville de Montréal. Le CCAG de la Ville y renvoie maintenant.<sup><a href="#s6">6</a></sup><sup><a href="#s4">4</a></sup></li>
+    <li>Seuils depuis le 1<sup>er</sup> janvier 2026 : appel d'offres public à partir de 139 000 $; invitation écrite d'au moins deux entreprises de 25 000 $ à 138 999 $; sous ce seuil, de gré à gré ou selon le règlement de gestion contractuelle de la Ville.<sup><a href="#s6">6</a></sup></li>
+    <li>Modes d'adjudication : plus bas prix; évaluation selon des critères, avec ou sans discussion; deux enveloppes (le prix n'est connu qu'après la note de qualité); demande de prix aux entreprises qualifiées; contrats de partenariat, dont une forme exige l'autorisation du ministre; concours d'architecture ou de design, qui exigent l'approbation du ministre tant qu'un règlement n'est pas adopté.<sup><a href="#s6">6</a></sup></li>
+    <li>Les services professionnels comprennent toujours une évaluation de la qualité, jamais le prix seul.<sup><a href="#s6">6</a></sup></li>
+    <li>Deux enveloppes : au moins 4 critères, aucun ne valant plus de 30 points sur 100; l'enveloppe de prix n'est ouverte qu'à 70 points ou plus; un facteur de 0 à 50 est fixé d'avance et gardé confidentiel jusqu'à l'ouverture des soumissions; note finale = (note + facteur) × 10 000 ÷ prix.<sup><a href="#s6">6</a></sup></li>
+    <li>L'évaluation du rendement peut maintenant se faire à tout moment pendant le contrat. Une entreprise jugée insatisfaisante au cours des deux dernières années peut être refusée.<sup><a href="#s6">6</a></sup></li>
+  </ul>
+  <h3>Les règles propres à la Ville</h3>
+  <ul>
+    <li>Évaluation du rendement des adjudicataires (directive C-OG-APP-D-21-001) : obligatoire pour les travaux de plus de 1 M$ et les services professionnels de plus de 500 000 $; note de passage de 70 %; les entreprises insatisfaisantes sont inscrites à une liste publique pendant deux ans; chaque non-conformité en cours de contrat est consignée dans des avis transmis à l'entreprise; les grilles types peuvent être « personnalisées » avec des critères propres au contrat.<sup><a href="#s7">7</a></sup></li>
+    <li>La grille du CCAG pour les entrepreneurs pondère la conformité technique à 25 %, la planification et l'échéancier à 25 %, l'administration du contrat à 25 %, la circulation et les impacts à 10 %, et la santé et sécurité à 15 % (art. 4.4.3). Les avis de redressement écrits comptent dans cette évaluation (art. 4.4.4).<sup><a href="#s4">4</a></sup></li>
+    <li>Quand la mise à jour de l'échéancier de l'entrepreneur manque à un paiement mensuel, la Ville peut retenir 0,5 % de ce paiement jusqu'à sa réception, et le garder à titre de pénalité si elle manque encore au paiement suivant (art. 5.1.14.1). Une retenue de 10 % garantit les travaux.<sup><a href="#s4">4</a></sup></li>
+    <li>Les droits d'auteur sur les plans et documents sont cédés à la Ville (art. 4.2.6). L'ordre de préséance des documents contractuels ne prévoit aucune place pour une maquette (art. 4.1.3).<sup><a href="#s4">4</a></sup></li>
+    <li>L'inspecteur général surveille l'octroi et l'exécution des contrats et peut résilier un contrat pour un manquement grave; la Commission sur l'examen des contrats examine les gros contrats avant leur octroi.<sup><a href="#s10">10</a></sup><sup><a href="#s3">3</a></sup></li>
+  </ul>
+  <p>La bonne nouvelle : chaque levier dont un cadre BIM a besoin existe déjà dans les règles de la Ville. Un paiement peut attendre un livrable (5.1.5, 5.1.6). Une petite part d'un paiement peut être retenue tant qu'un document évolutif n'est pas à jour (5.1.14.1). Les grilles d'évaluation peuvent porter des critères propres au projet. Les avis sont consignés. L'<a href="../requirements/fr/">ébauche d'exigences</a> s'accroche exactement à ces leviers.</p>
+
+  <h2>Sept écarts à combler</h2>
+  <ol>
+    <li>Aucune exigence publiée, donc chaque firme modélise à sa façon. Deux projets pilotes ne peuvent pas devenir cinq bâtiments par année sans un ensemble normalisé.</li>
+    <li>Le contrat de construction et les conventions de services professionnels ne disent rien des maquettes : aucun statut, aucune préséance, aucune date de livraison, aucune licence, aucun lien avec le paiement. Rien n'empêche donc une maquette de contredire les plans signés (aucun degré de résistance au feu dans la maquette, 2 heures sur le plan), une firme de remettre du DAO pour qu'une autre firme le modélise, ou une firme de réduire sa portée de modélisation après l'octroi. L'<a href="../requirements/fr/">ébauche</a> fait de chacun de ces points une obligation contractuelle (clauses B-12 à B-14) et resserre les exigences chaque année.</li>
+    <li>Le tel que construit est un PDF annoté en rouge, alors que la Ville achète des systèmes qui ont besoin de données structurées sur ses actifs.</li>
+    <li>Le prix pèse lourd dans la sélection, et les concepts de concours arrivent en bonne partie figés, ce qui laisse peu de place pour encadrer le BIM dès le départ. Une conférencière de la Ville a aussi dit que les exploitants n'avaient pas été consultés tôt pour un bâtiment primé.<sup><a href="#s2">2</a></sup></li>
+    <li>Les grilles d'évaluation pourraient déjà porter des critères BIM, et les avis pourraient s'appuyer sur les résultats de vérification des maquettes, mais rien ne définit une non-conformité BIM.</li>
+    <li>Une équipe BIM de deux personnes a besoin de vérifications qui roulent toutes seules, pas de revues manuelles.</li>
+    <li>Les interfaces avec les réseaux d'autres propriétaires (conduits souterrains, eau, transport collectif, distributeur d'électricité) n'ont aucun processus de maquette commun.</li>
+  </ol>
+
+  <h2>Si OpenBEP menait un projet de la Ville</h2>
+  <p>Nous avons rédigé le plan qu'un chargé de projet de la Ville rédigerait dans le <a href="../../app/bep-builder.html?lang=fr&amp;plan=/montreal/plan/montreal-aquatic-centre.openbep.json">BEP Builder</a>, pour un centre aquatique d'arrondissement fictif : mode traditionnel, conventions de services professionnels de la Ville pour les concepteurs, CCAG pour l'entrepreneur avec des clauses BIM au cahier des clauses administratives spéciales. Quatre firmes de conception, un économiste de la construction, un agent de mise en service et les personnes de la Ville responsables du BIM, des actifs et de la sécurité. 21 usages BIM, 45 types d'éléments, 11 règles de maquette, un calendrier de janvier 2027 à la remise des ouvrages en avril 2030, les vacances de la construction du Québec, le système de coordonnées de la Ville et son futur système d'entretien. Le plan s'ouvre sans aucun problème bloquant.</p>
+  <p>Ensuite, nous avons inventé les maquettes Revit et les avons exportées comme une firme le ferait avec le module OpenBepSync : un fichier par firme par export, chaque élément avec les valeurs que le plan demande. Un script vérifie chaque export par rapport au fichier d'exigences du plan, élément par élément, et alimente les tableaux de bord de conformité existants. Aucun résultat n'est écrit à la main; chaque pourcentage est compté à partir des valeurs inventées.</p>
+
+  <h3>Conception : ce que la Ville aurait vu</h3>
+  <ul>
+    <li><b>Préliminaire 100 %, 3 septembre 2027.</b> L'ingénieur en structure respecte le plan. L'architecte a 41 valeurs manquantes et l'ingénieur civil 17. L'ingénieur en mécanique-électricité en a 2 792, dont 1 954 valeurs bidon comme « TBD », et sa maquette compte 299 avertissements Revit pour une limite de 250. Le jalon n'est pas atteint, et la mécanique-électricité est nommée en premier.</li>
+    <li><b>Les codes de coûts du civil.</b> En septembre et en octobre, tous les codes UNIFORMAT II de la maquette civile sont erronés : écrits c1020 au lieu de C1020. Revit les lit avec les majuscules exactes, donc aucun ne compte. La vérification les classe comme erronés, pas vides : la correction se fait en un rechercher-remplacer, sans nouveau travail.</li>
+    <li><b>Définitif 50 %, 5 novembre 2027.</b> Chaque firme dépasse la cible de 50 %, mais le jalon échoue quand même sur les règles de maquette : avertissements Revit dans les maquettes de mécanique-électricité et d'architecture, 38 éléments de mécanique identiques empilés, 7 familles in situ dans la maquette d'architecture. Ni l'ingénieur en mécanique-électricité ni l'architecte ne remplit les conditions de paiement du plan à cette date, et le tableau de bord indique exactement quelle règle bloque chacun.</li>
+    <li><b>Décembre et janvier.</b> Des portes copiées donnent des numéros en double dans la maquette d'architecture; la règle l'attrape en moins d'une semaine et c'est corrigé au définitif 90 %, que toutes les firmes atteignent.</li>
+    <li><b>Définitif 100 %, 10 mars 2028.</b> Structure à 100 %. Une valeur manquante au civil, 2 en architecture, 163 en mécanique-électricité. C'est peu, mais la cible du plan est de 100 %, donc le tableau de bord liste exactement les éléments à corriger avant l'émission des documents d'appel d'offres.</li>
+  </ul>
+  <h3>Construction et remise des ouvrages</h3>
+  <ul>
+    <li>L'entrepreneur reprend les maquettes de conception, dont la Ville est propriétaire ou détient une licence (clause B-3 de l'ébauche). Le jalon de remise exige plus que la conception : numéros de série, dates d'installation, garanties et identifiants d'actifs sur les équipements que le système d'entretien de la Ville suivra. Ces valeurs ne peuvent être remplies qu'une fois les équipements installés.</li>
+    <li>La maquette tel que construit est vérifiée avant chaque paiement progressif de 25, 50 et 75 %, aux mêmes moments que ceux du CCAG pour les relevés par étapes des réseaux souterrains (art. 5.1.6.3).</li>
+    <li>L'électricien part de près de 60 %, parce que le jalon de remise demande des données sur les appareils que la conception n'a jamais portées; il progresse sans arrêt et atteint chaque cible de paiement. Le mécanicien garde ses valeurs à jour, mais sa maquette compte plus de 250 avertissements Revit pendant presque toute l'année 2029, et la maquette de l'entrepreneur général dépasse aussi la limite aux paiements de 50 % et de 75 %. Les valeurs seules auraient passé dans les deux cas; ce sont les règles de maquette qui échouent.</li>
+    <li><b>Remise des ouvrages, 26 avril 2030.</b> 99,8 % des 162 733 valeurs exigées sont remplies. Il en manque 8 à l'entrepreneur général, 99 au mécanicien et 200 à l'électricien. Selon l'ébauche de clauses, la retenue est libérée quand elles sont remplies, comme le CCAG le fait déjà pour les plans annotés en rouge.</li>
+  </ul>
+  <div class="links">
+    <a class="card" href="../../compliance/?data=/montreal/data/montreal-design-series.json"><b>Ouvrir le tableau de bord de conception</b><span>Firme par firme, chaque vérification, chaque semaine.</span></a>
+    <a class="card" href="../../compliance/model/?file=/montreal/data/montreal-design-elements.json"><b>Définitif 100 %, élément par élément</b><span>Quelle maquette, catégorie, type et élément manque de quoi.</span></a>
+    <a class="card" href="../../compliance/?data=/montreal/data/montreal-construction-series.json"><b>Ouvrir le tableau de bord de construction</b><span>Paiements, réception provisoire et remise des ouvrages.</span></a>
+    <a class="card" href="../../compliance/model/?file=/montreal/data/montreal-construction-elements.json"><b>Remise des ouvrages, élément par élément</b><span>Les 307 valeurs encore manquantes, et où elles sont.</span></a>
+  </div>
+
+  <h2>De Revit au tableau de bord</h2>
+  <ol class="steps">
+    <li>La Ville rédige le plan dans le BEP Builder et exporte son fichier d'exigences : quelle valeur chaque type d'élément doit porter à chaque jalon, et les règles de maquette.</li>
+    <li>Chaque firme exporte sa maquette avec le module OpenBepSync, à la main, à l'enregistrement, à la synchronisation ou chaque vendredi. Le module écrit un fichier instantané par maquette : chaque élément et les valeurs que le plan nomme. Il ne décide de rien.</li>
+    <li>Un script, ou toute plateforme de vérification qui lit les mêmes fichiers, compare chaque instantané au fichier d'exigences et écrit la série que les tableaux de bord lisent. Chaque valeur est réelle, erronée ou vide selon la règle du plan lui-même.</li>
+  </ol>
+  <p>Les formats et le travail sur le module sont documentés pour pouvoir être développés et testés (en anglais) : <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/SNAPSHOT.md">format des instantanés et règles de comptage</a>, <a href="https://github.com/SamuelAB/openbep/blob/main/revit-addin/docs/continuous-check.md">devis du module</a> et la <a href="https://github.com/SamuelAB/openbep/tree/main/montreal/tools">simulation</a> qui a produit tout ce qui précède.</p>
+
+  <h2>Ce que cette étude nous a appris sur OpenBEP</h2>
+  <ul>
+    <li>La vérification de tableau de maquette du Builder ne lisait pas les colonnes nommées avec les paramètres partagés du plan lui-même (OB_...) pour 284 des 368 exigences nommées. Corrigé dans le cadre de cette étude.</li>
+    <li>Plusieurs types d'éléments partagent une catégorie Revit (pompes, chaudières et ventilateurs sont tous de l'équipement mécanique). Le plan ne peut pas encore les distinguer, donc la simulation ne modélise que des unités de traitement d'air dans cette catégorie, et les conduites civiles sont vérifiées comme des canalisations de bâtiment. Le Builder le signale déjà; il faut une règle par type d'élément.</li>
+    <li>Les points de contrôle liés aux paiements pendant la construction ne sont pas encore des champs du Builder. Ici, ils viennent d'un petit fichier d'en-tête à côté du plan.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="s1">Gouvernement du Québec, Feuille de route gouvernementale pour la mise en œuvre de la modélisation des données du bâtiment, actualisée au 31 mars 2025, section sur la Ville de Montréal, p. 23. <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2025.pdf">sqi.gouv.qc.ca</a></li>
+    <li id="s2">CDP Génie 2024, « Avancées BIM à la Ville de Montréal », 15 novembre 2024, conférence enregistrée. <a href="https://www.youtube.com/watch?v=p-DBAypFqEs">youtube.com</a></li>
+    <li id="s3">Ville de Montréal, Commission permanente sur l'examen des contrats, rapport SMCE259551001, 16 juin 2025. <a href="http://ville.montreal.qc.ca/pls/portal/docs/page/commissions_perm_v2_fr/media/documents/rapport_cec_smce259551001.pdf">ville.montreal.qc.ca</a></li>
+    <li id="s4">Ville de Montréal, Cahier des clauses administratives générales, Exécution de travaux, édition d'avril 2026 avec les addenda 1 à 5 (septembre 2026). <a href="https://ville.montreal.qc.ca/executiontravaux/sites/default/files/ccag-modif-0405-20260924.pdf">ville.montreal.qc.ca</a></li>
+    <li id="s5">Ville de Montréal, Budget 2026 et PDI 2026-2035, fiches de projets détaillées (programme informatique du service des immeubles). <a href="https://ville.montreal.qc.ca/pls/portal/docs/PAGE/COMMISSIONS_PERM_V2_FR/MEDIA/DOCUMENTS/PR%C9SENTATION_BUDGET2026_BUDGET_PDI_20260112.PDF">ville.montreal.qc.ca</a></li>
+    <li id="s6">Ministère des Affaires municipales et de l'Habitation, Muni-Express, guide explicatif de la Loi sur les contrats des organismes municipaux, et Régime général concernant l'attribution des contrats municipaux. <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/muni_express/GUI_muni_express_lcom.pdf">guide</a>, <a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/plainte_gestion_contractuelle/gestion_contractuelle/TAB_RegimeGeneralAdjudication.pdf">tableau</a></li>
+    <li id="s7">Ville de Montréal, directive C-OG-APP-D-21-001, Évaluation du rendement des adjudicataires, 16 mars 2021. <a href="https://ville.montreal.qc.ca/pls/portal/docs/PAGE/LE_GREFFE_FR/MEDIA/DOCUMENTS/DIRECTIVE_20210316.PDF">ville.montreal.qc.ca</a></li>
+    <li id="s8">Ville de Montréal, Règlement sur la gestion contractuelle 18-038. <a href="https://ville.montreal.qc.ca/cultureloisir/fichiers/2020/09/reglement-cm18-038-gestion-contractuelle.pdf">ville.montreal.qc.ca</a></li>
+    <li id="s9">Données Québec, jeux de données de la Ville de Montréal publiés en NAD83 / MTM fuseau 8 (EPSG:32188), par exemple les limites de l'agglomération. <a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-limites-administratives-agglomeration">donneesquebec.ca</a></li>
+    <li id="s10">Ville de Montréal, Bureau de l'inspecteur général. <a href="https://montreal.ca/unites/bureau-de-linspecteur-general">montreal.ca</a></li>
+  </ol>
+</main>
+<footer><div class="wrap">OpenBEP. Texte CC BY 4.0, code Apache-2.0. Données simulées : aucune maquette, firme ou projet réel de la Ville n'a été mesuré.</div></footer>
+</body>
+</html>

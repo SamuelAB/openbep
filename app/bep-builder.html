@@ -2561,7 +2561,8 @@ function ckHealthHtml(R){const h=R.health; if(!h) return '';
   return `<div class="flag ${bad.length?'warn':'info'}"><b>Model health</b> ${items.join(' · ')}.${bad.map(x=>' '+sp(x)).join('')}${h.list.length?`<details class="more"><summary>Storeys in this file</summary><ul>${h.list.map(x=>`<li><span data-notr>${esc(x.name||'(no name)')}${x.elev!=null?' at '+x.elev:''}</span> · ${sp(`${x.n} elements`)}</li>`).join('')}</ul></details>`:''}</div>`}
 const IFC2X3={IFCLIGHTFIXTURE:['IFCFLOWTERMINAL'],IFCAIRTERMINAL:['IFCFLOWTERMINAL'],IFCSANITARYTERMINAL:['IFCFLOWTERMINAL'],IFCUNITARYEQUIPMENT:['IFCENERGYCONVERSIONDEVICE']};
 function ckClasses(c){const t=(c.ifc||'').match(/Ifc[A-Za-z]+/g)||[]; const s=new Set(t.filter(x=>!/Type$/.test(x)).map(x=>x.toUpperCase())); [...s].forEach(x=>(IFC2X3[x]||[]).forEach(y=>s.add(y))); return s}
-function ckNames(pid){const p=LB.P[pid]||{}, out=new Set([pid,...(p.ip||[]),p.l,p.cb,...String((p.rv||[])[1]||'').split(/\s*\/\s*|\s+or\s+|\(/)].filter(Boolean).map(x=>String(x).toLowerCase().replace(/[\s_\-]/g,'').replace(/\).*$/,'')));
+// The plan's own shared parameter name (OB_...) is read too, so a schedule exported with the Revit parameter names is understood.
+function ckNames(pid){const p=LB.P[pid]||{}, out=new Set([pid,...(p.ip||[]),p.l,p.cb,((typeof SP!=='undefined'&&SP.p&&SP.p[pid])||[])[0],...String((p.rv||[])[1]||'').split(/\s*\/\s*|\s+or\s+|\(/)].filter(Boolean).map(x=>String(x).toLowerCase().replace(/[\s_\-]/g,'').replace(/\).*$/,'')));
   const extra={manufacturer:['manufacturer'],model_label:['modellabel','modelreference','model'],serial_number:['serialnumber'],barcode:['barcode'],installation_date:['installationdate'],warranty_start:['warrantystartdate'],warranty_period:['warrantyperiod','warrantydurationparts'],service_life:['servicelife','expectedlife'],fire_rating:['firerating'],is_external:['isexternal'],load_bearing:['loadbearing'],asset_identifier:['assetidentifier','assettag'],article_number:['articlenumber'],door_acoustic_rating:['acousticrating'],wall_acoustic_rating:['acousticrating'],door_u_value:['thermaltransmittance'],wall_u_value:['thermaltransmittance'],door_security_rating:['securityrating'],door_self_closing:['selfclosing'],door_smoke_stop:['smokestop'],door_fire_exit:['fireexit'],door_accessible:['handicapaccessible'],wall_combustible:['combustible'],wall_flame_spread:['surfacespreadofflame'],wall_extend_to_structure:['extendtostructure'],wall_compartmentation:['compartmentation']};
   (extra[pid]||[]).forEach(x=>out.add(x)); return out}
 // A real value: not empty, not a listed default, not a filler like "x", "-" or "?", and a number where the parameter is a measure.
@@ -3991,7 +3992,9 @@ function onInput(e){
   S.edited=true; save();
   if(rr&&e.type==='change') render(true); else {renderLedger(); if(S.step===STEPS.length) $('#doc').innerHTML=mdToHtml(bepMd())}
 }
-document.addEventListener('change',e=>{if((e.target.id!=='projOpen'&&e.target.id!=='onOpenFile'&&e.target.id!=='startFile')||!e.target.files[0]) return; const r=new FileReader(); r.onload=()=>{const old=S; try{const x=JSON.parse(r.result); if(!x||typeof x!=='object'||!x.project||typeof x.project!=='object') throw 0; S=Object.assign(clone(BLANK),x,{lang:S.lang}); S.edited=true; START=false; try{render()}catch(e){S=old; render(); throw e} save(); document.documentElement.lang=S.lang||'en'; trNode(document.body); $('#copyNote')&&($('#copyNote').textContent='Project opened.'); onMsg('Project opened.')}catch(err){alert('This is not an OpenBEP project file.')}}; r.readAsText(e.target.files[0]); e.target.value=''});
+// Opens a saved project (the parsed file). Throws when it is not an OpenBEP project file; the plan on screen is then kept.
+function openPlanObj(x){const old=S; if(!x||typeof x!=='object'||!x.project||typeof x.project!=='object') throw 0; S=Object.assign(clone(BLANK),x,{lang:S.lang}); S.edited=true; START=false; try{render()}catch(e){S=old; render(); throw e} save(); document.documentElement.lang=S.lang||'en'; trNode(document.body); $('#copyNote')&&($('#copyNote').textContent='Project opened.'); onMsg('Project opened.')}
+document.addEventListener('change',e=>{if((e.target.id!=='projOpen'&&e.target.id!=='onOpenFile'&&e.target.id!=='startFile')||!e.target.files[0]) return; const r=new FileReader(); r.onload=()=>{try{openPlanObj(JSON.parse(r.result))}catch(err){alert('This is not an OpenBEP project file.')}}; r.readAsText(e.target.files[0]); e.target.value=''});
 document.addEventListener('input',onInput);
 document.addEventListener('change',onInput);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ledmin]'); if(!b) return; S.ledMin=b.dataset.ledmin==='1'; save(); renderLedger()});
@@ -4106,6 +4109,8 @@ document.addEventListener('change',e=>{if(e.target.id==='onPick'&&e.target.value
 
 // Other site pages link here as ?lang=<code> (open in that language), &country=<code> (for example jp) and &step=<n> (open at step n, counted from 1).
 const URLCTRY=new URLSearchParams(location.search).get('country');
+// Other site pages link here as ?plan=<address of a saved project file on this site> (the Montreal case study opens its plan this way). The file opens as if picked with 'Open a saved project file'. Only a file on the same site over http(s) is read.
+const URLPLAN=new URLSearchParams(location.search).get('plan');
 // The landing page's 'Open a saved project file' card comes here with ?open=1: the start choice opens with the file option picked and focused (a file picker cannot open without a click).
 const URLOPEN=new URLSearchParams(location.search).get('open'), URLSTEP=new URLSearchParams(location.search).get('step'); if(URLOPEN){START=true; OPENHL=true} else if(URLSTEP!==null) START=false;
 // The training page links here as #owner-readiness: step 2, Owner readiness section open.
@@ -4114,6 +4119,7 @@ const URLREADY=location.hash==='#owner-readiness'; if(URLREADY){S.step=2; START=
 // The LOD specification page links here as #el=<element type> to edit that element's requirements.
 {const m=/^#el=([a-z_0-9]+)$/.exec(location.hash); if(m&&LBP[m[1]]){const L=lbState(); L.cat=m[1]; const t=lbTgt(m[1]); if(t.fin) L.view=t.fin; S.step=6; START=false; history.replaceState(null,'',location.pathname+location.search)}}
 render(); document.documentElement.lang=S.lang||'en'; trNode(document.body); onInit();
+if(URLPLAN){let u=null; try{u=new URL(URLPLAN,location.href)}catch(e){} history.replaceState(null,'',location.pathname+location.hash); if(u&&u.origin===location.origin&&/^https?:$/.test(u.protocol)) fetch(u).then(r=>{if(!r.ok) throw 0; return r.json()}).then(openPlanObj).catch(()=>onMsg('This is not an OpenBEP project file.')); else onMsg('This is not an OpenBEP project file.')}
 if(URLOPEN){const b=$('#startFileBtn'); if(b){b.scrollIntoView({block:'center'}); b.focus()} history.replaceState(null,'',location.pathname+location.hash)}
 if(URLREADY){const want=['Owner readiness',trText('Owner readiness',I18N[S.lang]||{},S.lang||'en')], h=[...document.querySelectorAll('#main h3.fh')].find(x=>want.includes(x.textContent.trim())); if(h){setFold(h,false); h.scrollIntoView({block:'start'})}}
 {const h=document.querySelector('.brand .home'); if(h&&!location.pathname.includes('/app/')) h.href='https://openbep.com/'}
