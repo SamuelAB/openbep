@@ -57,6 +57,8 @@ def parameters():
                 p['els'].append(r['Element type'])
             if r['Required from LOD'] and (not p['lod'] or lod_key(r['Required from LOD']) < lod_key(p['lod'])):
                 p['lod'] = r['Required from LOD']
+            if r['Element type'] and r['Required from LOD']:
+                p.setdefault('req', {})[r['Element type']] = r['Required from LOD']
     spec = json.loads((ROOT / 'lod' / 'spec.json').read_text(encoding='utf-8'))
     by_rn = {}
     def walk(o):
@@ -79,10 +81,33 @@ def parameters():
                            'fr': src.get('lf', ''), 'els': list(src.get('els', [])), 'lod': '', 'ex': src.get('ex') or '', 'desc': src.get('d', '')}
         else:
             p['guid'], p['type'], p['group'] = s['guid'], s['type'], groups[s['group']]
+    # LOD per element type straight from the LOD spec, for parameters the manifest doesn't list there yet.
+    for c in spec['C']:
+        for key, lod, *_ in c['r']:
+            p = rows.get((spec['P'].get(key) or {}).get('rn'))
+            if p is not None and c['n'] not in p.get('req', {}):
+                p.setdefault('req', {})[c['n']] = lod
+                if c['n'] not in p['els']:
+                    p['els'].append(c['n'])
+                if not p['lod'] or lod_key(lod) < lod_key(p['lod']):
+                    p['lod'] = lod
+    for p in rows.values():
+        p['req'] = sorted(p.get('req', {}).items(), key=lambda x: (lod_key(x[1]), x[0]))
     missing = [n for n, p in rows.items() if p['kind'] == 'Shared' and n not in shared]
     if missing:
         sys.exit('Shared in the manifest but not in the shared parameter file: ' + ', '.join(missing))
     return sorted(rows.values(), key=lambda p: (p['kind'] != 'Shared', p['group'], p['name'].lower()))
+
+
+def categories():
+    """Revit categories of each element type, from the LOD spec ('Doors (OST_Doors)' -> 'Doors').
+    Element types with no Revit category (roads, rail, power lines) get none."""
+    spec = json.loads((ROOT / 'lod' / 'spec.json').read_text(encoding='utf-8'))
+    out = {}
+    for c in spec['C']:
+        cats = [m.group(1) for m in (re.match(r'(.+?) \(OST_', x) for x in c.get('rc') or []) if m]
+        out[c['n']] = list(dict.fromkeys(cats))
+    return out
 
 
 def tables_after(md, heading):
@@ -236,6 +261,7 @@ def french(P, G, F, N, page):
 
 def build():
     P, G, F, N = parameters(), graphics(), families(), naming()
+    EC = categories()
     files = {
         'openbep-naming-rules.csv': csv_text(
             ['List', 'Code or rule', 'Meaning or example', 'Not', 'Label (FR)'],
@@ -262,9 +288,11 @@ def build():
              for b in N['builtins']]),
         'openbep-parameters.csv': csv_text(
             ['Revit name', 'Shared or built-in', 'GUID', 'Data type', 'Unit', 'Instance or type', 'Group', 'Label (EN)',
-             'Label (FR)', 'Element types', 'First required at LOD', 'Example value', 'Description'],
+             'Label (FR)', 'Element types', 'Revit categories', 'First required at LOD', 'LOD per element type',
+             'Example value', 'Description'],
             [[p['name'], p['kind'], p['guid'], p['type'], p['unit'], p['scope'], p['group'], p['en'], p['fr'],
-              '; '.join(p['els']), p['lod'], p['ex'], p['desc']] for p in P]),
+              '; '.join(p['els']), '; '.join(sorted({c for e in p['els'] for c in EC.get(e, [])})), p['lod'],
+              '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc']] for p in P]),
         'openbep-materials.csv': csv_text(
             ['List', 'Name', 'Class', 'Counted in take-offs', 'Label (FR)'],
             [['Class', c, c, '', ''] for c in G['classes']] +
@@ -284,7 +312,7 @@ def build():
             ['Family', 'Family (FR)', 'Element type', 'Template', 'Types'],
             [[f['name'], f['fr'], f['el'], f['tpl'], '; '.join(f['types'])] for f in F]),
     }
-    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC}, ensure_ascii=False, separators=(',', ':'))
     page = (OUT / 'index.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
