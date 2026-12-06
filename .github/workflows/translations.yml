@@ -18,6 +18,10 @@ jobs:
           node-version: '22'
       - name: LOD data built from lod/spec.json
         run: python3 lod/build_lod.py --check
+      - name: Shared parameter names and GUIDs never change
+        run: python3 shared-parameters/freeze.py --check
+      - name: bSDD dictionary files built from the list
+        run: python3 shared-parameters/bsdd/build_bsdd.py --check
       - name: Naming lists page built from its sources
         run: python3 names/build_names.py --check
       - name: Family library list
