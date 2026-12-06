@@ -122,6 +122,8 @@ Owner ruling (2026-11-20): an IDS is used to check the Revit model itself, or a 
 New key, optional (a reader of 1.6 that ignores it reads the file as before):
 
 - `publicLayer`: what the plan lets leave the owner's hands in a lighter, read-only copy for a shared city model (step "Element requirements", section "Public layer"). `level` is `null` (not decided), `none`, `mass` (one simple volume per building, no element types, no parameters), `skin` (exterior walls, curtain walls, windows and roofs as geometry, no parameters) or `more` (the skin plus what `elements` lists, with the owner's `reason`). `elements` lists each element type in the public layer with `geometry: true` and `parameters`, the ids of its requirements the public layer also carries (always empty at `skin`). Anything not listed stays private. `fullModelAccess` states who may open the full model. OpenBEP does not make the public layer; a platform that does reads this key.
+- `plan.identifiers`: `building` (the number a city or province would recognize), `buildingRegister` (the register it comes from) and `site` (the lot number in the land register), each null until set in step "Information and software". They let a handover be placed on the map and matched to public records.
+- `plan.terrain`: `received` (the terrain model the team starts from), `handedBack` (`none`, `changed` = the area the project regrades or digs, `site` = the whole site surveyed after construction) and `handedBackBy`.
 
 ### Format 1.6 (v0.54)
 

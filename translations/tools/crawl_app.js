@@ -41,6 +41,9 @@ await walk();
   for (const l of ['', 'none', 'mass', 'more', 'skin']) { await g(6); await page.selectOption('#pub-lvl', l); await page.waitForTimeout(150); await openAll();
     if (l === 'more') { await g(13); await g(6); await page.locator('[data-pubel="door"]').check(); await page.waitForTimeout(150); await page.locator('[data-lbsel="door"]').first().click(); await page.waitForTimeout(150); await page.locator('[data-pubpar]').first().check(); await page.waitForTimeout(150); await openAll(); }
     await g(13); } }
+// Terrain hand-back: each choice, then the plan text.
+{ const g = async i => { await page.locator(`#steps [data-step="${i}"]`).click(); await page.waitForTimeout(150); await openAll(); await page.waitForTimeout(150); };
+  for (const l of ['', 'none', 'site', 'changed']) { await g(8); await page.selectOption('#i-tout', l); await page.waitForTimeout(150); await openAll(); await g(13); } }
 for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
 await page.selectOption('#langSel', 'fr');
 await walk();
