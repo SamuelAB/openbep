@@ -58,7 +58,10 @@ def parameters():
             if r['Required from LOD'] and (not p['lod'] or lod_key(r['Required from LOD']) < lod_key(p['lod'])):
                 p['lod'] = r['Required from LOD']
             if r['Element type'] and r['Required from LOD']:
-                p.setdefault('req', {})[r['Element type']] = r['Required from LOD']
+                # The manifest can list an element type more than once (one row per BIM use): keep the earliest LOD.
+                q = p.setdefault('req', {})
+                if r['Element type'] not in q or lod_key(r['Required from LOD']) < lod_key(q[r['Element type']]):
+                    q[r['Element type']] = r['Required from LOD']
     spec = json.loads((ROOT / 'lod' / 'spec.json').read_text(encoding='utf-8'))
     by_rn = {}
     def walk(o):
@@ -72,6 +75,12 @@ def parameters():
                 walk(v)
     walk(spec)
     by_rn.update(view_parameters())
+    # Parameters on Project Information, not on an element type (shared-parameters/freeze.py PROJECT).
+    by_rn.update({
+        'OB_BuildingIdentifier': {'l': 'Building identifier', 'lf': 'Identifiant du bâtiment', 'sc': 'instance', 'els': ['Project Information'], 'ex': 'SSC-0412',
+                                  'd': 'The number a city or province would recognize for this building, from the register the BIM execution plan names.'},
+        'OB_SiteIdentifier': {'l': 'Site identifier', 'lf': 'Identifiant du site', 'sc': 'instance', 'els': ['Project Information'], 'ex': 'Lot 1 234 567',
+                              'd': 'The lot number of the site in the land register, as written in the BIM execution plan.'}})
     for n, s in shared.items():
         p = rows.get(n)
         if p is None:
