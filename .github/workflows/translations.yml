@@ -26,12 +26,13 @@ jobs:
         run: python3 compliance/build_example.py --check
       - name: Lookup rules
         run: node translations/tools/test_i18n.js
+      - name: Install a headless browser
+        run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      # These two load translations/tools/reqfile_parity.js, which needs playwright.
       - name: Per-element check equals the reference evaluator
         run: node compliance/test/test_reqeval.js
       - name: Montreal simulation and add-in read list built from their scripts
         run: node montreal/tools/simulate.js --check && node compliance/tools/read_plan.js montreal/plan/OpenBEP-requirements-montreal.json revit-addin/OpenBepSync/test/snapshot-read-plan-montreal.json --check
-      - name: Install a headless browser
-        run: npm install --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
       - name: Open every page and list what it shows
         run: node translations/tools/crawl_app.js
       - name: Requirement file gives the Builder's own check result
