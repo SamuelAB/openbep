@@ -1,7 +1,7 @@
 // The Montréal example plan, opened in the BEP Builder from the case study's link (?plan=...):
 //   1. it opens with 0 blocking issues (rule: example plans never open with a blocking issue);
 //   2. the requirement file the Builder exports from it equals montreal/plan/OpenBEP-requirements-montreal.json
-//      (all but the "generated" time), so the dashboards are built from what the Builder really writes.
+//      (all but the "generated" time and the Builder version number), so the dashboards are built from what the Builder really writes.
 // --write saves the exported requirement file (after a legitimate change to the Builder or the plan).
 // Needs Playwright + Chromium, like the other CI browser tests.
 'use strict';
@@ -35,7 +35,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#reqBtn').click()]);
     const got = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
     if (process.argv.includes('--write')) { fs.writeFileSync(REQ, JSON.stringify(got)); console.log('wrote ' + REQ); }
-    const want = JSON.parse(fs.readFileSync(REQ, 'utf8')); delete got.plan.generated; delete want.plan.generated;
+    const want = JSON.parse(fs.readFileSync(REQ, 'utf8')); for (const k of ["generated", "builderVersion"]) { delete got.plan[k]; delete want.plan[k]; }
     if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error('montreal/plan/OpenBEP-requirements-montreal.json differs from what the Builder exports: run node montreal/tools/test_plan.js --write, then node montreal/tools/simulate.js');
     if (errors.length) throw new Error(errors.join('\n'));
     console.log(`MONTREAL PLAN OK: ${m[1]} open issues, 0 blocking; requirement file equals the Builder's export`);
