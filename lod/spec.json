@@ -39,7 +39,8 @@
   "06 Electrical and communications",
   "07 Site and civil",
   "08 Rail, bridges and tunnels",
-  "09 Specialty systems"
+  "09 Specialty systems",
+  "10 Power transmission and substations"
  ],
  "P": {
   "ifc_export_class": {
@@ -13187,6 +13188,1329 @@
    ],
    "rn": "Design Option",
    "rk": "builtin"
+  },
+  "hv_rated_voltage": {
+   "l": "Nominal system voltage",
+   "lf": "Tension nominale du réseau",
+   "t": "IfcElectricVoltageMeasure",
+   "u": "kV",
+   "ex": "315",
+   "d": "Nominal voltage of the system the equipment is connected to.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_NominalSystemVoltage_kV",
+   "guid": "c6c92208-c994-5228-95b2-0a6de19365e8"
+  },
+  "hv_max_voltage": {
+   "l": "Rated maximum voltage",
+   "lf": "Tension assignée maximale",
+   "t": "IfcElectricVoltageMeasure",
+   "u": "kV",
+   "ex": "330",
+   "d": "Highest system voltage the equipment is rated for.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_RatedMaximumVoltage_kV",
+   "guid": "d4d7593b-b8cd-5518-bba6-8cd29a89d7ca"
+  },
+  "hv_sil": {
+   "l": "Switching impulse level",
+   "lf": "Tenue aux chocs de manœuvre",
+   "t": "IfcElectricVoltageMeasure",
+   "u": "kV",
+   "ex": "850",
+   "d": "Switching impulse withstand voltage, where the voltage class calls for one.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_SwitchingImpulseLevel_kV",
+   "guid": "40354e52-69e1-5c11-a3fd-b643d0a14aec"
+  },
+  "hv_short_time_current": {
+   "l": "Rated short-time withstand current",
+   "lf": "Courant de courte durée admissible assigné",
+   "t": "IfcElectricCurrentMeasure",
+   "u": "kA",
+   "ex": "50",
+   "d": "Fault current the equipment carries for its rated duration without damage.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_ShortTimeWithstandCurrent_kA",
+   "guid": "a37fbdfb-aaef-55f1-b272-dfe3993afb8f"
+  },
+  "hv_clearance_ground": {
+   "l": "Phase-to-ground clearance",
+   "lf": "Distance d’isolement phase-terre",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "2100",
+   "d": "Minimum air distance between live parts and grounded parts that the design keeps.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_PhaseToGroundClearance",
+   "guid": "2aee87c0-4c4b-54cc-9a1f-c78fda3fe9c5"
+  },
+  "hv_rated_power": {
+   "l": "Rated power by cooling mode",
+   "lf": "Puissance assignée par mode de refroidissement",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "60/80/100 MVA",
+   "d": "Rated power of the transformer or reactor in each cooling mode.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_RatedPowerByCoolingMode",
+   "guid": "96338657-bf78-5b56-91e6-dfa6f1f22d6d"
+  },
+  "hv_winding_voltages": {
+   "l": "Winding voltages",
+   "lf": "Tensions des enroulements",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "315 / 25 kV",
+   "d": "Rated voltage of each winding, high voltage first, with the tertiary where there is one.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_WindingVoltages",
+   "guid": "7bc6c755-c8a3-57e4-96e3-edfcafa85039"
+  },
+  "hv_bil": {
+   "l": "Basic insulation level (BIL)",
+   "lf": "Niveau d’isolement (tenue aux chocs de foudre)",
+   "t": "IfcElectricVoltageMeasure",
+   "u": "kV",
+   "ex": "1050",
+   "d": "Lightning impulse withstand voltage.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_BasicInsulationLevel_kV",
+   "guid": "8abf3abb-955f-5dfb-91a3-691059e2f2e8"
+  },
+  "hv_rated_current": {
+   "l": "Rated continuous current",
+   "lf": "Courant assigné en service continu",
+   "t": "IfcElectricCurrentMeasure",
+   "u": "A",
+   "ex": "3150",
+   "d": "Current the equipment carries continuously.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_RatedContinuousCurrent_A",
+   "guid": "1293bdaa-7b31-5050-b091-6b1105a7f9f0"
+  },
+  "hv_breaking_current": {
+   "l": "Rated short-circuit breaking current",
+   "lf": "Pouvoir de coupure assigné en court-circuit",
+   "t": "IfcElectricCurrentMeasure",
+   "u": "kA",
+   "ex": "50",
+   "d": "Fault current the device can interrupt.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_ShortCircuitBreakingCurrent_kA",
+   "guid": "8ceebf3c-0649-5f48-a8db-6d58746e3d5b"
+  },
+  "hv_insulating_medium": {
+   "l": "Insulating medium",
+   "lf": "Milieu isolant",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "SF6",
+   "d": "Gas, liquid or solid that insulates the live parts: SF6, vacuum, air, mineral oil, ester.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_InsulatingMedium",
+   "guid": "c8ba931e-111b-5fa2-b056-c380f15a02df"
+  },
+  "hv_gas_mass": {
+   "l": "Insulating gas mass",
+   "lf": "Masse de gaz isolant",
+   "t": "IfcMassMeasure",
+   "u": "kg",
+   "ex": "42",
+   "d": "Mass of insulating gas in the equipment as filled, for the gas inventory.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_InsulatingGasMass_kg",
+   "guid": "3a593ec4-f74b-59db-b66f-eb96ccf0c637"
+  },
+  "hv_operating_mechanism": {
+   "l": "Operating mechanism",
+   "lf": "Mécanisme de commande",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Spring, motor charged",
+   "d": "How the device is operated: spring, hydraulic, pneumatic, motor or manual.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_OperatingMechanism",
+   "guid": "0aeb59a4-b83c-57db-857d-a58dfdee5edc"
+  },
+  "hv_bay": {
+   "l": "Bay designation",
+   "lf": "Désignation de la travée",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Bay 3, line L3013",
+   "d": "Bay or position of the equipment in the substation layout.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_BayDesignation",
+   "guid": "48f963fd-5350-5ac9-9739-8bffdfd78a41"
+  },
+  "hv_sld_ref": {
+   "l": "Single-line diagram reference",
+   "lf": "Référence au schéma unifilaire",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "52-3",
+   "d": "Device designation on the single-line diagram, so the model and the diagram name the same thing.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_SingleLineDiagramReference",
+   "guid": "23a6aa03-8497-5a02-9751-d8aa74036832"
+  },
+  "hv_phase": {
+   "l": "Electrical phase",
+   "lf": "Phase électrique",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "A",
+   "d": "Phase the single-phase item belongs to (A, B or C), or 3 for a three-phase unit.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_ElectricalPhase",
+   "guid": "ea36c311-755c-5e51-87c1-1a822757b0ab"
+  },
+  "hv_circuit": {
+   "l": "Circuit designation",
+   "lf": "Désignation du circuit",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "L3013",
+   "d": "Owner's number of the line or circuit the element belongs to.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_CircuitDesignation",
+   "guid": "149332d9-cc66-5853-89b4-407a4f19aca1"
+  },
+  "hv_cooling_class": {
+   "l": "Cooling class",
+   "lf": "Mode de refroidissement",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "ONAN/ONAF",
+   "d": "Cooling method code of the transformer or reactor.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_CoolingClass",
+   "guid": "78d2a96e-b825-5db4-8b58-a17ff966f490"
+  },
+  "hv_oil_volume": {
+   "l": "Insulating liquid volume",
+   "lf": "Volume de liquide isolant",
+   "t": "IfcVolumeMeasure",
+   "u": "L",
+   "ex": "45000",
+   "d": "Volume of insulating liquid, which sizes the containment.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_InsulatingLiquidVolume_L",
+   "guid": "0705bae2-8b91-5301-b0b1-e5531b303ded"
+  },
+  "hv_tap_changer": {
+   "l": "Tap changer",
+   "lf": "Changeur de prises",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "On-load, ±16 steps",
+   "d": "Type of tap changer and its range.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_TapChanger",
+   "guid": "f82b133b-badd-52ed-b82d-6f8de405eb2d"
+  },
+  "hv_sound_level": {
+   "l": "Sound pressure level",
+   "lf": "Niveau de pression acoustique",
+   "t": "IfcReal",
+   "u": "dB(A)",
+   "ex": "72",
+   "d": "Guaranteed sound pressure level at rated conditions.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_SoundPressureLevel_dBA",
+   "guid": "f6deb832-92bf-57aa-8122-319b96a26cde"
+  },
+  "hv_ratio": {
+   "l": "Transformation ratio",
+   "lf": "Rapport de transformation",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "2000:5",
+   "d": "Ratio of an instrument transformer.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_TransformationRatio",
+   "guid": "e2f4ef0f-245f-5021-b0a3-813a044ebed9"
+  },
+  "hv_accuracy_class": {
+   "l": "Accuracy class",
+   "lf": "Classe de précision",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "0.3B1.8",
+   "d": "Metering or protection accuracy class.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_AccuracyClass",
+   "guid": "a467f973-1032-561e-b526-93996ce686e5"
+  },
+  "hv_mcov": {
+   "l": "Maximum continuous operating voltage",
+   "lf": "Tension maximale de régime permanent (MCOV)",
+   "t": "IfcElectricVoltageMeasure",
+   "u": "kV",
+   "ex": "209",
+   "d": "Highest voltage a surge arrester withstands continuously.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_MaximumContinuousOperatingVoltage_kV",
+   "guid": "4d8f27ed-112c-5664-a9b0-0cddbf4e8a28"
+  },
+  "hv_conductor": {
+   "l": "Conductor type and size",
+   "lf": "Type et calibre du conducteur",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "ACSR 1354 kcmil",
+   "d": "Conductor, bus tube or cable designation with its size.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_ConductorTypeAndSize",
+   "guid": "b1b4749b-de29-566b-b33a-b0e0151532e7"
+  },
+  "hv_ampacity": {
+   "l": "Ampacity",
+   "lf": "Courant admissible",
+   "t": "IfcElectricCurrentMeasure",
+   "u": "A",
+   "ex": "2000",
+   "d": "Current the conductor carries at its design temperature.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Ampacity_A",
+   "guid": "e8c071c5-4bf4-5fea-acae-3cbaeb789680"
+  },
+  "hv_phase_spacing": {
+   "l": "Phase spacing",
+   "lf": "Écartement entre phases",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "4500",
+   "d": "Centre-to-centre distance between phases.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_PhaseSpacing",
+   "guid": "a8e40068-0eab-5721-a04b-dfefdc180701"
+  },
+  "hv_cable_insulation": {
+   "l": "Cable insulation",
+   "lf": "Isolation du câble",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "XLPE",
+   "d": "Insulation system of a high-voltage or medium-voltage cable.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_CableInsulation",
+   "guid": "8d534f37-a707-5d6a-ab2c-60e80462c579"
+  },
+  "hv_pc_function": {
+   "l": "Protection or control function",
+   "lf": "Fonction de protection ou de commande",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Line protection A",
+   "d": "What the panel or device does in the protection and control scheme.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_ProtectionOrControlFunction",
+   "guid": "7f6ac95a-1a9c-5a04-bd91-ba0a0750880e"
+  },
+  "hv_control_voltage": {
+   "l": "Control voltage",
+   "lf": "Tension de commande",
+   "t": "IfcElectricVoltageMeasure",
+   "u": "V",
+   "ex": "129",
+   "d": "Auxiliary supply voltage of the panel or mechanism, direct current unless stated.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_ControlVoltage_V",
+   "guid": "84f56e98-73d2-5d2c-aff7-a479be95629b"
+  },
+  "hv_battery_capacity": {
+   "l": "Battery capacity",
+   "lf": "Capacité de la batterie",
+   "t": "IfcReal",
+   "u": "Ah",
+   "ex": "400",
+   "d": "Rated capacity of the station battery.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_BatteryCapacity_Ah",
+   "guid": "7d152b39-8df2-5d48-bc2b-623247f9ad1d"
+  },
+  "hv_burial_depth": {
+   "l": "Burial depth",
+   "lf": "Profondeur d’enfouissement",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "500",
+   "d": "Depth of the buried conductor, duct or cable below finished grade.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_BurialDepth",
+   "guid": "7b701198-ceea-5ee3-8139-6fc8d20a0a5d"
+  },
+  "hv_ground_resistance": {
+   "l": "Measured ground resistance",
+   "lf": "Résistance de terre mesurée",
+   "t": "IfcReal",
+   "u": "Ω",
+   "ex": "0.4",
+   "d": "Resistance of the grounding system measured after installation.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_MeasuredGroundResistance_ohm",
+   "guid": "5ed1a9f1-2b49-5850-b876-973d480a83c8"
+  },
+  "hv_duct_arrangement": {
+   "l": "Duct arrangement",
+   "lf": "Disposition des conduits",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "3 x 3, 150 mm, concrete encased",
+   "d": "Number, size and encasement of the ducts in the bank.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_DuctArrangement",
+   "guid": "b468acd1-ed85-56bd-9a29-e592610e056a"
+  },
+  "hv_spare_ducts": {
+   "l": "Spare ducts",
+   "lf": "Conduits de réserve",
+   "t": "IfcInteger",
+   "u": null,
+   "ex": "2",
+   "d": "Number of empty ducts left for future circuits.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_SpareDucts",
+   "guid": "3b5d1e6a-ce2b-5ce7-9207-b12027c1e587"
+  },
+  "tl_structure_type": {
+   "l": "Line structure type",
+   "lf": "Type de support de ligne",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Lattice tower, suspension",
+   "d": "Kind of line support and its function: suspension, angle, dead-end, on a lattice tower, tubular pole or wood pole.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_LineStructureType",
+   "guid": "873926c8-01ac-5408-b3ba-2abac24690bc"
+  },
+  "tl_structure_height": {
+   "l": "Structure height",
+   "lf": "Hauteur du support",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "m",
+   "ex": "42.5",
+   "d": "Height of the line support above its foundation.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_StructureHeight",
+   "guid": "7c4b03bb-1dc4-5103-b8ec-c404eb3fe651"
+  },
+  "tl_line_angle": {
+   "l": "Line angle",
+   "lf": "Angle de la ligne",
+   "t": "IfcPlaneAngleMeasure",
+   "u": "°",
+   "ex": "12.5",
+   "d": "Change of direction of the line at the support.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_LineAngle_deg",
+   "guid": "c308148f-255c-5765-8e2a-50a73f4f1ae8"
+  },
+  "tl_foundation_type": {
+   "l": "Line foundation type",
+   "lf": "Type de fondation du support",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Drilled shaft",
+   "d": "Foundation of the line support: grillage, drilled shaft, rock anchor, pile.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_LineFoundationType",
+   "guid": "67b24873-63de-5140-a4ff-4e9d0872890b"
+  },
+  "tl_sag": {
+   "l": "Design sag",
+   "lf": "Flèche de calcul",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "m",
+   "ex": "14.2",
+   "d": "Sag of the span in the load case that governs clearance: maximum conductor temperature or ice.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_DesignSag",
+   "guid": "2fa83447-ebe8-5cc9-b97e-0c3c505a3781"
+  },
+  "tl_tension": {
+   "l": "Design tension",
+   "lf": "Tension mécanique de calcul",
+   "t": "IfcForceMeasure",
+   "u": "kN",
+   "ex": "45",
+   "d": "Maximum design tension of the conductor, in the load case that governs.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_DesignTension_kN",
+   "guid": "54fbd66a-a61d-5806-b743-7efb3a3c6a38"
+  },
+  "tl_ground_clearance": {
+   "l": "Minimum clearance to ground",
+   "lf": "Dégagement minimal au sol",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "m",
+   "ex": "8.5",
+   "d": "Lowest design height of the conductor above ground or the crossed object in the span.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_MinimumClearanceToGround",
+   "guid": "2a696146-68ea-598c-81b5-cc2286b0089c"
+  },
+  "tl_bundle": {
+   "l": "Conductors per phase",
+   "lf": "Conducteurs par phase",
+   "t": "IfcInteger",
+   "u": null,
+   "ex": "2",
+   "d": "Number of sub-conductors in each phase bundle.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_ConductorsPerPhase",
+   "guid": "d18982e0-83ed-5241-820c-042987c0ac41"
+  },
+  "tl_insulator": {
+   "l": "Insulator string",
+   "lf": "Chaîne d’isolateurs",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Glass, 18 units, I-string",
+   "d": "Insulator material, number of units and arrangement.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_InsulatorString",
+   "guid": "b400c877-d52f-577d-87a5-8fc39fa1299b"
+  },
+  "row_width": {
+   "l": "Right-of-way width",
+   "lf": "Largeur de l’emprise",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "m",
+   "ex": "60",
+   "d": "Width of the corridor reserved for the line.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_RightOfWayWidth",
+   "guid": "8a6c81ee-2ee8-56b6-91ea-4f688d97dca8"
+  },
+  "row_land_right": {
+   "l": "Land right",
+   "lf": "Droit foncier",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Servitude",
+   "d": "Owner's right on the land: owned, servitude (easement), permit or lease.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_LandRight",
+   "guid": "05d22691-0376-5d40-bc36-fdcac8e4b8d9"
+  },
+  "row_lot": {
+   "l": "Lot number",
+   "lf": "Numéro de lot",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "1 234 567",
+   "d": "Lot number in the land register (cadastre) the zone lies on.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_LotNumber",
+   "guid": "128f12eb-5757-5dd7-b814-2ab8e15bb194"
+  },
+  "row_vegetation_class": {
+   "l": "Vegetation management class",
+   "lf": "Classe de maîtrise de la végétation",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Compatible low vegetation",
+   "d": "How vegetation is managed in the zone.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_VegetationManagementClass",
+   "guid": "f217e186-3bea-52b8-82dd-a08ea1dc51a8"
+  },
+  "gis_feature_id": {
+   "l": "GIS feature identifier",
+   "lf": "Identifiant de l’entité géographique (SIG)",
+   "t": "IfcIdentifier",
+   "u": null,
+   "ex": "HQ-LT-3013-0457",
+   "d": "Identifier of the same object in the owner's geographic information system, so the model and the map can be joined.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_GISFeatureIdentifier",
+   "guid": "f7821599-7d08-5413-bbb5-f3e4e6738f5f"
   }
  },
  "C": [
@@ -40811,6 +42135,4603 @@
     {
      "t": "Aircraft are not modelled as elements; their outlines are reference geometry for clearance checks only."
     }
+   ]
+  },
+  {
+   "id": "hv_transformer",
+   "n": "Power transformers and shunt reactors",
+   "nf": "Transformateurs de puissance et inductances shunt",
+   "uf": [
+    "G4011"
+   ],
+   "mf": [
+    "33 73 00",
+    "33 73 13",
+    "33 75 43"
+   ],
+   "oc": [
+    "23-35 13 17"
+   ],
+   "rc": [
+    "Electrical Equipment (OST_ElectricalEquipment)"
+   ],
+   "ifc": "IfcTransformer.VOLTAGE; shunt reactors as IfcElectricFlowStorageDevice.INDUCTOR (IFC 4.3)",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.0",
+   "g": {
+    "100": "Transformer bay shown as a zone on the substation layout.",
+    "200": "Generic block at approximate size in its bay, with the high-voltage and low-voltage sides identifiable.",
+    "300": "Designed overall size with radiators, conservator and bushings, on its foundation, with electrical clearances, oil containment, oil-water separator and fire walls.",
+    "350": "Adds bushing terminal positions, cable and bus connections, cooling and control cabinets, the transport and removal path, and anchorage.",
+    "400": "Manufacturer geometry from approved drawings.",
+    "500": "Installed unit with nameplate data and surveyed position."
+   },
+   "gx": [
+    {
+     "t": "Transformer bay shown as a zone on the layout, with the planned voltage levels named.",
+     "f": "100",
+     "k": "place",
+     "u": [
+      "design_review",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Generic block at the approximate overall length, width and height, placed in its bay.",
+     "f": "200",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Tank, radiators or coolers, conservator and bushings at designed overall dimensions.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Unit located on its foundation with the high-voltage, low-voltage and tertiary sides identifiable.",
+     "f": "300",
+     "k": "place",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Electrical clearance envelope around live parts modelled as a separate switchable solid.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Oil containment basin, its drain to the oil-water separator and fire walls modelled at designed size around the unit.",
+     "f": "300",
+     "k": "part",
+     "u": [
+      "coordination",
+      "quantities",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Bushing terminals shown at their designed positions and heights, ready for bus or cable connection.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Cooling control cabinet, marshalling box and tap changer drive shown with their door swing and working space.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "fm"
+     ]
+    },
+    {
+     "t": "Transport, jacking and removal path from the access road to the foundation modelled as a zone.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "fm"
+     ]
+    },
+    {
+     "t": "Anchorage, rails or skid supports shown at their designed positions on the foundation.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination",
+      "prefab"
+     ]
+    },
+    {
+     "t": "Installed position surveyed and recorded with its stated accuracy.",
+     "f": "500",
+     "k": "rec",
+     "u": [
+      "handover",
+      "asset_reg"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Windings, core and tap changer internals are not modelled; see the manufacturer's data and test reports."
+    },
+    {
+     "t": "Control wiring between cabinets is not modelled; it is in the wiring diagrams and cable schedule."
+    },
+    {
+     "t": "Nameplate values are recorded in parameters, not as geometry."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_power",
+     "200",
+     [
+      "design_review",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_voltage",
+     "200",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_bay",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "mark",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     "Owner's equipment designation"
+    ],
+    [
+     "hv_sld_ref",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "hv_winding_voltages",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_max_voltage",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_sil",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "tx_vector_group",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "tx_impedance",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_bil",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_cooling_class",
+     "300",
+     [
+      "design_review",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "hv_tap_changer",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_insulating_medium",
+     "300",
+     [
+      "design_review",
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "hv_oil_volume",
+     "300",
+     [
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "hv_sound_level",
+     "300",
+     [
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_clearance_ground",
+     "300",
+     [
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "gross_weight",
+     "350",
+     [
+      "coordination",
+      "prefab"
+     ],
+     "Transport weight and filled weight"
+    ],
+    [
+     "manufacturer",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed product (as-built), not basis of design"
+    ],
+    [
+     "model_label",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed model"
+    ],
+    [
+     "serial_number",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "warranty_start",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "warranty_period",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Authoring: Revit Electrical Equipment family, or the substation design tool with a native export agreed in the plan"
+   ]
+  },
+  {
+   "id": "hv_breaker",
+   "n": "High-voltage circuit breakers and disconnect switches",
+   "nf": "Disjoncteurs et sectionneurs à haute tension",
+   "uf": [
+    "G4011"
+   ],
+   "mf": [
+    "33 75 00",
+    "33 75 19"
+   ],
+   "oc": [
+    "23-35 29 00"
+   ],
+   "rc": [
+    "Electrical Equipment (OST_ElectricalEquipment)"
+   ],
+   "ifc": "IfcProtectiveDevice.CIRCUITBREAKER; disconnect switch as IfcSwitchingDevice.SWITCHDISCONNECTOR, the closest class, although a disconnect switch breaks no load; earthing switch as IfcProtectiveDevice.EARTHINGSWITCH",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.1",
+   "g": {
+    "100": "Switching bays shown as zones on the substation layout.",
+    "200": "Generic devices at approximate size and position in each bay.",
+    "300": "Designed device size on its support structure, pole spacing, terminal heights and electrical clearances, open and closed positions for disconnect switches.",
+    "350": "Adds terminal connection points, operating mechanism and control cabinet with working space, foundations and anchor bolts.",
+    "400": "Manufacturer geometry from approved drawings.",
+    "500": "Installed device with nameplate data and surveyed position."
+   },
+   "gx": [
+    {
+     "t": "Switching bays shown as zones on the layout, one per line, transformer or bus section.",
+     "f": "100",
+     "k": "place",
+     "u": [
+      "design_review",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Generic device per pole at approximate size, placed in its bay in single-line order.",
+     "f": "200",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Device and its support structure at designed overall dimensions and pole spacing.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Disconnect switch blades shown in the open and closed positions as switchable solids.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Electrical clearance envelope around live parts modelled as a separate switchable solid.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Terminal pads shown at designed positions and heights for bus or conductor connection.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Operating mechanism and control cabinet shown with door swing and working space.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "fm"
+     ]
+    },
+    {
+     "t": "Foundations and anchor bolt pattern shown at their designed positions.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination",
+      "prefab"
+     ]
+    },
+    {
+     "t": "Installed position surveyed and recorded with its stated accuracy.",
+     "f": "500",
+     "k": "rec",
+     "u": [
+      "handover",
+      "asset_reg"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Interrupters, contacts and mechanism internals are not modelled; see the manufacturer's data."
+    },
+    {
+     "t": "Interlocking logic is not geometry; it is in the protection and control drawings."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_voltage",
+     "200",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_bay",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "mark",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     "Owner's equipment designation"
+    ],
+    [
+     "hv_sld_ref",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "hv_max_voltage",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_current",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_short_time_current",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_breaking_current",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     "Circuit breakers only"
+    ],
+    [
+     "hv_bil",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_insulating_medium",
+     "300",
+     [
+      "design_review",
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "hv_operating_mechanism",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "hv_control_voltage",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_phase_spacing",
+     "300",
+     [
+      "coordination",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_clearance_ground",
+     "300",
+     [
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "gross_weight",
+     "350",
+     [
+      "coordination",
+      "prefab"
+     ],
+     ""
+    ],
+    [
+     "hv_gas_mass",
+     "500",
+     [
+      "fm",
+      "asset_reg",
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "manufacturer",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed product (as-built), not basis of design"
+    ],
+    [
+     "model_label",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed model"
+    ],
+    [
+     "serial_number",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "warranty_start",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "warranty_period",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Authoring: Revit Electrical Equipment family, or the substation design tool with a native export agreed in the plan"
+   ]
+  },
+  {
+   "id": "hv_gis",
+   "n": "Gas-insulated and metal-enclosed switchgear",
+   "nf": "Appareillage sous enveloppe métallique et à isolation gazeuse",
+   "uf": [
+    "G4011"
+   ],
+   "mf": [
+    "33 77 00",
+    "26 13 00"
+   ],
+   "oc": [
+    "23-35 31 31"
+   ],
+   "rc": [
+    "Electrical Equipment (OST_ElectricalEquipment)"
+   ],
+   "ifc": "IfcElectricDistributionBoard.SWITCHBOARD, one per bay or lineup",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.1",
+   "g": {
+    "100": "Switchgear room or hall allowance.",
+    "200": "Generic lineup at approximate length, depth and height in its room.",
+    "300": "Designed bays with overall size, bay order, working and maintenance clearances, and the crane or handling space above.",
+    "350": "Adds cable and bus duct connection points, floor openings and embedded rails, local control cabinets and gas compartment boundaries.",
+    "400": "Manufacturer geometry from approved drawings.",
+    "500": "Installed lineup with nameplate data per bay."
+   },
+   "gx": [
+    {
+     "t": "Switchgear room or hall shown as a mass at the planned location.",
+     "f": "100",
+     "k": "place",
+     "u": [
+      "design_review",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Generic lineup at approximate overall size, with the number of bays noted.",
+     "f": "200",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Each bay modelled at designed width, depth and height, in single-line order.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Working, withdrawal and maintenance clearance zones modelled as separate switchable solids.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check",
+      "fm"
+     ]
+    },
+    {
+     "t": "Crane hook envelope or handling space above the lineup modelled as a zone.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "fm"
+     ]
+    },
+    {
+     "t": "Cable, bus duct and line exit connection points shown at their designed positions.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Floor openings, cable basement penetrations and embedded rails shown under each bay.",
+     "f": "350",
+     "k": "open",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Local control cabinets shown with door swing and working space.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "fm"
+     ]
+    },
+    {
+     "t": "Future bays shown as reserved space with the same clearances.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Interrupters and internal conductors are not modelled; see the manufacturer's gas schematic and data."
+    },
+    {
+     "t": "Control and interlocking wiring is not modelled; it is in the wiring diagrams."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_voltage",
+     "200",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_bay",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "mark",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     "Owner's equipment designation"
+    ],
+    [
+     "hv_sld_ref",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "hv_max_voltage",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_current",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_short_time_current",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_breaking_current",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     "Circuit breakers only"
+    ],
+    [
+     "hv_bil",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_insulating_medium",
+     "300",
+     [
+      "design_review",
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "hv_control_voltage",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "gross_weight",
+     "350",
+     [
+      "coordination",
+      "prefab"
+     ],
+     ""
+    ],
+    [
+     "space_ref",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "hv_gas_mass",
+     "500",
+     [
+      "fm",
+      "asset_reg",
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "manufacturer",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed product (as-built), not basis of design"
+    ],
+    [
+     "model_label",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed model"
+    ],
+    [
+     "serial_number",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "warranty_start",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "warranty_period",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Authoring: Revit Electrical Equipment family built from the manufacturer's envelope model"
+   ]
+  },
+  {
+   "id": "hv_instrument",
+   "n": "Instrument transformers and surge arresters",
+   "nf": "Transformateurs de mesure et parafoudres",
+   "uf": [
+    "G4011"
+   ],
+   "mf": [
+    "33 71 26 23",
+    "33 71 26 26",
+    "33 75 39"
+   ],
+   "oc": [
+    "23-35 13 13",
+    "23-35 39 15 11"
+   ],
+   "rc": [
+    "Electrical Equipment (OST_ElectricalEquipment)"
+   ],
+   "ifc": "Current transformers as IfcTransformer.CURRENT; voltage transformers as IfcTransformer.USERDEFINED with ObjectType VOLTAGETRANSFORMER, so that the power transformer rules do not apply to them; surge arresters as IfcProtectiveDevice.VARISTOR",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.2",
+   "g": {
+    "100": "Not modelled; shown on the single-line diagram.",
+    "200": "Generic units at approximate positions in each bay.",
+    "300": "Designed unit on its support structure with terminal height and electrical clearances.",
+    "350": "Adds terminal connection points, secondary terminal box and foundation.",
+    "400": "Manufacturer geometry from approved drawings.",
+    "500": "Installed unit with nameplate data."
+   },
+   "gx": [
+    {
+     "t": "Generic unit per phase at approximate size, placed in its bay.",
+     "f": "200",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Unit and its support structure at designed overall dimensions and height.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Electrical clearance envelope around live parts modelled as a separate switchable solid.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Primary terminals shown at designed positions and heights for bus or conductor connection.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Secondary terminal box shown on the side it opens, with the conduit entry.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Foundation and anchor bolt pattern shown at their designed positions.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination",
+      "prefab"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Cores, windings and arrester blocks are not modelled; see the manufacturer's data."
+    },
+    {
+     "t": "Secondary circuits are not modelled; they are in the protection and metering drawings."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_voltage",
+     "200",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_bay",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "mark",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     "Owner's equipment designation"
+    ],
+    [
+     "hv_sld_ref",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "hv_phase",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "hv_bil",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_max_voltage",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_short_time_current",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     "Current transformers only"
+    ],
+    [
+     "hv_ratio",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     "Instrument transformers only"
+    ],
+    [
+     "hv_accuracy_class",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     "Instrument transformers only"
+    ],
+    [
+     "hv_mcov",
+     "300",
+     [
+      "design_review"
+     ],
+     "Surge arresters only"
+    ],
+    [
+     "hv_insulating_medium",
+     "300",
+     [
+      "design_review",
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "hv_clearance_ground",
+     "300",
+     [
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "hv_gas_mass",
+     "500",
+     [
+      "fm",
+      "asset_reg",
+      "sustain"
+     ],
+     "Gas-insulated units only"
+    ],
+    [
+     "manufacturer",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed product (as-built), not basis of design"
+    ],
+    [
+     "model_label",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed model"
+    ],
+    [
+     "serial_number",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "warranty_start",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "warranty_period",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Authoring: Revit Electrical Equipment family"
+   ]
+  },
+  {
+   "id": "hv_bus",
+   "n": "Substation buses, insulators and support structures",
+   "nf": "Jeux de barres, isolateurs et charpentes de poste",
+   "uf": [
+    "G4011"
+   ],
+   "mf": [
+    "33 72 26",
+    "33 72 23",
+    "33 72 13"
+   ],
+   "oc": [
+    "23-35 31 33"
+   ],
+   "rc": [
+    "Generic Models (OST_GenericModel)",
+    "Structural Framing (OST_StructuralFraming)",
+    "Structural Columns (OST_StructuralColumns)"
+   ],
+   "ifc": "IfcCableSegment.BUSBARSEGMENT; steel structures as IfcColumn, IfcBeam or IfcMember; post insulators as IfcDiscreteAccessory.INSULATOR (IFC 4.3)",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.2",
+   "g": {
+    "100": "Bus arrangement shown on the single-line diagram and as a zone on the layout.",
+    "200": "Bus runs as lines at approximate heights, with generic support structures.",
+    "300": "Designed rigid and strain bus with size, heights and phase spacing, post insulators, and steel structures with member sizes.",
+    "350": "Adds connections between bus and equipment terminals, expansion joints, structure base plates and foundations.",
+    "400": "Fabrication detail of steel structures and bus fittings.",
+    "500": "Installed bus and structures from survey."
+   },
+   "gx": [
+    {
+     "t": "Bus sections shown as zones on the layout, named as on the single-line diagram.",
+     "f": "100",
+     "k": "place",
+     "u": [
+      "design_review",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Bus runs drawn as lines at approximate heights, with generic supports at typical spacing.",
+     "f": "200",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Rigid bus tubes and strain bus modelled at designed size, height and phase spacing.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Post insulators and insulator strings modelled at designed height and position.",
+     "f": "300",
+     "k": "part",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Dead-end and bus support structures modelled with designed member sizes and heights.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Electrical clearance envelopes, phase to phase and phase to ground, modelled as separate switchable solids.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Vehicle and maintenance access routes under the bus checked against the clearance envelope.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check",
+      "fm"
+     ]
+    },
+    {
+     "t": "Connections from bus to equipment terminals modelled with their designed route.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Structure base plates, anchor bolts and foundations shown at their designed positions.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination",
+      "prefab"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Bus fittings, clamps and corona rings are not modelled individually; they are listed in the bus drawings and material list."
+    },
+    {
+     "t": "Conductor movement under short circuit, wind and ice is not modelled; it is in the design calculations."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_voltage",
+     "200",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_bay",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "mark",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     "Bus or structure designation"
+    ],
+    [
+     "hv_conductor",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_ampacity",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_short_time_current",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_phase_spacing",
+     "300",
+     [
+      "coordination",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "hv_phase",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "hv_clearance_ground",
+     "300",
+     [
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "material",
+     "300",
+     [
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "stl_coating",
+     "300",
+     [
+      "cost",
+      "fm"
+     ],
+     "Steel structures"
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "loa_tolerance",
+     "500",
+     [
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Authoring: Revit structural framing for the steel, Generic Models or the substation design tool for the bus"
+   ]
+  },
+  {
+   "id": "hv_protection_panel",
+   "n": "Protection, control and telecom panels, station batteries",
+   "nf": "Armoires de protection, de commande et de télécommunication, batteries de poste",
+   "uf": [
+    "G4011"
+   ],
+   "mf": [
+    "33 72 33",
+    "33 72 33 16",
+    "33 72 33 43"
+   ],
+   "oc": [
+    "23-35 43 00"
+   ],
+   "rc": [
+    "Electrical Equipment (OST_ElectricalEquipment)",
+    "Communication Devices (OST_CommunicationDevices)"
+   ],
+   "ifc": "IfcElectricDistributionBoard (protection and control panels); station battery as IfcElectricFlowStorageDevice.BATTERY",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.3",
+   "g": {
+    "100": "Control building or room allowance.",
+    "200": "Generic panel rows at approximate size in the control room.",
+    "300": "Each panel at designed size and position, with working clearances, battery rooms and racks.",
+    "350": "Adds cable entry zones, cable tray or raised floor connections and anchorage.",
+    "400": "Manufacturer geometry from approved drawings.",
+    "500": "Installed panels with nameplate data and their room."
+   },
+   "gx": [
+    {
+     "t": "Control room shown as a mass or room at the planned location.",
+     "f": "100",
+     "k": "place",
+     "u": [
+      "design_review",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Generic panel rows at approximate overall size, with the number of panels noted.",
+     "f": "200",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Each panel modelled at designed width, depth and height, in its designed row and position.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Front and rear working clearance zones modelled as separate switchable solids.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check",
+      "fm"
+     ]
+    },
+    {
+     "t": "Battery racks and chargers modelled at designed size, with the ventilation and spill containment the room needs.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Cable entry zones shown on the top or bottom of each panel, matched to the tray or floor system.",
+     "f": "350",
+     "k": "open",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Future panel positions shown as reserved space with the same clearances.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Seismic anchorage points shown at their designed positions.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination",
+      "prefab"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Relays, terminal blocks and panel wiring are not modelled; they are in the panel drawings and wiring diagrams."
+    },
+    {
+     "t": "Protection settings are not model data; they are kept in the owner's protection records."
+    },
+    {
+     "t": "Network addresses and security details of control systems are kept out of shared models; see the plan's security rules."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_pc_function",
+     "200",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "mark",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     "Panel designation"
+    ],
+    [
+     "hv_control_voltage",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_bay",
+     "300",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     "Bay or circuit the panel serves"
+    ],
+    [
+     "hv_battery_capacity",
+     "300",
+     [
+      "design_review"
+     ],
+     "Station batteries only"
+    ],
+    [
+     "gross_weight",
+     "350",
+     [
+      "coordination",
+      "prefab"
+     ],
+     ""
+    ],
+    [
+     "space_ref",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "manufacturer",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed product (as-built), not basis of design"
+    ],
+    [
+     "model_label",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed model"
+    ],
+    [
+     "serial_number",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "warranty_start",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "warranty_period",
+     "500",
+     [
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Not in the IDS export: IFC 4.3 has no class that tells this type apart, so it is checked in the native model or the GIS",
+    "Authoring: Revit Electrical Equipment family"
+   ]
+  },
+  {
+   "id": "hv_grounding",
+   "n": "Grounding grid and lightning protection",
+   "nf": "Grille de mise à la terre et protection contre la foudre",
+   "uf": [
+    "G4011"
+   ],
+   "mf": [
+    "33 79 23",
+    "33 79 83 13",
+    "33 79 93"
+   ],
+   "oc": [
+    "23-35 39 11",
+    "23-35 39 13 13"
+   ],
+   "rc": [
+    "Conduits (OST_Conduit)",
+    "Generic Models (OST_GenericModel)"
+   ],
+   "ifc": "IfcCableSegment.CONDUCTORSEGMENT grouped in an IfcDistributionSystem (EARTHING, LIGHTNINGPROTECTION); rods and connectors as IfcDiscreteAccessory (verify)",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.4",
+   "g": {
+    "100": "Not modelled; noted as a requirement.",
+    "200": "Grid extent shown as a zone under the substation yard.",
+    "300": "Designed grid conductors at depth and spacing, ground rods, fence grounding, shield wires and masts.",
+    "350": "Adds risers to each structure and equipment, connections to foundations and duct banks, and crossings with other buried services.",
+    "400": "Not normally required.",
+    "500": "Installed grid surveyed before backfill, with the measured ground resistance."
+   },
+   "gx": [
+    {
+     "t": "Grid extent shown as a zone, extending beyond the fence where the design requires.",
+     "f": "200",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Grid conductors drawn at designed depth and mesh spacing across the yard.",
+     "f": "300",
+     "k": "place",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Ground rods and wells shown at their designed positions and depths.",
+     "f": "300",
+     "k": "place",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Fence, gate and building grounding connections shown.",
+     "f": "300",
+     "k": "conn",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Yard surfacing and fence shown with the grid, since both are part of the touch voltage design.",
+     "f": "300",
+     "k": "place",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Shield wires and lightning masts modelled at designed height, with their protection zone as a switchable solid.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Risers from the grid to each structure, equipment base and cabinet shown at their connection points.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Crossings with duct banks, drains, foundations and other buried services checked with no clash.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Buried conductors surveyed before backfill and recorded with their stated accuracy.",
+     "f": "500",
+     "k": "rec",
+     "u": [
+      "handover",
+      "asset_reg",
+      "existing"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Exothermic welds and connectors are not modelled individually; they are in the grounding details."
+    },
+    {
+     "t": "Step and touch voltage results are not model data; they are in the grounding study."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "hv_conductor",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_burial_depth",
+     "300",
+     [
+      "coordination",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "material",
+     "300",
+     [
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "mep_length",
+     "300",
+     [
+      "quantities",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "hv_ground_resistance",
+     "500",
+     [
+      "commissioning",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "loa_tolerance",
+     "500",
+     [
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Not in the IDS export: IFC 4.3 has no class that tells this type apart, so it is checked in the native model or the GIS",
+    "Authoring: Revit conduit or Generic Models drawn as lines with size, or the substation design tool"
+   ]
+  },
+  {
+   "id": "hv_duct_bank",
+   "n": "Duct banks, cable trenches and vaults",
+   "nf": "Massifs de conduits, caniveaux de câbles et chambres",
+   "uf": [
+    "G4013"
+   ],
+   "mf": [
+    "33 71 19",
+    "33 71 19 13",
+    "26 05 43"
+   ],
+   "rc": [
+    "Conduits (OST_Conduit)",
+    "Structural Foundations (OST_StructuralFoundation)",
+    "Generic Models (OST_GenericModel)"
+   ],
+   "ifc": "IfcCableCarrierSegment.CONDUITSEGMENT; trenches and vaults as IfcDistributionChamberElement (TRENCH, MANHOLE)",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.5",
+   "g": {
+    "100": "Routes shown as lines on the site plan.",
+    "200": "Duct bank and trench envelopes at approximate size and depth, vaults as generic boxes.",
+    "300": "Designed duct bank section, depth and slope, trench size with covers, vaults with size, depth and openings.",
+    "350": "Adds each duct, entries into buildings, vaults and equipment, bends with their radius, and crossings with other buried services.",
+    "400": "Reinforcement and embedded items of vaults where prefabricated.",
+    "500": "Installed ducts and vaults surveyed before backfill."
+   },
+   "gx": [
+    {
+     "t": "Routes drawn as lines on the site plan between their end points.",
+     "f": "100",
+     "k": "place",
+     "u": [
+      "design_review",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Duct bank and trench envelopes modelled at approximate width, height and depth.",
+     "f": "200",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Duct bank modelled at designed section, cover and slope along its route.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Cable trenches modelled at designed size with their covers and drainage.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Vaults and manholes modelled at designed inside size, depth, cover and frame.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Each duct modelled inside the bank, with its size and position in the arrangement.",
+     "f": "350",
+     "k": "part",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Entries into buildings, vaults and equipment foundations shown with sealed openings.",
+     "f": "350",
+     "k": "open",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Bends modelled with their designed radius, checked against the cable's minimum bending radius.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Crossings with pipes, drains, grounding and other ducts checked with no clash and the required separation.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Ducts and vaults surveyed in X, Y and Z before backfill and recorded with their stated accuracy.",
+     "f": "500",
+     "k": "rec",
+     "u": [
+      "handover",
+      "asset_reg",
+      "existing"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Duct spacers, pulling ropes and seals are not modelled; they are in the standard details."
+    },
+    {
+     "t": "Cables inside the ducts are not modelled here; see High-voltage cables."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_circuit",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     "Circuits the route carries"
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "mark",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     "Duct bank, trench or vault number"
+    ],
+    [
+     "hv_duct_arrangement",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_spare_ducts",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "hv_burial_depth",
+     "300",
+     [
+      "coordination",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "material",
+     "300",
+     [
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "mep_length",
+     "300",
+     [
+      "quantities",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "mh_size",
+     "300",
+     [
+      "design_review",
+      "quantities"
+     ],
+     "Vaults only"
+    ],
+    [
+     "mh_rim_elev",
+     "300",
+     [
+      "coordination"
+     ],
+     "Vaults only"
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "loa_tolerance",
+     "500",
+     [
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Authoring: Revit conduit and structural foundations, or Civil 3D with a native export agreed in the plan"
+   ]
+  },
+  {
+   "id": "hv_cable",
+   "n": "High-voltage and medium-voltage cables and terminations",
+   "nf": "Câbles et extrémités à haute et moyenne tension",
+   "uf": [
+    "G4013"
+   ],
+   "mf": [
+    "33 71 39 23",
+    "33 71 49 23",
+    "33 71 23 23"
+   ],
+   "rc": [
+    "Conduits (OST_Conduit)",
+    "Generic Models (OST_GenericModel)"
+   ],
+   "ifc": "IfcCableSegment.CABLESEGMENT; terminations and joints as IfcCableFitting",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.5",
+   "g": {
+    "100": "Circuits shown on the single-line diagram.",
+    "200": "Cable routes as lines in the ducts, trenches or trays they use.",
+    "300": "Each circuit routed in a named duct or tray, with terminations and joint bays at designed positions.",
+    "350": "Adds termination structures, cable supports and clamps at risers, and bending radius checks.",
+    "400": "Not normally required.",
+    "500": "Installed route, joint locations and lengths recorded."
+   },
+   "gx": [
+    {
+     "t": "Cable routes drawn as lines following the ducts, trenches or trays they use.",
+     "f": "200",
+     "k": "place",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Each circuit routed in a named duct or tray from end to end.",
+     "f": "300",
+     "k": "place",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Terminations modelled at designed height and position on their structure.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Joint bays and link boxes modelled at their designed positions.",
+     "f": "300",
+     "k": "place",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Riser supports and clamps shown where cables leave the ground.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Route checked against the cable's minimum bending radius and pulling limits.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Joint and termination positions recorded as installed.",
+     "f": "500",
+     "k": "rec",
+     "u": [
+      "handover",
+      "asset_reg"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Individual cable cores, screens and sheath bonding are not modelled; they are in the cable schedule and bonding diagram."
+    },
+    {
+     "t": "Control and low-voltage cables are not modelled one by one; trays and conduits 50 mm and larger are."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_circuit",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_voltage",
+     "200",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "hv_conductor",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_cable_insulation",
+     "300",
+     [
+      "design_review",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "hv_ampacity",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "hv_phase",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "mep_length",
+     "300",
+     [
+      "quantities",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "manufacturer",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     "Installed product (as-built), not basis of design"
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "loa_tolerance",
+     "500",
+     [
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Authoring: Revit conduit runs or Generic Models drawn as lines with size"
+   ]
+  },
+  {
+   "id": "tline_structure",
+   "n": "Transmission line towers, poles and foundations",
+   "nf": "Pylônes, poteaux et fondations de lignes de transport",
+   "uf": [
+    "G4012"
+   ],
+   "mf": [
+    "33 71 13",
+    "33 71 13 23",
+    "33 71 16"
+   ],
+   "oc": [
+    "23-39 23 11 13",
+    "23-39 23 11 11"
+   ],
+   "rc": [],
+   "ifc": "IFC 4.3 has no class made for transmission line supports: IfcElementAssembly (MAST or PYLON, the closest, to verify), members as IfcMember, foundations as IfcFooting or IfcPile",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.6",
+   "g": {
+    "100": "Line route shown as a corridor on the map.",
+    "200": "Generic structures at approximate positions along the centreline, with typical height.",
+    "300": "Each structure at its designed position, type, height and orientation, with foundation envelopes and attachment points.",
+    "350": "Adds foundations against ground conditions and buried services, access roads and work pads, and clearances at crossings.",
+    "400": "Fabrication detail of steel members and connections.",
+    "500": "Installed structures with surveyed positions."
+   },
+   "gx": [
+    {
+     "t": "Line route shown as a corridor on the map, with its end points and angle points.",
+     "f": "100",
+     "k": "place",
+     "u": [
+      "design_review",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Generic structures placed at approximate stations along the centreline, at typical height.",
+     "f": "200",
+     "k": "place",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Each structure placed at its designed coordinates and station, with its type, height and orientation.",
+     "f": "300",
+     "k": "place",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Structure outline modelled at designed base width, height and crossarm geometry.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Conductor and ground wire attachment points shown at designed heights and offsets.",
+     "f": "300",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Foundation envelope below each leg or pole modelled with its designed plan size and depth.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Foundations checked against rock, groundwater and buried services at each site.",
+     "f": "350",
+     "k": "conn",
+     "u": [
+      "coordination"
+     ]
+    },
+    {
+     "t": "Access roads, work pads and stringing sites modelled as zones.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Structure positions surveyed after erection and recorded with their stated accuracy.",
+     "f": "500",
+     "k": "rec",
+     "u": [
+      "handover",
+      "asset_reg"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Bolts, gussets and individual lattice members are not modelled before LOD 400; see the tower type drawings."
+    },
+    {
+     "t": "Structural analysis results are not model data; they are in the line design calculations."
+    },
+    {
+     "t": "Land ownership records are not copied into the model; each structure carries the lot number and the GIS identifier."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "mark",
+     "200",
+     [
+      "design_review",
+      "fm"
+     ],
+     "Structure number"
+    ],
+    [
+     "hv_circuit",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "lin_alignment_ref",
+     "200",
+     [
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "lin_station",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "tl_structure_type",
+     "200",
+     [
+      "design_review",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_voltage",
+     "200",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "tl_structure_height",
+     "300",
+     [
+      "design_review",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "tl_line_angle",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "tl_foundation_type",
+     "300",
+     [
+      "design_review",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "site_crs",
+     "300",
+     [
+      "coordination",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "row_lot",
+     "300",
+     [
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "material",
+     "300",
+     [
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "stl_coating",
+     "300",
+     [
+      "cost",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "loa_tolerance",
+     "500",
+     [
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Not in the IDS export: IFC 4.3 has no class that tells this type apart, so it is checked in the native model or the GIS",
+    "Authoring: line design software (for example PLS-CADD) with a model export agreed in the plan, or Revit Generic Models"
+   ]
+  },
+  {
+   "id": "tline_conductor",
+   "n": "Overhead conductors, ground wires and insulator strings",
+   "nf": "Conducteurs aériens, câbles de garde et chaînes d’isolateurs",
+   "uf": [
+    "G4012"
+   ],
+   "mf": [
+    "33 71 36 13",
+    "33 71 39 13",
+    "33 71 23 13"
+   ],
+   "oc": [
+    "23-35 33 13"
+   ],
+   "rc": [],
+   "ifc": "IfcCableSegment.CONDUCTORSEGMENT; optical ground wire as IfcCableSegment.OPTICALCABLESEGMENT; insulator strings as IfcDiscreteAccessory.INSULATOR (IFC 4.3)",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.7",
+   "g": {
+    "100": "Circuits and voltage noted on the route map.",
+    "200": "Spans drawn as straight lines between structures.",
+    "300": "Each span at its designed sag in the governing case (maximum temperature or ice), with phase arrangement, ground wires and insulator strings.",
+    "350": "Adds clearance checks to ground, roads, railways, buildings, other lines and vegetation, and blow-out under wind.",
+    "400": "Not normally required.",
+    "500": "Installed spans from survey, with measured clearances at crossings."
+   },
+   "gx": [
+    {
+     "t": "Spans drawn as straight lines between structures, one per circuit.",
+     "f": "200",
+     "k": "place",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Each phase and ground wire modelled at its designed sag in the case that governs clearance: maximum conductor temperature or ice load.",
+     "f": "300",
+     "k": "shape",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Insulator strings modelled at designed length and arrangement at each attachment.",
+     "f": "300",
+     "k": "part",
+     "u": [
+      "coordination",
+      "quantities"
+     ]
+    },
+    {
+     "t": "Electrical clearance envelope along each span modelled as a separate switchable solid.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Clearances to ground, roads, railways, waterways, buildings and other lines checked against the envelope.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Conductor blow-out under design wind modelled as a zone at the edge of the right-of-way.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check"
+     ]
+    },
+    {
+     "t": "Crossings recorded as installed, with the measured clearance and its date.",
+     "f": "500",
+     "k": "rec",
+     "u": [
+      "handover",
+      "asset_reg"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Spacers, dampers, clamps and marker balls are not modelled individually; they are in the line hardware lists."
+    },
+    {
+     "t": "Sag in the other load cases is not modelled; it is in the sag and tension tables."
+    }
+   ],
+   "r": [
+    [
+     "ifc_export_class",
+     "200",
+     [
+      "handover",
+      "asset_reg",
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "cost",
+      "quantities",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "hv_circuit",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "hv_rated_voltage",
+     "200",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "lin_alignment_ref",
+     "200",
+     [
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "lin_station",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "type_mark",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "uniformat_code",
+     "300",
+     [
+      "cost",
+      "quantities",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "hv_conductor",
+     "300",
+     [
+      "design_review",
+      "cost",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "tl_bundle",
+     "300",
+     [
+      "design_review",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "hv_phase",
+     "300",
+     [
+      "design_review",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "tl_insulator",
+     "300",
+     [
+      "design_review",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "ocs_span",
+     "300",
+     [
+      "design_review",
+      "quantities"
+     ],
+     ""
+    ],
+    [
+     "tl_sag",
+     "300",
+     [
+      "design_review",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "tl_tension",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "tl_ground_clearance",
+     "300",
+     [
+      "code_check",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "hv_ampacity",
+     "300",
+     [
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "installation_date",
+     "500",
+     [
+      "handover",
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "service_life",
+     "500",
+     [
+      "fm",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "loa_tolerance",
+     "500",
+     [
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "spec_section",
+     "300",
+     [
+      "spec"
+     ],
+     ""
+    ],
+    [
+     "epd_ref",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "recycled_content",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "embodied_carbon",
+     "300",
+     [
+      "sustain"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Not in the IDS export: IFC 4.3 has no class that tells this type apart, so it is checked in the native model or the GIS",
+    "Authoring: line design software (for example PLS-CADD) with a model export agreed in the plan"
+   ]
+  },
+  {
+   "id": "row_corridor",
+   "n": "Right-of-way, land rights and vegetation zones",
+   "nf": "Emprise, droits fonciers et zones de végétation",
+   "uf": [
+    "G4012"
+   ],
+   "mf": [
+    "33 71 00"
+   ],
+   "rc": [],
+   "ifc": "IfcSpatialZone or IfcGeographicElement (verify); the same zones are delivered as GIS features in the owner's format",
+   "sqi": "",
+   "grp": "10",
+   "m": "power.7",
+   "g": {
+    "100": "Study corridor shown on the map.",
+    "200": "Right-of-way drawn at typical width along the centreline.",
+    "300": "Right-of-way boundary by lot, with land rights, access rights and vegetation zones.",
+    "350": "Adds crossings and encroachments with their agreements, and environmental and heritage constraint zones.",
+    "400": "Not applicable.",
+    "500": "Boundaries as registered, with the published servitude references."
+   },
+   "gx": [
+    {
+     "t": "Study corridor shown on the map with the constraints that shaped it.",
+     "f": "100",
+     "k": "place",
+     "u": [
+      "design_review"
+     ]
+    },
+    {
+     "t": "Right-of-way drawn at its typical width on both sides of the centreline.",
+     "f": "200",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "design_review"
+     ]
+    },
+    {
+     "t": "Right-of-way boundary drawn lot by lot, in the project coordinate system.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "asset_reg"
+     ]
+    },
+    {
+     "t": "Each zone carries its land right, lot number and width.",
+     "f": "300",
+     "k": "rec",
+     "u": [
+      "asset_reg",
+      "fm"
+     ]
+    },
+    {
+     "t": "Vegetation management zones drawn inside and beside the right-of-way.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "fm",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Access routes to each structure drawn with the right that allows their use.",
+     "f": "300",
+     "k": "zone",
+     "u": [
+      "fm",
+      "coordination"
+     ]
+    },
+    {
+     "t": "Crossings and encroachments by roads, pipelines, other lines and buildings drawn with the agreement that covers them.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "asset_reg"
+     ]
+    },
+    {
+     "t": "Wetland, habitat, heritage and other constraint zones drawn from their official source, with the source and date.",
+     "f": "350",
+     "k": "zone",
+     "u": [
+      "coordination",
+      "code_check",
+      "existing"
+     ]
+    }
+   ],
+   "nx": [
+    {
+     "t": "Deeds, servitude texts and owner contact details are not model data; the zone carries the reference to the land record."
+    },
+    {
+     "t": "Personal information about land owners is never placed in the model or the shared data environment."
+    }
+   ],
+   "r": [
+    [
+     "type_name",
+     "200",
+     [
+      "design_review",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "status",
+     "200",
+     [
+      "existing"
+     ],
+     ""
+    ],
+    [
+     "hv_circuit",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "lin_alignment_ref",
+     "200",
+     [
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "lin_station",
+     "200",
+     [
+      "coordination",
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "row_width",
+     "200",
+     [
+      "design_review",
+      "coordination"
+     ],
+     ""
+    ],
+    [
+     "description",
+     "300",
+     [
+      "design_review",
+      "handover",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "row_land_right",
+     "300",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "row_lot",
+     "300",
+     [
+      "asset_reg"
+     ],
+     ""
+    ],
+    [
+     "row_vegetation_class",
+     "300",
+     [
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "site_crs",
+     "300",
+     [
+      "coordination",
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "asset_identifier",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "gis_feature_id",
+     "500",
+     [
+      "asset_reg",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "loa_tolerance",
+     "500",
+     [
+      "handover"
+     ],
+     ""
+    ],
+    [
+     "workset",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "design_option",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Not in the IDS export: IFC 4.3 has no class that tells this type apart, so it is checked in the native model or the GIS",
+    "Authoring: GIS, delivered in the owner's GIS format and linked to the model by the GIS feature identifier"
    ]
   }
  ],
