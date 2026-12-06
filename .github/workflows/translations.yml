@@ -33,6 +33,13 @@ jobs:
         run: node compliance/test/test_reqeval.js
       - name: Montreal simulation and add-in read list built from their scripts
         run: node montreal/tools/simulate.js --check && node compliance/tools/read_plan.js montreal/plan/OpenBEP-requirements-montreal.json revit-addin/OpenBepSync/test/snapshot-read-plan-montreal.json --check
+      - name: School add-in read list built from its script
+        run: node compliance/tools/read_plan.js revit-addin/OpenBepSync/test/OpenBEP-requirements-school-example.json revit-addin/OpenBepSync.Tests/fixtures/snapshot-read-plan-school.json --check
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Revit add-in offline tests, and its snapshot read by the series script
+        run: OPENBEP_SNAPSHOT_OUT=/tmp/addin-snapshot.json dotnet test revit-addin/OpenBepSync.Tests && node compliance/test/test_addin_snapshot.js /tmp/addin-snapshot.json
       - name: Open every page and list what it shows
         run: node translations/tools/crawl_app.js
       - name: Requirement file gives the Builder's own check result

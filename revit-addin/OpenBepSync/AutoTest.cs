@@ -146,8 +146,39 @@ namespace OpenBepSync
             ReplaceMaterials(doc);
             SetUpProject(doc);
 
+            // 9. Snapshot for the compliance dashboard, with the school requirement file.
+            var reqs = Get("requirements");
+            if (reqs != null) ExportSnapshot(doc, reqs);
+
             doc.Save();
             Log("SAVED " + rvt);
+        }
+
+        /// <summary>Exports a snapshot twice: as is, then with one door's Mark set to TBD (rolled back), so the series shows one value broken.</summary>
+        static void ExportSnapshot(Document doc, string requirements)
+        {
+            try
+            {
+                var s = new SnapshotSettings { RequirementFile = requirements, Folder = outDir, Role = "ARCH" };
+                var r = SnapshotWriter.Export(doc, s, "manual");
+                var copy = Path.Combine(outDir, "snapshot-1.json");
+                File.Copy(r.Path, copy, true);
+                Log($"SNAPSHOT {Path.GetFileName(r.Path)}: {r.Snapshot.Elements.Count} elements, {r.Snapshot.Model.Warnings} warnings, {r.Snapshot.Model.Levels.Count} levels, {r.Took.TotalSeconds:0.0} s");
+                foreach (var g in r.Snapshot.Elements.GroupBy(e => e.Category)) Log($"  snapshot {g.Key}: {g.Count()} elements, {g.Sum(e => e.Values.Count)} values, e.g. {string.Join("; ", g.First().Values.Take(6).Select(kv => kv.Key + "=" + kv.Value))}");
+                foreach (var n in r.Notes) Log("  note " + n);
+                var door = new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Doors).WhereElementIsNotElementType().FirstOrDefault();
+                if (door == null) return;
+                using (var t = new Transaction(doc, "OpenBEP autotest: break one Mark"))
+                {
+                    t.Start();
+                    door.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.Set("TBD");
+                    var r2 = SnapshotWriter.Read(doc, SnapshotReadPlan.FromFile(requirements), "ARCH", "manual", new List<string>());
+                    File.WriteAllText(Path.Combine(outDir, "snapshot-2.json"), r2.ToJson(), new UTF8Encoding(false));
+                    t.RollBack();
+                    Log($"SNAPSHOT second export with door {door.Id} Mark=TBD: {r2.Elements.Count} elements");
+                }
+            }
+            catch (Exception ex) { Log("SNAPSHOT failed: " + ex); }
         }
 
         static void CreateViews(Document doc)
