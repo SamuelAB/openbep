@@ -1,6 +1,6 @@
 // The per-element check: which required value of which element meets the plan's requirement file.
 // Reads only the requirement file (openbep-requirements 1.6) and a model table { head, rows } (one row per element),
-// with the same rules as the BEP Builder's "Check a model now". Where the Builder gives a percentage per element
+// with the same rules as the BEP Builder's "Quick test of an export". Where the Builder gives a percentage per element
 // type and requirement, this gives the state of every required value of every element:
 //   real   the value meets the requirement (placeholders, valueRule, pairs, as in the file)
 //   wrong  something is written, but it is not a real value (a placeholder, a value outside the allowed list)

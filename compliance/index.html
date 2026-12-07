@@ -270,7 +270,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 </div></header>
 
 <main class="wrap">
-  <p class="example" role="note"><b>Example data, simulated.</b> No real model, firm or VIM Server was measured. The numbers are invented for the example school plan to show what this screen must make visible: a firm that slows down, a plan that asks for more at each milestone, a holiday, a version that could not be checked, and a contractor who joins after award.</p>
+  <p class="example" role="note"><b>Example data, simulated.</b> No real model, firm or checking platform was measured. The numbers are invented for the example school plan to show what this screen must make visible: a firm that slows down, a plan that asks for more at each milestone, a holiday, a version that could not be checked, and a contractor who joins after award.</p>
 
   <div class="head">
     <div>
@@ -380,6 +380,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
   </div>
 
   <footer class="foot">
+    <p class="note">Disclosure: OpenBEP's founder works at VIM. Where a VIM product appears in a list, it is one example among others; OpenBEP sets no default tool.</p>
     <h3>How the numbers are worked out</h3>
     <ul>
       <li><b>Compliance</b> is the share of required values that are filled with a real value. The plan says which parameters each element type needs at each milestone (the LOD matrix), so the number of required values grows as firms model more and as each milestone asks for more. That is why compliance drops the week after a milestone even though nothing was lost.</li>
@@ -399,7 +400,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
       <li><b>Step set by the plan:</b> counted in milestones a firm missed in a row on its own elements. The steps are the plan's own wording; this page adds none. With no steps in the plan, the column is left out.</li>
       <li><b>Holidays:</b> weeks inside the agreed holidays in the plan have no version and are left out of every count, as on the Scorecard. They never count as a slow week.</li>
       <li><b>A gap is never a zero:</b> a version that could not be checked keeps its place with the reason, and the line breaks there.</li>
-      <li><b>Where the data would come from:</b> one version per week on VIM Server, each built from the Revit models the firms uploaded, checked against the requirement file the BEP Builder exports. The example file is <a href="example-school.json">example-school.json</a>, written by <span class="mono">compliance/build_example.py</span>.</li>
+      <li><b>Where the data would come from:</b> one version per week on a checking platform (VIM Server or any other that reads the same files), each built from the Revit models the firms uploaded, checked against the requirement file the BEP Builder exports. The example file is <a href="example-school.json">example-school.json</a>, written by <span class="mono">compliance/build_example.py</span>.</li>
       <li><b>Look:</b> colours, type and sizes follow VIM's public style tokens in its open-source web viewer (<a href="https://github.com/vimaec/vim-web">vimaec/vim-web</a>, MIT licence). VIM does not publish a component library for web dashboards, so the parts here are built to match that style. The layout follows the VIM Flex model-check screen design in this repository's docs/model-check-screen. The founder of OpenBEP works at VIM.</li>
       <li><b>What other dashboards do:</b> the second round of this page took ideas from model-checking and software-quality dashboards. The notes and sources are in <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/RESEARCH.md">compliance/RESEARCH.md</a>.</li>
       <li><b>Sharing:</b> the address of this page keeps the version and the firm you chose, so a link opens the same view. "Print this version" gives a paper or PDF copy.</li>
