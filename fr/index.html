@@ -10,25 +10,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../why/why.css">
-<style>
-  .start{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:28px 0 8px}
-  .start a{display:block;padding:18px 18px 16px;border:1px solid currentColor;border-radius:10px;text-decoration:none;color:inherit}
-  .start a:hover,.start a:focus-visible{background:rgba(127,127,127,.08)}
-  .start b{display:block;font-size:1.15rem;margin-bottom:6px}
-  .start span{display:block;font-size:.95rem;opacity:.85}
-  .start a.main{border-width:2px}
-  .more-links{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0;list-style:none}
-  .lang-en{font-size:.95rem}
-</style>
+<link rel="stylesheet" href="../home.css">
 </head>
-<body>
-<!-- Written directly in French (Quebec material is French-first). pgbouvert.ca/.com and pebouvert.ca/.com redirect here. -->
+<body class="home">
+<!-- Written directly in French (Quebec material is French-first). pgbouvert.ca/.com and pebouvert.ca/.com redirect here. Same layout as the English home; styles in ../home.css. -->
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./">PGB ouvert</a>
     <nav class="top-links" aria-label="Pages de PGB ouvert">
       <a href="../app/bep-builder.html?lang=fr">Générateur de plan</a>
-      <a href="../lod/?lang=fr">Spécification des niveaux de développement</a>
+      <a href="../lod/?lang=fr">Niveaux de développement</a>
       <a href="../names/fr/">Listes de noms</a>
       <a href="../app/scorecard.html?lang=fr">Suivi du projet</a>
       <a href="../" hreflang="en" lang="en">English</a>
@@ -36,23 +27,142 @@
   </div>
 </header>
 <main class="wrap">
-  <h1>Un BIM flou, c’est un BIM inutile.</h1>
-  <p class="lede">PGB ouvert rédige le plan de gestion BIM à partir des usages dont le donneur d’ouvrage a vraiment besoin : qui modélise quoi, à quel niveau, pour quelle date, et comment c’est vérifié.</p>
-  <p>C’est la version française d’OpenBEP. L’outil est libre et gratuit. Le donneur d’ouvrage choisit le nom du document : plan de gestion BIM (PGB) ou plan d’exécution BIM (PEB). Sur ce site, votre travail reste dans votre navigateur. Pour un vrai projet, qui contient des renseignements confidentiels, <a href="https://github.com/SamuelAB/openbep/blob/main/docs/self-hosting.md">installez votre propre copie</a>.</p>
+  <section class="hero">
+    <div>
+      <h1>Un BIM flou, c’est un BIM inutile.</h1>
+      <p class="lede">PGB ouvert rédige le plan de gestion BIM à partir des usages dont le donneur d’ouvrage a vraiment besoin : qui modélise quoi, à quel niveau, pour quelle date, et comment c’est vérifié.</p>
+      <div class="actions">
+        <a class="btn primary" href="../app/bep-builder.html?lang=fr">Commencer un plan</a>
+        <a class="btn ghost" href="../app/bep-builder.html?lang=fr&amp;open=1">Ouvrir un plan enregistré</a>
+      </div>
+      <p class="fine">C’est la version française d’OpenBEP, libre et gratuite. Le donneur d’ouvrage choisit le nom du document : plan de gestion BIM (PGB) ou plan d’exécution BIM (PEB). Sur ce site, votre travail reste dans votre navigateur. Pour un vrai projet, qui contient des renseignements confidentiels, <a href="https://github.com/SamuelAB/openbep/blob/main/docs/self-hosting.md">installez votre propre copie</a>.</p>
+    </div>
+    <svg class="scene" viewBox="0 0 640 340" role="img" aria-labelledby="sceneT">
+    <title id="sceneT">Dessin : un immeuble de bureaux, une école, une tour, un pont qui porte un train et une ligne électrique, sur le même terrain, avec un globe en arrière-plan. Les étiquettes indiquent le niveau de développement que chaque élément doit atteindre, et les niveaux portent des noms OpenBEP comme 2ND-FLR.</title>
+    <defs>
+      <pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20" fill="none"/></pattern>
+      <pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern>
+    </defs>
+    <rect width="640" height="340" fill="url(#gp)"/>
+    <circle class="globe-fill" cx="485" cy="118" r="96"/>
+    <g class="globe"><circle cx="485" cy="118" r="96"/><ellipse cx="485" cy="118" rx="38" ry="96"/><ellipse cx="485" cy="118" rx="72" ry="96"/><line x1="485" y1="22" x2="485" y2="214"/><line x1="389" y1="118" x2="581" y2="118"/><line x1="402" y1="70" x2="568" y2="70"/><line x1="402" y1="166" x2="568" y2="166"/></g>
+    <g><line class="level" x1="16" y1="250" x2="58" y2="250"/><line class="level" x1="16" y1="210" x2="58" y2="210"/><line class="level" x1="16" y1="170" x2="58" y2="170"/>
+      <text class="lvtxt" x="16" y="286">1ST-FLR</text><text class="lvtxt" x="16" y="246">2ND-FLR</text><text class="lvtxt" x="16" y="206">3RD-FLR</text><text class="lvtxt" x="16" y="166">4-ROOF</text></g>
+    <rect class="solid" x="60" y="170" width="140" height="120"/>
+    <line class="thin" x1="60" y1="250" x2="200" y2="250"/><line class="thin" x1="60" y1="210" x2="200" y2="210"/>
+    <g class="glass"><rect x="72" y="178" width="16" height="22"/><rect x="98" y="178" width="16" height="22"/><rect x="124" y="178" width="16" height="22"/><rect x="150" y="178" width="16" height="22"/><rect x="176" y="178" width="16" height="22"/>
+      <rect x="72" y="218" width="16" height="22"/><rect x="98" y="218" width="16" height="22"/><rect x="124" y="218" width="16" height="22"/><rect x="150" y="218" width="16" height="22"/><rect x="176" y="218" width="16" height="22"/>
+      <rect x="72" y="258" width="16" height="20"/><rect x="98" y="258" width="16" height="20"/><rect x="122" y="261" width="20" height="29"/><rect x="150" y="258" width="16" height="20"/><rect x="176" y="258" width="16" height="20"/></g>
+    <circle class="tree" cx="210" cy="272" r="11"/><line class="ln" x1="210" y1="283" x2="210" y2="290"/>
+    <rect class="solid" x="224" y="238" width="94" height="52"/>
+    <polygon class="solid" points="216,240 271,204 326,240"/>
+    <g class="glass"><rect x="234" y="252" width="18" height="16"/><rect x="290" y="252" width="18" height="16"/><rect x="263" y="264" width="16" height="26"/></g>
+    <line class="ln" x1="355" y1="34" x2="355" y2="52"/>
+    <rect class="glass" x="334" y="52" width="42" height="238"/>
+    <g class="thin"><line x1="344.5" y1="52" x2="344.5" y2="290"/><line x1="355" y1="52" x2="355" y2="290"/><line x1="365.5" y1="52" x2="365.5" y2="290"/>
+      <line x1="334" y1="80" x2="376" y2="80"/><line x1="334" y1="108" x2="376" y2="108"/><line x1="334" y1="136" x2="376" y2="136"/><line x1="334" y1="164" x2="376" y2="164"/><line x1="334" y1="192" x2="376" y2="192"/><line x1="334" y1="220" x2="376" y2="220"/><line x1="334" y1="248" x2="376" y2="248"/></g>
+    <rect class="ln" x="334" y="52" width="42" height="238"/>
+    <rect x="384" y="262" width="14" height="28" fill="url(#hp)" class="thin"/><rect x="554" y="262" width="14" height="28" fill="url(#hp)" class="thin"/>
+    <path class="ln" d="M398 262 Q476 170 554 262"/>
+    <g class="thin"><line x1="420" y1="239.7" x2="420" y2="256"/><line x1="440" y1="225.8" x2="440" y2="256"/><line x1="460" y1="217.9" x2="460" y2="256"/><line x1="476" y1="216" x2="476" y2="256"/><line x1="492" y1="217.9" x2="492" y2="256"/><line x1="512" y1="225.8" x2="512" y2="256"/><line x1="532" y1="239.7" x2="532" y2="256"/></g>
+    <rect class="solid" x="380" y="256" width="192" height="6"/>
+    <rect class="solid" x="420" y="241" width="104" height="15" rx="6"/>
+    <g class="glass"><rect x="429" y="245" width="11" height="6"/><rect x="446" y="245" width="11" height="6"/><rect x="463" y="245" width="11" height="6"/><rect x="480" y="245" width="11" height="6"/><rect x="497" y="245" width="11" height="6"/></g>
+    <g class="ln"><line x1="589" y1="290" x2="597" y2="178"/><line x1="611" y1="290" x2="603" y2="178"/><line x1="582" y1="190" x2="618" y2="190"/><line x1="586" y1="208" x2="614" y2="208"/>
+      <path class="thin" d="M590 290 L609 260 L593 236 L607 214 L596 196 M610 290 L591 260 L607 236 L593 214 L604 196"/><path class="thin" d="M582 190 Q560 204 540 198 M618 190 Q630 198 640 196"/></g>
+    <line class="ground" x1="0" y1="290" x2="398" y2="290"/><line class="ground" x1="554" y1="290" x2="640" y2="290"/>
+    <rect x="0" y="291" width="398" height="9" fill="url(#hp)"/><rect x="554" y="291" width="86" height="9" fill="url(#hp)"/>
+    <path class="globe" style="opacity:.8" d="M398 298 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t18 0 M408 310 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+    <g class="tag"><line x1="178" y1="190" x2="168" y2="146"/><circle cx="178" cy="190" r="3"/><rect x="123" y="128" width="90" height="19"/><text x="131" y="141">Mur · LOD 300</text></g>
+    <g class="tag"><line x1="476" y1="262" x2="476" y2="314"/><circle cx="476" cy="259" r="3"/><rect x="428" y="314" width="96" height="19"/><text x="436" y="327">Pont · LOD 300</text></g>
+    <g class="tag"><line x1="600" y1="200" x2="600" y2="166"/><circle cx="600" cy="200" r="3"/><rect x="529" y="148" width="107" height="19"/><text x="537" y="161">Pylône · LOD 200</text></g>
+  </svg>
 
-  <div class="start">
-    <a class="main" href="../app/bep-builder.html?lang=fr"><b>Générateur de plan</b><span>Rédigez votre plan étape par étape, ou commencez par un exemple complet (une école ou une ligne de système léger sur rail).</span></a>
-    <a href="../app/bep-builder.html?lang=fr&amp;open=1"><b>Ouvrir un fichier de projet</b><span>Reprenez un plan enregistré dans le générateur sous forme de fichier de projet (.json).</span></a>
-    <a href="../lod/?lang=fr"><b>Niveaux de développement</b><span>Ce que chaque niveau exige pour chaque type d’élément : la géométrie et les paramètres que l’élément doit porter.</span></a>
-    <a href="../names/fr/"><b>Listes de noms</b><span>Tous les noms d’OpenBEP au même endroit : paramètres partagés, matériaux, styles de ligne, styles de texte et familles, à télécharger.</span></a>
-    <a href="../app/scorecard.html?lang=fr"><b>Suivi du projet</b><span>Suivez mois par mois les engagements de chaque partie, y compris ceux du donneur d’ouvrage, et voyez qui prend du retard.</span></a>
+  </section>
+
+  <nav class="where" aria-label="Commencer un plan pour un pays">
+    <b><svg class="ico" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="s" d="M5 24h38M24 5c-7 7-7 31 0 38M24 5c7 7 7 31 0 38"/></svg>Où se trouve le projet?</b>
+    <a href="../app/bep-builder.html?lang=fr&amp;country=ca"><span class="cc">CA</span>Canada</a>
+    <a href="../app/bep-builder.html?lang=fr&amp;country=us"><span class="cc">US</span>États-Unis</a>
+    <a href="../app/bep-builder.html?lang=fr&amp;country=jp"><span class="cc">JP</span>Japon</a>
+    <a href="../app/bep-builder.html?lang=fr&amp;country=gb"><span class="cc">GB</span>Royaume-Uni</a>
+    <a href="../app/bep-builder.html?lang=fr&amp;country=au"><span class="cc">AU</span>Australie</a>
+    <a href="../app/bep-builder.html?lang=fr&amp;country=other">Ailleurs</a>
+    <small>Le générateur s’ouvre réglé sur ce pays. Les jours fériés, les références et les exemples suivent ce choix quand OpenBEP les a, et vous pouvez le changer en tout temps.</small>
+  </nav>
+
+  <ul class="facts" aria-label="Ce que contient la trousse">
+    <li><strong>34</strong><span>usages BIM au choix, de la conception à l’exploitation</span></li>
+    <li><strong>77</strong><span>types d’éléments, chacun avec ce que chaque niveau de développement exige</span></li>
+    <li><strong>387</strong><span>paramètres partagés aux GUID Revit fixes</span></li>
+    <li><strong>3</strong><span>systèmes de classification : UniFormat, MasterFormat, OmniClass</span></li>
+    <li><strong>3</strong><span>langues : français, anglais, japonais</span></li>
+  </ul>
+
+  <h2>Comment un plan se construit</h2>
+  <p class="sec-lede">Quatre étapes, dans cet ordre. Le donneur d’ouvrage garde la main sur la première et la dernière.</p>
+  <ol class="flow">
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="18"/><circle class="s" cx="24" cy="24" r="10"/><circle class="k" cx="24" cy="24" r="4"/><path class="s" d="M24 24l16-16M34 8h6v6"/></svg><b>Le donneur d’ouvrage dit à quoi sert le BIM</b><span>Estimation des coûts, coordination, gestion des installations : il choisit les usages. Rien n’est modélisé sans usage.</span><br><span class="who">Donneur d’ouvrage</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="4" y="6" width="40" height="36" rx="3"/><path class="s" d="M4 16h40M4 26h40M17 6v36M30 6v36"/><rect class="k" x="19" y="18" width="9" height="6" rx="1"/><rect class="k" x="32" y="28" width="9" height="6" rx="1"/></svg><b>L’équipe planifie qui modélise quoi</b><span>Chaque type d’élément reçoit un niveau de développement par étape, la firme qui le modélise et une date.</span><br><span class="who">Équipe de conception et de construction</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M8 4h22l10 10v30H8z"/><path class="s" d="M30 4v10h10M14 20h18M14 26h18M14 32h8"/><circle class="k" cx="33" cy="36" r="6"/></svg><b>Le contrat rend le plan obligatoire</b><span>Livrables, ordre de priorité des documents, droits sur les données, et paiement retenu quand une partie ne livre pas.</span><br><span class="who">Donneur d’ouvrage et firmes</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="4" y="8" width="40" height="30" rx="3"/><path class="s" d="M10 30l8-8 6 5 12-12M14 44h20"/><circle class="k" cx="36" cy="15" r="3"/></svg><b>D’autres le vérifient, mois après mois</b><span>Le plan produit un fichier d’exigences (IDS) que les outils de vérification de maquettes lisent, et le suivi montre qui tient parole.</span><br><span class="who">Tout le monde</span></li>
+  </ol>
+
+  <h2>Ce que le donneur d’ouvrage voit</h2>
+  <p class="sec-lede">Un plan, ce n’est pas un mur de texte. Ces deux vues illustrent ce que montrent le générateur et le suivi du projet.</p>
+  <div class="peek">
+    <div class="panel">
+      <h3>Niveau de développement, élément par élément</h3>
+      <p class="note">Chaque case donne le niveau et la firme qui modélise l’élément à cette étape. La case encadrée est la remise au donneur d’ouvrage.</p>
+      <table class="mx">
+        <thead><tr><th scope="col">Élément</th><th scope="col">Concept</th><th scope="col">Conception</th><th scope="col">Construction</th><th scope="col">Remise</th></tr></thead>
+        <tbody>
+          <tr><td class="e">Murs</td><td class="a">100<small>ARCH</small></td><td class="a">200<small>ARCH</small></td><td class="a">300<small>ARCH</small></td><td class="c ho">300<small>ENT</small></td></tr>
+          <tr><td class="e">Portes</td><td class="a">100<small>ARCH</small></td><td class="a">200<small>ARCH</small></td><td class="a">300<small>ARCH</small></td><td class="c ho">400<small>ENT</small></td></tr>
+          <tr><td class="e">Poutres</td><td class="o">–</td><td class="s">200<small>STRUCT</small></td><td class="s">300<small>STRUCT</small></td><td class="c ho">300<small>ENT</small></td></tr>
+          <tr><td class="e">Conduits</td><td class="o">–</td><td class="m">200<small>MÉC</small></td><td class="m">300<small>MÉC</small></td><td class="c ho">400<small>ENT</small></td></tr>
+          <tr><td class="e">Pompes</td><td class="o">–</td><td class="m">200<small>MÉC</small></td><td class="m">300<small>MÉC</small></td><td class="c ho">400<small>ENT</small></td></tr>
+        </tbody>
+      </table>
+      <div class="legend"><span><i style="background:#E3EBFB"></i>ARCH architecte</span><span><i style="background:#E2F2E8"></i>STRUCT ingénieur en structure</span><span><i style="background:#FCEFD6"></i>MÉC ingénieur en mécanique</span><span><i style="background:#F1E4F7"></i>ENT entrepreneur</span><span>– pas encore modélisé</span></div>
+    </div>
+    <div class="panel">
+      <h3>Engagements tenus, mois par mois</h3>
+      <p class="note">Une case par mois. En rouge, un engagement manqué; en gris, un mois de vacances de la construction, qui ne compte pas.</p>
+      <div class="bars">
+        <div class="bar"><span>Donneur d’ouvrage</span><span class="t" aria-hidden="true"><i></i><i></i><i class="x"></i><i></i><i></i><i></i><i class="h"></i><i></i><i class="x"></i><i></i><i></i><i></i></span><em class="">82 %</em></div>
+        <div class="bar"><span>Architecte</span><span class="t" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="x"></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i></span><em class="">91 %</em></div>
+        <div class="bar"><span>Ing. mécanique</span><span class="t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="h"></i><i></i><i></i><i class="x"></i><i class="x"></i><i class="x"></i></span><em class="low">64 %</em></div>
+        <div class="bar"><span>Entrepreneur</span><span class="t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i></span><em class="">100 %</em></div>
+      </div>
+      <p class="insight"><b>Ingénieur en mécanique : les 3 derniers mois manqués.</b> Les clauses du contrat prévues au plan permettent au donneur d’ouvrage de retenir le prochain paiement jusqu’à ce que les maquettes soient à jour.</p>
+    </div>
   </div>
+
+  <h2>Les outils</h2>
+  <div class="tools">
+    <a class="main" href="../app/bep-builder.html?lang=fr"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect class="f" x="10" y="6" width="32" height="42" rx="4"/><path class="s" d="M17 17l3 3 5-6M17 28l3 3 5-6M17 39l3 3 5-6M29 18h7M29 29h7M29 40h7"/><path class="k" d="M41 30l9-9 4 4-9 9-5 1z"/></svg><b>Générateur de plan</b><span>Rédigez votre plan étape par étape, ou commencez par un exemple complet (une école ou une ligne de système léger sur rail).</span></a>
+    <a href="../app/bep-builder.html?lang=fr&amp;open=1"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path class="f" d="M6 16a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path class="s" d="M28 39V25M22 31l6-6 6 6"/></svg><b>Ouvrir un fichier de projet</b><span>Reprenez un plan enregistré dans le générateur sous forme de fichier de projet (.json).</span></a>
+    <a href="../lod/?lang=fr"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path class="s" d="M4 40l7-4 7 4-7 4zM4 40v-8l7-4 7 4v8M11 36v-8"/><path class="f" d="M20 38l9-5 9 5-9 5zM20 38v-10l9-5 9 5v10l-9 5zM29 33v10"/><path class="s" d="M38 22l7-4 7 4M38 22v14l7 4 7-4V22l-7 4zM45 26v14M41 28l8 4M41 33l8 4"/><path class="k" d="M38 22l7-4 7 4-7 4z"/></svg><b>Niveaux de développement</b><span>Ce que chaque niveau exige pour chaque type d’élément : la géométrie et les paramètres que l’élément doit porter.</span></a>
+    <a href="../names/fr/"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path class="f" d="M8 10h22l18 18-20 20L8 30z"/><circle class="k" cx="17" cy="19" r="3"/><path class="s" d="M22 30h12M25 36h8"/></svg><b>Listes de noms</b><span>Tous les noms d’OpenBEP au même endroit : paramètres partagés, matériaux, styles de ligne, styles de texte et familles, à télécharger.</span></a>
+    <a href="../app/scorecard.html?lang=fr"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path class="s" d="M6 48h44"/><rect class="g" x="10" y="26" width="7" height="18" rx="1.5"/><rect class="g" x="22" y="16" width="7" height="28" rx="1.5"/><rect class="b" x="34" y="32" width="7" height="12" rx="1.5"/><path class="s" d="M12 12l6 4 8-6 8 4 10-6"/></svg><b>Suivi du projet</b><span>Suivez mois par mois les engagements de chaque partie, y compris ceux du donneur d’ouvrage, et voyez qui prend du retard.</span></a>
+    <a href="../training/" hreflang="en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect class="f" x="18" y="8" width="32" height="24" rx="3"/><path class="s" d="M23 16h14M23 22h20M34 32v8"/><circle class="k" cx="11" cy="22" r="5"/><path class="s" d="M3 48c0-9 4-14 8-14s8 5 8 14M15 34l9-6"/></svg><b>Formation du donneur d’ouvrage</b><span>Pour le chargé de projet et le représentant BIM du donneur d’ouvrage : quoi exiger, en 20 courtes sections. En anglais pour l’instant.</span></a>
+  </div>
+
+  <h2>Les bâtiments, et tout ce qui les relie</h2>
+  <p class="sec-lede">Le même plan sert pour une école, un pont ou un poste électrique. Les types d’éléments et leurs paramètres couvrent tout cela.</p>
+  <ul class="assets">
+    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><rect class="f" x="8" y="6" width="20" height="32"/><rect class="f" x="28" y="18" width="14" height="20"/><path class="s" d="M13 12h4M21 12h2M13 19h4M21 19h2M13 26h4M21 26h2M32 24h6M32 30h6M2 38h44"/></svg>Bâtiments</li>
+    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path class="f" d="M18 4h12l12 34H6z"/><path class="s" d="M24 8v5M24 18v6M24 29v7"/></svg>Routes et aménagements</li>
+    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path class="s" d="M2 24h44M6 24v12M42 24v12M6 34q18-26 36 0"/><path class="s" d="M14 24v-1M24 24v-9M34 24v-1"/><path class="f" d="M2 22h44v4H2z"/></svg>Ponts et tunnels</li>
+    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><rect class="f" x="8" y="6" width="32" height="24" rx="6"/><rect class="k" x="13" y="11" width="9" height="7" rx="1"/><rect class="k" x="26" y="11" width="9" height="7" rx="1"/><path class="s" d="M14 30l-6 8M34 30l6 8M10 35h28"/></svg>Voies ferrées et stations</li>
+    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path class="s" d="M18 38l5-34h2l5 34M12 10h24M15 18h18M19 38l10-14M29 38L19 24M2 12q10 6 10-2M36 10q6 8 10 2"/></svg>Lignes et postes électriques</li>
+  </ul>
 
   <h2>Aussi sur le site</h2>
   <ul class="more-links">
     <li><a href="../why/fr/">Pourquoi OpenBEP</a></li>
     <li><a href="../formats/fr/">Pourquoi un format de fichier ne règle pas le problème</a></li>
-    <li class="lang-en"><a href="../training/" hreflang="en">Formation du donneur d’ouvrage (en anglais pour l’instant)</a></li>
     <li><a href="https://github.com/SamuelAB/openbep">Code source sur GitHub</a></li>
   </ul>
 </main>
