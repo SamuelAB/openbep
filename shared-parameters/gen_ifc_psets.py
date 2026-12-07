@@ -17,7 +17,15 @@ TPL = ifcopenshell.util.pset.get_template('IFC4')
 
 # Revit IFC exporter data types, from the Revit parameter's data type
 REVIT = {'TEXT': 'Label', 'MULTILINETEXT': 'Text', 'YESNO': 'Boolean', 'INTEGER': 'Integer', 'NUMBER': 'Real',
-         'LENGTH': 'Length', 'AREA': 'Area', 'VOLUME': 'Volume'}
+         'LENGTH': 'Length', 'AREA': 'Area', 'VOLUME': 'Volume',
+         # Parameters whose Revit type carries the unit: the exporter converts from Revit's internal units to the IFC measure.
+         # Type names from the list in Autodesk's DefaultUserDefinedParameterSets.txt (revit-ifc).
+         'HVAC_AIR_FLOW': 'VolumetricFlowRate', 'PIPING_FLOW': 'VolumetricFlowRate',
+         'HVAC_PRESSURE': 'Pressure', 'PIPING_PRESSURE': 'Pressure',
+         'HVAC_TEMPERATURE': 'ThermodynamicTemperature', 'PIPING_TEMPERATURE': 'ThermodynamicTemperature',
+         'ELECTRICAL_POWER': 'Power', 'HVAC_COOLING_LOAD': 'Power', 'HVAC_HEATING_LOAD': 'Power', 'ELECTRICAL_APPARENT_POWER': 'Power',
+         'ELECTRICAL_CURRENT': 'ElectricCurrent', 'ELECTRICAL_POTENTIAL': 'ElectricVoltage',
+         'FORCE': 'Force', 'ANGLE': 'PlaneAngle', 'MASS_DENSITY': 'MassDensity'}
 
 # Corrections to manifest rows, kept here because the manifest is generated.
 # The Revit name the exporter reads, where the manifest's name carries a note.

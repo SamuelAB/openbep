@@ -19,6 +19,7 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	Default Thickness	Length
 	Department	Label
 	Description	Text
+	Design Option	Label
 	Elevation at Bottom	Length
 	Elevation at Top	Length
 	Elevation from Level	Length
@@ -48,8 +49,8 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_AccessibleCeiling	Boolean
 	OB_AcousticRating	Label
 	OB_ActuationOperation	Label
-	OB_AirLeakageRate_Lsm2	Real
-	OB_ApproachSpeed_kmh	Real
+	OB_AirLeakageRate	Real
+	OB_ApproachSpeed	Real
 	OB_BallastDepth	Length
 	OB_BallastedTrack	Boolean
 	OB_BarCoating	Label
@@ -80,12 +81,12 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_Construction	Label
 	OB_ContactWireHeight	Length
 	OB_ContinuousWeldedRail	Boolean
-	OB_CoolingCapacity_kW	Real
+	OB_CoolingCapacity	Power
 	OB_CoordinateReferenceSystem	Label
 	OB_CoverFrame	Label
 	OB_CoverageArea	Area
 	OB_CrossSectionShape	Label
-	OB_CrossSlope_pct	Real
+	OB_CrossSlopePercent	Real
 	OB_CulvertOpening	Label
 	OB_CurbType	Label
 	OB_CurtainWallSystem	Label
@@ -93,44 +94,44 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_DelegatedDesign	Boolean
 	OB_Depth	Length
 	OB_DepthOfCover	Length
-	OB_DesignAxialResistance_kN	Real
-	OB_DesignBearingResistance_kPa	Real
+	OB_DesignAxialResistance	Force
+	OB_DesignBearingResistance	Real
 	OB_DesignCodeAndLiveLoad	Label
 	OB_DesignFlows	Label
-	OB_DesignHead_kPa	Real
-	OB_DesignLiveLoad_kPa	Real
-	OB_DesignLoad_kNm	Real
+	OB_DesignHead	Pressure
+	OB_DesignLineLoad	Real
+	OB_DesignLiveLoad	Real
 	OB_DesignMovementRange	Label
-	OB_DesignSpeed_kmh	Real
-	OB_DesignSupplyAirflow_Ls	Real
-	OB_DesignSupplyTemperature_C	Real
+	OB_DesignSpeed	Real
+	OB_DesignSupplyAirflow	VolumetricFlowRate
+	OB_DesignSupplyTemperature	ThermodynamicTemperature
 	OB_DesignTemperatureSetPoints	Label
-	OB_DesignWetBulbTemperature_C	Real
+	OB_DesignWetBulbTemperature	ThermodynamicTemperature
 	OB_DetectionSetPoint	Label
 	OB_DeviceAddress	Label
 	OB_DiameterSection	Label
 	OB_DisplacementAccommodated	Boolean
 	OB_DivergingRadius	Length
-	OB_DivergingSpeed_kmh	Real
+	OB_DivergingSpeed	Real
 	OB_DrainageProvisions	Text
 	OB_DriveType	Label
 	OB_DropStructure	Boolean
 	OB_DynamicStaticRating	Label
 	OB_EdgeOffsetFromTrack	Length
-	OB_Efficiency_pct	Real
+	OB_EfficiencyPercent	Real
 	OB_ElectricalClearance	Length
 	OB_EmergencySecurityLightingType	Label
 	OB_EndTerminal	Label
 	OB_EnergySourceFuel	Label
 	OB_ExpectedServiceLife	Label
 	OB_ExtendsToStructure	Boolean
-	OB_ExternalStaticPressure_Pa	Real
+	OB_ExternalStaticPressure	Pressure
 	OB_FaceType	Label
 	OB_FanArrangement	Label
-	OB_FanMotorPower_kW	Real
+	OB_FanMotorPower	Power
 	OB_FanPowered	Boolean
 	OB_FasteningSystem	Label
-	OB_FillRatio_pct	Real
+	OB_FillRatioPercent	Real
 	OB_FilterRating	Label
 	OB_Finish	Text
 	OB_FinishColour	Label
@@ -154,15 +155,15 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_FrameMaterial	Label
 	OB_FromToStructure	Label
 	OB_FrostProtectionDepth	Length
-	OB_FuelAutonomy_h	Real
-	OB_FuelTankCapacity_L	Real
+	OB_FuelAutonomyHours	Real
+	OB_FuelTankCapacity	Volume
 	OB_FullLoadEfficiency	Real
 	OB_GasketWaterproofing	Label
-	OB_GeneratorEfficiency_pct	Real
+	OB_GeneratorEfficiencyPercent	Real
 	OB_GeotechnicalReport	Label
 	OB_GlazingMakeUp	Label
 	OB_GrossFloorArea	Area
-	OB_GrossWeight_kg	Real
+	OB_GrossWeight	Real
 	OB_GroundFaultProtected	Boolean
 	OB_Hand	Label
 	OB_HandrailDiameter	Length
@@ -172,20 +173,20 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_HasStepsLadder	Boolean
 	OB_HazardClassification	Label
 	OB_Headroom	Length
-	OB_HeatGainToSpace_W	Real
-	OB_HeatRecoveryEffectiveness_pct	Real
-	OB_HeatRejectionCapacity_kW	Real
-	OB_HeatRejectionRate_kW	Real
-	OB_HeatTransferCapacity_kW	Real
-	OB_HeatingCapacity_kW	Real
-	OB_HeatingOutput_kW	Real
+	OB_HeatGainToSpace	Power
+	OB_HeatRecoveryEffectivenessPercent	Real
+	OB_HeatRejectionCapacity	Power
+	OB_HeatRejectionRate	Power
+	OB_HeatTransferCapacity	Power
+	OB_HeatingCapacity	Power
+	OB_HeatingOutput	Power
 	OB_IIC	Integer
 	OB_IPRating	Label
 	OB_Impedance	Label
 	OB_InfillType	Label
 	OB_InletSize	Length
-	OB_InputPower_kW	Real
-	OB_InputRating_kW	Real
+	OB_InputPower	Power
+	OB_InputRating	Power
 	OB_InspectionElementReference	Label
 	OB_InstallationDate	Label
 	OB_InstallationRecord	Text
@@ -196,31 +197,31 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_LampLightSourceType	Label
 	OB_LaneWidth	Length
 	OB_LayerFunction	Label
-	OB_LayerMass_t	Real
+	OB_LayerMass	Real
 	OB_LayerThickness	Length
 	OB_LayerVolume	Volume
 	OB_LeafMaterial	Label
-	OB_LeakageWhenClosed_Ls	Real
+	OB_LeakageWhenClosed	VolumetricFlowRate
 	OB_LegendMessage	Text
-	OB_LineSpeed_kmh	Real
+	OB_LineSpeed	Real
 	OB_LiningThickness	Length
 	OB_ListingCertification	Label
 	OB_MainBoard	Boolean
 	OB_MajorOccupancy	Label
-	OB_MakeUpWaterRequirement_Ls	Real
+	OB_MakeUpWaterRequirement	VolumetricFlowRate
 	OB_MemberSpaces	Label
-	OB_MinimumMaximumAirflow_Ls	Real
-	OB_MinimumOutdoorAirflow_Ls	Real
+	OB_MinimumMaximumAirflow	VolumetricFlowRate
+	OB_MinimumOutdoorAirflow	VolumetricFlowRate
 	OB_MixMaterialSpecification	Label
-	OB_MotorNameplatePower_kW	Real
+	OB_MotorNameplatePower	Power
 	OB_MountingType	Label
 	OB_MoveableTemporary	Boolean
 	OB_NetworkHeadEndReference	Label
 	OB_NoiseCriterionAtDesignFlow	Label
-	OB_NominalAirflow_Ls	Real
+	OB_NominalAirflow	VolumetricFlowRate
 	OB_NominalDimensions	Label
 	OB_NominalLength	Length
-	OB_NominalSpeed_rpm	Real
+	OB_NominalSpeedRpm	Real
 	OB_NominalWidth	Length
 	OB_NonSlipSurface	Boolean
 	OB_NormallyOpen	Boolean
@@ -235,7 +236,7 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_Operation	Label
 	OB_OperationPartitioning	Label
 	OB_OperationType	Label
-	OB_OutdoorAirVentilation_Ls	Real
+	OB_OutdoorAirVentilation	VolumetricFlowRate
 	OB_OwnerAssetIdentifier	Label
 	OB_ParkingStalls	Real
 	OB_ParkingUse	Label
@@ -257,26 +258,26 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_PostSpacing	Length
 	OB_PowerSource	Label
 	OB_Prefabricated	Boolean
-	OB_PressureClass_Pa	Real
-	OB_PressureRating_kPa	Real
+	OB_PressureClass	Pressure
+	OB_PressureRating	Pressure
 	OB_Prestressing	Label
-	OB_PrimaryVoltage_V	Real
+	OB_PrimaryVoltage	ElectricVoltage
 	OB_ProgramArea	Area
 	OB_RailSection	Label
-	OB_RatedLoad_kg	Real
-	OB_RatedOutput_kW	Real
+	OB_RatedApparentPower	Power
+	OB_RatedLoad	Real
+	OB_RatedOutput	Power
 	OB_RatedPassengers	Real
-	OB_RatedPower_kVA	Real
-	OB_RatedSpeed_ms	Real
-	OB_RecoveryRate_Lh	Real
+	OB_RatedSpeed	Real
+	OB_RecoveryRate	VolumetricFlowRate
 	OB_ReferenceAlignment	Label
 	OB_Refrigerant	Label
 	OB_RegulatorDeviceNumber	Label
 	OB_ReheatType	Label
 	OB_ReinforcementGrade	Label
-	OB_ReinforcementRatio_kgm3	Real
-	OB_ReleaseTemperature_C	Real
-	OB_RequiredIlluminance_lx	Real
+	OB_ReinforcementRatio	MassDensity
+	OB_ReleaseTemperature	ThermodynamicTemperature
+	OB_RequiredIlluminance	Real
 	OB_RequiredSightingDistance	Length
 	OB_Response	Label
 	OB_RetroreflectiveSheeting	Label
@@ -284,11 +285,11 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_RingSegmentType	Label
 	OB_RoofingMembraneSystem	Label
 	OB_RotationAccommodated	Boolean
-	OB_RoughnessAtHandover_mkm	Real
+	OB_RoughnessIRIAtHandover	Real
 	OB_STC	Integer
 	OB_ScourProtection	Label
 	OB_SealLeakageClass	Label
-	OB_SecondaryVoltage_V	Real
+	OB_SecondaryVoltage	ElectricVoltage
 	OB_SecurityRating	Label
 	OB_SecurityZone	Label
 	OB_SeismicRestraint	Boolean
@@ -310,11 +311,11 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_Sprinklered	Boolean
 	OB_Stagger	Length
 	OB_StandardSignCode	Label
-	OB_StaticPressure_Pa	Real
+	OB_StaticPressure	Pressure
 	OB_StationChainageRange	Length
 	OB_StopsOpenings	Label
-	OB_StorageCapacity_L	Real
-	OB_StorageSetPoint_C	Real
+	OB_StorageCapacity	Volume
+	OB_StorageSetPoint	ThermodynamicTemperature
 	OB_StructureNumber	Label
 	OB_SupplyInstallResponsibility	Label
 	OB_SupportType	Label
@@ -325,13 +326,13 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_SystemHeight	Length
 	OB_TactileBraille	Boolean
 	OB_TactileWarningSurface	Boolean
-	OB_TemperatureRating_C	Real
-	OB_ThermalEfficiency_pct	Real
+	OB_TemperatureRating	ThermodynamicTemperature
+	OB_ThermalEfficiencyPercent	Real
 	OB_ThrowLength	Length
 	OB_TieSleeperType	Label
 	OB_TieSpacing	Length
-	OB_TotalCoolingCapacity_kW	Real
-	OB_TotalMass_kg	Real
+	OB_TotalCoolingCapacity	Power
+	OB_TotalMass	Real
 	OB_TrackGauge	Length
 	OB_TrackIdentifier	Label
 	OB_TransitionSection	Boolean
@@ -343,15 +344,15 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_ValveMechanism	Label
 	OB_VariableFrequencyDrive	Boolean
 	OB_VectorGroup	Label
-	OB_VerticalLoadCapacity_kN	Real
+	OB_VerticalLoadCapacity	Force
 	OB_VideoResolution	Label
-	OB_VisualSignalIntensity_cd	Real
+	OB_VisualSignalIntensity	Real
 	OB_WallSystem	Label
 	OB_WarrantyDuration	Label
 	OB_WarrantyStartDate	Label
 	OB_WearingSurfaceWaterproofing	Label
-	OB_WorkingPressureRating_kPa	Real
-	OB_WorkingTestPressure_kPa	Real
+	OB_WorkingPressureRating	Pressure
+	OB_WorkingTestPressure	Pressure
 	OB_ZoneArea	Area
 	OB_ZoneType	Label
 	Quantity	Real
@@ -372,24 +373,25 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	Voltage	ElectricVoltage
 	Volume	Volume
 	Width	Length
+	Workset	Label
 PropertySet:	Pset_BoilerTypeCommon	I	IfcBoiler
 	EnergySource	Label	OB_EnergySourceFuel
-	NominalEnergyConsumption	Real	OB_InputRating_kW
+	NominalEnergyConsumption	Power	OB_InputRating
 	OperatingMode	Label	OB_FiringOperatingMode
-	OutletTemperatureRange	Real	OB_DesignSupplyTemperature_C
-	PressureRating	Real	OB_PressureRating_kPa
-	WaterStorageCapacity	Real	OB_StorageCapacity_L
+	OutletTemperatureRange	ThermodynamicTemperature	OB_DesignSupplyTemperature
+	PressureRating	Pressure	OB_PressureRating
+	WaterStorageCapacity	Volume	OB_StorageCapacity
 PropertySet:	Pset_EngineTypeCommon	I	IfcEngine
 	EnergySource	Label	OB_EnergySourceFuel
 PropertySet:	Pset_DamperTypeFireDamper	I	IfcDamper
 	ActuationType	Label	OB_ActuationOperation
 	ClosureRatingEnum	Label	OB_DynamicStaticRating
 	FireResistanceRating	Label	OB_FireResistanceRating
-	FusibleLinkTemperature	Real	OB_ReleaseTemperature_C
+	FusibleLinkTemperature	ThermodynamicTemperature	OB_ReleaseTemperature
 PropertySet:	Pset_DamperTypeFireSmokeDamper	I	IfcDamper
 	ClosureRatingEnum	Label	OB_DynamicStaticRating
 	FireResistanceRating	Label	OB_FireResistanceRating
-	FusibleLinkTemperature	Real	OB_ReleaseTemperature_C
+	FusibleLinkTemperature	ThermodynamicTemperature	OB_ReleaseTemperature
 PropertySet:	Pset_WallCommon	I	IfcWall
 	FireRating	Label	OB_FireResistanceRating_min
 PropertySet:	Pset_SlabCommon	I	IfcSlab
@@ -427,7 +429,7 @@ PropertySet:	Pset_StairFlightCommon	I	IfcStairFlight
 	TreadLength	Length	Actual Tread Depth
 PropertySet:	Pset_WindowCommon	I	IfcWindow
 	FireRating	Label	OB_FireProtectionRating_min
-	Infiltration	Real	OB_AirLeakageRate_Lsm2
+	Infiltration	Real	OB_AirLeakageRate
 	MechanicalLoadRating	Label	OB_PerformanceClass
 	WaterTightnessRating	Label	OB_PerformanceClass
 	WindLoadRating	Label	OB_PerformanceClass
@@ -471,7 +473,7 @@ PropertySet:	Pset_CoveringFlooring	I	IfcCovering
 	HasNonSkidSurface	Boolean	OB_NonSlipSurface
 PropertySet:	Pset_TransportElementCommon	I	IfcTransportElement
 	CapacityPeople	Real	OB_RatedPassengers
-	CapacityWeight	Real	OB_RatedLoad_kg
+	CapacityWeight	Real	OB_RatedLoad
 PropertySet:	Pset_SpaceFireSafetyRequirements	I	IfcSpace,IfcSpatialZone,IfcZone
 	SprinklerProtection	Boolean	OB_Sprinklered
 	SprinklerProtectionAutomatic	Boolean	OB_Sprinklered
@@ -489,22 +491,22 @@ PropertySet:	Pset_PrecastConcreteElementGeneral	I	IfcBeam,IfcBuildingElementProx
 	InitialTension	Label	OB_Prestressing
 	TendonRelaxation	Label	OB_Prestressing
 PropertySet:	Pset_DamperTypeCommon	I	IfcDamper
-	LeakageFullyClosed	Real	OB_LeakageWhenClosed_Ls
-	NominalAirFlowRate	Real	OB_NominalAirflow_Ls
+	LeakageFullyClosed	VolumetricFlowRate	OB_LeakageWhenClosed
+	NominalAirFlowRate	VolumetricFlowRate	OB_NominalAirflow
 	Operation	Label	OB_ActuationOperation
 PropertySet:	Pset_FanTypeCommon	I	IfcFan
 	CapacityControlType	Label	OB_CapacityControl
 	NominalAirFlowRate	VolumetricFlowRate	Flow
-	NominalRotationSpeed	Real	OB_NominalSpeed_rpm
-	NominalStaticPressure	Real	OB_StaticPressure_Pa
-	NominalTotalPressure	Real	OB_StaticPressure_Pa
+	NominalRotationSpeed	Real	OB_NominalSpeedRpm
+	NominalStaticPressure	Pressure	OB_StaticPressure
+	NominalTotalPressure	Pressure	OB_StaticPressure
 PropertySet:	Pset_CoolingTowerTypeCommon	I	IfcCoolingTower
-	AmbientDesignWetBulbTemperature	Real	OB_DesignWetBulbTemperature_C
+	AmbientDesignWetBulbTemperature	ThermodynamicTemperature	OB_DesignWetBulbTemperature
 	CircuitType	Label	OB_CircuitType
 	FlowArrangement	Label	OB_CircuitType
-	NominalCapacity	Real	OB_HeatRejectionCapacity_kW
+	NominalCapacity	Power	OB_HeatRejectionCapacity
 	NumberOfCells	Real	OB_NumberOfCells
-	WaterRequirement	Real	OB_MakeUpWaterRequirement_Ls
+	WaterRequirement	VolumetricFlowRate	OB_MakeUpWaterRequirement
 PropertySet:	Pset_AirTerminalBoxTypeCommon	I	IfcAirTerminalBox
 	ArrangementType	Boolean	OB_FanPowered
 	HasFan	Boolean	OB_FanPowered
@@ -513,17 +515,17 @@ PropertySet:	Pset_AirTerminalBoxTypeCommon	I	IfcAirTerminalBox
 	ReheatType	Label	OB_ReheatType
 PropertySet:	Pset_ChillerTypeCommon	I	IfcChiller
 	NominalEfficiency	Real	OB_FullLoadEfficiency
-	NominalHeatRejectionRate	Real	OB_HeatRejectionRate_kW
-	NominalPowerConsumption	Real	OB_InputPower_kW
+	NominalHeatRejectionRate	Power	OB_HeatRejectionRate
+	NominalPowerConsumption	Power	OB_InputPower
 PropertySet:	Pset_HeatExchangerTypePlate	I	IfcHeatExchanger
 	NumberOfPlates	Real	OB_NumberOfPlates
 PropertySet:	Pset_DuctSegmentTypeCommon	I	IfcDuctSegment
-	WorkingPressure	Real	OB_PressureClass_Pa
+	WorkingPressure	Pressure	OB_PressureClass
 PropertySet:	Pset_DuctFittingTypeCommon	I	IfcDuctFitting
-	PressureClass	Real	OB_PressureClass_Pa
+	PressureClass	Pressure	OB_PressureClass
 PropertySet:	Pset_DistributionSystemTypeVentilation	I	IfcDistributionSystem
 	LeakageClass	Label	OB_SealLeakageClass
-	PressureClass	Real	OB_PressureClass_Pa
+	PressureClass	Pressure	OB_PressureClass
 PropertySet:	Pset_CableCarrierSegmentTypeConduitSegment	I	IfcCableCarrierSegment
 	ConduitShapeType	Label	OB_TrayConduitType
 	IsRigid	Label	OB_TrayConduitType
@@ -544,40 +546,40 @@ PropertySet:	Pset_SensorTypeHeatSensor	I	IfcSensor
 PropertySet:	Pset_ValveTypeCommon	I	IfcValve
 	FlowCoefficient	Real	OB_FlowCoefficient
 	Size	Length	Size
-	TestPressure	Real	OB_WorkingTestPressure_kPa
+	TestPressure	Pressure	OB_WorkingTestPressure
 	ValveMechanism	Label	OB_ValveMechanism
 	ValveOperation	Label	OB_Operation
 	ValvePattern	Label	OB_ValveMechanism
-	WorkingPressure	Real	OB_WorkingTestPressure_kPa
+	WorkingPressure	Pressure	OB_WorkingTestPressure
 PropertySet:	Pset_FireSuppressionTerminalTypeSprinkler	I	IfcFireSuppressionTerminal
-	ActivationTemperature	Real	OB_TemperatureRating_C
+	ActivationTemperature	ThermodynamicTemperature	OB_TemperatureRating
 	DischargeCoefficient	Real	OB_KFactor
 	Response	Label	OB_Response
 	SprinklerType	Label	OB_SprinklerType
 PropertySet:	Pset_ElectricMotorTypeCommon	I	IfcElectricMotor
-	MaximumPowerOutput	Real	OB_MotorNameplatePower_kW
+	MaximumPowerOutput	Power	OB_MotorNameplatePower
 PropertySet:	Pset_ValveTypeIsolating	I	IfcValve
 	IsNormallyOpen	Boolean	OB_NormallyOpen
 PropertySet:	Pset_PipeSegmentTypeCommon	I	IfcPipeSegment
-	WorkingPressure	Real	OB_WorkingPressureRating_kPa
+	WorkingPressure	Pressure	OB_WorkingPressureRating
 PropertySet:	Pset_PipeFittingTypeCommon	I	IfcPipeFitting
-	PressureClass	Real	OB_WorkingPressureRating_kPa
+	PressureClass	Pressure	OB_WorkingPressureRating
 PropertySet:	Pset_PipeSegmentOccurrence	I	IfcPipeSegment
 	Gradient	Real	Slope
 	InvertElevation	Length	Invert Elevation
 PropertySet:	Pset_SensorTypeFireSensor	I	IfcSensor
 	FireSensorSetPoint	Label	OB_DetectionSetPoint
 PropertySet:	Pset_ElectricGeneratorTypeCommon	I	IfcElectricGenerator
-	ElectricGeneratorEfficiency	Real	OB_GeneratorEfficiency_pct
-	MaximumPowerOutput	Real	OB_RatedOutput_kW
+	ElectricGeneratorEfficiency	Real	OB_GeneratorEfficiencyPercent
+	MaximumPowerOutput	Power	OB_RatedOutput
 PropertySet:	Pset_CableCarrierSegmentTypeCableTraySegment	I	IfcCableCarrierSegment
 	HasCover	Boolean	OB_HasCover
 PropertySet:	Pset_TransformerTypeCommon	I	IfcTransformer
-	MaximumApparentPower	Real	OB_RatedPower_kVA
-	PrimaryApparentPower	Real	OB_RatedPower_kVA
-	PrimaryVoltage	Real	OB_PrimaryVoltage_V
+	MaximumApparentPower	Power	OB_RatedApparentPower
+	PrimaryApparentPower	Power	OB_RatedApparentPower
+	PrimaryVoltage	ElectricVoltage	OB_PrimaryVoltage
 	RealImpedanceRatio	Label	OB_Impedance
-	SecondaryVoltage	Real	OB_SecondaryVoltage_V
+	SecondaryVoltage	ElectricVoltage	OB_SecondaryVoltage
 	ShortCircuitVoltage	Label	OB_Impedance
 	TransformerVectorGroup	Label	OB_VectorGroup
 PropertySet:	Pset_SwitchingDeviceTypeCommon	I	IfcSwitchingDevice
