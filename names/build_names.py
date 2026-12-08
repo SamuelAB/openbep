@@ -253,7 +253,8 @@ def shown_in_english(P, G, F, N, page):
     for x in N['pfilters']:
         out += [x['shows'], x['use'], x['keep']] + x['st']
     for x in N['poverrides']:
-        out += [x['status'], x['lines'], x['half'], x['fill']]
+        out += [x['status'], x['lines'], x['half'], x['fill']] + ([x['pattern']] if not x['pattern'].startswith('OB_') else [])
+    out += [b['ex'] for b in N['builtins']]
     out += [x['holds'] for x in N['sets']] + [m['cnt'] for m in G['materials']] + [m['use'] for m in G['materials']]
     out += [x['pf'] for x in N['templates'] if x['pf'].startswith('None')] + [x['use'] for x in G['patterns']]
     out += ['Wall', 'Floor', 'Roof', 'Ceiling', 'Exterior', 'Interior']

@@ -7,11 +7,14 @@
 <meta name="description" data-i18n-attr content="Why the owner who pays for a building should receive the whole native model, not only an IFC export; why public money makes the case even stronger; and how to protect firms against copying without blocking future renovations.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenBEP">
-<meta property="og:title" content="Whoever pays for the building gets the model">
-<meta property="og:description" content="Why the owner who pays for a building should receive the whole native model, not only an IFC export; why public money makes the case even stronger; and how to protect firms against copying without blocking future renovations.">
+<meta property="og:title" data-i18n-attr content="Whoever pays for the building gets the model">
+<meta property="og:description" data-i18n-attr content="Why the owner who pays for a building should receive the whole native model, not only an IFC export; why public money makes the case even stronger; and how to protect firms against copying without blocking future renovations.">
 <meta property="og:url" content="https://openbep.com/model-ownership/">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://openbep.com/model-ownership/">
+<link rel="alternate" hreflang="fr" href="https://openbep.com/model-ownership/fr/">
+<link rel="alternate" hreflang="ja" href="https://openbep.com/model-ownership/ja/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../why/why.css?v=f1d64a77">
@@ -76,12 +79,18 @@
 <link rel="stylesheet" href="../assets/icons.css?v=0b129910">
 </head>
 <body>
+<!-- English is the master. Other languages are generated from translations/canbim_strings.csv by translations/build_pages.py: edit the dictionary, not the generated pages. -->
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../">OpenBEP</a>
     <nav class="top-links">
       <a href="../why/" data-i18n>Why OpenBEP</a>
       <a href="../app/bep-builder.html?lang=en" data-i18n>Open the BEP Builder</a>
+      <ul class="lang">
+        <li><a href="./" hreflang="en" lang="en">English</a></li>
+        <li><a href="./fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="./ja/" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
     </nav>
   </div>
 </header>
@@ -121,7 +130,7 @@
   <p class="note" data-i18n>This page states OpenBEP's position and points to public law and contract sources. It is not legal advice. Have a lawyer review any clause before you use it.</p>
 
   <h2 class="hi hi-owner" data-i18n>Any owner who pays should get the model</h2>
-  <p data-i18n>When a hospital, a school board, a developer or a family business commissions a building, it pays for the design work, and the model is where that work now lives. The drawings are printed from it, the quantities are counted from it, and the next renovation starts from it. An owner that receives only PDFs or an export has paid for the work but cannot use it fully.</p>
+  <p data-i18n>When a hospital, a school board, a developer or a small business commissions a building, it pays for the design work, and the model is where that work now lives. The drawings are printed from it, the quantities are counted from it, and the next renovation starts from it. An owner that receives only PDFs or an export has paid for the work but cannot use it fully.</p>
   <p data-i18n>When the design firm keeps the only working copy, the owner is tied to that firm for every later change, or pays someone else to model the building again. That is not anyone's bad intent. It is how contracts were written when the deliverable was a set of paper drawings, and the contracts have not caught up with the model. Owners notice it late. Andy Hamer wrote in 2015 that his team had met owners who wanted to use <q>“their” BIM data post design and construction</q> <q>only to find they didn't actually own “their” data</q>.<sup><a href="#s5">5</a></sup></p>
   <p data-i18n>Our position is simple: you do the modelling, you hand over the whole native model. When the model stays behind, renovations often start from scratch or from a stale export. That costs the whole industry.</p>
 
@@ -135,13 +144,13 @@
   </ul>
   <p data-i18n>Quebec's public owners are heading this way. Their 2026 template for BIM requirements describes the public owner as, in the end, the owner of all final BIM deliverables. It leaves the choice between assigning the copyright and licensing it to each contract, and lists native formats among the formats an owner may require.<sup><a href="#s3">3</a></sup></p>
 
-  <h2 class="hi hi-book" data-i18n>What the law and the model contracts say today</h2>
+  <h2 class="hi hi-book" data-i18n>What the law and the standard contracts say today</h2>
   <ul>
-    <li data-i18n><strong>By default, the author owns the copyright.</strong> Canada's Copyright Act makes the author the first owner of the copyright (section 13(1)). When an employee makes the work for an employer, the employer owns it, unless they agreed otherwise (section 13(3)). So without a contract term, each design firm normally owns the copyright in the parts it authored. Work prepared under the direction or control of the Crown or a government department is a special case: the copyright can belong to the Crown unless agreed otherwise (section 12). How far that reaches is a question for a lawyer.<sup><a href="#s1">1</a></sup></li>
+    <li data-i18n><strong>By default, the author owns the copyright.</strong> Under Canada's Copyright Act, the copyright first belongs to the author (section 13(1)). When an employee makes the work for an employer, it belongs to the employer, unless they agreed otherwise (section 13(3)). So without a contract term, each design firm normally owns the copyright in the parts it authored. Work prepared under the direction or control of the Crown or a government department is a special case: the copyright can belong to the Crown unless agreed otherwise (section 12). How far that reaches is a question for a lawyer.<sup><a href="#s1">1</a></sup></li>
     <li data-i18n><strong>A contract can change that, in writing.</strong> Copyright can be assigned, or an exclusive licence granted, only in writing signed by the owner or the owner's agent (sections 13(4) and 13(7)). Other licences can exist without writing, but then nobody knows their limits, so write it down. Moral rights (the author's right to be named and to object to changes that harm the work's integrity) cannot be assigned but can be waived (section 14.1(2)), and a waiver given to the owner can be relied on by the people the owner hires (section 14.1(4)).<sup><a href="#s1">1</a></sup> Owning the file and owning the copyright are two different things: the contract has to deal with both.</li>
     <li data-i18n><strong>Quebec's public owners have agreed on wording for renovation rights.</strong> Their working group's harmonised BIM clauses (GTDOP, version 1.01, approved June 2026) are model wording that each public body adapts and approves. When copyright is not assigned, they give the public owner a non-exclusive, perpetual licence to use and modify the models. In our translation, it covers the right to <q>build, maintain, transform, demolish or rebuild</q> any building made from them, <q>for any purpose related to the project or to the operation of the works</q>. The same clauses ask each firm to waive its moral rights so the owner can use the work fully.<sup><a href="#s2">2</a></sup></li>
     <li data-i18n><strong>The same clauses already limit other firms.</strong> Other firms on the project get a narrower licence: design, coordination and construction of that project only, within the authorised BIM uses. Any other use is at their own risk.<sup><a href="#s2">2</a></sup> That is the start of the protection firms want: a narrow licence for everyone except the owner. The Quebec text stops short of an express ban on reuse elsewhere. Our clause 5 below adds one.</li>
-    <li data-i18n><strong>One widely used model protocol still limits changes and extensions.</strong> When the firm's appointment says nothing else about intellectual property, the UK BIM Framework's Information Protocol (edition 6, 2023) leaves copyright with the firm and gives the client a licence for purposes that include refurbishment and extension. But unless the firm's appointment has been terminated, that licence does not include changing the material without the firm's consent (not to be unreasonably withheld), and it never includes reproducing the firm's designs for any extension of the works.<sup><a href="#s4">4</a></sup> Under these default terms, an owner who wants to extend the building with another firm has to negotiate. That is the structural lag this page is about.</li>
+    <li data-i18n><strong>One widely used standard protocol still limits changes and extensions.</strong> When the firm's appointment says nothing else about intellectual property, the UK BIM Framework's Information Protocol (edition 6, 2023) leaves copyright with the firm and gives the client a licence for purposes that include refurbishment and extension. But unless the firm's appointment has been terminated, that licence does not include changing the material without the firm's consent (not to be unreasonably withheld), and it never includes reproducing the firm's designs for any extension of the works.<sup><a href="#s4">4</a></sup> Under these default terms, an owner who wants to extend the building with another firm has to negotiate. That is the structural lag this page is about.</li>
   </ul>
   <p data-i18n>None of this needs a new law. It needs owners to write the terms into every tender, and to stop accepting a licence that leaves out changing the model or extending the building.</p>
 
