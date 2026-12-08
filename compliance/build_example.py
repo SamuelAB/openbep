@@ -34,7 +34,7 @@ MILESTONES = [
     {'id': 'ifc', 'name': 'Issued for construction', 'date': '2027-09-10', 'targetPercent': 95},
     {'id': 'constr', 'name': 'Construction, first coordination cycle', 'date': '2027-11-26', 'targetPercent': 95},
 ]
-HOLIDAYS = [{'name': 'Construction holiday (example)', 'from': '2027-07-18', 'to': '2027-07-31'}]
+HOLIDAYS = [{'name': 'Construction holiday (example)', 'from': '2027-07-25', 'to': '2027-08-07'}]
 
 # Value checks: required values that must be filled with a real value. k = required values per element, by role.
 # lag < 1 means the role fills this check later than its other work.

@@ -25,13 +25,18 @@ const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'test', 'build', 'as
 
 // The site, from the files: a folder with index.html is a page; its fr/ and ja/ subfolders are its
 // translations. A page that loads translations/i18n.js (or the Builder) translates itself and reads ?lang=.
+// Example plan sheets (examples/<plan>/) are each written in their plan's own language, like the plan file:
+// links to them are left as they are, and their own links are checked in that language.
+const SHEETS = [];
+const isSheet = rel => /^examples\/(?!fr\/|ja\/)[^/]+\/$/.test(rel);
 function sitePages() {
   const pages = {};
   const selfTranslating = f => /translations\/i18n\.js/.test(fs.readFileSync(f, 'utf8'));
   const walk = rel => {
     const dir = path.join(root, rel);
     const idx = path.join(dir, 'index.html');
-    if (fs.existsSync(idx) && !/(^|\/)(fr|ja)\/$/.test(rel)) {
+    if (fs.existsSync(idx) && isSheet(rel)) SHEETS.push(rel);
+    else if (fs.existsSync(idx) && !/(^|\/)(fr|ja)\/$/.test(rel)) {
       if (selfTranslating(idx)) pages[rel] = { q: LANGS.slice() };
       else pages[rel] = { f: ['en', ...['fr', 'ja'].filter(l => fs.existsSync(path.join(dir, l, 'index.html')))] };
     }
@@ -131,6 +136,12 @@ const collect = page => page.evaluate(() => [...document.querySelectorAll('a[hre
         }
       }
     }
+  }
+  for (const rel of SHEETS) {
+    await page.goto(fileUrl(rel)); await page.waitForTimeout(150);
+    const l = await page.evaluate(() => (document.documentElement.lang || 'en').slice(0, 2));
+    if (!await page.evaluate(() => !!window.openbepLangLinks)) problems.push(`/${rel}: does not load assets/langlinks.js`);
+    check(`/${rel} (${l})`, l, await collect(page));
   }
   await browser.close();
   // assets/langlinks.js must know the same pages and languages as the files.

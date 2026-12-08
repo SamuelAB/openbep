@@ -90,6 +90,8 @@ def site_pages():
         rel = '' if rel == '.' else rel + '/'
         if 'index.html' not in files or re.search(r'(^|/)(fr|ja)/$', rel):
             continue
+        if re.match(r'^examples/(?!fr/|ja/)[^/]+/$', rel):
+            continue  # an example plan sheet, written in its plan's own language
         text = open(os.path.join(dirpath, 'index.html'), encoding='utf-8').read()
         if 'translations/i18n.js' in text:
             pages[rel] = ('q', LANGS)
