@@ -240,6 +240,27 @@ table.lp-t td.oth .lvchip,table.lp-t.ctx .lvchip{opacity:.4}table.lp-t td.oth,ta
 details.lp-et{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:0 12px}details.lp-et summary{padding:8px 0;cursor:pointer}details.lp-et[open]{padding-bottom:10px}.lp-etn{font-weight:700}details.lp-et summary small{color:var(--muted);margin-left:6px}
 .lp-ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}.lp-ul li{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lp-ul small{color:var(--muted)}
 .lp-f{margin-top:24px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.ck-l{display:none}
+@media screen and (max-width:700px){
+.pack .lp-bar{}
+.ck-resw{overflow:visible;border:0;background:none}table.ck-res,table.ck-res tbody{display:block;min-width:0!important;width:100%!important}table.ck-res thead{display:none}
+table.ck-res tr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px 10px;margin:0 0 8px}
+table.ck-res td{display:block;border:0;padding:0;min-width:0!important;text-align:left}table.ck-res td:first-child{flex:1 0 100%;font-weight:700}table.ck-res td:last-child{flex:1 0 100%;font-size:12.5px;color:var(--muted)}
+.ck-l{display:inline;color:var(--muted);font-size:12px}table.ck-res td:last-child .ck-l{display:block}
+.pack .lp-bar{position:static!important}.lp-pick select{max-width:calc(100vw - 120px)}
+.lp-doc{padding:14px 12px}.lp-doc h2{font-size:1.2rem}.lp-nums{grid-template-columns:1fr 1fr}
+.lp-doc .tbl-wrap{overflow:visible;border:0;background:none}
+table.lp-t{table-layout:fixed;min-width:0!important;width:100%!important;font-size:12px}
+table.lp-t th,table.lp-t td{padding:5px 3px;min-width:0!important;overflow-wrap:anywhere;hyphens:auto}
+table.lp-t th{font-size:9.5px;line-height:1.2;font-weight:600;white-space:normal;word-break:break-word;text-transform:none;letter-spacing:0}
+table.lp-t th:first-child,table.lp-t td:first-child{width:27%;padding-left:6px}
+table.lp-t .lp-ets{display:none}
+table.lp-t .lvchip{display:block;width:max-content;max-width:100%;padding:1px 5px;font-size:11.5px}
+table.lp-t .lp-code{display:block;margin-top:2px;font-size:10px;border-left-width:3px!important}
+table.lp-t .lp-take,table.lp-t .lp-arr{font-size:10px}
+table.lp-ms{min-width:0!important;font-size:13px}table.lp-ms th,table.lp-ms td{padding:5px 6px;overflow-wrap:anywhere;min-width:0!important}
+.lp-et summary small{display:block;margin:2px 0 0}
+}
 @media print{body.packing .lp-bar,body.packing .lp-self,body.packing .minebar{display:none!important}body.packing{background:#fff}.lp-doc{border:0;padding:0;margin:0}details.lp-et,table.lp-t tr{break-inside:avoid}.lp-doc .tbl-wrap{overflow:visible;max-height:none}.lp-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (max-width:640px){.lp-doc{padding:14px 12px}}
 .lvchip{display:inline-block;padding:1px 7px;border-radius:4px;border:1px solid var(--line,#ccc)}.tl-lod{font-size:12px;font-weight:700;font-family:var(--f-mono,monospace)}
@@ -527,7 +548,7 @@ body.starting .app{grid-template-columns:minmax(0,1fr)!important}
 <link rel="stylesheet" href="../assets/icons.css?v=0b129910">
 
 <header class="top">
-  <div class="brand"><a class="home" href="../" title="OpenBEP home" data-notr="1">OpenBEP</a><h1>BEP Builder</h1><span class="tag"><span data-notr="1">prototype v0.75</span> · Canadian public and private owners</span></div>
+  <div class="brand"><a class="home" href="../" title="OpenBEP home" data-notr="1">OpenBEP</a><h1>BEP Builder</h1><span class="tag"><span data-notr="1">prototype v0.76</span> · Canadian public and private owners</span></div>
   <div class="hctl"><nav class="sitenav" aria-label="OpenBEP pages"><a href="../lod/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-lod"/></svg><span>LOD specification</span></a><a href="../names/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-label"/></svg><span>Naming lists</span></a><a href="../training/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-training"/></svg><span>Owner training</span></a><a href="scorecard.html"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#i-dashboard"/></svg><span>Project scorecard</span></a></nav><span class="ctls" id="hctl"></span></div>
   <div id="gloss" class="gloss" hidden></div>
   <div class="pbar"><div class="banner" id="startBar" hidden></div><div id="online" class="online" hidden></div></div>
@@ -3024,8 +3045,8 @@ function vCheck(){const M=ckMilestones(), ms=(S.mck||{}).ms||'final90';
 function ckHtml(R){if(R.err) return `<p class="flag bad">${esc(R.err)}</p>`;
   if(!R.cats.length) return R.firm!=null?`<p class="note">No element of the types this team models at this milestone was found in the file.</p>${ckHealthHtml(R)}`:`<p class="note">No elements of the ${LB.C.length} types in the requirements were found in ${esc(R.file)}.</p>${ckHealthHtml(R)}`;
   const pass=R.cats.filter(c=>c.pass).length, bad=R.cats.length-pass;
-  return `${R.sample?'<p class="note"><b>Simulated export.</b> <span>It was made up from this plan\'s requirements, with gaps left in on purpose. No real model was read.</span></p>':''}${R.firm!=null?`<div class="flag ${bad?'warn':'ok'}"><b>${bad?'Not ready to submit yet':'Ready to submit'}</b> <span>${bad?(bad===1?'1 element type is under the target.':bad+' element types are under the target.')+' ':''}</span><span>${bad?'Fill the weakest parameters listed below, export again and test again.':'Every element type this team models meets the target for this milestone.'}</span> <span>Team checked:</span> <b class="mono" data-notr>${esc(firmCode(R.firm))}</b>.${R.other?` <span>${R.other} elements of the other teams' element types were left out.</span>`:''}</div>`:''}<p><b${R.sample?'':' data-notr'}>${esc(R.file)}</b> · <span>${R.els} elements read</span> · <span>${esc(R.ms)}</span> · <span class="pill ${pass===R.cats.length?'ok':'warn'}">${pass} of ${R.cats.length} element types meet ${R.pct}%</span></p>${ckHealthHtml(R)}
-  <div class="tbl-wrap"><table><thead><tr><th>Element type</th><th class="num">Elements</th><th>LOD checked</th><th class="num">Filled</th><th>Weakest parameters</th></tr></thead><tbody>${R.cats.map(x=>`<tr><td>${esc(x.c.n)}</td><td class="num">${x.n}${x.parts?` <small>${x.parts} parts</small>`:''}</td><td>LOD ${x.lod}</td><td class="num"><span class="pill ${x.pass?'ok':'bad'}">${x.fill}%</span></td><td>${x.rows.filter(r=>r.ok!==null&&r.ok<R.pct).sort((a,b)=>a.ok-b.ok).slice(0,4).map(r=>`<span>${esc(r.n)}</span> <span data-notr>${r.ok}%</span>`).join(' · ')||'–'}</td></tr>`).join('')}</tbody></table></div>
+  return `${R.sample?'<p class="note"><b>Simulated export.</b> <span>It was made up from this plan\'s requirements, with gaps left in on purpose. No real model was read.</span></p>':''}${R.firm!=null?`<div class="flag ${bad?'warn':'ok'}"><b>${bad?'Not ready to submit yet':'Ready to submit'}</b> <span>${bad?(bad===1?'1 element type is under the target.':bad+' element types are under the target.')+' ':''}</span><span>${bad?'Fill the weakest parameters listed below, export again and test again.':'Every element type this team models meets the target for this milestone.'}</span> <span>Team checked:</span> <span class="mono" style="font-weight:700" data-notr>${esc(firmCode(R.firm))}</span>.${R.other?` <span>${R.other} elements of the other teams' element types were left out.</span>`:''}</div>`:''}<p><b${R.sample?'':' data-notr'}>${esc(R.file)}</b> · <span>${R.els} elements read</span> · <span>${esc(R.ms)}</span> · <span class="pill ${pass===R.cats.length?'ok':'warn'}">${pass} of ${R.cats.length} element types meet ${R.pct}%</span></p>${ckHealthHtml(R)}
+  <div class="tbl-wrap ck-resw"><table class="ck-res"><thead><tr><th>Element type</th><th class="num">Elements</th><th>LOD checked</th><th class="num">Filled</th><th>Weakest parameters</th></tr></thead><tbody>${R.cats.map(x=>`<tr><td>${esc(x.c.n)}</td><td class="num"><span class="ck-l">Elements</span> ${x.n}${x.parts?` <small>${x.parts} parts</small>`:''}</td><td>LOD ${x.lod}</td><td class="num"><span class="pill ${x.pass?'ok':'bad'}">${x.fill}%</span></td><td><span class="ck-l">Weakest parameters</span> ${x.rows.filter(r=>r.ok!==null&&r.ok<R.pct).sort((a,b)=>a.ok-b.ok).slice(0,4).map(r=>`<span>${esc(r.n)}</span> <span data-notr>${r.ok}%</span>`).join(' · ')||'–'}</td></tr>`).join('')}</tbody></table></div>
   ${R.cats.map(x=>`<details class="more"><summary><span>${esc(x.c.n)}</span> · <span>Every parameter</span></summary><div class="tbl-wrap"><table><thead><tr><th>Parameter</th><th class="num">Present</th><th class="num">Filled with a real value</th></tr></thead><tbody>${x.rows.map(r=>`<tr><td>${esc(r.n)}${r.grp?` <span class="chip on">${esc((LB.RG.find(g=>g.id===r.grp)||{}).m||r.grp)}</span> <small>${r.of} ${r.of===1?'wall':'walls'}</small>`:''}${r.none?` <small>${r.none} with neither (not scored)</small>`:''}</td><td class="num">${r.has===null?'–':r.has+'%'}</td><td class="num">${r.ok===null?'–':r.ok+'%'}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}
   ${(R.pairOff||[]).length?`<p class="note">Checked on one column only: the schedule has no column for the other Revit parameter. ${R.pairOff.map(([l,o])=>`<span>${esc(l)}</span> (<span data-notr>${esc(o.join(', '))}</span>)`).join('; ')}</p>`:''}
   ${R.whenOff?`<p class="note">Rows marked Concrete only were not checked: they need the class of each element's structural material, and this schedule names the material but has no Structural Material Class column.</p>`:''}
@@ -3520,6 +3541,8 @@ window.openbepSheet=function(){const st=stagesOn(), R=req(), ms=msOn(), dt=S.ms|
     lod:discs().map(d=>({n:T(DISC[d].n),rows:DISC[d].el.map((e,i)=>({n:T(e[0]),cells:st.map(s=>{const v=lodCell(d,i,s.id).v, a=v==='—'?'':meaAt(d,i,s.id); return [v,a]})}))})),
     lodcol:LODCOL,lodtxt:Object.fromEntries(Object.entries(LODTXT).map(([k,v])=>[k,T(v)])),
     firms:F.map(x=>({v:x.v,code:firmCode(x.v),name:pkName(x.v),col:firmCol(x.v),rows:x.rows,types:packCids(x.v).size})),
+    ms:ms.map(m=>[T(m[1]),dt[m[0]]?fmtDate(+new Date(dt[m[0]])):'',T((STAGES.find(x=>x.id===m[2])||{}).n||'')]),
+    deliv:R.sel.map(u=>{const m=ms.find(x=>x[0]===udOf(u.id).due); return [T(u.name),m?T(m[1]):'']}),
     uses:R.sel.map(u=>T(u.name)),blocking:R.flags.filter(f=>f.s==='bad').length}};
 function otCaps(){const o=S.ot||{}, d=S.country==='jp'?OTJP:{}, g=k=>o[k]===''||o[k]==null?d[k]:+o[k]; return {mo:g('mo'),yr:g('yr'),yrx:g('yrx'),peak:g('peak'),avg:g('avg'),months:g('months')}}
 function otCheck(p){const C=otCaps(), a=+p.otAvg||0, k=+p.otPeak||0, m=+p.otMonths||0, out=[];
