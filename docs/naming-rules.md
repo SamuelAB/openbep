@@ -29,7 +29,7 @@ When the plan uses ISO 19650 file naming fields instead, the discipline codes be
 | --- | --- | --- |
 | `ARCH` | Architecture | Architecture |
 | `STRUCT` | Structure | Structure |
-| `MEP` | Mechanical, electrical and plumbing in one model | Mécanique, électricité et plomberie en un modèle |
+| `MEP` | Mechanical, electrical and plumbing in one model | Mécanique, électricité et plomberie dans une seule maquette |
 | `MECH` | Mechanical (HVAC) | Mécanique (CVCA) |
 | `ELECT` | Electrical | Électricité |
 | `PLUMB` | Plumbing | Plomberie |
