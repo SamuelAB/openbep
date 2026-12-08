@@ -487,10 +487,10 @@ PAGE = {
 }
 
 
-def css_v():
+def css_v(path='why/why.css'):
     # same stamp as translations/tools/css_version.py, so its CI check passes on the generated pages
     import hashlib
-    return hashlib.sha256(open(os.path.join(ROOT, 'why', 'why.css'), 'rb').read()).hexdigest()[:8]
+    return hashlib.sha256(open(os.path.join(ROOT, *path.split('/')), 'rb').read()).hexdigest()[:8]
 
 
 def esc(t):
@@ -547,6 +547,7 @@ def page(L):
 .ex .btn:hover{{border-color:var(--accent)}}
 .sim{{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:.95rem}}
 </style>
+<link rel="stylesheet" href="{P['up']}assets/icons.css?v={css_v('assets/icons.css')}">
 </head>
 <body>
 <header class="top">
