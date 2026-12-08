@@ -543,12 +543,17 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 'use strict';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Language of the page (translations/i18n.js): dates follow it; names the page shows but does not own are listed in TOK
+// so the translation of a sentence does not depend on them (see OPENBEP_TOKENS in translations/i18n.js).
+const LANG=window.openbepLang?window.openbepLang():'en', LOC={fr:'fr-CA',ja:'ja-JP'}[LANG]||'en-CA';
+const TOK=window.OPENBEP_TOKENS=new Set(), tk=x=>(x&&TOK.add(x),x);
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')){const u=new URLSearchParams(location.search); u.set('lang',e.target.value); location.search='?'+u}});
 const fmt=n=>Math.round(n).toLocaleString('en-CA');
 const rv=(r,x)=>r.unit==='%'?x.toFixed(1)+' %':fmt(x)+(r.unit?' '+r.unit:'');
 const pct=(n,d=1)=>n==null||isNaN(n)?'–':n.toFixed(d)+' %';
 const dayOf=v=>v.created.slice(0,10);
-const dShort=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric'});
-const dLong=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'});
+const dShort=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{month:'short',day:'numeric'}));
+const dLong=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'}));
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 // Colours follow each role's position in the file (validated for 4); a 5th role and beyond share a neutral gray and keep their code label.
 const fc=c=>`var(--s${Math.min(5,CODES.indexOf(c)+1)})`;
@@ -572,10 +577,10 @@ const LV={input:null,phase:new URLSearchParams(location.search).get('phase'),job
 const LPH={design:'Design',construction:'Construction and handover'};
 function liveBar(state){const b=$('#liveBar'); b.hidden=false; const I=LV.input, P=I&&I.phases||{}, ph=Object.keys(LPH).filter(k=>P[k]);
   const S=LV.series&&LV.series.simulation, roles=(LV.series&&LV.series.plan.roles)||[];
-  const st=state==='busy'?'<span class="st busy">Simulating the models from the plan…</span>':state==='none'?'<span class="st">No plan received yet. Open a plan in the BEP Builder and press "See the dashboard for this plan" (step 13, BEP draft).</span>':state==='nophase'?'<span class="st">This plan has no dated design or construction milestones yet, so there is nothing to simulate. Give the milestones dates in step 1 of the Builder.</span>':state==='err'?`<span class="st">The simulation stopped: ${esc(LV.err)}</span>`:`<span class="st">Updated ${new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'})} (${(LV.ms/1000).toFixed(1)} s).</span>`;
+  const st=state==='busy'?'<span class="st busy">Simulating the models from the plan…</span>':state==='none'?'<span class="st">No plan received yet. Open a plan in the BEP Builder and press "See the dashboard for this plan" (step 13, BEP draft).</span>':state==='nophase'?'<span class="st">This plan has no dated design or construction milestones yet, so there is nothing to simulate. Give the milestones dates in step 1 of the Builder.</span>':state==='err'?`<span class="st">The simulation stopped: ${esc(LV.err)}</span>`:`<span class="st">Updated ${tk(new Date().toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}))} (${(LV.ms/1000).toFixed(1)} s).</span>`;
   b.innerHTML=`<div class="lt"><span class="tag">Live</span><span>Simulated from the plan open in the <a href="../app/bep-builder.html" target="openbep-builder">BEP Builder</a>${I?`: <b>${esc(I.plan.name||'Untitled plan')}</b>`:''}. Change the plan there and this page follows.</span>
     ${ph.length>1?`<span role="group" aria-label="Phase" class="seg">${ph.map(k=>`<button class="btn" type="button" data-lph="${k}" aria-pressed="${k===LV.phase}">${LPH[k]}</button>`).join('')}</span>`:''}${st}</div>
-    ${S&&state==='done'?`<details ${LV.open?'open':''} id="liveWhy"><summary>Why each firm looks this way</summary><p>Each firm's habits (how early its values arrive, how often it uses placeholders, how many weeks it skips an export) come from one score worked out from the plan. Fix what the plan says about a firm and its line moves.</p><div class="why">${roles.map(r=>{const x=S.roles[r.code]||{q:0,reasons:[]}; return `<div><b>${esc(r.code)} · ${esc(r.firm)}</b><span class="note">${esc(r.role)}</span><div class="meter" title="Score from the plan: ${Math.round(x.q*100)} %"><i style="width:${Math.round(x.q*100)}%"></i></div><span>Score from the plan: ${Math.round(x.q*100)} %</span>${x.reasons.length?`<ul>${x.reasons.map(y=>`<li class="${y.d>0?'pos':'neg'}">${esc(y.t)} <span class="note">(${y.d>0?'+':''}${y.d})</span></li>`).join('')}</ul>`:''}</div>`}).join('')}</div>${S.notSimulated&&S.notSimulated.length?`<p class="note">Not simulated (their Revit category is shared with another element type, and the plan has no rule to tell them apart): ${S.notSimulated.map(esc).join(', ')}.</p>`:''}</details>`:''}`;
+    ${S&&state==='done'?`<details ${LV.open?'open':''} id="liveWhy"><summary>Why each firm looks this way</summary><p>Each firm's habits (how early its values arrive, how often it uses placeholders, how many weeks it skips an export) come from one score worked out from the plan. Fix what the plan says about a firm and its line moves.</p><div class="why">${roles.map(r=>{const x=S.roles[r.code]||{q:0,reasons:[]}; return `<div><b>${esc(r.code)} · ${esc(r.firm)}</b><span class="note">${esc(r.role)}</span><div class="meter" title="Score from the plan: ${Math.round(x.q*100)} %"><i style="width:${Math.round(x.q*100)}%"></i></div><span>Score from the plan: ${Math.round(x.q*100)} %</span>${x.reasons.length?`<ul>${x.reasons.map(y=>`<li class="${y.d>0?'pos':'neg'}">${esc(y.t)} <span class="note">(${y.d>0?'+':''}${y.d})</span></li>`).join('')}</ul>`:''}</div>`}).join('')}</div>${S.notSimulated&&S.notSimulated.length?`<p class="note"><span>Not simulated (their Revit category is shared with another element type, and the plan has no rule to tell them apart):</span> <span>${S.notSimulated.map(esc).join(' · ')}</span></p>`:''}</details>`:''}`;
   b.querySelectorAll('[data-lph]').forEach(x=>x.onclick=()=>{LV.phase=x.dataset.lph; liveRun()});
   const d=$('#liveWhy'); if(d) d.ontoggle=()=>{LV.open=d.open}}
 function liveRun(){const P=LV.input&&LV.input.phases||{}; if(!P[LV.phase]) LV.phase=P.design?'design':P.construction?'construction':null;
@@ -624,6 +629,8 @@ function init(data){
   // The file's own note says what was invented; the default sentence describes the school example.
   if(data.example&&data.note){const ex=$('.example'); ex.dataset.def=ex.dataset.def||ex.innerHTML; ex.innerHTML='<b>Example data, simulated.</b> '+esc(String(data.note).replace(/^SIMULATED\.\s*/,''))} else if($('.example').dataset.def) $('.example').innerHTML=$('.example').dataset.def;
   D=data;V=D.versions;ROLES=D.plan.roles;CODES=ROLES.map(r=>r.code);MS=D.plan.milestones;
+  [D.plan.name,D.plan.owner,D.plan.delivery,...ROLES.flatMap(r=>[r.code,r.role,r.firm,r.document]),...MS.map(m=>m.name),...D.plan.goals.flatMap(g=>[g.name,...(g.uses||[])]),...(D.plan.escalation||[]),...(D.plan.holidays||[]).map(h=>h.name),
+   ...D.valueChecks.map(x=>x.label),...D.rules.flatMap(x=>[x.label,(/, from (.+)$/.exec(x.limitText)||[])[1]]),D.model.server,D.model.source,D.model.schedule].forEach(tk);
   $('#pName').textContent=D.plan.name;
   $('#pSub').textContent=[D.model.server,D.model.source&&'model '+D.model.source,D.plan.delivery,D.model.schedule].filter(Boolean).join(' · ');
   const opt=(v,i)=>`<option value="${i}">${esc(v.label)} · ${dMed(dayOf(v))}${checked(v)?'':' · not checked'}</option>`;
@@ -882,8 +889,8 @@ function firmStats(c,all){
   const j=back(sel,4),dl=j>=0&&V[j].byRole[c]?roleP(v,c)-roleP(V[j],c):null;
   return {c,p,net,mine,R,pc,late,tone,why,crit,over,holds,heldBy,hist,dl,now:roleP(v,c),payMiss:pc.filter(q=>!q.ok).length};
 }
-const dMed=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'});
-const dMon=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'short'});
+const dMed=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{year:'numeric',month:'short',day:'numeric'}));
+const dMon=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{year:'numeric',month:'short'}));
 // A straight line from four weeks is not good to the day once it runs past six months.
 const closeTxt=d=>!d.closes?(d.pace==null?'no pace yet':'does not close at this pace'):d.closeW>26?'not before '+dMon(d.closes):dMed(d.closes);
 // What to ask the owner of an open item for. Fixed wording, from the numbers.
@@ -1020,7 +1027,7 @@ function lineChart(el,{series,height,yMin,yMax=100,showMs=true,tipFn,compact=fal
   // month ticks
   const months=[];{let d=new Date(days[0]);d.setDate(1);d.setMonth(d.getMonth()+1);while(+d<=t1){months.push(d.toISOString().slice(0,10));d.setMonth(d.getMonth()+1)}}
   const every=W<520?3:W<800?2:1;
-  months.forEach((m,i)=>{if(i%every) return;s+=`<text x="${x(m)}" y="${H-6}" text-anchor="middle">${new Date(m+'T12:00:00').toLocaleDateString('en-CA',{month:'short'})}</text>`});
+  months.forEach((m,i)=>{if(i%every) return;s+=`<text x="${x(m)}" y="${H-6}" text-anchor="middle">${new Date(m+'T12:00:00').toLocaleDateString(LOC,{month:'short'})}</text>`});
   s+='</g>';
   // holidays
   s+='<g class="hol">';for(const h of D.plan.holidays){const a=x(h.from),b=x(h.to);s+=`<rect x="${a}" y="${padT}" width="${Math.max(2,b-a)}" height="${H-padT-padB}"/>`;if(!compact) s+=`<text x="${(a+b)/2}" y="${H-padB-6}" text-anchor="middle">Holiday</text>`}s+='</g>';
@@ -1135,7 +1142,7 @@ function strip(){
       else{const r=v.byRole[c];if(!r){cls='off';t=''}else if(!r.uploaded){cls='no';t=`${v.label}, ${dShort(w)}: ${c} uploaded nothing new`}else{cls='l'+lv(r.valuesFixed);t=`${v.label}, ${dShort(w)}: ${c} filled ${fmt(r.valuesFixed)} values, ${fmt(r.valuesBroken)} stopped meeting the plan, ${r.elementsAdded>=0?'+':'−'}${fmt(Math.abs(r.elementsAdded))} elements`}}
       if(i===sel) cls+=' sel';
       h+=v&&cls!=='off'&&!cls.startsWith('hol')?`<button type="button" class="c ${cls}" data-i="${i}" aria-label="${esc(t)}" title="${esc(t)}" style="border-width:${cls.startsWith('no')||cls.startsWith('nc')?'1.5px':'0'};padding:0;cursor:pointer"></button>`:`<div class="c ${cls}" ${t?`title="${esc(t)}"`:''}></div>`}}
-  h+='<div></div>'+W.map((w,k)=>{const d=new Date(w+'T12:00:00');const firstOfMonth=k===0||new Date(W[k-1]+'T12:00:00').getMonth()!==d.getMonth();return `<div class="xl">${firstOfMonth?d.toLocaleDateString('en-CA',{month:'short'}):''}</div>`}).join('');
+  h+='<div></div>'+W.map((w,k)=>{const d=new Date(w+'T12:00:00');const firstOfMonth=k===0||new Date(W[k-1]+'T12:00:00').getMonth()!==d.getMonth();return `<div class="xl">${firstOfMonth?d.toLocaleDateString(LOC,{month:'short'}):''}</div>`}).join('');
   el.innerHTML=h;
   el.querySelectorAll('button.c').forEach(b=>b.onclick=()=>select(+b.dataset.i));
   const sb=el.parentNode;if(!sb.dataset.init){sb.dataset.init=1;sb.scrollLeft=sb.scrollWidth}
