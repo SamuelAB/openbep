@@ -945,12 +945,6 @@ render();
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')) setTimeout(render,0)});
 })();
 </script>
-<script>
-/* Links to the other site pages keep the page language: the Builder and the LOD page read ?lang=, Why and Formats have one folder per language. */
-(function(){function fix(a){var h=a.getAttribute('href')||'',l=document.documentElement.lang||'en',f={fr:'fr/',ja:'ja/'}[l]||'',m;
- if(m=/^(\.\.\/(?:why|formats)\/)(?:(?:fr|ja)\/)?$/.exec(h)) a.href=m[1]+f;
- else if(m=/^(\.\.\/app\/bep-builder\.html|\.\.\/lod\/)(?:\?lang=\w+)?(#[\w-]+)?$/.exec(h)) a.href=m[1]+'?lang='+l+(m[2]||'')}
-['click','auxclick','contextmenu','focusin','mouseover','touchstart'].forEach(function(t){document.addEventListener(t,function(e){var a=e.target.closest&&e.target.closest('.sitenav a, #msg a');if(a)fix(a)},true)})})();
-</script>
+<script src="../assets/langlinks.js" defer></script>
 </body>
 </html>
