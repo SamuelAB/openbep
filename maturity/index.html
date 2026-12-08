@@ -114,6 +114,10 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 .act{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px}
 .act .hd{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
 .act .next{background:var(--sunk);border-radius:var(--r);padding:8px 10px;margin:8px 0;font-size:14px}
+.act .next.tgt{box-shadow:inset 4px 0 0 var(--good)}
+.notes{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}.notes li{margin:2px 0}.notes b{color:var(--ink)}
+dl.pv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:8px 0 0;font-size:14px}dl.pv dt{color:var(--muted)}dl.pv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}dl.pv dd:empty:after{content:'–';color:var(--muted)}
+.signoff .sig{display:grid;grid-template-columns:2fr 2fr 2fr 1fr;gap:12px;font-size:12px;color:var(--muted)}.signoff .sig+.sig span{border-bottom:1px solid #999;height:34px}
 .act .next b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .act .form{margin-top:8px}
 .empty{color:var(--muted);font-size:14px;padding:10px 0}
@@ -128,20 +132,16 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
   .cmp thead{display:none}.cmp table,.cmp tbody{display:block}.cmp tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}.cmp td{display:block;border:0;padding:2px 0}.cmp .ml{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-family:var(--f-body)}
 }
 @media print{
-  body{background:#fff;color:#000;font-size:11pt;padding:0}
+  body{background:#fff;color:#000;font-size:10.5pt;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .noprint,.sitenav,.toolbar,.top .bar{display:none!important}
-  .ponly{display:block}
-  .box,.area,.act,.tile{break-inside:avoid;border-color:#bbb}.tw{border-color:#bbb}.cmp tr{break-inside:avoid}
-  section{margin-top:18px}
-  select,input,textarea{border:0;padding:0;background:none;-webkit-appearance:none;appearance:none;resize:none}
-  textarea{height:auto}
+  .ponly{display:block}span.ponly{display:inline}
+  .box,.area,.act,.tile,.signoff,.chart .lab,.chart .cell{break-inside:avoid;border-color:#bbb}
+  .tw{border-color:#bbb;overflow:visible}.cmp tr{break-inside:avoid}.cmp td:nth-last-child(-n+2),.cmp th:nth-last-child(-n+2){min-width:105px}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chart{grid-template-columns:minmax(150px,220px) minmax(0,1fr)}.chart .lab{border-bottom:1px solid var(--line);padding-bottom:9px}
+  section{margin-top:16px} h2{break-after:avoid} h2+.note{break-after:avoid}
   a{color:#000;text-decoration:none}
   .track .pd{opacity:.6}
-  h2{break-after:avoid}#gapSec{break-inside:avoid}
-  input::placeholder,textarea::placeholder{color:transparent}
-  input::-webkit-calendar-picker-indicator{display:none}
-  .pempty{color:transparent!important}
-  select{text-overflow:clip}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -178,21 +178,22 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 <div class="ponly" id="printHead"></div>
 
 <section class="noprint">
-  <p class="lead">Before you write BIM requirements, look at your own organisation. Can your staff open the models you pay for? Is there someone with time to check them? Does anyone use the handover data? This exercise answers those questions as a team, in about 30 minutes each, and turns the answers into a plan.</p>
+  <p class="lead">Before you write BIM requirements, look at your own organisation. Can your staff open the models you pay for? Is there someone with time to check them? Does anyone use the handover data? This exercise answers those questions as a team, about 30 minutes each to answer and an hour together to agree, and turns the answers into a plan.</p>
   <div class="how">
-    <div class="box"><b><span class="n">1</span>Everyone answers alone</b>Each person picks, for eight areas, the level that describes the organisation today and the level it needs to reach. Others' answers stay hidden until you finish yours, so nobody copies the boss.</div>
+    <div class="box"><b><span class="n">1</span>Everyone answers alone</b>Each person picks, for nine areas, the level that describes the organisation today and the level it needs to reach. Others' answers stay hidden until you finish yours, so nobody copies the boss.</div>
     <div class="box"><b><span class="n">2</span>Compare and agree</b>The page lines up everyone's answers. Where people disagree by two levels or more, talk it through, then set the team's agreed level.</div>
     <div class="box"><b><span class="n">3</span>Plan the gap</b>For each area with a gap, write what it takes, who leads it, by when and roughly what it costs. Print it, save it as a PDF, or add it to your BIM execution plan.</div>
   </div>
-  <div class="box realist"><b>Realistic targets, not a showroom.</b> Level 5 is not the goal. A target means the level your projects actually need: a few suitable computers used every week beat a room of equipment nobody opens. Many owners do well at level 2 or 3 in most areas. The page warns when a target jumps more than one level a year, or when equipment and processes run ahead of the people who would use them.</div>
+  <div class="box realist"><b>Realistic targets, not a showroom.</b> Level 5 is not the goal. A target means the level your projects actually need: a few suitable computers used every week beat a room of equipment nobody opens. Many owners do well at level 2 or 3 in most areas. Cloud platforms, laser scanning, VR, AR and AI tools appear in the levels where they pay off, mostly from level 3 up. The page warns when a target jumps more than one level a year, or when equipment and processes run ahead of the people who would use them.</div>
 </section>
 
-<section>
+<section class="noprint">
   <h2>Organisation</h2>
   <div class="form">
     <div class="field grow"><label for="org">Organisation</label><input id="org" data-k="org" placeholder="e.g. Riverside School Board"></div>
     <div class="field"><label for="date">Date of the assessment</label><input id="date" type="date" data-k="date"></div>
     <div class="field"><label for="years">Target reached in</label><select id="years" data-k="years"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="5">5 years</option></select></div>
+    <div class="field"><label for="review">Next assessment</label><input id="review" type="date" data-k="review"></div>
   </div>
 </section>
 
@@ -230,8 +231,10 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
   <div id="acts"></div>
 </section>
 
+<section class="ponly signoff"><h2>Approved by</h2><div class="sig"><span>Name</span><span>Role</span><span>Signature</span><span>Date</span></div><div class="sig"><span></span><span></span><span></span><span></span></div></section>
+
 <footer class="foot note">
-  <p><b>Method.</b> This self-assessment follows the idea of the organisational BIM assessment in Penn State's <a href="https://psu.pb.unizin.org/bimplanningforowners/" rel="noopener" data-notr><cite>BIM Planning Guide for Facility Owners</cite></a> (Computer Integrated Construction Research Program, version 2.1, 2019, licensed CC BY-SA 4.0): rate each planning element from 0 (not in place) to 5 (improved from results), set a measurable and achievable target, then plan the transition. The eight areas, the level descriptions and the warnings are OpenBEP's own wording; we added contracts and operations, which owners told us are where BIM most often breaks.</p>
+  <p><b>Method.</b> This self-assessment follows the idea of the organisational BIM assessment in Penn State's <a href="https://psu.pb.unizin.org/bimplanningforowners/" rel="noopener" data-notr><cite>BIM Planning Guide for Facility Owners</cite></a> (Computer Integrated Construction Research Program, version 2.1, 2019, licensed CC BY-SA 4.0): rate each planning element from 0 (not in place) to 5 (improved from results), set a measurable and achievable target, then plan the transition. The nine areas, the level descriptions and the warnings are OpenBEP's own wording; we added working together, contracts and operations, which owners told us are where BIM most often breaks.</p>
   <p>Your answers stay in this browser until you save a file or add them to your plan. Nothing is sent anywhere.</p>
 </footer>
 </div>
@@ -240,65 +243,72 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 (function(){
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='openbep-maturity', PLAN='canbim-bep-builder-v4';
-const LVL=['Not in place','Depends on one person','Some projects','Standard on every project','Measured and checked','Improved from results'];
+const LVL=['Not in place','Informal','Partly in place','Standard practice','Measured and checked','Improved from results'];
 // [id, name, question, six level descriptions (0 to 5)]. OpenBEP's own wording; the areas extend Penn State's six planning elements.
 const AREAS=[
  ['goals','Goals and leadership','Does management know why the organisation asks for BIM, and does it fund it?',[
   'Nobody has said why the organisation would use BIM. There is no budget for it.',
   'One enthusiast pushes BIM. Management tolerates it, but no goal is written down.',
   'Some projects have written BIM goals, such as coordinated drawings for a new wing, but the organisation has none.',
-  'A written BIM goal for the organisation, approved by management, with a named lead and a yearly budget.',
+  'A written BIM goal for the organisation, approved by management, with a named lead and a yearly budget that covers people and training, not only software.',
   'The goals have numbers, such as fewer change orders or handover data complete within 60 days, and progress is reported to management every year.',
-  'The goals are reviewed every year from the results and from what operators and project teams report.']],
+  'The goals are reviewed every year from the results. New technology, such as AI tools, VR or a digital twin, is funded only after a small trial on a real project shows a result.']],
  ['uses','BIM uses','On each project, do you know what you want BIM for?',[
   'Projects ask for "BIM" or "a model" without saying what it is for.',
   'Some project managers name uses, such as coordination or quantities, each in their own words.',
   'Larger projects pick a short list of uses, but nobody checks at delivery that they were done.',
-  'Every project picks its uses from one list, by phase and asset type, and each use says what it delivers and to whom.',
+  'Every project picks its uses from one list, by phase and type of building, and each use says what it delivers and to whom. The list says when to scan an existing building and when a VR walkthrough with users is worth it, such as for a lab or a kitchen.',
   'Each use is checked at delivery: was it done, and was it used? Uses that bring nothing are dropped.',
-  'The list of uses changes with those results, including uses for operations and for the whole portfolio.']],
+  'The list changes with those results. New uses, such as AR on site or for maintenance, or AI-assisted checking, are tried on one project and kept only if they pay off.']],
  ['process','Requirements and reviews','Is there one way to ask for, review and accept BIM work?',[
   'There are no BIM requirements. Each firm does what it wants.',
   'Requirements are copied from another owner or an old project, without changes.',
   'The organisation has its own requirements, but each project manager applies them differently. Models are rarely reviewed before payment.',
-  'One requirements template, a BIM execution plan accepted before work starts, and milestone reviews done the same way on every project.',
-  'Reviews use set checks, such as models that match the sheets and required data filled in, and the results are recorded per firm and per milestone.',
+  'One requirements template, a BIM execution plan accepted before work starts, and milestone reviews done the same way on every project. Review comments are recorded as issues linked to the model, not as marked-up PDFs sent by email.',
+  'Set checks, such as models that match the sheets and required data filled in, run automatically or with AI-assisted tools. A person confirms the result before acceptance, and a written rule says which AI tools may use project data. Results are recorded per firm and per milestone.',
   'The template is updated after each project from the recorded results and lessons learned.']],
+ ['collab','Working together','How do models, questions and decisions move between you and your project teams?',[
+  'Files arrive by email or on a USB key. Nobody is sure which version is current, and decisions are buried in inboxes.',
+  'One project manager sets up a shared folder or a group chat on their own. It ends with the project.',
+  'Some projects use the design team\'s cloud model platform, but your staff rarely sign in and email is still the record.',
+  'Every project has one cloud model platform, such as Autodesk Forma, Autodesk Construction Cloud, Trimble Connect or another, where your staff see the current model in a browser, and one shared workspace, such as Teams or Slack, for daily questions. Issues are tracked in one list, each with a person responsible and a due date, not by email. The native model delivered at each milestone stays the contractual master.',
+  'Reviews run in short cycles, every two to four weeks, not only at milestones. Open issues and response times are counted per project and per firm.',
+  'The way of working changes from those numbers, and the same setup carries on into operations.']],
  ['info','Information and records','Do you know what data you need about your buildings, and can you find it?',[
   'Records are paper and scanned PDFs, kept in several places. Nobody knows which ones are current.',
   'Some digital drawings and a few models exist, filed by project, with no common naming.',
-  'Naming rules and a list of required asset data exist for some building types or departments.',
-  'One standard for naming, classification and the asset data required at handover, used on every project. Existing records are listed with their known quality.',
-  'Delivered data is checked against the standard, and missing data is tracked until it is filled in.',
-  'Data is kept current after renovations and maintenance work, and it feeds decisions on the whole portfolio.']],
+  'Naming rules and a list of required equipment data exist for some building types or departments.',
+  'One standard for naming, codes and the equipment data required at handover, used on every project. Existing records are listed with their known quality, and buildings due for renovation are laser scanned before design starts instead of trusting old drawings.',
+  'Delivered data is checked against the standard, and missing data is tracked until it is filled in. Record models are spot-checked against a scan or site photos.',
+  'Data is kept current after renovations and maintenance work, and it feeds decisions on all your buildings. For the few buildings where it pays off, the model is linked to live data from building systems (a digital twin).']],
  ['tech','Computers and software','Can your staff open, review and comment on the models you receive?',[
   'No computer in the organisation can open a model. Models arrive and nobody opens them.',
   'One or two people have a suitable computer or a free viewer, on their own initiative.',
   'Viewers and a shared place for project files exist, but not everyone who reviews has access.',
-  'Everyone who reviews models has a suitable computer, a viewer and access to the project\'s common data environment, and IT supports them.',
-  'Tools, storage and access rights are reviewed every year against the BIM uses the organisation actually asks for.',
-  'Tools change when measured needs change, not when fashions change.']],
+  'Everyone who reviews models can open them in a browser or a free viewer and can sign in to the project\'s cloud model platform, and IT supports them, including access for outside firms. At least one computer can open the native model and a scan.',
+  'Tools and access are reviewed every year against the BIM uses the organisation actually asks for. Extra equipment, such as a VR headset, site tablets or a scanner, is bought only for a named use, and its use is counted.',
+  'Tools change when measured needs change, not when fashions change. Equipment nobody used last year is dropped.']],
  ['people','People and skills','Do you have people who understand BIM and have time for it?',[
   'Nobody in the organisation has BIM skills or time for BIM.',
   'One person knows BIM well, on top of another job. If that person leaves, the knowledge leaves too.',
   'A few people are trained, but results depend on which project manager is assigned.',
-  'Named BIM roles, such as a BIM lead and a BIM representative on each project, with time set aside, and basic training for every project manager.',
-  'Skills are checked with practical tests and real model reviews, and training follows the gaps found.',
-  'Skills are planned ahead, with hiring and succession, and staff share what they learn across projects.']],
+  'Named BIM roles, such as a BIM lead and a BIM representative on each project, with time set aside, and basic training for every project manager, including the cloud platform and the issue list.',
+  'Skills are checked with practical tests and real model reviews, and training follows the gaps found. Staff who use AI tools know their limits and that a person signs off.',
+  'Skills are planned ahead, with hiring and a replacement ready when someone leaves, and staff share what they learn across projects.']],
  ['contracts','Contracts and procurement','Do your contracts make BIM deliverables binding and tied to payment?',[
   'Contracts do not mention BIM.',
   'Some contracts have a BIM clause, often copied, with no link to payment.',
   'BIM requirements are attached to contracts, but nothing happens when they are not met.',
-  'Standard BIM clauses say what is delivered, who owns it, which document wins in a conflict, and that a milestone is accepted before it is paid. Bidders show their BIM capability.',
-  'Each firm\'s BIM performance is recorded and counts when firms are selected for later projects.',
+  'Standard BIM clauses say what is delivered, who owns it, which document wins in a conflict, which cloud platform is used and who pays for it, that the native model, such as Revit, is the contractual master, and that a milestone is accepted before it is paid. Bidders show their BIM capability.',
+  'Each firm\'s BIM performance is recorded and counts when firms are selected for later projects. Clauses cover scan accuracy, who owns scan data, and firms declaring any AI use on your data.',
   'The clauses are revised from disputes and results, and shared with other owners.']],
  ['ops','Operations and handover','After the building opens, is the handover data actually used?',[
   'Handover is boxes of drawings and manuals. Maintenance staff start from scratch.',
   'Some digital handover files arrive, but maintenance staff cannot use them.',
   'On some projects, equipment data is typed into the maintenance system by hand.',
-  'Maintenance staff say what they need at the start, and handover data is checked and loaded on every project.',
-  'Maintenance uses the data every day. Errors found in operation are reported and corrected.',
-  'Records are updated after every renovation or repair, so the next project starts from current data.']]];
+  'Maintenance staff say what they need at the start, and handover data is checked and imported into the maintenance system on every project, not retyped.',
+  'Maintenance uses the data every day, on a tablet or phone in the plant room. Errors found in operation are reported and corrected.',
+  'Records are updated after every renovation or repair, so the next project starts from current data. On a few critical buildings, live data, AR or an AI assistant help technicians find equipment and its history; most buildings do not need it.']]];
 const NAME=Object.fromEntries(AREAS.map(a=>[a[0],a[1]]));
 const uid=()=>Math.random().toString(36).slice(2,9), today=()=>new Date().toISOString().slice(0,10);
 const blank=()=>({v:1,org:'',date:today(),years:2,people:[],cur:'',agreed:{},act:{}});
@@ -317,15 +327,20 @@ const vals=(id,k)=>D.people.map(p=>(p.r[id]||{})[k]).filter(v=>v!=null);
 // The team's level: what the team agreed, or else the median of everyone's answers (the lower one when two are in the middle).
 function team(id,k){const a=(D.agreed[id]||{})[k]; if(a!=null&&a!=='') return +a; return lowMed(vals(id,k))}
 const spread=(id,k)=>{const v=vals(id,k); return v.length>1?Math.max(...v)-Math.min(...v):0};
+const agreedSet=(id,k)=>{const a=(D.agreed[id]||{})[k]; return a!=null&&a!==''};
 function warns(id){const n=team(id,'now'), t=team(id,'tgt'), out=[]; if(n==null||t==null) return out;
-  const y=+D.years||2, pt=team('people','tgt');
-  if(spread(id,'now')>=2) out.push(['warn',`People disagree by ${spread(id,'now')} levels on today. Talk it through before agreeing.`]);
-  if(spread(id,'tgt')>=2) out.push(['warn',`People disagree by ${spread(id,'tgt')} levels on the target. Talk it through before agreeing.`]);
+  const y=+D.years||2, pt=team('people','tgt'), gt=team('goals','tgt'), ut=team('uses','tgt');
+  // A disagreement stops being flagged once the team has set its agreed level.
+  if(spread(id,'now')>=2&&!agreedSet(id,'now')) out.push(['warn',`People disagree by ${spread(id,'now')} levels on today. Talk it through before agreeing.`]);
+  if(spread(id,'tgt')>=2&&!agreedSet(id,'tgt')) out.push(['warn',`People disagree by ${spread(id,'tgt')} levels on the target. Talk it through before agreeing.`]);
   if(t<n) out.push(['warn','The target is below today. Check that this is intended.']);
   if(t-n>y) out.push(['bad',`A gap of ${t-n} levels in ${y} years: more than one level a year rarely holds. Plan an intermediate step.`]);
+  else if(t-n>=4) out.push(['bad',`A gap of ${t-n} levels is a different organisation, not a step. Plan an intermediate target and assess again.`]);
   if(t===5) out.push(['warn','Level 5 means improving from measured results. Check that this area really needs it.']);
   if(id==='tech'&&pt!=null&&t>pt+1) out.push(['bad','Equipment without people to use it: raise the People and skills target or lower this one.']);
-  if(['process','info','contracts','ops','uses'].includes(id)&&pt!=null&&t>pt+1) out.push(['bad',`This target needs people to run it, but the People and skills target is only ${pt}.`]);
+  if(id==='tech'&&ut!=null&&t>=4&&ut<3) out.push(['bad','Equipment ahead of the uses: buy for a named BIM use, so raise the BIM uses target first.']);
+  if(['process','collab','info','contracts','ops','uses'].includes(id)&&pt!=null&&t>pt+1) out.push(['bad',`This target needs people to run it, but the People and skills target is only ${pt}.`]);
+  if(id!=='goals'&&gt!=null&&t>=3&&gt<=1) out.push(['bad','No mandate or budget behind this target: the Goals and leadership target is 1 or less.']);
   return out}
 function summary(){const rows=AREAS.map(a=>({id:a[0],now:team(a[0],'now'),tgt:team(a[0],'tgt')})).filter(r=>r.now!=null&&r.tgt!=null);
   const avg=k=>rows.length?Math.round(10*rows.reduce((s,r)=>s+r[k],0)/rows.length)/10:null;
@@ -333,7 +348,7 @@ function summary(){const rows=AREAS.map(a=>({id:a[0],now:team(a[0],'now'),tgt:te
   return {rows,now:avg('now'),tgt:avg('tgt'),big}}
 
 function render(){
-  $('#org').value=D.org||''; $('#date').value=D.date||''; $('#years').value=String(D.years||2);
+  $('#org').value=D.org||''; $('#date').value=D.date||''; $('#review').value=D.review||''; $('#years').value=String(D.years||2);
   const P=cur(); if(P) D.cur=P.id;
   // People
   $('#pRows').innerHTML=D.people.length?D.people.map(p=>`<tr><td><input data-p="${p.id}" data-pk="name" value="${esc(p.name)}" aria-label="Name" placeholder="Name"></td><td><input data-p="${p.id}" data-pk="role" list="roles" value="${esc(p.role)}" aria-label="Role" placeholder="Role"></td><td>${done(p)?'<span class="pill ok">Finished</span>':`<span class="pill na">${rated(p)} of ${AREAS.length} areas</span>`}</td><td class="x"><button class="btn small" type="button" data-psave="${p.id}">Save this person's answers file</button> <button class="btn small danger" type="button" data-pdel="${p.id}">Remove</button></td></tr>`).join(''):`<tr><td colspan="4" class="empty">Nobody yet. Add yourself first, then your colleagues.</td></tr>`;
@@ -353,14 +368,14 @@ function renderWho(){const P=cur(); if(!P){$('#who').innerHTML=''; return}
 
 function renderTeam(){const P=cur(), hide=P&&!done(P)&&!SHOW&&D.people.length>1, S=summary(), dis=AREAS.filter(a=>spread(a[0],'now')>=2||spread(a[0],'tgt')>=2).length, fin=D.people.filter(done).length;
   $('#tiles').innerHTML=`<div class="tile"><div class="v">${fin} / ${D.people.length}</div><div class="t">People finished</div></div><div class="tile"><div class="v">${S.now==null?'–':S.now.toLocaleString(document.documentElement.lang||'en')}</div><div class="t">Average today</div></div><div class="tile"><div class="v">${S.tgt==null?'–':S.tgt.toLocaleString(document.documentElement.lang||'en')}</div><div class="t">Average target</div></div><div class="tile"><div class="v ${S.big?'small':''}">${S.big?`<span>${esc(NAME[S.big.id])}</span><br><span>${S.big.now} → ${S.big.tgt}</span>`:'–'}</div><div class="t">Largest gap</div></div>`
-    +(dis?`<p class="note noprint" style="grid-column:1/-1"><span class="pill warn">Areas to discuss: ${dis}</span> <span>People disagree by two levels or more.</span></p>`:'');
+    +(dis?`<p class="note" style="grid-column:1/-1"><span class="pill warn">Areas to discuss: ${dis}</span> <span>People disagree by two levels or more.</span></p>`:'');
   if(!D.people.length){$('#cmp').innerHTML='<p class="empty">The comparison appears once people have answered.</p>'}
   else if(hide){$('#cmp').innerHTML=`<div class="box noprint"><p><b>Hidden until you finish your own answers.</b> <span>Seeing others first pulls everyone toward the same answer.</span></p><button class="btn small" type="button" id="showBtn">Show the team's answers now</button></div>`}
   else{
     const ppl=D.people.filter(p=>rated(p));
     $('#cmp').innerHTML=`<div class="tw cmp"><table><thead><tr><th>Area</th>${ppl.map(p=>`<th data-notr>${esc(p.name||'(no name)')}</th>`).join('')}<th>Agreed today</th><th>Agreed target</th></tr></thead><tbody>${AREAS.map(([id,nm])=>{const w=warns(id);
-      const opt=k=>{const a=(D.agreed[id]||{})[k], m=lowMed(vals(id,k)); return `<select data-ag="${id}" data-agk="${k}" aria-label="${k==='now'?'Agreed today':'Agreed target'}: ${esc(nm)}"><option value="">${m==null?'Not set':`Median: ${m}`}</option>${[0,1,2,3,4,5].map(i=>`<option value="${i}" ${a!==''&&a!=null&&+a===i?'selected':''}>${i} · ${LVL[i]}</option>`).join('')}</select>`};
-      return `<tr><td><span class="an">${esc(nm)}</span>${w.length?`<ul class="warns">${w.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`:''}</td>${ppl.map(p=>{const r=p.r[id]||{}; return `<td class="v" data-notr><span class="ml">${esc(p.name||'(no name)')}</span>${r.now==null?'–':r.now} → ${r.tgt==null?'–':r.tgt}</td>`}).join('')}<td><span class="ml">Agreed today</span>${opt('now')}</td><td><span class="ml">Agreed target</span>${opt('tgt')}</td></tr>`}).join('')}</tbody></table></div>
+      const opt=k=>{const a=(D.agreed[id]||{})[k], m=lowMed(vals(id,k)), v=team(id,k); return `<span class="ponly">${v==null?'–':`<span>${v} · ${LVL[v]}</span>${agreedSet(id,k)?'':' <span class="note">(median)</span>'}`}</span><select class="noprint" data-ag="${id}" data-agk="${k}" aria-label="${k==='now'?'Agreed today':'Agreed target'}: ${esc(nm)}"><option value="">${m==null?'Not set':`Median: ${m}`}</option>${[0,1,2,3,4,5].map(i=>`<option value="${i}" ${a!==''&&a!=null&&+a===i?'selected':''}>${i} · ${LVL[i]}</option>`).join('')}</select>`};
+      const ns=ppl.filter(p=>((p.r[id]||{}).note||'').trim()); return `<tr><td><span class="an">${esc(nm)}</span>${ns.length?`<ul class="notes" data-notr>${ns.map(p=>`<li><b>${esc(p.name||'(no name)')}:</b> ${esc(p.r[id].note)}</li>`).join('')}</ul>`:''}${w.length?`<ul class="warns">${w.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`:''}</td>${ppl.map(p=>{const r=p.r[id]||{}; return `<td class="v" data-notr><span class="ml">${esc(p.name||'(no name)')}</span>${r.now==null?'–':r.now} → ${r.tgt==null?'–':r.tgt}</td>`}).join('')}<td><span class="ml">Agreed today</span>${opt('now')}</td><td><span class="ml">Agreed target</span>${opt('tgt')}</td></tr>`}).join('')}</tbody></table></div>
     <p class="note">Each cell reads today → target. Until the team picks an agreed level, the median of everyone's answers is used.</p>`}
   // Chart
   $('#chart').innerHTML=`<div class="chart"><span></span><div class="scale">${[0,1,2,3,4,5].map(i=>`<span>${i}</span>`).join('')}</div>${AREAS.map(([id,nm])=>{const n=team(id,'now'), t=team(id,'tgt'), x=v=>v*20, ps=hide?[]:vals(id,'now');
@@ -369,11 +384,12 @@ function renderTeam(){const P=cur(), hide=P&&!done(P)&&!SHOW&&D.people.length>1,
   const gaps=AREAS.filter(([id])=>{const n=team(id,'now'), t=team(id,'tgt'); return n!=null&&t!=null&&t>n});
   $('#acts').innerHTML=gaps.length?gaps.map(([id,nm,q,L])=>{const n=team(id,'now'), t=team(id,'tgt'), A=D.act[id]||{};
     return `<div class="act"><div class="hd"><h3>${esc(nm)}</h3><span class="pill warn">${n} → ${t}</span></div>
-    <div class="next"><b>Next level (${n+1}): ${esc(LVL[n+1])}</b><span>${esc(L[n+1])}</span></div>
-    ${t>n+1?`<div class="next"><b>Target (${t}): ${esc(LVL[t])}</b><span>${esc(L[t])}</span></div>`:''}
-    <label class="field">What it takes<textarea rows="3" data-a="${id}" data-ak="what" placeholder="e.g. two review computers with a free viewer, 3 days of training for project managers">${esc(A.what||'')}</textarea></label>
-    <div class="form"><div class="field grow"><label for="aw-${id}">Who leads it</label><input id="aw-${id}" data-a="${id}" data-ak="who" value="${esc(A.who||'')}"></div><div class="field"><label for="ad-${id}">By when</label><input id="ad-${id}" type="date" data-a="${id}" data-ak="when" value="${esc(A.when||'')}"></div><div class="field"><label for="ac-${id}">Rough cost</label><input id="ac-${id}" data-a="${id}" data-ak="cost" value="${esc(A.cost||'')}" placeholder="e.g. $8,000"></div></div></div>`}).join(''):'<p class="empty">No gaps yet. Gaps appear here once the team has levels for today and a target.</p>';
-  $('#printHead').innerHTML=`<h2>${esc(document.title)}</h2><p><b data-notr>${esc(D.org||'')}</b> · <span data-notr>${esc(D.date||'')}</span></p><p data-notr>${D.people.map(p=>esc(p.name+(p.role?' ('+p.role+')':''))).join(', ')}</p>`;
+    <div class="next"><b>Today (${n}): ${esc(LVL[n])}</b><span>${esc(L[n])}</span></div>
+    <div class="next tgt"><b>Target (${t}): ${esc(LVL[t])}</b><span>${esc(L[t])}</span></div>
+    <div class="noprint"><label class="field">What it takes<textarea rows="3" data-a="${id}" data-ak="what" placeholder="e.g. two review computers with a free viewer, 3 days of training for project managers">${esc(A.what||'')}</textarea></label>
+    <div class="form"><div class="field grow"><label for="aw-${id}">Who leads it</label><input id="aw-${id}" data-a="${id}" data-ak="who" value="${esc(A.who||'')}"></div><div class="field"><label for="ad-${id}">By when</label><input id="ad-${id}" type="date" data-a="${id}" data-ak="when" value="${esc(A.when||'')}"></div><div class="field"><label for="ac-${id}">Rough cost</label><input id="ac-${id}" data-a="${id}" data-ak="cost" value="${esc(A.cost||'')}" placeholder="e.g. $8,000"></div></div></div>
+    <dl class="pv ponly"><dt>What it takes</dt><dd data-notr data-pv="${id}.what">${esc(A.what||'')}</dd><dt>Who leads it</dt><dd data-notr data-pv="${id}.who">${esc(A.who||'')}</dd><dt>By when</dt><dd data-notr data-pv="${id}.when">${esc(A.when||'')}</dd><dt>Rough cost</dt><dd data-notr data-pv="${id}.cost">${esc(A.cost||'')}</dd></dl></div>`}).join(''):'<p class="empty">No gaps yet. Gaps appear here once the team has levels for today and a target.</p>';
+  $('#printHead').innerHTML=`<h2>${esc(document.title)}</h2><p><b data-notr>${esc(D.org||'')}</b></p><dl class="pv"><dt>Date of the assessment</dt><dd data-notr>${esc(D.date||'')}</dd><dt>Target reached in</dt><dd>${D.years===1?'1 year':D.years+' years'}</dd>${D.review?`<dt>Next assessment</dt><dd data-notr>${esc(D.review)}</dd>`:''}<dt>Who takes part</dt><dd data-notr>${D.people.map(p=>esc(p.name+(p.role?' ('+p.role+')':''))).join(', ')}</dd></dl>`;
   save()}
 
 // Files
@@ -402,9 +418,9 @@ document.addEventListener('input',e=>{const x=e.target, d=x.dataset;
   if(d.k==='org'){D.org=x.value; save()}
   else if(d.p){const p=D.people.find(q=>q.id===d.p); if(p){p[d.pk]=x.value; save()}}
   else if(d.r&&d.rk==='note'){const p=cur(); if(p){(p.r[d.r]=p.r[d.r]||{}).note=x.value; save()}}
-  else if(d.a){(D.act[d.a]=D.act[d.a]||{})[d.ak]=x.value; save()}});
+  else if(d.a){(D.act[d.a]=D.act[d.a]||{})[d.ak]=x.value; const m=document.querySelector(`[data-pv="${d.a}.${d.ak}"]`); if(m) m.textContent=x.value; save()}});
 document.addEventListener('change',e=>{const x=e.target, d=x.dataset;
-  if(d.k==='date'){D.date=x.value; renderTeam()}
+  if(d.k==='date'||d.k==='review'){D[d.k]=x.value; renderTeam()}
   else if(d.k==='years'){D.years=+x.value; renderTeam()}
   else if(d.p){renderWho(); renderTeam()}
   else if(x.id==='curSel'){D.cur=x.value; SHOW=false; render(); $('#rateSec').scrollIntoView({block:'start'})}
@@ -424,18 +440,17 @@ function example(){const L=document.documentElement.lang||'en';
   const N={en:['Dana Clarke','Marc Tremblay','Priya Shah','Owen Lee'],fr:['Isabelle Roy','Marc Tremblay','Sophie Gagnon','Louis Bélanger'],ja:['佐藤 美咲','高橋 健','山本 由香','中村 大輔']}[L]||['Dana Clarke','Marc Tremblay','Priya Shah','Owen Lee'];
   const O={en:'Riverside School Board',fr:'Centre de services scolaire de la Rivière',ja:'川辺市教育委員会'}[L]||'Riverside School Board';
   const TT=(window.OPENBEP_STRINGS||{})[L]||{}, R=['Project manager','Maintenance lead','IT','Procurement'].map(r=>TT[r]||r);
-  // today/target per area, in AREAS order: goals, uses, process, info, tech, people, contracts, ops
-  const A=[[[1,3],[1,3],[1,3],[1,2],[1,3],[1,3],[0,2],[0,2]],[[0,2],[1,2],[1,3],[1,3],[1,2],[0,2],[1,2],[1,3]],[[1,2],[2,3],[1,2],[2,3],[2,3],[1,3],[1,2],[0,2]],[[1,3],[1,3],[2,3],[1,2],[1,3],[1,2],[1,3],[0,1]]];
+  // today/target per area, in AREAS order: goals, uses, process, collab, info, tech, people, contracts, ops
+  const A=[[[1,3],[1,3],[1,3],[0,3],[1,2],[1,3],[1,3],[0,2],[0,2]],[[0,2],[1,2],[1,3],[1,3],[1,3],[1,2],[0,2],[1,2],[1,3]],[[1,2],[2,3],[1,2],[1,2],[2,3],[2,3],[1,3],[1,2],[0,2]],[[1,3],[1,3],[2,3],[0,3],[1,2],[1,3],[1,2],[1,3],[0,1]]];
   const x=blank(); x.org=O; x.years=2;
   x.people=N.map((n,i)=>({id:'ex'+i,name:n,role:R[i],r:Object.fromEntries(AREAS.map((a,j)=>[a[0],{now:A[i][j][0],tgt:A[i][j][1]}]))}));
   x.cur='ex0'; x.agreed={ops:{now:0,tgt:2}};
+  x.people[1].r.collab.note={en:'Models for the gym project came by email; three versions were in use at the same time.',fr:'Pour le projet du gymnase, les maquettes arrivaient par courriel; trois versions circulaient en même temps.',ja:'体育館のプロジェクトではモデルがメールで届き、3つの版が同時に使われていた。'}[L]||'';
   x.act={people:{what:{en:'Name a BIM lead (half-time) and give each project manager two days of training on reading models.',fr:'Nommer un responsable BIM à mi-temps et donner deux jours de formation à chaque chargé de projet pour lire les maquettes.',ja:'BIM責任者（半日勤務）を任命し、各プロジェクトマネージャーにモデルの見方の研修を2日行う。'}[L]||'',who:N[0],when:'',cost:''},
     tech:{what:{en:'Two review computers with a free viewer for project managers and maintenance.',fr:'Deux postes de revue avec une visionneuse gratuite pour les chargés de projet et l’entretien.',ja:'プロジェクトマネージャーと保守担当用に、無料ビューアを入れたレビュー用PCを2台。'}[L]||'',who:N[2],when:'',cost:{en:'$6,000',fr:'6 000 $',ja:'90万円'}[L]||'$6,000'}};
   return x}
 
 render();
-// Printing: empty date fields would print as mm/dd/yyyy, so they are blanked for the print only.
-window.addEventListener('beforeprint',()=>document.querySelectorAll('input[type=date]').forEach(i=>i.classList.toggle('pempty',!i.value)));
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')) setTimeout(render,0)});
 })();
 </script>
