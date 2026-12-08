@@ -22,7 +22,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     p.on('pageerror', e => errors.push(String(e))); p.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
     await p.goto(base + '/app/bep-builder.html'); await p.evaluate(() => localStorage.clear());
     await p.goto(base + '/app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json'); await p.waitForTimeout(1500);
-    if (!(await p.evaluate(() => document.body.innerText.includes('Project opened.') && [...document.querySelectorAll('input')].some(i => /Montr/.test(i.value))))) throw new Error('the plan did not open');
+    if (!(await p.evaluate(() => document.body.innerText.includes('Project opened.') && [...document.querySelectorAll('input,textarea')].some(i => /Montr/.test(i.value))))) throw new Error('the plan did not open');
     // 1. open issues, as listed in the BEP draft
     await p.locator('#steps [data-step="13"]').click(); await p.waitForTimeout(600);
     const t = await p.evaluate(() => (document.querySelector('#doc') || document.body).innerText);
