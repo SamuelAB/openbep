@@ -76,9 +76,7 @@ for (const lang of ['en']) {
   await page.selectOption('#langSel', lang);
   await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
   await page.locator('#steps [data-step="5"]').click(); await openAll();
-  // The worked example and the element-type view under a matrix row (one with a 2D and a "not modelled" stage).
-  await page.locator('[data-lodpeekgo]').click(); await page.waitForTimeout(150); await openAll();
-  for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
+  // The element-type view under a matrix row (one with a 2D and a "not modelled" stage).
   await page.locator('button.etchip', { hasText: 'Concrete reinforcement' }).first().click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
   await page.locator('.pk-h .x').click(); await page.waitForTimeout(150);
@@ -100,9 +98,9 @@ for (const lang of ['en']) {
   await page.locator('#steps [data-step="5"]').click(); await openAll();
   await page.locator('#steps [data-step="6"]').click(); await openAll();
   await page.fill('#cel-n', 'Crawl element'); await page.locator('#celAdd').click(); await page.waitForTimeout(150); await openAll();
-  await page.locator('[data-lbsel="baggage_handling"]').click(); await page.waitForTimeout(150); await openAll();
+  await page.locator('[data-lbsel="baggage_handling"]').first().click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k) && !k.includes('Crawl element')) seen.set(k, [w, fr]);
-  await page.locator('[data-lbsel="boarding_bridge"]').click(); await page.waitForTimeout(150); await openAll();
+  await page.locator('[data-lbsel="boarding_bridge"]').first().click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k) && !k.includes('Crawl element')) seen.set(k, [w, fr]);
 }
 // Model rules: every rule switched on, with each setting that changes its sentence, then the BEP draft that states them.
