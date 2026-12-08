@@ -57,7 +57,7 @@ The library is a list, not a folder of .rfa files: [`families.csv`](families.csv
 |---|---|---|
 | OB_Wall_EXT_Brick-SteelStud_321 | Mur extérieur brique sur colombages d’acier | OB_Masonry_Brick_Red-Matte 90, OB_Insulation_XPS_Board 50, OB_Membrane_AirVapour_SelfAdhered 0, OB_Gypsum_Board_Sheathing 13, OB_Insulation_MineralWool_Batt 152, OB_Gypsum_Board_TypeX 16 |
 | OB_Wall_EXT_Concrete-XPS_341 | Mur extérieur béton isolé par l’intérieur | OB_Concrete_CastInPlace_35MPa 250, OB_Insulation_XPS_Board 75, OB_Gypsum_Board_TypeX 16 |
-| OB_Wall_EXT_Wood-Frame_183 | Mur extérieur ossature de bois | OB_Wood_Siding_Cedar 19, OB_Membrane_Weather_Barrier 0, OB_Wood_OSB_Sheathing 11, OB_Insulation_MineralWool_Batt 140, OB_Membrane_Vapour_Polyethylene 0, OB_Gypsum_Board_Regular 13 |
+| OB_Wall_EXT_Wood-Frame_183 | Mur extérieur ossature de bois | OB_Wood_Cedar_Siding 19, OB_Membrane_WeatherBarrier 0, OB_Wood_OSB_Sheathing 11, OB_Insulation_MineralWool_Batt 140, OB_Membrane_Vapour_Polyethylene 0, OB_Gypsum_Board_Regular 13 |
 | OB_Wall_INT_Gypsum-SteelStud_124 | Cloison gypse sur colombages d’acier | OB_Gypsum_Board_TypeX 16, OB_Insulation_MineralWool_Batt 92, OB_Gypsum_Board_TypeX 16 |
 | OB_Wall_INT_ConcreteBlock_190 | Cloison en blocs de béton | OB_Masonry_ConcreteBlock_Normal 190 |
 | OB_Floor_Slab_Concrete_200 | Dalle de béton | OB_Concrete_CastInPlace_35MPa 200 |
