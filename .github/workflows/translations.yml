@@ -29,7 +29,7 @@ jobs:
       - name: Family library list
         run: python3 library/check_library.py
       - name: Saint-Michel renovation building and plan built from their scripts
-        run: python3 montreal/renovation/tools/make_building.py --check && python3 montreal/renovation/tools/make_plan.py --check
+        run: python3 montreal/renovation/tools/make_building.py --check && python3 montreal/tools/plan_fr.py --check && python3 montreal/renovation/tools/make_plan.py --check
       - name: Compliance example built from its script
         run: python3 compliance/build_example.py --check
       - name: Lookup rules
