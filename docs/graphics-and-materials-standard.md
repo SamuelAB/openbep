@@ -260,7 +260,7 @@ The materials of the OpenBEP template: a project uses these names, and adds its 
 | `OB_Gypsum_Board_TypeX` | Gypsum | Interior | Yes | Gypse type X |
 | `OB_Gypsum_Board_MoistureResistant` | Gypsum | Interior | Yes | Gypse résistant à l'humidité |
 | `OB_Gypsum_Board_Abuse` | Gypsum | Interior | Yes | Gypse résistant aux impacts |
-| `OB_Gypsum_Sheathing_Exterior` | Gypsum | Envelope | Yes | Gypse de revêtement extérieur |
+| `OB_Gypsum_Board_Sheathing` | Gypsum | Envelope | Yes | Gypse de revêtement extérieur |
 | `OB_Gypsum_Plaster` | Gypsum | Finishes | Yes | Plâtre |
 | `OB_Insulation_Generic` | Insulation | Envelope | Yes | Isolant (à préciser) |
 | `OB_Insulation_MineralWool_Batt` | Insulation | Envelope | Yes | Laine minérale en matelas |
