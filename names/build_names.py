@@ -7,6 +7,7 @@ Sources, never edited here:
 - lod/spec.json                                          (labels of shared parameters not yet in the manifest)
 - docs/graphics-and-materials-standard.md                (materials, line, text and dimension tables)
 - library/families.csv                                   (family names)
+- library/compositions.csv                               (wall, floor, roof and ceiling types and their layers)
 - docs/naming-rules.md                                   (rules for every name, model files, levels, views)
 
 Writes:
@@ -224,6 +225,16 @@ def families():
     return list(out.values())
 
 
+def compositions():
+    out = {}
+    with open(ROOT / 'library' / 'compositions.csv', encoding='utf-8-sig') as fh:
+        for r in csv.DictReader(fh):
+            c = out.setdefault(r['Composition'], {'name': r['Composition'], 'fr': r['Composition (FR)'], 'kind': r['Kind'],
+                                                  'fn': r['Function'], 'code': r['Assembly Code'], 'layers': []})
+            c['layers'].append({'fn': r['Layer function'], 'mat': r['Material'], 'fr': r['Material (FR)'], 'mm': float(r['Thickness mm'] or 0)})
+    return list(out.values())
+
+
 def csv_text(head, rows):
     b = io.StringIO()
     w = csv.writer(b, lineterminator='\r\n')
@@ -245,6 +256,7 @@ def shown_in_english(P, G, F, N, page):
         out += [x['status'], x['lines'], x['half'], x['fill']]
     out += [x['holds'] for x in N['sets']] + [m['cnt'] for m in G['materials']] + [m['use'] for m in G['materials']]
     out += [x['pf'] for x in N['templates'] if x['pf'].startswith('None')] + [x['use'] for x in G['patterns']]
+    out += ['Wall', 'Floor', 'Roof', 'Ceiling', 'Exterior', 'Interior']
     out += [x['cat'] for x in G['objects']] + [d['use'] for d in G['dims']] + [f['el'] for f in F]
     script = page[page.index('/*/NAMES*/'):]
     out += [m.replace("\\'", "'") for m in re.findall(r"\bt\('((?:[^'\\]|\\.)*)'", script)]
@@ -273,6 +285,7 @@ def french(P, G, F, N, page):
 
 def build():
     P, G, F, N = parameters(), graphics(), families(), naming()
+    C = compositions()
     EC = categories()
     files = {
         'openbep-naming-rules.csv': csv_text(
@@ -325,7 +338,7 @@ def build():
             ['Family', 'Family (FR)', 'Element type', 'Template', 'Types'],
             [[f['name'], f['fr'], f['el'], f['tpl'], '; '.join(f['types'])] for f in F]),
     }
-    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C}, ensure_ascii=False, separators=(',', ':'))
     page = (OUT / 'index.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)

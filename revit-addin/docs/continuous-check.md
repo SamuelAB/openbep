@@ -1,6 +1,6 @@
 # Continuous check: exporting a snapshot from Revit at every save or sync
 
-Status: specification, not built yet. Written so the Revit side can be built and tested step by step.
+Status: steps 1 to 4 built (Export snapshot button, December 2026); first run in Revit pending. Scheduled export not built yet. User guide in [`OpenBepSync/README.md`](../OpenBepSync/README.md#export-snapshot).
 
 Goal: every time a firm exports its model (by hand, on save, on sync with central, or on a schedule), the owner can
 compare what is in the model with what the plan asked for at that date, firm by firm, down to the single element.

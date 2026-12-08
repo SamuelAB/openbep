@@ -1,6 +1,6 @@
 # OpenBEP Sync: Revit add-in (v0.1, built for Revit 2022, first run in Revit pending)
 
-This add-in adds an **OpenBEP** tab to Revit with five buttons: **Sync parameters**, **Build family library** (see [`library/`](../../library/)), **Replace materials** (see [below](#replace-materials)), **Create views** (see [below](#create-views)) and **Set up project** (see [below](#set-up-project)). Sync parameters makes a model's shared parameters match the plan written in the BEP Builder.
+This add-in adds an **OpenBEP** tab to Revit with seven buttons: **Sync parameters**, **Build family library** (see [`library/`](../../library/)), **Clean up families** (see [below](#clean-up-families)), **Replace materials** (see [below](#replace-materials)), **Create views** (see [below](#create-views)), **Set up project** (see [below](#set-up-project)) and **Export snapshot** (see [below](#export-snapshot)). Sync parameters makes a model's shared parameters match the plan written in the BEP Builder.
 
 ## What it does
 
@@ -25,6 +25,31 @@ This add-in adds an **OpenBEP** tab to Revit with five buttons: **Sync parameter
    Parameters without the `OB_` or `CA_` prefix are never deleted. Everything happens in one transaction, so one Undo reverses it.
 
 The user's own shared parameter file setting is restored afterwards.
+
+## Clean up families
+
+Keeps in each loadable family only what the plan's approved BIM uses need. A manufacturer family with 48 types and 200 parameters, of which one type is placed and 15 parameters are in the plan, comes out with one type and those 15. Every change is shown first; nothing changes until you press **Run**.
+
+1. Pick the plan's **binding list** (BEP Builder, step Element requirements). It names, per Revit category, every parameter the plan asks (shared and built-in).
+2. Optional: your firm's **own parameters** the plan allows (commas). They are kept everywhere.
+3. **Read families** opens each model family in the background (closed without saving) and proposes the plan, one line per change:
+
+| Change | When | What Run does |
+| --- | --- | --- |
+| Delete type | The type is placed nowhere | Deletes it in the family, and the leftover project type after reload |
+| Remove | A family or shared parameter the plan doesn't ask, driving no geometry | Removes it; formulas that read it are removed too and their parameters keep their values |
+| Make static | Not in the plan, drives the shape, and has one value across the types still used | Removes it with a used type current, so the shape stays at that size |
+| Empty | Cost, URL, Manufacturer or Model filled in, when the plan doesn't ask them | Built-in parameters can't be removed, only emptied |
+| Keep | In the plan, a fixed-job parameter (Mark, Type Mark, Description, Type Comments, Assembly Code, Keynote, OmniClass), your firm's list, a reporting parameter, or a size that differs between two used types (sofa 1,830 and 2,130 mm: one family, two types, the length stays) | Nothing |
+| Skip | In-place families, families Revit won't edit, families placed nowhere (use Purge Unused) | Nothing |
+
+At the top, per family: types and parameters before and after. Lines can be unticked, exported as a plan file (`Kind,Action,Element,Current name,New name,Rule,Note`, the same columns as the Set up project plan) and imported back, so an AI or a BIM manager can write the plan and a person reviews it here.
+
+**Run** saves a copy of each original `.rfa` in `_OpenBEP-originals/<date>` beside the model first, then cleans each family, loads it back with its values and deletes the project types it no longer has (Revit keeps them on reload). A family that fails is left as it was and reported; the others go on. The report and the plan that ran are written in the same folder. Undo works per family until the project is saved; after that, load the originals back.
+
+Defaults follow the December 2026 proposal until Sam decides otherwise: one family with two types rather than two static families; parameters not in the plan removed unless on the firm list; Cost, URL, Manufacturer and Model emptied when the plan doesn't ask them; originals kept.
+
+Not done yet: nested families (cleaned with their host only when they are shared and loaded in the project), system families (walls, floors: their type parameters are project parameters, see Sync parameters), the "send back" report to the manufacturer or designer, and moving a value from a look-alike parameter (`Voltage_V`) to the plan's parameter before removing it.
 
 ## Replace materials
 
@@ -108,6 +133,26 @@ The plan file (`Kind,Action,Element,Current name,New name,Rule,Note`; actions Re
 
 Not done yet: writing the OpenBEP setup into a new project or a firm's template (phases, browser organization, the `Z-` filter, closed lists of lines and text), sheets, worksets, view filters, scope boxes, rooms, and a `.rte` template file.
 
+## Export snapshot
+
+Writes what the model holds for each value the plan asks, as one small JSON file, so the owner can follow the plan over time on the [compliance dashboard](https://openbep.com/compliance/): firm by firm, value by value, down to the single element. The add-in reads the model and writes the file; it changes nothing and decides nothing. The check runs outside Revit with the plan's own rules (`compliance/tools/snapshots_to_series.js`), or on any platform that reads the same files (VIM Server or another). Specification: [`docs/continuous-check.md`](../docs/continuous-check.md); file format: [`compliance/SNAPSHOT.md`](../../compliance/SNAPSHOT.md).
+
+1. Pick the plan's **requirement file** (BEP Builder, step Element requirements), the **folder** the snapshots go to (the plan names it, usually in the CDE) and this model's **role code** (ARCH, STRUCT, MEP...).
+2. **Export now** writes `<model>__<yyyy-MM-ddTHHmm>__<ROLE>.snapshot.json` and says how many elements of each category it read.
+3. Optional: **export after each sync with central** or **after each save**, at most once every N minutes (60 by default). Automatic exports never show a dialog; they write one line each in `openbep-snapshot.log` in the same folder.
+
+The settings are saved beside the central model (`<model>.openbep-snapshot.json`), so the whole team shares them, or in `%AppData%\OpenBEP` when that folder can't be written.
+
+What it reads, following the requirement file (the same read plan as `compliance/tools/read_plan.js`; `OpenBepSync.Tests` checks the two give the same file):
+
+- every element of each Revit category the plan names, with its id, category and category id (`OST_Doors`, so French Revit reads the same), family, type, level, workset and main material;
+- each value the plan asks of its element type at any milestone: the instance parameter first, then the type's (`OB_` parameters also under their old `CA_` name). Built-in parameters are written under the English name the plan uses, also in French Revit;
+- model facts for the plan's model rules: warnings and identical instances, levels, grids, worksets, 3D views, in-place families and imported CAD.
+
+No user names, machine names or edit history are written.
+
+Not done yet: a scheduled export (every Friday at 15:00) without anyone pressing a button, linked models (export each from its own session), and a test on a real French model.
+
 ## Build
 
 Requires Windows, Revit 2022 or later, and the .NET SDK 8 or later.
@@ -138,7 +183,7 @@ dotnet test revit-addin/OpenBepSync.Tests
 
 | File | Role |
 |---|---|
-| `App.cs` | Adds the ribbon tab and its five buttons. |
+| `App.cs` | Adds the ribbon tab and its six buttons, and hooks the automatic snapshot export. |
 | `LibraryCommand.cs` | Builds the families in `library/families.csv` from Revit's metric templates, with types and OpenBEP shared parameters. |
 | `AutoTest.cs` | Developer test, off unless `%AppData%\OpenBEP\autotest.json` exists (see below). |
 | `SyncCommand.cs` | Dry run, report, choice, then one transaction that adds, binds or deletes. |
@@ -156,6 +201,16 @@ dotnet test revit-addin/OpenBepSync.Tests
 | `ProjectAudit.cs` | Checks levels, views, templates, phase filters and materials and applies the plan. |
 | `SetupRules.cs` | Proposes level and view names, reads and writes the setup plan; no Revit needed. |
 | `ViewNaming.cs` | The OpenBEP view rule in code: sets, types, names, templates, titles, the view plan file; no Revit needed. |
+| `CleanupCommand.cs` | Opens the Clean up families window. |
+| `CleanupWindow.cs` | The window: binding list, firm list, the plan to review, import, export and the run. |
+| `FamilyCleanup.cs` | Reads every model family (types placed, parameters, what drives the shape) and applies the plan, with backups. |
+| `CleanupRules.cs` | Decides each family's plan from the binding list; reads and writes the plan file; no Revit needed. |
+| `SnapshotCommand.cs` | Opens the Export snapshot window; the automatic export after save or sync. |
+| `SnapshotWindow.cs` | The window: requirement file, folder, role code, automatic export, Export now. |
+| `SnapshotWriter.cs` | Reads the model into a snapshot by the read plan: elements, values, model facts. |
+| `SnapshotReadPlan.cs` | Works out from the requirement file what to read per category (port of `compliance/tools/read_plan.js`); no Revit needed. |
+| `SnapshotFile.cs` | The snapshot file, its name and the export settings; no Revit needed. |
+| `Json.cs` | A small JSON reader and writer, so the add-in needs no extra DLL in Revit 2022 to 2024. |
 | `OpenBepSync.csproj` | Build file; set `RevitVersion`. |
 | `OpenBepSync.addin` | Revit manifest. |
 
@@ -170,7 +225,9 @@ For developers only; nothing happens unless `%AppData%\OpenBEP\autotest.json` ex
 5. makes plans, egress plans and ceiling plans for every storey with Create views (and dependents if the model has scope boxes), logs each view's phase, phase filter, browser parameters and title, and checks a second preview finds them all;
 6. tests Replace materials without its window: renames the most used material to `OB_Test_Renamed`, merges the second into the third, logs the use counts before and after, rolls it all back, lists the assets and round-trips a replace list CSV;
 7. runs Set up project: audits, applies the whole plan, logs each line, and audits again to show what is left;
-8. saves the project, writes `autotest.log` and `autotest-done.txt` in `out`, and closes Revit (unless `"exit": "no"`).
+8. if `requirements` is set: exports a snapshot (role ARCH) into `out` as `snapshot-1.json`, logs the elements and values per category, then sets one door's Mark to `TBD`, writes `snapshot-2.json` and rolls the change back; check them with `node compliance/tools/snapshots_to_series.js`;
+9. if `bindings` is set: on the OpenBEP door family, deletes the placed doors of all but one type, adds a `Test_Junk` text parameter, runs Clean up families on it (originals in `out/originals`), and logs the plan, the run and the family read again (one type left, `Test_Junk` gone);
+10. saves the project, writes `autotest.log` and `autotest-done.txt` in `out`, and closes Revit (unless `"exit": "no"`).
 
 Every Revit dialog is answered automatically ("save?" questions with No) and logged.
 
@@ -178,6 +235,7 @@ Every Revit dialog is answered automatically ("save?" questions with No) and log
 { "familiesCsv": "C:\\path\\openbep\\library\\families.csv",
   "bindings": "C:\\path\\openbep\\revit-addin\\OpenBepSync\\test\\OpenBEP-parameter-bindings-school-example.csv",
   "ifcPsets": "C:\\path\\openbep\\shared-parameters\\OpenBEP_IFC_PropertySets_v0.1.txt",
+  "requirements": "C:\\path\\openbep\\revit-addin\\OpenBepSync\\test\\OpenBEP-requirements-school-example.json",
   "out": "C:\\temp\\openbep-autotest" }
 ```
 
