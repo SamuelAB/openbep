@@ -268,7 +268,7 @@ function read(){const q=new URLSearchParams(location.search);by=ORDERS[q.get('by
   const e=Number(q.get('el'));el=q.has('el')&&ROWS.some(r=>r[C.id]===e)?e:null;if(el!=null) pathTo(el)}
 function pathTo(id){const r=ROWS.find(x=>x[C.id]===id);if(r) path=ORDERS[by].keys.map(k=>nameOf(k,r[C[k]]))}
 let PUSH=false;
-function url(){const q=new URLSearchParams(location.search),keep=q.get('file');const n=new URLSearchParams();if(keep) n.set('file',keep);if(by!=='model') n.set('by',by);
+function url(){const q=new URLSearchParams(location.search),keep=q.get('file');const n=new URLSearchParams();if(keep) n.set('file',keep);if(q.get('live')) n.set('live',q.get('live'));if(by!=='model') n.set('by',by);
   if(el!=null) n.set('el',el);else path.forEach(p=>n.append('p',p));if(check) n.set('check',check);
   const u=location.pathname+(n.toString()?'?'+n:'');if(u!==location.pathname+location.search) history[PUSH?'pushState':'replaceState'](null,'',u);PUSH=false}
 addEventListener('popstate',()=>{if(D){read();showAll=false;render()}});
@@ -327,9 +327,14 @@ function paint(here,M){$('#viewSub').textContent=V3.state==='ready'?(el!=null?'T
   (async()=>{const box=new T.Box3();let n=0;for(const r of here.slice(0,300)){const e=V3.byId.get(r[C.id]);if(!e) continue;const b=await e.getBoundingBox();if(job!==frameJob) return;if(b){box.union(b);n++}}
     if(n) V3.viewer.core.camera.lerp(.6).frame(box)})().catch(()=>{})}
 
+// ?live=design|construction: the element file of the live simulation, kept by the compliance page in this browser.
+const liveP=new URLSearchParams(location.search).get('live');
+if(liveP&&/^(design|construction)$/.test(liveP)){let d=null; try{d=JSON.parse(localStorage.getItem('openbep-live-elements-'+liveP))}catch(e){}
+  if(d) init(d); else fail(['No live simulation in this browser yet. Open the compliance page from the BEP Builder ("See the dashboard for this plan"), then come back.'])} else {
 const file=new URLSearchParams(location.search).get('file')||'example-residence.json';
 // A file next to this page, or a path on the same site (/montreal/data/...json); never another site.
 fetch(/^[\w.\/-]+\.json$/.test(file)&&!file.includes('..')&&!file.startsWith('//')?file:'example-residence.json').then(r=>{if(!r.ok) throw new Error('The results file could not be read ('+r.status+').');return r.json()}).then(init).catch(x=>fail([x.message]));
+}
 })();
 </script>
 </html>

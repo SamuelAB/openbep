@@ -335,6 +335,24 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 @keyframes cmp-paid2{0%,82%{opacity:0;transform:scale(.85)}91%,100%{opacity:1;transform:none}}
 @keyframes cmp-no{0%,63%{opacity:1}72%,100%{opacity:0}}
 @keyframes cmp-ok{0%,63%{opacity:0}72%,100%{opacity:1}}
+/* Live mode (?live=1): simulated from the plan open in the BEP Builder */
+.live{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line2);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:var(--r-md);font-size:13px}
+.live .lt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.live .tag{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff}
+.live .st{color:var(--muted)}
+.live .busy::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;border:2px solid var(--accent);border-right-color:transparent;animation:lvspin 1s linear infinite;vertical-align:-1px}
+@keyframes lvspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.live .busy::before{animation:none}}
+.live details{margin-top:8px}
+.live summary{cursor:pointer;font-weight:600}
+.live .why{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px}
+.live .why>div{background:var(--card,#fff);border:1px solid var(--line2);border-radius:var(--r-md);padding:8px 10px}
+.live .why b{display:block}
+.live .why ul{margin:4px 0 0;padding-left:18px}
+.live .why .pos{color:var(--ok,#1a7f37)}
+.live .why .neg{color:var(--bad,#c62828)}
+.live .meter{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin:4px 0}
+.live .meter i{display:block;height:100%;background:var(--accent)}
 </style>
 
 <header class="top"><div class="in">
@@ -347,6 +365,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
     <a href="../training/">Owner training</a>
     <a href="../app/scorecard.html">Project scorecard</a>
     <a href="./" aria-current="page">Compliance over time</a>
+    <select class="btn" data-i18n-lang data-notr aria-label="Language"></select>
   </nav>
 </div></header>
 
@@ -380,6 +399,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
     </svg>
   </figure>
 
+  <div class="live" id="liveBar" hidden role="region" aria-label="Live simulation"></div>
   <div class="head">
     <div>
       <div class="t" id="pName">Loading…</div>
@@ -515,6 +535,8 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
   </footer>
 </main>
 
+<script src="../translations/strings.js"></script>
+<script src="../translations/i18n.js"></script>
 <script src="series.js"></script>
 <script>
 (function(){
@@ -543,7 +565,33 @@ $('#fileIn').addEventListener('change',()=>history.replaceState(null,'',location
 const q=new URLSearchParams(location.search).get('data');
 // Only a file on this site: a relative path or a same-origin address (never //other.site/...).
 const sameSite=u=>{try{return new URL(u,location.href).origin===location.origin}catch(e){return false}};
-load(q&&sameSite(q)?q:'example-school.json');
+// Live mode (?live=1): the BEP Builder sends the plan it has open (compliance/sim.js describes the input); a worker invents
+// the models from it and this page shows the result. Every change saved in the Builder reaches this page while both are open.
+const LIVE=new URLSearchParams(location.search).get('live');
+const LV={input:null,phase:new URLSearchParams(location.search).get('phase'),job:0,w:null,ms:0,err:''};
+const LPH={design:'Design',construction:'Construction and handover'};
+function liveBar(state){const b=$('#liveBar'); b.hidden=false; const I=LV.input, P=I&&I.phases||{}, ph=Object.keys(LPH).filter(k=>P[k]);
+  const S=LV.series&&LV.series.simulation, roles=(LV.series&&LV.series.plan.roles)||[];
+  const st=state==='busy'?'<span class="st busy">Simulating the models from the plan…</span>':state==='none'?'<span class="st">No plan received yet. Open a plan in the BEP Builder and press "See the dashboard for this plan" (step 13, BEP draft).</span>':state==='nophase'?'<span class="st">This plan has no dated design or construction milestones yet, so there is nothing to simulate. Give the milestones dates in step 1 of the Builder.</span>':state==='err'?`<span class="st">The simulation stopped: ${esc(LV.err)}</span>`:`<span class="st">Updated ${new Date().toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'})} (${(LV.ms/1000).toFixed(1)} s).</span>`;
+  b.innerHTML=`<div class="lt"><span class="tag">Live</span><span>Simulated from the plan open in the <a href="../app/bep-builder.html" target="openbep-builder">BEP Builder</a>${I?`: <b>${esc(I.plan.name||'Untitled plan')}</b>`:''}. Change the plan there and this page follows.</span>
+    ${ph.length>1?`<span role="group" aria-label="Phase" class="seg">${ph.map(k=>`<button class="btn" type="button" data-lph="${k}" aria-pressed="${k===LV.phase}">${LPH[k]}</button>`).join('')}</span>`:''}${st}</div>
+    ${S&&state==='done'?`<details ${LV.open?'open':''} id="liveWhy"><summary>Why each firm looks this way</summary><p>Each firm's habits (how early its values arrive, how often it uses placeholders, how many weeks it skips an export) come from one score worked out from the plan. Fix what the plan says about a firm and its line moves.</p><div class="why">${roles.map(r=>{const x=S.roles[r.code]||{q:0,reasons:[]}; return `<div><b>${esc(r.code)} · ${esc(r.firm)}</b><span class="note">${esc(r.role)}</span><div class="meter" title="Score from the plan: ${Math.round(x.q*100)} %"><i style="width:${Math.round(x.q*100)}%"></i></div><span>Score from the plan: ${Math.round(x.q*100)} %</span>${x.reasons.length?`<ul>${x.reasons.map(y=>`<li class="${y.d>0?'pos':'neg'}">${esc(y.t)} <span class="note">(${y.d>0?'+':''}${y.d})</span></li>`).join('')}</ul>`:''}</div>`}).join('')}</div>${S.notSimulated&&S.notSimulated.length?`<p class="note">Not simulated (their Revit category is shared with another element type, and the plan has no rule to tell them apart): ${S.notSimulated.map(esc).join(', ')}.</p>`:''}</details>`:''}`;
+  b.querySelectorAll('[data-lph]').forEach(x=>x.onclick=()=>{LV.phase=x.dataset.lph; liveRun()});
+  const d=$('#liveWhy'); if(d) d.ontoggle=()=>{LV.open=d.open}}
+function liveRun(){const P=LV.input&&LV.input.phases||{}; if(!P[LV.phase]) LV.phase=P.design?'design':P.construction?'construction':null;
+  if(!LV.phase) return liveBar('nophase'); liveBar('busy');
+  if(!LV.w){LV.w=new Worker('live-worker.js'); LV.w.onmessage=ev=>{const r=ev.data; if(r.job!==LV.job) return;
+    if(r.error){LV.err=r.error==='no-phase'?'this phase has no milestones':r.error; return liveBar('err')}
+    LV.series=r.series; LV.ms=r.ms; try{localStorage.setItem('openbep-live-elements-'+r.phase,JSON.stringify(r.elements))}catch(e){}
+    const u=new URLSearchParams(location.search); u.set('phase',r.phase); history.replaceState(null,'','?'+u);
+    init(r.series); document.querySelectorAll('a[href^="model/"]').forEach(a=>a.href='model/?live='+r.phase); liveBar('done')}}
+  LV.w.postMessage({input:LV.input,phase:LV.phase,job:++LV.job})}
+function liveSet(x){if(!x||x.format!=='openbep-live-input') return; const o=LV.input; if(o&&o.plan.fingerprint===x.plan.fingerprint&&o.lang===x.lang&&LV.series) return; LV.input=x; liveRun()}
+function liveStart(){$('#exBtn').hidden=true; $('label[for="fileIn"]').style.display='none';
+  try{liveSet(JSON.parse(localStorage.getItem('openbep-live-input')))}catch(e){}
+  try{const bc=new BroadcastChannel('openbep-live'); bc.onmessage=ev=>{if(!ev.data) return; if(ev.data.type==='plan') liveSet(ev.data.input); else if(ev.data.type==='builder') bc.postMessage({type:'hello'})}; bc.postMessage({type:'hello'})}catch(e){}
+  if(!LV.input){liveBar('none'); $('#pName').textContent='Waiting for a plan'}}
+if(LIVE) liveStart(); else load(q&&sameSite(q)?q:'example-school.json');
 
 const checked=v=>v&&v.state==='checked';
 let F=null; // one role code, or null for all firms

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example plans you can change · OpenBEP</title>
+<meta name="description" content="Working example BIM plans for public and private owners. Open one in the BEP Builder, change any value, and see its compliance dashboard follow.">
+<!-- Made by examples/tools/make_examples.py: edit that file, not this one. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../why/why.css">
+<style>
+.wrap{max-width:60rem}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:14px;margin:12px 0 28px}
+.ex{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column}
+.ex h3{margin:0 0 4px;font-size:1.05rem;display:inline}
+.ex .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--sunk);color:var(--muted);margin-left:6px;vertical-align:2px;align-self:flex-start;margin:4px 0 0}
+.ex .who{color:var(--muted);font-size:.92rem;margin:8px 0 6px}
+.ex .story{font-size:.95rem;margin:0 0 12px;flex:1}
+.ex .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.ex .btn{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;background:var(--surface)}
+.ex .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.ex .btn:hover{border-color:var(--accent)}
+.sim{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">OpenBEP</a>
+    <nav class="top-links">
+      <a href="../app/bep-builder.html?lang=en">Open the BEP Builder</a>
+      <a href="fr/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Example plans you can change</h1>
+  <p class="lede">Each example is a full BIM plan you can open and change. Its dashboard is simulated from the plan itself: change a value in the Builder and the dashboard follows, in the same browser.</p>
+  <p class="sim">The models, firms and numbers in the dashboards are simulated from the plan. No real project was measured. Examples for a named public owner are prepared by OpenBEP from public sources; the owner has not reviewed them.</p>
+  <h2>How it works</h2>
+  <ol>
+    <li>Open an example in the Builder. It replaces the plan in your browser (save yours first with Download if you have one).</li>
+    <li>Click <b>See the dashboard for this plan</b>, or open the dashboard link here. It opens in a new tab.</li>
+    <li>Change something in the Builder: name a BIM coordinator, shorten the owner’s review time, add a milestone. The dashboard simulates again within a few seconds.</li>
+  </ol>
+  <h2>Quebec public owners</h2>
+  <div class="exs">
+    <article class="ex" id="montreal">
+      <h3>City of Montréal: the case study</h3><span class="tag">In French</span>
+      <p class="who">The plan from the Montréal case study, kept in step with it. Design-bid-build, several design firms, then the contractor at award.</p>
+      <p class="story">Open the dashboard, then change a value in the Builder (a BIM lead, the owner’s review time): the dashboard follows.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="electricite-poste">
+      <h3>State-owned power utility: 315-25 kV substation</h3><span class="tag">In French</span>
+      <p class="who">Project engineering at a large power utility. Urban substation, substation design tools beside Revit, enterprise GIS.</p>
+      <p class="story">The control building designer has modellers but no BIM coordinator, so its line stays under the target. Name one in step 7 and watch it rise.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/electricite-poste.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/electricite-poste.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="infrastructures-pavillon">
+      <h3>Public major-projects agency: new hospital pavilion</h3><span class="tag">In French</span>
+      <p class="who">Public project manager for a health establishment. Construction management, native models and IFC published at each milestone.</p>
+      <p class="story">Two BIM coordinators cover the design team. Remove one in step 7 and see which firm slips under the target at the next milestone.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/infrastructures-pavillon.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/infrastructures-pavillon.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="transports-pont">
+      <h3>Transport ministry: bridge and interchange reconstruction</h3><span class="tag">In French</span>
+      <p class="who">Structures branch of a ministry. Bridge and roadway, civil tools (Civil 3D, OpenRoads), lowest bidder.</p>
+      <p class="story">The road design firm has modellers but no BIM coordinator, so its data arrives late. Name one in step 7 and compare.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/transports-pont.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/transports-pont.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="css-ecole">
+      <h3>School service centre: primary school extension</h3><span class="tag">In French</span>
+      <p class="who">Small facilities team in a region. Eight classrooms and a gym on a 1962 school, local firms new to BIM.</p>
+      <p class="story">A light plan with few BIM uses. The architect's coordinator is junior, one day a week, and the 1962 drawings cannot be trusted. Change either (step 7 or 3) and the dashboard follows.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/css-ecole.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/css-ecole.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="sante-bloc-operatoire">
+      <h3>Health establishment: operating suite renovation in an occupied hospital</h3><span class="tag">In French</span>
+      <p class="who">Real estate service of a health establishment. Phased work in a hospital that stays open, medical gases, medical equipment.</p>
+      <p class="story">The mechanical and medical gas records are not reliable, so the MEP firm must survey before it models and starts late. Add a reliable laser scan in step 3 and compare.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/sante-bloc-operatoire.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/sante-bloc-operatoire.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="train-grande-vitesse">
+      <h3>High-speed rail project: line section and station</h3><span class="tag">In French</span>
+      <p class="who">Public sponsor of a high-speed rail line. Private co-development partner, track, systems, structures and a station.</p>
+      <p class="story">The co-development partner is not chosen yet: its score comes from what the call for proposals and the contract ask. Remove the BIM prequalification in step 12 and watch the construction phase drop.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/train-grande-vitesse.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/train-grande-vitesse.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+  </div>
+  <h2>Quebec private owners</h2>
+  <div class="exs">
+    <article class="ex" id="promoteur-tour">
+      <h3>Private developer: 32-storey residential tower</h3><span class="tag">In French</span>
+      <p class="who">Design and construction lead at a private developer. Rental units and condos, construction management, firms hired directly.</p>
+      <p class="story">The MEP firm has only 6 hours a week of BIM coordination for a 32-storey tower. Raise its hours in step 7 and its line catches up.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/promoteur-tour.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/promoteur-tour.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="industriel-usine">
+      <h3>Industrial owner: extension of a running plant</h3><span class="tag">In French</span>
+      <p class="who">Facilities engineering at a manufacturer. Confidential process, delivered as EPCM, plant stays in production.</p>
+      <p class="story">The process is confidential: no public layer. Five review items in the plan name the EPCM firm and lower its score; settle them and the dashboard follows. Bidders are not prequalified on BIM (step 12).</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/industriel-usine.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/industriel-usine.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="fonds-immeuble">
+      <h3>Real estate fund: renovation of an occupied office building</h3><span class="tag">In French</span>
+      <p class="who">Asset management at an institutional fund. Existing building, tenant fit-outs, decarbonisation, small firms.</p>
+      <p class="story">A full laser scan is ordered at the start, so the firms model on a reliable base. Remove it in step 3 and watch the firms slow down.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/fonds-immeuble.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/fonds-immeuble.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+  </div>
+  <h2>Other countries</h2>
+  <div class="exs">
+    <article class="ex" id="japon-entrepot">
+      <h3>Japanese design-build contractor: logistics warehouse in Tokyo</h3><span class="tag">In Japanese</span>
+      <p class="who">BIM department of a large design-build contractor. Private client, steel and MEP by subcontractors.</p>
+      <p class="story">The steel and MEP subcontractors have no BIM coordinator, and the dashboard shows the delay. Add one in step 7 and watch the change.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/japon-entrepot.openbep.json&amp;lang=ja">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/japon-entrepot.openbep.json&amp;lang=ja&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+    <article class="ex" id="us-retail-store">
+      <h3>US retail owner: prototype store</h3>
+      <p class="who">Design and construction standards at a large retail owner. Repeat prototype, design-bid-build, own facilities team.</p>
+      <p class="story">Neither the structural nor the MEP firm has a BIM coordinator named, and the owner has no BIM representative. Name them in steps 7 and 2 and watch the dashboard rise.</p>
+      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/us-retail-store.openbep.json&amp;lang=en">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/us-retail-store.openbep.json&amp;lang=en&amp;view=dashboard">See its dashboard</a></p>
+    </article>
+  </div>
+</main>
+</body>
+</html>
