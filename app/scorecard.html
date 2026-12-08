@@ -86,7 +86,7 @@ section{margin-top:26px}
 .strip-l{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
 .step{font-size:13px;padding:6px 8px;border-radius:var(--r);background:var(--sunk)}
 .step.s2,.step.s3{background:var(--bad-soft)} .step.s1{background:var(--warn-soft)}
-.party textarea{width:100%;min-height:52px;resize:vertical;font-size:13px}
+.party textarea{width:100%;min-height:52px;resize:vertical;font-size:13px;field-sizing:content}
 .party .rl{font-size:12px;color:var(--muted)}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 table{border-collapse:collapse;width:100%;font-size:13px}
@@ -95,7 +95,8 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 tr.grp td{background:var(--sunk);font-weight:600;font-family:var(--f-display)}
 td.num,th.num{text-align:right}
 td input.n{width:76px;text-align:right}
-#logRows select{min-width:11em;max-width:none}#logRows input[type=date]{width:150px}
+#logRows select{min-width:0;width:100%}#logRows input[type=date]{width:100%;min-width:0}#logRows td.li textarea{width:100%;min-width:0;resize:vertical;field-sizing:content;min-height:34px}
+@media (min-width:701px){#lTable{table-layout:fixed;width:100%}#lTable th:nth-child(1),#lTable th:nth-child(4){width:150px}#lTable th:nth-child(2){width:26%}#lTable th:nth-child(7){width:96px}}
 .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .pill.ok{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.na{background:var(--sunk);color:var(--muted)}
 .auto{font-size:11px;color:var(--muted)}
@@ -147,7 +148,7 @@ svg.spark .dot.ok{fill:var(--good)} svg.spark .dot.warn{fill:var(--warn)} svg.sp
   #kRows td.kx{order:5;grid-column:1/-1}#kRows td.kg{order:6}#kRows td.ke{order:7}
   #kRows td input.n{width:100%;font-size:18px;padding:8px 10px;text-align:left}
   #kRows td.ke select{width:100%}
-  #logRows td.li{grid-column:1/-1;order:0}#logRows td.li input{width:100%;min-width:0!important}
+  #logRows td.li{grid-column:1/-1;order:0}#logRows td.li textarea{width:100%;min-width:0!important}
   #logRows td.ld{order:1}#logRows td.lo{order:2}#logRows td.lx{order:3}
   #logRows tr:not(.open) td.lx{display:none}
   #logRows select,#logRows input[type=date]{width:100%;min-width:0}
@@ -315,7 +316,7 @@ const SRC={'':'Not stated',cde:'CDE report',clash:'Clash report',act:'Model acti
 const AUTO={acc:'Design submissions accepted at first review',ownrev:'Revisions caused by owner changes, of all revisions',resp:'Owner: review comments returned on time'};
 
 function mAdd(m,n){const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-function pgLang(){return document.documentElement.lang||'en'}
+function pgLang(){return (window.openbepLang&&window.openbepLang())||document.documentElement.lang||'en'}
 function mLabel(m){const [y,mo]=m.split('-').map(Number), L=pgLang();return new Date(y,mo-1,1).toLocaleDateString(L==='fr'?'fr-CA':L==='ja'?'ja-JP':'en-CA',{month:'short',year:'numeric'})}
 // A sentence with plan data in it ("Reply from [p] for [m]"): translate the template, then put the data in.
 function tS(t,o){const L=pgLang(), T=(window.OPENBEP_STRINGS||{})[L]; let r=(L!=='en'&&T&&typeof trText==='function'&&trText(t,T,L))||t; Object.entries(o||{}).forEach(([k,v])=>{r=r.split('['+k+']').join(v)}); return r}
@@ -400,7 +401,7 @@ function render(){
     <div class="score"><b>${sc?Math.round(sc.ok/sc.n*100)+'%':'–'}</b><span class="note">${sc?`${sc.ok} of ${sc.n} on target`:ks.length?'No values this month':'No commitments assigned'}</span></div>
     <div><div class="strip">${last6.map(x=>{const s=pScore(p.id,x);return `<span class="${s?s.cls:''}" title="${esc(s?tS('[m]: [a] of [b] on target',{m:mLabel(x),a:s.ok,b:s.n}):tS('[m]: no data',{m:mLabel(x)}))}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="${MARK[s?s.cls:'']}"/></svg></span>`}).join('')}</div><div class="strip-l"><span>${mLabel(last6[0])}</span><span>${mLabel(m)}</span></div></div>
     <div class="step s${lvl}">${lvl?`<a href="#escalation">Step ${lvl}</a>: `:''}${esc(lad[lvl])}</div>
-    <label class="rl" for="rp-${p.id}">${esc(tS('Reply from [p] for [m]',{p:p.n,m:mLabel(m)}))}</label><textarea id="rp-${p.id}" data-reply="${p.id}" placeholder="The party's own explanation, kept with the record">${esc(((D.replies||{})[p.id]||{})[m])}</textarea></div>`}).join('');
+    <label class="rl" for="rp-${p.id}">${esc(tS('Reply from [p] for [m]',{p:p.n,m:mLabel(m)}))}</label><textarea id="rp-${p.id}" data-reply="${p.id}" placeholder="The party's own explanation, kept with the record">${esc((r=>D.example&&r?tS(r):r)(((D.replies||{})[p.id]||{})[m]))}</textarea></div>`}).join('');
   $('#verdict').innerHTML=V.html;
   const pOpts=sel=>D.parties.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.n)}</option>`).join('');
   $('#kRows').innerHTML=K.length?D.parties.map(p=>{const ks=K.filter(k=>k.party===p.id); if(!ks.length) return ''; return `<tr class="grp"><td colspan="8">${esc(p.n)}</td></tr>`+ks.map(k=>{const v=val(k,m), s=st(k,v), sk=streak(k,m), lad=p.kind==='owner'?OLAD:FLAD;
@@ -410,7 +411,7 @@ function render(){
     <td class="ke"><span class="ml">Evidence</span><select data-ksrc="${k.id}" aria-label="Evidence">${Object.entries(SRC).map(([a,b])=>`<option value="${a}" ${k.src===a?'selected':''}>${b}</option>`).join('')}</select></td></tr>`}).join('')}).join('')+((()=>{const un=K.filter(k=>!D.parties.some(p=>p.id===k.party));return un.length?`<tr class="grp"><td colspan="8">Unassigned</td></tr>`+un.map(k=>`<tr><td colspan="8">${esc(k.t)} <select data-kparty="${k.id}" aria-label="Party responsible"><option value="">Choose a party</option>${pOpts('')}</select></td></tr>`).join(''):''})()):`<tr><td colspan="8" class="empty">No commitments yet. Open a BEP project file to import its commitments, or add one below.</td></tr>`;
   $('#kP').innerHTML=pOpts(D.parties[1]?D.parties[1].id:'owner');
   const fOpts=sel=>D.parties.filter(p=>p.kind!=='owner').map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.n)}</option>`).join('');
-  $('#logRows').innerHTML=D.log.length?D.log.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')).map(x=>`<tr class="${LOGOPEN.has(x.id)?'open':''}"><td class="ld"><span class="ml">Submitted</span><input type="date" data-log="${x.id}" data-k="d" value="${esc(x.d)}" aria-label="Submitted"></td><td class="li"><span class="ml">Item</span><input data-log="${x.id}" data-k="item" value="${esc(x.item)}" aria-label="Item" style="min-width:200px"><button class="btn small mtog" type="button" data-logmore="${x.id}" aria-expanded="${LOGOPEN.has(x.id)}">${LOGOPEN.has(x.id)?'Fewer details':'More details'}</button></td><td class="lx"><span class="ml">From</span><select data-log="${x.id}" data-k="from" aria-label="From">${fOpts(x.from)}</select></td><td class="lx"><span class="ml">Owner responded</span><input type="date" data-log="${x.id}" data-k="resp" value="${esc(x.resp)}" aria-label="Owner responded">${x.d&&x.resp?`<div class="auto">${bizDays(x.d,x.resp)} working days</div>`:x.d?'<div class="auto">Waiting</div>':''}</td><td class="lo"><span class="ml">Outcome</span><select data-log="${x.id}" data-k="out" aria-label="Outcome">${Object.entries(OUT).map(([a,b])=>`<option value="${a}" ${x.out===a?'selected':''}>${b}</option>`).join('')}</select></td><td class="lx"><span class="ml">Revision caused by</span><select data-log="${x.id}" data-k="cause" aria-label="Revision caused by">${Object.entries(CAUSE).map(([a,b])=>`<option value="${a}" ${x.cause===a?'selected':''}>${b}</option>`).join('')}</select></td><td class="lx"><button class="btn small danger" type="button" data-logdel="${x.id}" aria-label="Remove submission">Remove</button></td></tr>`).join(''):`<tr><td colspan="7" class="empty">No submissions logged yet.</td></tr>`;
+  $('#logRows').innerHTML=D.log.length?D.log.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')).map(x=>`<tr class="${LOGOPEN.has(x.id)?'open':''}"><td class="ld"><span class="ml">Submitted</span><input type="date" data-log="${x.id}" data-k="d" value="${esc(x.d)}" aria-label="Submitted"></td><td class="li"><span class="ml">Item</span><textarea rows="1" data-log="${x.id}" data-k="item" aria-label="Item">${esc(D.example?tS(x.item||''):x.item)}</textarea><button class="btn small mtog" type="button" data-logmore="${x.id}" aria-expanded="${LOGOPEN.has(x.id)}">${LOGOPEN.has(x.id)?'Fewer details':'More details'}</button></td><td class="lx"><span class="ml">From</span><select data-log="${x.id}" data-k="from" aria-label="From">${fOpts(x.from)}</select></td><td class="lx"><span class="ml">Owner responded</span><input type="date" data-log="${x.id}" data-k="resp" value="${esc(x.resp)}" aria-label="Owner responded">${x.d&&x.resp?`<div class="auto">${bizDays(x.d,x.resp)} working days</div>`:x.d?'<div class="auto">Waiting</div>':''}</td><td class="lo"><span class="ml">Outcome</span><select data-log="${x.id}" data-k="out" aria-label="Outcome">${Object.entries(OUT).map(([a,b])=>`<option value="${a}" ${x.out===a?'selected':''}>${b}</option>`).join('')}</select></td><td class="lx"><span class="ml">Revision caused by</span><select data-log="${x.id}" data-k="cause" aria-label="Revision caused by">${Object.entries(CAUSE).map(([a,b])=>`<option value="${a}" ${x.cause===a?'selected':''}>${b}</option>`).join('')}</select></td><td class="lx"><button class="btn small danger" type="button" data-logdel="${x.id}" aria-label="Remove submission">Remove</button></td></tr>`).join(''):`<tr><td colspan="7" class="empty">No submissions logged yet.</td></tr>`;
   $('#ladF').innerHTML=FLAD.slice(1).map((a,i)=>`<li><b>${i+1} month${i?'s':''} off target:</b> ${a}.</li>`).join('');
   $('#ladO').innerHTML=OLAD.slice(1).map((a,i)=>`<li><b>${i+1} month${i?'s':''} off target:</b> ${a}.</li>`).join('');
 }
