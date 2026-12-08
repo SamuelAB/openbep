@@ -4580,10 +4580,8 @@ async function names(ids){ids=[...new Set(ids.filter(Boolean))]; if(!ids.length|
 function who(id){return id&&NET.me&&id===NET.me.id?'you':(NET.names[id]||'someone')}
 // The Why page sits next to the app on openbep.com and on self-hosted copies; elsewhere (an embedded copy) the public page is used.
 function whyUrl(){const l={fr:'fr/',ja:'ja/'}[S.lang]||''; return (location.pathname.includes('/app/')?'../why/':'https://openbep.com/why/')+l}
-// Links to the other site pages open them in the Builder's language (the Why and Formats pages have one folder per language, the LOD page and the Scorecard read ?lang=).
-['click','auxclick','contextmenu','focusin'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a[href]'); if(!a) return; if(a.id==='whyLink'){a.href=whyUrl(); return}
-  const h=a.getAttribute('href')||'', l=S.lang||'en', f={fr:'fr/',ja:'ja/'}[l]||''; let m=/^(.*\/(?:formats|why)\/)(?:(?:fr|ja)\/)?(#.*)?$/.exec(h);
-  if(m){a.href=m[1]+f+(m[2]||''); return} m=/^(\.\.\/lod\/|scorecard\.html)(?:\?lang=\w+)?(#.*)?$/.exec(h); if(m) a.href=m[1]+'?lang='+l+(m[2]||'')},true));
+// Links to the other site pages open them in the Builder's language: ../assets/langlinks.js (loaded at the end) does it for every page.
+['click','auxclick','contextmenu','focusin'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a#whyLink'); if(a) a.href=whyUrl()},true));
 function renderOnline(){const el=$('#online'); if(!el) return; el.hidden=false;
   if(!NET.db){el.innerHTML=`<span>Saved in this browser only.</span> <button class="btn small" type="button" id="onSaveFile">Save project file</button><label class="btn small" for="onOpenFile">Open project file</label><input type="file" id="onOpenFile" accept=".json" hidden> <details class="onmore"><summary>About saving</summary><p>Your work is saved in this browser only. To work as a team, save the project file in your team's shared folder and open it here. For real projects, which hold private information, run your own copy.</p><span class="olinks"><a href="${whyUrl()}" id="whyLink" target="_blank" rel="noopener">Why OpenBEP</a><a href="${(location.pathname.includes('/app/')?'../formats/':'https://openbep.com/formats/')+({fr:'fr/',ja:'ja/'}[S.lang]||'')}" target="_blank" rel="noopener">Why a file format won't fix it</a><a href="https://github.com/SamuelAB/openbep/blob/main/docs/self-hosting.md" target="_blank" rel="noopener">How to run your own copy</a></span></details><span id="onStat" class="note" aria-live="polite">${esc(NET.status||'')}</span>`;return}
   const cur=NET.pid&&(NET.list||[]).find(p=>p.id===NET.pid);
@@ -4705,3 +4703,4 @@ if(URLJURIS&&JURIS[URLJURIS]&&isCA()&&S.project&&S.project.juris!==URLJURIS){S.p
 })();
 
 </script>
+<script src="../assets/langlinks.js" defer></script>

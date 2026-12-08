@@ -568,6 +568,7 @@ def page(L):
   </ol>
 {chr(10).join(cards)}
 </main>
+<script src="{P['up']}assets/langlinks.js" defer></script>
 </body>
 </html>
 """
