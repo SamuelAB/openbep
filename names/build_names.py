@@ -276,7 +276,7 @@ def french(P, G, F, N, page):
             T[en] = fr
         else:
             missing.add(en)
-    out = build_pages.translate(page, 'fr', table, missing)
+    out = build_pages.translate(page, 'fr', table, missing, 'names/index.html')
     a, b = '/*T*/', '/*/T*/'
     i, j = out.index(a) + len(a), out.index(b)
     out = out[:i] + json.dumps(T, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + out[j:]

@@ -16,15 +16,15 @@ How it works:
 - A page can differ by language. <!--not:ja-->...<!--/not:ja--> is left out of the Japanese
   page. <!--only:ja ... only:ja--> is a comment on the English master (so it does not show)
   and becomes part of the Japanese page only. Its strings are translated like any other.
-- Links to another translated page (../why/, ../formats/) point to the same language.
+- Links to other site pages point to the same language (English where a page has none); see lang_links().
 """
-import csv, html, os, re, sys
+import csv, html, os, posixpath, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TABLE = os.path.join(HERE, 'canbim_strings.csv')  # the one dictionary, shared with the app
 # English masters (relative to the repository root) and the where label of their rows
-PAGES = {'why/index.html': 'Why OpenBEP', 'formats/index.html': 'Formats page', 'names/index.html': 'Names page'}
+PAGES = {'why/index.html': 'Why OpenBEP', 'formats/index.html': 'Formats page', 'names/index.html': 'Names page', 'training/index.html': 'Training page'}
 # Pages whose language copies another script writes (it adds the French for the lists' data): names/build_names.py
 BUILT_ELSEWHERE = {'names/index.html'}
 
@@ -74,6 +74,88 @@ def variants(page, lang):
     return page
 
 
+LANGS = ('en', 'fr', 'ja')
+SKIP_DIRS = {'.git', 'node_modules', 'tools', 'test', 'build', 'assets', 'translations', 'docs', 'revit-addin',
+             'shared-parameters', 'classifications', 'library', 'app'}
+
+
+def site_pages():
+    """Every site page and the languages it exists in, from the files (same rule as
+    translations/tools/lang_links.js and assets/langlinks.js). 'f': one folder per language,
+    'q': one page that reads ?lang=."""
+    pages = {}
+    for dirpath, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith('.'))
+        rel = os.path.relpath(dirpath, ROOT).replace(os.sep, '/')
+        rel = '' if rel == '.' else rel + '/'
+        if 'index.html' not in files or re.search(r'(^|/)(fr|ja)/$', rel):
+            continue
+        if re.match(r'^examples/(?!fr/|ja/)[^/]+/$', rel):
+            continue  # an example plan sheet, written in its plan's own language
+        text = open(os.path.join(dirpath, 'index.html'), encoding='utf-8').read()
+        if 'translations/i18n.js' in text:
+            pages[rel] = ('q', LANGS)
+        else:
+            pages[rel] = ('f', tuple(l for l in LANGS if l == 'en' or os.path.exists(os.path.join(dirpath, l, 'index.html'))))
+    for f in os.listdir(os.path.join(ROOT, 'app')):
+        if f.endswith('.html'):
+            pages['app/' + f] = ('q', LANGS)
+    return pages
+
+
+def lang_links(out, dest, lang, pages=None):
+    """Point every link to another site page at its version in `lang` (English where it has none).
+    dest is the written page, relative to the repository root. Links with hreflang (the language
+    switch) and links that open a plan file in its own language (?plan=...&lang=) stay as written."""
+    pages = pages or site_pages()
+    here = posixpath.dirname(dest)
+
+    def tag(m):
+        a = m.group(0)
+        if re.search(r'\bhreflang=', a):
+            return a
+        h = re.search(r'\bhref="([^"]*)"', a)
+        if not h or re.match(r'^([a-z]+:|/|#)', h.group(1)):
+            return a
+        val = html.unescape(h.group(1))
+        rest, _, frag = val.partition('#')
+        path, _, query = rest.partition('?')
+        qs = [kv for kv in query.split('&') if kv]
+        if any(kv.startswith('plan=') for kv in qs) and any(kv.startswith('lang=') for kv in qs):
+            return a
+        full = posixpath.normpath(posixpath.join(here, path or '.'))
+        full = '' if full == '.' else full
+        if full.startswith('..'):
+            return a
+        if full.endswith('/index.html') or full == 'index.html':
+            full = full[:-len('index.html')]
+        elif path == '' or path.endswith('/') or path in ('.', '..'):
+            full = full + '/' if full else ''
+        key = full
+        if key not in pages:
+            m2 = re.match(r'^(.*?)(fr|ja|en)/$', key)
+            if not (m2 and m2.group(1) in pages and pages[m2.group(1)][0] == 'f'):
+                return a
+            key = m2.group(1)
+        kind, have = pages[key]
+        t = lang if lang in have else 'en'
+        target = key + (t + '/' if kind == 'f' and t != 'en' else '')
+        if target.endswith('/') or target == '':
+            new = posixpath.relpath(target or '.', here or '.') + '/'
+        else:
+            new = posixpath.relpath(target, here or '.')
+        if kind == 'q':
+            qs = [('lang=' + t if kv.startswith('lang=') else kv) for kv in qs]
+            if 'lang=' + t not in qs:
+                qs.append('lang=' + t)
+        else:
+            qs = [kv for kv in qs if not kv.startswith('lang=')]
+        new += ('?' + '&'.join(qs) if qs else '') + ('#' + frag if frag else '')
+        return a[:h.start(1)] + html.escape(new, quote=False).replace('"', '&quot;') + a[h.end(1):]
+
+    return re.sub(r'<a\b[^>]*>', tag, out)
+
+
 OG_LOCALE = {'fr': 'fr_CA', 'ja': 'ja_JP'}
 
 
@@ -97,7 +179,7 @@ def social(page, lang):
     return page
 
 
-def translate(page, lang, table, missing):
+def translate(page, lang, table, missing, master_path=None):
     page = variants(page, lang)
     def body(m):
         key = norm(m.group('body'))
@@ -121,21 +203,16 @@ def translate(page, lang, table, missing):
     out = re.sub(r'<[^>]*\bdata-i18n-attr\b[^>]*>', attrs, out)
     out = re.sub(r'<html lang="en"', '<html lang="%s"' % lang, out, count=1)
     out = social(out, lang)
-    # Links into the app open it in the page's language.
-    out = out.replace('bep-builder.html?lang=en', 'bep-builder.html?lang=%s' % lang)
-    # The LOD page reads ?lang= (the master links to it with ?lang=en).
-    out = re.sub(r'href="\.\./lod/(?:\?lang=en)?(#[^"]*)?"', lambda m: 'href="../lod/?lang=%s%s"' % (lang, m.group(1) or ''), out)
-    # Links to another translated page stay in this language.
-    for folder in sorted({os.path.dirname(p) for p in PAGES}):
-        out = out.replace('href="../%s/"' % folder, 'href="../%s/%s/"' % (folder, lang))
-    # The page's own link (in the top menu) points at this language's copy, not the master.
-    out = re.sub(r'href="\./"(?=[^>]*aria-current="page")', 'href="#SELF#"', out)
-    # The home link goes to the home page in this language, where there is one.
-    if os.path.exists(os.path.join(ROOT, lang, 'index.html')):
-        out = out.replace('href="../"', 'href="../%s/"' % lang)
     # The language page sits one folder deeper than the master.
     out = URL.sub(lambda m: '%s="%s"' % (m.group('name'), relative(m.group('val'), 1)), out)
-    return out.replace('href="#SELF#"', 'href="./"')
+    # Links to other site pages open them in this language (or in English where none exists).
+    folder = os.path.dirname(master_path or 'why/index.html')
+    pages = site_pages()
+    if folder + '/' in pages:  # the page being written exists in this language, even on its first build
+        kind, have = pages[folder + '/']
+        pages[folder + '/'] = (kind, tuple(sorted(set(have) | {lang}, key=LANGS.index)))
+    out = lang_links(out, folder + '/%s/index.html' % lang, lang, pages)
+    return out
 
 
 def main():
@@ -169,7 +246,7 @@ def main():
             if not any(k in table for k in units(master)):
                 continue  # language column not started for this page
             missing = set()
-            out = translate(master, lang, table, missing)
+            out = translate(master, lang, table, missing, p)
             dest = os.path.join(ROOT, os.path.dirname(p), lang, os.path.basename(p))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             open(dest, 'w', encoding='utf-8').write(out)

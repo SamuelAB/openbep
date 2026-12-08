@@ -48,6 +48,8 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Revit add-in offline tests, and its snapshot read by the series script
         run: OPENBEP_SNAPSHOT_OUT=/tmp/addin-snapshot.json dotnet test revit-addin/OpenBepSync.Tests && node compliance/test/test_addin_snapshot.js /tmp/addin-snapshot.json
+      - name: Links between pages keep the reader's language (French page to French page, Japanese to Japanese)
+        run: node translations/tools/lang_links.js --gaps
       - name: Open every page and list what it shows
         run: node translations/tools/crawl_app.js
       - name: Requirement file gives the Builder's own check result
