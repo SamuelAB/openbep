@@ -30,7 +30,7 @@
     'compliance/model/':{f:['en']},
     'training/':{f:['en','fr','ja']},
     'one-model/':{f:['en']},
-    'model-ownership/':{f:['en']}
+    'model-ownership/':{f:['en','fr','ja']}
   };
   var NOTE={fr:' (en anglais)',ja:'（英語）'};
   var me=document.currentScript&&document.currentScript.src;

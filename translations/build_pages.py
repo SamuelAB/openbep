@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TABLE = os.path.join(HERE, 'canbim_strings.csv')  # the one dictionary, shared with the app
 # English masters (relative to the repository root) and the where label of their rows
-PAGES = {'why/index.html': 'Why OpenBEP', 'formats/index.html': 'Formats page', 'names/index.html': 'Names page', 'training/index.html': 'Training page'}
+PAGES = {'why/index.html': 'Why OpenBEP', 'formats/index.html': 'Formats page', 'names/index.html': 'Names page', 'training/index.html': 'Training page', 'model-ownership/index.html': 'Model ownership page'}
 # Pages whose language copies another script writes (it adds the French for the lists' data): names/build_names.py
 BUILT_ELSEWHERE = {'names/index.html'}
 
