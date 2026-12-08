@@ -202,8 +202,10 @@ function modelOf(firm, d, story) {
   if (s.dupLevel && d >= day(s.dupLevel[0]) && d <= day(s.dupLevel[1])) levels.push({ name: '2ND-FLR (copy)', elevation: 5200 });
   const grids = ['A', 'B', 'C', 'D', 'E', 'F', '1', '2', '3', '4', '5', '6', '7'].map((g, i) => ({ name: g, line: i < 6 ? [i * 8000, 0, i * 8000, 48000] : [0, (i - 6) * 8000, 40000, (i - 6) * 8000] }));
   if (s.dupGrid && d >= day(s.dupGrid[0]) && d <= day(s.dupGrid[1])) grids.push({ name: 'C.1', line: [16000, 0, 16000, 48000] });
-  const ws = ['Shared Levels and Grids', 'Links', `${firm}-Model`];
-  const worksets = s.noLinks && d < day(s.noLinks) ? ws.filter(w => w !== 'Links') : ws;
+  // The plan names the shared worksets (model rule worksets-named): [levels and grids, links].
+  const [WS_GRID, WS_LINKS] = ((F.modelRules || []).find(r => r.id === 'worksets-named') || {}).params?.names || ['Shared Levels and Grids', 'Links'];
+  const ws = [WS_GRID, WS_LINKS, `${firm}-Model`];
+  const worksets = s.noLinks && d < day(s.noLinks) ? ws.filter(w => w !== WS_LINKS) : ws;
   const views3d = ['{3D}', ...(s.noExportView && d < day(s.noExportView) ? [] : ['OB-EXPORT-3D'])];
   const ident = s.identical ? at(s.identical) : 0;
   return { warnings: at(s.warnings || [['2027-01-01', 20]]), levels, grids, worksets, views3d, inPlaceFamilies: at(s.inPlace || [['2027-01-01', 0]]),
