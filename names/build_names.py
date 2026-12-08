@@ -7,6 +7,7 @@ Sources, never edited here:
 - lod/spec.json                                          (labels of shared parameters not yet in the manifest)
 - docs/graphics-and-materials-standard.md                (materials, line, text and dimension tables)
 - library/families.csv                                   (family names)
+- library/compositions.csv                               (wall, floor, roof and ceiling types and their layers)
 - docs/naming-rules.md                                   (rules for every name, model files, levels, views)
 
 Writes:
@@ -142,8 +143,8 @@ def clean(s):
 def graphics():
     md = DOC.read_text(encoding='utf-8')
     classes = re.search(r'Classes are fixed: ([^.]+)\.', md).group(1).split(', ')
-    mats = [{'name': r['Example'], 'cls': r['Class'], 'cnt': r['Counted'], 'fr': r['Matériau (FR)']}
-            for r in tables_after(md, '### Name pattern')]
+    mats = [{'name': r['Name'], 'cls': r['Class'], 'use': r['Used in'], 'cnt': r['Counted'], 'fr': r['Matériau (FR)']}
+            for r in tables_after(md, '### Official list')]
     patterns = [{'name': r['Name'], 'dash': r['Dashes and gaps (mm)'], 'use': r['Used for'], 'fr': r['Nom (FR)']}
                 for r in tables_after(md, '### Line patterns (lengths on paper)')]
     pens = [{'pen': r['Pen'], 'w': [r[k] for k in ('1:10', '1:20', '1:50', '1:100', '1:200', '1:500')],
@@ -182,6 +183,8 @@ def naming():
     browser_params = [{'n': r['Browser level'], 'p': r['Revit parameter'], 'by': r['Set by']}
                       for r in tables_after(md, '### Project browser')]
     templ = re.search(r'### View templates\n\n`([^`]+)`, for example `([^`]+)`', md)
+    templates = [{'name': r['Template'], 'type': r['View type'], 'set': r['Set'], 'scale': r['Scale'], 'pf': r['Phase filter']}
+                 for r in tables_after(md, '#### Template list')]
     tree = []
     for line in md.split('### Example project browser', 1)[1].split('\n## ', 1)[0].splitlines():
         m = re.match(r'( *)- (.+)', line)
@@ -203,7 +206,7 @@ def naming():
             'room': clean(room), 'rules': rules, 'file': pattern, 'fileEx': example, 'disc': disc, 'phases': phases, 'sets': sets,
             'vtypes': vtypes, 'view': view_pattern, 'viewEx': view_example, 'builtins': builtins,
             'levels': levels, 'building': building, 'browser': browser_params, 'tree': tree,
-            'template': templ.group(1), 'templateEx': templ.group(2)}
+            'template': templ.group(1), 'templateEx': templ.group(2), 'templates': templates}
 
 
 def view_parameters():
@@ -219,6 +222,16 @@ def families():
             f = out.setdefault(r['Family'], {'name': r['Family'], 'fr': r['Family (FR)'], 'el': r['Element type'],
                                              'tpl': r['Templates'], 'types': []})
             f['types'].append(r['Type'])
+    return list(out.values())
+
+
+def compositions():
+    out = {}
+    with open(ROOT / 'library' / 'compositions.csv', encoding='utf-8-sig') as fh:
+        for r in csv.DictReader(fh):
+            c = out.setdefault(r['Composition'], {'name': r['Composition'], 'fr': r['Composition (FR)'], 'kind': r['Kind'],
+                                                  'fn': r['Function'], 'code': r['Assembly Code'], 'layers': []})
+            c['layers'].append({'fn': r['Layer function'], 'mat': r['Material'], 'fr': r['Material (FR)'], 'mm': float(r['Thickness mm'] or 0)})
     return list(out.values())
 
 
@@ -241,7 +254,9 @@ def shown_in_english(P, G, F, N, page):
         out += [x['shows'], x['use'], x['keep']] + x['st']
     for x in N['poverrides']:
         out += [x['status'], x['lines'], x['half'], x['fill']]
-    out += [x['holds'] for x in N['sets']] + [m['cnt'] for m in G['materials']] + [x['use'] for x in G['patterns']]
+    out += [x['holds'] for x in N['sets']] + [m['cnt'] for m in G['materials']] + [m['use'] for m in G['materials']]
+    out += [x['pf'] for x in N['templates'] if x['pf'].startswith('None')] + [x['use'] for x in G['patterns']]
+    out += ['Wall', 'Floor', 'Roof', 'Ceiling', 'Exterior', 'Interior']
     out += [x['cat'] for x in G['objects']] + [d['use'] for d in G['dims']] + [f['el'] for f in F]
     script = page[page.index('/*/NAMES*/'):]
     out += [m.replace("\\'", "'") for m in re.findall(r"\bt\('((?:[^'\\]|\\.)*)'", script)]
@@ -270,6 +285,7 @@ def french(P, G, F, N, page):
 
 def build():
     P, G, F, N = parameters(), graphics(), families(), naming()
+    C = compositions()
     EC = categories()
     files = {
         'openbep-naming-rules.csv': csv_text(
@@ -279,6 +295,7 @@ def build():
             [['Discipline code', d['code'], d['en'], '', d['fr']] for d in N['disc']] +
             [['View name', N['view'], N['viewEx'], '', '']] +
             [['View template name', N['template'], N['templateEx'], '', '']] +
+            [['View template', x['name'], x['type'] + ', ' + x['set'] + ', ' + x['scale'] + ', ' + x['pf'], '', ''] for x in N['templates']] +
             [['Level code', x['code'], x['en'] + ' (Building Story: ' + x['story'] + ')', '', x['fr']] for x in N['levels']] +
             [['Phase code', x['code'], x['en'], '', x['fr']] for x in N['phases']] +
             [['Drawing set code', x['code'], x['en'] + ': ' + x['holds'], '', x['fr']] for x in N['sets']] +
@@ -303,9 +320,9 @@ def build():
               '; '.join(p['els']), '; '.join(sorted({c for e in p['els'] for c in EC.get(e, [])})), p['lod'],
               '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc']] for p in P]),
         'openbep-materials.csv': csv_text(
-            ['List', 'Name', 'Class', 'Counted in take-offs', 'Label (FR)'],
-            [['Class', c, c, '', ''] for c in G['classes']] +
-            [['Example material', m['name'], m['cls'], m['cnt'], m['fr']] for m in G['materials']]),
+            ['List', 'Name', 'Class', 'Used in', 'Counted in take-offs', 'Label (FR)'],
+            [['Class', c, c, '', '', ''] for c in G['classes']] +
+            [['Material', m['name'], m['cls'], m['use'], m['cnt'], m['fr']] for m in G['materials']]),
         'openbep-lines.csv': csv_text(
             ['List', 'Name', 'Dashes and gaps (mm) or pen', 'Used for', 'Label (FR)'],
             [['Line pattern', x['name'], x['dash'], x['use'], x['fr']] for x in G['patterns']] +
@@ -321,7 +338,7 @@ def build():
             ['Family', 'Family (FR)', 'Element type', 'Template', 'Types'],
             [[f['name'], f['fr'], f['el'], f['tpl'], '; '.join(f['types'])] for f in F]),
     }
-    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C}, ensure_ascii=False, separators=(',', ':'))
     page = (OUT / 'index.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
