@@ -82,10 +82,10 @@ P['firms'][6]['authOther'] = 'Révise et vérifie les maquettes; ne modélise pa
 
 c = P['comm']
 c['cdeName'] = 'Site Microsoft 365 du projet de la Ville (SharePoint et Teams), structuré selon les états ISO 19650 (fictif)'
-c['hol'] = [{'n': 'Vacances de la construction', 'f': '2027-07-18', 't': '2027-07-31'},
-            {'n': 'Fermeture des Fêtes', 'f': '2027-12-24', 't': '2028-01-04'},
-            {'n': 'Vacances de la construction', 'f': '2028-07-16', 't': '2028-07-29'},
-            {'n': 'Fermeture des Fêtes', 'f': '2028-12-23', 't': '2029-01-03'}]
+c['hol'] = [{'n': 'Vacances de la construction', 'f': '2027-07-25', 't': '2027-08-07'},
+            {'n': 'Fermeture des Fêtes', 'f': '2027-12-19', 't': '2028-01-01'},
+            {'n': 'Vacances de la construction', 'f': '2028-07-23', 't': '2028-08-05'},
+            {'n': 'Fermeture des Fêtes', 'f': '2028-12-24', 't': '2029-01-06'}]
 P['info']['split'] = 'Une maquette par discipline; le site et le génie civil dans leur propre maquette; la maquette des conditions existantes est reprise par chaque discipline'
 P['info']['datum'] = 'NAD83 / MTM fuseau 8 (EPSG:32188), rattaché au réseau géodésique de la Ville; système altimétrique confirmé par l\'arpenteur de la Ville'
 P['abp'] = {k: dict(v) for k, v in P['abp'].items()}
