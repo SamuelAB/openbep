@@ -46,19 +46,34 @@ function trText(k,T,L,part){if(!k) return null; if(!/[A-Za-z]/.test(k)) return k
   let L=new URLSearchParams(location.search).get('lang');
   try{L=L||localStorage.getItem(KEY)}catch(e){}
   if(!LANGS[L]){const b=(navigator.language||'').slice(0,2); L=LANGS[b]?b:'en'}
+  // A page that shows names it does not own (firm codes, milestone names, dates) can list them in window.OPENBEP_TOKENS (a Set).
+  // Each one then counts like a number: "{1} filled {2} values" covers "STRUCT filled 12 values".
+  let TRE=null, TN=-1;
+  function tokKey(k){const S=window.OPENBEP_TOKENS; if(!S||!S.size) return null;
+    if(S.size!==TN){TN=S.size; const t=[...S].filter(x=>x&&/\S/.test(x)).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+      TRE=new RegExp((t.length?'(?<![\\p{L}\\d])(?:'+t.join('|')+')(?![\\p{L}\\d])|':'')+I18N_NUM.source,'gu')}
+    const vals=[]; const key=k.replace(TRE,m=>{vals.push(m); return '{'+vals.length+'}'}); return vals.length?[key,vals]:null}
+  const tokTr=(k,T)=>{if(/[^:]:$/.test(k)){const t=tokTr(k.slice(0,-1).trim(),T); return t&&t+I18N_COLON(L)} const q=tokKey(k), t=q&&T[q[0]]; return t?t.replace(/\{(\d+)\}/g,(x,i)=>q[1][i-1]??x):null};
+  // On such a page, French numbers get French typography (12 345, 8,5).
+  const frN=x=>x&&L==='fr'&&window.OPENBEP_TOKENS?x.replace(/(\d),(?=\d{3}(?!\d))/g,'$1\u202f').replace(/(\d)\.(?=\d)/g,'$1,'):x;
+  function tr2(k,T){const x=trText(k,T,L)||tokTr(k,T); if(x||!window.OPENBEP_TOKENS) return frN(x);
+    const ss=k.split(/(?<=[.!?:]) (?=[A-Z✓✕!])/); if(ss.length<2) return null; const out=ss.map(p=>trText(p,T,L)||tokTr(p,T)); return out.every(Boolean)?frN(out.join(I18N_CJK(L)?'':' ')):null}
+  window.openbepKey=k=>{const q=tokKey(k); return q?q[0]:i18nKey(k)};
   const ok=n=>{const p=n.parentNode; return p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)&&!(p.closest&&p.closest('[data-notr]'))};
   function run(root){const T=TABLE[L]||{};
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>ok(n)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
     let n; while((n=w.nextNode())){if(!ORIG.has(n)) ORIG.set(n,n.nodeValue); const o=ORIG.get(n), k=o.trim(); if(!k||!/[A-Za-z]/.test(k)) continue;
-      SEEN.add(k); const x=L!=='en'&&trText(k,T,L), nv=x?o.replace(k,x):o; if(n.nodeValue!==nv) n.nodeValue=nv}
+      SEEN.add(k); const x=L!=='en'&&tr2(k,T), nv=x?o.replace(k,x):o; if(n.nodeValue!==nv) n.nodeValue=nv}
     if(root.querySelectorAll) [root,...root.querySelectorAll(ATTRS.map(a=>'['+a+']').join(','))].forEach(el=>{if(!el.getAttribute||el.closest('[data-notr]')) return;
       ATTRS.forEach(a=>{const dk='tr'+a.replace('-',''); let o=el.dataset[dk]; if(o==null){o=el.getAttribute(a); if(o==null) return; el.dataset[dk]=o}
-        const k=o.trim(); if(!k) return; SEEN.add(k); el.setAttribute(a,(L!=='en'&&trText(k,T,L))||o)})})}
+        const k=o.trim(); if(!k) return; SEEN.add(k); el.setAttribute(a,(L!=='en'&&tr2(k,T))||o)})})}
   let busy=false;
   function all(){busy=true; document.documentElement.lang=L; if(document.title){const t=document.querySelector('title'); if(t) run(t)} run(document.body);
     document.querySelectorAll('select[data-i18n-lang]').forEach(s=>{if(!s.options.length) s.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''); s.value=L}); busy=false}
   window.openbepSetLang=l=>{if(!LANGS[l]) return; L=l; try{localStorage.setItem(KEY,l)}catch(e){} all()};
   window.openbepStrings=()=>[...SEEN];
+  window.openbepLang=()=>L;
+  window.openbepMissing=()=>[...SEEN].filter(k=>L!=='en'&&!tr2(k,TABLE[L]||{}));
   document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')) window.openbepSetLang(e.target.value)});
   const start=()=>{all(); new MutationObserver(ms=>{if(busy) return; busy=true; ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1) run(n); else if(n.nodeType===3&&n.parentNode) run(n.parentNode)})); busy=false}).observe(document.body,{childList:true,subtree:true})};
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();

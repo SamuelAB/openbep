@@ -4,6 +4,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenBEP Compliance over time</title>
 <meta name="description" content="How far a model follows its BIM execution plan, version by version: overall compliance, each firm's pace, and each goal over time. Shown on simulated example data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="OpenBEP Compliance over time">
+<meta property="og:description" content="How far a model follows its BIM execution plan, version by version: overall compliance, each firm's pace, and each goal over time. Shown on simulated example data.">
+<meta property="og:url" content="https://openbep.com/compliance/">
+<meta property="og:image" content="https://openbep.com/assets/og/compliance-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
 <style>
@@ -335,6 +345,24 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 @keyframes cmp-paid2{0%,82%{opacity:0;transform:scale(.85)}91%,100%{opacity:1;transform:none}}
 @keyframes cmp-no{0%,63%{opacity:1}72%,100%{opacity:0}}
 @keyframes cmp-ok{0%,63%{opacity:0}72%,100%{opacity:1}}
+/* Live mode (?live=1): simulated from the plan open in the BEP Builder */
+.live{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line2);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:var(--r-md);font-size:13px}
+.live .lt{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.live .tag{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff}
+.live .st{color:var(--muted)}
+.live .busy::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;border:2px solid var(--accent);border-right-color:transparent;animation:lvspin 1s linear infinite;vertical-align:-1px}
+@keyframes lvspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.live .busy::before{animation:none}}
+.live details{margin-top:8px}
+.live summary{cursor:pointer;font-weight:600}
+.live .why{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:8px}
+.live .why>div{background:var(--card,#fff);border:1px solid var(--line2);border-radius:var(--r-md);padding:8px 10px}
+.live .why b{display:block}
+.live .why ul{margin:4px 0 0;padding-left:18px}
+.live .why .pos{color:var(--ok,#1a7f37)}
+.live .why .neg{color:var(--bad,#c62828)}
+.live .meter{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin:4px 0}
+.live .meter i{display:block;height:100%;background:var(--accent)}
 </style>
 
 <header class="top"><div class="in">
@@ -347,6 +375,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
     <a href="../training/">Owner training</a>
     <a href="../app/scorecard.html">Project scorecard</a>
     <a href="./" aria-current="page">Compliance over time</a>
+    <select class="btn" data-i18n-lang data-notr aria-label="Language"></select>
   </nav>
 </div></header>
 
@@ -380,6 +409,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
     </svg>
   </figure>
 
+  <div class="live" id="liveBar" hidden role="region" aria-label="Live simulation"></div>
   <div class="head">
     <div>
       <div class="t" id="pName">Loading…</div>
@@ -515,18 +545,25 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
   </footer>
 </main>
 
+<script src="../translations/strings.js"></script>
+<script src="../translations/i18n.js"></script>
 <script src="series.js"></script>
 <script>
 (function(){
 'use strict';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Language of the page (translations/i18n.js): dates follow it; names the page shows but does not own are listed in TOK
+// so the translation of a sentence does not depend on them (see OPENBEP_TOKENS in translations/i18n.js).
+const LANG=window.openbepLang?window.openbepLang():'en', LOC={fr:'fr-CA',ja:'ja-JP'}[LANG]||'en-CA';
+const TOK=window.OPENBEP_TOKENS=new Set(), tk=x=>(x&&TOK.add(x),x);
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')){const u=new URLSearchParams(location.search); u.set('lang',e.target.value); location.search='?'+u}});
 const fmt=n=>Math.round(n).toLocaleString('en-CA');
 const rv=(r,x)=>r.unit==='%'?x.toFixed(1)+' %':fmt(x)+(r.unit?' '+r.unit:'');
 const pct=(n,d=1)=>n==null||isNaN(n)?'–':n.toFixed(d)+' %';
 const dayOf=v=>v.created.slice(0,10);
-const dShort=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric'});
-const dLong=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'});
+const dShort=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{month:'short',day:'numeric'}));
+const dLong=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'}));
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 // Colours follow each role's position in the file (validated for 4); a 5th role and beyond share a neutral gray and keep their code label.
 const fc=c=>`var(--s${Math.min(5,CODES.indexOf(c)+1)})`;
@@ -543,7 +580,33 @@ $('#fileIn').addEventListener('change',()=>history.replaceState(null,'',location
 const q=new URLSearchParams(location.search).get('data');
 // Only a file on this site: a relative path or a same-origin address (never //other.site/...).
 const sameSite=u=>{try{return new URL(u,location.href).origin===location.origin}catch(e){return false}};
-load(q&&sameSite(q)?q:'example-school.json');
+// Live mode (?live=1): the BEP Builder sends the plan it has open (compliance/sim.js describes the input); a worker invents
+// the models from it and this page shows the result. Every change saved in the Builder reaches this page while both are open.
+const LIVE=new URLSearchParams(location.search).get('live');
+const LV={input:null,phase:new URLSearchParams(location.search).get('phase'),job:0,w:null,ms:0,err:''};
+const LPH={design:'Design',construction:'Construction and handover'};
+function liveBar(state){const b=$('#liveBar'); b.hidden=false; const I=LV.input, P=I&&I.phases||{}, ph=Object.keys(LPH).filter(k=>P[k]);
+  const S=LV.series&&LV.series.simulation, roles=(LV.series&&LV.series.plan.roles)||[];
+  const st=state==='busy'?'<span class="st busy">Simulating the models from the plan…</span>':state==='none'?'<span class="st">No plan received yet. Open a plan in the BEP Builder and press "See the dashboard for this plan" (step 13, BEP draft).</span>':state==='nophase'?'<span class="st">This plan has no dated design or construction milestones yet, so there is nothing to simulate. Give the milestones dates in step 1 of the Builder.</span>':state==='err'?`<span class="st">The simulation stopped: ${esc(LV.err)}</span>`:`<span class="st">Updated ${tk(new Date().toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}))} (${(LV.ms/1000).toFixed(1)} s).</span>`;
+  b.innerHTML=`<div class="lt"><span class="tag">Live</span><span>Simulated from the plan open in the <a href="../app/bep-builder.html" target="openbep-builder">BEP Builder</a>${I?`: <b>${esc(I.plan.name||'Untitled plan')}</b>`:''}. Change the plan there and this page follows.</span>
+    ${ph.length>1?`<span role="group" aria-label="Phase" class="seg">${ph.map(k=>`<button class="btn" type="button" data-lph="${k}" aria-pressed="${k===LV.phase}">${LPH[k]}</button>`).join('')}</span>`:''}${st}</div>
+    ${S&&state==='done'?`<details ${LV.open?'open':''} id="liveWhy"><summary>Why each firm looks this way</summary><p>Each firm's habits (how early its values arrive, how often it uses placeholders, how many weeks it skips an export) come from one score worked out from the plan. Fix what the plan says about a firm and its line moves.</p><div class="why">${roles.map(r=>{const x=S.roles[r.code]||{q:0,reasons:[]}; return `<div><b>${esc(r.code)} · ${esc(r.firm)}</b><span class="note">${esc(r.role)}</span><div class="meter" title="Score from the plan: ${Math.round(x.q*100)} %"><i style="width:${Math.round(x.q*100)}%"></i></div><span>Score from the plan: ${Math.round(x.q*100)} %</span>${x.reasons.length?`<ul>${x.reasons.map(y=>`<li class="${y.d>0?'pos':'neg'}">${esc(y.t)} <span class="note">(${y.d>0?'+':''}${y.d})</span></li>`).join('')}</ul>`:''}</div>`}).join('')}</div>${S.notSimulated&&S.notSimulated.length?`<p class="note"><span>Not simulated (their Revit category is shared with another element type, and the plan has no rule to tell them apart):</span> <span>${S.notSimulated.map(esc).join(' · ')}</span></p>`:''}</details>`:''}`;
+  b.querySelectorAll('[data-lph]').forEach(x=>x.onclick=()=>{LV.phase=x.dataset.lph; liveRun()});
+  const d=$('#liveWhy'); if(d) d.ontoggle=()=>{LV.open=d.open}}
+function liveRun(){const P=LV.input&&LV.input.phases||{}; if(!P[LV.phase]) LV.phase=P.design?'design':P.construction?'construction':null;
+  if(!LV.phase) return liveBar('nophase'); liveBar('busy');
+  if(!LV.w){LV.w=new Worker('live-worker.js'); LV.w.onmessage=ev=>{const r=ev.data; if(r.job!==LV.job) return;
+    if(r.error){LV.err=r.error==='no-phase'?'this phase has no milestones':r.error; return liveBar('err')}
+    LV.series=r.series; LV.ms=r.ms; try{localStorage.setItem('openbep-live-elements-'+r.phase,JSON.stringify(r.elements))}catch(e){}
+    const u=new URLSearchParams(location.search); u.set('phase',r.phase); history.replaceState(null,'','?'+u);
+    init(r.series); document.querySelectorAll('a[href^="model/"]').forEach(a=>a.href='model/?live='+r.phase); liveBar('done')}}
+  LV.w.postMessage({input:LV.input,phase:LV.phase,job:++LV.job})}
+function liveSet(x){if(!x||x.format!=='openbep-live-input') return; const o=LV.input; if(o&&o.plan.fingerprint===x.plan.fingerprint&&o.lang===x.lang&&LV.series) return; LV.input=x; liveRun()}
+function liveStart(){$('#exBtn').hidden=true; $('label[for="fileIn"]').style.display='none';
+  try{liveSet(JSON.parse(localStorage.getItem('openbep-live-input')))}catch(e){}
+  try{const bc=new BroadcastChannel('openbep-live'); bc.onmessage=ev=>{if(!ev.data) return; if(ev.data.type==='plan') liveSet(ev.data.input); else if(ev.data.type==='builder') bc.postMessage({type:'hello'})}; bc.postMessage({type:'hello'})}catch(e){}
+  if(!LV.input){liveBar('none'); $('#pName').textContent='Waiting for a plan'}}
+if(LIVE) liveStart(); else load(q&&sameSite(q)?q:'example-school.json');
 
 const checked=v=>v&&v.state==='checked';
 let F=null; // one role code, or null for all firms
@@ -576,6 +639,8 @@ function init(data){
   // The file's own note says what was invented; the default sentence describes the school example.
   if(data.example&&data.note){const ex=$('.example'); ex.dataset.def=ex.dataset.def||ex.innerHTML; ex.innerHTML='<b>Example data, simulated.</b> '+esc(String(data.note).replace(/^SIMULATED\.\s*/,''))} else if($('.example').dataset.def) $('.example').innerHTML=$('.example').dataset.def;
   D=data;V=D.versions;ROLES=D.plan.roles;CODES=ROLES.map(r=>r.code);MS=D.plan.milestones;
+  [D.plan.name,D.plan.owner,D.plan.delivery,...ROLES.flatMap(r=>[r.code,r.role,r.firm,r.document]),...MS.map(m=>m.name),...D.plan.goals.flatMap(g=>[g.name,...(g.uses||[])]),...(D.plan.escalation||[]),...(D.plan.holidays||[]).map(h=>h.name),
+   ...D.valueChecks.map(x=>x.label),...D.rules.flatMap(x=>[x.label,(/, from (.+)$/.exec(x.limitText)||[])[1]]),D.model.server,D.model.source,D.model.schedule].forEach(tk);
   $('#pName').textContent=D.plan.name;
   $('#pSub').textContent=[D.model.server,D.model.source&&'model '+D.model.source,D.plan.delivery,D.model.schedule].filter(Boolean).join(' · ');
   const opt=(v,i)=>`<option value="${i}">${esc(v.label)} · ${dMed(dayOf(v))}${checked(v)?'':' · not checked'}</option>`;
@@ -834,8 +899,8 @@ function firmStats(c,all){
   const j=back(sel,4),dl=j>=0&&V[j].byRole[c]?roleP(v,c)-roleP(V[j],c):null;
   return {c,p,net,mine,R,pc,late,tone,why,crit,over,holds,heldBy,hist,dl,now:roleP(v,c),payMiss:pc.filter(q=>!q.ok).length};
 }
-const dMed=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'short',day:'numeric'});
-const dMon=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-CA',{year:'numeric',month:'short'});
+const dMed=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{year:'numeric',month:'short',day:'numeric'}));
+const dMon=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{year:'numeric',month:'short'}));
 // A straight line from four weeks is not good to the day once it runs past six months.
 const closeTxt=d=>!d.closes?(d.pace==null?'no pace yet':'does not close at this pace'):d.closeW>26?'not before '+dMon(d.closes):dMed(d.closes);
 // What to ask the owner of an open item for. Fixed wording, from the numbers.
@@ -972,7 +1037,7 @@ function lineChart(el,{series,height,yMin,yMax=100,showMs=true,tipFn,compact=fal
   // month ticks
   const months=[];{let d=new Date(days[0]);d.setDate(1);d.setMonth(d.getMonth()+1);while(+d<=t1){months.push(d.toISOString().slice(0,10));d.setMonth(d.getMonth()+1)}}
   const every=W<520?3:W<800?2:1;
-  months.forEach((m,i)=>{if(i%every) return;s+=`<text x="${x(m)}" y="${H-6}" text-anchor="middle">${new Date(m+'T12:00:00').toLocaleDateString('en-CA',{month:'short'})}</text>`});
+  months.forEach((m,i)=>{if(i%every) return;s+=`<text x="${x(m)}" y="${H-6}" text-anchor="middle">${new Date(m+'T12:00:00').toLocaleDateString(LOC,{month:'short'})}</text>`});
   s+='</g>';
   // holidays
   s+='<g class="hol">';for(const h of D.plan.holidays){const a=x(h.from),b=x(h.to);s+=`<rect x="${a}" y="${padT}" width="${Math.max(2,b-a)}" height="${H-padT-padB}"/>`;if(!compact) s+=`<text x="${(a+b)/2}" y="${H-padB-6}" text-anchor="middle">Holiday</text>`}s+='</g>';
@@ -1087,7 +1152,7 @@ function strip(){
       else{const r=v.byRole[c];if(!r){cls='off';t=''}else if(!r.uploaded){cls='no';t=`${v.label}, ${dShort(w)}: ${c} uploaded nothing new`}else{cls='l'+lv(r.valuesFixed);t=`${v.label}, ${dShort(w)}: ${c} filled ${fmt(r.valuesFixed)} values, ${fmt(r.valuesBroken)} stopped meeting the plan, ${r.elementsAdded>=0?'+':'−'}${fmt(Math.abs(r.elementsAdded))} elements`}}
       if(i===sel) cls+=' sel';
       h+=v&&cls!=='off'&&!cls.startsWith('hol')?`<button type="button" class="c ${cls}" data-i="${i}" aria-label="${esc(t)}" title="${esc(t)}" style="border-width:${cls.startsWith('no')||cls.startsWith('nc')?'1.5px':'0'};padding:0;cursor:pointer"></button>`:`<div class="c ${cls}" ${t?`title="${esc(t)}"`:''}></div>`}}
-  h+='<div></div>'+W.map((w,k)=>{const d=new Date(w+'T12:00:00');const firstOfMonth=k===0||new Date(W[k-1]+'T12:00:00').getMonth()!==d.getMonth();return `<div class="xl">${firstOfMonth?d.toLocaleDateString('en-CA',{month:'short'}):''}</div>`}).join('');
+  h+='<div></div>'+W.map((w,k)=>{const d=new Date(w+'T12:00:00');const firstOfMonth=k===0||new Date(W[k-1]+'T12:00:00').getMonth()!==d.getMonth();return `<div class="xl">${firstOfMonth?d.toLocaleDateString(LOC,{month:'short'}):''}</div>`}).join('');
   el.innerHTML=h;
   el.querySelectorAll('button.c').forEach(b=>b.onclick=()=>select(+b.dataset.i));
   const sb=el.parentNode;if(!sb.dataset.init){sb.dataset.init=1;sb.scrollLeft=sb.scrollWidth}

@@ -127,7 +127,7 @@ const record = async (p2, rel) => {
     if (r && !seen.has(r[0])) seen.set(r[0], [rel, r[1]]);
   }
 };
-for (const rel of ['app/scorecard.html', 'lod/index.html']) {
+for (const rel of ['app/scorecard.html', 'lod/index.html', 'maturity/index.html']) {
   const p2 = await browser.newPage();
   p2.on('pageerror', e => errors.push(rel + ': ' + String(e)));
   p2.on('dialog', d => d.dismiss());
@@ -144,6 +144,15 @@ for (const rel of ['app/scorecard.html', 'lod/index.html']) {
     for (const g of ['uf', 'mf', 'az']) { await p2.selectOption('#grp', g); await p2.waitForTimeout(100); }
     await p2.evaluate(() => localStorage.setItem('openbep-lod-project', JSON.stringify({ name: 'Test', stages: [['final', 'Final design']], el: { door: { final: '300' } }, cls: [] })));
     await record(p2, rel); await p2.reload(); await p2.waitForTimeout(200); await p2.locator('[data-el="door"]').click();
+  }
+  // Owner maturity: the example team, then agreed levels that raise every warning, then the empty page.
+  if (rel === 'maturity/index.html') {
+    await record(p2, rel);
+    for (const [id, k, v] of [['tech', 'tgt', '5'], ['info', 'tgt', '0'], ['process', 'tgt', '4'], ['people', 'now', '0']]) { await p2.selectOption(`[data-ag="${id}"][data-agk="${k}"]`, v); await p2.waitForTimeout(80); }
+    await record(p2, rel);
+    await p2.locator('#clearBtn').click(); await p2.locator('#clearBtn').click(); await p2.waitForTimeout(150); await record(p2, rel);
+    await p2.locator('#addP').click(); await p2.locator('#addP').click(); await p2.waitForTimeout(150); await record(p2, rel);
+    await p2.locator('#planBtn').click(); await p2.waitForTimeout(100); await record(p2, rel);
   }
   await record(p2, rel);
   await p2.selectOption('select[data-i18n-lang]', 'fr');
