@@ -8,7 +8,12 @@
 let pw; try { pw = require('playwright'); } catch (e) { pw = require('playwright-core'); }
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const root = path.resolve(__dirname, '..', '..');
-const REQ = path.join(root, 'montreal', 'plan', 'OpenBEP-requirements-montreal.json');
+// --plan bibliotheque checks the Saint-Michel library renovation; the default is the aquatic centre.
+const WHICH = process.argv.includes('--plan') ? process.argv[process.argv.indexOf('--plan') + 1] : 'aquatic-centre';
+const PLANS = { 'aquatic-centre': ['montreal-aquatic-centre.openbep.json', 'OpenBEP-requirements-montreal.json'],
+                'bibliotheque': ['montreal-bibliotheque.openbep.json', 'OpenBEP-requirements-bibliotheque.json'] };
+if (!PLANS[WHICH]) { console.error('unknown --plan ' + WHICH); process.exit(1); }
+const PLAN = PLANS[WHICH][0], REQ = path.join(root, 'montreal', 'plan', PLANS[WHICH][1]);
 const TYPES = { '.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css' };
 const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]));
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
@@ -21,7 +26,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     const p = await (await b.newContext({ acceptDownloads: true })).newPage();
     p.on('pageerror', e => errors.push(String(e))); p.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
     await p.goto(base + '/app/bep-builder.html'); await p.evaluate(() => localStorage.clear());
-    await p.goto(base + '/app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json'); await p.waitForTimeout(1500);
+    await p.goto(base + '/app/bep-builder.html?lang=en&plan=/montreal/plan/' + PLAN); await p.waitForTimeout(1500);
     if (!(await p.evaluate(() => document.body.innerText.includes('Project opened.') && [...document.querySelectorAll('input')].some(i => /Montr/.test(i.value))))) throw new Error('the plan did not open');
     // 1. open issues, as listed in the BEP draft
     await p.locator('#steps [data-step="13"]').click(); await p.waitForTimeout(600);
@@ -34,11 +39,11 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     await p.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); document.querySelectorAll('[data-fall="1"]').forEach(x => x.click()); }); await p.waitForTimeout(200);
     const [dl] = await Promise.all([p.waitForEvent('download'), p.locator('#reqBtn').click()]);
     const got = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
-    if (process.argv.includes('--write')) { fs.writeFileSync(REQ, JSON.stringify(got)); console.log('wrote ' + REQ); }
+    if (process.argv.includes('--write') || !fs.existsSync(REQ)) { fs.writeFileSync(REQ, JSON.stringify(got)); console.log('wrote ' + REQ); }
     const want = JSON.parse(fs.readFileSync(REQ, 'utf8')); for (const k of ["generated", "builderVersion"]) { delete got.plan[k]; delete want.plan[k]; }
-    if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error('montreal/plan/OpenBEP-requirements-montreal.json differs from what the Builder exports: run node montreal/tools/test_plan.js --write, then node montreal/tools/simulate.js');
+    if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(path.relative(root, REQ) + ' differs from what the Builder exports: run node montreal/tools/test_plan.js --plan ' + WHICH + ' --write' + (WHICH === 'aquatic-centre' ? ', then node montreal/tools/simulate.js' : ''));
     if (errors.length) throw new Error(errors.join('\n'));
-    console.log(`MONTREAL PLAN OK: ${m[1]} open issues, 0 blocking; requirement file equals the Builder's export`);
+    console.log(`MONTREAL PLAN (${WHICH}) OK: ${m[1]} open issues, 0 blocking; requirement file equals the Builder's export`);
   } catch (e) { console.error('MONTREAL PLAN FAILED: ' + e.message); process.exitCode = 1; }
   finally { await b.close(); srv.close(); }
 })();
