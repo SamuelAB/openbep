@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n>Formats won't fix vague BIM</title>
 <meta name="description" data-i18n-attr content="Why requiring IFC or COBie on every project does not fix BIM, what open BIM gets right, and what owners should ask for first. With links to every source.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="Formats won't fix vague BIM">
+<meta property="og:description" data-i18n-attr content="Why requiring IFC or COBie on every project does not fix BIM, what open BIM gets right, and what owners should ask for first. With links to every source.">
+<meta property="og:url" content="https://openbep.com/formats/">
+<meta property="og:image" content="https://openbep.com/assets/og/formats-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://openbep.com/formats/">
 <link rel="alternate" hreflang="fr" href="https://openbep.com/formats/fr/">
 <link rel="alternate" hreflang="ja" href="https://openbep.com/formats/ja/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../why/why.css?v=119348ea">
+<link rel="stylesheet" href="../why/why.css?v=f1d64a77">
 <style>
   .claim{font-weight:600;margin:28px 0 4px}
   ol.steps li{margin:8px 0}
@@ -293,7 +303,7 @@ only:ja-->
   </figure>
 
   <div class="box key">
-    <h2 data-i18n>The argument in short</h2>
+    <h2 class="hi hi-bulb" data-i18n>The argument in short</h2>
     <ul>
       <li data-i18n><strong>An export is a PDF of the model.</strong> You can read it, but nobody can keep working in it. The next team still needs the native files, and the export is out of date at the first renovation.</li>
       <li data-i18n><strong>A format says how to write a file, not what goes in it.</strong> Only the owner's requirements say that: the uses, the elements, the parameters, the checks.</li>
@@ -310,7 +320,7 @@ only:fr-->
   <p class="note" data-i18n>This is a disagreement about priorities and order, not about anyone's good faith. Quotes from Dutch and Japanese sources are our translations.</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>What open BIM gets right</h2>
+  <h2 class="hi hi-check" data-i18n>What open BIM gets right</h2>
   <div class="box fix">
     <ul>
 <!--only:fr
@@ -366,7 +376,7 @@ only:fr-->
     </svg>
   </figure>
 
-  <h2 data-i18n>An export is a PDF of the model</h2>
+  <h2 class="hi hi-export" data-i18n>An export is a PDF of the model</h2>
 <!--only:fr
   <p data-i18n>The guide says open formats "guarantee interoperability between software" and that data exchange "will be done with interoperable files encoded in the IFC schema".<sup><a href="#s1">1</a></sup> A format guarantees that another program can open the file. It does not make the file a working model.</p>
 only:fr-->
@@ -400,7 +410,7 @@ only:fr-->
   <p data-i18n>An IFC export never holds all the data of the original model: the exporting software writes only the subset its model view definition covers.<sup><a href="#s10">10</a></sup> That is usually presented as a weakness. We see it the other way. An owner does not want every working parameter and every helper object a designer used. It wants the data its uses need, and nothing else. That is the idea behind our <a href="../lod/?lang=en">LOD specification</a>, where the as-built level keeps less than the construction model, not more. The problem is not that exports filter. It is that, without owner requirements, nobody decides what the filter keeps.</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>The problem with IFC</h2>
+  <h2 class="hi hi-issue" data-i18n>The problem with IFC</h2>
   <p data-i18n>Requiring IFC on every project means asking every firm to carry the weight of the standard as it is today. buildingSMART, the body that maintains IFC, and the researchers who work with it have been frank about that weight.</p>
 
   <p class="claim" data-i18n>Too big to implement, so it splits into dialects.</p>
@@ -472,7 +482,7 @@ only:fr-->
 <!--/not:fr-->
 <!--/not:ja-->
 
-  <h2 data-i18n>The problem with COBie</h2>
+  <h2 class="hi hi-params" data-i18n>The problem with COBie</h2>
   <p data-i18n>COBie is a spreadsheet handover format, built as a subset of IFC. The UK government's 2011 construction strategy required it on centrally funded projects.<sup><a href="#s3">3</a></sup><sup><a href="#s7">7</a></sup> That was a format requirement at national scale, and the results are on record. In the United States, COBie is part of the national BIM standard, where it first appeared in 2012 (version 2.26). The National Institute of Building Sciences has maintained it since 2013 and published version 3.0 in 2023.<sup><a href="#s34">34</a></sup> We found no US study of how its data is used after handover to match the UK record below.</p>
   <ul class="evidence">
     <li data-i18n><strong>Clients who asked for the format, not the content.</strong> Birmingham City University's BIM process manager: <q>When a client just says ‘give me COBie’ without identifying their specific requirements, consultants will be ripping their hair out because that level of information is just not needed to manage buildings. It’s a big job for someone that will have to be paid for unnecessarily.</q><sup><a href="#s3">3</a></sup></li>
@@ -520,7 +530,7 @@ only:fr-->
   </ul>
   <p data-i18n>An owner who asks for COBie today is paying for a format on its way out. Ask operations for the short list of data they use, in the format their system imports.</p>
 
-  <h2 data-i18n>ISO 19650 is not a revelation</h2>
+  <h2 class="hi hi-globe" data-i18n>ISO 19650 is not a revelation</h2>
   <p data-i18n>ISO 19650 is often presented as if being an international standard made it the one source of truth. It is useful, but most of its core ideas were published years earlier, for free.</p>
   <ul>
     <li data-i18n>In 2010, Penn State's Computer Integrated Construction research group published its <em>BIM Project Execution Planning Guide</em> under a Creative Commons licence. Its procedure has <q>four primary steps: 1) identify BIM Goals and BIM Uses, 2) design BIM Project Execution Process, 3) develop Information Exchanges, 4) define supporting infrastructure for BIM Implementation</q>.<sup><a href="#s13">13</a></sup></li>
@@ -529,7 +539,7 @@ only:fr-->
     <li data-i18n>So ISO 19650 is a good shared vocabulary for contracts. It does not tell an owner which uses it needs, and its text is sold under licence while Penn State's guide is free.</li>
   </ul>
 
-  <h2 data-i18n>Free tools are not the bottleneck</h2>
+  <h2 class="hi hi-uses" data-i18n>Free tools are not the bottleneck</h2>
 <!--only:fr
   <p data-i18n>Open-source tools are welcome, and several can already write IDS files.<sup><a href="#s1">1</a></sup> But in our experience, the price of a licence is rarely what stops a project from getting useful BIM. What stops it is an owner who cannot say what it needs, a team that was never trained to deliver it, and nobody checking the result. What the Welsh study's participants asked for was practical templates, worked examples and validation tools.<sup><a href="#s9">9</a></sup> A free tool in untrained hands produces a free vague model.</p>
 only:fr-->
@@ -537,7 +547,7 @@ only:fr-->
   <p data-i18n>Open-source tools are welcome. But in our experience, the price of a licence is rarely what stops a project from getting useful BIM. What stops it is an owner who cannot say what it needs, a team that was never trained to deliver it, and nobody checking the result. What the Welsh study's participants asked for was practical templates, worked examples and validation tools.<sup><a href="#s9">9</a></sup> A free tool in untrained hands produces a free vague model.</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>Other designs worth watching</h2>
+  <h2 class="hi hi-layers" data-i18n>Other designs worth watching</h2>
   <p data-i18n>If the industry wants open exchange that copes with very large models, it is worth looking at formats designed for that from the start. None of them is an ISO standard, and each is backed by one company or a small community. All of them are newer than IFC, and the claims below come from their own documentation; we have not benchmarked them.</p>
 
   <p class="claim" data-i18n>Fragments, by That Open Company</p>
@@ -561,7 +571,7 @@ only:fr-->
   </ul>
   <p data-i18n>We are not asking owners to require any of these instead of IFC. Like IFC, they are exports, not authoring masters, so the native files still matter. Our point is narrower: a requirement written only as "deliver IFC" fixes the container, while a requirement written as "deliver this data, checkable against this IDS" fixes what matters and leaves room for better containers.</p>
 
-  <h2 data-i18n>What practitioners say</h2>
+  <h2 class="hi hi-quote" data-i18n>What practitioners say</h2>
   <p data-i18n>We read public LinkedIn posts and the replies under them, including under buildingSMART International's own posts. Quotes are word for word. Where someone's role was not shown, we give only their name. The people defending IFC are quoted too.</p>
   <ul class="evidence">
     <li data-i18n>Marko Lazic: <q>Two decades of standards, and "just send me the IFC" is still the sentence that ruins an afternoon.</q> And: <q>Every real project has a folder of half-broken exports and one person whose whole job is fixing what the format dropped.</q><sup><a href="#s18">18</a></sup></li>
@@ -580,7 +590,7 @@ only:fr-->
   <h3 data-i18n>What did it cost?</h3>
   <p data-i18n>We looked for measured figures: hours or dollars lost to COBie or IFC deliverables on a named project. We found none published, including in the LinkedIn threads above, where the nearest thing is one practitioner's count of errors in a single IFC file. The sources describe the waste in words, not numbers. If you know of a measured case, tell us and we will add it with its source.</p>
 
-  <h2 data-i18n>What owners should ask for first</h2>
+  <h2 class="hi hi-owner" data-i18n>What owners should ask for first</h2>
   <ol class="steps">
     <li data-i18n><strong>The uses.</strong> Name the BIM uses you need, phase by phase: coordination, quantities, permits, operations. No use, no requirement.</li>
     <li data-i18n><strong>The content.</strong> For each use, list the elements, the level of development at each stage, and the parameters each element must carry, with the same names on every project.</li>
@@ -623,14 +633,14 @@ only:fr-->
     <a class="cta" href="../app/bep-builder.html?lang=en" data-i18n>Build a BEP</a>
   </div>
 
-  <h2 data-i18n>What this page does not say</h2>
+  <h2 class="hi hi-info" data-i18n>What this page does not say</h2>
   <ul>
     <li data-i18n>It does not say exports are useless. An export is the right tool when someone without the authoring software must use the model.</li>
     <li data-i18n>It does not say open standards are a bad idea. IDS and BCF are worth requiring, and ISO 19650 is a useful vocabulary.</li>
     <li data-i18n>It does not question anyone's motives. Much of the evidence on this page comes from buildingSMART and from open BIM's own advocates.</li>
   </ul>
 
-  <h2 id="sources" data-i18n>Sources</h2>
+  <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
   <p class="note" data-i18n>Every link below was opened and checked on October 20 or 21, 2026. Page numbers are PDF pages. Quotes from French, Dutch and Japanese sources are our translations; English quotes are word for word.</p>
   <ol class="sources">
     <li id="s1">É. Poirier, C. Arnould, <a href="https://www.sqi.gouv.qc.ca/fileadmin/fdr_bim_gouv/les_principes_du_bim_ouvert_et_de_son_application_dans_les_projets_publics.pdf"><cite>Les principes du BIM ouvert et de son application dans les projets publics</cite></a>, Feuille de route gouvernementale pour la modélisation des données des infrastructures, <span data-i18n>version approved May 14, 2025</span>, p. 1, 2, 8, 11, 12, 13, 17, 19, 20, 23, 24, 25.</li>

@@ -5,10 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Montréal: BIM requirements, contracts and a full OpenBEP simulation</title>
 <meta name="description" content="What the City of Montréal has and does not have for BIM, how it buys design and construction, and a full simulation of a City project run with OpenBEP, from the first model to handover.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="Montréal: BIM requirements, contracts and a full OpenBEP simulation">
+<meta property="og:description" content="What the City of Montréal has and does not have for BIM, how it buys design and construction, and a full simulation of a City project run with OpenBEP, from the first model to handover.">
+<meta property="og:url" content="https://openbep.com/montreal/">
+<meta property="og:image" content="https://openbep.com/assets/og/montreal-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../why/why.css?v=119348ea">
+<link rel="stylesheet" href="../why/why.css?v=f1d64a77">
 <link rel="stylesheet" href="montreal.css?v=4bdb1991">
 </head>
 <body>
@@ -71,7 +81,7 @@
     <a class="card" href="../compliance/?data=/montreal/data/montreal-construction-series.json"><b>Dashboard: construction and handover</b><span>The contractor and two trades, an export before each monthly payment, to handover.</span></a>
   </div>
 
-  <h2>The short answer</h2>
+  <h2 class="hi hi-info">The short answer</h2>
   <ul>
     <li><b>No published City BIM standard.</b> We found no City BIM requirements document, BEP template or BIM contract clause on montreal.ca, on the City's public works tender site, or in the general administrative clauses for construction (CCAG, April 2026 edition with its September 2026 amendments). The words BIM, maquette, modélisation, Revit and IFC do not appear in the CCAG. As-built records are still red-marked PDF plans.<sup><a href="#s4">4</a></sup></li>
     <li><b>But the City is not at zero.</b> It is one of the public owners in the Quebec government BIM roadmap. By 31 March 2025 it reported 19 building projects under way with a BIM and integrated design approach, two pilot buildings over 5 M$ run with BIM requirements (a BIM execution plan, PGB in French) and dedicated support, four road, structure and civil projects, and a BIM business plan being finalised. Its target for 2026 is five building projects over 10 M$ started or carried out with the City's own BIM requirements.<sup><a href="#s1">1</a></sup></li>
@@ -82,7 +92,7 @@
   </ul>
   <p class="note">These are structural gaps, not anyone's fault. Much of what is above was published by the City itself, which is what makes it possible to help.</p>
 
-  <h2>What exists today</h2>
+  <h2 class="hi hi-building">What exists today</h2>
   <div class="tbl"><table>
     <thead><tr><th>Item</th><th>Status</th></tr></thead>
     <tbody>
@@ -96,7 +106,7 @@
     </tbody>
   </table></div>
 
-  <h2>How the City buys design and construction</h2>
+  <h2 class="hi hi-payment">How the City buys design and construction</h2>
   <h3>The law changed on 1 April 2026</h3>
   <ul>
     <li>The <span lang="fr">Loi sur les contrats des organismes municipaux</span> (LCOM, CQLR c. C-65.01) replaced the contract rules spread over the Cities and Towns Act and the Montréal charter. The City's CCAG now cites it.<sup><a href="#s6">6</a></sup><sup><a href="#s4">4</a></sup></li>
@@ -116,7 +126,7 @@
   </ul>
   <p>The good news: every lever a BIM framework needs already exists in the City's own rules. Payment can wait for a deliverable (5.1.5, 5.1.6). A small share of a payment can be held while a living document is out of date (5.1.14.1). Evaluation grids can carry project criteria. Notices are documented. The <a href="requirements/">draft requirements</a> hook into exactly these.</p>
 
-  <h2>Seven gaps to close</h2>
+  <h2 class="hi hi-issue">Seven gaps to close</h2>
   <ol>
     <li>No published requirement, so every firm models its own way. Two pilots cannot grow to five buildings a year without a standard package.</li>
     <li>The construction contract and the professional services agreements say nothing about models: no status, no precedence, no delivery date, no licence, no link to payment. So nothing stops a model from contradicting the signed sheets (no fire rating in the model, a 2-hour rating on the sheet), a firm from handing over CAD for another firm to model, or a firm from narrowing its modelling scope after award. The <a href="requirements/">draft</a> makes each of these a contract obligation (clauses B-12 to B-14) and tightens the requirements every year.</li>
@@ -127,7 +137,7 @@
     <li>Interfaces with networks owned by others (underground conduits, water, transit, the electricity utility) have no shared model process.</li>
   </ol>
 
-  <h2>If OpenBEP ran a City project</h2>
+  <h2 class="hi hi-plan">If OpenBEP ran a City project</h2>
   <p>We wrote the plan a City project manager would write in the <a href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json">BEP Builder</a>, for an invented borough aquatic centre: design-bid-build, City professional services agreements for the designers, the CCAG for the contractor with BIM special clauses. Four design firms, a construction economist, a commissioning agent and the City's own BIM, asset and security people. 21 BIM uses, 45 element types, 11 model rules, dates from January 2027 to handover in April 2030, Quebec construction holidays, the City's coordinate system and its future maintenance system. The plan opens with no blocking issue.</p>
   <p>Then we invented the Revit models and exported them the way a firm would with the OpenBepSync add-in: one file per firm per export, every element with the values the plan asks for. A script checks each export against the plan's own requirement file, element by element, and fills the existing compliance dashboards. Nothing is hand-written in the results; every percentage is counted from the invented values.</p>
 
@@ -153,7 +163,7 @@
     <a class="card" href="../compliance/model/?file=/montreal/data/montreal-construction-elements.json"><b>Handover, element by element</b><span>The 307 values still missing, and where.</span></a>
   </div>
 
-  <h2>From Revit to the dashboard</h2>
+  <h2 class="hi hi-dashboard">From Revit to the dashboard</h2>
   <ol class="steps">
     <li>The City writes the plan in the BEP Builder and exports its requirement file: which value each element type must carry at each milestone, and the model rules.</li>
     <li>Each firm exports its model with the OpenBepSync add-in, by hand, on save, on sync, or every Friday. The add-in writes one snapshot file per model: every element and the values the plan names. It decides nothing.</li>
@@ -161,14 +171,14 @@
   </ol>
   <p>The formats and the add-in work are written down so they can be built and tested: <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/SNAPSHOT.md">snapshot format and counting rules</a>, <a href="https://github.com/SamuelAB/openbep/blob/main/revit-addin/docs/continuous-check.md">add-in specification</a>, and the <a href="https://github.com/SamuelAB/openbep/tree/main/montreal/tools">simulation</a> that produced everything above.</p>
 
-  <h2>What this taught us about OpenBEP</h2>
+  <h2 class="hi hi-bulb">What this taught us about OpenBEP</h2>
   <ul>
     <li>The Builder's own model table check did not read columns named with the plan's own shared parameter names (OB_...) for 284 of 368 named requirements. Fixed with this case study.</li>
     <li>Several element types share a Revit category (pumps, boilers and fans are all Mechanical Equipment). The plan cannot tell them apart yet, so the simulation models only air handling units in that category, and civil pipes are checked as building pipes. The Builder already flags this; it needs a rule per element type.</li>
     <li>Payment-linked checkpoints during construction are not fields in the Builder yet. Here they come from a small header file next to the plan.</li>
   </ul>
 
-  <h2>Sources</h2>
+  <h2 class="hi hi-book">Sources</h2>
   <ol class="sources">
     <li id="s1">Gouvernement du Québec, <span lang="fr">Feuille de route gouvernementale pour la mise en œuvre de la modélisation des données du bâtiment, actualisée au 31 mars 2025</span>, section on the Ville de Montréal, p. 23. <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2025.pdf">sqi.gouv.qc.ca</a></li>
     <li id="s2">CDP Génie 2024, <span lang="fr">« Avancées BIM à la Ville de Montréal »</span>, 15 November 2024, recorded talk. <a href="https://www.youtube.com/watch?v=p-DBAypFqEs">youtube.com</a></li>

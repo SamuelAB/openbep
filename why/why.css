@@ -222,3 +222,41 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
 @keyframes ww-m2{0%,59%{stroke-dashoffset:1;opacity:1}68%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes ww-w3{0%,66%{opacity:.28}74%,88%{opacity:1}98%,100%{opacity:.28}}
 /* end of /why/ illustrations */
+
+/* ==== Shared icons ====
+   One icon set for the whole site: assets/icons.svg (see assets/README.md).
+   .hi puts a small icon before a heading from CSS, so the heading's text (its translation
+   key) stays untouched: <h2 class="hi hi-plan" data-i18n>...</h2>
+   .oi sizes an inline <svg><use href="/assets/icons.svg#i-..."/></svg> to the text. */
+.hi::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;background:var(--accent);opacity:.85;
+  -webkit-mask:var(--hi) center/contain no-repeat;mask:var(--hi) center/contain no-repeat}
+.oi{width:1em;height:1em;flex:none;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hi-book{--hi:url(../assets/icons/book.svg)}
+.hi-building{--hi:url(../assets/icons/building.svg)}
+.hi-bulb{--hi:url(../assets/icons/bulb.svg)}
+.hi-check{--hi:url(../assets/icons/check.svg)}
+.hi-dashboard{--hi:url(../assets/icons/dashboard.svg)}
+.hi-export{--hi:url(../assets/icons/export.svg)}
+.hi-firm{--hi:url(../assets/icons/firm.svg)}
+.hi-globe{--hi:url(../assets/icons/globe.svg)}
+.hi-info{--hi:url(../assets/icons/info.svg)}
+.hi-infra{--hi:url(../assets/icons/infra.svg)}
+.hi-issue{--hi:url(../assets/icons/issue.svg)}
+.hi-label{--hi:url(../assets/icons/label.svg)}
+.hi-layers{--hi:url(../assets/icons/layers.svg)}
+.hi-lock{--hi:url(../assets/icons/lock.svg)}
+.hi-lod{--hi:url(../assets/icons/lod.svg)}
+.hi-milestone{--hi:url(../assets/icons/milestone.svg)}
+.hi-model{--hi:url(../assets/icons/model.svg)}
+.hi-owner{--hi:url(../assets/icons/owner.svg)}
+.hi-params{--hi:url(../assets/icons/params.svg)}
+.hi-payment{--hi:url(../assets/icons/payment.svg)}
+.hi-plan{--hi:url(../assets/icons/plan.svg)}
+.hi-quote{--hi:url(../assets/icons/quote.svg)}
+.hi-steps{--hi:url(../assets/icons/steps.svg)}
+.hi-terrain{--hi:url(../assets/icons/terrain.svg)}
+.hi-training{--hi:url(../assets/icons/training.svg)}
+.hi-uses{--hi:url(../assets/icons/uses.svg)}
+@media print{.hi::before{display:none}}
+@media (forced-colors:active){.hi::before{background:CanvasText}}
+/* ==== end Shared icons ==== */

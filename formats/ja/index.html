@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n>ファイル形式では曖昧なBIMは直らない</title>
 <meta name="description" data-i18n-attr content="すべてのプロジェクトでIFCやCOBieを義務づけてもBIMが直らない理由、オープンBIMが正しい点、発注者がまず求めるべきこと。すべての出典へのリンクつき。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="ファイル形式では曖昧なBIMは直らない">
+<meta property="og:description" data-i18n-attr content="すべてのプロジェクトでIFCやCOBieを義務づけてもBIMが直らない理由、オープンBIMが正しい点、発注者がまず求めるべきこと。すべての出典へのリンクつき。">
+<meta property="og:url" content="https://openbep.com/formats/ja/">
+<meta property="og:image" content="https://openbep.com/assets/og/formats-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://openbep.com/formats/">
 <link rel="alternate" hreflang="fr" href="https://openbep.com/formats/fr/">
 <link rel="alternate" hreflang="ja" href="https://openbep.com/formats/ja/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../why/why.css?v=119348ea">
+<link rel="stylesheet" href="../../why/why.css?v=f1d64a77">
 <style>
   .claim{font-weight:600;margin:28px 0 4px}
   ol.steps li{margin:8px 0}
@@ -280,7 +290,7 @@
   </figure>
 
   <div class="box key">
-    <h2 data-i18n>要点</h2>
+    <h2 class="hi hi-bulb" data-i18n>要点</h2>
     <ul>
       <li data-i18n><strong>書き出したファイルは、モデルのPDFです。</strong>読むことはできますが、その中で作業を続けることは誰にもできません。次のチームにはやはりネイティブファイルが必要で、書き出したファイルは最初の改修で古くなります。</li>
       <li data-i18n><strong>形式が決めるのはファイルの書き方で、中身ではありません。</strong>中身を決めるのは発注者の要件だけです。BIMの活用目的、要素、パラメータ、確認方法です。</li>
@@ -294,7 +304,7 @@
   <p class="note" data-i18n>これは優先順位と順序についての意見の違いであり、誰かの誠意を疑うものではありません。日本語以外の資料からの引用は、当方による翻訳です。</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>オープンBIMが正しい点</h2>
+  <h2 class="hi hi-check" data-i18n>オープンBIMが正しい点</h2>
   <div class="box fix">
     <ul>
 <!--not:fr-->
@@ -338,7 +348,7 @@
     </svg>
   </figure>
 
-  <h2 data-i18n>書き出したファイルは、モデルのPDF</h2>
+  <h2 class="hi hi-export" data-i18n>書き出したファイルは、モデルのPDF</h2>
 <!--not:fr-->
   <p data-i18n>カナダのロードマップ報告書は、特定のプラットフォームに依存しないことが<q>さまざまなBIMソフトウェア間の相互運用性を促し、ベンダーロックインを防ぐ</q>としています。<sup><a href="#s40">40</a></sup>形式が保証するのは、別のプログラムでファイルを開けることです。そのファイルを作業できるモデルにするわけではありません。</p>
 <!--/not:fr-->
@@ -363,7 +373,7 @@
   <p data-i18n>IFCの書き出しに元のモデルのデータがすべて含まれることはありません。書き出すソフトウェアは、そのモデルビュー定義が対象とするサブセットだけを書きます。<sup><a href="#s10">10</a></sup>これは通常、弱点として語られます。私たちは逆に考えます。発注者は、設計者が使った作業用のパラメータや補助オブジェクトをすべて欲しいわけではありません。欲しいのは活用目的に必要なデータだけです。これが私たちの<a href="../../lod/?lang=ja">詳細度(LOD)仕様</a>の考え方で、竣工段階のレベルは施工モデルより多くではなく、少なく残します。問題は書き出しが絞り込むことではなく、発注者の要件がなければ、何を残すかを誰も決めないことです。</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>IFCの問題</h2>
+  <h2 class="hi hi-issue" data-i18n>IFCの問題</h2>
   <p data-i18n>すべてのプロジェクトでIFCを義務づけることは、現在のままの標準の重さを、すべての会社に背負わせることです。IFCを管理するbuildingSMARTも、IFCを扱う研究者も、その重さについて率直に語っています。</p>
 
   <p class="claim" data-i18n>大きすぎて全部は実装できず、方言に分かれる。</p>
@@ -420,7 +430,7 @@
   <p data-i18n>これは日々の実務からの私たち自身の見方です。IFCの文書は、経験豊富なBIMマネージャーにとっても、業界で最も使いにくい技術文書の一つです。一つの要素の一つのプロパティをどう書くかを調べるだけで、エンティティ、プロパティセット、MVD、バージョンの層をたどる必要があります。buildingSMART自身も、MVDを用語の中で<q>最も紛らわしい略語の一つ</q>と呼んでいます。<sup><a href="#s10">10</a></sup>専門家でも読むのに苦労する標準は、規模を問わずすべての会社に課す要件の基盤としては不向きです。</p>
 
 
-  <h2 data-i18n>COBieの問題</h2>
+  <h2 class="hi hi-params" data-i18n>COBieの問題</h2>
   <p data-i18n>COBieは表計算ソフト形式の引き渡し用フォーマットで、IFCのサブセットとして作られています。英国政府の2011年の建設戦略は、中央政府が資金を出すプロジェクトでこれを義務づけました。<sup><a href="#s3">3</a></sup><sup><a href="#s7">7</a></sup>国の規模での形式の義務づけであり、その結果は記録に残っています。米国では、COBieは国家BIM標準の一部で、2012年(バージョン2.26)に初めて盛り込まれました。全米建築科学研究所(NIBS)が2013年から管理し、2023年にバージョン3.0を公開しました。<sup><a href="#s34">34</a></sup>引き渡し後にそのデータがどう使われているかについて、以下の英国の記録に匹敵する米国の調査は見つかりませんでした。</p>
   <ul class="evidence">
     <li data-i18n><strong>中身ではなく形式を求めた発注者。</strong>バーミンガム・シティ大学のBIMプロセスマネージャー:<q>発注者が具体的な要件を示さずに「COBieをくれ」とだけ言うと、コンサルタントは頭を抱えることになる。建物を管理するのに、そこまでの情報はまったく必要ないからだ。不必要に誰かが費用を払うことになる大仕事だ。</q><sup><a href="#s3">3</a></sup></li>
@@ -468,7 +478,7 @@
   </ul>
   <p data-i18n>今COBieを求める発注者は、消えていく形式に費用を払っています。代わりに、運営部門が実際に使うデータの短い一覧を、そのシステムが取り込める形式で求めてください。</p>
 
-  <h2 data-i18n>ISO 19650は新発見ではない</h2>
+  <h2 class="hi hi-globe" data-i18n>ISO 19650は新発見ではない</h2>
   <p data-i18n>ISO 19650は、国際規格であることで唯一の正解になったかのように紹介されることがよくあります。役に立つ規格ですが、その中心となる考えのほとんどは、何年も前に無料で公開されていました。</p>
   <ul>
     <li data-i18n>2010年、ペンシルベニア州立大学のComputer Integrated Construction研究グループは、<em>BIM Project Execution Planning Guide</em>をクリエイティブ・コモンズのライセンスで公開しました。その手順は<q>四つの主要なステップ:1) BIMの目標と活用目的を決める、2) プロジェクトのBIM実行プロセスを設計する、3) 情報交換を作成する、4) BIM導入を支える基盤を定める</q>からなります。<sup><a href="#s13">13</a></sup></li>
@@ -477,12 +487,12 @@
     <li data-i18n>ですからISO 19650は、契約のための良い共通語彙です。しかし、発注者にどの活用目的が必要かを教えてはくれません。また、その本文はライセンス販売で、ペンシルベニア州立大学の手引きは無料です。</li>
   </ul>
 
-  <h2 data-i18n>無料のツールがボトルネックなのではない</h2>
+  <h2 class="hi hi-uses" data-i18n>無料のツールがボトルネックなのではない</h2>
 <!--not:fr-->
   <p data-i18n>オープンソースのツールは歓迎すべきものです。しかし私たちの経験では、プロジェクトが役に立つBIMを得られない理由が、ライセンスの価格であることはまれです。妨げになっているのは、必要なものを言えない発注者、それを納品する訓練を受けたことのないチーム、そして結果を誰も確認しないことです。ウェールズの研究の参加者が求めていたのは、実用的なテンプレート、具体的な事例、検証ツールでした。<sup><a href="#s9">9</a></sup>訓練を受けていない人が無料のツールを使えば、無料の曖昧なモデルができあがります。</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>注目したいほかの形式</h2>
+  <h2 class="hi hi-layers" data-i18n>注目したいほかの形式</h2>
   <p data-i18n>業界が非常に大きなモデルに耐えるオープンな交換を求めるなら、最初からそのために設計された形式を見る価値があります。どれもISO規格ではなく、それぞれ一社か小さなコミュニティが支えています。いずれもIFCより新しく、以下の主張は各形式自身の文書からのもので、私たちはベンチマークしていません。</p>
 
   <p class="claim" data-i18n>Fragments(That Open Company)</p>
@@ -506,7 +516,7 @@
   </ul>
   <p data-i18n>私たちは、IFCの代わりにこれらのどれかを要求するよう発注者に求めているのではありません。IFCと同じく、これらは書き出しであって原本ではないので、ネイティブファイルは依然として重要です。私たちが言いたいのはもっと限られた点です。「IFCを納品する」とだけ書いた要件は入れ物を決めるだけですが、「このデータを、このIDSで確認できる形で納品する」と書いた要件は大事な中身を決め、より良い入れ物の余地も残します。</p>
 
-  <h2 data-i18n>実務者の声</h2>
+  <h2 class="hi hi-quote" data-i18n>実務者の声</h2>
   <p data-i18n>LinkedInの公開投稿とその返信を読みました。buildingSMART International自身の投稿の下の返信も含みます。引用は英語からの当方の翻訳です。役職が表示されていない人は、名前だけを記しています。IFCを擁護する人の声も引用しています。</p>
   <ul class="evidence">
     <li data-i18n>Marko Lazic:<q>20年分の標準があるのに、「とりあえずIFCを送って」が今も午後を台無しにする一言だ。</q>さらに:<q>どの実際のプロジェクトにも、半分壊れた書き出しファイルのフォルダと、形式が落としたものを直すのが仕事のすべてという人が一人いる。</q><sup><a href="#s18">18</a></sup></li>
@@ -525,7 +535,7 @@
   <h3 data-i18n>どれだけの損失だったのか</h3>
   <p data-i18n>名前の分かるプロジェクトで、COBieやIFCの成果物のために失われた時間や金額の実測値を探しました。上のLinkedInのスレッドも含めて、公開されたものは見つかりませんでした。最も近いのは、一人の実務者が一つのIFCファイルのエラーを数えたものです。資料はその無駄を言葉で説明していますが、数字はありません。実測された事例をご存じなら、出典とともに追加しますのでお知らせください。</p>
 
-  <h2 data-i18n>発注者がまず求めるべきこと</h2>
+  <h2 class="hi hi-owner" data-i18n>発注者がまず求めるべきこと</h2>
   <ol class="steps">
     <li data-i18n><strong>活用目的。</strong>必要なBIMの活用目的を段階ごとに挙げてください。調整、数量、確認申請、維持管理など。活用目的がなければ、要件もありません。</li>
     <li data-i18n><strong>中身。</strong>活用目的ごとに、要素、各段階の詳細度、各要素が持つべきパラメータを挙げてください。名前はすべてのプロジェクトで同じにします。</li>
@@ -568,14 +578,14 @@
     <a class="cta" href="../../app/bep-builder.html?lang=ja" data-i18n>BEPを作成する</a>
   </div>
 
-  <h2 data-i18n>このページが言っていないこと</h2>
+  <h2 class="hi hi-info" data-i18n>このページが言っていないこと</h2>
   <ul>
     <li data-i18n>書き出しが役に立たないとは言っていません。設計ソフトを持たない人がモデルを使う必要があるとき、書き出しは正しい道具です。</li>
     <li data-i18n>オープン標準が悪い考えだとは言っていません。IDSとBCFは要求する価値があり、ISO 19650は役に立つ語彙です。</li>
     <li data-i18n>誰の動機も疑っていません。このページの根拠の多くは、buildingSMARTとオープンBIMを推進する人たち自身によるものです。</li>
   </ul>
 
-  <h2 id="sources" data-i18n>出典</h2>
+  <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
   <p class="note" data-i18n>以下のリンクはすべて2026年10月20日または21日に開いて確認しました。ページ番号はPDFのページです。日本語の資料は原文のまま、英語、フランス語、オランダ語の資料からの引用は当方による翻訳です。</p>
   <ol class="sources">
     <li id="s1">É. Poirier, C. Arnould, <a href="https://www.sqi.gouv.qc.ca/fileadmin/fdr_bim_gouv/les_principes_du_bim_ouvert_et_de_son_application_dans_les_projets_publics.pdf"><cite>Les principes du BIM ouvert et de son application dans les projets publics</cite></a>, Feuille de route gouvernementale pour la modélisation des données des infrastructures, <span data-i18n>2025年5月14日承認版</span>, p. 1, 2, 8, 11, 12, 13, 17, 19, 20, 23, 24, 25.</li>
