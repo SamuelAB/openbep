@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TABLE = os.path.join(HERE, 'canbim_strings.csv')  # the one dictionary, shared with the app
 # English masters (relative to the repository root) and the where label of their rows
-PAGES = {'why/index.html': 'Why OpenBEP', 'formats/index.html': 'Formats page', 'names/index.html': 'Names page'}
+PAGES = {'why/index.html': 'Why OpenBEP', 'formats/index.html': 'Formats page', 'names/index.html': 'Names page', 'training/index.html': 'Training page'}
 # Pages whose language copies another script writes (it adds the French for the lists' data): names/build_names.py
 BUILT_ELSEWHERE = {'names/index.html'}
 
@@ -82,9 +82,8 @@ SKIP_DIRS = {'.git', 'node_modules', 'tools', 'test', 'build', 'assets', 'transl
 def site_pages():
     """Every site page and the languages it exists in, from the files (same rule as
     translations/tools/lang_links.js and assets/langlinks.js). 'f': one folder per language,
-    'q': one page that reads ?lang=. Pages listed in PAGES count as having every language column."""
+    'q': one page that reads ?lang=."""
     pages = {}
-    built = {os.path.dirname(p) + '/' for p in PAGES}
     for dirpath, dirs, files in os.walk(ROOT):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith('.'))
         rel = os.path.relpath(dirpath, ROOT).replace(os.sep, '/')
@@ -94,8 +93,6 @@ def site_pages():
         text = open(os.path.join(dirpath, 'index.html'), encoding='utf-8').read()
         if 'translations/i18n.js' in text:
             pages[rel] = ('q', LANGS)
-        elif rel in built:
-            pages[rel] = ('f', LANGS)
         else:
             pages[rel] = ('f', tuple(l for l in LANGS if l == 'en' or os.path.exists(os.path.join(dirpath, l, 'index.html'))))
     for f in os.listdir(os.path.join(ROOT, 'app')):
@@ -207,8 +204,12 @@ def translate(page, lang, table, missing, master_path=None):
     # The language page sits one folder deeper than the master.
     out = URL.sub(lambda m: '%s="%s"' % (m.group('name'), relative(m.group('val'), 1)), out)
     # Links to other site pages open them in this language (or in English where none exists).
-    dest = os.path.dirname(master_path or 'why/index.html') + '/%s/index.html' % lang
-    out = lang_links(out, dest, lang)
+    folder = os.path.dirname(master_path or 'why/index.html')
+    pages = site_pages()
+    if folder + '/' in pages:  # the page being written exists in this language, even on its first build
+        kind, have = pages[folder + '/']
+        pages[folder + '/'] = (kind, tuple(sorted(set(have) | {lang}, key=LANGS.index)))
+    out = lang_links(out, folder + '/%s/index.html' % lang, lang, pages)
     return out
 
 

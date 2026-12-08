@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n>発注者向け研修</title>
+<meta name="description" data-i18n-attr content="BIM要件を書く前に発注者が知っておくべきこと：OpenBEPの発注者準備度テストに備える20の短い節。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="発注者向け研修">
+<meta property="og:description" data-i18n-attr content="BIM要件を書く前に発注者が知っておくべきこと：OpenBEPの発注者準備度テストに備える20の短い節。">
+<meta property="og:url" content="https://openbep.com/training/ja/">
+<meta property="og:image" content="https://openbep.com/assets/og/training-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://openbep.com/training/">
+<link rel="alternate" hreflang="fr" href="https://openbep.com/training/fr/">
+<link rel="alternate" hreflang="ja" href="https://openbep.com/training/ja/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash)})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css?v=f1d64a77">
+<style id="trn-ill-css">
+/* Animated illustrations (owner training). Everything is scoped under .trn-ill. */
+.trn-ill{margin:20px 0 24px;padding:0;max-width:40rem;--trn-on:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .trn-ill{--trn-on:#0B1020}}
+:root[data-theme="dark"] .trn-ill{--trn-on:#0B1020}
+.trn-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.trn-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.trn-ill .hatch{stroke:var(--muted);stroke-width:.8;opacity:.55}
+.trn-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.trn-ill .thin{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.trn-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.trn-ill .big{fill:var(--ink);font:700 15px var(--f-display);letter-spacing:.02em}
+.trn-ill .wr{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:0;opacity:.8}
+.trn-ill .sep{stroke:var(--line);stroke-width:1}
+.trn-ill .bar{fill:var(--accent);transform-box:fill-box;transform-origin:center}
+.trn-ill .arr{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trn-ill .ta-shaft{stroke-dasharray:1 2;stroke-dashoffset:0}
+.trn-ill .ta-cover{opacity:0}
+.trn-ill .ta-cover .pane{fill:var(--surface)}
+.trn-ill .box{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.trn-ill .crit{stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;opacity:.7}
+.trn-ill .yes rect{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+.trn-ill .yes path{fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trn-ill .no rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.trn-ill .no path{fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round}
+.trn-ill .yes,.trn-ill .no,.trn-ill .ta-score,.trn-ill .tb-ok{transform-box:fill-box;transform-origin:center}
+.trn-ill .ta-score rect{fill:var(--accent)}
+.trn-ill .ta-score text{fill:var(--trn-on);font:600 11px var(--f-body);letter-spacing:.04em}
+.trn-ill .bub circle{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.trn-ill .gl{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.trn-ill .lit circle,.trn-ill .chip circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.trn-ill .lit .gl,.trn-ill .chip .gl{stroke:var(--accent);stroke-width:1.4}
+.trn-ill .slot{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:0}
+.trn-ill .tb-rest{opacity:.45}
+.trn-ill .tb-ok circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+.trn-ill .tb-ok path{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion: no-preference){
+  .trn-ill .ta-stage{animation:ta-stage 13s ease-in-out infinite}
+  .trn-ill .ta-w0{animation:ta-w0 13s ease-in-out infinite}
+  .trn-ill .ta-w1{animation:ta-w1 13s ease-in-out infinite}
+  .trn-ill .ta-w2{animation:ta-w2 13s ease-in-out infinite}
+  .trn-ill .ta-w3{animation:ta-w3 13s ease-in-out infinite}
+  .trn-ill .ta-mic{animation:ta-mic 13s ease-in-out infinite}
+  .trn-ill .ta-b0{animation:ta-b0 13s ease-in-out infinite}
+  .trn-ill .ta-b1{animation:ta-b1 13s ease-in-out infinite}
+  .trn-ill .ta-b2{animation:ta-b2 13s ease-in-out infinite}
+  .trn-ill .ta-b3{animation:ta-b3 13s ease-in-out infinite}
+  .trn-ill .ta-b4{animation:ta-b4 13s ease-in-out infinite}
+  .trn-ill .ta-b5{animation:ta-b5 13s ease-in-out infinite}
+  .trn-ill .ta-b6{animation:ta-b6 13s ease-in-out infinite}
+  .trn-ill .ta-b7{animation:ta-b7 13s ease-in-out infinite}
+  .trn-ill .ta-b8{animation:ta-b8 13s ease-in-out infinite}
+  .trn-ill .ta-shaft{animation:ta-shaft 13s ease-in-out infinite}
+  .trn-ill .ta-head{animation:ta-head 13s ease-in-out infinite}
+  .trn-ill .ta-cover{animation:ta-cover 13s ease-in-out infinite}
+  .trn-ill .ta-rows{animation:ta-rows 13s ease-in-out infinite}
+  .trn-ill .ta-k0{animation:ta-k0 13s ease-in-out infinite}
+  .trn-ill .ta-k1{animation:ta-k1 13s ease-in-out infinite}
+  .trn-ill .ta-k2{animation:ta-k2 13s ease-in-out infinite}
+  .trn-ill .ta-k3{animation:ta-k3 13s ease-in-out infinite}
+  .trn-ill .ta-score{animation:ta-score 13s ease-in-out infinite}
+  .trn-ill .tb-stage{animation:tb-stage 13s ease-in-out infinite}
+  .trn-ill .tb-l0{animation:tb-l0 13s ease-in-out infinite}
+  .trn-ill .tb-c0{animation:tb-c0 13s ease-in-out infinite}
+  .trn-ill .tb-s0{animation:tb-s0 13s ease-in-out infinite}
+  .trn-ill .tb-r0 .a{animation:tb-r0a 13s ease-in-out infinite}
+  .trn-ill .tb-r0 .b{animation:tb-r0b 13s ease-in-out infinite}
+  .trn-ill .tb-l1{animation:tb-l1 13s ease-in-out infinite}
+  .trn-ill .tb-c1{animation:tb-c1 13s ease-in-out infinite}
+  .trn-ill .tb-s1{animation:tb-s1 13s ease-in-out infinite}
+  .trn-ill .tb-r1 .a{animation:tb-r1a 13s ease-in-out infinite}
+  .trn-ill .tb-r1 .b{animation:tb-r1b 13s ease-in-out infinite}
+  .trn-ill .tb-l2{animation:tb-l2 13s ease-in-out infinite}
+  .trn-ill .tb-c2{animation:tb-c2 13s ease-in-out infinite}
+  .trn-ill .tb-s2{animation:tb-s2 13s ease-in-out infinite}
+  .trn-ill .tb-r2 .a{animation:tb-r2a 13s ease-in-out infinite}
+  .trn-ill .tb-r2 .b{animation:tb-r2b 13s ease-in-out infinite}
+  .trn-ill .tb-rest{animation:tb-rest 13s ease-in-out infinite}
+  .trn-ill .tb-ok{animation:tb-ok 13s ease-in-out infinite}
+  @keyframes ta-stage{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+  @keyframes ta-w0{0%,5%{stroke-dashoffset:1.03;opacity:0}5.5%{stroke-dashoffset:1.03;opacity:1}11%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-w1{0%,11%{stroke-dashoffset:1.03;opacity:0}11.5%{stroke-dashoffset:1.03;opacity:1}17%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-w2{0%,17%{stroke-dashoffset:1.03;opacity:0}17.5%{stroke-dashoffset:1.03;opacity:1}23%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-w3{0%,23%{stroke-dashoffset:1.03;opacity:0}23.5%{stroke-dashoffset:1.03;opacity:1}28%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-mic{0%,29%{opacity:0;}33%,100%{opacity:1;}}
+  @keyframes ta-b0{0%,31.0%{opacity:0;transform:scaleY(.15)}34.0%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b1{0%,32.2%{opacity:0;transform:scaleY(.15)}35.2%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b2{0%,33.4%{opacity:0;transform:scaleY(.15)}36.4%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b3{0%,34.6%{opacity:0;transform:scaleY(.15)}37.6%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b4{0%,35.8%{opacity:0;transform:scaleY(.15)}38.8%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b5{0%,37.0%{opacity:0;transform:scaleY(.15)}40.0%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b6{0%,38.2%{opacity:0;transform:scaleY(.15)}41.2%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b7{0%,39.4%{opacity:0;transform:scaleY(.15)}42.4%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b8{0%,40.6%{opacity:0;transform:scaleY(.15)}43.6%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-shaft{0%,46%{stroke-dashoffset:1.03;opacity:0}46.5%{stroke-dashoffset:1.03;opacity:1}53%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-head{0%,51%{opacity:0;}54%,100%{opacity:1;}}
+  @keyframes ta-cover{0%,54%{opacity:1}61%,100%{opacity:0}}
+  @keyframes ta-rows{0%,55%{opacity:0;}62%,100%{opacity:1;}}
+  @keyframes ta-k0{0%,64%{opacity:0;transform:scale(.6)}68%,100%{opacity:1;transform:scale(1)}}
+  @keyframes ta-k1{0%,70%{opacity:0;transform:scale(.6)}74%,100%{opacity:1;transform:scale(1)}}
+  @keyframes ta-k2{0%,76%{opacity:0;transform:scale(.6)}80%,100%{opacity:1;transform:scale(1)}}
+  @keyframes ta-k3{0%,82%{opacity:0;transform:scale(.6)}86%,100%{opacity:1;transform:scale(1)}}
+  @keyframes ta-score{0%,86%{opacity:0;transform:scale(.8)}90%,100%{opacity:1;transform:scale(1)}}
+  @keyframes tb-stage{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+  @keyframes tb-l0{0%,7%{opacity:0;}12%,100%{opacity:1;}}
+  @keyframes tb-c0{0%,12%{opacity:0;transform:translate(-230px,-28px)}14%{opacity:1;transform:translate(-230px,-28px)}26%,100%{opacity:1;transform:translate(0,0)}}
+  @keyframes tb-s0{0%,24%{opacity:1}27%,100%{opacity:0}}
+  @keyframes tb-r0a{0%,25%{stroke-dashoffset:1.03;opacity:0}25.5%{stroke-dashoffset:1.03;opacity:1}29%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-r0b{0%,27%{stroke-dashoffset:1.03;opacity:0}27.5%{stroke-dashoffset:1.03;opacity:1}31%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-l1{0%,31%{opacity:0;}36%,100%{opacity:1;}}
+  @keyframes tb-c1{0%,36%{opacity:0;transform:translate(-146px,-18px)}38%{opacity:1;transform:translate(-146px,-18px)}50%,100%{opacity:1;transform:translate(0,0)}}
+  @keyframes tb-s1{0%,48%{opacity:1}51%,100%{opacity:0}}
+  @keyframes tb-r1a{0%,49%{stroke-dashoffset:1.03;opacity:0}49.5%{stroke-dashoffset:1.03;opacity:1}53%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-r1b{0%,51%{stroke-dashoffset:1.03;opacity:0}51.5%{stroke-dashoffset:1.03;opacity:1}55%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-l2{0%,55%{opacity:0;}60%,100%{opacity:1;}}
+  @keyframes tb-c2{0%,60%{opacity:0;transform:translate(-272px,-8px)}62%{opacity:1;transform:translate(-272px,-8px)}74%,100%{opacity:1;transform:translate(0,0)}}
+  @keyframes tb-s2{0%,72%{opacity:1}75%,100%{opacity:0}}
+  @keyframes tb-r2a{0%,73%{stroke-dashoffset:1.03;opacity:0}73.5%{stroke-dashoffset:1.03;opacity:1}77%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-r2b{0%,75%{stroke-dashoffset:1.03;opacity:0}75.5%{stroke-dashoffset:1.03;opacity:1}79%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-rest{0%,74%{opacity:1}82%,100%{opacity:.45}}
+  @keyframes tb-ok{0%,82%{opacity:0;transform:scale(.7)}87%,100%{opacity:1;transform:scale(1)}}
+}
+</style>
+</head>
+<body>
+<!-- English is the master. fr/ and ja/ are generated from the dictionary, translations/canbim_strings.csv,
+     by translations/build_pages.py: edit this file and the dictionary, never the generated pages. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../ja/">OpenBEP</a>
+    <nav class="top-links" aria-label="OpenBEP pages">
+      <a href="../../app/bep-builder.html?lang=ja" data-i18n>BEP Builder</a>
+      <a href="../../lod/?lang=ja" data-i18n>詳細度仕様</a>
+      <a href="../../names/" data-i18n>命名リスト</a>
+      <a href="./" aria-current="page" data-i18n><strong>発注者向け研修</strong></a>
+      <a href="../../maturity/?lang=ja" data-i18n>発注者のBIM成熟度</a>
+      <a href="../../app/scorecard.html?lang=ja" data-i18n>プロジェクト・スコアカード</a>
+      <ul class="lang">
+        <li><a href=".././" hreflang="en" lang="en">English</a></li>
+        <li><a href=".././fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href=".././ja/" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1 data-i18n>発注者向け研修</h1>
+  <p data-i18n>このページは、発注者のプロジェクトマネージャーと発注者側のBIM担当者が、BEP Builderの準備度テストに備えるためのものです。各節は一つのテーマを扱い、それが何か、発注者にとってなぜ重要か、何を要求するか、よくある間違いを説明します。各節には、その節で準備できるテストの質問を載せています。例はカナダの一般的なものです。言語や地域の慣行で答えが変わる場合はケベック州を例にしています。</p>
+<p data-i18n><em>（BIM担当者のみ）</em>と書かれた質問は、BIM担当者にだけ出題されます。</p>
+  <p data-i18n>準備ができたら、<a href="../../app/bep-builder.html?lang=ja#owner-readiness">発注者の準備度テストを受けてください</a>（BEP Builder、ステップ2<em>発注者</em>、<em>発注者の準備度</em>の節）。回答は自分の言葉で書きます。模範解答は、回答を確定した後にだけ表示されます。</p>
+  <figure class="trn-ill">
+    <svg viewBox="0 0 500 210" aria-hidden="true" focusable="false">
+      <defs><pattern id="trn-ga" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern><pattern id="trn-ha" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern></defs><rect width="500" height="210" fill="url(#trn-ga)"/>
+      <g class="ta-stage">
+        <rect class="solid" x="36" y="30" width="162" height="150" rx="8"/>
+        <path class="wr ta-w0" pathLength="1" d="M54 62H180"/><path class="wr ta-w1" pathLength="1" d="M54 76H172"/><path class="wr ta-w2" pathLength="1" d="M54 90H180"/><path class="wr ta-w3" pathLength="1" d="M54 104H140"/>
+        <line class="sep" x1="48" y1="124" x2="186" y2="124"/>
+        <g class="ta-mic"><rect class="thin" x="60" y="140" width="10" height="17" rx="5"/><path class="thin" d="M55 150a10 10 0 0 0 20 0M65 160v6M60 166h10"/></g>
+        <rect class="bar ta-b0" x="92" y="149.0" width="4" height="6" rx="2"/><rect class="bar ta-b1" x="102" y="145.0" width="4" height="14" rx="2"/><rect class="bar ta-b2" x="112" y="141.0" width="4" height="22" rx="2"/><rect class="bar ta-b3" x="122" y="146.0" width="4" height="12" rx="2"/><rect class="bar ta-b4" x="132" y="139.0" width="4" height="26" rx="2"/><rect class="bar ta-b5" x="142" y="144.0" width="4" height="16" rx="2"/><rect class="bar ta-b6" x="152" y="140.0" width="4" height="24" rx="2"/><rect class="bar ta-b7" x="162" y="147.0" width="4" height="10" rx="2"/><rect class="bar ta-b8" x="172" y="149.0" width="4" height="6" rx="2"/>
+        <path class="arr ta-shaft" pathLength="1" d="M208 105H258"/><path class="arr ta-head" d="M251 99l8 6l-8 6"/>
+        <rect class="solid" x="272" y="30" width="192" height="150" rx="8"/>
+        <g class="ta-rows"><rect class="box" x="296" y="59" width="14" height="14" rx="3"/><line class="crit" x1="322" y1="63" x2="440" y2="63"/><line class="crit" x1="322" y1="70" x2="404" y2="70"/><rect class="box" x="296" y="87" width="14" height="14" rx="3"/><line class="crit" x1="322" y1="91" x2="432" y2="91"/><line class="crit" x1="322" y1="98" x2="416" y2="98"/><rect class="box" x="296" y="115" width="14" height="14" rx="3"/><line class="crit" x1="322" y1="119" x2="440" y2="119"/><line class="crit" x1="322" y1="126" x2="392" y2="126"/><rect class="box" x="296" y="143" width="14" height="14" rx="3"/><line class="crit" x1="322" y1="147" x2="428" y2="147"/><line class="crit" x1="322" y1="154" x2="410" y2="154"/></g>
+        <g class="yes ta-k0"><rect x="296" y="59" width="14" height="14" rx="3"/><path d="M299.5 66.3l2.6 2.8l4.6-5.8"/></g><g class="yes ta-k1"><rect x="296" y="87" width="14" height="14" rx="3"/><path d="M299.5 94.3l2.6 2.8l4.6-5.8"/></g><g class="no ta-k2"><rect x="296" y="115" width="14" height="14" rx="3"/><path d="M300 122h6"/></g><g class="yes ta-k3"><rect x="296" y="143" width="14" height="14" rx="3"/><path d="M299.5 150.3l2.6 2.8l4.6-5.8"/></g>
+        <g class="ta-cover"><rect class="pane" x="280" y="38" width="176" height="134" rx="4"/><rect x="280" y="38" width="176" height="134" rx="4" fill="url(#trn-ha)"/>
+          <rect class="solid" x="353" y="100" width="30" height="24" rx="4"/><path class="ln" d="M359 100v-7a9 9 0 0 1 18 0v7M368 109v6"/></g>
+        <g class="ta-score"><rect x="418" y="20" width="56" height="21" rx="10.5"/><text x="446" y="34.5" text-anchor="middle">3 / 4</text></g>
+      </g>
+    </svg>
+  </figure>
+  <div class="box key">
+    <h2 class="hi hi-book" data-i18n>目次</h2>
+    <ol><li data-i18n><a href="#t1">BIMの目的とBIM活用</a></li><li data-i18n><a href="#t2">EIRとBIM実行計画書</a></li><li data-i18n><a href="#t3">詳細度と属性情報</a></li><li data-i18n><a href="#t4">マイルストーンごとの成果物</a></li><li data-i18n><a href="#t5">モデルの受け入れと確認</a></li><li data-i18n><a href="#t6">ファイル形式：ネイティブ、IFC、COBie、IDS、BCF</a></li><li data-i18n><a href="#t7">共通データ環境と承認</a></li><li data-i18n><a href="#t8">役割：BIMマネージャーとBIMコーディネーター</a></li><li data-i18n><a href="#t9">チームの稼働力と主要メンバー</a></li><li data-i18n><a href="#t10">既存状況</a></li><li data-i18n><a href="#t11">竣工データと引渡しデータ</a></li><li data-i18n><a href="#t12">契約図書の優先順位</a></li><li data-i18n><a href="#t13">受け入れたマイルストーンに連動した支払い</a></li><li data-i18n><a href="#t14">変更</a></li><li data-i18n><a href="#t15">調達と著しく低い入札</a></li><li data-i18n><a href="#t16">所有権と知的財産</a></li><li data-i18n><a href="#t17">AIとセキュリティ</a></li><li data-i18n><a href="#t18">発注者の時間と体制</a></li><li data-i18n><a href="#t19">小規模プロジェクト</a></li><li data-i18n><a href="#t20">言語</a></li></ol>
+  </div>
+  <h2 class="hi hi-uses" id="t1" data-i18n>1. BIMの目的とBIM活用</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>設計者が、1,200万ドルの学校プロジェクトに15のBIM活用を提案してきました。発注者はどれを要求するか、どのように決めるべきですか。</li><li data-i18n>発注者は、基本計画の終わりにモデルから数量を算出してコスト見積に使いたいと考えています。このBIM活用が機能するには、要件に何を書く必要がありますか。<em>（BIM担当者のみ）</em></li></ul></details>
+<p data-i18n><strong>それは何か。</strong>BIM活用とは、モデルがプロジェクトのために行う具体的な仕事です。たとえば、施工前の各工種の調整、見積のための数量算出、保守チームへの資産データの提供などです。プロジェクトにおけるBIMの目的は、発注者がそれらの活用から得たい成果の一覧です。</p>
+  <figure class="trn-ill">
+    <svg viewBox="0 0 500 216" aria-hidden="true" focusable="false">
+      <defs><pattern id="trn-gb" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs><rect width="500" height="216" fill="url(#trn-gb)"/>
+      <g class="tb-stage">
+        <g class="tb-rest"><g class="bub" transform="translate(50 60)"><circle r="15"/><path class="gl" d="M0-7l6 3.5v7l-6 3.5l-6-3.5v-7zM-6-3.5l6 3.5l6-3.5M0 0v7"/></g><g class="bub" transform="translate(134 60)"><circle r="15"/><path class="gl" d="M-5-4.5h10M-5 0h10M-5 4.5h6"/></g><g class="bub" transform="translate(176 60)"><circle r="15"/><path class="gl" d="M-7 3h14v-6h-14zM-4-3v3M0-3v4M4-3v3"/></g><g class="bub" transform="translate(50 108)"><circle r="15"/><path class="gl" d="M6 0a6 6 0 1 1-12 0a6 6 0 1 1 12 0M0-3.5v3.5l2.5 1.5"/></g><g class="bub" transform="translate(92 108)"><circle r="15"/><path class="gl" d="M-6.5 6h13M-4 6v-5M0 6v-11M4 6v-7"/></g><g class="bub" transform="translate(134 108)"><circle r="15"/><path class="gl" d="M-6.5-6h6.5l6.5 6.5l-5.5 5.5l-7.5-7.5zM-3.4-3.1v.2"/></g><g class="bub" transform="translate(92 156)"><circle r="15"/><path class="gl" d="M0 7c-4-4.5-5-7-5-9a5 5 0 0 1 10 0c0 2-1 4.5-5 9zM0-3.4v.2"/></g><g class="bub" transform="translate(134 156)"><circle r="15"/><path class="gl" d="M-7 0q7-7.5 14 0q-7 7.5-14 0zM2 0a2 2 0 1 1-4 0a2 2 0 1 1 4 0"/></g><g class="bub" transform="translate(176 156)"><circle r="15"/><path class="gl" d="M-6-6h5v5h-5zM1-6h5v5h-5zM-6 1h5v5h-5zM1 1h5v5h-5z"/></g></g>
+        <g class="bub" transform="translate(92 60)"><circle r="15"/><path class="gl" d="M-7-2.5h14v5h-14zM-2.5-7h5v14h-5z"/></g><g class="lit tb-l0" transform="translate(92 60)"><circle r="15"/><path class="gl" d="M-7-2.5h14v5h-14zM-2.5-7h5v14h-5z"/></g><g class="bub" transform="translate(176 108)"><circle r="15"/><path class="gl" d="M3 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0M0-7v2M0 5v2M-7 0h2M5 0h2M-5-5l1.4 1.4M3.6 3.6l1.4 1.4M5-5l-1.4 1.4M-3.6 3.6l-1.4 1.4"/></g><g class="lit tb-l1" transform="translate(176 108)"><circle r="15"/><path class="gl" d="M3 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0M0-7v2M0 5v2M-7 0h2M5 0h2M-5-5l1.4 1.4M3.6 3.6l1.4 1.4M5-5l-1.4 1.4M-3.6 3.6l-1.4 1.4"/></g><g class="bub" transform="translate(50 156)"><circle r="15"/><path class="gl" d="M0-6l7 3l-7 3l-7-3zM-7 1.5l7 3l7-3"/></g><g class="lit tb-l2" transform="translate(50 156)"><circle r="15"/><path class="gl" d="M0-6l7 3l-7 3l-7-3zM-7 1.5l7 3l7-3"/></g>
+        <path class="solid" d="M290 22h144l18 18v156h-162z"/><path class="ln" d="M434 22v18h18"/>
+        <text class="big" x="306" y="50">BEP</text><line class="thin" x1="306" y1="60" x2="436" y2="60"/>
+        <circle class="slot tb-s0" cx="322" cy="88" r="13"/><circle class="slot tb-s1" cx="322" cy="126" r="13"/><circle class="slot tb-s2" cx="322" cy="164" r="13"/><g class="tb-r0"><path class="wr a" pathLength="1" d="M346 84H430"/><path class="wr b" pathLength="1" d="M346 92H402"/></g><g class="tb-r1"><path class="wr a" pathLength="1" d="M346 122H424"/><path class="wr b" pathLength="1" d="M346 130H412"/></g><g class="tb-r2"><path class="wr a" pathLength="1" d="M346 160H430"/><path class="wr b" pathLength="1" d="M346 168H394"/></g>
+        <g class="chip tb-c0"><g transform="translate(322 88) scale(.867)"><circle r="15"/><path class="gl" d="M-7-2.5h14v5h-14zM-2.5-7h5v14h-5z"/></g></g><g class="chip tb-c1"><g transform="translate(322 126) scale(.867)"><circle r="15"/><path class="gl" d="M3 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0M0-7v2M0 5v2M-7 0h2M5 0h2M-5-5l1.4 1.4M3.6 3.6l1.4 1.4M5-5l-1.4 1.4M-3.6 3.6l-1.4 1.4"/></g></g><g class="chip tb-c2"><g transform="translate(322 164) scale(.867)"><circle r="15"/><path class="gl" d="M0-6l7 3l-7 3l-7-3zM-7 1.5l7 3l7-3"/></g></g>
+        <g class="tb-ok"><circle cx="452" cy="196" r="12"/><path d="M446.5 196.5l4 4l7-8.5"/></g>
+      </g>
+    </svg>
+  </figure>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>どの活用にも、モデル作成、データ入力、確認の時間がかかります。誰も使わない活用は、費用を払って無駄にするだけです。必要なデータが書かれていない活用からは、その仕事ができないモデルしか生まれません。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>発注者の目標を短く書いたもの：コストの確実性、現場での干渉の削減、使える引渡しデータなど。</li>
+<li data-i18n>それらの目標に役立つ活用だけ。それぞれに担当者、マイルストーン、成果物を定めます。</li>
+<li data-i18n>活用ごとに、必要な要素とパラメータ。たとえば基本計画の終わりの数量算出には、計測する要素、それぞれの単位、積算担当者が使うパラメータ、そのマイルストーンでの詳細度が必要です。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>設計者の長い活用リストを、網羅的に見えるという理由で受け入れること。1,200万ドルの学校で15の活用は、作成し確認すべき要件が15組あるということです。</p>
+<h2 class="hi hi-plan" id="t2" data-i18n>2. EIRとBIM実行計画書</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>設計会社が、契約決定から2週間後にBIM実行計画書（BEP）を送ってきました。モデル作成が始まる前に、これをどう扱いますか。その理由も答えてください。</li><li data-i18n>EIR（発注者情報要件）とは何か、誰が作成するのか、BIM実行計画書（BEP）とどう違うのかを説明してください。</li><li data-i18n>設計チームの入札を行います。入札者が業務を見積もれるようにするため、入札図書のBIM部分に含めるべき内容を挙げてください。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>EIR（発注者情報要件）は、どの情報を、いつ、どの形で必要とするかを発注者が示すものです。BIM実行計画書（BEP）は会社またはチームが作成し、それをどう納めるかを示します。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>ルールを決めるのは発注者で、会社はそれに応えます。発注者が要件を書かなければ、会社の計画書が唯一のルールになり、その会社がすでにしていることがそのまま書かれます。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>入札時に出すEIR。内容は、目的と活用、ファイル形式を含むマイルストーンごとの成果物、確認と受け入れの方法、役割と最低限のチーム、そして発注者自身の回答期限です。</li>
+<li data-i18n>各入札者からの契約前のBIM実行計画書またはBIM提案。入札とあわせて評価します。</li>
+<li data-i18n>契約後のBIM実行計画書。発注者がEIRと照らして確認し、モデル作成がそれに頼る前に、書面で受け入れるか差し戻します。</li>
+<li data-i18n>各段階で、またチームや業務範囲が変わったときに、BIM実行計画書を更新すること。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>計画書を、発注者がファイルするだけの会社の書類として扱うこと。誰も確認していない計画書は、誰も守らせない約束です。</p>
+<h2 class="hi hi-lod" id="t3" data-i18n>3. 詳細度と属性情報</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>要件にはモデル全体について「LOD 300」としか書かれていません。何が足りないかを挙げてください。<em>（BIM担当者のみ）</em></li><li data-i18n>LOD 500とは何か、発注者がそれを求める前に何を決めておくべきかを説明してください。<em>（BIM担当者のみ）</em></li><li data-i18n>あるマイルストーンのモデルには詳細な3Dダクトがありますが、機器の記号も能力もありません。どの要件が欠けていたのでしょうか。また、LODとLOIはどう違いますか。<em>（BIM担当者のみ）</em></li><li data-i18n>発注者は、施設チームが金物と防火点検に使う扉のデータを受け取りたいと考えています。要素ごとに、どう指定しますか。<em>（BIM担当者のみ）</em></li></ul></details>
+<p data-i18n><strong>それは何か。</strong>LOD（詳細度）は、要素がモデルの中でどこまで作り込まれているかを、形状と信頼性の面で示します。LOI（属性情報）は、要素が持つ情報、つまり耐火性能やメーカーなどのパラメータです。この二つは別物です。記号も能力もない詳細な3Dダクトは、形状は良くても情報はありません。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>「LOD 300」だけでは要件になりません。どの要素か、どのデータか、どのマイルストーンまでか、誰がモデル化するかが決まっていません。結果は受け入れ時の争いです。</p>
+<p data-i18n><strong>何を要求するか。</strong>重要な要素または要素タイプごとに：</p>
+<ul>
+<li data-i18n>持たせるべきパラメータと、その許容値。</li>
+<li data-i18n>各パラメータが必要になるマイルストーン。</li>
+<li data-i18n>各パラメータが役立つ活用。誰も使わない項目を誰も埋めずに済むようにします。</li>
+<li data-i18n>誰がモデル化し、入力するか。</li>
+<li data-i18n>入力されていて正しいことを、発注者がどう確認するか。</li>
+</ul>
+<p data-i18n>施設チームのための扉データが具体例です。要素（扉）、パラメータ（耐火性能、金物セット、位置）、許容値、基本設計の終わりまでに入力、扉タイプごとに入力済みの項目を数えて確認します。</p>
+<p data-i18n>LOD 500は、施工後に現場で検証された要素を意味します。より詳細なモデルという意味ではありません。発注者が求めるなら、どの要素について、どう検証し、どの許容差で（測量、スキャン、検査）、誰が変更を記録し、誰がモデルを更新し、誰が検証に署名するかを示します。これは追加業務であり、工程に組み込み、費用を払う必要があります。</p>
+<p data-i18n><a href="../../lod/?lang=ja">OpenBEPの詳細度仕様</a>は、63の要素タイプについてこれを示しています。レベルごとに、3Dで何を描くか、要素がどのRevitパラメータを持つか、どのBIM活用がそれを必要とするかです。一つの数字ではなく、ここから始めてください。</p>
+<p data-i18n><strong>よくある間違い。</strong>プロジェクト全体に一つのLODの数字だけを書き、それでデータも決まったと思い込むこと。</p>
+<h2 class="hi hi-milestone" id="t4" data-i18n>4. マイルストーンごとの成果物</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>基本計画の終わりに設計チームが納めるべきものを定めようとしています。図面のほかに、発注者が求めるべきものを4つ挙げてください。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>マイルストーンとは、設計または施工の中の時点（たとえば基本計画の終わり）で、会社が決められた情報を納め、発注者がそれを受け入れるかを決めるときです。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>最後にだけ定めた成果物は、遅れて、しかも間違って届きます。マイルストーンごとの成果物なら、直すのが安いうちに発注者が不足に気づけます。</p>
+<p data-i18n><strong>各マイルストーンで、図面のほかに何を要求するか。</strong></p>
+<ul>
+<li data-i18n>各分野のネイティブのモデルファイル。</li>
+<li data-i18n>その段階に合わせて更新したBIM実行計画書。</li>
+<li data-i18n>その段階で必要な要素のパラメータ報告書または集計表の書き出し。</li>
+<li data-i18n>調整報告書と、状況付きの課題記録。</li>
+<li data-i18n>発注者が決めるべき未解決の質問と前提条件の一覧。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>中身を示さずに「段階の終わりに」モデルを求めること。</p>
+<h2 class="hi hi-check" id="t5" data-i18n>5. モデルの受け入れと確認</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>マイルストーンのモデルが要件を満たしているかを、発注者はどう判断できますか？</li><li data-i18n>設計会社が報告書に「すべてのモデルはEIRに適合している」と書いています。発注者はこの記述をどう扱いますか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>受け入れとは、納品されたモデルが要件を満たしていると発注者が決めることです。納品されたファイルの確認に基づきます。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>モデルを3Dで見ても分かるのは形状です。データがあるかどうかは分かりません。自分の仕事を自分で確認して「適合」と報告する会社が示しているのは意見であり、検証ではありません。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>ルールに基づく確認。要素タイプごとに、必要な各パラメータがあり、実際に入力されているかを数えます。</li>
+<li data-i18n>事前に合意した基準値に対して、マイルストーンごとに確認を行うこと。</li>
+<li data-i18n>確認は、発注者または確認される会社から独立した者が行うこと。</li>
+<li data-i18n>受け入れを確認結果に結びつけること。</li>
+</ul>
+<p data-i18n>計画書や計画書を作るツールは要件を示すものであり、モデルを検証するものではありません。検証は別のツールが行います。作成ソフトからの集計表の書き出し、スクリプト、IDSファイルを読むルールチェックソフトなどです。<a href="../../lod/?lang=ja">詳細度仕様</a>には、要素タイプごとに、そうした確認が各レベルで数えるパラメータが載っています。</p>
+<p data-i18n><strong>よくある間違い。</strong>会社の「適合」という表明を証拠として受け入れること。</p>
+<h2 class="hi hi-export" id="t6" data-i18n>6. ファイル形式：ネイティブ、IFC、COBie、IDS、BCF</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>ある会社が、引渡し時にIFCファイルだけを納め、Revitファイルは手元に残すと提案しています。発注者はどう答えるべきですか。</li><li data-i18n>発注者がIFCを要求する十分な理由がある場合を二つ、ない場合を一つ挙げてください。<em>（BIM担当者のみ）</em></li><li data-i18n>施設管理者が引渡し時にCOBieを求めています。同意する前に何を確認しますか。<em>（BIM担当者のみ）</em></li><li data-i18n>IDSとBCFとは何か、発注者がそれぞれを何に使うかを説明してください。<em>（BIM担当者のみ）</em></li></ul></details>
+<p data-i18n><strong>それは何か。</strong>ネイティブファイルは作成ソフト（たとえばRevit）のファイルです。IFCはオープンな交換形式で、派生したコピーです。COBieは資産情報のための構造化データ形式です。IDSは機械で読める情報要件のファイルで、確認ツールがこれに照らしてモデルをテストします。BCFは、モデルのビューに結びついた課題やコメントをやり取りするオープンな形式です。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>次のプロジェクト、改修、運営者が編集するのはネイティブファイルです。IFCはデータが失われ、うまく編集できません。すべてにIFCを求めると、書き出しのたびに対応付けと確認の時間がかかります。</p>
+<p data-i18n><strong>OpenBEPの立場。</strong></p>
+<ul>
+<li data-i18n>ネイティブファイルを契約上の原本とし、各マイルストーンと引渡し時に、ファミリやテンプレートとともに納めます。</li>
+<li data-i18n>IFCは、活用が必要とする場合にだけ要求します。ネイティブファイルを開けないシステムや協力会社、長期保存、IFCを読む自動チェックなどです。</li>
+<li data-i18n>IFCを要求する場合は、発注者が書き出し設定と含めるデータを示します。</li>
+<li data-i18n>IDSとBCFは良い実践です。IDSは受け入れの確認に、BCFはレビューと調整のコメントに使います。どちらもモデルの代わりにはなりません。</li>
+<li data-i18n>COBieに同意する前に、どのシステムが読み込むのか、どの資産種別と項目が必要かを確認し、最終支払いの前に実際に読み込んでファイルをテストしてください。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>必要とする活用がないのに「オープンな標準だから」とIFCを要求すること、またはネイティブファイルの代わりにIFCだけを受け入れること。</p>
+<h2 class="hi hi-model" id="t7" data-i18n>7. 共通データ環境と承認</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>プロジェクト終了時に、共通データ環境（CDE）は誰のものであるべきですか。それはなぜ重要ですか。</li><li data-i18n>共通データ環境（CDE）からチーム全体にモデルが共有され、施工者がそれをもとに施工します。その用途について誰が承認したのか、CDEには何が表示されるべきですか。<em>（BIM担当者のみ）</em></li></ul></details>
+<p data-i18n><strong>それは何か。</strong>CDE（共通データ環境）は、プロジェクトの情報を保管し、共有し、承認する共有のプラットフォームです。ファイルは、作業中、共有、公開、保管などの状態を移っていきます。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>CDEには承認済みの版と、誰が何を承認したかの履歴があります。CDEが会社のものなら、その記録は会社が去るときに一緒に消えます。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>CDEを発注者が所有するか、引渡し時に保管データとともに発注者へ移管すること。</li>
+<li data-i18n>役割に応じたアクセス、文書の状態、監査証跡。</li>
+<li data-i18n>作成者だけでなく、権限を持つ指名された人による用途の承認。</li>
+<li data-i18n>施工や支払いに使うのは公開状態のものだけ。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>CDEを会社の社内ツールのままにして、引渡し時に履歴が残らないと気づくこと。</p>
+<h2 class="hi hi-firm" id="t8" data-i18n>8. 役割：BIMマネージャーとBIMコーディネーター</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>プロジェクトにおけるBIMマネージャーとBIMコーディネーターの違いを説明し、発注者が責任を問うべきなのはどちらかを答えてください。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>BIMマネージャーは、会社またはチームのBIMの進め方、つまり標準、計画書、品質を整えて運営します。BIMコーディネーターは各分野のモデルを統合し、干渉チェックを行い、課題が解決するまで追いかけます。発注者側のBIM担当者は発注者の立場で発言します。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>これらの役割があいまいだと、誰も計画書に責任を持たず、誰も課題を解決しません。</p>
+<p data-i18n><strong>何を要求するか。</strong>プロジェクトの各役割を、責任とともに書面で指名すること。代表の会社が自社のチームに責任を持ちます。発注者は独立して確認します。</p>
+<p data-i18n><strong>よくある間違い。</strong>コーディネーターが発注者側の人だと思い込むこと、またはBIMマネージャーが発注者の受け入れ確認も行うと思い込むこと。</p>
+<h2 class="hi hi-training" id="t9" data-i18n>9. チームの稼働力と主要メンバー</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>ある会社が、入札時に指名したBIMマネージャーを交代させます。発注者は何を求めるべきですか？</li><li data-i18n>ある入札書は、24か月のプロジェクトに3人のモデル作成者を挙げていますが、各人は他の2つのプロジェクトにも名前が挙がっています。何を確認し、何を求めますか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>契約決定時に会社が指名したチームが、発注者が評価したチームです。稼働力とは、指名された各人がこのプロジェクトに実際に充てる時間です。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>入札書には、ほかの二つのプロジェクトにも指名されている優秀な人の名前が書かれていることがあります。契約決定後に主要メンバーを交代させれば、発注者が買ったものが変わります。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>指名された主要メンバー各人の週あたりの時間を、発注者の見積と比べたもの。</li>
+<li data-i18n>主要メンバーごとの代わりの人。</li>
+<li data-i18n>交代の前の通知と発注者の承認。</li>
+<li data-i18n>同等で実績のある能力を持つ交代要員（経歴書、テスト、推薦）。</li>
+<li data-i18n>約束した時間を契約に書き、削減を拒否できる権利を持つこと。</li>
+</ul>
+<p data-i18n><a href="../../app/scorecard.html?lang=ja">プロジェクト・スコアカード</a>は、各者のBIM実行計画書上の約束を、提供した時間も含めて月ごとに追跡します。人が減っていくチームが早く見えます。</p>
+<p data-i18n><strong>よくある間違い。</strong>入札書のチーム一覧を読むだけで、時間を一度も尋ねないこと。</p>
+<h2 class="hi hi-terrain" id="t10" data-i18n>10. 既存状況</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>ある改修工事には信頼できる図面がありません。発注者はレーザースキャンを発注し、設計会社はそれをもとにモデルを作りました。後になって、現場では壁が80 mmずれていることが分かりました。誰がリスクを負い、どう取り決めておくべきでしたか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>改修や増築では、既存建物のモデルは図面、レーザースキャン、または測量から作られます。どれにも精度と抜けがあります。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>既存のモデルが間違っていると、費用は現場で表に出ます。誰が何に頼ったかを契約が示していなければ、後から議論になり、多くの場合発注者が払います。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>発注者が提供するスキャンや測量の精度と範囲を示したもの。</li>
+<li data-i18n>会社が自分で検証した内容を示したもの。</li>
+<li data-i18n>誰が何に頼るかの明確な分担：発注者のスキャン、会社の検証、またはその両方。</li>
+<li data-i18n>スキャンしていない、または見えない範囲をリスクとして挙げ、予備費を設けること。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>範囲を示さずにスキャンを入札者に渡し、差は会社が吸収するものと思い込むこと。</p>
+<h2 class="hi hi-params" id="t11" data-i18n>11. 竣工データと引渡しデータ</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>標準的なCCDC 2の定額契約では、竣工時の変更を誰が記録しますか。それは竣工モデルにとって何を意味しますか。</li><li data-i18n>引渡し時のデータ一式として発注者が受け取るべきものを挙げ、それぞれをいつ確認するかを答えてください。</li><li data-i18n>維持管理に必要な設備データを引渡し時に揃えるには、発注者はいつ、どのようにそれを決めるべきですか？</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>竣工モデルは、実際に建てられたものを反映します。引渡しデータは、発注者の運営チームが必要とする一式、つまり資産データ、文書、保証書です。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>カナダの標準的なCCDC 2定額請負契約では、竣工時の変更を記録するのは施工者です。その記録からモデルを更新するのは、明記しない限り追加業務です。誰も指名されず費用も払われなければ、竣工モデルは設計時のままになります。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>施工者の記録からモデルを更新する、費用を払われた指名された者と、それを確認する指名された者。</li>
+<li data-i18n>ネイティブファイルの竣工モデルと、その検証の記述。</li>
+<li data-i18n>保守システムが読み込める形式の資産データ。資産の分類とパラメータは設計開始前に決め、最後だけでなく各マイルストーンで確認します。</li>
+<li data-i18n>資産に結びつけた運用・保守の文書と保証書。</li>
+<li data-i18n>CDEの保管データと課題の履歴。</li>
+<li data-i18n>最終支払いの前に、各部分を確認すること。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>保守チームに何が必要かを、集めるには遅すぎる引渡し時に決めること。</p>
+<h2 class="hi hi-layers" id="t12" data-i18n>12. 契約図書の優先順位</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>現場で、モデルと発行済みの図面が食い違っています。どちらが優先されますか。また、プロジェクトの前にどう取り決めておくべきですか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>優先順位とは、二つの文書が食い違うとき、たとえばモデルと発行済みの図面が食い違うときに、どちらが優先するかを定めたものです。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>契約に何も書かれていなければ、現場での食い違いはクレームになります。</p>
+<p data-i18n><strong>何を要求するか。</strong>入札前に、契約と計画書で、どの成果物についてどちらが優先するかを示すこと。図面が優先するならそう書き、モデルが何のためにあるかも書きます。</p>
+<p data-i18n><strong>よくある間違い。</strong>「モデルと図面は同じ元から作られている」という理由で、この問題を未決のままにすること。</p>
+<h2 class="hi hi-payment" id="t13" data-i18n>13. 受け入れたマイルストーンに連動した支払い</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>発注者は、支払いをBIMの成果物にどう結び付けるべきですか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>各回の報酬支払いの一部を、マイルストーンのBIM成果物が受け入れられたときにだけ支払うことです。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>お金は発注者の最も強い手段です。BIMの取り組みがうまく続いた発注者は、BIM実行計画書と各マイルストーンの受け入れを支払いの条件にしていました。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>各回の支払いのうち、受け入れたBIM成果物に連動する決まった割合。</li>
+<li data-i18n>日付ではなく、合意した確認に基づく受け入れ。</li>
+<li data-i18n>最初の支払いの条件としてのBIM実行計画書の受け入れ。</li>
+<li data-i18n>発注者が受け入れを決めるまでの期間と、差し戻した場合にどうなるか。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>BIM成果物が遅れているのに期日どおりに支払い、手段を失うこと。</p>
+<h2 class="hi hi-issue" id="t14" data-i18n>14. 変更</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>設計の途中で、発注者が建物に棟を1つ追加しました。この変更で、BIMの作業はどのように扱うべきですか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>変更とは、契約後に業務範囲、金額、工程を調整することです。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>設計の途中で棟を一つ追加すれば、モデル作成、調整、確認が増えます。変更が図面だけを対象にしていると、BIMの作業は無償になるか、黙って省かれます。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>変更の中でBIMの作業量を、会社の入札時の単価から見積もること。</li>
+<li data-i18n>BIM実行計画書、マイルストーン、工程を更新し、改めて承認すること。</li>
+<li data-i18n>変更が承認される前に、変更後のモデルの作業をしないこと。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>BIMを図面の一部として扱い、変更の対象から外すこと。</p>
+<h2 class="hi hi-dashboard" id="t15" data-i18n>15. 調達と著しく低い入札</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>入札で提示されたBIM工数が、計画に必要な工数を大きく下回っています。これは何を示し、あなたはどう対応しますか？</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>計画書が必要とする量を大きく下回るBIM時間しか示していない入札です。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>薄い、遅れる、または無償のBIM作業の兆候です。</p>
+<p data-i18n><strong>何を要求するか。</strong>入札前に発注者自身が作るBIM時間の見積。低い入札は、契約決定前に説明を求めるか、著しく低いとして不採用にします。</p>
+<p data-i18n><strong>よくある間違い。</strong>最も低い報酬で選び、計画書がすべて実行されると期待すること。</p>
+<h2 class="hi hi-label" id="t16" data-i18n>16. 所有権と知的財産</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>プロジェクトのモデルとそのデータは誰のものであるべきですか。また、会社独自のファミリやテンプレートはどうなりますか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>モデル、データ、そしてその中のコンテンツを誰が所有し、誰が使えるかです。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>発注者は、施設の使用期間を通じて、別の会社による改修も含め、納品されたモデルを使い、変更できる必要があります。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>納品されたモデルとデータを、発注者が使い、複製し、変更できる権利。</li>
+<li data-i18n>会社は自社のツールや汎用コンテンツを保持できますが、発注者への使用許諾はモデルに組み込まれたものすべてに及ぶこと。</li>
+<li data-i18n>これらすべてを、計画書だけでなく契約に書くこと。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>所有権を、契約ではない計画書に任せること。</p>
+<h2 class="hi hi-lock" id="t17" data-i18n>17. AIとセキュリティ</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>ある会社が、作業を早めるために、プロジェクトのモデルをオンラインのAIサービスにアップロードしたいと言っています。何を求めますか。</li><li data-i18n>建物は、機微な区域のある病院です。モデルへのアクセスと共有は、どのように管理すべきですか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>プロジェクトのモデルやデータは、オンラインのAIツールを含む外部サービスに送られることがあり、多くの利用者がアクセスできます。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>発注者には守秘と個人情報保護の義務があります。病院、学校、警備の必要な施設には機密性の高い区域があります。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>プロジェクトのデータを外部サービス（AIサービスを含む）に送る前の、発注者の書面による許可。</li>
+<li data-i18n>どのサービスか、データがどこに保存されるか、モデルの学習に使われるかを示したもの。</li>
+<li data-i18n>結果の責任は会社に残り、AIの出力は人が確認すること。</li>
+<li data-i18n>役割と必要性に応じたアクセス、指名された利用者、ログインの記録、人が去るときのアクセス削除。</li>
+<li data-i18n>共有するモデルから機密区域を除くか簡略化すること。</li>
+<li data-i18n>何をCDEの外に出してよいか、誰が出してよいかを計画書に書くこと。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>便利だからという理由でモデルがツールにアップロードされていたことを、後になって知ること。</p>
+<h2 class="hi hi-owner" id="t18" data-i18n>18. 発注者の時間と体制</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>発注者が、マイルストーン時の設計へのコメントを返すのに、稼働日で25日かかりました。何が起こりますか。</li><li data-i18n>4,000万ドルのプロジェクトで、発注者のプロジェクトマネージャーがBIMに割ける時間は週2時間です。どう対応しますか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>モデルのレビュー、質問への回答、マイルストーンの受け入れには、毎週発注者の時間がかかります。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>提出物へのコメントを返すのに25営業日かかる発注者は、チームを推測で作業させることになります。手戻り、遅れ、追加費用の請求が続きます。</p>
+<p data-i18n><strong>発注者自身に何を求めるか。</strong></p>
+<ul>
+<li data-i18n>プロジェクトの規模と活用に基づく、発注者のBIM業務の週あたりの時間見積。</li>
+<li data-i18n>時間が足りない場合の、指名された発注者側のBIMアドバイザーまたは職員。4,000万ドルのプロジェクトで、BIMに週2時間では足りません。</li>
+<li data-i18n>開始前の発注者職員の研修。</li>
+<li data-i18n>発注者が実際に割ける時間に合った回答期限を、計画書と工程に書くこと。</li>
+</ul>
+<p data-i18n><a href="../../app/scorecard.html?lang=ja">プロジェクト・スコアカード</a>は、発注者自身の約束、つまりレビューの期間と合意した期日までの決定も確認します。</p>
+<p data-i18n><strong>よくある間違い。</strong>それを守る担当者がいないのに、10日の回答期限を計画書に書くこと。</p>
+<h2 class="hi hi-building" id="t19" data-i18n>19. 小規模プロジェクト</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>教育委員会が、地元の小規模な会社と300万ドルの改修工事を計画しています。どのようなBIM要件が妥当ですか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>小規模プロジェクトは、BIMに割ける時間がほとんどない小さな会社が担当します。300万ドルの学校改修がその例です。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>大規模プロジェクトから写した要件は満たせず、したがって守らせることもできません。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>元が取れる少数の活用。たとえば調整、レビュー、引渡しデータ。</li>
+<li data-i18n>より少なく、より簡単な成果物と、短い計画書。</li>
+<li data-i18n>基本は残すこと：ファイルを誰が所有するか、どの形式が原本か、成果物をどう受け入れるか。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>大規模プロジェクトの要件をそのまま使い回すこと。</p>
+<h2 class="hi hi-globe" id="t20" data-i18n>20. 言語</h2>
+<details class="note"><summary data-i18n>このテーマのテスト質問</summary><ul><li data-i18n>ケベック州のプロジェクトで、運営者がフランス語話者です。発注者は、BIM要件の言語についてどう定めるべきですか。</li></ul></details>
+<p data-i18n><strong>それは何か。</strong>ケベック州のプロジェクトでは、運営者がフランス語で働くことがあります。モデル内のパラメータ、ビュー、文書の名前は、運営者が使うものの一部です。</p>
+<p data-i18n><strong>発注者にとってなぜ重要か。</strong>言語を指定しなければ会社が決めることになり、多くは引渡し時で、運営者は使えないデータを受け取ります。</p>
+<p data-i18n><strong>何を要求するか。</strong></p>
+<ul>
+<li data-i18n>成果物、パラメータ名、モデルのビューの言語をEIRに書くこと。</li>
+<li data-i18n>計画書と研修資料をフランス語にするかどうか。</li>
+<li data-i18n>モデル内の名前が運営者の使えるものになっているかを、マイルストーンで確認すること。</li>
+</ul>
+<p data-i18n><strong>よくある間違い。</strong>言語を会社任せにすること。</p>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n>OpenBEPは独立したオープンプロジェクトです。テキストは<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>、コードはApache 2.0で提供しています。ソースは<a href="https://github.com/SamuelAB/openbep">GitHub</a>で公開しています。</p>
+  </div>
+</footer>
+<script src="../../assets/langlinks.js" defer></script>
+</body>
+</html>

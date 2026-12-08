@@ -28,7 +28,7 @@
     'maturity/':{q:['en','fr','ja']},
     'compliance/':{q:['en','fr','ja']},
     'compliance/model/':{f:['en']},
-    'training/':{f:['en']},
+    'training/':{f:['en','fr','ja']},
     'one-model/':{f:['en']},
     'model-ownership/':{f:['en']}
   };
