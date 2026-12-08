@@ -2,6 +2,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BEP Builder · OpenBEP</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="BEP Builder · OpenBEP">
+<meta property="og:description" content="Build a BIM Execution Plan from the BIM uses the owner actually needs: the level of development of each element, its parameters and the checks at each milestone.">
+<meta property="og:url" content="https://openbep.com/app/bep-builder.html">
+<meta property="og:image" content="https://openbep.com/assets/og/bep-builder-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -2449,7 +2459,7 @@ function vExports(){const N=expNeeds(), ifcN=N.filter(n=>n.r[0]==='ifc').length,
   ${N.length?`<div class="xsum">${ifcN?`<span class="chip xf ifc">IFC: ${ifcN}</span>`:'<span class="chip">No IFC export</span>'}${cobN?`<span class="chip xf cobie">COBie: ${cobN}</span>`:''}<span class="chip">${N.length} exports</span></div>
   <div class="tbl-wrap"><table class="edit xtbl"><thead><tr><th>File needed</th><th>Because of</th><th>How it is delivered</th><th>Extra effort</th></tr></thead><tbody>
   ${N.map(({x,by,r})=>`<tr><td><b>${esc(x.n)}</b></td><td><ul class="by">${by.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></td><td>${sel('xr-'+x.id,Object.fromEntries(x.r.map(o=>[o[0],o[1]])),r[0],`data-xr="${x.id}" data-rr="1" aria-label="How it is delivered"`)}<span class="hint">${esc(r[3])}</span></td><td><span class="eff e${r[2]}">${EFF[r[2]]}</span></td></tr>`).join('')}
-  </tbody></table></div>`:'<p class="empty">Choose BIM uses first. Uses that need an export show it here.</p>'}
+  </tbody></table></div>`:'<p class="empty" data-e="uses">Choose BIM uses first. Uses that need an export show it here.</p>'}
   <p class="note">IFC (ISO 16739) is the open, ISO-certified exchange format. It is useful when the receiving party cannot open the native files, and costly when nobody uses the result. When a requirement names IFC only to reach one of the goals above, the alternative route meets the goal.</p></div>`}
 function expChips(uid,oid){const E=expByOpt(uid,oid); if(!E.length) return '';
   return `<div class="xp"><span class="k">Extra file needed</span>${E.map(({x,r})=>`<span class="xline"><b>${esc(x.n)}</b> <span class="eff e${r[2]}">${EFF[r[2]]}</span><br><span>How it is delivered: ${esc(r[1])}</span></span>`).join('')}</div>`}
@@ -2767,6 +2777,105 @@ document.addEventListener('change',e=>{if(e.target.id==='mckFile'&&e.target.file
 document.addEventListener('click',e=>{if(e.target.id==='mckCsv'&&MCK&&MCK.fails){const q=csvQ; saveFile('model-check-gaps.csv','\ufeff'+[['Element type','GlobalId','IFC class','Name','Parameter','Problem'].map(xt),...MCK.fails.map(r=>[xt(r[0]),r[1],r[2],r[3],xt(r[4]),xt(r[5])])].map(r=>r.map(q).join(',')).join('\n'),$('#mckNote'))}});
 
 /* ================= Views ================= */
+/* Step drawings and empty-state drawings. Decoration only: nothing here reads or writes the plan (S), and nothing is
+   placed inside #doc or #cmp, so the saved file, the exports and the printed plan are unchanged. The CSS is added as its
+   own <style> element at run time so the "Save printable page" export, which copies the first <style>, stays the same. */
+const SART_CSS=`.sart{float:right;width:224px;margin:2px 0 14px 24px}
+.sart~*:not(h2):not(.lead){clear:right}
+.sart svg,.eart svg{display:block;width:100%;height:auto}
+.sart svg{overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.sart .g{fill:none;stroke:var(--line);stroke-width:.6}
+.sart .gr{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.sart .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.sart .th{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.sart .mu{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 3}
+.sart .so{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.sart .ac{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+.sart .se{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
+.sart .al{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sart .af{fill:var(--accent)}
+.sart .mf{fill:var(--muted)}
+.sart .wf{fill:var(--warn)}
+.sart .tr{fill:var(--sunk)}
+.sart .oc{fill:var(--surface);stroke:var(--muted);stroke-width:1.1;stroke-dasharray:3 2.5}
+.sart text{font:700 8.5px var(--f-display);letter-spacing:.03em;text-anchor:middle;fill:var(--ink)}
+.sart .tw{fill:var(--on-accent)}
+.sart .tl{fill:#fff;font-size:7.5px}
+.sart .tm{fill:var(--muted)}
+.sart .tb{font-size:11px}
+.sart .ce{fill:none;stroke:var(--line);stroke-width:1}
+.sart .pc circle{fill:var(--accent)}
+.sart .ok circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.4}
+.sart .ok path{fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sart .hd circle{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.4}
+.sart .hd rect{fill:var(--warn)}
+.sart .hd path{fill:none;stroke:var(--warn);stroke-width:1.3;stroke-linecap:round}
+.sart .f,.sart .p{transform-box:fill-box;transform-origin:center}
+.sart .gx{transform-box:fill-box;transform-origin:left center}
+.eart{width:92px;margin:10px 0 2px}
+.eart .m{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3.5 3;stroke-linecap:round;stroke-linejoin:round}
+.eart .s{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.eart .a{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.eart .k{fill:var(--good-soft);stroke:var(--good);stroke-width:1.4}
+.eart .kk{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.sart{width:150px;margin:0 0 8px 12px}}
+@media (max-width:400px){.sart{width:128px}}
+@media print{.sart,.eart{display:none!important}}
+@media (prefers-reduced-motion:no-preference){
+.sart.go .f{animation:sa-f 1.5s ease-out both;animation-delay:calc(var(--i,0)*.45s)}
+.sart.go .o{animation:sa-o 1.5s ease-out both;animation-delay:calc(var(--i,0)*.45s)}
+.sart.go .p{animation:sa-p 1.5s ease-out both;animation-delay:calc(var(--i,0)*.45s)}
+.sart.go .gx{animation:sa-x 1.6s ease-in-out both;animation-delay:calc(var(--i,0)*.45s)}
+.sart.go .d{stroke-dasharray:1;animation:sa-d 1.8s ease-in-out both;animation-delay:calc(var(--i,0)*.45s)}
+}
+@keyframes sa-f{from{opacity:0;transform:translateY(7px)}}
+@keyframes sa-o{from{opacity:0}}
+@keyframes sa-p{from{opacity:0;transform:scale(.6)}}
+@keyframes sa-x{from{transform:scaleX(0)}}
+@keyframes sa-d{from{stroke-dashoffset:1}}`;
+const SART=(()=>{
+  const LC=['#6F8796','#2E9E8F','#2E6FD9','#7B5CC4','#D98A1C'], LN=[100,200,300,350,400];
+  const ck=(x,y,i,r=7)=>`<g class="ok p" style="--i:${i}"><circle cx="${x}" cy="${y}" r="${r}"/><path d="M${x-3.2} ${y+.3}l2.3 2.4 4.2-4.9"/></g>`;
+  const lock=(x,y)=>`<g class="hd"><circle cx="${x}" cy="${y}" r="7"/><rect x="${x-3.2}" y="${y-.8}" width="6.4" height="4.6" rx="1"/><path d="M${x-1.9} ${y-.8}v-1.6a1.9 1.9 0 0 1 3.8 0v1.6"/></g>`;
+  const tag=(x,y,w,s,i,c='p')=>`<g class="${c}" style="--i:${i}"><rect class="af" x="${x-w/2}" y="${y-7}" width="${w}" height="14" rx="7"/><text class="tw" x="${x}" y="${y+3}">${s}</text></g>`;
+  const dia=(x,y,c='so',r=8)=>`<path class="${c}" d="M${x} ${y-r}l${r} ${r}-${r} ${r}-${r}-${r}z"/>`;
+  const cloud=[[140,104,140,56,9],[212,56,212,104,9],[140,104,212,104,13],[140,80,212,80,11],[140,56,176,32,8],[176,32,212,56,8]].map(([a,b,c,d,n],j)=>`<g class="o" style="--i:${j+1}">${Array.from({length:n},(_,k)=>{const t=k/(n-1); return `<circle cx="${(a+(c-a)*t+((k*7+j*3)%5-2)*.6).toFixed(1)}" cy="${(b+(d-b)*t+((k*5+j)%5-2)*.6).toFixed(1)}" r="1.4"/>`}).join('')}</g>`).join('');
+  const UI=['<path class="th" d="M-8-4l8-4 8 4v9l-8 4-8-4zM-8-4l8 4 8-4M0 0v9"/>','<text class="tb" y="4">4D</text>','<path class="th" d="M-9-5l18 10M-9 5l18-10"/><circle class="al" r="3.4"/>','<text class="tb" y="4">5D</text>','<text class="tb" y="4">m²</text>','<path class="th" d="M-10 0q10-9 20 0q-10 9-20 0z"/><circle class="th" r="3"/>','<path class="th" d="M2-9l-7 10h5l-2 8 7-10h-5z"/>','<path class="th" d="M-9-3l9-4 9 4-9 4zM-9 2l9 4 9-4M-9 6.500l9 4 9-4"/>'];
+  const uses=UI.map((ic,n)=>{const x=38+54*(n%4), y=n<4?38:96, s=[0,2,5].indexOf(n); return `<circle class="so" cx="${x}" cy="${y}" r="17"/>${s<0?'':`<circle class="se o" style="--i:${s*2+1}" cx="${x}" cy="${y}" r="17"/>`}<g transform="translate(${x} ${y})">${ic}</g>${s<0?'':ck(x+13,y-13,s*2+2,6.5)}`}).join('');
+  const lodRows=[2,3,1,4].map((sel,r)=>{const y=40+r*21; return `<path class="ln" style="opacity:.55" d="M16 ${y+8}h${[46,34,52,40][r]}"/>`+LN.map((_,c)=>{const x=79+c*30; return `<rect class="ce" x="${x}" y="${y}" width="26" height="16" rx="3"/>${c<sel?`<rect x="${x}" y="${y}" width="26" height="16" rx="3" fill="${LC[c]}" opacity=".2"/>`:c===sel?`<rect class="o" style="--i:${r*1.5+1}" x="${x}" y="${y}" width="26" height="16" rx="3" fill="${LC[c]}"/>`:''}`}).join('')}).join('');
+  const firms=['ARCH','STRUCT','MECH','CON'].map((s,n)=>{const x=36+56*n, w=[32,25,34,13][n]; return tag(x,22,46,s,n,'f')+`<circle class="so" cx="${x}" cy="52" r="8.5"/><path class="so" d="M${x-15} 84v-4q0-13 15-13t15 13v4z"/><rect class="tr" x="${x-18}" y="96" width="36" height="7" rx="3.5"/><rect class="${n===3?'wf':'af'} gx" style="--i:${n+2}" x="${x-18}" y="96" width="${w}" height="7" rx="3.5"/>`}).join('');
+  const bids=['A','B','C'].map((s,n)=>{const x=30+66*n, y=n===1?24:32, w=[[18,24,14],[28,31,25],[12,20,26]][n]; return `<rect class="${n===1?'se':'so'}" x="${x}" y="${y}" width="48" height="78" rx="4"/><text class="tb" x="${x+24}" y="${y+18}">${s}</text>`+w.map((v,k)=>`<rect class="tr" x="${x+8}" y="${y+30+k*14}" width="32" height="6" rx="3"/><rect class="${n===1?'af':'mf'} gx" style="--i:${n+k*.500}" x="${x+8}" y="${y+30+k*14}" width="${v}" height="6" rx="3"/>`).join('')}).join('')+ck(144,24,4,8);
+  return {
+  project:`<path class="gr d" pathLength="1" d="M14 112H226"/><g class="f" style="--i:1"><rect class="so" x="34" y="46" width="60" height="66"/><path class="ln" d="M30 46h68"/><path class="th" d="M34 68h60M34 90h60"/><path class="ac" d="M42 52h10v10H42zM59 52h10v10H59zM76 52h10v10H76zM42 74h10v10H42zM59 74h10v10H59zM76 74h10v10H76zM42 96h10v9H42zM76 96h10v9H76zM58 96h12v16H58z"/></g><path class="ln d" pathLength="1" style="--i:2" d="M108 92H226"/><path class="ln d" pathLength="1" style="--i:3" d="M122 92Q167 24 212 92"/><g class="o" style="--i:4"><path class="th" d="M140 70.500V92M154 61V92M167 58V92M180 61V92M194 70.500V92"/><path class="ln" d="M122 92V112M212 92V112"/><path class="al" d="M136 105q5-4 10 0t10 0M176 105q5-4 10 0t10 0"/></g><path class="al d" pathLength="1" style="--i:5" d="M64 34V46"/>${tag(64,26,36,'BEP',5)}`,
+  owner:`<circle class="so" cx="68" cy="44" r="14"/><path class="so" d="M36 138V102q0-28 32-28t32 28v36"/><path class="ln" d="M100 96q18 2 32-8"/><rect class="so" x="132" y="26" width="72" height="92" rx="6"/><rect class="ac" x="154" y="20" width="28" height="12" rx="4"/>${[50,72,94].map((y,n)=>`<rect class="ln" x="143" y="${y-6}" width="12" height="12" rx="2.5"/><path class="th" d="M163 ${y-2}h${[30,24,28][n]}M163 ${y+3}h${[20,28,16][n]}"/><path class="al d" pathLength="1" style="--i:${n*1.5+1}" d="M145.5 ${y}l2.8 3 5.2-6.2"/>`).join('')}`,
+  records:`<g transform="rotate(-9 66 70)"><rect class="so" x="26" y="36" width="76" height="64"/><path class="th" d="M34 46h30M34 53h22"/></g><g transform="rotate(4 72 74)"><rect class="so" x="32" y="38" width="80" height="68"/><path class="th" d="M42 48h40v20h14v22H42zM62 48v20M42 68h20M70 90v-10"/><path class="th" d="M84 96h20v6H84z"/><text x="56" y="101" style="font-size:7.500px">1974</text></g><path class="al d" pathLength="1" d="M120 72h12M128 68l4 4-4 4"/><g class="pc">${cloud}</g><path class="gr" d="M132 110H220"/>`,
+  uses,
+  lod:LN.map((n,c)=>`<rect x="${79+c*30}" y="16" width="26" height="15" rx="3" fill="${LC[c]}"/><text class="tl" x="${92+c*30}" y="26.5">${n}</text>`).join('')+lodRows,
+  elements:`<path class="gr" d="M18 116H124"/><rect class="so" x="42" y="24" width="58" height="92"/><rect class="ac" x="48" y="30" width="46" height="86"/><path class="th" d="M55 38h32v28H55zM55 76h32v32H55z"/><circle class="af" cx="89.5" cy="71" r="2.4"/>${[[36,50,'D-101'],[70,68,'900 × 2100'],[104,50,'45 min']].map(([y,w,s],n)=>`<circle class="af o" style="--i:${n*1.5}" cx="${100}" cy="${y}" r="2.4"/><path class="al d" pathLength="1" style="--i:${n*1.5}" d="M${100} ${y}H${178-w/2}"/>${tag(178,y,w,s,n*1.5+1)}`).join('')}`,
+  teams:`<path class="mu" d="M60 22h8M116 22h8M172 22h8"/>${firms}<path class="gr" d="M14 118H226"/>`,
+  info:`<rect class="so" x="22" y="38" width="72" height="48" rx="4"/><path class="so" d="M12 90h92l-5 8H17z"/><g transform="translate(58 61) scale(1.5)"><path class="ac" style="stroke-width:.8" d="M-8-4l8-4 8 4v9l-8 4-8-4z"/><path class="th" style="stroke-width:.7" d="M-8-4l8 4 8-4M0 0v9"/></g><path class="al d" pathLength="1" style="--i:1" d="M110 62h22M127 57l5 5-5 5"/><path class="so" d="M142 34h26l6 8h48v68H142z"/>${tag(182,60,48,'.rvt',2,'f')}<g class="f" style="--i:3"><rect class="oc" x="158" y="71" width="48" height="14" rx="7"/><text class="tm" x="182" y="81">.ifc</text></g><g class="f" style="--i:4"><rect class="oc" x="158" y="89" width="48" height="14" rx="7"/><text class="tm" x="182" y="99">.pdf</text></g>`,
+  plan:`<path class="mu" d="M18 90H222"/><path class="al d" pathLength="1" style="animation-duration:4s" d="M18 90H165"/>${[42,94,146,198].map((x,n)=>dia(x,90,n<3?'se':'so')+`<text x="${x}" y="116">${[30,60,90,100][n]}%</text>`+(n<3?`<g class="f" style="--i:${n*2+1}"><rect class="so" x="${x-12}" y="34" width="24" height="30" rx="2"/><path class="th" d="M${x-7} 42h14M${x-7} 48h14M${x-7} 54h8"/></g>${ck(x+12,34,n*2+2,6.5)}`:`<rect class="oc" x="${x-12}" y="34" width="24" height="30" rx="2"/>`)).join('')}`,
+  ai:`<rect class="so" x="24" y="40" width="58" height="56" rx="12"/><path class="ac" d="M51 50q2.5 13.5 15 18q-12.5 4.5-15 18q-2.5-13.5-15-18q12.5-4.5 15-18z"/><path class="af p" style="--i:1" d="M70 44q1.2 4.8 6 6q-4.8 1.2-6 6q-1.2-4.8-6-6q4.8-1.2 6-6z"/><path class="al d" pathLength="1" style="--i:1" d="M90 68h40M125 63l5 5-5 5"/><path class="so" d="M178 26l36 11v28q0 28-36 43q-36-15-36-43V37z"/><g class="f" style="--i:3"><path class="ln" d="M170 64v-7a8 8 0 0 1 16 0v7"/><rect class="ac" x="165" y="64" width="26" height="21" rx="3"/><circle class="af" cx="178" cy="73" r="2.4"/><path class="ln" d="M178 74v5"/></g>${ck(207,98,5,8)}`,
+  contract:`<path class="mu" d="M18 100H222"/><path class="al d" pathLength="1" style="animation-duration:4s" d="M18 100H156"/>${[50,120,190].map((x,n)=>`<path class="th" d="M${x} 70V90"/>`+dia(x,100,n<2?'se':'so')+`<g class="${n<2?'f':''}" style="--i:${n*2.5+1}"><circle class="so" cx="${x}" cy="50" r="17"/><circle class="th" cx="${x}" cy="50" r="12.5"/><text class="tb" x="${x}" y="54">%</text></g>`+(n<2?ck(x+14,36,n*2.5+2):lock(x+14,36))).join('')}`,
+  bid:bids,
+  draft:`<path class="mu" d="M48 44H72M48 96H72M168 44H192M168 96H192"/><circle class="so" cx="32" cy="44" r="13"/><g transform="translate(32 44) scale(.8)">${UI[0]}</g>${[0,1,2,3].map(n=>`<rect x="${20+(n%2)*13}" y="${84+(n>>1)*13}" width="11" height="11" rx="2" fill="${LC[n+1]}"/>`).join('')}<rect class="oc" x="190" y="37" width="38" height="14" rx="7"/><text class="tm" x="209" y="47">ARCH</text>${dia(209,96,'se',9)}<rect class="so" x="74" y="12" width="92" height="114" rx="4"/>${tag(102,28,38,'BEP',0,'f')}<path class="th f" style="--i:1" d="M84 44h72M84 51h58"/><g class="f" style="--i:2">${LC.map((c,n)=>`<rect x="${84+n*14.5}" y="60" width="12" height="9" rx="2" fill="${c}"/>`).join('')}</g><g class="f" style="--i:3"><path class="mu" d="M84 86h72"/>${[92,116,140].map(x=>`<path class="af" d="M${x} 81l5 5-5 5-5-5z"/>`).join('')}</g><path class="th f" style="--i:4" d="M84 114h44"/><path class="al d" pathLength="1" style="--i:5" d="M87 110q3-9 7-2t7-3 6 3 9-4"/>${ck(150,108,7,9)}`
+  }})();
+const SART_KEYS=['project','owner','records','uses','lod','elements','teams','info','plan','ai','contract','bid','draft'];
+const EART={
+  uses:'<circle class="m" cx="18" cy="26" r="12"/><circle class="m" cx="46" cy="26" r="12"/><circle class="m" cx="74" cy="26" r="12"/><path class="a" d="M46 21v10M41 26h10"/>',
+  recs:'<path class="m" d="M32 6h22l10 10v30H32z"/><path class="s" d="M54 6v10h10"/><path class="a" d="M48 26v10M43 31h10"/>',
+  cal:'<rect class="s" x="28" y="10" width="40" height="34" rx="5"/><path class="s" d="M28 20h40M38 6v8M58 6v8"/><path class="m" d="M36 28h24M36 36h14"/>',
+  bids:'<path class="s" d="M20 24l9-14h38l9 14v20H20z"/><path class="s" d="M20 24h17q0 9 11 9t11-9h17"/><path class="m" d="M38 17h20"/>',
+  ok:'<circle class="k" cx="46" cy="26" r="15"/><path class="kk" d="M39 26.500l5 5.2 9.5-11"/><path class="m" d="M16 26h8M68 26h8M24 10l4 4M68 10l-4 4"/>'};
+const eArt=k=>EART[k]?`<div class="eart" aria-hidden="true"><svg viewBox="0 0 92 52" focusable="false">${EART[k]}</svg></div>`:'';
+let SART_LAST=0;
+(()=>{const st=document.createElement('style'); st.id='sartCss'; st.textContent=SART_CSS; document.head.appendChild(st)})();
+function stepArt(){const m=document.getElementById('main'); if(!m) return;
+  const h=m.querySelector(':scope>h2'), k=SART_KEYS[S.step-1], on=h&&SART[k]&&!START&&!(typeof NET!=='undefined'&&NET.port);
+  if(on) h.insertAdjacentHTML('beforebegin',`<div class="sart${SART_LAST!==S.step?' go':''}" aria-hidden="true" data-notr="1"><svg viewBox="0 0 240 136" focusable="false"><path class="g" d="M0 34h240M0 68h240M0 102h240M48 0v136M96 0v136M144 0v136M192 0v136"/>${SART[k]}</svg></div>`);
+  SART_LAST=on?S.step:0;
+  m.querySelectorAll('p.empty[data-e]').forEach(p=>{if(!p.closest('#doc,#cmp')) p.insertAdjacentHTML('beforebegin',eArt(p.dataset.e))});
+}
 function vProject(){
   const p=S.project, df=k=>(S.dflt||{})[k]?' <span class="pill dflt">Default: change if needed</span>':'';
   return `<h2>Project</h2><p class="lead">What is being built, and which stages this plan covers. The asset type sets the disciplines and the LOD matrix.</p>
@@ -2899,7 +3008,7 @@ function vExisting(){
   return `<h2>Existing records</h2><p class="lead">Existing records are often incomplete, out of date, grainy scans, or cover only one wing. Nobody likes to say it, but design built on bad records fails on site. List each record separately: drawings, models, surveys and point clouds are different things with different risks.${p.renovation?'':' This project is new construction, so list only records of the site and neighbouring assets.'}</p>
   <div class="sec"><h3>Records</h3><p class="sub">One card for each record. Choose at least its type, discipline and coverage; the rest can follow.</p>
   <button class="btn" type="button" id="addRec">Add a record</button>
-  <div class="recs" style="margin-top:12px">${R.map(recCard).join('')||'<p class="empty">No records listed yet.</p>'}</div></div>
+  <div class="recs" style="margin-top:12px">${R.map(recCard).join('')||'<p class="empty" data-e="recs">No records listed yet.</p>'}</div></div>
   <div class="sec"><h3>Records report</h3><p class="sub">What the records are worth today and the work needed before design can rely on them, by discipline. It updates as records are assessed.</p>
   ${inc?`<p class="flag">Not enough information yet for ${inc} of ${R.length} records. Choose the type, discipline and coverage on each card.</p>`:''}
   ${R.some(recMin)?`<div class="tbl-wrap"><table class="lb"><thead><tr><th>Discipline</th><th>State</th><th>Records</th><th>What is lacking</th><th>Work needed</th></tr></thead><tbody>
@@ -3057,7 +3166,7 @@ function vTeam(){
   ${[...S.firms.map((f,i)=>[f,i]),[conF(),'c']].map(([f,i])=>`<div class="abcard"><h4>${i==='c'?(f.name?`<span data-notr>${esc(f.name)}</span>`:'<span>Contractor</span>'):`<span data-notr>${esc(fnm(f,i))}</span>`}</h4><div class="form"><div class="field wide"><span class="flab">Authoring software</span>${sel('fa'+i,byCtry(AUTH,f.auth),f.auth||'',`data-f="${i}" data-k="auth" data-rr="1" aria-label="Authoring software"`)}${f.auth==='other'?`<input data-f="${i}" data-k="authOther" value="${esc(f.authOther)}" placeholder="Software name" aria-label="Other software" style="margin-top:4px">`:''}</div><div class="field"><span class="flab">Project access</span>${sel('fx'+i,FACC,f.pacc||'',`data-f="${i}" data-k="pacc" data-rr="1" aria-label="Project access"`)}</div><div class="field"><span class="flab">Contact</span><input data-f="${i}" data-k="contact" value="${esc(f.contact||'')}" aria-label="Contact"></div><div class="field"><span class="flab">Phone</span><input type="tel" data-f="${i}" data-k="phone" value="${esc(f.phone||'')}" aria-label="Phone"></div><div class="field wide"><span class="flab">Email</span><input type="email" data-f="${i}" data-k="email" value="${esc(f.email||'')}" aria-label="Email"></div></div></div>`).join('')}
   </div></div>
   <div class="sec"><h3>Hours the work needs</h3><p class="sub"><b>Needed</b> is a starting estimate of the weekly hours your BIM uses require; edit it to match your team. <b>Committed</b> is what the named people below actually give: each person's share of time × ${HRS} h/week. Example: a coordinator at 10% of their time commits 3.8 h/week; if the work needs 21, the team is short.</p>
-  ${roleRows?`<div class="tbl-wrap"><table><thead><tr><th>Role</th><th class="num">Needed h/wk</th><th class="num">Committed h/wk</th><th>Status</th></tr></thead><tbody>${roleRows}</tbody></table></div>`:'<p class="empty">Pick BIM uses first.</p>'}</div>
+  ${roleRows?`<div class="tbl-wrap"><table><thead><tr><th>Role</th><th class="num">Needed h/wk</th><th class="num">Committed h/wk</th><th>Status</th></tr></thead><tbody>${roleRows}</tbody></table></div>`:'<p class="empty" data-e="uses">Pick BIM uses first.</p>'}</div>
   ${R.roles.coord?`<div class="sec"><h3>BIM coordination by discipline</h3>${cshort.length?`<p class="callout bad"><b><span>Coordination:</span> ${cnone.length?`<span>disciplines with no coordinator:</span> ${cnone.length} / ${cds.length}`:`<span>disciplines short of hours:</span> ${cshort.length} / ${cds.length}`}.</b> <span>In People below, set each coordinator's discipline, or add a coordinator.</span></p>`:''}<p class="sub">Coordination is not spread evenly: the lead discipline coordinates everyone and needs about twice the time of the others; landscape and geotechnical need about half. Our split is a starting point; edit the hours each discipline needs. ${DISC[clead]?`<b>Lead discipline: ${esc(DISC[clead].n)}</b>`:''}</p>
     <div class="tbl-wrap"><table><thead><tr><th>Discipline</th><th class="num">Needed h/wk</th><th class="num">Committed h/wk</th><th>Status</th></tr></thead><tbody>${cds.map(d=>{const n=cneed(d), g=cgot(d);return `<tr><td>${esc(DISC[d].n)}</td><td class="num"><input class="n" type="number" min="0" step="0.5" data-cneed="${d}" value="${n}" aria-label="Needed h/wk"></td><td class="num ${g<n*0.5?'bad':''}">${g}</td><td>${g>=n?'<span class="pill ok">Covered</span>':!g?'<span class="pill bad">No coordinator</span>':`<span class="pill warn"><span>Short by</span> ${Math.round((n-g)*10)/10} h/wk</span>`}</td></tr>`}).join('')}</tbody></table></div></div>`:''}
   ${vOT()}
@@ -3087,7 +3196,7 @@ function vTeam(){
 const HOLSUG=()=>S.country==='jp'?['Year-end and New Year holidays (年末年始)','Golden Week','Obon (お盆)']:isCA()?[...(S.project.juris==='qc'?['Quebec construction holiday (last two weeks of July)']:['Summer construction holiday']),'Christmas and New Year shutdown']:['Annual summer shutdown','Year-end holidays'];
 function vHol(){const H=S.comm.hol||[];
   return `<div class="sec"><h3>Holidays and long absences</h3><p class="sub">Construction stops for agreed holidays every year. List them here so no one is counted late for a deadline that fell during a shutdown, and so a long absence never leaves a key role empty.</p>
-  ${H.length?`<div class="tbl-wrap"><table class="edit"><thead><tr><th>Agreed holiday</th><th>First day</th><th>Last day</th><th></th></tr></thead><tbody>${H.map((h,i)=>`<tr><td><input data-hol="${i}" data-k="n" value="${esc(h.n)}" aria-label="Agreed holiday"></td><td><input type="date" data-hol="${i}" data-k="f" value="${esc(h.f)}" aria-label="First day"></td><td><input type="date" data-hol="${i}" data-k="t" value="${esc(h.t)}" aria-label="Last day"></td><td><button class="x" type="button" data-del-hol="${i}" aria-label="Remove">×</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No agreed holidays yet.</p>'}
+  ${H.length?`<div class="tbl-wrap"><table class="edit"><thead><tr><th>Agreed holiday</th><th>First day</th><th>Last day</th><th></th></tr></thead><tbody>${H.map((h,i)=>`<tr><td><input data-hol="${i}" data-k="n" value="${esc(h.n)}" aria-label="Agreed holiday"></td><td><input type="date" data-hol="${i}" data-k="f" value="${esc(h.f)}" aria-label="First day"></td><td><input type="date" data-hol="${i}" data-k="t" value="${esc(h.t)}" aria-label="Last day"></td><td><button class="x" type="button" data-del-hol="${i}" aria-label="Remove">×</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty" data-e="cal">No agreed holidays yet.</p>'}
   <button class="btn" type="button" id="addHol">Add holiday</button> ${HOLSUG().some(n=>!H.some(h=>h.n===n||h.n===tr_(n)))?'<button class="btn" type="button" id="holSug">Add the usual holidays</button>':''}
   <div class="checks"><label class="check"><input type="checkbox" data-c="holPause" ${S.comm.holPause?'checked':''}><span>Response times, review periods and Scorecard months pause during agreed holidays<small>A request sent the day before a two-week shutdown is due two weeks later than usual, and a month spent mostly in a shutdown is not scored.</small></span></label>
   <label class="check"><input type="checkbox" data-c="absCover" data-rr="1" ${S.comm.absCover?'checked':''}><span>A named person who will be away for a long period has a replacement before the absence starts<small>Parental leave, sick leave or a long holiday. The replacement is approved by the owner and follows the replacement rules above.</small></span></label></div>
@@ -3214,7 +3323,7 @@ function whoN(v){return whoMap()[v||'']||'Not assigned'}
 function msName(id){return (MS.find(m=>m[0]===id)||[])[1]||'not set'}
 function udOf(id){S.ud=S.ud||{}; return S.ud[id]||{}}
 function timeline(){const ms=msOn(), R=req(), dt=S.ms||{};
-  if(!R.sel.length) return '<p class="empty">Choose BIM uses first.</p>';
+  if(!R.sel.length) return '<p class="empty" data-e="uses">Choose BIM uses first.</p>';
   const col={plan:'tl-plan',design:'tl-design',build:'tl-build',operate:'tl-operate',end:'tl-end'};
   return `<div class="tbl-wrap"><table class="tl"><thead><tr><th>BIM use</th>${ms.map(([id,n])=>`<th><span>${n}</span>${dt[id]?`<small>${dt[id]}</small>`:''}</th>`).join('')}</tr></thead><tbody>
   ${PHASES.map(([ph,pn])=>{const us=R.sel.filter(u=>u.ph===ph); if(!us.length) return ''; return `<tr class="tl-ph"><td colspan="${ms.length+1}">${pn}</td></tr>`+us.map(u=>{const d=udOf(u.id), i0=ms.findIndex(m=>m[0]===d.due), rep=d.freq&&d.freq!=='';
@@ -3329,7 +3438,7 @@ function sumProject(){return projTimeline()}
 function partyCols(R){const parties=['owner',...new Set(R.sel.map(u=>udOf(u.id).by).filter(b=>b&&b!=='owner'))]; if(R.sel.some(u=>!udOf(u.id).by)) parties.push('');
   R.sel.forEach(u=>{const c=udOf(u.id).chk; if(c&&!parties.includes(c)) parties.push(c)});
   return {parties,PC:Object.fromEntries(parties.map((b,i)=>[b,b===''?'#999':PCOL[i%PCOL.length]]))}}
-function svgTimeline(){const R=req(); if(!R.sel.length) return '<p class="empty">Choose BIM uses first.</p>';
+function svgTimeline(){const R=req(); if(!R.sel.length) return '<p class="empty" data-e="uses">Choose BIM uses first.</p>';
   const all=partyCols(R), PC=all.PC, parties=all.parties.filter(b=>b==='owner'||R.sel.some(u=>(udOf(u.id).by||'')===b));
   const W=Math.max(mainW(),780), L=Math.min(230,Math.round(W*.26)), RH=28, AH=30, h=tlHead({W,X0:L+12,X1:W-24,sides:'top',id:'d',noToday:1,B0:Math.max(6,L-70)}), ms=h.ms, md=h.md, x=h.x, XE=h.X1;
   const rows=[]; parties.forEach(b=>{const us=R.sel.filter(u=>(udOf(u.id).by||'')===b); if(!us.length) return; rows.push({hd:b}); us.sort((p,q)=>((md[udOf(p.id).due]||{}).t||9e15)-((md[udOf(q.id).due]||{}).t||9e15)).forEach(u=>rows.push({u}))});
@@ -3392,9 +3501,9 @@ function xData(){const R=req(), ms=msDates(), md=Object.fromEntries(ms.map(m=>[m
   const late=new Set(lateDeps().map(({c,p})=>c.id+'<'+p.id)), deps=DEPS.filter(([c,p])=>byId[c]&&byId[p]).map(([c,p])=>({c:byId[c],p:byId[p],late:late.has(c+'<'+p)}));
   return {R,items,plan,un,cols,lanes,deps,byId,PC:partyCols(R).PC}}
 const xpk=p=>'p_'+(p||'none'), xName=p=>noPar(tr_(p===''?'Not assigned':whoN(p)));
-function xMap(){const D=xData(), R=D.R; if(!R.sel.length) return '<p class="empty">Choose BIM uses first.</p>';
+function xMap(){const D=xData(), R=D.R; if(!R.sel.length) return '<p class="empty" data-e="uses">Choose BIM uses first.</p>';
   const unHtml=D.un.length?`<p class="note tl-warn"><span>Not on the map yet, no due milestone:</span> ${D.un.map(i=>`<a href="#ud-${i.u.id}" data-goid="ud-${i.u.id}">${esc(i.u.name)}</a>`).join(', ')}</p>`:'';
-  if(!D.plan.length) return unHtml||'<p class="empty">Choose BIM uses first.</p>';
+  if(!D.plan.length) return unHtml||'<p class="empty" data-e="uses">Choose BIM uses first.</p>';
   const sep=S.lang==='fr'?' : ':S.lang==='ja'?'：':': ', cp=XM.compact, nc=D.cols.length, LW=112, PC=D.PC;
   // Buses in each column: one per checker, plus one up to the owner when a checker is not in the lane right under the owner.
   D.cols.forEach(c=>{c.acc=c.chks.some(k=>k&&k!=='owner'&&D.lanes.indexOf(k)!==1); c.nb=c.chks.length+(c.acc?1:0); c.GR=14+10*c.nb});
@@ -3512,7 +3621,7 @@ function vPlan(){const R=req(), M=Object.fromEntries([['','Not set'],...msOn().m
     <div class="pm"><b>Process</b>${d.by&&d.chk?procMap(u):'<p class="note">The process diagram appears once Done by and Checked by are set.</p>'}</div></details>`};
   const nd=R.sel.filter(u=>{const d=udOf(u.id); return d.by&&d.due&&d.chk}).length;
   return `<h2>Delivery plan</h2><p class="lead">For each BIM use you chose: how it is done and with what, who does it, who checks it, when it is due and in what format. The fields follow the information exchanges of the US National BIM Standard v4 and the deliverables and quality control sections of the Penn State BIM Project Execution Planning Guide.</p>
-  <div class="sec"><h3>Each BIM use</h3><p class="sub"><span>One row per BIM use. Open a row to set who does it, who checks it, when it is due and in what format.</span> <span>${nd} of ${R.sel.length} planned.</span></p>${R.sel.length?`<div class="udh" aria-hidden="true"><span>BIM use</span><span>Done by</span><span>Checked by</span><span>First due</span><span>Repeats</span><span>Status</span></div>${R.sel.map(block).join('')}`:'<p class="empty">Choose BIM uses first.</p>'}</div>
+  <div class="sec"><h3>Each BIM use</h3><p class="sub"><span>One row per BIM use. Open a row to set who does it, who checks it, when it is due and in what format.</span> <span>${nd} of ${R.sel.length} planned.</span></p>${R.sel.length?`<div class="udh" aria-hidden="true"><span>BIM use</span><span>Done by</span><span>Checked by</span><span>First due</span><span>Repeats</span><span>Status</span></div>${R.sel.map(block).join('')}`:'<p class="empty" data-e="uses">Choose BIM uses first.</p>'}</div>
   <div class="sec" data-open="1"><h3>Timeline of deliverables</h3><p class="sub"><span>Time runs from left to right, to scale: the coloured band shows how long each stage lasts, and each milestone sits at its date.</span> <span>Each row is one deliverable, grouped under the party that produces it. The diamond marks the milestone it is due; a bar means it is delivered again after that.</span> ${S.project.view&&S.project.view!=='owner'?'The dark row shows when the owner must review and accept.':'The dark row shows when you, the owner, must review and accept.'}</p>${svgTimeline()}</div>
   <div class="sec" data-open="1"><h3>Information exchange map</h3><p class="sub">Who hands what to whom. Each column is a milestone and each row is a party. A deliverable sits in the row of the party that produces it, with the formats it is handed over in. It goes to its checker, then to the owner, who accepts it at that milestone.</p>${xMap()}</div>
   <div class="sec"><h3>Quality gates</h3>${gateStrip()}</div>
@@ -3716,7 +3825,7 @@ function calIcs(){const A=apptList(), P=S.project.name||tr_('Untitled project'),
   A.forEach((a,i)=>{const r=calRow(i); CAL.forEach(([k,l])=>{if(!r[k]) return; const n=new Date(r[k]+'T00:00:00Z'); n.setUTCDate(n.getUTCDate()+1);
     L.push('BEGIN:VEVENT',`UID:${fpOf({P,i,k})}@openbep.com`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${r[k].replace(/-/g,'')}`,`DTEND;VALUE=DATE:${n.toISOString().slice(0,10).replace(/-/g,'')}`,`SUMMARY:${icsEsc(P+' – '+tr_(a[0])+': '+tr_(l))}`,'END:VEVENT')})});
   return L.concat('END:VCALENDAR').join('\r\n')}
-function staffTable(st){return st.length?`<div class="tbl-wrap"><table><thead><tr><th>Role</th><th class="num">Needed (h/week)</th><th class="num">Named (h/week)</th><th>Status</th></tr></thead><tbody>${st.map(x=>`<tr><td>${esc(ROLES[x.r]||x.r)}</td><td class="num">${x.need}</td><td class="num">${x.have}</td><td><span class="pill ${x.have>=x.need?'ok':'bad'}">${x.have>=x.need?'Filled':'Open'}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No BIM role hours are needed yet. Pick BIM uses first.</p>'}
+function staffTable(st){return st.length?`<div class="tbl-wrap"><table><thead><tr><th>Role</th><th class="num">Needed (h/week)</th><th class="num">Named (h/week)</th><th>Status</th></tr></thead><tbody>${st.map(x=>`<tr><td>${esc(ROLES[x.r]||x.r)}</td><td class="num">${x.need}</td><td class="num">${x.have}</td><td><span class="pill ${x.have>=x.need?'ok':'bad'}">${x.have>=x.need?'Filled':'Open'}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty" data-e="uses">No BIM role hours are needed yet. Pick BIM uses first.</p>'}
 function vMyBid(){const b=S.myBid||{}, past=b.past||[], nA=(tnd().addenda||[]).length;
   return `<div class="sec"><h3>Answer this call for bids</h3><p class="sub">Open the owner's plan file here. Name a person for every open role in Teams and capacity, fill in this section, then save your bid file and submit it with your bid, ${isCA()?'for example on SEAO':'through the owner\'s tender system'}. Only the owner sees it.</p>
   <p class="note">Roles below are counted from the people named in step 7, Teams and capacity. Replace any example people with your own team.</p>
@@ -3766,7 +3875,7 @@ function vBids(){const rows=bidRows(), aw=S.award||'', sc=bidCriteria().scored.f
     <button class="btn small" type="button" data-bidrm="${r.i}">Remove this bid</button></div></details></td></tr>`}).join('')}</tbody></table></div>
   <p class="note"><span>${aw==='low'?'Lowest price among complete bids wins.':aw==='qbs'?'Highest quality score wins.':esc(BIDF[bidFormula()])}</span>${aw==='low'||aw==='qbs'?'':'.'}${aw!=='low'&&aw!=='qbs'&&bidFormula()==='adj'?` <span>K = ${bidK()}%.</span>`:''} <span>Award adds the winner's people and firms to this plan, in place of the open roles it fills.</span> <span>Only the bid ranked first can be awarded directly. Awarding any other bid asks for a reason, which goes into the result letters.</span></p>
   <div class="doc-bar"><button class="btn" type="button" id="bidLetters">Save result letters</button><span class="note" id="bidNote2"></span></div>
-  ${isCA()?'<p class="note">In Quebec, each bidder learns its quality score, its adjusted price and its rank within 15 days of award, with the winner\'s name, score and price. On a written request within 30 days, it gets its score per criterion and the reasons (RCTC, art. 32).</p>':''}`:'<p class="empty">No bids loaded.</p>'}</div>`}
+  ${isCA()?'<p class="note">In Quebec, each bidder learns its quality score, its adjusted price and its rank within 15 days of award, with the winner\'s name, score and price. On a written request within 30 days, it gets its score per criterion and the reasons (RCTC, art. 32).</p>':''}`:'<p class="empty" data-e="bids">No bids loaded.</p>'}</div>`}
 const GUIDE=['100: excellent, beyond what is asked.','85: more than acceptable.','70: acceptable, meets what is asked.','40: insufficient.','0: nothing shown.'];
 const scV=v=>v===''||v==null?'–':esc(v);
 function vGrade(){const bs=S.bids||[], sc=bidCriteria().scored.filter(c=>+S.weights[c.k]), tw=sc.reduce((a,c)=>a+(+S.weights[c.k]||0),0)||1;
@@ -4035,7 +4144,7 @@ function renderLedger(){
   <div class="blk stats"><div class="stat"><div class="v">${R.sel.length}</div><div class="t">BIM uses</div></div><div class="stat"><div class="v">${Math.round(got)}<small>/${need}</small></div><div class="t">h/week committed / needed</div></div><div class="stat"><div class="v ${bad?'bad':''}">${bad}</div><div class="t">must fix</div></div></div>
   <div class="blk"><span class="lbl">Roles, h/week committed / needed</span>${Object.keys(R.roles).length?`<div class="rows">${Object.entries(R.roles).map(([r,h])=>`<div class="row"><span>${ROLES[r]}</span><span class="${(R.have[r]||0)<h?'bad':''}">${R.have[r]||0} / ${h}</span></div>`).join('')}</div>`:'<p class="empty">None yet.</p>'}</div>
   <div class="blk"><span class="lbl">Formats</span><div>Native files and PDF sheets${R.exp.length?`, plus ${R.exp.length} other file${R.exp.length>1?'s':''} for your BIM uses`:''}. ${R.ifc.length?`IFC for: ${R.ifc.map(x=>esc(x.by)).join('; ')}.`:'No IFC.'}${R.exp.some(n=>n.r[0]==='cobie')?' COBie for asset data (not recommended).':''}</div></div>
-  <div class="blk"><span class="lbl"><span>${bad} must fix</span> · <span>${rest} to review</span></span>${blank?`<p class="empty">Start with step 1, Project. The ${bad} must-fix issues clear as you fill in the steps.</p>`:R.flags.length?(()=>{const fs=[...R.flags.filter(f=>f.s==='bad'),...R.flags.filter(f=>f.s!=='bad')], li=f=>`<li class="flag ${f.s}"><b>${esc(f.t)}</b>${esc(f.d)}${f.who?`<span class="who" data-notr>${f.who.map(x=>esc(tr_(x))).join(' · ')}</span>`:''}</li>`; return `<ul class="flags">${fs.slice(0,5).map(li).join('')}</ul>${fs.length>5?`<details class="more-issues" ${S.allIss?'open':''}><summary>Show all issues (${fs.length})</summary><ul class="flags">${fs.slice(5).map(li).join('')}</ul></details>`:''}`})():'<p class="empty">No issues.</p>'}</div>`;
+  <div class="blk"><span class="lbl"><span>${bad} must fix</span> · <span>${rest} to review</span></span>${blank?`<p class="empty">Start with step 1, Project. The ${bad} must-fix issues clear as you fill in the steps.</p>`:R.flags.length?(()=>{const fs=[...R.flags.filter(f=>f.s==='bad'),...R.flags.filter(f=>f.s!=='bad')], li=f=>`<li class="flag ${f.s}"><b>${esc(f.t)}</b>${esc(f.d)}${f.who?`<span class="who" data-notr>${f.who.map(x=>esc(tr_(x))).join(' · ')}</span>`:''}</li>`; return `<ul class="flags">${fs.slice(0,5).map(li).join('')}</ul>${fs.length>5?`<details class="more-issues" ${S.allIss?'open':''}><summary>Show all issues (${fs.length})</summary><ul class="flags">${fs.slice(5).map(li).join('')}</ul></details>`:''}`})():eArt('ok')+'<p class="empty">No issues.</p>'}</div>`;
 }
 
 /* ================= Shell: first-visit choice, plan bar, step menu ================= */
@@ -4088,7 +4197,7 @@ let TFO=null; function tblFit(){if(typeof ResizeObserver==='undefined') return; 
 function render(keepScroll){lvSync(); msSync(); userTxt(); setTimeout(()=>{if(typeof renderSign==='function') renderSign()},0);renderGloss(); syncDisc(); if(S.step>STEPS.length) S.step=STEPS.length;
   const y=window.scrollY; renderSteps(); stepMenu(); renderStart();
   $('#main').innerHTML=START?vStart():(typeof NET!=='undefined'&&NET.port)?vPortfolio():[vProject,vOwner,vExisting,vUses,vLod,vLodB,vTeam,vInfo,vPlan,vAI,vContract,vBid,vDraft][S.step-1]();
-  foldSecs(); wrapSels(); tblFit(); renderLedger(); xmApply();
+  stepArt(); foldSecs(); wrapSels(); tblFit(); renderLedger(); xmApply();
   if(keepScroll) window.scrollTo({top:y});
 }
 document.addEventListener('click',e=>{

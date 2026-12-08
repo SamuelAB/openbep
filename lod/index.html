@@ -2,6 +2,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenBEP LOD Specification</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="OpenBEP LOD Specification">
+<meta property="og:description" content="&quot;LOD 300&quot; alone says almost nothing. For each kind of element, this page lists what must be drawn in 3D and which Revit parameters it must carry at each level, and which BIM uses need it.">
+<meta property="og:url" content="https://openbep.com/lod/">
+<meta property="og:image" content="https://openbep.com/assets/og/lod-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -416,7 +426,7 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   const pCards=(idRows.length?`<div class="mk">Identification and classification</div>${idRows.map(pCard).join('')}`:'')+(other.length?`<div class="mk">Data, by the level it is first needed</div>${other.map(pCard).join('')}`:'');
   const gSec=grs.map(g=>`<p class="note"><span class="chip">${esc(g.m)}</span> <span>${esc(g.d)}</span></p>`).join('')+Object.values(D.RW||{}).filter(w=>Object.keys(w.rows||{}).some(o=>o===c.id||grs.some(g=>g.id===o))).map(w=>`<p class="note"><span class="chip">${esc(w.m)}</span> <span>${esc(w.d)}</span></p>`).join('');
   const pRows=(idRows.length?`<tr class="k"><td colspan="${nCol}">Identification and classification</td></tr>${idRows.map(pRow).join('')}`:'')+(other.length?`<tr class="k"><td colspan="${nCol}">Data, by the level it is first needed</td></tr>${other.map(pRow).join('')}`:'');
-  $('#el').innerHTML=`<h2>${esc(c.n)}</h2>
+  $('#el').innerHTML=`<h2><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" style="width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;color:var(--accent);opacity:.85"><use href="/assets/icons.svg#i-lod"/></svg>${esc(c.n)}</h2>
   <p class="meta"><span>Revit categories:</span> <span data-notr>${esc((c.rc||[]).join(', '))}</span></p>
   <p class="meta"><span>Uniformat II:</span> <span data-notr>${esc(c.uf.map(x=>cl('uf',x)).join(' · ')||'–')}</span></p>
   <p class="meta"><span>MasterFormat:</span> <span data-notr>${esc(c.mf.map(x=>cl('mf',x)).join(' · ')||'–')}</span></p>
@@ -426,10 +436,10 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   <p class="edit"><a class="btn" href="../app/bep-builder.html#el=${c.id}">Set its levels and edit these requirements for your project</a> <span class="note">These are the OpenBEP defaults. In the BEP Builder you can move a requirement to another level, drop it, reword what a valid value is or add your own; the result goes into the BEP, the model checker and the IDS file.</span></p>
   <div class="sum">${LV.map(v=>`<div class="${+v>up?'dim':''}"><span class="chip v${v}">LOD ${v}</span>${ik?ILL.svg(ik,v):''}<div>${esc(c.g[v]||'–')}</div></div>`).join('')}</div>
   ${ik&&!['door','duct','ahu'].includes(c.id)?'<p class="note">Sketches show a typical element of this kind, not this exact element type.</p>':''}
-  <h3>Geometry: what must be drawn in 3D</h3>
+  <h3><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" style="width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;color:var(--accent);opacity:.85"><use href="/assets/icons.svg#i-model"/></svg>Geometry: what must be drawn in 3D</h3>
   ${gRows?`<p class="note tnote">✓ marks the level where a requirement starts; the shaded band shows it stays required at every higher level.</p>${up>=500?'<p class="note tnote">A dash (–) at LOD 500 means the requirement is left out there: it is not needed to run the asset.</p>':''}<div class="tw"><table><thead><tr><th>Requirement</th>${lvHead()}<th>Needed for</th></tr></thead><tbody>${gRows}</tbody></table></div><div class="mcards">${gCards}</div>`:'<p class="note">No geometry requirement matches these filters.</p>'}
   ${gHidden?`<p class="hidden-note">${gHidden} geometry requirements hidden by the filters.</p>`:''}
-  <h3>Data: Revit parameters the element must carry</h3>
+  <h3><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" style="width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;color:var(--accent);opacity:.85"><use href="/assets/icons.svg#i-params"/></svg>Data: Revit parameters the element must carry</h3>
   <div class="kinds"><div><span class="rk builtin">Revit built-in</span> Comes with Revit in every model. Nothing to add: fill it.</div><div><span class="rk shared">OpenBEP shared</span> Load it from the OpenBEP shared parameter file and add it as a project parameter on the listed categories. Its fixed GUID lets data from different projects and firms be combined, and it can be tagged and scheduled.</div><div><span class="rk family">Family parameter</span> Defined inside the family by its author; check the family before accepting it.</div></div>
   <p class="note">Plain project parameters, made without a shared parameter file, are not used: they cannot be tagged and do not keep the same identity from one project to the next.</p>
   ${pRows?`<p class="note tnote">✓ marks the level where a requirement starts; the shaded band shows it stays required at every higher level.</p>${up>=500?'<p class="note tnote">A dash (–) at LOD 500 means the requirement is left out there: it is not needed to run the asset.</p>':''}<div class="tw"><table><thead><tr><th>Parameter</th>${lvHead()}<th>Needed for</th><th>${st.ifc?'Revit parameter and IFC export':'Revit parameter'}</th></tr></thead><tbody>${pRows}</tbody></table></div><div class="mcards">${pCards}</div>`:'<p class="note">No parameter matches these filters.</p>'}

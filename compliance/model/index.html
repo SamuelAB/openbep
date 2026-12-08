@@ -105,6 +105,75 @@ select{min-height:var(--ctl);border:1px solid var(--line2);border-radius:var(--r
 @media (max-width:560px){.el thead{display:none}.el tr{display:block;border-top:1px solid var(--line);padding:6px 0}.el td{display:block;border:0;padding:2px 0;overflow-wrap:anywhere}.el td:empty{display:none}.facts{overflow-wrap:anywhere}.row{grid-template-columns:minmax(0,1fr) 64px 20px}.row .bar{grid-column:1 / -1;grid-row:2}.chk{grid-template-columns:20px minmax(0,1fr) 64px}.chk .bar{grid-column:2 / -1;grid-row:2}.chk .fix{grid-row:3}}
 @media (pointer:coarse){.btn,select{min-height:44px}.lnk{padding:10px 0}.top nav a{padding:8px 0}}
 @media print{.top nav,.ctl,.view,.foot{display:none!important}.cols{grid-template-columns:1fr}}
+/* cmm-ill:start */
+/* "How to read this" illustration beside the verdict: a monthly snapshot arrives, one element is red
+   because a required value is empty, the firm fills it, the next snapshot shows it green.
+   Scoped under .cmm-ill. The resting state (no animation) is the finished picture, so
+   prefers-reduced-motion shows the final frame. */
+.cmm-ill-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:0 20px;align-items:end}
+.cmm-ill{margin:14px 0 0;padding:0;max-width:560px;--cmm-on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmm-ill{--cmm-on:#0b1020}}
+:root[data-theme="dark"] .cmm-ill{--cmm-on:#0b1020}
+@media (max-width:980px){.cmm-ill-row{grid-template-columns:minmax(0,1fr)}}
+@media print{.cmm-ill{display:none}.cmm-ill-row{display:block}}
+.cmm-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.cmm-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.cmm-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.cmm-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.cmm-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+.cmm-ill .ext{fill:var(--ink);font:700 12px var(--font)}
+.cmm-ill .mo{fill:var(--muted);font:500 10px var(--mono)}
+.cmm-ill .id{fill:var(--ink);font:500 12px var(--mono)}
+.cmm-ill .ico{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;stroke-linejoin:round}
+.cmm-ill .arrow path{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmm-ill .dot{fill:var(--accent);opacity:0}
+.cmm-ill .draw{stroke-dasharray:1;stroke-dashoffset:0}
+.cmm-ill .site{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;stroke-linejoin:round}
+.cmm-ill .tint{fill:var(--good-soft);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.cmm-ill .bad{fill:color-mix(in srgb,var(--st-bad) 38%,var(--surface));stroke:var(--bad);stroke-width:2;stroke-linejoin:round;opacity:0}
+.cmm-ill .fix{fill:color-mix(in srgb,var(--st-ok) 38%,var(--surface));stroke:var(--good);stroke-width:2;stroke-linejoin:round}
+.cmm-ill .win{fill:var(--surface);stroke:var(--ink);stroke-width:.9;stroke-linejoin:round;fill-opacity:.85}
+.cmm-ill .lead{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round}
+.cmm-ill .pin{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+.cmm-ill .row .tx{stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;opacity:.7}
+.cmm-ill .row .val{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.cmm-ill .ok rect{fill:var(--good);stroke:var(--good);stroke-width:1}
+.cmm-ill .ok path,.cmm-ill .no path{fill:none;stroke:var(--cmm-on);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cmm-ill .no rect{fill:var(--bad);stroke:var(--bad);stroke-width:1}
+.cmm-ill .no .gap{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1;stroke-dasharray:3 2}
+.cmm-ill .no{opacity:0}
+.cmm-ill .fill{transform-box:fill-box;transform-origin:left center}
+@media (prefers-reduced-motion:no-preference){
+  .cmm-ill .stage,.cmm-ill .stage *{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .cmm-ill .stage{animation-name:cmm-stage}
+  .cmm-ill .s1{animation-name:cmm-s1}
+  .cmm-ill .s2{animation-name:cmm-s2}
+  .cmm-ill .shaft{animation-name:cmm-shaft}
+  .cmm-ill .head{animation-name:cmm-head}
+  .cmm-ill .dot{animation-name:cmm-dot}
+  .cmm-ill .tint{animation-name:cmm-tint}
+  .cmm-ill .bad{animation-name:cmm-bad}
+  .cmm-ill .fix{animation-name:cmm-fix}
+  .cmm-ill .lead{animation-name:cmm-lead}
+  .cmm-ill .pin,.cmm-ill .tag{animation-name:cmm-tag}
+  .cmm-ill .fill{animation-name:cmm-fill}
+  .cmm-ill .r2 .no{animation-name:cmm-no}
+  .cmm-ill .r2 .ok{animation-name:cmm-fix}
+}
+@keyframes cmm-stage{0%,100%{opacity:0}4%,95%{opacity:1}}
+@keyframes cmm-s1{0%,4%{opacity:0;transform:translateX(-12px)}12%,100%{opacity:1;transform:none}}
+@keyframes cmm-s2{0%,58%{opacity:0;transform:translate(-12px,-6px)}67%,100%{opacity:1;transform:none}}
+@keyframes cmm-shaft{0%,11%{stroke-dashoffset:1}19%,100%{stroke-dashoffset:0}}
+@keyframes cmm-head{0%,16%{opacity:0}20%,100%{opacity:1}}
+@keyframes cmm-dot{0%,66%{opacity:0;transform:none}69%{opacity:1;transform:translateX(6px)}75%{opacity:1;transform:translateX(42px)}78%,100%{opacity:0;transform:translateX(50px)}}
+@keyframes cmm-tint{0%,19%{opacity:0}27%,100%{opacity:1}}
+@keyframes cmm-bad{0%,19%{opacity:0}27%,77%{opacity:1}85%,100%{opacity:0}}
+@keyframes cmm-fix{0%,77%{opacity:0}85%,100%{opacity:1}}
+@keyframes cmm-lead{0%,28%{stroke-dashoffset:1}35%,100%{stroke-dashoffset:0}}
+@keyframes cmm-tag{0%,30%{opacity:0}38%,100%{opacity:1}}
+@keyframes cmm-fill{0%,46%{transform:scaleX(0)}58%,100%{transform:none}}
+@keyframes cmm-no{0%,77%{opacity:1}85%,100%{opacity:0}}
+/* cmm-ill:end */
 </style>
 
 <header class="top"><div class="in">
@@ -124,8 +193,39 @@ select{min-height:var(--ctl);border:1px solid var(--line2);border-radius:var(--r
   <p class="example" role="note" id="exNote" hidden></p>
   <div id="fail"></div>
   <div id="app" hidden>
-    <div class="head"><div class="t" id="title"></div><div class="note" id="sub"></div></div>
-    <div id="verdict"></div>
+    <div class="cmm-ill-row">
+      <div>
+        <div class="head"><div class="t" id="title"></div><div class="note" id="sub"></div></div>
+        <div id="verdict"></div>
+      </div>
+    <!-- cmm-ill:start -->
+    <figure class="cmm-ill">
+      <svg viewBox="0 0 480 200" aria-hidden="true" focusable="false">
+        <defs><pattern id="cmm-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs>
+        <rect width="480" height="200" fill="url(#cmm-gp)"/>
+        <g class="stage">
+          <g class="snap s1"><path class="solid" d="M20 66h34l12 12v46h-46z"/><path class="ln" d="M54 66v12h12"/><text class="ext" x="27" y="99">.rvt</text><text class="mo" x="27" y="115">01</text></g>
+          <g class="snap s2"><path class="solid" d="M26 80h34l12 12v46h-46z"/><path class="ln" d="M60 80v12h12"/><text class="ext" x="33" y="113">.rvt</text><text class="mo" x="33" y="129">02</text></g>
+          <g class="arrow"><path class="shaft draw" pathLength="1" d="M92 118H146"/><path class="head" d="M140 112l8 6l-8 6"/><circle class="dot" cx="92" cy="118" r="3.2"/></g>
+          <path class="site" d="M214 186.8L307.6 140L238 105.2L144.4 152z"/>
+          <path class="solid" d="M214 176L238 164L238 128L214 140zM238 164L262 152L262 116L238 128zM262 152L286 140L286 104L262 116zM214 140L238 128L238 92L214 104zM238 128L262 116L262 80L238 92zM214 176L190 164L190 128L214 140zM190 164L166 152L166 116L190 128zM214 140L190 128L190 92L214 104zM190 128L166 116L166 80L190 92zM262 116L286 104L286 68L262 80zM214 104L286 68L238 44L166 80z"/>
+          <path class="tint" d="M214 176L238 164L238 128L214 140zM238 164L262 152L262 116L238 128zM262 152L286 140L286 104L262 116zM214 140L238 128L238 92L214 104zM238 128L262 116L262 80L238 92zM214 176L190 164L190 128L214 140zM190 164L166 152L166 116L190 128zM214 140L190 128L190 92L214 104zM190 128L166 116L166 80L190 92zM214 104L286 68L238 44L166 80z"/>
+          <path class="bad" d="M262 116L286 104L286 68L262 80z"/>
+          <path class="fix" d="M262 116L286 104L286 68L262 80z"/>
+          <path class="win" d="M221.2 161.6L230.8 156.8L230.8 141.7L221.2 146.5zM245.2 149.6L254.8 144.8L254.8 129.7L245.2 134.5zM269.2 137.6L278.8 132.8L278.8 117.7L269.2 122.5zM221.2 125.6L230.8 120.8L230.8 105.7L221.2 110.5zM245.2 113.6L254.8 108.8L254.8 93.7L245.2 98.5zM182.8 149.6L173.2 144.8L173.2 129.7L182.8 134.5zM206.8 125.6L197.2 120.8L197.2 105.7L206.8 110.5zM182.8 113.6L173.2 108.8L173.2 93.7L182.8 98.5zM206.3 172.2L197.7 167.8L197.7 142.6L206.3 147z"/>
+          <path class="lead draw" pathLength="1" d="M274 92H322"/><circle class="pin" cx="274" cy="92" r="2.6"/>
+          <g class="tag">
+            <rect class="solid" x="322" y="46" width="140" height="108" rx="8"/>
+            <path class="ico" d="M335 70v-9l8-4v9z"/><text class="id" x="350" y="69">#2417</text><line class="thin" x1="334" y1="80" x2="450" y2="80"/>
+            <g class="row"><line class="tx" x1="356" y1="96" x2="392" y2="96"/><g class="ok"><rect x="334" y="90" width="12" height="12" rx="2"/><path d="M337 96l2.5 2.5l4-5"/></g><rect class="val" x="402" y="91" width="48" height="10" rx="3"/></g>
+            <g class="row r2"><line class="tx" x1="356" y1="116" x2="392" y2="116"/><g class="no"><rect class="gap" x="402" y="111" width="48" height="10" rx="3"/><rect x="334" y="110" width="12" height="12" rx="2"/><path d="M337.5 113.5l5 5M342.5 113.5l-5 5"/></g><rect class="val fill" x="402" y="111" width="48" height="10" rx="3"/><g class="ok"><rect x="334" y="110" width="12" height="12" rx="2"/><path d="M337 116l2.5 2.5l4-5"/></g></g>
+            <g class="row"><line class="tx" x1="356" y1="136" x2="392" y2="136"/><g class="ok"><rect x="334" y="130" width="12" height="12" rx="2"/><path d="M337 136l2.5 2.5l4-5"/></g><rect class="val" x="402" y="131" width="48" height="10" rx="3"/></g>
+          </g>
+        </g>
+      </svg>
+    </figure>
+    <!-- cmm-ill:end -->
+    </div>
     <div class="cols">
       <div>
         <section class="card" aria-labelledby="h-where">
