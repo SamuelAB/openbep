@@ -130,7 +130,7 @@ def example(**meta):
 EXAMPLES.append(dict(id='montreal', lang='fr', group='public', named=True, plan='/montreal/plan/montreal-aquatic-centre.openbep.json',
     title='Ville de Montréal : l’étude de cas',
     who='Le plan de l’étude de cas de Montréal, tenu à jour avec elle. Conception-soumission-construction, plusieurs firmes de conception, puis l’entrepreneur à l’adjudication.',
-    story='Ouvrez le tableau de bord, puis changez une valeur dans le Builder (un responsable BIM, un délai de révision du donneur d’ouvrage) : le tableau de bord suit.',
+    story='Ouvrez le tableau de bord, puis changez une valeur dans le générateur de plan (un responsable BIM, un délai de révision du donneur d’ouvrage) : le tableau de bord suit.',
     en_title='City of Montréal: the case study',
     en_who='The plan from the Montréal case study, kept in step with it. Design-bid-build, several design firms, then the contractor at award.',
     en_story='Open the dashboard, then change a value in the Builder (a BIM lead, the owner’s review time): the dashboard follows.', make=None))
@@ -241,7 +241,7 @@ def rue():
     P['info']['split'] = 'Une maquette pour la chaussée et les trottoirs, une pour les conduites, une pour l’éclairage; le terrain et la géotechnique dans leurs propres maquettes'
     P['info']['datum'] = 'NAD83(SCRS) / MTM, fuseau du site; altitudes selon le CGVD2013; chaînage rattaché à l’axe de la rue'
     P['comm']['cdeName'] = 'Dossier partagé de la Ville, avec les quatre états (en cours, partagé, publié, archivé) tenus par dossiers'
-    P['contract']['form'] = 'Contrat de services professionnels de la Ville pour la conception; contrat de construction au plus bas soumissionnaire conforme, avec le cahier des charges de la Ville et les clauses BIM du présent plan'
+    P['contract']['form'] = 'Contrat de services professionnels de la Ville pour la conception; contrat de construction au plus bas soumissionnaire conforme, avec le devis de la Ville et les clauses BIM du présent plan'
     P['abp'] = {k: v for k, v in P['abp'].items() if k == 'civil'}
     P['abp']['civil'].update(info='Conduites, regards, vannes et branchements relevés avant le remblayage')
     P['records'] = [rec('survey', 'civil', 'all', '2025', rel='good', parts='Relevé topographique de la rue, des bordures et des regards visibles', madeBy='surveyor'),
@@ -1115,6 +1115,16 @@ EX_CSS = """/* Made by examples/tools/make_examples.py: edit that file, not this
 .exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:14px;margin:12px 0 28px}
 .ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
 .ex[hidden]{display:none}
+.grp h2 .gl{font:500 .85rem 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted);margin-left:8px}
+.tags .br{flex-basis:100%;height:0;padding:0;margin:0;background:none;border:0}
+.ex .cnt{font-size:.82rem;color:var(--muted);margin:0 0 10px}
+.vw{justify-self:start;display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:end}.vw button{font:inherit;font-size:.9rem;font-weight:600;padding:6px 12px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+.vw button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.exlist .exs{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.exlist .ex{border:0;border-top:1px solid var(--line);border-radius:0}.exlist .ex:first-child{border-top:0}.exlist .ex .pic,.exlist .ex .who,.exlist .ex .acts .btn:not(.pri){display:none!important}
+.exlist .ex .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) max-content auto;gap:4px 16px;align-items:center;padding:8px 14px}
+.exlist .ex h3,.exlist .ex .tags,.exlist .ex .cnt,.exlist .ex .acts{margin:0}.exlist .ex h3{font-size:.95rem}.exlist .tags .br{display:none}.exlist .tags{gap:0 6px}.exlist .ex .cnt{white-space:nowrap}.exlist .tags li,.exlist .tags li.m{background:none;padding:0;font-weight:500;font-size:.82rem;color:var(--muted)}.exlist .tags li:not(:last-child)::after{content:' ·'}.exlist .tags li.br::after{content:none}.exlist .ex .acts .btn{padding:5px 10px;font-size:.85rem}
+@media (max-width:760px){.exlist .ex .in{grid-template-columns:1fr auto}.exlist .ex h3{grid-column:1/-1}.exlist .ex .cnt{display:none}}
 .ex .pic{display:block;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 10px 0}
 .ex .in{padding:12px 16px 14px;display:flex;flex-direction:column;flex:1}
 .ex h3{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.ex h3 a{color:inherit;text-decoration:none}.ex h3 a:hover{text-decoration:underline}
@@ -1127,7 +1137,7 @@ EX_CSS = """/* Made by examples/tools/make_examples.py: edit that file, not this
 .sim{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:.95rem}
 .none{color:var(--muted);padding:20px 0}
 /* one example */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:20px;align-items:center;margin:8px 0 6px}.hero .pic{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:20px;align-items:start;margin:8px 0 6px}.hero .pic{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px 0}
 .hero h1{margin:0 0 8px}.crumb{font-size:.9rem;margin:14px 0 0}.crumb a{text-decoration:none}
 .cust{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:10px;padding:0;margin:12px 0;list-style:none}
 .cust li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:.95rem}
@@ -1135,13 +1145,13 @@ dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:
 .fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;margin:10px 0}.fig svg{display:block;min-width:720px}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 table.lodx{border-collapse:collapse;width:100%;font-size:.9rem}table.lodx th,table.lodx td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:middle;white-space:nowrap}table.lodx td:first-child{white-space:normal;min-width:13rem}
-table.lodx thead th{background:var(--sunk);font-size:.8rem}table.lodx tr.d td{background:var(--sunk);font-weight:700}
+table.lodx thead th{background:var(--sunk);font-size:.8rem}table.lodx thead .fc{display:block;margin:3px 0 0;color:var(--ink)}table.lodx tr.d td{background:var(--sunk);font-weight:700}
 .lv{display:inline-block;min-width:2.6em;text-align:center;padding:1px 6px;border-radius:4px;font:600 .82rem ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line)}
 .fc{display:inline-block;margin-left:6px;padding-left:5px;border-left:5px solid var(--c,#888);font:600 .78rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;padding:0;list-style:none;font-size:.88rem}.key .fc{margin-left:0;color:var(--ink)}
-.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:10px;padding:0;margin:12px 0;list-style:none}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:10px;padding:0;margin:12px 0;list-style:none}
 .packs li{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c,#888);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
-.packs b.code{font:700 1rem ui-monospace,Menlo,Consolas,monospace}.packs small{color:var(--muted)}
+.packs .btn{margin-top:auto;align-self:start}.packs b.code{font:700 1rem ui-monospace,Menlo,Consolas,monospace}.packs small{color:var(--muted)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.card h3{margin:0 0 6px}
 .fig.live{position:relative;left:50%;transform:translateX(-50%);width:calc(100vw - 48px);max-width:1900px;box-sizing:border-box}.fig.live iframe{display:block;width:100%;height:0;border:0;visibility:hidden}.fig.live.on iframe{visibility:visible}.fig.live.on>svg{display:none}.fig.live.on{padding:10px 12px;overflow:hidden}
 .lodhint{font-size:.92rem;color:var(--muted);margin:6px 0}
@@ -1174,15 +1184,15 @@ PAGE = {
    lede='Find a project that looks like yours. Each example is a full BIM execution plan fitted to one kind of owner, with its own standard and its own contract method. Open its page to see what it produces: the timeline, the LOD table, and a LOD table for each firm.',
    sim='These owners and projects are made up to show what a plan looks like for each kind of client. The models, firms and numbers in the dashboards are simulated from the plan. No real project was measured, and no owner has reviewed its example.',
    groups={'public': 'Quebec public owners', 'private': 'Quebec private owners', 'canada': 'Elsewhere in Canada', 'other': 'Other countries'},
-   see='See this example', open='Open in the Builder', dash='See its dashboard', lang_note={'fr': 'In French', 'ja': 'In Japanese', 'en': ''},
+   see='See this example', open='Open in the Builder', dash='See its dashboard', lang_note={'fr': 'In French', 'ja': 'In Japanese', 'en': ''}, grp_note={'fr': 'plans in French', 'ja': 'plans in Japanese'}, v_cards='Cards', v_list='List', v_lab='View', cnt=('milestones', 'BIM uses', 'element types'),
    builder='Open the BEP Builder', other=('fr/', 'fr', 'Français'), f_asset='Kind of asset', f_sector='Sector', f_work='New or existing', f_mode='Contract method', f_all='All', f_n='examples', f_n1='example', f_none='No example matches these choices yet. Change one of them.'),
  'fr': dict(htmllang='fr-CA', up='../../', title='Des plans types qui ressemblent à votre projet', css='../examples.css',
    desc='Des plans de gestion BIM complets pour donneurs d’ouvrage publics et privés : hôpitaux, écoles, transport collectif, ponts, usines, habitation. Chacun montre comment il a été adapté et ce qu’il produit.',
    lede='Trouvez un projet qui ressemble au vôtre. Chaque exemple est un plan de gestion BIM complet, adapté à un type de donneur d’ouvrage, avec sa propre norme et son propre mode de réalisation. Ouvrez sa page pour voir ce qu’il produit : l’échéancier, le tableau LOD et un tableau LOD pour chaque firme.',
    sim='Ces donneurs d’ouvrage et ces projets sont fictifs : ils montrent à quoi ressemble un plan pour chaque type de client. Les maquettes, les firmes et les chiffres des tableaux de bord sont simulés à partir du plan. Aucun projet réel n’a été mesuré, et aucun donneur d’ouvrage n’a révisé son exemple.',
    groups={'public': 'Donneurs d’ouvrage publics du Québec', 'private': 'Donneurs d’ouvrage privés du Québec', 'canada': 'Ailleurs au Canada', 'other': 'Ailleurs dans le monde'},
-   see='Voir cet exemple', open='Ouvrir dans le Builder', dash='Voir son tableau de bord', lang_note={'en': 'En anglais', 'ja': 'En japonais', 'fr': ''},
-   builder='Ouvrir le BEP Builder', other=('../', 'en', 'English'), f_asset='Type d’ouvrage', f_sector='Secteur', f_work='Neuf ou existant', f_mode='Mode de réalisation', f_all='Tous', f_n='exemples', f_n1='exemple', f_none='Aucun exemple ne correspond encore à ces choix. Changez-en un.'),
+   see='Voir cet exemple', open='Ouvrir dans le générateur', dash='Voir son tableau de bord', lang_note={'en': 'En anglais', 'ja': 'En japonais', 'fr': ''}, grp_note={'en': 'plans en anglais', 'ja': 'plans en japonais'}, v_cards='Fiches', v_list='Liste', v_lab='Affichage', cnt=('jalons', 'usages BIM', 'types d’éléments'),
+   builder='Ouvrir le générateur de plan', other=('../', 'en', 'English'), f_asset='Type d’actif', f_sector='Secteur', f_work='Neuf ou existant', f_mode='Mode de réalisation', f_all='Tous', f_n='exemples', f_n1='exemple', f_none='Aucun exemple ne correspond encore à ces choix. Changez-en un.'),
 }
 
 # The page of one example, in the language of its plan.
@@ -1200,14 +1210,14 @@ SHEET = {
    lod_hint='Click a level in the table to see what it requires for that element: what must be drawn in 3D and which Revit parameters must be filled in.',
    l_draw='What must be drawn in 3D', l_par='Revit parameters to fill in', l_new='New at this stage', l_none='Not modelled at this stage', l_2d='2D drawing only: nothing to model in 3D',
    l_sym='A symbol or an allowance is enough: no measured 3D geometry yet', l_close='Close', l_by='Modelled by', l_noet='The plan lists no element type under this line.', l_nothing='Nothing more', l_same='Same level as the stage before: nothing new to add.', l_old='Already required at the stage before'),
- 'fr': dict(htmllang='fr-CA', back='Tous les exemples', open='Ouvrir dans le Builder et le modifier', dash='Voir son tableau de bord', builder='Ouvrir le BEP Builder',
+ 'fr': dict(htmllang='fr-CA', back='Tous les exemples', open='Ouvrir dans le générateur et le modifier', dash='Voir son tableau de bord', builder='Ouvrir le générateur de plan',
    sim='Un donneur d’ouvrage et un projet fictifs. Les firmes, les maquettes et les chiffres du tableau de bord sont simulés à partir du plan; aucun projet réel n’a été mesuré.',
    h_cust='Ce qui a été adapté à ce donneur d’ouvrage', h_facts='Le plan en bref', ms_names='Jalons nommés à la façon du donneur d’ouvrage',
    h_time='Échéancier du projet', p_time='Tracé à partir des dates des jalons du plan. La largeur de chaque étape montre sa durée.',
    h_lod='Tableau LOD : qui modélise quoi, à quel niveau', p_lod='Une ligne par type d’élément, une colonne par étape. Chaque case donne le niveau de développement (LOD) et l’équipe qui modélise l’élément à cette étape.',
    h_packs='Un tableau LOD pour chaque firme', p_packs='Chaque firme reçoit seulement ses propres lignes, avec les autres équipes en retrait, pour le contexte. Elle chiffre sa modélisation à partir de ce tableau et peut y confronter sa propre maquette avant de la déposer.',
    pack='Ouvrir son tableau LOD', rows='lignes', types='types d’éléments', p_deliv_n='Chaque livrable BIM et le premier jalon où il est dû. Le graphique complet, avec qui produit chaque livrable, s’affiche sur un écran plus large.', h_deliv='Échéancier des livrables', p_deliv='Chaque livrable BIM, qui le produit et le jalon où il est dû. Les losanges de la bande foncée sont les acceptations du donneur d’ouvrage.',
-   h_next='Faites-en le vôtre', p_next='Ouvrez le plan dans le Builder et changez ce que vous voulez : le donneur d’ouvrage, les firmes, les jalons, un niveau du tableau. Tout ce que montre cette page est produit à partir du plan, donc tout suit.',
+   h_next='Faites-en le vôtre', p_next='Ouvrez le plan dans le générateur de plan et changez ce que vous voulez : le donneur d’ouvrage, les firmes, les jalons, un niveau du tableau. Tout ce que montre cette page est produit à partir du plan, donc tout suit.',
    uses='Usages BIM de ce plan', levels='Niveaux', teams='Équipes', blocking='problèmes bloquants',
    p_zoom='Chargement de l’échéancier avec zoom…', t_time='Échéancier du projet, avec zoom', t_deliv='Échéancier des livrables, avec zoom',
    lod_hint='Cliquez sur un niveau dans le tableau pour voir ce qu’il exige pour cet élément : ce qui doit être dessiné en 3D et les paramètres Revit à remplir.',
@@ -1271,7 +1281,7 @@ def texts(ex, L):
 def tag_list(ex, L, note=''):
     lab, t = LABEL[L], ex['tags']
     g = lambda k: LABEL[L][k].get(t[k]) or LABEL['en'][k][t[k]]
-    return ('<ul class="tags">' + f'<li>{esc(g("sector"))}</li><li>{esc(g("work"))}</li><li class="m">{esc(g("mode"))}</li>'
+    return ('<ul class="tags">' + f'<li>{esc(g("sector"))}</li><li>{esc(g("work"))}</li><li class="br" aria-hidden="true"></li><li class="m">{esc(g("mode"))}</li>'
             + (f'<li class="l">{esc(note)}</li>' if note else '') + '</ul>')
 
 
@@ -1280,10 +1290,15 @@ def page(L):
     cards = []
     for g, gname in P['groups'].items():
         items = []
+        langs = {ex['lang'] for ex in EXAMPLES if ex['group'] == g}
+        one = langs.pop() if len(langs) == 1 else None      # the whole group is in one language: say it once, in the heading
+        gnote = f' <small class="gl">{P["grp_note"][one]}</small>' if one and one != L else ''
         for ex in EXAMPLES:
             if ex['group'] != g:
                 continue
             t, w, st = texts(ex, L)
+            sh = sheet_of(ex) or {}
+            cnt = ' · '.join(f'{n} {lab}' for n, lab in zip((len(sh.get('ms', [])), len(sh.get('uses', [])), sh.get('ntypes', 0)), P['cnt']) if n)
             b = P['up'] + 'app/bep-builder.html?plan=' + ex['plan'] + '&lang=' + ex['lang']
             own = P['up'] + 'examples/' + ex['id'] + '/'
             tg = ex['tags']
@@ -1291,13 +1306,14 @@ def page(L):
       <a class="pic" href="{own}" tabindex="-1" aria-hidden="true">{art.svg(ex.get('art'))}</a>
       <div class="in">
       <h3><a href="{own}">{esc(t)}</a></h3>
-      {tag_list(ex, L, P['lang_note'][ex['lang']])}
+      {tag_list(ex, L, '' if one else P['lang_note'][ex['lang']])}
       <p class="who">{esc(w)}</p>
+      <p class="cnt">{cnt}</p>
       <p class="acts"><a class="btn pri" href="{own}">{P['see']}</a> <a class="btn" href="{esc(b)}">{P['open']}</a></p>
       </div>
     </article>""")
         if items:
-            cards.append(f'  <section class="grp"><h2>{gname}</h2>\n  <div class="exs">\n' + '\n'.join(items) + '\n  </div></section>')
+            cards.append(f'  <section class="grp"><h2>{gname}{gnote}</h2>\n  <div class="exs">\n' + '\n'.join(items) + '\n  </div></section>')
     o = P['other']
     used = {k: [v for v in LABEL[L][k] if any(ex['tags'][k] == v for ex in EXAMPLES)] for k in ('asset', 'sector', 'work', 'mode')}
     opt = lambda k: f'<option value="">{P["f_all"]}</option>' + ''.join(f'<option value="{v}">{esc(LABEL[L][k][v])}</option>' for v in used[k])
@@ -1320,6 +1336,7 @@ def page(L):
     <label>{P['f_sector']}<select data-f="sector">{opt('sector')}</select></label>
     <label>{P['f_work']}<select data-f="work">{opt('work')}</select></label>
     <label>{P['f_mode']}<select data-f="mode">{opt('mode')}</select></label>
+    <span class="vw" role="group" aria-label="{P['v_lab']}"><button type="button" data-v="cards" aria-pressed="true">{P['v_cards']}</button><button type="button" data-v="list" aria-pressed="false">{P['v_list']}</button></span>
     <span class="n" id="exn" aria-live="polite"></span>
   </form>
   <p class="none" id="exnone" hidden>{P['f_none']}</p>
@@ -1332,7 +1349,9 @@ f.hidden=false;S.forEach(function(s){{var v=q.get(s.dataset.f);if(v&&[].some.cal
 function go(){{var k=0;[].forEach.call(document.querySelectorAll('.ex'),function(c){{var ok=S.every(function(s){{return !s.value||c.dataset[s.dataset.f]===s.value}});c.hidden=!ok;if(ok)k++}});
 [].forEach.call(document.querySelectorAll('.grp'),function(g){{g.hidden=!g.querySelector('.ex:not([hidden])')}});n.textContent=k+' '+(k===1?'{P['f_n1']}':'{P['f_n']}');none.hidden=k>0;
 var p=S.filter(function(s){{return s.value}}).map(function(s){{return s.dataset.f+'='+s.value}}).join('&');history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}}
-S.forEach(function(s){{s.addEventListener('change',go)}});go()}})();
+S.forEach(function(s){{s.addEventListener('change',go)}});go();
+var B=[].slice.call(f.querySelectorAll('.vw button'));function view(v){{document.body.classList.toggle('exlist',v==='list');B.forEach(function(b){{b.setAttribute('aria-pressed',String(b.dataset.v===v))}});try{{localStorage.setItem('openbep-ex-view',v)}}catch(e){{}}}}
+B.forEach(function(b){{b.addEventListener('click',function(){{view(b.dataset.v)}})}});try{{if(localStorage.getItem('openbep-ex-view')==='list')view('list')}}catch(e){{}}}})();
 </script>
 <script src="{P['up']}assets/langlinks.js" defer></script>
 </body>
@@ -1384,12 +1403,16 @@ def sheet_page(ex, sh):
     lc = sh['lodcol']
     fcol = {f['v']: f for f in sh['firms']}
 
+    ncol = len(sh['stages'])
+    cols = [{c[1] for d in sh['lod'] for r in d['rows'] for c in [r['cells'][j]] if c[0] != '—'} for j in range(ncol)]
+    solo = [next(iter(x)) if len(x) == 1 and next(iter(x)) in fcol else None for x in cols]   # one author for the whole stage: named once, in the heading
+
     def cell(c, k, j):
         v, a = c
         if v == '—':
             return '<td><span class="lv" style="border-style:dashed;color:var(--muted)">—</span></td>'
         col = lc.get(v) or ['#ddd', '#111']
-        f = fcol.get(a)
+        f = None if solo[j] else fcol.get(a)
         return (f'<td><button type="button" class="lv lvb" data-r="{k}" data-s="{j}" data-v="{esc(v)}" aria-expanded="false" style="background:{col[0]};color:{col[1]};border-color:{col[0]}">{esc(v)}</button>'
                 + (f'<span class="fc" style="--c:{f["col"]}">{esc(f["code"])}</span>' if f else '') + '</td>')
 
@@ -1457,7 +1480,7 @@ def sheet_page(ex, sh):
   <p>{T['p_lod']}</p>
   <p class="lodhint">{T['lod_hint']}</p>
   <ul class="key">{firmkey}</ul>
-  <div class="scroll"><table class="lodx" id="lodx"><thead><tr><th></th>{''.join(f'<th>{esc(s)}</th>' for s in sh['stages'])}</tr></thead><tbody>{rows}</tbody></table></div>
+  <div class="scroll"><table class="lodx" id="lodx"><thead><tr><th></th>{''.join(f'<th>{esc(s)}' + (f'<span class="fc" style="--c:{fcol[solo[j]]["col"]}">{esc(fcol[solo[j]]["code"])}</span>' if solo[j] else '') + '</th>' for j, s in enumerate(sh['stages']))}</tr></thead><tbody>{rows}</tbody></table></div>
   <ul class="key">{lvkey}</ul>
 
   <h2>{T['h_packs']}</h2>
