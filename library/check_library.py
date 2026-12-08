@@ -35,6 +35,32 @@ for i, r in enumerate(rows, start=2):
     for k in ('Family (FR)', 'Element type', 'Revit category id', 'Templates', 'Kind', 'Assembly Code', 'Description'):
         if r[k] != first[k]: errors.append(f'row {i}: {k} differs from the first row of {fam}')
 
+# compositions.csv: wall, floor, roof and ceiling types (same rules as CompositionList.cs in the add-in)
+CLASSES = {'Concrete', 'Masonry', 'Metal', 'Wood', 'Gypsum', 'Insulation', 'Membrane', 'Glass', 'Finish', 'Plastic', 'Earth', 'Generic'}
+WALLFN = {'Exterior', 'Interior', 'Foundation', 'Retaining', 'Soffit', 'Core-shaft'}
+LAYERFN = {'Structure', 'Substrate', 'Insulation', 'Finish1', 'Finish2', 'Membrane'}
+comps, matfr = {}, {}
+for i, r in enumerate(csv.DictReader(open(root / 'library/compositions.csv', encoding='utf-8-sig')), start=2):
+    name = r['Composition']
+    first = comps.setdefault(name, {'row': r, 'layers': []})['row']
+    if first is r:
+        if not re.fullmatch(r'OB_(Wall|Floor|Roof|Ceiling)_[A-Za-z0-9-]+(_[A-Za-z0-9-]+)*_\d+', name): errors.append(f'compositions row {i}: name "{name}" does not follow OB_<Kind>_<...>_<total mm>')
+        if not name.startswith('OB_' + r['Kind'] + '_'): errors.append(f'compositions row {i}: the name must start with OB_{r["Kind"]}_')
+        if (r['Kind'] == 'Wall') != (r['Function'] in WALLFN): errors.append(f'compositions row {i}: walls, and only walls, have a Function')
+        if not r['Composition (FR)']: errors.append(f'compositions row {i}: French name missing')
+    for k in ('Composition (FR)', 'Kind', 'Function', 'Assembly Code', 'Description'):
+        if r[k] != first[k]: errors.append(f'compositions row {i}: {k} differs from the first row of {name}')
+    t = float(r['Thickness mm'])
+    if r['Layer function'] not in LAYERFN: errors.append(f'compositions row {i}: unknown layer function {r["Layer function"]}')
+    if (r['Layer function'] == 'Membrane') != (t == 0): errors.append(f'compositions row {i}: membranes, and only membranes, are 0 mm')
+    m = re.fullmatch(r'OB_([A-Za-z]+)_[A-Za-z0-9-]+(_[A-Za-z0-9-]+)?', r['Material'])
+    if not m or m.group(1) not in CLASSES: errors.append(f'compositions row {i}: material {r["Material"]} does not follow OB_<Class>_<Material>_<Detail> with one of the 12 classes')
+    if matfr.setdefault(r['Material'], r['Material (FR)']) != r['Material (FR)']: errors.append(f'compositions row {i}: {r["Material"]} has two French names')
+    comps[name]['layers'].append(t)
+for name, c in comps.items():
+    if abs(sum(c['layers']) - int(name.rsplit('_', 1)[1])) > 0.5: errors.append(f'{name}: the layers add up to {sum(c["layers"]):g} mm')
+
 for e in errors: print('ERROR', e)
+print(f'{len(comps)} compositions, {len(matfr)} materials.')
 print(f'{len(fams)} families, {len(rows)} types, {sum(len(shared.get(r["Element type"], ())) for r in fams.values())} shared parameters in all. {len(errors)} errors.')
 sys.exit(1 if errors else 0)
