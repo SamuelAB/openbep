@@ -111,6 +111,24 @@ namespace OpenBepSync
             foreach (var d in diag) Log("  placed " + d);
             if (view != null) { try { uidoc.ActiveView = view; } catch (Exception ex) { Log("could not open the view: " + ex.Message); } }
 
+            // 4b. Wall, floor, roof and ceiling types from compositions.csv.
+            var compsCsv = Path.Combine(Path.GetDirectoryName(csv), "compositions.csv");
+            if (File.Exists(compsCsv))
+            {
+                try
+                {
+                    var comps = CompositionList.Read(compsCsv, out var cerr);
+                    foreach (var e in cerr) Log("  compositions error " + e);
+                    foreach (var l in CompositionBuilder.Build(doc, comps)) Log("COMPOSITION " + l);
+                    foreach (var ht in new FilteredElementCollector(doc).OfClass(typeof(HostObjAttributes)).Cast<HostObjAttributes>().Where(x => x.Name.StartsWith("OB_")))
+                    {
+                        var cs = ht.GetCompoundStructure();
+                        Log($"  type {ht.Name}: {(cs == null ? "no layers" : string.Join(" | ", cs.GetLayers().Select(y => $"{y.Function} {doc.GetElement(y.MaterialId)?.Name} {y.Width * 304.8:0}")))}");
+                    }
+                }
+                catch (Exception ex) { Log("COMPOSITIONS failed: " + ex); }
+            }
+
             // 5. Pictures: the 3D showroom and the level's plan.
             var ids = new List<ElementId>();
             if (view != null) ids.Add(view.Id);
@@ -150,6 +168,9 @@ namespace OpenBepSync
             var reqs = Get("requirements");
             if (reqs != null) ExportSnapshot(doc, reqs);
 
+            // 10. Clean up families on the door family: unplace all but one type, add a junk parameter, plan, run, read again.
+            if (bindings != null) CleanUpFamilies(doc, bindings);
+
             doc.Save();
             Log("SAVED " + rvt);
         }
@@ -179,6 +200,49 @@ namespace OpenBepSync
                 }
             }
             catch (Exception ex) { Log("SNAPSHOT failed: " + ex); }
+        }
+
+        static void CleanUpFamilies(Document doc, string bindings)
+        {
+            try
+            {
+                var fam = new FilteredElementCollector(doc).OfClass(typeof(Family)).Cast<Family>().FirstOrDefault(f => f.Name.StartsWith("OpenBEP_Door"));
+                if (fam == null) { Log("CLEANUP no OpenBEP door family in the project"); return; }
+                var symbols = fam.GetFamilySymbolIds().ToList();
+                using (var t = new Transaction(doc, "OpenBEP autotest: keep one door type placed"))
+                {
+                    t.Start();
+                    var others = new FilteredElementCollector(doc).OfClass(typeof(FamilyInstance)).Cast<FamilyInstance>()
+                        .Where(i => symbols.Skip(1).Contains(i.Symbol.Id)).Select(i => i.Id).ToList();
+                    doc.Delete(others);
+                    Log($"CLEANUP deleted {others.Count} door instances of the other types: {t.Commit()}");
+                }
+                var fd = doc.EditFamily(fam);
+                using (var t = new Transaction(fd, "OpenBEP autotest: junk parameter"))
+                {
+                    t.Start();
+                    fd.FamilyManager.AddParameter("Test_Junk", GroupTypeId.Data, SpecTypeId.String.Text, false);
+                    t.Commit();
+                }
+                fd.LoadFamily(doc, new AutoLoadOptions());
+                fd.Close(false);
+                var keep = KeepList.FromBindingList(File.ReadAllText(bindings, Encoding.UTF8));
+                var facts = FamilyCleanup.Read(doc, null, new[] { fam.Name });
+                var lines = facts.SelectMany(f => CleanupRules.Plan(f, keep)).ToList();
+                foreach (var f in facts) Log("CLEANUP before: " + CleanupRules.Summary(f, lines) + (f.ReadError != null ? " read error " + f.ReadError : ""));
+                foreach (var l in lines) Log($"  cleanup {l.Kind} {l.Action} '{l.Current}' {(l.New != "" ? "> '" + l.New + "' " : "")}{l.Used}; {l.Rule} {l.Note}");
+                var report = FamilyCleanup.Apply(doc, lines, Path.Combine(outDir, "originals"));
+                foreach (var r in report) Log("  cleanup run " + r);
+                var after = FamilyCleanup.Read(doc, null, new[] { fam.Name });
+                foreach (var f in after) Log($"CLEANUP after: {f.Name} {f.Types.Count} types ({string.Join(", ", f.Types.Select(x => x.name + " " + x.placed))}), {f.Parameters.Count(p => !p.BuiltIn)} own parameters, junk {(f.Parameters.Any(p => p.Name == "Test_Junk") ? "still there" : "gone")}");
+            }
+            catch (Exception ex) { Log("CLEANUP failed: " + ex); }
+        }
+
+        class AutoLoadOptions : IFamilyLoadOptions
+        {
+            public bool OnFamilyFound(bool familyInUse, out bool overwriteParameterValues) { overwriteParameterValues = true; return true; }
+            public bool OnSharedFamilyFound(Family sharedFamily, bool familyInUse, out FamilySource source, out bool overwriteParameterValues) { source = FamilySource.Family; overwriteParameterValues = true; return true; }
         }
 
         static void CreateViews(Document doc)

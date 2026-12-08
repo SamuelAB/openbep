@@ -19,7 +19,7 @@ namespace OpenBepSync
         /// same keys ("Indice de résistance au feu" is written as "Fire Rating"). Names are tried with Enum.TryParse, so a
         /// name missing from a Revit version is skipped. The shown name is always tried first.
         /// </summary>
-        static readonly Dictionary<string, string[]> BuiltIns = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+        internal static readonly Dictionary<string, string[]> BuiltIns = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
         {
             ["Assembly Code"] = new[] { "UNIFORMAT_CODE" },
             ["Description"] = new[] { "ALL_MODEL_DESCRIPTION" },
