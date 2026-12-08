@@ -56,6 +56,29 @@ Icons are decoration: always `aria-hidden="true"`, never the only carrier of mea
 | `i-bulb` | `icons/bulb.svg` | Idea, summary: a light bulb |
 | `i-book` | `icons/book.svg` | Sources, contents: an open book |
 | `i-quote` | `icons/quote.svg` | What people say: a speech bubble |
+| `i-print` | `icons/print.svg` | Print or save as PDF |
+| `i-download` | `icons/download.svg` | Save or download a file |
+| `i-upload` | `icons/upload.svg` | Open a file from your computer |
+| `i-plus` | `icons/plus.svg` | Add a row or item |
+| `i-reset` | `icons/reset.svg` | Start over or refresh |
+| `i-undo` | `icons/undo.svg` | Undo |
+| `i-share` | `icons/share.svg` | Share with the team |
+| `i-copy` | `icons/copy.svg` | Copy to the clipboard |
+| `i-close` | `icons/close.svg` | Close a panel |
+| `i-back` | `icons/back.svg` | Go back |
+| `i-home` | `icons/home.svg` | Home page |
+| `i-eye` | `icons/eye.svg` | Show |
+| `i-trend` | `icons/trend.svg` | Compliance over time: a rising line |
+| `i-calendar` | `icons/calendar.svg` | Calendar file |
+| `i-table` | `icons/table.svg` | A table or CSV |
+| `i-person` | `icons/person.svg` | One person (add a person) |
+
+## Menus and action buttons on every page: `icons.css`
+
+Every page links `assets/icons.css` just before `</head>` (Builder and Scorecard: after their `<style>`). It puts an icon
+before each top-menu link (matched by where the link goes) and each action button (matched by id or attribute), with a
+CSS mask, so no page text changes. A new page: add the link, and a new menu target or button: add one line in
+`icons.css`. Then run `python3 translations/tools/css_version.py`.
 
 ## Two-tone icons (home page)
 
