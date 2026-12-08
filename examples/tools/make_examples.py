@@ -1084,6 +1084,11 @@ def build():
         P = ex['make']()
         P['lang'] = ex['lang']
         P['country'] = ex.get('country') or 'ca'
+        # A due milestone must be one the plan uses: 'Existing conditions model accepted' is only on for a renovation (the Builder's own order: exist, concept, start).
+        if not P['project'].get('renovation'):
+            for d in (P.get('ud') or {}).values():
+                if d.get('due') == 'exist':
+                    d['due'] = 'concept' if (P['project'].get('stages') or {}).get('concept', True) else 'start'
         files[f"examples/plans/{ex['id']}.openbep.json"] = json.dumps(P, ensure_ascii=False, indent=1) + '\n'
     for ex in EXAMPLES:
         ex['tags'] = tags(ex, plan_of(ex, files))
@@ -1135,7 +1140,6 @@ table.lodx thead th{background:var(--sunk);font-size:.8rem}table.lodx tr.d td{ba
 .packs li{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c,#888);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
 .packs b.code{font:700 1rem ui-monospace,Menlo,Consolas,monospace}.packs small{color:var(--muted)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.card h3{margin:0 0 6px}
-@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{max-width:20rem}}
 .fig.live{position:relative;left:50%;transform:translateX(-50%);width:calc(100vw - 48px);max-width:1900px;box-sizing:border-box}.fig.live iframe{display:block;width:100%;height:0;border:0;visibility:hidden}.fig.live.on iframe{visibility:visible}.fig.live.on>svg{display:none}.fig.live.on{padding:10px 12px;overflow:hidden}
 .lodhint{font-size:.92rem;color:var(--muted);margin:6px 0}
 button.lvb{cursor:pointer;font:600 .82rem ui-monospace,Menlo,Consolas,monospace;line-height:inherit}button.lvb:hover,button.lvb.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}button.lvb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button.lvb.flash{animation:lvf .65s ease-in-out 4}
@@ -1146,8 +1150,18 @@ table.lodx tr.lreq>td{white-space:normal;background:var(--bg);padding:0;border-b
 .lq-et{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}.lq-et h4{margin:0 0 6px;font-size:1rem}.lq-et h5{margin:0 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.lq-et h5 b{color:var(--ink)}
 .lq-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:8px 24px}.lq-et ul{margin:0;padding-left:1.1rem;font-size:.92rem}.lq-et li{margin:2px 0}.lq-g{margin:6px 0 2px;font-size:.85rem;font-weight:600;color:var(--muted)}.lq-g.nw{color:var(--ink)}.lq-g.nw::before{content:'';display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--accent);margin-right:6px}
 .lq-no,.lq-same{color:var(--muted);font-size:.92rem;margin:2px 0}
-@media (max-width:760px){.fig.live{width:auto;left:0;transform:none}dl.facts{grid-template-columns:minmax(0,1fr);gap:2px}dl.facts dd{margin-bottom:8px}}
 @media print{.fig.live{width:auto;left:0;transform:none}.fig.live iframe{display:none}.fig.live.on>svg{display:block}.lq-x{display:none}}
+.narrow{display:none}
+.msl{list-style:none;margin:10px 0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}.msl li{display:grid;grid-template-columns:7.2rem 1fr;gap:10px;padding:7px 12px;border-top:1px solid var(--line);font-size:.92rem}
+.msl li:first-child{border-top:0}.msl li.sg{display:block;background:var(--sunk);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.msl b{font-weight:600;font-variant-numeric:tabular-nums}
+.dvl{list-style:none;margin:10px 0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.dvl li{padding:7px 12px;border-top:1px solid var(--line);font-size:.92rem}.dvl li:first-child{border-top:0}.dvl small{display:block;color:var(--muted)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{max-width:20rem}
+.wide{display:none}.narrow{display:block}ol.narrow,ul.narrow{display:block}
+dl.facts{grid-template-columns:1fr;gap:0}dl.facts dd{margin:0 0 10px;overflow-wrap:anywhere}
+.scroll{overflow:visible}table.lodx{table-layout:fixed;font-size:.78rem}table.lodx th,table.lodx td{padding:6px 3px;white-space:normal;overflow-wrap:anywhere;hyphens:auto;vertical-align:top}
+table.lodx th:first-child,table.lodx td:first-child{width:27%;min-width:0;padding-left:8px}table.lodx thead th{font-size:.62rem;line-height:1.2;position:sticky;top:0}
+table.lodx .lv{display:block;width:max-content;margin:0 0 2px}table.lodx .fc{display:block;font-size:.62rem;padding-left:4px;margin:0}
+.exf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exf select{width:100%;min-width:0}.exf .n{grid-column:1/-1;margin:0}}
 @media print{header.top,.acts,.crumb,.exf{display:none}.fig,.scroll{overflow:visible;border:0}.lv,.fc{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 """
 
@@ -1176,7 +1190,7 @@ SHEET = {
    h_time='Project timeline', p_time='Drawn from the plan’s milestone dates. The width of each stage shows how long it lasts.',
    h_lod='LOD table: who models what, to which level', p_lod='One line per kind of element, one column per stage. Each cell gives the level of development (LOD) and the team that models the element at that stage.',
    h_packs='A LOD table for each firm', p_packs='Each firm gets only its own rows, with the other teams faded as context. It prices its modelling from this pack, and can test its own model against it before it submits.',
-   pack='Open its LOD pack', rows='rows', types='element types', h_deliv='Delivery timeline', p_deliv='Every BIM deliverable, who produces it and the milestone where it is due. The diamonds on the dark band are the owner’s acceptances.',
+   pack='Open its LOD pack', rows='rows', types='element types', p_deliv_n='Each BIM deliverable and the first milestone where it is due. The full chart, with who produces each one, shows on a wider screen.', h_deliv='Delivery timeline', p_deliv='Every BIM deliverable, who produces it and the milestone where it is due. The diamonds on the dark band are the owner’s acceptances.',
    h_next='Make it yours', p_next='Open the plan in the Builder and change anything: the owner, the firms, the milestones, a level in the matrix. Everything on this page is produced from the plan, so it follows.',
    uses='BIM uses in this plan', levels='Levels', teams='Teams', blocking='blocking issues',
    p_zoom='Loading the timeline you can zoom…', t_time='Project timeline, with zoom', t_deliv='Delivery timeline, with zoom',
@@ -1189,7 +1203,7 @@ SHEET = {
    h_time='Échéancier du projet', p_time='Tracé à partir des dates des jalons du plan. La largeur de chaque étape montre sa durée.',
    h_lod='Tableau LOD : qui modélise quoi, à quel niveau', p_lod='Une ligne par type d’élément, une colonne par étape. Chaque case donne le niveau de développement (LOD) et l’équipe qui modélise l’élément à cette étape.',
    h_packs='Un tableau LOD pour chaque firme', p_packs='Chaque firme reçoit seulement ses propres lignes, avec les autres équipes en retrait, pour le contexte. Elle chiffre sa modélisation à partir de ce tableau et peut y confronter sa propre maquette avant de la déposer.',
-   pack='Ouvrir son tableau LOD', rows='lignes', types='types d’éléments', h_deliv='Échéancier des livrables', p_deliv='Chaque livrable BIM, qui le produit et le jalon où il est dû. Les losanges de la bande foncée sont les acceptations du donneur d’ouvrage.',
+   pack='Ouvrir son tableau LOD', rows='lignes', types='types d’éléments', p_deliv_n='Chaque livrable BIM et le premier jalon où il est dû. Le graphique complet, avec qui produit chaque livrable, s’affiche sur un écran plus large.', h_deliv='Échéancier des livrables', p_deliv='Chaque livrable BIM, qui le produit et le jalon où il est dû. Les losanges de la bande foncée sont les acceptations du donneur d’ouvrage.',
    h_next='Faites-en le vôtre', p_next='Ouvrez le plan dans le Builder et changez ce que vous voulez : le donneur d’ouvrage, les firmes, les jalons, un niveau du tableau. Tout ce que montre cette page est produit à partir du plan, donc tout suit.',
    uses='Usages BIM de ce plan', levels='Niveaux', teams='Équipes', blocking='problèmes bloquants',
    p_zoom='Chargement de l’échéancier avec zoom…', t_time='Échéancier du projet, avec zoom', t_deliv='Échéancier des livrables, avec zoom',
@@ -1202,7 +1216,7 @@ SHEET = {
    h_time='プロジェクト工程', p_time='計画のマイルストーン日付から作図しています。各段階の幅は期間を表します。',
    h_lod='LOD表：誰が何をどのレベルまでモデル化するか', p_lod='要素の種類ごとに1行、段階ごとに1列。各セルは、その段階のLOD（詳細度）とモデル化を担当するチームを示します。',
    h_packs='会社ごとのLOD表', p_packs='各社には自社の行だけを渡し、他チームの行は参考として薄く表示します。この表でモデル作成の見積りができ、提出前に自社モデルを確認できます。',
-   pack='LOD表を開く', rows='行', types='要素タイプ', h_deliv='成果物の工程', p_deliv='各BIM成果物、作成者、期限となるマイルストーン。濃い帯のひし形は発注者の承認です。',
+   pack='LOD表を開く', rows='行', types='要素タイプ', p_deliv_n='各BIM成果物と、最初の期限となるマイルストーンです。作成者を含む全体の図は、幅の広い画面で表示されます。', h_deliv='成果物の工程', p_deliv='各BIM成果物、作成者、期限となるマイルストーン。濃い帯のひし形は発注者の承認です。',
    h_next='自分の計画にする', p_next='Builderで計画を開き、発注者、会社、マイルストーン、LODなどを変更してください。このページの内容はすべて計画から作られるため、変更に追従します。',
    uses='この計画のBIM活用項目', levels='レベル', teams='チーム', blocking='重大な課題',
    p_zoom='拡大できる工程表を読み込んでいます…', t_time='プロジェクト工程（拡大可）', t_deliv='成果物の工程（拡大可）',
@@ -1317,6 +1331,7 @@ function go(){{var k=0;[].forEach.call(document.querySelectorAll('.ex'),function
 var p=S.filter(function(s){{return s.value}}).map(function(s){{return s.dataset.f+'='+s.value}}).join('&');history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}}
 S.forEach(function(s){{s.addEventListener('change',go)}});go()}})();
 </script>
+<script src="{P['up']}assets/langlinks.js" defer></script>
 </body>
 </html>
 """
@@ -1392,6 +1407,13 @@ def sheet_page(ex, sh):
     facts = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in sh['facts'])
     if sh.get('msNames'):
         facts += f'<dt>{esc(T["ms_names"])}</dt><dd>{esc(" · ".join(sh["msNames"]))}</dd>'
+    msl, last = '', None
+    for n, d, stg in sh.get('ms', []):
+        if stg != last:
+            msl += f'<li class="sg">{esc(stg)}</li>'
+            last = stg
+        msl += f'<li><b>{esc(d) if d else "–"}</b><span>{esc(n)}</span></li>'
+    dvl = ''.join(f'<li><span>{esc(n)}</span>' + (f'<small>{esc(m)}</small>' if m else '') + '</li>' for n, m in sh.get('deliv', []))
     cust = ''.join(f'<li>{esc(c)}</li>' for c in ex.get('custom', []))
     return head(T['htmllang'], t, w, up, 'examples/' + ex['id'] + '/') + f"""
 <body>
@@ -1425,7 +1447,8 @@ def sheet_page(ex, sh):
 
   <h2>{T['h_time']}</h2>
   <p>{T['p_time']}</p>
-  <div class="fig live" data-view="tl-p" data-src="{esc(b + '&view=tl-p')}" data-title="{esc(T['t_time'])}">{sh['project']}</div>
+  <div class="fig live wide" data-view="tl-p" data-src="{esc(b + '&view=tl-p')}" data-title="{esc(T['t_time'])}">{sh['project']}</div>
+  <ol class="msl narrow">{msl}</ol>
 
   <h2>{T['h_lod']}</h2>
   <p>{T['p_lod']}</p>
@@ -1439,8 +1462,10 @@ def sheet_page(ex, sh):
   <ul class="packs">{packs}</ul>
 
   <h2>{T['h_deliv']}</h2>
-  <p>{T['p_deliv']}</p>
-  <div class="fig live" data-view="tl-d" data-src="{esc(b + '&view=tl-d')}" data-title="{esc(T['t_deliv'])}">{sh['timeline']}</div>
+  <p class="wide">{T['p_deliv']}</p>
+  <div class="fig live wide" data-view="tl-d" data-src="{esc(b + '&view=tl-d')}" data-title="{esc(T['t_deliv'])}">{sh['timeline']}</div>
+  <p class="narrow">{T['p_deliv_n']}</p>
+  <ul class="dvl narrow">{dvl}</ul>
 
   <h2>{T['h_next']}</h2>
   <p>{T['p_next']}</p>
@@ -1448,6 +1473,7 @@ def sheet_page(ex, sh):
 </main>
 <script type="application/json" id="lodreq">{data}</script>
 <script>{SHEET_JS}</script>
+<script src="{up}assets/langlinks.js" defer></script>
 </body>
 </html>
 """

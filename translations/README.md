@@ -24,6 +24,15 @@ The page looks up each piece of English text, in this order:
 
 Text with no translation stays in English. Text with no lowercase word (codes such as `W310x97` or `PENDANT`) is never reported as missing and stays as typed unless the dictionary has a row for it (`CDE` = `EDC`); that matches the rule that list values are stored as codes.
 
+## Links between pages keep the language
+
+A French page links to French pages, a Japanese page to Japanese pages. Each language stays on its own.
+
+- Every page loads `assets/langlinks.js`. It points each link to another OpenBEP page at that page's version in the reader's language: the language folder (`why/fr/`) or `?lang=` (Builder, LOD, Scorecard, Maturity, Compliance). A page that has no version in that language opens in English, and the link gets "(en anglais)" or "（英語）".
+- `build_pages.py` (and `names/build_names.py`) write the right link into the French and Japanese files too, so they are right even before any script runs.
+- A link with `hreflang` (the language switch, or a card that already says "in English") is left alone, and so is a link that opens a plan file in its own language (`?plan=...&lang=fr`).
+- New page or new language folder: add it to `PAGES` at the top of `assets/langlinks.js` and load the script on the page (`<script src="../assets/langlinks.js" defer></script>`). CI runs `node translations/tools/lang_links.js --gaps`: it opens every page in every language, Builder steps included, fails on any link that changes language, and lists the pages that still have no French or Japanese version.
+
 ## Common jobs
 
 **Fix a translation.** Edit the cell in `canbim_strings.csv`, then run:
