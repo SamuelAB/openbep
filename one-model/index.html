@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n>One shared model of the city</title>
-<meta name="description" data-i18n-attr content="OpenBEP's long-term goal: publicly funded buildings hand over their BIM, a safe public part of each model joins one shared model of the city, and it converges on one standard over time. What exists, what is missing, and the steps.">
+<title data-i18n>One shared model of the world</title>
+<meta name="description" data-i18n-attr content="OpenBEP's long-term goal: publicly funded buildings hand over their BIM, a safe public part of each model joins one shared model, first of a city, then of a province, a country and the world, and it converges on one standard over time. What exists, what is missing, and the steps.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../why/why.css">
@@ -13,6 +13,81 @@
   .layers{display:grid;gap:10px;margin:16px 0}
   .layers div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
   .layers b{display:block;font-family:var(--f-display)}
+  .om-ill{margin:20px auto 24px;max-width:680px}
+  .om-ill.om-small{max-width:560px;margin:8px auto 12px}
+  .om-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .om-ill .grid{stroke:var(--line);stroke-width:.6;fill:none}
+  .om-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .om-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+  .om-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .om-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8}
+  .om-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .om-ill .tree{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+  .om-ill .tag rect{fill:var(--accent)}
+  .om-ill .tag text{fill:#fff;font:600 10px var(--f-body)}
+  .om-ill .tag line{stroke:var(--accent);stroke-width:1.2}
+  .om-ill .tag circle{fill:var(--accent)}
+  .om-ill .num{fill:var(--muted);font:600 13px var(--f-body);text-anchor:middle}
+  .om-ill .link{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8}
+  .om-ill .pub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .mass{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+  .om-ill .lens-fill{fill:var(--accent-soft);opacity:.5}
+  .om-ill .lens{fill:none;stroke:var(--accent);stroke-width:1.4}
+  .om-ill .geo{fill:none;stroke:var(--accent);stroke-width:1;opacity:.4}
+  .om-ill .land{fill:var(--surface);stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+  .om-ill .border{fill:none;stroke:var(--muted);stroke-width:.9;stroke-dasharray:3 3}
+  .om-ill .wire{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+  .om-ill .off{fill:var(--surface);stroke:var(--muted);stroke-width:1.1}
+  .om-ill .dot{fill:var(--accent)}
+  .om-ill .halo{fill:none;stroke:var(--accent);stroke-width:1;opacity:.4}
+  .om-ill .pip{fill:var(--line)}
+  .om-ill .pip-on{fill:var(--accent)}
+  .om-ill .duct{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .lock{fill:var(--surface);stroke:var(--muted);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .sA,.om-ill .sB,.om-ill .sC{transform-origin:470px 132px}
+  .om-ill .sA,.om-ill .sB,.om-ill .chip,.om-ill .pA,.om-ill .pB{opacity:0}
+  .om-ill .mer{transform-origin:470px 132px;transform:scaleX(var(--s))}
+  .om-ill .spin{transform:translateX(calc(var(--a)*var(--p)))}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .om-ill .tag text{fill:#0B1020}}
+  :root[data-theme="dark"] .om-ill .tag text{fill:#0B1020}
+  @media (prefers-reduced-motion: no-preference){
+    .om-ill .sA{animation:om-a 18s ease-in-out infinite}
+    .om-ill .sB{animation:om-b 18s ease-in-out infinite}
+    .om-ill .sC{animation:om-c 18s ease-in-out infinite}
+    .om-ill .chip{animation:om-chip 18s ease-in-out infinite}
+    .om-ill .ours{animation:om-ours 18s ease-in-out infinite}
+    .om-ill .join{animation:om-join 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.22s)}
+    .om-ill .city{animation:om-city 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.55s)}
+    .om-ill .sB .wire{animation:om-wire 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.55s)}
+    .om-ill .pt{animation:om-pt 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.32s)}
+    .om-ill .pA{animation:om-pa 18s ease-in-out infinite}
+    .om-ill .pB{animation:om-pb 18s ease-in-out infinite}
+    .om-ill .pC{animation:om-pc 18s ease-in-out infinite}
+    .om-ill .mer{animation:om-mer 20s cubic-bezier(.37,0,.63,1) infinite alternate}
+    .om-ill .spin{animation:om-spin 40s linear infinite}
+    .om-ill .lv1{animation:om-l1 14s ease-in-out infinite}
+    .om-ill .lv2{animation:om-l2 14s ease-in-out infinite}
+    .om-ill .lv3{animation:om-l3 14s ease-in-out infinite}
+    .om-ill .lv4{animation:om-l4 14s ease-in-out infinite}
+  }
+  @keyframes om-a{0%{opacity:0;transform:scale(1.35)}7%,33%{opacity:1;transform:none}41%,100%{opacity:0;transform:scale(.55)}}
+  @keyframes om-b{0%,33%{opacity:0;transform:scale(1.5)}41%,57%{opacity:1;transform:none}65%,100%{opacity:0;transform:scale(.55)}}
+  @keyframes om-c{0%,57%{opacity:0;transform:scale(1.5)}65%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-chip{0%,5%{opacity:0;transform:none}8%{opacity:1;transform:none}17%{opacity:1;transform:translate(166px,-14px)}20%,100%{opacity:0;transform:translate(166px,-14px)}}
+  @keyframes om-ours{0%,16%{opacity:0;transform:translateY(-8px)}22%,100%{opacity:1;transform:none}}
+  @keyframes om-join{0%,21%{opacity:0}27%,88%{opacity:1}90%,100%{opacity:0}}
+  @keyframes om-city{0%,42%{opacity:0}47%,88%{opacity:1}90%,100%{opacity:0}}
+  @keyframes om-wire{0%,42%{stroke-dashoffset:1}49%,88%{stroke-dashoffset:0}90%,100%{stroke-dashoffset:1}}
+  @keyframes om-pt{0%,64%{opacity:0}69%,100%{opacity:1}}
+  @keyframes om-pa{0%,37%{opacity:1}39%,100%{opacity:0}}
+  @keyframes om-pb{0%,37%{opacity:0}39%,61%{opacity:1}63%,100%{opacity:0}}
+  @keyframes om-pc{0%,61%{opacity:0}63%,97%{opacity:1}100%{opacity:0}}
+  @keyframes om-mer{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+  @keyframes om-spin{0%{transform:translateX(calc(var(--a)*-1));opacity:0;animation-timing-function:cubic-bezier(.37,0,.63,1)}5%,45%{opacity:1}50%,100%{transform:translateX(var(--a));opacity:0}}
+  @keyframes om-l1{0%{opacity:0;transform:translateY(6px)}10%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l2{0%,14%{opacity:0;transform:translateY(6px)}24%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l3{0%,28%{opacity:0;transform:translateY(6px)}38%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l4{0%,42%{opacity:0;transform:translateY(6px)}52%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 </style>
 </head>
 <body>
@@ -27,11 +102,67 @@
 </header>
 
 <main class="wrap">
-  <h1 data-i18n>One shared model of the city</h1>
-  <p class="lede" data-i18n><strong>Buildings paid for with public money should hand over their model, and the parts that are safe to share should join one shared model of the city. Built one building at a time, on one standard, that model becomes readable, reusable and close to live. That is OpenBEP's long-term goal.</strong></p>
+  <h1 data-i18n>One shared model of the world</h1>
+  <p class="lede" data-i18n><strong>Buildings paid for with public money should hand over their model, and the parts that are safe to share should join one shared model: first of the city, then of the province and the country, and of the world as other countries adopt the same open standard. Built one building at a time, on one standard, that model becomes readable, reusable and close to live. That is OpenBEP's long-term goal.</strong></p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 270" aria-hidden="true" focusable="false">
+    <defs><pattern id="omg" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern><clipPath id="omc"><circle cx="470" cy="132" r="112"/></clipPath></defs>
+    <rect width="640" height="270" fill="url(#omg)"/>
+    <rect class="solid" x="60" y="96" width="120" height="130"/>
+    <line class="thin" x1="60" y1="140" x2="180" y2="140"/><line class="thin" x1="60" y1="183" x2="180" y2="183"/>
+    <g class="glass"><rect x="74" y="106" width="16" height="22"/><rect x="100" y="106" width="16" height="22"/><rect x="126" y="106" width="16" height="22"/><rect x="152" y="106" width="16" height="22"/><rect x="74" y="149" width="16" height="22"/><rect x="100" y="149" width="16" height="22"/><rect x="126" y="149" width="16" height="22"/><rect x="152" y="149" width="16" height="22"/><rect x="74" y="193" width="16" height="20"/><rect x="152" y="193" width="16" height="20"/><rect x="109" y="193" width="22" height="33"/></g>
+    <circle class="tree" cx="208" cy="208" r="11"/><line class="ln" x1="208" y1="219" x2="208" y2="226"/>
+    <line class="ground" x1="26" y1="226" x2="246" y2="226"/>
+    <g class="tag"><line x1="120" y1="96" x2="120" y2="72"/><circle cx="120" cy="96" r="3"/><rect x="98" y="54" width="44" height="19" rx="4"/><text x="120" y="67" text-anchor="middle">.rvt</text></g>
+    <line class="link" x1="188" y1="148" x2="354" y2="134"/>
+    <rect class="pub chip" x="182" y="139" width="14" height="18" rx="1"/>
+    <circle class="lens-fill" cx="470" cy="132" r="112"/>
+    <g clip-path="url(#omc)">
+      <g class="sA">
+        <g class="mass"><rect x="388" y="142" width="26" height="48"/><rect x="418" y="104" width="24" height="86"/><rect x="482" y="84" width="26" height="106"/><rect x="512" y="148" width="32" height="42"/><rect x="548" y="120" width="22" height="70"/></g>
+        <rect class="pub join" style="--i:0" x="388" y="142" width="26" height="48"/><rect class="pub join" style="--i:1" x="418" y="104" width="24" height="86"/><rect class="pub join" style="--i:2" x="482" y="84" width="26" height="106"/><rect class="pub join" style="--i:3" x="512" y="148" width="32" height="42"/><rect class="pub join" style="--i:4" x="548" y="120" width="22" height="70"/>
+        <rect class="pub ours" x="446" y="128" width="32" height="62"/>
+        <line class="ground" x1="350" y1="190" x2="590" y2="190"/>
+      </g>
+      <g class="sB">
+        <path class="land" d="M392 118 L410 84 L452 66 L498 72 L540 92 L556 130 L538 172 L500 196 L452 190 L412 170Z"/>
+        <path class="border" d="M452 66 L470 128 L452 190M470 128 L556 130"/>
+        <path class="wire" style="--i:1" pathLength="1" d="M424 128 L486 98"/>
+        <path class="wire" style="--i:2" pathLength="1" d="M486 98 L520 152"/>
+        <path class="wire" style="--i:3" pathLength="1" d="M424 128 L476 166"/>
+        <path class="wire" style="--i:4" pathLength="1" d="M424 128 L440 92"/>
+        <path class="wire" style="--i:3" pathLength="1" d="M476 166 L520 152"/>
+        <g class="off"><circle cx="486" cy="98" r="4"/><circle cx="520" cy="152" r="4"/><circle cx="476" cy="166" r="4"/><circle cx="440" cy="92" r="4"/></g>
+        <circle class="halo" cx="424" cy="128" r="9"/><circle class="dot" cx="424" cy="128" r="5"/>
+        <g class="city" style="--i:1"><circle class="halo" cx="486" cy="98" r="9"/><circle class="dot" cx="486" cy="98" r="5"/></g>
+        <g class="city" style="--i:2"><circle class="halo" cx="520" cy="152" r="9"/><circle class="dot" cx="520" cy="152" r="5"/></g>
+        <g class="city" style="--i:3"><circle class="halo" cx="476" cy="166" r="9"/><circle class="dot" cx="476" cy="166" r="5"/></g>
+        <g class="city" style="--i:4"><circle class="halo" cx="440" cy="92" r="9"/><circle class="dot" cx="440" cy="92" r="5"/></g>
+      </g>
+      <g class="sC">
+        <g class="geo"><line x1="358" y1="132" x2="582" y2="132"/><line x1="373" y1="76" x2="567" y2="76"/><line x1="373" y1="188" x2="567" y2="188"/><line x1="412" y1="36" x2="528" y2="36"/><line x1="412" y1="228" x2="528" y2="228"/><ellipse class="mer" style="--s:.92;animation-delay:-2s" cx="470" cy="132" rx="112" ry="112"/><ellipse class="mer" style="--s:.62;animation-delay:-8.7s" cx="470" cy="132" rx="112" ry="112"/><ellipse class="mer" style="--s:.22;animation-delay:-15.3s" cx="470" cy="132" rx="112" ry="112"/></g>
+        <g class="pt" style="--i:0"><circle class="dot spin" style="--a:91px;--p:-0.55;animation-delay:-0.8s" cx="470" cy="74" r="5"/></g>
+        <g class="pt" style="--i:1"><circle class="dot spin" style="--a:101px;--p:0.1;animation-delay:-12.0s" cx="470" cy="96" r="4"/></g>
+        <g class="pt" style="--i:2"><circle class="dot spin" style="--a:86px;--p:0.5;animation-delay:-24.8s" cx="470" cy="66" r="4"/></g>
+        <g class="pt" style="--i:3"><circle class="dot spin" style="--a:106px;--p:-0.75;animation-delay:-35.2s" cx="470" cy="118" r="4"/></g>
+        <g class="pt" style="--i:4"><circle class="dot spin" style="--a:106px;--p:0.62;animation-delay:-17.6s" cx="470" cy="124" r="4"/></g>
+        <g class="pt" style="--i:5"><circle class="dot spin" style="--a:104px;--p:-0.2;animation-delay:-5.6s" cx="470" cy="154" r="4"/></g>
+        <g class="pt" style="--i:6"><circle class="dot spin" style="--a:99px;--p:0.45;animation-delay:-28.8s" cx="470" cy="172" r="4"/></g>
+        <g class="pt" style="--i:7"><circle class="dot spin" style="--a:91px;--p:-0.5;animation-delay:-21.6s" cx="470" cy="190" r="4"/></g>
+        <g class="pt" style="--i:8"><circle class="dot spin" style="--a:106px;--p:0.05;animation-delay:-38.0s" cx="470" cy="140" r="4"/></g>
+        <g class="pt" style="--i:9"><circle class="dot spin" style="--a:103px;--p:-0.35;animation-delay:-32.0s" cx="470" cy="102" r="4"/></g>
+        <g class="pt" style="--i:10"><circle class="dot spin" style="--a:103px;--p:0.85;animation-delay:-8.8s" cx="470" cy="162" r="4"/></g>
+        <g class="pt" style="--i:11"><circle class="dot spin" style="--a:87px;--p:0.15;animation-delay:-15.2s" cx="470" cy="196" r="4"/></g>
+      </g>
+    </g>
+    <circle class="lens" cx="470" cy="132" r="112"/>
+    <g class="pip"><circle cx="456" cy="257" r="3"/><circle cx="470" cy="257" r="3"/><circle cx="484" cy="257" r="3"/></g>
+    <g class="pip-on"><circle class="pA" cx="456" cy="257" r="3"/><circle class="pB" cx="470" cy="257" r="3"/><circle class="pC" cx="484" cy="257" r="3"/></g>
+  </svg>
+  </figure>
 
   <p data-i18n>Typically, a city that builds a school, a library and a fire station gets three sets of BIM files. Each was made under a different plan, with different names for the same information, different classification codes and a different idea of how detailed the model must be at each stage. Each set is useful for its own building. But the three cannot be searched together: there is no easy way to ask all three models the same question.</p>
-  <p data-i18n>Imagine instead that every project the city delivers, and later every project in the province and the country, followed one shared set of rules. Then a city could ask questions across all its buildings at once: which roofs reach the end of their expected service life before 2030, how many fire doors are rated 90 minutes, how much embodied carbon went into the buildings it delivered last year.</p>
+  <p data-i18n>Imagine instead that every project the city delivers, and later every project in the province and the country, followed one shared set of rules. Then a city could ask questions across all its buildings at once: which roofs reach the end of their expected service life before 2030, how many fire doors are rated 90 minutes, how much embodied carbon went into the buildings it delivered last year. The standard is open, so other countries can adopt it too, and Canada can go first. Step by step, from a building to a city, a province, a country and then other countries, it becomes one shared model of the world.</p>
   <p data-i18n>This is a goal for decades, not for next year. But every building delivered on the same standard brings it closer, and the alternative is what we have now: thousands of standards that don't talk to each other, and a door, a fire rating or a material modelled a different way on every project.</p>
 
   <h2 data-i18n>How it would work</h2>
@@ -43,6 +174,15 @@
     <li data-i18n><strong>It converges.</strong> Each new building joins on the same standard: one way to record a door, one way to record a fire rating (OpenBEP already uses whole minutes, such as 60, not free text such as "1 HR"), one name for the same material. The more buildings follow it, the more readable the whole model becomes.</li>
   </ol>
   <h3 data-i18n>Who sees what</h3>
+  <figure class="om-ill om-small">
+  <svg viewBox="0 0 560 150" aria-hidden="true" focusable="false">
+    <line class="ground" x1="20" y1="112" x2="540" y2="112"/>
+    <g class="lv1"><rect class="pub" x="40" y="46" width="84" height="66"/><text class="num" x="82" y="134">1</text></g>
+    <g class="lv2"><rect class="solid" x="172" y="46" width="84" height="66"/><g class="glass"><rect x="182" y="54" width="11" height="14"/><rect x="201" y="54" width="11" height="14"/><rect x="220" y="54" width="11" height="14"/><rect x="239" y="54" width="11" height="14"/><rect x="182" y="78" width="11" height="14"/><rect x="201" y="78" width="11" height="14"/><rect x="220" y="78" width="11" height="14"/><rect x="239" y="78" width="11" height="14"/><rect x="182" y="98" width="11" height="10"/><rect x="239" y="98" width="11" height="10"/><rect x="207" y="96" width="14" height="16"/></g><text class="num" x="214" y="134">2</text></g>
+    <g class="lv3"><rect class="solid" x="304" y="46" width="84" height="66"/><path class="thin" d="M304 68H388M304 90H388M334 46V68M360 68V90M328 90V112M364 90V112M360 46V68"/><path class="thin" d="M338 90l4 -5.5h4l4 -5.5h4l4 -5.5h4"/><g class="lock" transform="translate(346 30)"><path d="M-4 0v-5a4 4 0 0 1 8 0"/><rect x="-7" y="0" width="14" height="10" rx="2"/></g><text class="num" x="346" y="134">3</text></g>
+    <g class="lv4"><rect class="solid" x="436" y="46" width="84" height="66"/><path class="thin" d="M436 68H520M436 90H520M466 46V68M492 68V90M460 90V112M496 90V112M492 46V68"/><path class="thin" d="M470 90l4 -5.5h4l4 -5.5h4l4 -5.5h4"/><path class="duct" d="M442 52H514M506 52V106M442 74H486M442 96H454"/><g class="dot"><circle cx="452" cy="60" r="2.5"/><circle cx="478" cy="82" r="2.5"/><circle cx="512" cy="100" r="2.5"/><circle cx="444" cy="104" r="2.5"/></g><g class="lock" transform="translate(478 30)"><path d="M-4 0v-5a4 4 0 0 1 8 0v5"/><rect x="-7" y="0" width="14" height="10" rx="2"/></g><text class="num" x="478" y="134">4</text></g>
+  </svg>
+  </figure>
   <ol class="steps">
     <li data-i18n><strong>Massing, for everyone.</strong> The lowest level is a rough volume of the building, even just a box with the right footprint and height. Enough for sightline and shadow studies and for the context of a new project. For sensitive buildings, this may be all that is shared.</li>
     <li data-i18n><strong>The facade skin, for everyone.</strong> The exterior elements, with no parameters attached: walls, windows, roofs as shapes only.</li>
@@ -109,7 +249,7 @@
 
   <h2 data-i18n>Canada can lead instead of wait</h2>
   <p data-i18n>So far, Canada's national documents recommend and consider; they do not decide. That is how consensus bodies work, and it is slow. Singapore and Japan did not wait for a world agreement: each wrote its own national rules and put them to work on real permits.<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup></p>
-  <p data-i18n>Canada can do the same. Write the dictionary, use it on public projects, publish it openly, and invite other provinces and countries to comment, reuse it or map their own to it. A working standard that others can improve moves faster than a perfect one still being discussed. OpenBEP's shared parameters, plan rules and country profiles are a first draft anyone can test today.</p>
+  <p data-i18n>Canada can do the same. Write the dictionary, use it on public projects, publish it openly, and invite other provinces and countries to comment, reuse it or map their own to it. A working standard that others can improve moves faster than a perfect one still being discussed. Each country that adopts the same open standard adds its buildings to the same shared model, and that is how a model of one city can grow into a model of the world. OpenBEP's shared parameters, plan rules and country profiles are a first draft anyone can test today.</p>
 
   <h2 data-i18n>How the layers fit together</h2>
   <p data-i18n>A "unified international BIM execution plan" does not mean that Tokyo and Montreal sign the same document. It means they build on the same layers and only write their own rules where they really differ.</p>
@@ -181,6 +321,7 @@
     <li data-i18n>We are not saying IFC is the end point. The shared names matter more than the file that carries them.</li>
     <li data-i18n>We are not saying a file format solves this. A format carries data; it does not decide which data. <a href="../formats/">See why a file format won't fix vague BIM.</a></li>
     <li data-i18n>We are not saying OpenBEP will run the national database. OpenBEP writes plans that other platforms can check and store.</li>
+    <li data-i18n>We are not saying one body would hold a model of the world. Each owner, city and country keeps its own models; what they share is the standard and the public layers.</li>
     <li data-i18n>We are not saying any country has finished this. Each of the examples above is a work in progress.</li>
   </ul>
 
