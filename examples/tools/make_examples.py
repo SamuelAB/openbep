@@ -487,6 +487,12 @@ PAGE = {
 }
 
 
+def css_v():
+    # same stamp as translations/tools/css_version.py, so its CI check passes on the generated pages
+    import hashlib
+    return hashlib.sha256(open(os.path.join(ROOT, 'why', 'why.css'), 'rb').read()).hexdigest()[:8]
+
+
 def esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
@@ -526,7 +532,7 @@ def page(L):
 <!-- Made by examples/tools/make_examples.py: edit that file, not this one. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{P['css']}">
+<link rel="stylesheet" href="{P['css']}?v={css_v()}">
 <style>
 .wrap{{max-width:60rem}}
 .exs{{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:14px;margin:12px 0 28px}}
