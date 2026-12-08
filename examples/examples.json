@@ -17,6 +17,7 @@
    "Le plan accompagne l’étude de cas de Montréal et l’ébauche d’exigences BIM préparée pour la Ville."
   ],
   "tags": {
+   "asset": "building",
    "sector": "culture",
    "work": "new",
    "mode": "dbb"
@@ -40,6 +41,7 @@
    "Chaque équipement porte l’identifiant du SIG d’entreprise, pour que la maquette et le réseau parlent du même actif."
   ],
   "tags": {
+   "asset": "power",
    "sector": "utility",
    "work": "new",
    "mode": "dbb"
@@ -63,6 +65,7 @@
    "L’équipement médical a sa propre maquette et son propre responsable."
   ],
   "tags": {
+   "asset": "building",
    "sector": "health",
    "work": "new",
    "mode": "cm"
@@ -87,6 +90,32 @@
    "Les données vont dans le système de gestion des structures du Ministère."
   ],
   "tags": {
+   "asset": "bridge",
+   "sector": "transport",
+   "work": "reno",
+   "mode": "dbb"
+  }
+ },
+ {
+  "id": "ville-rue",
+  "lang": "fr",
+  "group": "public",
+  "art": "road",
+  "title": "Municipalité : réfection d’une rue et de ses conduites",
+  "who": "Service des infrastructures d’une ville. Chaussée, trottoirs, aqueduc et égouts refaits ensemble, outils civils, plus bas soumissionnaire.",
+  "story": "Les plans des conduites datent de 1958 et sont déclarés peu fiables : un relevé des regards et des vannes est prévu avant la conception. Changez la fiabilité des plans à l’étape 3 et voyez ce que le plan exige de plus.",
+  "custom": [
+   "Aucun bâtiment : les types d’éléments sont la chaussée, les trottoirs, les conduites, les regards, la signalisation et le terrain.",
+   "Outils civils (Civil 3D) nommés par firme : le plan ne suppose pas Revit.",
+   "Les conduites existantes sont relevées avant la conception, et les nouvelles sont relevées avant le remblayage.",
+   "Les données remises vont dans le système d’information géographique de la Ville, avec l’identifiant de chaque conduite."
+  ],
+  "en_title": "Municipality: rebuilding a street and the pipes under it",
+  "en_who": "Infrastructure department of a city. Roadway, sidewalks, water main and sewers rebuilt together, civil tools, lowest bidder.",
+  "en_story": "The pipe drawings date from 1958 and are declared unreliable, so a survey of manholes and valves comes before design. Change the reliability of the records in step 3 and see what more the plan asks for.",
+  "plan": "/examples/plans/ville-rue.openbep.json",
+  "tags": {
+   "asset": "road",
    "sector": "transport",
    "work": "reno",
    "mode": "dbb"
@@ -110,6 +139,7 @@
    "La plateforme est un simple dossier SharePoint, avec les quatre états."
   ],
   "tags": {
+   "asset": "building",
    "sector": "edu",
    "work": "reno",
    "mode": "dbb"
@@ -133,6 +163,7 @@
    "Gérance de construction, avec le devis de prévention des infections au contrat."
   ],
   "tags": {
+   "asset": "building",
    "sector": "health",
    "work": "reno",
    "mode": "cm"
@@ -156,6 +187,7 @@
    "Le score du partenaire vient de ce que l’appel de propositions et le contrat exigent."
   ],
   "tags": {
+   "asset": "rail",
    "sector": "transport",
    "work": "new",
    "mode": "pdb"
@@ -179,6 +211,7 @@
    "Remise double : logiciel de gestion immobilière pour le locatif, carnet d’entretien pour le syndicat de copropriété."
   ],
   "tags": {
+   "asset": "building",
    "sector": "housing",
    "work": "new",
    "mode": "cm"
@@ -202,6 +235,7 @@
    "Les étiquettes d’équipement suivent la norme interne et les schémas de procédé (P&ID)."
   ],
   "tags": {
+   "asset": "building",
    "sector": "industry",
    "work": "reno",
    "mode": "cm"
@@ -225,6 +259,7 @@
    "Petites firmes : le plan garde peu d’usages et des exigences courtes."
   ],
   "tags": {
+   "asset": "building",
    "sector": "civic",
    "work": "reno",
    "mode": "dbb"
@@ -252,6 +287,7 @@
    "協力会社ごとにLOD表を渡し、自社の範囲だけを確認できます。"
   ],
   "tags": {
+   "asset": "building",
    "sector": "industry",
    "work": "new",
    "mode": "db"
@@ -279,6 +315,7 @@
    "Asset data goes to the owner’s facilities template before opening day."
   ],
   "tags": {
+   "asset": "building",
    "sector": "industry",
    "work": "new",
    "mode": "dbb"
@@ -303,6 +340,7 @@
   "en_story": "The 1976 drawings do not show the ducts added since. The station is laser scanned at night before design, and the plan uses the agency’s own milestone names. Remove the scan in step 3 and watch the firms slow down.",
   "plan": "/examples/plans/transport-station.openbep.json",
   "tags": {
+   "asset": "rail",
    "sector": "transport",
    "work": "reno",
    "mode": "dbb"
@@ -327,6 +365,7 @@
   "en_story": "The design-builder carries design and site work, so the same firms model from concept to handover. The plan is light, limited to LOD 100 to 350, and maintenance asks only for equipment that gets replaced.",
   "plan": "/examples/plans/habitation-logements.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "housing",
    "work": "new",
    "mode": "db"
@@ -351,6 +390,7 @@
   "en_story": "In integrated project delivery the contractor and key trades sit at the table from concept, so mechanical reaches LOD 350 before tender. Each trade gets its own LOD table to price its modelling.",
   "plan": "/examples/plans/universite-laboratoires.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "edu",
    "work": "new",
    "mode": "ipd"
@@ -375,6 +415,7 @@
   "en_story": "The existing structure decides everything: the whole stadium is scanned, and the existing structure is modelled and accepted before concept. Structure is the lead author; architecture follows.",
   "plan": "/examples/plans/stade-toiture.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "culture",
    "work": "reno",
    "mode": "pdb"
@@ -399,6 +440,7 @@
   "en_story": "A first BIM project built to succeed: ten uses, three levels of detail, a short list for maintenance. The City’s BIM representative is on a first project, and the plan says so plainly.",
   "plan": "/examples/plans/ville-caserne.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "civic",
    "work": "new",
    "mode": "dbb"
@@ -423,6 +465,7 @@
   "en_story": "The plant cannot stop, so every tie-in is an interface planned with operations. The process engineer models the process with its own tools; the plan names the files it hands over.",
   "plan": "/examples/plans/ville-usine-eau.openbep.json",
   "tags": {
+   "asset": "works",
    "sector": "utility",
    "work": "reno",
    "mode": "pdb"
@@ -447,6 +490,7 @@
   "en_story": "Speed rules: the mechanical and electrical modules are fabricated from the model, so they are at LOD 400. Level-by-level commissioning is tracked in the model.",
   "plan": "/examples/plans/centre-donnees.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "industry",
    "work": "new",
    "mode": "db"
@@ -471,6 +515,7 @@
   "en_story": "The structure stays, everything else changes. The existing-conditions model comes from a scan after strip-out, so it is late and structure can confirm nothing before it. The plan says so from the start, with a paid milestone for that model.",
   "plan": "/examples/plans/bureaux-logements.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "housing",
    "work": "reno",
    "mode": "cm"
@@ -498,6 +543,7 @@
   "fr_story": "La société de projet entretient ce qu’elle construit pendant 30 ans : les données d’actifs sont son propre problème, et le plan les demande tôt. Le donneur d’ouvrage vérifie les exigences de performance, pas les dessins.",
   "plan": "/examples/plans/on-hospital-p3.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "health",
    "work": "new",
    "mode": "p3"
@@ -525,6 +571,7 @@
   "fr_story": "Le bois est taillé à la machine à partir de la maquette : la structure est donc au LOD 400 avant la fabrication, et les corps de métier coordonnent chaque percement à l’avance. Le fabricant de bois reçoit son propre tableau LOD avec son lot.",
   "plan": "/examples/plans/bc-school-timber.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "edu",
    "work": "new",
    "mode": "cm"
@@ -552,6 +599,7 @@
   "fr_story": "Un contrat, une équipe, un budget de modélisation commun : le donneur d’ouvrage, les concepteurs, l’entrepreneur et les corps de métier clés signent tous. Les corps de métier modélisent leurs propres systèmes dès la conception préliminaire.",
   "plan": "/examples/plans/ab-recreation-ipd.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "culture",
    "work": "new",
    "mode": "ipd"
@@ -579,6 +627,7 @@
   "fr_story": "Rien n’est d’équerre et rien n’est conforme aux plans. L’immeuble est balayé avant la conception et les éléments patrimoniaux portent leur propre statut, pour que personne ne démolisse ce qui doit rester. Retirez le balayage à l’étape 3 et voyez les firmes de conception ralentir.",
   "plan": "/examples/plans/federal-heritage-office.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "civic",
    "work": "reno",
    "mode": "cm"
@@ -606,6 +655,7 @@
   "fr_story": "Le système de traitement des bagages est une discipline à part, avec son équipe et sa maquette. Côté piste, rien ne s’arrête : chaque raccordement est au registre des interfaces. Le fournisseur du système de bagages reçoit un tableau LOD limité à ses propres lignes.",
   "plan": "/examples/plans/airport-terminal.openbep.json",
   "tags": {
+   "asset": "building",
    "sector": "transport",
    "work": "new",
    "mode": "pdb"
@@ -633,6 +683,7 @@
   "fr_story": "La station traite les eaux usées à chaque heure du projet. L’ingénieur de procédé dirige, modélise dans son propre outil et remet des fichiers nommés. Les bassins existants sont balayés; les conduites enfouies sont localisées avant la conception.",
   "plan": "/examples/plans/wastewater-upgrade.openbep.json",
   "tags": {
+   "asset": "works",
    "sector": "utility",
    "work": "reno",
    "mode": "db"

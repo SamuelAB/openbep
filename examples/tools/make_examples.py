@@ -212,6 +212,47 @@ def transports():
     return P
 
 
+@example(id='ville-rue', lang='fr', group='public', art='road',
+         title='Municipalité : réfection d’une rue et de ses conduites',
+         who='Service des infrastructures d’une ville. Chaussée, trottoirs, aqueduc et égouts refaits ensemble, outils civils, plus bas soumissionnaire.',
+         story='Les plans des conduites datent de 1958 et sont déclarés peu fiables : un relevé des regards et des vannes est prévu avant la conception. Changez la fiabilité des plans à l’étape 3 et voyez ce que le plan exige de plus.',
+         custom=['Aucun bâtiment : les types d’éléments sont la chaussée, les trottoirs, les conduites, les regards, la signalisation et le terrain.',
+                 'Outils civils (Civil 3D) nommés par firme : le plan ne suppose pas Revit.',
+                 'Les conduites existantes sont relevées avant la conception, et les nouvelles sont relevées avant le remblayage.',
+                 'Les données remises vont dans le système d’information géographique de la Ville, avec l’identifiant de chaque conduite.'],
+         en_title='Municipality: rebuilding a street and the pipes under it', en_who='Infrastructure department of a city. Roadway, sidewalks, water main and sewers rebuilt together, civil tools, lowest bidder.',
+         en_story='The pipe drawings date from 1958 and are declared unreliable, so a survey of manholes and valves comes before design. Change the reliability of the records in step 3 and see what more the plan asks for.')
+def rue():
+    P = transports()
+    P['project'].update(name='Exemple : réfection d’une rue, de son aqueduc et de ses égouts', owner='Ville, service des infrastructures (exemple)',
+                        asset='road', deliv='dbb', size='medium', current='concept', renovation=True, interfaces=True, sensitivity='normal')
+    owner_fr(P, 'Ingénieure de projets, service des infrastructures', 'Ville, service des infrastructures (exemple)', 'Contremaître, aqueduc et égouts', 'Ville, travaux publics (exemple)',
+             'Système d’information géographique de la Ville; chaque conduite, regard et vanne y porte un identifiant unique')
+    team_fr(P, ['Firme de génie civil municipal (à inscrire)', 'Firme d’architecture de paysage (à inscrire)', 'Firme de génie électrique, éclairage et feux (à inscrire)', 'Firme de géotechnique et d’environnement (à inscrire)', None, None, 'Ville, service des infrastructures (exemple)'])
+    firm(P, 0, code='CIVIL', role='Ingénieur civil', disc='Chaussée, drainage, aqueduc, égouts; responsable BIM de l’équipe de conception', auth='civil3d')
+    firm(P, 1, code='PAYS', role='Architecte paysagiste', disc='Trottoirs, plantations, mobilier urbain', auth='civil3d')
+    firm(P, 2, code='ELEC', role='Ingénieur électricien', disc='Éclairage de rue et feux de circulation', auth='civil3d')
+    firm(P, 3, code='GEO', role='Géotechnicien', disc='Forages, sols contaminés, structure de chaussée', auth='other', authOther='Tableurs et rapports de forage')
+    firm(P, 6, role='Donneur d’ouvrage', disc='Exigences, revue aux jalons, mise à jour du système d’information géographique')
+    P['resp'] = {'civil': {'des': '0', 'con': 'c'}, 'geo': {'des': '3', 'con': 'c'}, 'elec': {'des': '2', 'con': 'c'}, 'sys': {'des': '2', 'con': 'c'}}
+    els(P, on=['road_pavement', 'road_barrier', 'signage', 'site_terrain', 'utility_pipe', 'utility_structure'],
+        off=['bridge_superstructure', 'bridge_substructure', 'bridge_bearing', 'footing', 'pile', 'retaining_wall'])
+    P['discOff'] = {'mech': True, 'str': True}
+    P['info']['split'] = 'Une maquette pour la chaussée et les trottoirs, une pour les conduites, une pour l’éclairage; le terrain et la géotechnique dans leurs propres maquettes'
+    P['info']['datum'] = 'NAD83(SCRS) / MTM, fuseau du site; altitudes selon le CGVD2013; chaînage rattaché à l’axe de la rue'
+    P['comm']['cdeName'] = 'Dossier partagé de la Ville, avec les quatre états (en cours, partagé, publié, archivé) tenus par dossiers'
+    P['contract']['form'] = 'Contrat de services professionnels de la Ville pour la conception; contrat de construction au plus bas soumissionnaire conforme, avec le cahier des charges de la Ville et les clauses BIM du présent plan'
+    P['abp'] = {k: v for k, v in P['abp'].items() if k == 'civil'}
+    P['abp']['civil'].update(info='Conduites, regards, vannes et branchements relevés avant le remblayage')
+    P['records'] = [rec('survey', 'civil', 'all', '2025', rel='good', parts='Relevé topographique de la rue, des bordures et des regards visibles', madeBy='surveyor'),
+                    rec('scan', 'civil', 'part', '1958', rel='unknown', legib='fair', parts='Plans d’origine de l’aqueduc et des égouts; branchements non montrés'),
+                    rec('pdf', 'sys', 'most', '1994', rel='partial', parts='Plans de la dernière réfection de la chaussée'),
+                    rec('pdf', 'geo', 'all', '2025', rel='good', parts='Étude géotechnique et caractérisation des sols, forages aux 50 m'),
+                    rec('pdf', 'elec', 'all', '2012', rel='partial', parts='Plans de l’éclairage de rue refait en 2012')]
+    proofs(P, {0: 'Gestionnaire BIM de 2 réfections de rues', 1: 'Coordination de projets d’aménagement urbain', 2: 'Coordination de projets d’éclairage de rue'})
+    return P
+
+
 @example(id='css-ecole', lang='fr', group='public',
          title='Centre de services scolaire : agrandissement d’une école primaire',
          who='Petite équipe des ressources matérielles, en région. Huit classes et un gymnase, école de 1962, firmes locales peu outillées en BIM.',
@@ -1000,13 +1041,18 @@ SECTOR = {'school': 'edu', 'lab': 'edu', 'hospital': 'health', 'office': 'civic'
           'datacentre': 'industry', 'plant': 'industry', 'culture': 'culture', 'station': 'transport', 'airportb': 'transport', 'rail': 'transport', 'road': 'transport', 'bridge': 'transport', 'tunnel': 'transport',
           'airfield': 'transport', 'port': 'transport', 'generating': 'utility', 'substation': 'utility', 'transmission': 'utility', 'watertp': 'utility', 'wastewater': 'utility', 'network': 'utility', 'pipeline': 'utility',
           'damwall': 'utility', 'park': 'culture', 'campus': 'edu'}
+# The five tiles of the home pages, plus the other works.
+KIND = {'road': 'road', 'bridge': 'bridge', 'tunnel': 'bridge', 'rail': 'rail', 'station': 'rail', 'substation': 'power', 'transmission': 'power', 'generating': 'power',
+        'watertp': 'works', 'wastewater': 'works', 'network': 'works', 'pipeline': 'works', 'damwall': 'works', 'airfield': 'works', 'port': 'works'}
 MODE = {'dbb': 'dbb', 'cm': 'cm', 'db': 'db', 'ccp': 'pdb', 'ipd': 'ipd', 'ppp': 'p3', 'pppm': 'p3'}
 LABEL = {
- 'en': {'sector': {'edu': 'Education and research', 'health': 'Health', 'civic': 'Public buildings and offices', 'housing': 'Housing', 'industry': 'Industrial and commercial', 'culture': 'Culture and sport',
+ 'en': {'asset': {'building': 'Buildings', 'road': 'Roads and site works', 'bridge': 'Bridges and tunnels', 'rail': 'Rail lines and stations', 'power': 'Power lines and substations', 'works': 'Water and other works'},
+        'sector': {'edu': 'Education and research', 'health': 'Health', 'civic': 'Public buildings and offices', 'housing': 'Housing', 'industry': 'Industrial and commercial', 'culture': 'Culture and sport',
                    'transport': 'Transport', 'utility': 'Energy and water'},
         'work': {'new': 'New construction', 'reno': 'Existing asset'},
         'mode': {'dbb': 'Design-bid-build', 'cm': 'Construction management', 'db': 'Design-build', 'pdb': 'Progressive design-build', 'ipd': 'Integrated project delivery', 'p3': 'Public-private partnership'}},
- 'fr': {'sector': {'edu': 'Éducation et recherche', 'health': 'Santé', 'civic': 'Édifices publics et bureaux', 'housing': 'Habitation', 'industry': 'Industriel et commercial', 'culture': 'Culture et sport',
+ 'fr': {'asset': {'building': 'Bâtiments', 'road': 'Routes et aménagements', 'bridge': 'Ponts et tunnels', 'rail': 'Voies ferrées et stations', 'power': 'Lignes et postes électriques', 'works': 'Eau et autres ouvrages'},
+        'sector': {'edu': 'Éducation et recherche', 'health': 'Santé', 'civic': 'Édifices publics et bureaux', 'housing': 'Habitation', 'industry': 'Industriel et commercial', 'culture': 'Culture et sport',
                    'transport': 'Transport', 'utility': 'Énergie et eau'},
         'work': {'new': 'Construction neuve', 'reno': 'Ouvrage existant'},
         'mode': {'dbb': 'Mode traditionnel', 'cm': 'Gérance de construction', 'db': 'Conception-construction', 'pdb': 'Conception-construction progressive', 'ipd': 'Réalisation de projet intégrée', 'p3': 'Partenariat public-privé'}},
@@ -1022,7 +1068,7 @@ def plan_of(ex, files):
 
 def tags(ex, P):
     pr = P['project']
-    return {'sector': SECTOR.get(pr.get('asset'), 'civic'), 'work': 'reno' if pr.get('renovation') else 'new', 'mode': MODE.get(pr.get('deliv') or 'dbb', 'dbb')}
+    return {'asset': KIND.get(pr.get('asset'), 'building'), 'sector': SECTOR.get(pr.get('asset'), 'civic'), 'work': 'reno' if pr.get('renovation') else 'new', 'mode': MODE.get(pr.get('deliv') or 'dbb', 'dbb')}
 
 
 def sheet_of(ex):
@@ -1100,14 +1146,14 @@ PAGE = {
    sim='These owners and projects are made up to show what a plan looks like for each kind of client. The models, firms and numbers in the dashboards are simulated from the plan. No real project was measured, and no owner has reviewed its example.',
    groups={'public': 'Quebec public owners', 'private': 'Quebec private owners', 'canada': 'Elsewhere in Canada', 'other': 'Other countries'},
    see='See this example', open='Open in the Builder', dash='See its dashboard', lang_note={'fr': 'In French', 'ja': 'In Japanese', 'en': ''},
-   builder='Open the BEP Builder', other=('fr/', 'fr', 'Français'), f_sector='Kind of project', f_work='New or existing', f_mode='Contract method', f_all='All', f_n='examples', f_none='No example matches these three choices yet. Change one of them.'),
+   builder='Open the BEP Builder', other=('fr/', 'fr', 'Français'), f_asset='Kind of asset', f_sector='Sector', f_work='New or existing', f_mode='Contract method', f_all='All', f_n='examples', f_n1='example', f_none='No example matches these choices yet. Change one of them.'),
  'fr': dict(htmllang='fr-CA', up='../../', title='Des plans types qui ressemblent à votre projet', css='../examples.css',
    desc='Des plans de gestion BIM complets pour donneurs d’ouvrage publics et privés : hôpitaux, écoles, transport collectif, ponts, usines, habitation. Chacun montre comment il a été adapté et ce qu’il produit.',
    lede='Trouvez un projet qui ressemble au vôtre. Chaque exemple est un plan de gestion BIM complet, adapté à un type de donneur d’ouvrage, avec sa propre norme et son propre mode de réalisation. Ouvrez sa page pour voir ce qu’il produit : l’échéancier, le tableau LOD et un tableau LOD pour chaque firme.',
    sim='Ces donneurs d’ouvrage et ces projets sont fictifs : ils montrent à quoi ressemble un plan pour chaque type de client. Les maquettes, les firmes et les chiffres des tableaux de bord sont simulés à partir du plan. Aucun projet réel n’a été mesuré, et aucun donneur d’ouvrage n’a révisé son exemple.',
    groups={'public': 'Donneurs d’ouvrage publics du Québec', 'private': 'Donneurs d’ouvrage privés du Québec', 'canada': 'Ailleurs au Canada', 'other': 'Ailleurs dans le monde'},
    see='Voir cet exemple', open='Ouvrir dans le Builder', dash='Voir son tableau de bord', lang_note={'en': 'En anglais', 'ja': 'En japonais', 'fr': ''},
-   builder='Ouvrir le BEP Builder', other=('../', 'en', 'English'), f_sector='Type de projet', f_work='Neuf ou existant', f_mode='Mode de réalisation', f_all='Tous', f_n='exemples', f_none='Aucun exemple ne correspond encore à ces trois choix. Changez-en un.'),
+   builder='Ouvrir le BEP Builder', other=('../', 'en', 'English'), f_asset='Type d’ouvrage', f_sector='Secteur', f_work='Neuf ou existant', f_mode='Mode de réalisation', f_all='Tous', f_n='exemples', f_n1='exemple', f_none='Aucun exemple ne correspond encore à ces choix. Changez-en un.'),
 }
 
 # The page of one example, in the language of its plan.
@@ -1199,7 +1245,7 @@ def page(L):
             b = P['up'] + 'app/bep-builder.html?plan=' + ex['plan'] + '&lang=' + ex['lang']
             own = P['up'] + 'examples/' + ex['id'] + '/'
             tg = ex['tags']
-            items.append(f"""    <article class="ex" id="{ex['id']}" data-sector="{tg['sector']}" data-work="{tg['work']}" data-mode="{tg['mode']}">
+            items.append(f"""    <article class="ex" id="{ex['id']}" data-asset="{tg['asset']}" data-sector="{tg['sector']}" data-work="{tg['work']}" data-mode="{tg['mode']}">
       <a class="pic" href="{own}" tabindex="-1" aria-hidden="true">{art.svg(ex.get('art'))}</a>
       <div class="in">
       <h3><a href="{own}">{esc(t)}</a></h3>
@@ -1211,7 +1257,7 @@ def page(L):
         if items:
             cards.append(f'  <section class="grp"><h2>{gname}</h2>\n  <div class="exs">\n' + '\n'.join(items) + '\n  </div></section>')
     o = P['other']
-    used = {k: [v for v in LABEL[L][k] if any(ex['tags'][k] == v for ex in EXAMPLES)] for k in ('sector', 'work', 'mode')}
+    used = {k: [v for v in LABEL[L][k] if any(ex['tags'][k] == v for ex in EXAMPLES)] for k in ('asset', 'sector', 'work', 'mode')}
     opt = lambda k: f'<option value="">{P["f_all"]}</option>' + ''.join(f'<option value="{v}">{esc(LABEL[L][k][v])}</option>' for v in used[k])
     return head(P['htmllang'], P['title'], P['desc'], P['up'], 'examples/' + ('fr/' if L == 'fr' else '')) + f"""
 <body>
@@ -1228,6 +1274,7 @@ def page(L):
   <h1>{P['title']}</h1>
   <p class="lede">{P['lede']}</p>
   <form class="exf" id="exf" hidden>
+    <label>{P['f_asset']}<select data-f="asset">{opt('asset')}</select></label>
     <label>{P['f_sector']}<select data-f="sector">{opt('sector')}</select></label>
     <label>{P['f_work']}<select data-f="work">{opt('work')}</select></label>
     <label>{P['f_mode']}<select data-f="mode">{opt('mode')}</select></label>
@@ -1241,7 +1288,7 @@ def page(L):
 (function(){{var f=document.getElementById('exf'),n=document.getElementById('exn'),none=document.getElementById('exnone'),S=[].slice.call(f.querySelectorAll('select')),q=new URLSearchParams(location.search);
 f.hidden=false;S.forEach(function(s){{var v=q.get(s.dataset.f);if(v&&[].some.call(s.options,function(o){{return o.value===v}}))s.value=v}});
 function go(){{var k=0;[].forEach.call(document.querySelectorAll('.ex'),function(c){{var ok=S.every(function(s){{return !s.value||c.dataset[s.dataset.f]===s.value}});c.hidden=!ok;if(ok)k++}});
-[].forEach.call(document.querySelectorAll('.grp'),function(g){{g.hidden=!g.querySelector('.ex:not([hidden])')}});n.textContent=k+' {P['f_n']}';none.hidden=k>0;
+[].forEach.call(document.querySelectorAll('.grp'),function(g){{g.hidden=!g.querySelector('.ex:not([hidden])')}});n.textContent=k+' '+(k===1?'{P['f_n1']}':'{P['f_n']}');none.hidden=k>0;
 var p=S.filter(function(s){{return s.value}}).map(function(s){{return s.dataset.f+'='+s.value}}).join('&');history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}}
 S.forEach(function(s){{s.addEventListener('change',go)}});go()}})();
 </script>

@@ -27,6 +27,9 @@ ART = {
  # an arch bridge with a vehicle crossing
  'bridge': '<path d="M10 40H190"/><path class="f" d="M30 68C50 30 150 30 170 68"/><path d="M60 47V40M80 39.5V40M100 38V40M120 39.5V40M140 47V40M70 43V40M130 43V40M90 39V40M110 39V40"/><path d="M30 68V40M170 68V40"/>'
            + '<g class="mv-cross"><rect class="a" x="0" y="33" width="14" height="6" rx="1.5"/></g><path class="wv" d="M40 74q6-4 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/>',
+ # a street: houses, a lamp post, a car, and the pipes under the roadway
+ 'road': '<path class="f" d="M22 52V38l12-8 12 8v14zM150 52V36l14-9 14 9v16z"/><path d="M30 52v-7h8v7M160 52v-8h8v8"/><path d="M4 52H196"/><path d="M96 52V22q0-5 8-5"/><path class="a" d="M102 17h6"/>'
+         + '<g class="mv-cross"><path class="a" d="M0 50v-5h4l3-4h9l3 4h3v5z"/></g><path class="a ln" d="M10 62H190"/><path d="M10 70H190"/><path d="M60 58v8M140 58v8"/><rect x="56" y="54" width="8" height="4"/><rect x="136" y="54" width="8" height="4"/>',
  # a substation: gantry, transformer, lines
  'substation': '<path d="M30 68V24M54 68V24M24 24h36M30 34h24"/><path d="M36 24v6M48 24v6"/><rect class="f" x="84" y="44" width="34" height="24"/><path d="M90 44V34M101 44V34M112 44V34"/><path d="M124 50h6v12h-6"/>'
                + '<rect x="146" y="50" width="30" height="18"/><path d="M146 50l15-9 15 9"/><path class="a ln" d="M42 30C60 40 76 30 90 34"/><path class="a ln" d="M112 34c14-4 30 2 49 7"/>',
