@@ -1,0 +1,75 @@
+{
+ "format": "openbep-fictional-story",
+ "formatVersion": "0.1",
+ "note": "Fictional. The problems are planted on purpose to show how a plan, its checks and the contract react. Nobody real is at fault.",
+ "versions": [
+  {"id": "V0", "date": "2027-03-26", "milestone": "exist", "label": "Conditions existantes acceptées",
+   "models": {
+    "ARCH":   [{"op": "model", "status": ["existing", "demolished"]}, {"op": "fill", "rate": 0.95}, {"op": "remove", "keys": ["A-ROOM-006"], "why": "Archives du sous-sol non balayées : local fermé à clé le jour du balayage"}],
+    "STRUCT": [{"op": "model", "status": ["existing", "demolished"]}, {"op": "fill", "rate": 0.97}],
+    "MEP":    [{"op": "model", "status": ["existing", "demolished"]}, {"op": "fill", "rate": 0.55, "why": "Les équipements de 1968 n'ont aucune plaque lisible"}],
+    "CIVIL":  [{"op": "model", "status": ["existing"]}, {"op": "fill", "rate": 0.9}]},
+   "problem": "Le balayage manque les archives du sous-sol. Les équipements existants n'ont presque aucune donnée.",
+   "reaction": "La Ville accepte les conditions existantes avec un écart listé et commande un second balayage."},
+
+  {"id": "V1", "date": "2027-06-25", "milestone": "prelim100", "label": "Préliminaire 100 %",
+   "models": {
+    "ARCH":   [{"op": "restore", "keys": ["A-ROOM-006"]}, {"op": "model", "status": ["new"], "stage": [1]}, {"op": "fill", "rate": 0.9}],
+    "STRUCT": [{"op": "model", "status": ["new"]}, {"op": "fill", "rate": 0.95}],
+    "MEP":    [{"op": "model", "status": ["new"], "stage": [1]}, {"op": "fill", "rate": 0.7}, {"op": "set", "prefix": "E-LED-", "param": "*", "value": "TBD", "count": 400}],
+    "CIVIL":  [{"op": "importCad", "file": "site-civil-v1.dwg", "replaces": ["C-TANK-RET", "C-BIKE-"], "why": "Livré en DAO pour que l'architecte l'importe"}]},
+   "problem": "MEP : 400 valeurs « TBD ». Le civil livre un DWG, pas de maquette.",
+   "reaction": "Avis 1 au civil : un fichier DAO ne respecte pas le plan (clause B-13)."},
+
+  {"id": "V2", "date": "2027-09-24", "milestone": "final50", "label": "Définitif 50 %",
+   "models": {
+    "ARCH":   [{"op": "model", "status": ["new"]}, {"op": "remove", "status": ["existing"], "levels": ["BSMNT-1", "2ND-FLR"], "why": "« Nous ne modélisons que ce qui est modifié ou démoli »"}, {"op": "fill", "rate": 0.85}],
+    "STRUCT": [{"op": "fill", "rate": 0.98}],
+    "MEP":    [{"op": "model", "status": ["new"]}, {"op": "fill", "rate": 0.8}, {"op": "set", "prefix": "E-LED-", "param": "*", "value": "TBD", "count": 120}],
+    "CIVIL":  [{"op": "model", "status": ["new"]}, {"op": "fill", "rate": 0.85}]},
+   "problem": "L'architecte retire de sa maquette le sous-sol et le 2e étage existants : « seulement ce qui est modifié ». Le civil livre enfin une maquette native.",
+   "reaction": "Le bâtiment rétrécit dans la visionneuse. Avis à l'architecte selon la portée fixée à la soumission (clause B-14); paiement d'honoraires retenu."},
+
+  {"id": "V3", "date": "2027-11-26", "milestone": "final90", "label": "Définitif 90 %",
+   "models": {
+    "ARCH":   [{"op": "restore", "status": ["existing"], "levels": ["BSMNT-1", "2ND-FLR"]}, {"op": "fill", "rate": 0.97}, {"op": "set", "category": "Doors", "param": "Fire Rating", "value": "45 min", "count": 8, "sheet": "90 min", "why": "La maquette dit 45 min, le tableau des portes sur le plan dit 90 min"}],
+    "STRUCT": [{"op": "fill", "rate": 1.0}],
+    "MEP":    [{"op": "fill", "rate": 0.95}, {"op": "copyInPlace", "prefix": "M-DIFF-NEW-", "count": 38}, {"op": "warnings", "count": 310}],
+    "CIVIL":  [{"op": "fill", "rate": 0.97}]},
+   "problem": "Le bâtiment est rétabli. Des portes disent 45 min dans la maquette et 90 min sur le plan. MEP : 310 avertissements et 38 éléments empilés.",
+   "reaction": "La règle maquette-plans l'attrape. Le jalon échoue sur les règles de maquette, pas sur les valeurs."},
+
+  {"id": "V4", "date": "2028-01-28", "milestone": "final100", "label": "Définitif 100 %, appel d'offres",
+   "models": {
+    "ARCH":   [{"op": "set", "category": "Doors", "param": "Fire Rating", "value": "90 min", "count": 8}, {"op": "fill", "rate": 1.0}],
+    "STRUCT": [],
+    "MEP":    [{"op": "copyInPlace", "prefix": "M-DIFF-NEW-", "count": 0}, {"op": "warnings", "count": 140}, {"op": "fill", "rate": 1.0, "leave": 12}],
+    "CIVIL":  [{"op": "fill", "rate": 1.0}]},
+   "problem": "Tout est corrigé sauf 12 valeurs MEP.",
+   "reaction": "Paiement libéré. L'appel d'offres part avec la liste des 12 valeurs jointe."},
+
+  {"id": "V5", "date": "2028-09-29", "milestone": "pay50", "label": "Construction, paiement à 50 %",
+   "models": {
+    "CON":    [{"op": "takeOver", "from": ["ARCH", "STRUCT", "CIVIL"]}, {"op": "model", "status": ["temporary"]}, {"op": "set", "hazardFoundLater": true}],
+    "MECH":   [{"op": "takeOver", "from": ["MEP"], "categories": ["Mechanical Equipment", "Air Terminals", "Plumbing Fixtures"]}, {"op": "fill", "rate": 0.6, "handover": true}],
+    "ELEC":   [{"op": "takeOver", "from": ["MEP"], "categories": ["Lighting Fixtures", "Electrical Equipment"]}, {"op": "fill", "rate": 0.4, "handover": true}]},
+   "problem": "La démolition découvre plus de matières dangereuses que le relevé. Des cloisons et une issue temporaires apparaissent.",
+   "reaction": "Maquette mise à jour en une semaine. Le changement est chiffré à partir de la maquette."},
+
+  {"id": "V6", "date": "2029-03-30", "milestone": "subst", "label": "Réception provisoire",
+   "models": {
+    "CON":    [{"op": "fill", "rate": 0.98, "handover": true}],
+    "MECH":   [{"op": "fill", "rate": 0.97, "handover": true}],
+    "ELEC":   [{"op": "fill", "rate": 0.8, "handover": true, "why": "Numéros de série des luminaires manquants"}]},
+   "problem": "L'électricien n'a pas les numéros de série. Les ouvrages temporaires sont encore dans la maquette.",
+   "reaction": "0,5 % retenu jusqu'au paiement suivant (clause B-5)."},
+
+  {"id": "V7", "date": "2029-05-25", "milestone": "handover", "label": "Remise des ouvrages",
+   "models": {
+    "CON":    [{"op": "demolishTemporary"}, {"op": "fill", "rate": 1.0, "handover": true}],
+    "MECH":   [{"op": "fill", "rate": 1.0, "handover": true, "existingToRemain": true}],
+    "ELEC":   [{"op": "fill", "rate": 0.99, "handover": true}]},
+   "problem": "99 % des valeurs. Les équipements existants conservés ont aussi leur identifiant d'actif.",
+   "reaction": "La retenue est libérée quand les dernières valeurs arrivent (clause B-6)."}
+ ]
+}

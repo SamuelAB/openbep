@@ -28,6 +28,8 @@ jobs:
         run: python3 translations/tools/css_version.py --check
       - name: Family library list
         run: python3 library/check_library.py
+      - name: Saint-Michel renovation building and plan built from their scripts
+        run: python3 montreal/renovation/tools/make_building.py --check && python3 montreal/tools/plan_fr.py --check && python3 montreal/renovation/tools/make_plan.py --check
       - name: Compliance example built from its script
         run: python3 compliance/build_example.py --check
       - name: Lookup rules
@@ -57,7 +59,7 @@ jobs:
       - name: Model page drills to one element with any results file
         run: node compliance/test/test_model.js
       - name: Montreal plan opens with 0 blocking issues and gives the committed requirement file
-        run: node montreal/tools/test_plan.js
+        run: node montreal/tools/test_plan.js && node montreal/tools/test_plan.js --plan bibliotheque
       - name: Example plans are up to date with their generator
         run: python3 examples/tools/make_examples.py --check
       - name: Every example plan opens with 0 blocking issues and simulates a dashboard
