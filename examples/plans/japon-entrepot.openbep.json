@@ -1,0 +1,729 @@
+{
+ "example": false,
+ "pub": {
+  "lvl": "skin"
+ },
+ "weights": {
+  "method": 25,
+  "team": 25,
+  "capacity": 20,
+  "handover": 10,
+  "interfaces": 10,
+  "ai": 10
+ },
+ "need": {},
+ "lod": {},
+ "project": {
+  "name": "例：東京都内の物流倉庫（設計施工一貫）",
+  "owner": "民間発注者（物流事業者、例）",
+  "juris": "qc",
+  "asset": "industrialb",
+  "renovation": false,
+  "stages": {
+   "plan": true,
+   "concept": true,
+   "prelim": true,
+   "final": true,
+   "constr": true,
+   "ops": true
+  },
+  "current": "prelim",
+  "sensitivity": "public",
+  "interfaces": false,
+  "deliv": "db",
+  "size": "large"
+ },
+ "owner": {
+  "maturity": 1,
+  "goals": {
+   "cost": true,
+   "change": true,
+   "handover": true
+  },
+  "review": 10,
+  "decide": 15,
+  "records": 30,
+  "rfi": 10,
+  "provides": {
+   "drawings": true,
+   "program": true
+  },
+  "lead": {
+   "name": "",
+   "org": "",
+   "email": "",
+   "phone": ""
+  },
+  "quality": "assess",
+  "tolerance": "",
+  "conseq": {},
+  "air": {
+   "classes": {
+    "mech": true,
+    "elec": true
+   },
+   "system": "Maintenance system (example)",
+   "set": "owner",
+   "who": "contractor"
+  },
+  "ops": {
+   "name": "",
+   "org": "",
+   "email": ""
+  },
+  "design": {
+   "options": 2,
+   "hours": "",
+   "rate": "",
+   "show": "milestones"
+  },
+  "cap": {
+   "have": 3,
+   "advName": "岡田 誠一",
+   "advOrg": "BIMコンサルティング会社（例）",
+   "advH": 4
+  }
+ },
+ "records": [
+  {
+   "type": "survey",
+   "disc": "civil",
+   "cover": "all",
+   "parts": "敷地測量（JGD2011、基準点は公共基準点に接続）",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "2"
+  },
+  {
+   "type": "pdf",
+   "disc": "civil",
+   "cover": "all",
+   "parts": "地盤調査報告書（ボーリング6本）",
+   "madeBy": "designer",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": ""
+  }
+ ],
+ "opts": {
+  "survey.cad": true,
+  "survey.topo": true,
+  "existinfo.desk": true,
+  "exist.drawings": true,
+  "site.context": true,
+  "site.geo": true,
+  "program.rooms": true,
+  "authoring.native": true,
+  "authoring.share": true,
+  "doc2d.all": true,
+  "review.meetings": true,
+  "review.issues": true,
+  "vr.sessions": true,
+  "viz.artistic": true,
+  "qto.main": true,
+  "coord.cycle": true,
+  "asbuilt.redlines": true,
+  "handover.list": true,
+  "handover.checked": true
+ },
+ "people": [
+  {
+   "name": "田中 彩",
+   "role": "bimm",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 15,
+   "pc": {
+    "type": "laptop",
+    "ghz": 2.6,
+    "cores": 8,
+    "ram": 16,
+    "gpu": "内蔵グラフィックス",
+    "vram": 0,
+    "sw": "Revit、Bluebeam"
+   },
+   "proof": "物流倉庫2件のBIMマネージャー",
+   "email": "a.tanaka@example.com",
+   "phone": "03-5555-0101",
+   "yrs": 2,
+   "yrsTool": 4,
+   "test": "",
+   "sample": "",
+   "refs": "sat"
+  },
+  {
+   "name": "山本 純",
+   "role": "coord",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 60,
+   "pc": {
+    "type": "desktop",
+    "ghz": 3.4,
+    "cores": 12,
+    "ram": 32,
+    "gpu": "ゲーミングGPU",
+    "vram": 8,
+    "sw": "Revit、Navisworks"
+   },
+   "proof": "大型倉庫3件のBIM調整",
+   "email": "j.yamamoto@example.com",
+   "phone": "03-5555-0102",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "",
+   "sample": "",
+   "refs": "",
+   "act": ""
+  },
+  {
+   "name": "学生1",
+   "role": "mod",
+   "firm": 0,
+   "skill": "intern",
+   "pct": 100,
+   "proof": "倉庫プロジェクトのモデル作成",
+   "email": "",
+   "phone": "",
+   "yrs": 0,
+   "yrsTool": 1,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "学生2",
+   "role": "mod",
+   "firm": 0,
+   "skill": "intern",
+   "pct": 50,
+   "proof": "倉庫プロジェクトのモデル作成",
+   "email": "",
+   "phone": "",
+   "yrs": 0,
+   "yrsTool": 0,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "中村 真司",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 5,
+   "proof": "鉄骨製作図とモデル連携",
+   "email": "",
+   "phone": "",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "鈴木 翔",
+   "role": "mod",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "鉄骨BIMモデル作成",
+   "email": "s.suzuki@example.com",
+   "phone": "03-5555-0201",
+   "yrs": 8,
+   "yrsTool": 7,
+   "test": "",
+   "sample": "given",
+   "refs": ""
+  },
+  {
+   "name": "松本 涼",
+   "role": "mod",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 20,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.8,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit、Navisworks、Enscape"
+   },
+   "proof": "設備BIMモデル作成（Rebro）",
+   "email": "r.matsumoto@example.com",
+   "phone": "03-5555-0301",
+   "yrs": 12,
+   "yrsTool": 10,
+   "test": "",
+   "sample": "good",
+   "refs": "sat"
+  },
+  {
+   "name": "石井 千尋",
+   "role": "viz",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 12,
+   "proof": "数量算出（公共建築数量積算基準）",
+   "email": "c.ishii@example.com",
+   "phone": "03-5555-0103",
+   "yrs": 5,
+   "yrsTool": 4
+  },
+  {
+   "name": "西村 直樹",
+   "role": "fm",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 20,
+   "proof": "発注者側の施設管理",
+   "email": "n.nishimura@example.com",
+   "phone": "03-5555-0302",
+   "yrs": 7,
+   "yrsTool": 5
+  }
+ ],
+ "firms": [
+  {
+   "role": "設計施工者",
+   "name": "設計施工者（ゼネコン、例）",
+   "disc": "意匠・構造・設備の設計統括、施工、BIM統括",
+   "contact": "田中 彩",
+   "email": "a.tanaka@example.com",
+   "phone": "03-5555-0101",
+   "stations": 3,
+   "cpu": "8コア、2019",
+   "ram": 16,
+   "gpu": "内蔵グラフィックス",
+   "tested": false,
+   "ai": "chatgpt",
+   "aiUses": {
+    "draft": true
+   },
+   "access": "read",
+   "conn": "",
+   "host": "outside",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "構造設計者（協力会社）",
+   "name": "鉄骨ファブリケーター（協力会社、例）",
+   "disc": "鉄骨構造の設計協力、製作図、建方",
+   "contact": "鈴木 翔",
+   "email": "s.suzuki@example.com",
+   "phone": "03-5555-0201",
+   "stations": 1,
+   "cpu": "12コア、2023",
+   "ram": 32,
+   "gpu": "ワークステーション用GPU、8 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "unknown",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "設備サブコン（協力会社）",
+   "name": "設備サブコン（協力会社、例）",
+   "disc": "空調、衛生、電気、防災設備の設計協力と施工",
+   "contact": "松本 涼",
+   "email": "r.matsumoto@example.com",
+   "phone": "03-5555-0301",
+   "stations": 2,
+   "cpu": "16コア、2024",
+   "ram": 64,
+   "gpu": "ワークステーション用GPU、16 GB",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "check": true
+   },
+   "access": "suggest",
+   "conn": "Revitアドイン",
+   "host": "canada",
+   "checker": "松本 涼",
+   "auth": "revit"
+  }
+ ],
+ "comm": {
+  "channel": "email",
+  "shared": false,
+  "ownerIn": false,
+  "logged": false,
+  "respH": 72,
+  "cadence": "monthly",
+  "issues": "bcf",
+  "cde": "owner",
+  "cdeName": "設計施工者の共通データ環境（クラウド、例）"
+ },
+ "practices": {
+  "least": true,
+  "rollback": true
+ },
+ "ms": {
+  "start": "2026-11-02",
+  "exist": "2027-02-26",
+  "concept": "2027-04-30",
+  "prelim50": "2027-06-18",
+  "prelim100": "2027-08-27",
+  "final50": "2027-11-05",
+  "final90": "2028-01-28",
+  "final100": "2028-03-10",
+  "award": "2028-05-12",
+  "cstart": "2028-06-26",
+  "subst": "2029-08-10",
+  "handover": "2029-08-24",
+  "ops12": "2030-08-30",
+  "freeze": "2027-05-14",
+  "ops60": "2027-12-10"
+ },
+ "award": "low",
+ "resp": {
+  "arch": {
+   "des": "0",
+   "con": "0"
+  },
+  "str": {
+   "des": "1",
+   "con": "1"
+  },
+  "mech": {
+   "des": "2",
+   "con": "2"
+  },
+  "plumb": {
+   "des": "2",
+   "con": "2"
+  },
+  "fire": {
+   "des": "2",
+   "con": "2"
+  },
+  "elec": {
+   "des": "2",
+   "con": "2"
+  }
+ },
+ "raci": {
+  "bep": "lead",
+  "fed": "lead",
+  "qc": "disc"
+ },
+ "info": {
+  "prec": "draw",
+  "crs": "mtm",
+  "naming": "iso",
+  "split": "One per discipline",
+  "bldgId": "SSC-0412",
+  "bldgReg": "発注者の物流拠点台帳",
+  "siteId": "東京都内の地番（例）",
+  "terIn": "基盤地図情報（国土地理院）による敷地周辺の地形データ",
+  "terOut": "changed",
+  "terBy": "contractor",
+  "datum": "CGVD2013, MTM zone 7"
+ },
+ "locks": {
+  "coords": true,
+  "units": true,
+  "grids": true,
+  "split": true,
+  "naming": true,
+  "ifc": true,
+  "cdeL": true,
+  "lodL": true
+ },
+ "mea": {},
+ "abp": {
+  "arch": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "str": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "mech": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "plumb": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "fire": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "elec": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  }
+ },
+ "contract": {
+  "fund": "gov",
+  "fee": "incl",
+  "hold": 10,
+  "cont": 5,
+  "contBy": "owner",
+  "priceFmt": "both",
+  "coMk": 10,
+  "coLimit": 25000,
+  "coDays": 10,
+  "co": {
+   "coCause": true,
+   "coItem": true,
+   "coWritten": true
+  },
+  "coErr": "insurer",
+  "pay": {
+   "concept": 15,
+   "prelim100": 20,
+   "final100": 30,
+   "subst": 20,
+   "handover": 15
+  },
+  "lev": {
+   "bepPay": true,
+   "bepAcc": true
+  },
+  "pl": 2000000,
+  "plAgg": 4000000,
+  "insConfirm": true,
+  "insCert": true,
+  "ip": "licence",
+  "retain": 10,
+  "dl": {
+   "bim": 5,
+   "lead": 10,
+   "exec": 15,
+   "med": 30
+  },
+  "final": "arb",
+  "noStop": true,
+  "keepHist": true,
+  "annex": "narrow",
+  "bepSt": "binding",
+  "prec": "contract",
+  "form": "発注者との設計施工一括請負契約に、本計画のBIM条項を添付",
+  "flowDown": true,
+  "authUse": true,
+  "pubOnly": true,
+  "noWarr": true,
+  "titleWarr": true,
+  "moral": true,
+  "teamLic": true,
+  "ownerRead": true,
+  "exitHand": true,
+  "exitDays": 10,
+  "conf": true,
+  "secret": true,
+  "publicity": true,
+  "privacy": true,
+  "cureDays": 10,
+  "brNotice": true,
+  "brWithhold": true,
+  "brRecord": true,
+  "archOwner": true,
+  "destroy": true,
+  "noShift": true,
+  "consist": true,
+  "ownModel": true,
+  "scopeFixed": true
+ },
+ "lang": "ja",
+ "country": "jp",
+ "ud": {
+  "survey": {
+   "tool": "トータルステーション",
+   "chk": "adviser",
+   "fmts": {
+    "cad": true,
+    "pdf": true
+   },
+   "qa": "基準点の閉合トラバースまたはGNSSによるチェック。許容差を明記",
+   "cont": "モデル化がそれらに依存する前に、欠落した基準点を再設置する",
+   "by": "surveyor",
+   "due": "exist"
+  },
+  "existinfo": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "exist": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "site": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "program": {
+   "tool": "発注者の要求水準書（庫内レイアウト、荷捌き、トラックバース）をスプレッドシートの室データシートで管理",
+   "chk": "adviser",
+   "fmts": {
+    "sheet": true
+   },
+   "qa": "モデルの室面積がプログラムの許容差内にあり、すべての室データシートが完成していること",
+   "cont": "プログラムが遅れた場合は、決定記録に記載した前提条件に基づいて設計を進める",
+   "by": "lead",
+   "due": "exist",
+   "writer": "owner",
+   "pdue": "freeze",
+   "tol": 3
+  },
+  "authoring": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "doc2d": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "review": {
+   "tool": "Revizto",
+   "chk": "adviser",
+   "fmts": {
+    "fed": true,
+    "bcf": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "vr": {
+   "tool": "Enscape",
+   "chk": "adviser",
+   "fmts": {
+    "img": true,
+    "mesh": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "viz": {
+   "tool": "Enscape",
+   "chk": "adviser",
+   "fmts": {
+    "img": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "qto": {
+   "tool": "Navisworksによる数量算出",
+   "chk": "adviser",
+   "fmts": {
+    "sheet": true
+   },
+   "qa": "数量が合意した割合の範囲内で積算と整合していること",
+   "cont": "",
+   "by": "cons",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "coord": {
+   "tool": "Navisworks",
+   "chk": "adviser",
+   "fmts": {
+    "fed": true,
+    "bcf": true,
+    "report": true
+   },
+   "qa": "マイルストーン時点で未解決の重大な干渉がなく、干渉レポートをBIMコーディネーターが確認済みであること",
+   "cont": "ある分野がサイクルに間に合わなかった場合、その干渉は次のサイクルに持ち越され、発注者に報告される",
+   "by": "lead",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "asbuilt": {
+   "tool": "CDE上での施工者による朱書き",
+   "chk": "adviser",
+   "fmts": {
+    "native": true,
+    "pdf": true
+   },
+   "qa": "竣工図書一式に対する発注者の抜き取り確認",
+   "cont": "",
+   "by": "contractor",
+   "due": "handover"
+  },
+  "handover": {
+   "tool": "発注者の施設管理システム用テンプレート（スプレッドシート）",
+   "chk": "owner",
+   "fmts": {
+    "sheet": true,
+    "native": true
+   },
+   "qa": "受領前に資産情報要件に照らしてデータを確認",
+   "cont": "",
+   "by": "contractor",
+   "due": "handover"
+  }
+ }
+}

@@ -49,6 +49,10 @@ jobs:
         run: node compliance/test/test_model.js
       - name: Montreal plan opens with 0 blocking issues and gives the committed requirement file
         run: node montreal/tools/test_plan.js
+      - name: Example plans are up to date with their generator
+        run: python3 examples/tools/make_examples.py --check
+      - name: Every example plan opens with 0 blocking issues and simulates a dashboard
+        run: node examples/tools/test_examples.js
       - name: No other region's rules in a plan (Canadian forms in Japan or US, Japan's overtime rules in Canada)
         run: node translations/tools/region_guard.js
       - name: Dictionary, glossary and coverage
