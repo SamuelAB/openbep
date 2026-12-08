@@ -458,6 +458,9 @@ def japon():
     P['comm']['cdeName'] = '設計施工者の共通データ環境（クラウド、例）'
     P['info'].update(bldgReg='発注者の物流拠点台帳', siteId='東京都内の地番（例）', terIn='基盤地図情報（国土地理院）による敷地周辺の地形データ')
     P['contract']['form'] = '発注者との設計施工一括請負契約に、本計画のBIM条項を添付'
+    # Yen amounts, no holdback (not used in Japanese private contracts), private funding
+    P['contract'].update(fund='capital', hold=0, coLimit=3000000, pl=200000000, plAgg=400000000)
+    P['msName'] = {'final100': '実施設計完了', 'award': '施工段階への移行', 'cstart': '着工', 'subst': '竣工（完成検査）', 'handover': '引渡し'}
     ud(P, 'program', tool='発注者の要求水準書（庫内レイアウト、荷捌き、トラックバース）をスプレッドシートの室データシートで管理')
     ud(P, 'handover', tool='発注者の施設管理システム用テンプレート（スプレッドシート）')
     return P
