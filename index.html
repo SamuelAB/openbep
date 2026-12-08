@@ -21,7 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="why/why.css?v=f1d64a77">
-<link rel="stylesheet" href="home.css?v=7019f252">
+<link rel="stylesheet" href="home.css?v=664bd1dd">
+<link rel="stylesheet" href="assets/icons.css?v=0b129910">
 </head>
 <body class="home">
 <!-- English home page. The French home is fr/index.html (same layout, home.css shared). The drawings are inline SVG coloured from the theme, so they follow dark mode. -->
@@ -30,6 +31,7 @@
     <a class="brand" href="./">OpenBEP</a>
     <nav class="top-links" aria-label="OpenBEP pages">
       <a href="app/bep-builder.html?lang=en"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-plan"/></svg>BEP Builder</a>
+      <a href="examples/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-layers"/></svg>Examples</a>
       <a href="lod/?lang=en"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-lod"/></svg>LOD specification</a>
       <a href="names/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-label"/></svg>Naming lists</a>
       <a href="training/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-training"/></svg>Owner training</a>
@@ -162,6 +164,7 @@
   <h2>Tools</h2>
   <div class="tools">
     <a class="main" href="app/bep-builder.html?lang=en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-plan-duo"/></svg><b>BEP Builder</b><span>Write your BIM Execution Plan step by step, or look at a finished example first (a school or a light rail line).</span></a>
+    <a href="examples/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-matrix-duo"/></svg><b>Example plans</b><span>27 finished plans to open and edit: find a project like yours, see its timeline, its LOD matrix and the LOD pack each team receives.</span></a>
     <a href="app/bep-builder.html?lang=en&amp;open=1"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-open-duo"/></svg><b>Open a saved project file</b><span>Continue a plan you saved from the BEP Builder as a project file (.json).</span></a>
     <a href="lod/?lang=en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-lod-duo"/></svg><b>LOD specification</b><span>What each level of development means for each element type: the geometry and the parameters it must carry.</span></a>
     <a href="names/"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-label-duo"/></svg><b>Naming lists</b><span>Every OpenBEP name in one place: shared parameters, materials, line styles, text styles and families, in English and in French.</span></a>
@@ -170,13 +173,13 @@
   </div>
 
   <h2>Buildings, and everything between them</h2>
-  <p class="sec-lede">The same plan works for a school, a bridge or a substation. The element types and their parameters cover all of these.</p>
+  <p class="sec-lede">The same plan works for a school, a bridge or a substation. The element types and their parameters cover all of these. Pick one to see example plans of that kind.</p>
   <ul class="assets">
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-building-duo"/></svg>Buildings</li>
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-road-duo"/></svg>Roads and site works</li>
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-infra-duo"/></svg>Bridges and tunnels</li>
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-rail-duo"/></svg>Rail lines and stations</li>
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-power-duo"/></svg>Power lines and substations</li>
+    <li><a href="examples/?asset=building"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-building-duo"/></svg>Buildings</a></li>
+    <li><a href="examples/?asset=road"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-road-duo"/></svg>Roads and site works</a></li>
+    <li><a href="examples/?asset=bridge"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-infra-duo"/></svg>Bridges and tunnels</a></li>
+    <li><a href="examples/?asset=rail"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-rail-duo"/></svg>Rail lines and stations</a></li>
+    <li><a href="examples/?asset=power"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-power-duo"/></svg>Power lines and substations</a></li>
   </ul>
 
   <h2>Also here</h2>
@@ -185,7 +188,7 @@
     <a href="formats/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-formats-duo"/></svg><b>Why a file format won't fix it</b><span>What an exchange format can and cannot do for vague BIM.</span></a>
     <a href="one-model/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-world-duo"/></svg><b>One shared model of the world</b><span>The long-term goal, reached one building at a time.</span></a>
     <a href="model-ownership/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-contract-duo"/></svg><b>Whoever pays gets the model</b><span>Why owners should receive the whole native model, and how firms stay protected.</span></a>
-    <a href="https://github.com/SamuelAB/openbep"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-code-duo"/></svg><b>Source on GitHub</b><span>All the code and text, free to reuse and run yourself.</span></a>
+    <a class="wide" href="https://github.com/SamuelAB/openbep"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-code-duo"/></svg><b>Source on GitHub</b><span>All the code and text, free to reuse and run yourself.</span></a>
   </div>
 </main>
 <footer>
