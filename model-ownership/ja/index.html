@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n>建物の費用を払う者がモデルを受け取る</title>
+<meta name="description" data-i18n-attr content="建物の費用を払う発注者が、IFCの書き出しだけでなくネイティブモデル全体を受け取るべき理由。公共のお金ならその理由がさらに強くなる理由。そして将来の改修を妨げずに設計会社を模倣から守る方法。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="建物の費用を払う者がモデルを受け取る">
+<meta property="og:description" data-i18n-attr content="建物の費用を払う発注者が、IFCの書き出しだけでなくネイティブモデル全体を受け取るべき理由。公共のお金ならその理由がさらに強くなる理由。そして将来の改修を妨げずに設計会社を模倣から守る方法。">
+<meta property="og:url" content="https://openbep.com/model-ownership/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://openbep.com/model-ownership/">
+<link rel="alternate" hreflang="fr" href="https://openbep.com/model-ownership/fr/">
+<link rel="alternate" hreflang="ja" href="https://openbep.com/model-ownership/ja/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css?v=952d5711">
+<style>
+  ol.steps li{margin:10px 0}
+  .own-ill{margin:20px auto 24px;max-width:680px}
+  .own-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .own-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .own-ill .thin{fill:none;stroke:var(--muted);stroke-width:1;stroke-linecap:round}
+  .own-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .own-ill .soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
+  .own-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .own-ill .path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 5}
+  .own-ill .tok rect{fill:var(--accent)}
+  .own-ill .tok text{fill:#fff;font:600 11px var(--f-body);text-anchor:middle}
+  .own-ill .ghost rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+  .own-ill .ghost text{fill:var(--muted);font:600 11px var(--f-body);text-anchor:middle}
+  .own-ill .eye{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .own-ill .eyep{fill:var(--muted)}
+  .own-ill .xmark{fill:none;stroke:var(--bad);stroke-width:2.2;stroke-linecap:round}
+  .own-ill .ok{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .okc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+  .own-ill .rowt{fill:var(--ink);font:500 11px var(--f-body)}
+  .own-ill .rowt.mut{fill:var(--muted)}
+  .own-ill .strike{stroke:var(--bad);stroke-width:1.6;stroke-linecap:round}
+  .own-ill .crane{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .shelf{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+  .own-ill .link{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8}
+  .own-ill .lock{fill:var(--surface);stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .dot{fill:var(--accent)}
+  /* Final frame (also what reduced-motion users see) */
+  .own-ill .tA{transform:translateX(436px)}
+  .own-ill .gA{transform:translateX(436px);opacity:.6}
+  .own-ill .x1{opacity:1}
+  .own-ill .reno{opacity:1}
+  .own-ill .cut{opacity:0}
+  .own-ill .strike{opacity:0}
+  .own-ill .chk{opacity:1}
+  .own-ill .fam{opacity:1;transform:none}
+  .own-ill .lk{opacity:.8}
+  @media (prefers-reduced-motion: no-preference){
+    .own-ill .tA{animation:own-tok 12s ease-in-out infinite}
+    .own-ill .gA{animation:own-ghost 12s ease-in-out infinite}
+    .own-ill .x1{animation:own-x 12s ease-in-out infinite}
+    .own-ill .reno{animation:own-reno 12s ease-in-out infinite}
+    .own-ill .cut{animation:own-cut 10s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
+    .own-ill .strike{animation:own-strike 10s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
+    .own-ill .chk{animation:own-chk 10s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+    .own-ill .fam{animation:own-fam 12s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
+    .own-ill .lk{animation:own-lk 12s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
+  }
+  @keyframes own-tok{0%,6%{transform:none;opacity:0}10%{transform:none;opacity:1}34%,48%{transform:translateX(218px);opacity:1}74%,92%{transform:translateX(436px);opacity:1}100%{transform:translateX(436px);opacity:0}}
+  @keyframes own-ghost{0%,10%{transform:none;opacity:0}14%{transform:none;opacity:.9}38%,50%{transform:translateX(218px);opacity:.8}78%,92%{transform:translateX(436px);opacity:.6}100%{transform:translateX(436px);opacity:0}}
+  @keyframes own-x{0%,78%{opacity:0}84%,92%{opacity:1}100%{opacity:0}}
+  @keyframes own-reno{0%,74%{opacity:0}82%,94%{opacity:1}100%{opacity:0}}
+  @keyframes own-strike{0%,20%{opacity:0}28%,46%{opacity:1}54%,100%{opacity:0}}
+  @keyframes own-cut{0%,40%{opacity:1;transform:none}56%,90%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:none}}
+  @keyframes own-chk{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+  @keyframes own-fam{0%,8%{opacity:0;transform:translateY(-10px)}18%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes own-lk{0%,28%{opacity:0}40%,92%{opacity:.8}100%{opacity:0}}
+</style>
+<link rel="stylesheet" href="../../assets/icons.css?v=0b129910">
+</head>
+<body>
+<!-- English is the master. Other languages are generated from translations/canbim_strings.csv by translations/build_pages.py: edit the dictionary, not the generated pages. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../ja/">OpenBEP</a>
+    <nav class="top-links">
+      <a href="../../why/ja/" data-i18n>OpenBEPが必要な理由</a>
+      <a href="../../app/bep-builder.html?lang=ja" data-i18n>BEP Builder を開く</a>
+      <ul class="lang">
+        <li><a href=".././" hreflang="en" lang="en">English</a></li>
+        <li><a href=".././fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href=".././ja/" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n>建物の費用を払う者がモデルを受け取る</h1>
+  <p class="lede" data-i18n><strong>建物の費用を払う発注者は、書き出しデータだけでなく、設計チームが実際に作業しているネイティブモデル全体を受け取るべきです。発注者が公共機関なら、その理由はさらに強くなります。公共のお金なら、公共のモデルです。</strong>設計会社は、他者による模倣から守られることができます。ただし、その保護が次のチームによる建物の改修を妨げてはいけません。</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 220" role="presentation">
+    <line class="ground" x1="20" y1="178" x2="660" y2="178"/>
+    <path class="path" d="M120 120 H560"/>
+    <!-- design firm: a drafting desk -->
+    <g><rect class="solid" x="70" y="86" width="100" height="70" rx="6"/><path class="ln" d="M84 140 L130 100 L156 140"/><path class="thin" d="M84 148 H156"/><line class="ln" x1="90" y1="156" x2="90" y2="178"/><line class="ln" x1="150" y1="156" x2="150" y2="178"/></g>
+    <!-- owner: the building -->
+    <g><rect class="solid" x="290" y="70" width="100" height="108"/><path class="thin" d="M306 88h16M334 88h16M362 88h16M306 108h16M334 108h16M362 108h16M306 128h16M334 128h16M362 128h16"/><rect class="soft" x="328" y="150" width="24" height="28"/></g>
+    <!-- renovation team: crane over the building -->
+    <g class="reno"><path class="crane" d="M520 178 V64 H620 M520 76 L548 64 M600 64 V96"/><rect class="soft" x="590" y="96" width="20" height="16"/></g>
+    <g><rect class="solid" x="508" y="120" width="84" height="58"/><path class="thin" d="M522 136h14M548 136h14M574 136h10M522 154h14M548 154h14"/></g>
+    <!-- the native model travels all the way -->
+    <g class="tA"><g class="tok"><rect x="96" y="104" width="48" height="22" rx="11"/><text x="120" y="119">.rvt</text></g></g>
+    <!-- an export only reaches the owner and stops -->
+    <g class="gA"><g class="ghost"><rect x="96" y="36" width="48" height="22" rx="11"/><text x="120" y="51">IFC</text></g></g>
+    <g class="x1"><path class="eye" d="M590 47 q12 -10 24 0 q-12 10 -24 0Z"/><circle class="eyep" cx="602" cy="47" r="2.6"/><path class="thin" d="M622 54 L634 40 M622 54 l-1 3 l3 -1"/><path class="xmark" d="M619 40 L637 56"/></g>
+  </svg>
+  </figure>
+
+  <h2 class="hi hi-bulb" data-i18n>要点</h2>
+  <ul>
+    <li data-i18n>発注者が設計費を払うので、各マイルストーンと引渡し時に、発注者がネイティブモデル全体を受け取ります。これは入札時に示す契約条件なので、どの応札者も事前に知り、価格に織り込みます。</li>
+    <li data-i18n>モデルは発注者が承認したBIM活用のためのものです。「全体」とは、作業を続けるのに必要なすべての要素、ビュー、シートを意味します。納品前に各社が削除するのは、承認されたどの活用にも不要なパラメータだけで、形状、ビュー、必須データは削除しません。</li>
+    <li data-i18n>設計会社は著作権を保持でき、他のプロジェクトでの設計の模倣から守られます。ただしこの保護は、発注者にも、同じ建物の運用、改修、増築、解体のために発注者が雇う会社にも及びません。</li>
+    <li data-i18n>IFCの書き出しだけでは足りません。現在の設計ソフトでは、IFCは閲覧と確認のためのコピーとして機能し、次のチームが作業を続けられるファイルにはなりません。活用上必要な場合に、ネイティブモデルに加えて求めてください。</li>
+    <li data-i18n>オープンで標準化されたオブジェクトライブラリがあれば、各社独自のコンテンツに関する懸念は小さくなります。全員が同じ公開ファミリで作れば、そこに失う独自のものはありません。</li>
+    <li data-i18n>機密性の高い建物や秘密の建物は例外ですが、それは誰がモデルを見られるかについてだけで、発注者がモデルを受け取るかどうかについてではありません。</li>
+  </ul>
+  <p class="note" data-i18n>このページはOpenBEPの立場を示し、公開されている法令と契約の資料を参照しています。法的助言ではありません。条項を使う前に弁護士の確認を受けてください。</p>
+
+  <h2 class="hi hi-owner" data-i18n>費用を払う発注者は誰でもモデルを受け取るべき</h2>
+  <p data-i18n>病院、教育委員会、開発事業者、中小企業が建物を発注するとき、設計作業の費用を払っています。そしてその作業は今やモデルの中にあります。図面はモデルから出力され、数量はモデルから拾われ、次の改修もモデルから始まります。PDFや書き出しデータしか受け取らない発注者は、作業の費用を払ったのに、それを十分に使えません。</p>
+  <p data-i18n>設計会社が唯一の作業用コピーを持ち続けると、発注者はその後のあらゆる変更でその会社に縛られるか、別の会社に建物をもう一度モデリングしてもらう費用を払うことになります。誰かの悪意ではありません。成果物が紙の図面一式だった時代の契約の書き方のままで、契約がモデルに追いついていないのです。発注者が気づくのは遅れてからです。Andy Hamerは2015年、設計と施工の後に<q>「自分たちの」BIMデータ</q>を使おうとした発注者が<q>実は「自分たちの」データを所有していなかったと知った</q>例に出会ったと書いています。<sup><a href="#s5">5</a></sup></p>
+  <p data-i18n>私たちの立場は単純です。モデリングをした者が、ネイティブモデル全体を引き渡すことです。モデルが手元に残されると、改修はしばしばゼロから、あるいは古くなった書き出しデータから始まります。そのコストは業界全体が負います。</p>
+
+  <h2 class="hi hi-building" data-i18n>公共のお金なら、理由はさらに強い</h2>
+  <ul>
+    <li data-i18n><strong>公共が費用を払った。</strong>学校、裁判所、浄水場のモデルは税金で支払われています。建物そのものと同じように、建物の生涯を通じて公共機関の手元に残るべきです。</li>
+    <li data-i18n><strong>将来の公正な競争。</strong>公共機関が改修を入札にかけるとき、すべての応札者が同じモデルから始められるべきです。元の会社しか作業できないなら、次の入札は本当の意味で開かれていません。</li>
+    <li data-i18n><strong>公共の記録。</strong>公共機関はすでに建物の図面を何十年も保管しています。今ではネイティブモデルが図面です。同じ記録として保管すべきで、ソフトが変わっても読めるよう、オープン形式のコピーも添えておきます。</li>
+    <li data-i18n><strong>都市の共有モデル。</strong>OpenBEPの長期目標は、公費で作られたすべてのモデルのうち安全な部分を、一つの共有モデルに加えることです。その出発点は、発注者が原本を持つことです。<a href="../../one-model/">世界で一つの共有モデルを見る。</a></li>
+    <li data-i18n><strong>公共とは公開という意味ではない。</strong>モデルを持つのは公共機関です。ほかに誰が見られるかは別の判断で、その大部分は発注者の手元にとどまります。</li>
+  </ul>
+  <p data-i18n>ケベック州の公共発注者もこの方向に進んでいます。2026年のBIM要求事項テンプレートは、公共発注者を最終的にすべてのBIM最終成果物の所有者と位置づけています。著作権の譲渡かライセンスかの選択は各契約に委ね、発注者が求められる形式の一つとしてネイティブ形式を挙げています。<sup><a href="#s3">3</a></sup></p>
+
+  <h2 class="hi hi-book" data-i18n>現在の法令と標準契約の内容</h2>
+  <ul>
+    <li data-i18n><strong>原則として、著作権は作者に帰属する。</strong>カナダ著作権法では、著作権はまず作者に帰属します（第13条第1項）。従業員が雇用主のために作った著作物は、別段の合意がない限り雇用主に帰属します（第13条第3項）。したがって契約に定めがなければ、各設計会社は通常、自社が作成した部分の著作権を持ちます。国王（政府）または政府省庁の指示や管理の下で作成された著作物は特例で、作者との別段の合意がない限り著作権は政府に帰属しえます（第12条）。その適用範囲は弁護士に確認すべき問題です。<sup><a href="#s1">1</a></sup></li>
+    <li data-i18n><strong>契約は書面でそれを変えられる。</strong>著作権の譲渡や独占的ライセンスの付与は、権利者またはその代理人が署名した書面でなければ有効になりません（第13条第4項、第7項）。それ以外のライセンスは書面なしでも成立しえますが、その範囲が誰にもわからなくなるので、書面にしてください。著作者人格権（氏名を表示する権利と、作品の同一性を損なう変更に異議を述べる権利）は譲渡できませんが、放棄できます（第14.1条第2項）。発注者のためにされた放棄は、発注者が雇う人々も援用できます（第14.1条第4項）。<sup><a href="#s1">1</a></sup>ファイルを持つことと著作権を持つことは別のことです。契約は両方を扱う必要があります。</li>
+    <li data-i18n><strong>ケベック州の公共発注者は、改修の権利について文言で合意している。</strong>その作業部会（GTDOP）のBIM調和契約文言（第1.01版、2026年6月承認）は、各公共機関が調整して承認するモデル文言です。著作権が譲渡されない場合、公共発注者にモデルを使用し変更する非独占的かつ永続的なライセンスを与えます。私たちの訳では、そこから生まれた建物を<q>建設、維持、改変、解体または再建</q>する権利を、<q>プロジェクトまたは施設の運用に関するあらゆる目的のために</q>含みます。同じ文言は、発注者が作品を十分に使えるよう、各社に著作者人格権の放棄を求めています。<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>同じ文言は、すでに他社を制限している。</strong>プロジェクトの他社には、より狭いライセンスが与えられます。そのプロジェクトの設計、調整、施工のためだけで、承認されたBIM活用の範囲内に限られます。それ以外の使用は自己責任です。<sup><a href="#s2">2</a></sup>これが、設計会社が求める保護の出発点です。発注者以外の全員には狭いライセンスです。ケベック州の文言は、他所での再利用を明示的に禁止するまでには至っていません。下の条項5でそれを加えています。</li>
+    <li data-i18n><strong>広く使われている標準プロトコルの一つは、今も変更と増築を制限している。</strong>設計会社の業務契約に知的財産について別段の定めがない場合、UK BIM Frameworkの情報プロトコル（第6版、2023年）は著作権を設計会社に残し、改修と増築を含む目的のライセンスを依頼者に与えます。しかし、設計会社の業務が解除されていない限り、そのライセンスには設計会社の同意（不合理に拒んではならない）なしに内容を変更する権利は含まれず、増築のために設計会社の設計を複製する権利は決して含まれません。<sup><a href="#s4">4</a></sup>この初期条件の下では、別の会社と増築したい発注者は交渉しなければなりません。これが、このページが扱う構造的な遅れです。</li>
+  </ul>
+  <p data-i18n>新しい法律は必要ありません。必要なのは、発注者がすべての入札にこの条件を書き込み、モデルの変更や建物の増築を除外するライセンスを受け入れるのをやめることです。</p>
+
+  <h2 class="hi hi-export" data-i18n>「IFCしか送りません」</h2>
+  <p data-i18n>自社の成果を取られることを恐れて、ネイティブモデルの代わりにIFCファイルや他のオープン形式を提案する会社があります。その懸念は理解できます。しかし、その対応では解決しません。</p>
+  <ul>
+    <li data-i18n><strong>書き出しデータはコピーであり、作業ファイルではない。</strong>多くの会社が使うソフトでは、IFCファイルを開くと新しいモデルが作られ、設計チームが作ったファミリ、ビュー、シートの多くは編集できる形では戻りません。次のチームは結局作り直すことになります。<a href="../../formats/ja/">ファイル形式では曖昧なBIMは解決しない理由を見る。</a></li>
+    <li data-i18n><strong>書き出しデータは設計を守らない。</strong>形状とデータはIFCファイルに入っていますし、図面にはいずれにせよ設計が表れています。書き出しデータが隠すのは、会社の作業用コンテンツ、つまりファミリ、ビュー設定、集計表です。これは正当な懸念で、以下の節で答えます。しかし、まさにそのコンテンツこそ、次のチームが建物の作業を続けるのに必要なものです。</li>
+    <li data-i18n><strong>守るのは契約である。</strong>模倣を防ぐのはファイル形式ではなく、誰が何のために設計を使えるかを制限する条項です。その条項を書き、ネイティブモデルを送ってください。</li>
+    <li data-i18n><strong>オープン形式にも役割はある。</strong>IDSファイル（必要なデータの機械可読なリスト）による自動データチェック、許可審査、設計ソフトを持たない関係者など、特定の活用が必要とする場合に、ネイティブモデルに加えてIFCなどの書き出しを求めてください。</li>
+  </ul>
+  <p data-i18n>共有を減らす他の方法も同じです。2022年のあるRevitアドインの発表にあるように、<q>知的財産をRVTファイルの中に保持したまま</q>軽い調整用ファイル（NWC）を共有するツールがあります。<sup><a href="#s6">6</a></sup>設計中の会社間では役に立ちます。しかし、発注者への引渡しではありません。</p>
+
+  <h2 class="hi hi-lock" data-i18n>設計会社が保持するもの</h2>
+  <ul>
+    <li data-i18n><strong>発注者がライセンスを選ぶなら、著作権。</strong>発注者は改修のために著作権を必要としません。ケベック州の文言が示すように、建物の生涯にわたる使用、変更、再利用をカバーするライセンスで十分です。</li>
+    <li data-i18n><strong>模倣からの保護。</strong>契約が認める場合を除き、誰も設計を別の建物に再利用したり、販売したり、公表したりできません。発注者自身もこれに拘束されることがあります。</li>
+    <li data-i18n><strong>ノウハウ。</strong>会社は自社の詳細、ファミリ、手法を他のプロジェクトで使い続けられます。ケベック州のテンプレートは公共発注者グループの優先行動を参照しています。権利が譲渡される場合でも、作者が自分のモデル要素を再利用することを制限しない非独占ライセンスを作者に与えるというものです。<sup><a href="#s3">3</a></sup>納品モデルに含まれないテンプレート、スクリプト、詳細ライブラリは会社に残ります。</li>
+    <li data-i18n><strong>契約に定めれば、他者の変更の責任は負わない。</strong>下の条項6では、モデルを変更したチームがその変更に責任を負い、元の会社の責任は、計画に記載された詳細度（各要素がどれだけ完成し信頼できるか）までの、自社が納品したものに限られます。ケベック州の文言はすでに、契約に別段の定めがない限り、どの当事者も共有するデータを保証しないとしています。<sup><a href="#s2">2</a></sup></li>
+  </ul>
+  <p data-i18n>契約に残すべきでないのは、発注者が自分の建物を変更する前に最初の会社の同意を得なければならないという条件です。発注者の次のチームによる改修は模倣ではありません。それこそがモデルに費用を払った理由です。</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 230" role="presentation">
+    <rect class="solid" x="60" y="22" width="300" height="186" rx="10"/>
+    <path class="thin" d="M60 52 H360"/>
+    <!-- a door family -->
+    <rect class="soft" x="84" y="30" width="14" height="18" rx="1"/><circle class="dot" cx="95" cy="40" r="1.5"/>
+    <text class="rowt" x="110" y="43">OB_Door_Single</text>
+    <!-- rows the approved uses need -->
+    <g><text class="rowt" x="84" y="78">OB_FireRating</text><text class="rowt mut" x="300" y="78">90 min</text><g class="chk" style="--i:0"><circle class="okc" cx="380" cy="74" r="9"/><path class="ok" d="M375 74 l4 4 l7 -8"/></g></g>
+    <g><text class="rowt" x="84" y="104">OB_AssetTag</text><text class="rowt mut" x="300" y="104">D-2041</text><g class="chk" style="--i:1"><circle class="okc" cx="380" cy="100" r="9"/><path class="ok" d="M375 100 l4 4 l7 -8"/></g></g>
+    <g><text class="rowt" x="84" y="130">OB_Width</text><text class="rowt mut" x="300" y="130">915</text><g class="chk" style="--i:2"><circle class="okc" cx="380" cy="126" r="9"/><path class="ok" d="M375 126 l4 4 l7 -8"/></g></g>
+    <!-- rows no approved use needs: struck out, then removed -->
+    <g class="cut" style="--i:0"><text class="rowt mut" x="84" y="156">Office_Promo_Code</text><text class="rowt mut" x="300" y="156">X-17</text><line class="strike" style="--i:0" x1="80" y1="152" x2="340" y2="152"/></g>
+    <g class="cut" style="--i:1"><text class="rowt mut" x="84" y="182">Office_Internal_Note</text><text class="rowt mut" x="300" y="182">QA-3</text><line class="strike" style="--i:1" x1="80" y1="178" x2="340" y2="178"/></g>
+    <!-- the cleaned family goes into the delivered model -->
+    <path class="link" d="M410 115 H470"/>
+    <g><rect class="solid" x="480" y="60" width="140" height="110" rx="8"/><path class="thin" d="M496 86h108M496 110h108M496 134h70"/><g class="tok"><rect x="526" y="146" width="48" height="20" rx="10"/><text x="550" y="160">.rvt</text></g></g>
+  </svg>
+  </figure>
+
+  <h2 class="hi hi-params" data-i18n>承認された活用に必要なものだけ</h2>
+  <p data-i18n>発注者はモデル全体を受け取りますが、モデルは調整、数量、維持管理など、計画で承認したBIM活用のためのものです。モデル内のすべてのパラメータは、そのいずれかの活用に役立つべきです。</p>
+  <ul>
+    <li data-i18n><strong>納品前に整理する。</strong>承認されたどの活用にも不要なパラメータは削除します。メーカーの販促用項目、会社の社内管理コード、ソファのクッションの寸法などです。発注者にとってはノイズであり、中には会社が共有する理由のない社内情報もあります。</li>
+    <li data-i18n><strong>大部分は自動化できる。</strong>不要なパラメータの削除は、スクリプトやAIツールでできる繰り返し作業で、その後に集計表、タグ、計算式が動くことを確認します。OpenBEPはそのための整理ツールをRevitアドインに作っています。</li>
+    <li data-i18n><strong>重要なのは承認された値。</strong>残ったものは計画に照らして確認され、設計者は記載された詳細度まで責任を負います。<a href="../../one-model/">どのデータが正式とされるかを見る。</a></li>
+  </ul>
+  <p data-i18n>つまり、モデル全体を送る会社は、事務所のすべてを送るわけではありません。送るのは建物と、発注者が求めたデータです。</p>
+
+  <h2 class="hi hi-layers" data-i18n>共有ライブラリが懸念の大部分を取り除く</h2>
+  <p data-i18n>設計会社が知的財産と呼ぶものの多くは、ファミリ（モデルを構成する再利用可能なRevitの部品）にあります。何年もかけて作ったドア、窓、設備、壁タイプです。都市、州、あるいは業界全体が、承認された活用に必要なパラメータだけを持つ、よくできた標準ファミリのオープンライブラリを公開すれば、その部分の懸念は小さくなります。公開ファミリで作る会社には守るべき独自のものがなく、改修チームも戸惑うことなく引き継げます。</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 200" role="presentation">
+    <rect class="shelf" x="250" y="20" width="180" height="64" rx="8"/>
+    <g class="fam" style="--i:0"><rect class="solid" x="266" y="32" width="22" height="40" rx="2"/><circle class="dot" cx="283" cy="53" r="1.6"/></g>
+    <g class="fam" style="--i:1"><rect class="solid" x="300" y="36" width="34" height="30"/><path class="thin" d="M317 36v30M300 51h34"/></g>
+    <g class="fam" style="--i:2"><rect class="solid" x="346" y="44" width="30" height="22" rx="3"/><path class="thin" d="M350 66v8M372 66v8"/></g>
+    <g class="fam" style="--i:3"><rect class="solid" x="388" y="32" width="28" height="40" rx="2"/><path class="thin" d="M392 42h20M392 52h20M392 62h20"/></g>
+    <path class="link lk" style="--i:0" d="M290 84 L120 130"/>
+    <path class="link lk" style="--i:1" d="M340 84 V130"/>
+    <path class="link lk" style="--i:2" d="M390 84 L560 130"/>
+    <g><rect class="solid" x="80" y="130" width="80" height="48"/><path class="thin" d="M92 144h12M116 144h12M140 144h10M92 160h12M116 160h12"/></g>
+    <g><rect class="solid" x="300" y="118" width="80" height="60"/><path class="thin" d="M312 132h12M336 132h12M360 132h10M312 148h12M336 148h12M312 164h12"/></g>
+    <g><rect class="solid" x="520" y="138" width="80" height="40"/><path class="thin" d="M532 150h12M556 150h12M580 150h10"/></g>
+    <line class="ground" x1="40" y1="178" x2="640" y2="178"/>
+  </svg>
+  </figure>
+
+  <p data-i18n>OpenBEPはその第一歩を始めています。OpenBEPの共有パラメータをすでに持ち、どのプロジェクトでも同じ名前を使う汎用Revitファミリの最初の<a href="https://github.com/SamuelAB/openbep/tree/main/library">ファミリライブラリ</a>です。完成したライブラリではなく、最初の一歩です。</p>
+
+  <h2 class="hi hi-lock" data-i18n>機密性の高い建物と秘密の建物</h2>
+  <p data-i18n>刑務所、防衛施設、一部の公益施設や公共交通施設、一部の裁判所には、より厳しいルールが必要です。そこではセキュリティ計画が、誰がモデルを見て保持できるかを制限し、共有レイヤーや公開レイヤーには何も入れません。それは他に誰がモデルを見るかを狭めるものです。会社がモデルを持ち続ける理由にはなりません。機密性の高い建物の発注者こそ、完全なモデルを自らの管理下で持つ必要があります。BEP Builderの「AIとセキュリティ」ステップで、プロジェクトごとに設定します。</p>
+
+  <h2 class="hi hi-plan" data-i18n>契約に書くこと</h2>
+  <p data-i18n>弁護士と調整して使う、私たちの文言です。BEP Builderの「契約と費用」ステップには、その多くがチェックできる条項としてすでに入っています。</p>
+  <ol class="steps">
+    <li data-i18n><strong>成果物。</strong>各社は、合意したソフトとバージョンで、計画の各マイルストーンと引渡し時に、完全なネイティブモデルを納品します。特定のBIM活用が必要とする書き出しと、記録保管用のオープン形式のコピーも添えます。協力事務所のモデルも含み、計画に記載がある場合は施工者のモデルも含みます。各社は同じ条件を下請契約にも書き込みます。<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>整理されたデータ。</strong>各納品の前に、各社は承認されたどのBIM活用にも不要なパラメータを削除します。計画が求めるパラメータは値とともに残します。</li>
+    <li data-i18n><strong>権利。</strong>著作権を発注者に譲渡するか、各社が発注者に、建物の運用、維持管理、改修、増築、解体のためにモデルを使用、変更、再利用し、他者に作業させる永続的かつ取消不能なライセンスを与えます。ライセンスは契約終了後も存続します。各社は、モデル内のメーカーその他第三者のコンテンツを含め、納品物の権利を持つことを保証します。<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>著作者人格権。</strong>各社はモデルについての著作者人格権を放棄し、従業員と協力事務所からも同じ放棄を得ます。</li>
+    <li data-i18n><strong>設計会社の保護。</strong>会社の同意なしに、誰も設計を別の建物に使ったり、公表したり、販売したりできません。プロジェクトの他社は、このプロジェクトで承認されたBIM活用のためにだけモデルを使います。</li>
+    <li data-i18n><strong>責任。</strong>各社は、計画のBIM活用について、記載された詳細度まで、自社が納品したモデルに責任を負います。後の別の用途については保証しません。モデルを再利用する者はまず確認し、変更する者はその変更に責任を負います。</li>
+    <li data-i18n><strong>ノウハウ。</strong>設計がこの建物固有のものでない限り、各社は自社の標準詳細、ファミリ、手法を他のプロジェクトで使い続けられます。</li>
+    <li data-i18n><strong>セキュリティ。</strong>機密性の高いプロジェクトでは、セキュリティ計画が各モデルを誰が保持し見られるかを定めます。発注者への納品をなくすことはありません。</li>
+  </ol>
+  <p data-i18n><a href="../../app/bep-builder.html?lang=ja">BEP Builderを開き</a>、「契約と費用」でプロジェクトごとに設定してください。</p>
+
+  <h2 class="hi hi-quote" data-i18n>実務者の声</h2>
+  <p data-i18n>LinkedInの公開記事とコメントから、反対意見も含めて引用しています。引用は英語からの翻訳です。古い投稿です。全文を読める最近の公開投稿はほとんど見つかりませんでした。</p>
+  <ul class="evidence">
+    <li data-i18n>Andy Hamer、2015年：<q>モデルとデータにはプロジェクト完了後の寿命があり、将来のアクセスは想定するのではなく取り決めておくべきだと認識すること！</q><sup><a href="#s5">5</a></sup></li>
+    <li data-i18n>Robert Klaschkaは同じ記事への返信で英国の実務についてこう述べています。<q>モデルの引渡しと依頼者による所有は契約上の要件だ。</q><sup><a href="#s5">5</a></sup>彼が挙げるのはCIC BIM Protocolです。その後継である情報プロトコルは、依頼者に所有権ではなくライセンスを与え、上で述べた制限があります。<sup><a href="#s4">4</a></sup></li>
+    <li data-i18n>Adam Nicholes、2015年。<q>完成したモデルを、新たな改修や増築のための竣工図書として将来の建築家やエンジニアに提供</q>し始めた発注者について。<sup><a href="#s7">7</a></sup></li>
+  </ul>
+  <p class="claim" data-i18n>擁護する側の声</p>
+  <ul class="evidence">
+    <li data-i18n>Brian MyersはNicholesへの返信で、<q>建築家も施工者も、自分のモデルを引き渡すことを期待されるべきではないと思う……両者とも、従来の業務範囲を超えて依頼者が求める成果物について、その分の対価を請求すべきだ。</q><sup><a href="#s7">7</a></sup></li>
+  </ul>
+  <p data-i18n>その半分には同意します。作業には対価が払われるべきです。だからこそ、モデルは引渡し後の交渉ではなく、入札の時点から業務範囲と価格に含めるべきです。入札に含まれていれば、すべての応札者が価格に織り込み、発注者はその費用を払ったことになります。</p>
+
+  <h2 class="hi hi-info" data-i18n>私たちが言っていないこと</h2>
+  <ul>
+    <li data-i18n>設計会社が著作権を失うとは言っていません。建物の生涯をカバーするライセンスで十分で、譲渡を選ぶかどうかは発注者の判断です。</li>
+    <li data-i18n>誰でも会社の設計を模倣してよいとは言っていません。他の建物での再利用は保護されたままです。</li>
+    <li data-i18n>モデルを手元に残す会社に悪意があるとは言っていません。契約は紙の図面を前提に書かれ、今も多くがそうです。</li>
+    <li data-i18n>IFCが無用だとは言っていません。特定の活用のための良い書き出し形式です。ただし、それは引渡しではありません。</li>
+    <li data-i18n>すべてのモデルを公開するとは言っていません。発注者がモデルを受け取り、共有されうるのは安全な公開レイヤーだけで、機密性の高い建物は何も共有しません。</li>
+  </ul>
+
+  <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
+  <p class="note" data-i18n>以下のリンクはすべて2026年12月8日に開いて確認しました。ページ番号はPDFのページです。引用は私たちの翻訳です。</p>
+  <ol class="sources">
+    <li id="s1"><span data-i18n>カナダ政府、</span> <a href="https://laws-lois.justice.gc.ca/eng/acts/c-42/page-3.html"><cite>Copyright Act</cite></a>, R.S.C. 1985, c. C-42, <span data-i18n>第12条、第13条第1項・第3項・第4項・第7項、第14.1条第2項・第4項</span>.</li>
+    <li id="s2"><span data-i18n>ケベック州公共発注者作業部会（GTDOP）、CO-BÂTIR、</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/3.3.3_recommandationsclausesbim_gtdop_v1.01.pdf"><cite lang="fr">Ensemble de libellés contractuels harmonisés pour le BIM</cite></a>, <span data-i18n>第1.01版、2026年6月19日承認、PDFの4、8、9ページ</span>.</li>
+    <li id="s3"><span data-i18n>ケベック州政府BIMロードマップ、CO-BÂTIR、</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf"><cite lang="fr">Gabarit de cahier d’exigences BIM</cite></a>, <span data-i18n>2026年4月10日版、PDFの10、11、16ページ</span>.</li>
+    <li id="s4">UK BIM Framework, <a href="https://imiframework.org/wp-content/uploads/2023/07/Protocols-Pt2-_Ed6.docx"><cite>Information Protocol to support BS EN ISO 19650-2</cite></a>, <span data-i18n>第6版、2023年、第8.2条から第8.5条、およびPermitted Purposeの定義</span>.</li>
+    <li id="s5">A. Hamer, <a href="https://www.linkedin.com/pulse/who-owns-your-bim-models-data-andy-hamer"><cite>Who owns your BIM Models and Data?</cite></a>, LinkedIn, <span data-i18n>2015年5月5日、R. Klaschkaのコメント（CIC BIM Protocolについて）を含む</span>.</li>
+    <li id="s6">M. Ramolla, <a href="https://www.linkedin.com/posts/marco-ramolla-2b56391a_revit-nwc-modelcoordination-activity-6982743888557940737-utYt"><span data-i18n>Revit用Publish NWCアドインを発表したLinkedIn投稿</span></a>, <span data-i18n>2022年10月</span>.</li>
+    <li id="s7">A. Nicholes, <a href="https://www.linkedin.com/pulse/bim-deliverables-whos-responsibility-adam-nicholes-associate-aia"><cite>BIM Deliverable's: Who's responsibility is it?</cite></a>, LinkedIn, <span data-i18n>2015年5月1日、B. Myersのコメントを含む</span>.</li>
+  </ol>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n>OpenBEPは独立したオープンプロジェクトです。テキストは<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>、コードはApache 2.0で提供しています。ソースは<a href="https://github.com/SamuelAB/openbep">GitHub</a>で公開しています。</p>
+  </div>
+</footer>
+<script src="../../assets/langlinks.js" defer></script>
+</body>
+</html>

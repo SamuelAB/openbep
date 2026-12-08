@@ -426,15 +426,17 @@ function fromBep(S){const sc=S._score||{}, firms=S.firms||[];
 async function saveFile(name,data){try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null; if(dl){await dl.save({filename:name,data}); $('#msg').textContent='Saved.'; return}}catch(e){if(e&&e.code==='declined'){$('#msg').textContent='Not saved.';return}}
   try{const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:/\.json$/.test(name)?'application/json':'text/markdown'})); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); $('#msg').textContent='Saved.'}
   catch(e){$('#msg').textContent='Saving is not available in this view.'}}
-function report(){const m=D.cur, V=verdict(m), L=[], add=(...x)=>L.push(...x), slug=(D.project.name||'project').replace(/[^\w-]+/g,'-');
-  add(`# BIM scorecard: ${D.project.name}`,`Month: ${mLabel(m)} · Generated ${new Date().toISOString().slice(0,10)} with the OpenBEP Project Scorecard`,'');
-  add('## Summary',`${D.kpis.filter(k=>st(k,val(k,m))==='ok').length} of ${D.kpis.filter(k=>st(k,val(k,m))).length} measured commitments on target. Main cause of delay: ${V.short}.`,'');
-  add('## Parties','| Party | On target | Escalation step | Reply |','|---|---|---|---|');
-  D.parties.forEach(p=>{const sc=pScore(p.id,m), ks=D.kpis.filter(k=>k.party===p.id), lvl=Math.min(3,Math.max(0,...ks.map(k=>streak(k,m))));add(`| ${p.n} | ${sc?sc.ok+' of '+sc.n:'–'} | ${(p.kind==='owner'?OLAD:FLAD)[lvl]} | ${(((D.replies||{})[p.id]||{})[m]||'–').replace(/\n/g,' ')} |`)});
-  add('','## Commitments','| Party | Commitment | Target | Value | Status | Months off target | Evidence |','|---|---|---|---|---|---|---|');
-  D.kpis.forEach(k=>{const v=val(k,m), s=st(k,v);add(`| ${partyOf(k.party).n} | ${k.t} | ${k.hi?'≥':'≤'} ${k.target} ${k.u} | ${v??'–'} | ${s?{ok:'On target',warn:'Slipping',bad:'Off target'}[s]:'No value'} | ${streak(k,m)||0} | ${SRC[k.src||'']} |`)});
-  const s=logStats(win3(m)); add('','## Decision log, last three months',`${s.n} submissions; ${s.acc??'–'}% accepted at first review; ${s.revs} revisions (design ${s.des}, owner ${s.own}); owner reviews on time ${s.resp??'–'}%.`);
-  return {name:`scorecard-${slug}-${m}.md`,text:L.join('\n')}}
+function report(){const m=D.cur, V=verdict(m), L=[], add=(...x)=>L.push(...x), slug=(D.project.name||'project').replace(/[^\w-]+/g,'-'), T=tS, cell=v=>String(v??'').replace(/\|/g,'/').replace(/\n/g,' ');
+  // The report is written in the page's language: every fixed sentence goes through the same dictionary as the screen.
+  add(`# ${T('BIM scorecard: [p]',{p:T(D.project.name||'')})}`,T('Month: [m] · Generated [d] with the OpenBEP Project Scorecard',{m:mLabel(m),d:new Date().toISOString().slice(0,10)}),'');
+  add(`## ${T('Summary')}`,T('Measured commitments on target: [a] of [b]. Main cause of delay: [c].',{a:D.kpis.filter(k=>st(k,val(k,m))==='ok').length,b:D.kpis.filter(k=>st(k,val(k,m))).length,c:V.short.split(' + ').map(x=>T(x)).map(x=>pgLang()==='fr'?x.charAt(0).toLowerCase()+x.slice(1):x).join(' + ')}),'');
+  add(`## ${T('Parties')}`,`| ${T('Party')} | ${T('On target')} | ${T('Escalation step')} | ${T('Reply')} |`,'|---|---|---|---|');
+  D.parties.forEach(p=>{const sc=pScore(p.id,m), ks=D.kpis.filter(k=>k.party===p.id), lvl=Math.min(3,Math.max(0,...ks.map(k=>streak(k,m))));add(`| ${cell(T(p.n))} | ${sc?T('[a] of [b]',{a:sc.ok,b:sc.n}):'–'} | ${T((p.kind==='owner'?OLAD:FLAD)[lvl])} | ${cell(((D.replies||{})[p.id]||{})[m]||'–')} |`)});
+  add('',`## ${T('Commitments')}`,`| ${T('Party')} | ${T('Commitment')} | ${T('Target')} | ${T('Value')} | ${T('Status')} | ${T('Months off target')} | ${T('Evidence')} |`,'|---|---|---|---|---|---|---|');
+  D.kpis.forEach(k=>{const v=val(k,m), s=st(k,v);add(`| ${cell(T(partyOf(k.party).n))} | ${cell(T(k.t))} | ${k.hi?'≥':'≤'} ${k.target}${k.u==='%'?'':' '}${T(k.u)} | ${v??'–'} | ${T(s?{ok:'On target',warn:'Slipping',bad:'Off target'}[s]:'No value')} | ${streak(k,m)||0} | ${T(SRC[k.src||''])} |`)});
+  const s=logStats(win3(m)); add('',`## ${T('Decision log, last three months')}`,T('[n] submissions; [a]% accepted at first review; [r] revisions (design [d], owner [o]); owner reviews on time [t]%.',{n:s.n,a:s.acc??'–',r:s.revs,d:s.des,o:s.own,t:s.resp??'–'}));
+  let txt=L.join('\n'); if(pgLang()==='fr') txt=txt.replace(/(\d) ?%/g,'$1 %');
+  return {name:`scorecard-${slug}-${m}.md`,text:txt}}
 
 /* ---------- events ---------- */
 document.addEventListener('change',e=>{const t=e.target, d=t.dataset;
