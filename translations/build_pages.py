@@ -128,9 +128,14 @@ def translate(page, lang, table, missing):
     # Links to another translated page stay in this language.
     for folder in sorted({os.path.dirname(p) for p in PAGES}):
         out = out.replace('href="../%s/"' % folder, 'href="../%s/%s/"' % (folder, lang))
+    # The page's own link (in the top menu) points at this language's copy, not the master.
+    out = re.sub(r'href="\./"(?=[^>]*aria-current="page")', 'href="#SELF#"', out)
+    # The home link goes to the home page in this language, where there is one.
+    if os.path.exists(os.path.join(ROOT, lang, 'index.html')):
+        out = out.replace('href="../"', 'href="../%s/"' % lang)
     # The language page sits one folder deeper than the master.
     out = URL.sub(lambda m: '%s="%s"' % (m.group('name'), relative(m.group('val'), 1)), out)
-    return out
+    return out.replace('href="#SELF#"', 'href="./"')
 
 
 def main():
