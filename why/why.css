@@ -155,4 +155,70 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
 @keyframes wc-l2{0%,26%{stroke-dashoffset:1;opacity:1}38%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes wc-l3{0%,42%{stroke-dashoffset:1;opacity:1}54%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes wc-l4{0%,58%{stroke-dashoffset:1;opacity:1}70%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* Three small diagrams further down the page: counted vs measured (wa-),
+   data at handover (wh-), owners converging on needs, contract, check (ww-). */
+.why-ill.why-count,.why-ill.why-hand,.why-ill.why-works{margin:16px 0 20px;max-width:34rem}
+.why-ill .wa-stair,.why-ill .wa-head{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .wa-stair{stroke-dasharray:1;stroke-dashoffset:0}
+.why-ill .wa-ne{fill:var(--muted);font:700 30px var(--f-display)}
+.why-ill .wa-track{fill:none;stroke:var(--line);stroke-width:11}
+.why-ill .wa-ticks{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round}
+.why-ill .wa-needle{transform-origin:372px 138px;transform:rotate(7deg)}
+.why-ill .wa-needle line{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.why-ill .wa-hub{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.why-ill .wh-key circle,.why-ill .wh-key path{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round}
+.why-ill .wh-flow{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .wh-dark rect{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.55}
+.why-ill .wh-no circle{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.why-ill .wh-no path{fill:none;stroke:var(--bad);stroke-width:1.6;stroke-linecap:round}
+.why-ill .wh-yes circle,.why-ill .w3 circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+.why-ill .wh-yes path,.why-ill .w3 path{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .wh-yes circle{stroke-width:1.2}.why-ill .wh-yes path{stroke-width:1.6}
+.why-ill .wh-d1 circle,.why-ill .wh-d2 circle{fill:var(--accent);opacity:0}
+.why-ill .ww-chip rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+.why-ill .ww-chip text{fill:var(--ink);font:600 10px var(--f-body);letter-spacing:.04em}
+.why-ill .ww-cv path,.why-ill .ww-lk path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.why-ill .ww-dot{fill:var(--accent)}
+.why-ill .ww-sig{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round}
+@media (prefers-reduced-motion: no-preference){
+  .why-ill .wa-tiles g{animation:wa-tile 12s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.36s)}
+  .why-ill .wa-stair{animation:wa-stair 12s ease-in-out infinite}
+  .why-ill .wa-head{animation:wa-head 12s ease-in-out infinite}
+  .why-ill .wa-needle{animation:wa-needle 6s ease-in-out infinite}
+  .why-ill .wh-d1 circle{animation:wh-d1 6s linear infinite}
+  .why-ill .wh-d2 circle{animation:wh-d2 6s linear infinite}
+  .why-ill .wh-d1 circle:nth-child(2),.why-ill .wh-d2 circle:nth-child(2){animation-delay:2s}
+  .why-ill .wh-d1 circle:nth-child(3),.why-ill .wh-d2 circle:nth-child(3){animation-delay:4s}
+  .why-ill .wh-box{animation:wh-box 6s ease-in-out infinite;animation-delay:-2s;transform-box:fill-box;transform-origin:center}
+  .why-ill .ww-cv path,.why-ill .ww-lk path,.why-ill .ww-nd,.why-ill .ww-dot{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .why-ill .k1{animation-name:ww-k1}
+  .why-ill .k2{animation-name:ww-k2}
+  .why-ill .k3{animation-name:ww-k3}
+  .why-ill .k4{animation-name:ww-k4}
+  .why-ill .k5{animation-name:ww-k5}
+  .why-ill .ww-dot{animation-name:ww-dot}
+  .why-ill .w1{animation-name:ww-w1}
+  .why-ill .m1{animation-name:ww-m1}
+  .why-ill .w2{animation-name:ww-w2}
+  .why-ill .m2{animation-name:ww-m2}
+  .why-ill .w3{animation-name:ww-w3}
+}
+@keyframes wa-tile{0%{opacity:0}6%,82%{opacity:1}92%,100%{opacity:0}}
+@keyframes wa-stair{0%,4%{stroke-dashoffset:1;opacity:1}58%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wa-head{0%,54%{opacity:0}60%,88%{opacity:1}96%,100%{opacity:0}}
+@keyframes wa-needle{0%,100%{transform:rotate(3deg)}50%{transform:rotate(11deg)}}
+@keyframes wh-d1{0%{opacity:0;transform:none}6%{opacity:1}52%{opacity:1;transform:translate(138px,0)}60%{opacity:1;transform:translate(150px,10px)}70%,100%{opacity:0;transform:translate(150px,30px)}}
+@keyframes wh-d2{0%{opacity:0;transform:none}6%{opacity:1}88%{opacity:1;transform:translate(270px,0)}96%,100%{opacity:0;transform:translate(282px,0)}}
+@keyframes wh-box{0%,24%,44%,100%{transform:none}32%{transform:translateY(1.5px)}}
+@keyframes ww-k1{0%,4%{stroke-dashoffset:1;opacity:1}16%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-k2{0%,9%{stroke-dashoffset:1;opacity:1}21%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-k3{0%,14%{stroke-dashoffset:1;opacity:1}26%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-k4{0%,19%{stroke-dashoffset:1;opacity:1}31%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-k5{0%,24%{stroke-dashoffset:1;opacity:1}36%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-dot{0%,14%{opacity:0}20%,88%{opacity:1}98%,100%{opacity:0}}
+@keyframes ww-w1{0%,36%{opacity:.28}44%,88%{opacity:1}98%,100%{opacity:.28}}
+@keyframes ww-m1{0%,44%{stroke-dashoffset:1;opacity:1}53%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-w2{0%,51%{opacity:.28}59%,88%{opacity:1}98%,100%{opacity:.28}}
+@keyframes ww-m2{0%,59%{stroke-dashoffset:1;opacity:1}68%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-w3{0%,66%{opacity:.28}74%,88%{opacity:1}98%,100%{opacity:.28}}
 /* end of /why/ illustrations */

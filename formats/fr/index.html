@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="ja" href="https://openbep.com/formats/ja/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../why/why.css">
+<link rel="stylesheet" href="../../why/why.css?v=119348ea">
 <style>
   .claim{font-weight:600;margin:28px 0 4px}
   ol.steps li{margin:8px 0}
@@ -79,6 +79,131 @@
   @keyframes fmt-neq{0%,72%{opacity:0}84%,90%{opacity:1}97%,100%{opacity:0}}
   @keyframes fmt-copy{0%,8%{opacity:0;transform:translate(0,0)}24%,30%{opacity:1;transform:translate(0,0)}52%,88%{opacity:1;transform:translate(200px,0)}96%{opacity:0;transform:translate(200px,0)}100%{opacity:0;transform:translate(0,0)}}
   @keyframes fmt-eq{0%,54%{opacity:0}68%,88%{opacity:1}96%,100%{opacity:0}}
+  /* second set of diagrams, further down the page */
+  .fmt-ill.mid{max-width:600px;margin:22px auto 28px}
+  .fmt-ill .ink{fill:var(--ink)}
+  .fmt-ill .acc{fill:var(--accent)}
+  .fmt-ill .mid-a{text-anchor:middle}
+  .fmt-ill .row{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;opacity:.6}
+  .fmt-ill .row.strong{opacity:1}
+  .fmt-ill .key{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+  .fmt-ill .tick{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+  .fmt-ill .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;opacity:0}
+  .fmt-ill .card{fill:var(--surface);stroke:var(--accent);stroke-width:1.3}
+  .fmt-ill .band{fill:var(--accent-soft)}
+  .fmt-ill .hd{fill:var(--line)}
+  .fmt-ill .cell{fill:none;stroke:var(--line);stroke-width:1}
+  .fmt-ill .link{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 4;opacity:.7}
+  .fmt-ill .flow{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .fmt-ill .flow[pathLength]{stroke-dasharray:1}
+  .fmt-ill .gap{fill:none;stroke:var(--bad);stroke-width:1.3;stroke-dasharray:4 3}
+  .fmt-ill .badge{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+  .fmt-ill .use{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3}
+  .fmt-ill .opt{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+  .fmt-ill .ico{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .fmt-ill .num{font:700 11px var(--f-body);fill:var(--muted);text-anchor:middle}
+  .fmt-ill .numc{fill:var(--surface);stroke:var(--muted);stroke-width:1}
+  .fmt-ill .hole{fill:var(--fmt-on)}
+  .fmt-ill .bne{fill:var(--bad)}
+  .fmt-ill .crest{opacity:.35}
+  @media (prefers-reduced-motion: no-preference){
+    .fmt-ill .ah1{animation:fmt-ah1 12s ease-in-out infinite}
+    .fmt-ill .at1{animation:fmt-at1 12s ease-in-out infinite}
+    .fmt-ill .ah2{animation:fmt-ah2 12s ease-in-out infinite}
+    .fmt-ill .at2{animation:fmt-at2 12s ease-in-out infinite}
+    .fmt-ill .ah3{animation:fmt-ah3 12s ease-in-out infinite}
+    .fmt-ill .at3{animation:fmt-at3 12s ease-in-out infinite}
+    .fmt-ill .apin{animation:fmt-apin 12s ease-in-out infinite}
+    .fmt-ill .alead{animation:fmt-alead 12s ease-in-out infinite}
+    .fmt-ill .acard{animation:fmt-acard 12s ease-in-out infinite}
+    .fmt-ill .bf1{animation:fmt-bf1 12s ease-in-out infinite}
+    .fmt-ill .bf2{animation:fmt-bf2 12s ease-in-out infinite}
+    .fmt-ill .bb1{animation:fmt-bb1 12s ease-in-out infinite}
+    .fmt-ill .bb2{animation:fmt-bb2 12s ease-in-out infinite}
+    .fmt-ill .bc1{animation:fmt-bc1 12s ease-in-out infinite}
+    .fmt-ill .bc2{animation:fmt-bc2 12s ease-in-out infinite}
+    .fmt-ill .bg1{animation:fmt-bg1 12s ease-in-out infinite}
+    .fmt-ill .bg2{animation:fmt-bg2 12s ease-in-out infinite}
+    .fmt-ill .bne{animation:fmt-bne 12s ease-in-out infinite}
+    .fmt-ill .cb1{animation:fmt-cb1 12s ease-in-out infinite}
+    .fmt-ill .cb2{animation:fmt-cb2 12s ease-in-out infinite}
+    .fmt-ill .cb3{animation:fmt-cb3 12s ease-in-out infinite}
+    .fmt-ill .cf{animation:fmt-cf 12s ease-in-out infinite}
+    .fmt-ill .cfh{animation:fmt-cfh 12s ease-in-out infinite}
+    .fmt-ill .ccard{animation:fmt-ccard 12s ease-in-out infinite}
+    .fmt-ill .cs1{animation:fmt-cs1 12s ease-in-out infinite}
+    .fmt-ill .cs2{animation:fmt-cs2 12s ease-in-out infinite}
+    .fmt-ill .cs3{animation:fmt-cs3 12s ease-in-out infinite}
+    .fmt-ill .crest{animation:fmt-crest 12s ease-in-out infinite}
+    .fmt-ill .du1{animation:fmt-du1 12s ease-in-out infinite}
+    .fmt-ill .dc1{animation:fmt-dc1 12s ease-in-out infinite}
+    .fmt-ill .du2{animation:fmt-du2 12s ease-in-out infinite}
+    .fmt-ill .dc2{animation:fmt-dc2 12s ease-in-out infinite}
+    .fmt-ill .du3{animation:fmt-du3 12s ease-in-out infinite}
+    .fmt-ill .dc3{animation:fmt-dc3 12s ease-in-out infinite}
+    .fmt-ill .dbep{animation:fmt-dbep 12s ease-in-out infinite}
+    .fmt-ill .dr1{animation:fmt-dr1 12s ease-in-out infinite}
+    .fmt-ill .dr2{animation:fmt-dr2 12s ease-in-out infinite}
+    .fmt-ill .dr3{animation:fmt-dr3 12s ease-in-out infinite}
+    .fmt-ill .dr4{animation:fmt-dr4 12s ease-in-out infinite}
+    .fmt-ill .dr5{animation:fmt-dr5 12s ease-in-out infinite}
+    .fmt-ill .do1{animation:fmt-do1 12s ease-in-out infinite}
+    .fmt-ill .do2{animation:fmt-do2 12s ease-in-out infinite}
+    .fmt-ill .do3{animation:fmt-do3 12s ease-in-out infinite}
+    .fmt-ill .do4{animation:fmt-do4 12s ease-in-out infinite}
+    .fmt-ill .dp1{animation:fmt-dp1 12s ease-in-out infinite}
+    .fmt-ill .dp2{animation:fmt-dp2 12s ease-in-out infinite}
+    .fmt-ill .dp3{animation:fmt-dp3 12s ease-in-out infinite}
+    .fmt-ill .dp4{animation:fmt-dp4 12s ease-in-out infinite}
+  }
+  @keyframes fmt-ah1{0%,6%{opacity:0}10%,18%{opacity:1}22%,100%{opacity:0}}
+  @keyframes fmt-at1{0%,9.5%{opacity:0;stroke-dashoffset:1}10%{opacity:1;stroke-dashoffset:1}16%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-ah2{0%,20%{opacity:0}24%,32%{opacity:1}36%,100%{opacity:0}}
+  @keyframes fmt-at2{0%,23.5%{opacity:0;stroke-dashoffset:1}24%{opacity:1;stroke-dashoffset:1}30%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-ah3{0%,34%{opacity:0}38%,46%{opacity:1}50%,100%{opacity:0}}
+  @keyframes fmt-at3{0%,37.5%{opacity:0;stroke-dashoffset:1}38%{opacity:1;stroke-dashoffset:1}44%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-apin{0%,52%{opacity:0;transform:translateY(-14px)}62%,92%{opacity:1;transform:translateY(0)}97%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(-14px)}}
+  @keyframes fmt-alead{0%,61.5%{opacity:0;stroke-dashoffset:1}62%{opacity:1;stroke-dashoffset:1}70%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-acard{0%,68%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bf1{0%,5.5%{opacity:0;stroke-dashoffset:1}6%{opacity:1;stroke-dashoffset:1}16%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-bf2{0%,9.5%{opacity:0;stroke-dashoffset:1}10%{opacity:1;stroke-dashoffset:1}20%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-bb1{0%,14%{opacity:0}20%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bb2{0%,18%{opacity:0}24%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bc1{0%,22%{opacity:0}32%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bc2{0%,28%{opacity:0}38%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bg1{0%,48%{opacity:0}58%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bg2{0%,54%{opacity:0}64%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bne{0%,68%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cb1{0%,6%{opacity:0}12%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cb2{0%,12%{opacity:0}18%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cb3{0%,18%{opacity:0}24%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cf{0%,25.5%{opacity:0;stroke-dashoffset:1}26%{opacity:1;stroke-dashoffset:1}36%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-cfh{0%,34%{opacity:0}38%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-ccard{0%,30%{opacity:0}38%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cs1{0%,38%{opacity:0;transform:translate(-336px,-27.25px)}42%{opacity:1;transform:translate(-336px,-27.25px)}54%,92%{opacity:1;transform:translate(0,0)}97%{opacity:0;transform:translate(0,0)}100%{opacity:0;transform:translate(-336px,-27.25px)}}
+  @keyframes fmt-cs2{0%,44%{opacity:0;transform:translate(-336px,4.25px)}48%{opacity:1;transform:translate(-336px,4.25px)}60%,92%{opacity:1;transform:translate(0,0)}97%{opacity:0;transform:translate(0,0)}100%{opacity:0;transform:translate(-336px,4.25px)}}
+  @keyframes fmt-cs3{0%,50%{opacity:0;transform:translate(-336px,19.25px)}54%{opacity:1;transform:translate(-336px,19.25px)}66%,92%{opacity:1;transform:translate(0,0)}97%{opacity:0;transform:translate(0,0)}100%{opacity:0;transform:translate(-336px,19.25px)}}
+  @keyframes fmt-crest{0%,64%{opacity:1}76%,92%{opacity:.35}98%,100%{opacity:1}}
+  @keyframes fmt-du1{0%,3%{opacity:0}8%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dc1{0%,17.5%{opacity:0;stroke-dashoffset:1}18%{opacity:1;stroke-dashoffset:1}26%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-du2{0%,8%{opacity:0}13%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dc2{0%,20.5%{opacity:0;stroke-dashoffset:1}21%{opacity:1;stroke-dashoffset:1}29%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-du3{0%,13%{opacity:0}18%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dc3{0%,23.5%{opacity:0;stroke-dashoffset:1}24%{opacity:1;stroke-dashoffset:1}32%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-dbep{0%,30%{opacity:0}36%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr1{0%,36%{opacity:0}40%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr2{0%,40%{opacity:0}44%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr3{0%,44%{opacity:0}48%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr4{0%,48%{opacity:0}52%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr5{0%,52%{opacity:0}56%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-do1{0%,57.5%{opacity:0;stroke-dashoffset:1}58%{opacity:1;stroke-dashoffset:1}66%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-do2{0%,61.5%{opacity:0;stroke-dashoffset:1}62%{opacity:1;stroke-dashoffset:1}70%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-do3{0%,65.5%{opacity:0;stroke-dashoffset:1}66%{opacity:1;stroke-dashoffset:1}74%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-do4{0%,70%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dp1{0%,64%{opacity:0}70%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dp2{0%,68%{opacity:0}74%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dp3{0%,72%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dp4{0%,76%{opacity:0}82%,92%{opacity:1}97%,100%{opacity:0}}
 </style>
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
 </head>
@@ -180,6 +305,30 @@
     </ul>
   </div>
   <p data-i18n>Remarquez ce que ces normes ont en commun. IDS et BCF décrivent des exigences et des problèmes. Elles ne prétendent pas être la copie maîtresse de la maquette.</p>
+  <figure class="fmt-ill mid" aria-hidden="true">
+    <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
+      <rect width="560" height="210" fill="url(#fmt-gp)"/>
+      <path class="paper" d="M28 26H132L148 42V184H28Z"/><path class="paper" d="M132 26V42H148Z"/>
+      <rect class="pill" x="40" y="40" width="46" height="20" rx="5"/><text class="on mid-a" x="63" y="54.5">IDS</text>
+      <rect class="thin" x="42" y="82" width="12" height="12" rx="2"/><line class="row" x1="64" y1="88" x2="132" y2="88"/><path class="tick at1" pathLength="1" d="M44.6 88.6l2.8 3 5.2-6.5"/>
+      <rect class="thin" x="42" y="112" width="12" height="12" rx="2"/><line class="row" x1="64" y1="118" x2="120" y2="118"/><path class="tick at2" pathLength="1" d="M44.6 118.6l2.8 3 5.2-6.5"/>
+      <rect class="thin" x="42" y="142" width="12" height="12" rx="2"/><line class="row" x1="64" y1="148" x2="128" y2="148"/><path class="tick at3" pathLength="1" d="M44.6 148.6l2.8 3 5.2-6.5"/>
+      <g class="link"><path d="M156 104C176 92 194 92 208 102"/><path d="M199 93.5L208 102L196 104"/></g>
+      <line class="ground" x1="190" y1="176" x2="350" y2="176"/>
+      <rect class="solid" x="220" y="84" width="100" height="92"/>
+      <line class="thin" x1="220" y1="130" x2="320" y2="130"/>
+      <g class="glass"><rect x="232" y="96" width="18" height="22"/><rect x="261" y="96" width="18" height="22"/><rect x="290" y="96" width="18" height="22"/><rect x="232" y="142" width="18" height="22"/><rect x="290" y="142" width="18" height="22"/><rect x="261" y="142" width="18" height="34"/></g>
+      <g class="hl ah1"><rect x="232" y="96" width="18" height="22"/><rect x="261" y="96" width="18" height="22"/><rect x="290" y="96" width="18" height="22"/><rect x="232" y="142" width="18" height="22"/><rect x="290" y="142" width="18" height="22"/></g>
+      <g class="hl ah2"><rect x="261" y="142" width="18" height="34"/></g>
+      <rect class="hl ah3" style="fill:none;stroke-width:3" x="220" y="84" width="100" height="92"/>
+      <path class="flow alead" pathLength="1" d="M308 93H392"/>
+      <g class="acard"><rect class="card" x="392" y="44" width="140" height="104" rx="10"/>
+        <rect class="pill" x="404" y="56" width="46" height="20" rx="5"/><text class="on mid-a" x="427" y="70.5">BCF</text>
+        <rect class="thin" x="404" y="88" width="48" height="48" rx="4"/><rect class="glass" x="417" y="99" width="22" height="26"/><circle class="dot" cx="428" cy="110" r="3.4"/>
+        <line class="row" x1="464" y1="96" x2="520" y2="96"/><line class="row" x1="464" y1="110" x2="508" y2="110"/><line class="row" x1="464" y1="124" x2="516" y2="124"/></g>
+      <g class="apin"><path class="pill" d="M299 108c-5-7-8-10.5-8-15a8 8 0 0 1 16 0c0 4.5-3 8-8 15z"/><circle class="hole" cx="299" cy="93" r="2.8"/></g>
+    </svg>
+  </figure>
 
   <h2 data-i18n>Un export, c’est le PDF de la maquette</h2>
   <p data-i18n>Le guide affirme que « Les formats ouverts garantissent l’interopérabilité entre les logiciels » et que « L’approche centrée sur la donnée se fera au moyen de fichiers interopérables, encodés selon le schéma de données IFC ».<sup><a href="#s1">1</a></sup> Un format garantit qu’un autre logiciel peut ouvrir le fichier. Il n’en fait pas une maquette sur laquelle on peut travailler.</p>
@@ -210,6 +359,25 @@
     <li data-i18n>Une étude de 2021 a examiné 57 maquettes IFC venant de la pratique, presque tous dans l’ancienne version IFC2x3, qui est encore celle qu’une grande partie du marché échange. La souplesse de l’IFC <q>permet plusieurs interprétations</q>, ce qui <q>donne des solutions IFC hétérogènes pour des situations semblables, ce qui nuit fortement à l’interopérabilité</q>. Seulement 8 des 39 maquettes vérifiées avaient une sémantique suffisante.<sup><a href="#s11">11</a></sup></li>
     <li data-i18n>Écrire « livrer un IFC » dans un contrat ne veut donc pas dire grand-chose à lui seul. Quelqu’un doit préciser quelle version, quel sous-ensemble et quelles propriétés, et vérifier que le logiciel qui reçoit les prend en charge.</li>
   </ul>
+  <figure class="fmt-ill mid" aria-hidden="true">
+    <svg viewBox="0 0 560 220" aria-hidden="true" focusable="false">
+      <rect width="560" height="220" fill="url(#fmt-gp)"/>
+      <line class="lead" x1="52" y1="48" x2="52" y2="64"/><circle class="dot" cx="52" cy="64" r="2.4"/>
+      <rect class="pill" x="40" y="26" width="46" height="22" rx="5"/><text class="on mid-a" x="63" y="41.5">.rvt</text>
+      <line class="ground" x1="26" y1="126" x2="164" y2="126"/><rect class="solid" x="40" y="64" width="110" height="62"/><rect class="glass" x="78" y="78" width="34" height="28"/>
+      <rect class="pill-o" x="40" y="140" width="110" height="56" rx="6"/><circle class="dot" cx="50" cy="154" r="2.4"/><line class="key" x1="59" y1="154" x2="79" y2="154"/><line class="row strong" x1="88" y1="154" x2="144" y2="154"/><circle class="dot" cx="50" cy="168" r="2.4"/><line class="key" x1="59" y1="168" x2="85" y2="168"/><line class="row strong" x1="94" y1="168" x2="134" y2="168"/><circle class="dot" cx="50" cy="182" r="2.4"/><line class="key" x1="59" y1="182" x2="75" y2="182"/><line class="row strong" x1="84" y1="182" x2="140" y2="182"/>
+      <path class="flow bf1" pathLength="1" d="M166 90C200 90 204 55 238 55"/><path class="flow bf2" pathLength="1" d="M166 104C200 104 204 165 238 165"/>
+      <g class="bb1"><path class="flow" d="M231 49.5L239 55L231 60.5"/><circle class="badge" cx="202" cy="71" r="11"/><text class="ink mid-a" x="202" y="75.5">A</text></g>
+      <g class="bb2"><path class="flow" d="M231 159.5L239 165L231 170.5"/><circle class="badge" cx="202" cy="137" r="11"/><text class="ink mid-a" x="202" y="141.5">B</text></g>
+      <rect class="paper" x="246" y="14" width="290" height="82" rx="10"/>
+      <g class="bc1"><rect class="pill-o" x="258" y="45" width="46" height="20" rx="5"/><text class="off mid-a" x="281" y="59.5">.ifc</text><line class="thin" x1="314" y1="80" x2="412" y2="80"/><rect class="solid" x="320" y="28" width="86" height="52"/><rect class="glass" x="350" y="39" width="26" height="23"/><circle class="dot" cx="430" cy="38" r="2.4"/><line class="key" x1="439" y1="38" x2="459" y2="38"/><line class="row strong" x1="468" y1="38" x2="524" y2="38"/><circle class="dot" cx="430" cy="55" r="2.4"/><line class="key" x1="439" y1="55" x2="465" y2="55"/><line class="row strong" x1="474" y1="55" x2="514" y2="55"/></g>
+      <rect class="paper" x="246" y="124" width="290" height="82" rx="10"/>
+      <g class="bc2"><rect class="pill-o" x="258" y="155" width="46" height="20" rx="5"/><text class="off mid-a" x="281" y="169.5">.ifc</text><line class="thin" x1="314" y1="190" x2="412" y2="190"/><rect class="solid" x="320" y="138" width="86" height="52"/><circle class="dot" cx="430" cy="148" r="2.4"/><line class="key" x1="439" y1="148" x2="459" y2="148"/><line class="row strong" x1="468" y1="148" x2="524" y2="148"/><circle class="dot" cx="430" cy="182" r="2.4"/><line class="key" x1="439" y1="182" x2="455" y2="182"/><line class="row strong" x1="464" y1="182" x2="506" y2="182"/></g>
+      <rect class="gap bg1" x="424" y="64" width="102" height="16" rx="4"/>
+      <g class="bg2"><rect class="gap" x="350" y="149" width="26" height="23" rx="2"/><rect class="gap" x="424" y="157" width="102" height="16" rx="4"/></g>
+      <text class="sym bne" x="391" y="121.5">≠</text>
+    </svg>
+  </figure>
 
   <p class="claim" data-i18n>Une géométrie qui ne passe pas à l’échelle.</p>
   <ul>
@@ -249,6 +417,25 @@
     <li data-i18n><strong>Des exigences génériques.</strong> Au pays de Galles, une étude de 2026 a entendu : <q>On reçoit des EIR copiées d’anciens projets, ou tellement génériques qu’elles sont inutiles.</q> Les participants décrivaient des livrables COBie remis sous forme de tableurs figés, tard dans la livraison.<sup><a href="#s9">9</a></sup></li>
   </ul>
   <p data-i18n>Pour être juste, l’article de 2016 cite aussi des clients qui tiraient profit de données COBie complètes, comme le conseil de Sandwell pour ses logements.<sup><a href="#s3">3</a></sup> La différence, c’est que ces clients savaient ce qu’ils allaient faire des données.</p>
+  <figure class="fmt-ill mid" aria-hidden="true">
+    <svg viewBox="0 0 560 200" aria-hidden="true" focusable="false">
+      <rect width="560" height="200" fill="url(#fmt-gp)"/>
+      <rect class="paper" x="28" y="20" width="232" height="150" rx="4"/><rect class="hd" x="28.6" y="20.6" width="230.8" height="17.4" rx="3"/>
+      <path class="cell" d="M28 38H260M28 54.5H260M28 71H260M28 87.5H260M28 104H260M28 120.5H260M28 137H260M28 153.5H260M86 20V170M144 20V170M202 20V170"/>
+      <path class="paper" d="M36 170h40v8a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4z"/><path class="paper" style="opacity:.6" d="M82 170h40v8a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4zM128 170h40v8a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4z"/>
+      <path class="row strong" d="M38 29.3H64M96 29.3H126M154 29.3H176M212 29.3H240"/>
+      <rect class="band cb1" x="29" y="55" width="230" height="15.5"/>
+      <rect class="band cb2" x="29" y="104.5" width="230" height="15.5"/>
+      <rect class="band cb3" x="29" y="137.5" width="230" height="15.5"/>
+      <path class="row crest" d="M38 46.25H68M96 46.25H120M154 46.25H190M212 46.25H230M38 79.25H62M96 79.25H114M154 79.25H172M212 79.25H248M38 95.75H74M96 95.75H114M154 95.75H178M212 95.75H230M38 128.75H56M96 128.75H132M154 128.75H172M212 128.75H236M38 161.75H62M96 161.75H114M154 161.75H184M212 161.75H236"/>
+      <path class="row strong" d="M38 62.75H56M96 62.75H114M154 62.75H184M212 62.75H230M38 112.25H74M96 112.25H114M154 112.25H172M212 112.25H236M38 145.25H56M96 145.25H120M154 145.25H184M212 145.25H248"/>
+      <path class="flow cf" pathLength="1" d="M274 95H350"/><path class="flow cfh" d="M343 89.5L351 95L343 100.5"/>
+      <g class="ccard"><rect class="card" x="364" y="42" width="168" height="106" rx="10"/><path class="ico" transform="translate(376 52)" d="M15.5 4.2a4.6 4.6 0 0 1-6 5.6L4 15.3a1.6 1.6 0 0 1-2.3-2.3l5.5-5.5a4.6 4.6 0 0 1 5.6-6L10 4.3l.6 2.1 2.1.6z"/><line class="row strong" x1="404" y1="61" x2="452" y2="61"/></g>
+      <g class="cs1"><rect class="band" x="376" y="82" width="144" height="15" rx="3"/><path class="row strong" d="M384 90H410M422 90H458M470 90H500"/></g>
+      <g class="cs2"><rect class="band" x="376" y="100" width="144" height="15" rx="3"/><path class="row strong" d="M384 108H410M422 108H458M470 108H500"/></g>
+      <g class="cs3"><rect class="band" x="376" y="118" width="144" height="15" rx="3"/><path class="row strong" d="M384 126H410M422 126H458M470 126H500"/></g>
+    </svg>
+  </figure>
 
   <p class="claim" data-i18n>Pourquoi ça échoue, selon nous.</p>
   <p data-i18n>Les points ci-dessous sont notre propre avis, tiré du travail de tous les jours sur des projets Revit.</p>
@@ -333,6 +520,33 @@
     <li data-i18n><strong>Des vérifications qui ont des conséquences.</strong> Vérifiez la maquette à chaque jalon et retenez le paiement tant qu’il ne passe pas.</li>
     <li data-i18n><strong>Des données de remise que les gens vont utiliser.</strong> Demandez à l’exploitation la courte liste des données d’actifs qu’elle utilise vraiment, dans le format que son système importe. Ne demandez pas COBie par défaut.</li>
   </ol>
+  <figure class="fmt-ill mid" aria-hidden="true">
+    <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
+      <rect width="560" height="210" fill="url(#fmt-gp)"/>
+      <circle class="numc" cx="66" cy="20" r="9"/><text class="num" x="66" y="24">1</text>
+      <circle class="numc" cx="270" cy="20" r="9"/><text class="num" x="270" y="24">2</text>
+      <circle class="numc" cx="494" cy="20" r="9"/><text class="num" x="494" y="24">3</text>
+      <g class="du1"><rect class="use" x="24" y="40" width="84" height="34" rx="8"/><g class="ico"><rect x="56" y="48" width="13" height="13" rx="1.5"/><rect x="63" y="54" width="13" height="13" rx="1.5"/></g></g>
+      <g class="du2"><rect class="use" x="24" y="94" width="84" height="34" rx="8"/><g class="ico"><path d="M55 121H77M59 117v-6M66 117v-13M73 117v-9"/></g></g>
+      <g class="du3"><rect class="use" x="24" y="148" width="84" height="34" rx="8"/><g class="ico"><path transform="translate(57 156)" d="M15.5 4.2a4.6 4.6 0 0 1-6 5.6L4 15.3a1.6 1.6 0 0 1-2.3-2.3l5.5-5.5a4.6 4.6 0 0 1 5.6-6L10 4.3l.6 2.1 2.1.6z"/></g></g>
+      <path class="flow dc1" pathLength="1" d="M110 57C168 57 168 100 224 100"/><path class="flow dc2" pathLength="1" d="M110 111H224"/><path class="flow dc3" pathLength="1" d="M110 165C168 165 168 122 224 122"/>
+      <path class="paper" d="M228 44H296L312 60V184H228Z"/><path class="paper" d="M296 44V60H312Z"/>
+      <g class="dbep"><rect class="pill" x="240" y="58" width="46" height="20" rx="5"/><text class="on mid-a" x="263" y="72.5">BEP</text></g>
+      <g class="dr1"><circle class="dot" cx="244" cy="98" r="2.2"/><line class="row strong" x1="252" y1="98" x2="298" y2="98"/></g>
+      <g class="dr2"><circle class="dot" cx="244" cy="114" r="2.2"/><line class="row strong" x1="252" y1="114" x2="288" y2="114"/></g>
+      <g class="dr3"><circle class="dot" cx="244" cy="130" r="2.2"/><line class="row strong" x1="252" y1="130" x2="300" y2="130"/></g>
+      <g class="dr4"><circle class="dot" cx="244" cy="146" r="2.2"/><line class="row strong" x1="252" y1="146" x2="284" y2="146"/></g>
+      <g class="dr5"><circle class="dot" cx="244" cy="162" r="2.2"/><line class="row strong" x1="252" y1="162" x2="294" y2="162"/></g>
+      <path class="flow do1" pathLength="1" d="M316 102C384 102 384 49 450 49"/>
+      <path class="flow do2" pathLength="1" d="M316 110C384 110 384 95 450 95"/>
+      <path class="flow do3" pathLength="1" d="M316 118C384 118 384 141 450 141"/>
+      <path class="link do4" d="M316 126C384 126 384 187 450 187"/>
+      <g class="dp1"><rect class="pill" x="452" y="37" width="84" height="24" rx="6"/><text class="on mid-a" x="494" y="53.5">.rvt</text></g>
+      <g class="dp2"><rect class="card" x="452" y="83" width="84" height="24" rx="6"/><text class="acc mid-a" x="494" y="99.5">IDS</text></g>
+      <g class="dp3"><rect class="card" x="452" y="129" width="84" height="24" rx="6"/><text class="acc mid-a" x="494" y="145.5">BCF</text></g>
+      <g class="dp4"><rect class="opt" x="452" y="175" width="84" height="24" rx="6"/><text class="off mid-a" x="494" y="191.5">.ifc</text></g>
+    </svg>
+  </figure>
   <div class="box fix">
     <p data-i18n>OpenBEP suit ces étapes dans l’ordre. Le donneur d’ouvrage choisit les usages, et le générateur de PEB les transforme en plan, en exigences élément par élément, en paramètres partagés, en fichier IDS et en vérifications aux jalons.</p>
     <a class="cta" href="../../app/bep-builder.html?lang=fr" data-i18n>Bâtir un PEB</a>
