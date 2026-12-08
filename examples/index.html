@@ -3,26 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Example plans you can change · OpenBEP</title>
-<meta name="description" content="Working example BIM plans for public and private owners. Open one in the BEP Builder, change any value, and see its compliance dashboard follow.">
+<title>Example plans that look like your project · OpenBEP</title>
+<meta name="description" content="Working BIM execution plans for public and private owners: hospitals, schools, transit, bridges, plants, housing. Each one shows how it was fitted to its owner and what it produces.">
+<link rel="canonical" href="https://openbep.com/examples/">
+<meta property="og:title" content="Example plans that look like your project">
+<meta property="og:description" content="Working BIM execution plans for public and private owners: hospitals, schools, transit, bridges, plants, housing. Each one shows how it was fitted to its owner and what it produces.">
 <!-- Made by examples/tools/make_examples.py: edit that file, not this one. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../why/why.css?v=f1d64a77">
-<style>
-.wrap{max-width:60rem}
-.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:14px;margin:12px 0 28px}
-.ex{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column}
-.ex h3{margin:0 0 4px;font-size:1.05rem;display:inline}
-.ex .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--sunk);color:var(--muted);margin-left:6px;vertical-align:2px;align-self:flex-start;margin:4px 0 0}
-.ex .who{color:var(--muted);font-size:.92rem;margin:8px 0 6px}
-.ex .story{font-size:.95rem;margin:0 0 12px;flex:1}
-.ex .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.ex .btn{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;background:var(--surface)}
-.ex .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
-.ex .btn:hover{border-color:var(--accent)}
-.sim{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:.95rem}
-</style>
+<link rel="stylesheet" href="../examples/examples.css?v=585dda2e">
 <link rel="stylesheet" href="../assets/icons.css?v=0b129910">
 </head>
 <body>
@@ -36,96 +26,280 @@
   </div>
 </header>
 <main class="wrap">
-  <h1>Example plans you can change</h1>
-  <p class="lede">Each example is a full BIM plan you can open and change. Its dashboard is simulated from the plan itself: change a value in the Builder and the dashboard follows, in the same browser.</p>
-  <p class="sim">The models, firms and numbers in the dashboards are simulated from the plan. No real project was measured. Examples for a named public owner are prepared by OpenBEP from public sources; the owner has not reviewed them.</p>
-  <h2>How it works</h2>
-  <ol>
-    <li>Open an example in the Builder. It replaces the plan in your browser (save yours first with Download if you have one).</li>
-    <li>Click <b>See the dashboard for this plan</b>, or open the dashboard link here. It opens in a new tab.</li>
-    <li>Change something in the Builder: name a BIM coordinator, shorten the owner’s review time, add a milestone. The dashboard simulates again within a few seconds.</li>
-  </ol>
-  <h2>Quebec public owners</h2>
+  <h1>Example plans that look like your project</h1>
+  <p class="lede">Find a project that looks like yours. Each example is a full BIM execution plan fitted to one kind of owner, with its own standard and its own contract method. Open its page to see what it produces: the timeline, the LOD table, and a LOD table for each firm.</p>
+  <form class="exf" id="exf" hidden>
+    <label>Kind of asset<select data-f="asset"><option value="">All</option><option value="building">Buildings</option><option value="road">Roads and site works</option><option value="bridge">Bridges and tunnels</option><option value="rail">Rail lines and stations</option><option value="power">Power lines and substations</option><option value="works">Water and other works</option></select></label>
+    <label>Sector<select data-f="sector"><option value="">All</option><option value="edu">Education and research</option><option value="health">Health</option><option value="civic">Public buildings and offices</option><option value="housing">Housing</option><option value="industry">Industrial and commercial</option><option value="culture">Culture and sport</option><option value="transport">Transport</option><option value="utility">Energy and water</option></select></label>
+    <label>New or existing<select data-f="work"><option value="">All</option><option value="new">New construction</option><option value="reno">Existing asset</option></select></label>
+    <label>Contract method<select data-f="mode"><option value="">All</option><option value="dbb">Design-bid-build</option><option value="cm">Construction management</option><option value="db">Design-build</option><option value="pdb">Progressive design-build</option><option value="ipd">Integrated project delivery</option><option value="p3">Public-private partnership</option></select></label>
+    <span class="n" id="exn" aria-live="polite"></span>
+  </form>
+  <p class="none" id="exnone" hidden>No example matches these choices yet. Change one of them.</p>
+  <section class="grp"><h2>Quebec public owners</h2>
   <div class="exs">
-    <article class="ex" id="montreal">
-      <h3>City of Montréal: the case study</h3><span class="tag">In French</span>
+    <article class="ex" id="montreal" data-asset="building" data-sector="culture" data-work="new" data-mode="dbb">
+      <a class="pic" href="../examples/montreal/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M30 68V40l70-18 70 18v28"/><path d="M30 40h140"/><rect x="44" y="50" width="112" height="14"/><path class="wv" d="M48 57q5-3 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0"/><path class="a" d="M100 22v-8"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/montreal/">City of Montréal: the case study</a></h3>
+      <ul class="tags"><li>Culture and sport</li><li>New construction</li><li class="m">Design-bid-build</li><li class="l">In French</li></ul>
       <p class="who">The plan from the Montréal case study, kept in step with it. Design-bid-build, several design firms, then the contractor at award.</p>
-      <p class="story">Open the dashboard, then change a value in the Builder (a BIM lead, the owner’s review time): the dashboard follows.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/montreal/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="electricite-poste">
-      <h3>State-owned power utility: 315-25 kV substation</h3><span class="tag">In French</span>
+    <article class="ex" id="electricite-poste" data-asset="power" data-sector="utility" data-work="new" data-mode="dbb">
+      <a class="pic" href="../examples/electricite-poste/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path d="M30 68V24M54 68V24M24 24h36M30 34h24"/><path d="M36 24v6M48 24v6"/><rect class="f" x="84" y="44" width="34" height="24"/><path d="M90 44V34M101 44V34M112 44V34"/><path d="M124 50h6v12h-6"/><rect x="146" y="50" width="30" height="18"/><path d="M146 50l15-9 15 9"/><path class="a ln" d="M42 30C60 40 76 30 90 34"/><path class="a ln" d="M112 34c14-4 30 2 49 7"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/electricite-poste/">State-owned power utility: 315-25 kV substation</a></h3>
+      <ul class="tags"><li>Energy and water</li><li>New construction</li><li class="m">Design-bid-build</li><li class="l">In French</li></ul>
       <p class="who">Project engineering at a large power utility. Urban substation, substation design tools beside Revit, enterprise GIS.</p>
-      <p class="story">The control building designer has modellers but no BIM coordinator, so its line stays under the target. Name one in step 7 and watch it rise.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/electricite-poste.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/electricite-poste.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/electricite-poste/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/electricite-poste.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="infrastructures-pavillon">
-      <h3>Public major-projects agency: new hospital pavilion</h3><span class="tag">In French</span>
+    <article class="ex" id="infrastructures-pavillon" data-asset="building" data-sector="health" data-work="new" data-mode="cm">
+      <a class="pic" href="../examples/infrastructures-pavillon/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="52" y="22" width="62" height="46"/><rect x="114" y="38" width="44" height="30"/><g class="w"><rect x="60" y="30" width="4" height="5"/><rect x="69" y="30" width="4" height="5"/><rect class="b b3" x="78" y="30" width="4" height="5"/><rect x="87" y="30" width="4" height="5"/><rect x="96" y="30" width="4" height="5"/><rect x="60" y="39" width="4" height="5"/><rect x="69" y="39" width="4" height="5"/><rect class="b b2" x="78" y="39" width="4" height="5"/><rect x="87" y="39" width="4" height="5"/><rect x="96" y="39" width="4" height="5"/><rect x="60" y="48" width="4" height="5"/><rect class="b b3" x="69" y="48" width="4" height="5"/><rect x="78" y="48" width="4" height="5"/><rect x="87" y="48" width="4" height="5"/><rect x="96" y="48" width="4" height="5"/></g><g class="w"><rect x="121" y="45" width="4" height="5"/><rect class="b b2" x="129" y="45" width="4" height="5"/><rect x="137" y="45" width="4" height="5"/><rect x="145" y="45" width="4" height="5"/><rect x="121" y="54" width="4" height="5"/><rect x="129" y="54" width="4" height="5"/><rect x="137" y="54" width="4" height="5"/><rect x="145" y="54" width="4" height="5"/></g><path class="a" d="M83 8v10M78 13h10"/><path d="M40 68V56h12"/><circle class="a mv-pulse" cx="83" cy="13" r="9"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/infrastructures-pavillon/">Public major-projects agency: new hospital pavilion</a></h3>
+      <ul class="tags"><li>Health</li><li>New construction</li><li class="m">Construction management</li><li class="l">In French</li></ul>
       <p class="who">Public project manager for a health establishment. Construction management, native models and IFC published at each milestone.</p>
-      <p class="story">Two BIM coordinators cover the design team. Remove one in step 7 and see which firm slips under the target at the next milestone.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/infrastructures-pavillon.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/infrastructures-pavillon.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/infrastructures-pavillon/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/infrastructures-pavillon.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="transports-pont">
-      <h3>Transport ministry: bridge and interchange reconstruction</h3><span class="tag">In French</span>
+    <article class="ex" id="transports-pont" data-asset="bridge" data-sector="transport" data-work="reno" data-mode="dbb">
+      <a class="pic" href="../examples/transports-pont/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path d="M10 40H190"/><path class="f" d="M30 68C50 30 150 30 170 68"/><path d="M60 47V40M80 39.5V40M100 38V40M120 39.5V40M140 47V40M70 43V40M130 43V40M90 39V40M110 39V40"/><path d="M30 68V40M170 68V40"/><g class="mv-cross"><rect class="a" x="0" y="33" width="14" height="6" rx="1.5"/></g><path class="wv" d="M40 74q6-4 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/transports-pont/">Transport ministry: bridge and interchange reconstruction</a></h3>
+      <ul class="tags"><li>Transport</li><li>Existing asset</li><li class="m">Design-bid-build</li><li class="l">In French</li></ul>
       <p class="who">Structures branch of a ministry. Bridge and roadway, civil tools (Civil 3D, OpenRoads), lowest bidder.</p>
-      <p class="story">The road design firm has modellers but no BIM coordinator, so its data arrives late. Name one in step 7 and compare.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/transports-pont.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/transports-pont.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/transports-pont/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/transports-pont.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="css-ecole">
-      <h3>School service centre: primary school extension</h3><span class="tag">In French</span>
+    <article class="ex" id="ville-rue" data-asset="road" data-sector="transport" data-work="reno" data-mode="dbb">
+      <a class="pic" href="../examples/ville-rue/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M22 52V38l12-8 12 8v14zM150 52V36l14-9 14 9v16z"/><path d="M30 52v-7h8v7M160 52v-8h8v8"/><path d="M4 52H196"/><path d="M96 52V22q0-5 8-5"/><path class="a" d="M102 17h6"/><g class="mv-cross"><path class="a" d="M0 50v-5h4l3-4h9l3 4h3v5z"/></g><path class="a ln" d="M10 62H190"/><path d="M10 70H190"/><path d="M60 58v8M140 58v8"/><rect x="56" y="54" width="8" height="4"/><rect x="136" y="54" width="8" height="4"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/ville-rue/">Municipality: rebuilding a street and the pipes under it</a></h3>
+      <ul class="tags"><li>Transport</li><li>Existing asset</li><li class="m">Design-bid-build</li><li class="l">In French</li></ul>
+      <p class="who">Infrastructure department of a city. Roadway, sidewalks, water main and sewers rebuilt together, civil tools, lowest bidder.</p>
+      <p class="acts"><a class="btn pri" href="../examples/ville-rue/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/ville-rue.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="css-ecole" data-asset="building" data-sector="edu" data-work="reno" data-mode="dbb">
+      <a class="pic" href="../examples/css-ecole/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M40 68V40h120v28"/><path d="M84 40V26l16-10 16 10v14"/><circle class="a" cx="100" cy="29" r="4"/><g class="w"><rect class="b b1" x="48" y="47" width="4" height="5"/><rect x="58" y="47" width="4" height="5"/><rect x="68" y="47" width="4" height="5"/><rect x="48" y="57" width="4" height="5"/><rect class="b b2" x="58" y="57" width="4" height="5"/><rect x="68" y="57" width="4" height="5"/></g><g class="w"><rect x="124" y="47" width="4" height="5"/><rect x="134" y="47" width="4" height="5"/><rect class="b b3" x="144" y="47" width="4" height="5"/><rect x="124" y="57" width="4" height="5"/><rect x="134" y="57" width="4" height="5"/><rect x="144" y="57" width="4" height="5"/></g><rect x="94" y="52" width="12" height="16"/><path d="M168 68V30"/><path class="a mv-flag" d="M168 30h14l-4 5 4 5h-14"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/css-ecole/">School service centre: primary school extension</a></h3>
+      <ul class="tags"><li>Education and research</li><li>Existing asset</li><li class="m">Design-bid-build</li><li class="l">In French</li></ul>
       <p class="who">Small facilities team in a region. Eight classrooms and a gym on a 1962 school, local firms new to BIM.</p>
-      <p class="story">A light plan with few BIM uses. The architect's coordinator is junior, one day a week, and the 1962 drawings cannot be trusted. Change either (step 7 or 3) and the dashboard follows.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/css-ecole.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/css-ecole.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/css-ecole/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/css-ecole.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="sante-bloc-operatoire">
-      <h3>Health establishment: operating suite renovation in an occupied hospital</h3><span class="tag">In French</span>
+    <article class="ex" id="sante-bloc-operatoire" data-asset="building" data-sector="health" data-work="reno" data-mode="cm">
+      <a class="pic" href="../examples/sante-bloc-operatoire/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="52" y="22" width="62" height="46"/><rect x="114" y="38" width="44" height="30"/><g class="w"><rect x="60" y="30" width="4" height="5"/><rect x="69" y="30" width="4" height="5"/><rect class="b b3" x="78" y="30" width="4" height="5"/><rect x="87" y="30" width="4" height="5"/><rect x="96" y="30" width="4" height="5"/><rect x="60" y="39" width="4" height="5"/><rect x="69" y="39" width="4" height="5"/><rect class="b b2" x="78" y="39" width="4" height="5"/><rect x="87" y="39" width="4" height="5"/><rect x="96" y="39" width="4" height="5"/><rect x="60" y="48" width="4" height="5"/><rect class="b b3" x="69" y="48" width="4" height="5"/><rect x="78" y="48" width="4" height="5"/><rect x="87" y="48" width="4" height="5"/><rect x="96" y="48" width="4" height="5"/></g><g class="w"><rect x="121" y="45" width="4" height="5"/><rect class="b b2" x="129" y="45" width="4" height="5"/><rect x="137" y="45" width="4" height="5"/><rect x="145" y="45" width="4" height="5"/><rect x="121" y="54" width="4" height="5"/><rect x="129" y="54" width="4" height="5"/><rect x="137" y="54" width="4" height="5"/><rect x="145" y="54" width="4" height="5"/></g><path class="a" d="M83 8v10M78 13h10"/><path d="M40 68V56h12"/><circle class="a mv-pulse" cx="83" cy="13" r="9"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/sante-bloc-operatoire/">Health establishment: operating suite renovation in an occupied hospital</a></h3>
+      <ul class="tags"><li>Health</li><li>Existing asset</li><li class="m">Construction management</li><li class="l">In French</li></ul>
       <p class="who">Real estate service of a health establishment. Phased work in a hospital that stays open, medical gases, medical equipment.</p>
-      <p class="story">The mechanical and medical gas records are not reliable, so the MEP firm must survey before it models and starts late. Add a reliable laser scan in step 3 and compare.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/sante-bloc-operatoire.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/sante-bloc-operatoire.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/sante-bloc-operatoire/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/sante-bloc-operatoire.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="train-grande-vitesse">
-      <h3>High-speed rail project: line section and station</h3><span class="tag">In French</span>
+    <article class="ex" id="train-grande-vitesse" data-asset="rail" data-sector="transport" data-work="new" data-mode="pdb">
+      <a class="pic" href="../examples/train-grande-vitesse/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path d="M4 46H196"/><path d="M30 46v22M80 46v22M130 46v22M180 46v22"/><path class="f" d="M30 68q25-22 50 0M80 68q25-22 50 0M130 68q25-22 50 0"/><g class="mv-cross"><path class="a" d="M0 44V37q0-3 4-3h34q8 0 14 10z"/><path d="M8 38h6M18 38h6M28 38h6"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/train-grande-vitesse/">High-speed rail project: line section and station</a></h3>
+      <ul class="tags"><li>Transport</li><li>New construction</li><li class="m">Progressive design-build</li><li class="l">In French</li></ul>
       <p class="who">Public sponsor of a high-speed rail line. Private co-development partner, track, systems, structures and a station.</p>
-      <p class="story">The co-development partner is not chosen yet: its score comes from what the call for proposals and the contract ask. Remove the BIM prequalification in step 12 and watch the construction phase drop.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/train-grande-vitesse.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/train-grande-vitesse.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/train-grande-vitesse/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/train-grande-vitesse.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-  </div>
-  <h2>Quebec private owners</h2>
+    <article class="ex" id="transport-station" data-asset="rail" data-sector="transport" data-work="reno" data-mode="dbb">
+      <a class="pic" href="../examples/transport-station/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path d="M4 30H196"/><rect class="f" x="60" y="10" width="34" height="20"/><path d="M66 30V16h22v14"/><rect x="24" y="48" width="152" height="20"/><path d="M24 62h152"/><path d="M118 30v32M134 30v32"/><rect class="a mv-lift" x="120" y="34" width="12" height="12"/><g class="mv-cross2"><rect class="a" x="0" y="52" width="42" height="9" rx="2"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/transport-station/">Public transit agency: elevators in a metro station that stays open</a></h3>
+      <ul class="tags"><li>Transport</li><li>Existing asset</li><li class="m">Design-bid-build</li><li class="l">In French</li></ul>
+      <p class="who">Project office of a transit agency. A 1976 station that stays in service, two elevators and a larger entrance building, the agency’s own drawing and asset standard.</p>
+      <p class="acts"><a class="btn pri" href="../examples/transport-station/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/transport-station.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="habitation-logements" data-asset="building" data-sector="housing" data-work="new" data-mode="db">
+      <a class="pic" href="../examples/habitation-logements/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M36 68V30h128v38"/><path d="M30 30h140M36 30l-0 0"/><g class="w"><rect x="44" y="36" width="4" height="5"/><rect x="54" y="36" width="4" height="5"/><rect class="b b3" x="64" y="36" width="4" height="5"/><rect x="74" y="36" width="4" height="5"/><rect x="84" y="36" width="4" height="5"/><rect x="94" y="36" width="4" height="5"/><rect x="104" y="36" width="4" height="5"/><rect x="114" y="36" width="4" height="5"/><rect x="124" y="36" width="4" height="5"/><rect class="b b1" x="134" y="36" width="4" height="5"/><rect x="144" y="36" width="4" height="5"/><rect x="154" y="36" width="4" height="5"/><rect x="44" y="46" width="4" height="5"/><rect x="54" y="46" width="4" height="5"/><rect x="64" y="46" width="4" height="5"/><rect x="74" y="46" width="4" height="5"/><rect x="84" y="46" width="4" height="5"/><rect class="b b3" x="94" y="46" width="4" height="5"/><rect x="104" y="46" width="4" height="5"/><rect x="114" y="46" width="4" height="5"/><rect x="124" y="46" width="4" height="5"/><rect x="134" y="46" width="4" height="5"/><rect x="144" y="46" width="4" height="5"/><rect class="b b3" x="154" y="46" width="4" height="5"/><rect x="44" y="56" width="4" height="5"/><rect x="54" y="56" width="4" height="5"/><rect x="64" y="56" width="4" height="5"/><rect x="74" y="56" width="4" height="5"/><rect x="84" y="56" width="4" height="5"/><rect x="94" y="56" width="4" height="5"/><rect class="b b1" x="104" y="56" width="4" height="5"/><rect x="114" y="56" width="4" height="5"/><rect x="124" y="56" width="4" height="5"/><rect x="134" y="56" width="4" height="5"/><rect x="144" y="56" width="4" height="5"/><rect x="154" y="56" width="4" height="5"/></g><path class="a" d="M36 42h128M36 52h128"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/habitation-logements/">Housing office: 72 affordable units in wood frame</a></h3>
+      <ul class="tags"><li>Housing</li><li>New construction</li><li class="m">Design-build</li><li class="l">In French</li></ul>
+      <p class="who">Small development team at a housing office. Six storeys in wood, tight budget, design-build with a builder chosen on quality and price.</p>
+      <p class="acts"><a class="btn pri" href="../examples/habitation-logements/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/habitation-logements.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="universite-laboratoires" data-asset="building" data-sector="edu" data-work="new" data-mode="ipd">
+      <a class="pic" href="../examples/universite-laboratoires/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="40" y="28" width="96" height="40"/><path d="M52 28V14M64 28V14M76 28V14"/><path class="a mv-rise" d="M52 10q3-4 0-8M64 10q3-4 0-8M76 10q3-4 0-8"/><g class="w"><rect x="48" y="36" width="4" height="5"/><rect class="b b2" x="59" y="36" width="4" height="5"/><rect x="70" y="36" width="4" height="5"/><rect x="81" y="36" width="4" height="5"/><rect x="92" y="36" width="4" height="5"/><rect x="103" y="36" width="4" height="5"/><rect x="114" y="36" width="4" height="5"/><rect x="125" y="36" width="4" height="5"/><rect x="48" y="46" width="4" height="5"/><rect x="59" y="46" width="4" height="5"/><rect class="b b2" x="70" y="46" width="4" height="5"/><rect x="81" y="46" width="4" height="5"/><rect x="92" y="46" width="4" height="5"/><rect class="b b2" x="103" y="46" width="4" height="5"/><rect x="114" y="46" width="4" height="5"/><rect x="125" y="46" width="4" height="5"/><rect x="48" y="56" width="4" height="5"/><rect x="59" y="56" width="4" height="5"/><rect x="70" y="56" width="4" height="5"/><rect x="81" y="56" width="4" height="5"/><rect class="b b3" x="92" y="56" width="4" height="5"/><rect x="103" y="56" width="4" height="5"/><rect x="114" y="56" width="4" height="5"/><rect x="125" y="56" width="4" height="5"/></g><path class="a" d="M150 44v8l-8 14q-1 2 2 2h18q3 0 2-2l-8-14v-8M148 44h10"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/universite-laboratoires/">University: research laboratory pavilion</a></h3>
+      <ul class="tags"><li>Education and research</li><li>New construction</li><li class="m">Integrated project delivery</li><li class="l">In French</li></ul>
+      <p class="who">Facilities service of a university. Wet labs, fume hoods, specialty gases, integrated project delivery with shared risk.</p>
+      <p class="acts"><a class="btn pri" href="../examples/universite-laboratoires/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/universite-laboratoires.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="stade-toiture" data-asset="building" data-sector="culture" data-work="reno" data-mode="pdb">
+      <a class="pic" href="../examples/stade-toiture/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M28 68q0-20 72-20t72 20"/><path d="M28 68q0-34 72-34t72 34"/><path d="M150 68L176 8"/><path class="a ln" d="M176 8L60 40M176 8L88 36M176 8L116 35M176 8L142 38"/><ellipse class="a" cx="100" cy="42" rx="42" ry="6"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/stade-toiture/">State-owned sports venue corporation: stadium roof replacement</a></h3>
+      <ul class="tags"><li>Culture and sport</li><li>Existing asset</li><li class="m">Progressive design-build</li><li class="l">In French</li></ul>
+      <p class="who">Construction branch of a state-owned corporation. One-of-a-kind structure, cables and steel, progressive design-build with a consortium.</p>
+      <p class="acts"><a class="btn pri" href="../examples/stade-toiture/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/stade-toiture.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="ville-caserne" data-asset="building" data-sector="civic" data-work="new" data-mode="dbb">
+      <a class="pic" href="../examples/ville-caserne/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="40" y="36" width="100" height="32"/><rect x="48" y="46" width="18" height="22"/><rect x="70" y="46" width="18" height="22"/><rect x="92" y="46" width="18" height="22"/><rect x="114" y="46" width="18" height="22"/><rect x="140" y="14" width="18" height="54"/><path d="M144 22h10M144 30h10"/><g class="mv-dock"><rect class="a" x="72" y="54" width="14" height="10"/><circle cx="76" cy="66" r="2"/><circle cx="83" cy="66" r="2"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/ville-caserne/">Municipality: new fire station</a></h3>
+      <ul class="tags"><li>Public buildings and offices</li><li>New construction</li><li class="m">Design-bid-build</li><li class="l">In French</li></ul>
+      <p class="who">Engineering department of a mid-size city. First BIM project, local firms, a simple but critical building.</p>
+      <p class="acts"><a class="btn pri" href="../examples/ville-caserne/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/ville-caserne.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="ville-usine-eau" data-asset="works" data-sector="utility" data-work="reno" data-mode="pdb">
+      <a class="pic" href="../examples/ville-usine-eau/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><ellipse class="f" cx="56" cy="56" rx="30" ry="9"/><path d="M26 56v8q30 12 60 0v-8"/><g class="mv-spin" style="transform-origin:56px 56px"><path class="a" d="M30 56h52"/></g><rect class="f" x="112" y="36" width="56" height="32"/><path d="M112 36l28-10 28 10"/><path class="a ln" d="M86 60h26M168 56h24"/><g class="w"><rect x="120" y="46" width="4" height="5"/><rect class="b b2" x="131" y="46" width="4" height="5"/><rect x="142" y="46" width="4" height="5"/><rect x="153" y="46" width="4" height="5"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/ville-usine-eau/">City: upgrade of a drinking water treatment plant</a></h3>
+      <ul class="tags"><li>Energy and water</li><li>Existing asset</li><li class="m">Progressive design-build</li><li class="l">In French</li></ul>
+      <p class="who">Water department of a large city. Plant in operation, process, large-diameter piping, automation, plant design tools beside Revit.</p>
+      <p class="acts"><a class="btn pri" href="../examples/ville-usine-eau/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/ville-usine-eau.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+  </div></section>
+  <section class="grp"><h2>Quebec private owners</h2>
   <div class="exs">
-    <article class="ex" id="promoteur-tour">
-      <h3>Private developer: 32-storey residential tower</h3><span class="tag">In French</span>
+    <article class="ex" id="promoteur-tour" data-asset="building" data-sector="housing" data-work="new" data-mode="cm">
+      <a class="pic" href="../examples/promoteur-tour/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="80" y="12" width="34" height="56"/><g class="w"><rect x="86" y="18" width="4" height="5"/><rect class="b b2" x="95" y="18" width="4" height="5"/><rect x="104" y="18" width="4" height="5"/><rect x="86" y="27" width="4" height="5"/><rect x="95" y="27" width="4" height="5"/><rect x="104" y="27" width="4" height="5"/><rect class="b b1" x="86" y="36" width="4" height="5"/><rect x="95" y="36" width="4" height="5"/><rect class="b b3" x="104" y="36" width="4" height="5"/><rect x="86" y="45" width="4" height="5"/><rect x="95" y="45" width="4" height="5"/><rect x="104" y="45" width="4" height="5"/><rect x="86" y="54" width="4" height="5"/><rect class="b b2" x="95" y="54" width="4" height="5"/><rect x="104" y="54" width="4" height="5"/></g><rect x="114" y="40" width="26" height="28"/><g class="w"><rect x="119" y="46" width="4" height="5"/><rect x="128" y="46" width="4" height="5"/><rect x="119" y="55" width="4" height="5"/><rect class="b b1" x="128" y="55" width="4" height="5"/></g><path d="M150 68V10"/><g class="mv-crane"><path class="a" d="M134 12h44M150 10V4"/><path class="a" d="M172 12v10"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/promoteur-tour/">Private developer: 32-storey residential tower</a></h3>
+      <ul class="tags"><li>Housing</li><li>New construction</li><li class="m">Construction management</li><li class="l">In French</li></ul>
       <p class="who">Design and construction lead at a private developer. Rental units and condos, construction management, firms hired directly.</p>
-      <p class="story">The MEP firm has only 6 hours a week of BIM coordination for a 32-storey tower. Raise its hours in step 7 and its line catches up.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/promoteur-tour.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/promoteur-tour.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/promoteur-tour/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/promoteur-tour.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="industriel-usine">
-      <h3>Industrial owner: extension of a running plant</h3><span class="tag">In French</span>
+    <article class="ex" id="industriel-usine" data-asset="building" data-sector="industry" data-work="reno" data-mode="cm">
+      <a class="pic" href="../examples/industriel-usine/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M36 68V44l20-12v12l20-12v12l20-12v12l20-12v36"/><rect x="116" y="50" width="40" height="18"/><path d="M140 50V20h8v30"/><path class="a mv-rise" d="M144 16q4-5 0-9t0-7"/><g class="w"><rect x="44" y="54" width="4" height="5"/><rect class="b b2" x="55" y="54" width="4" height="5"/><rect x="66" y="54" width="4" height="5"/><rect x="77" y="54" width="4" height="5"/><rect class="b b2" x="88" y="54" width="4" height="5"/><rect x="99" y="54" width="4" height="5"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/industriel-usine/">Industrial owner: extension of a running plant</a></h3>
+      <ul class="tags"><li>Industrial and commercial</li><li>Existing asset</li><li class="m">Construction management</li><li class="l">In French</li></ul>
       <p class="who">Facilities engineering at a manufacturer. Confidential process, delivered as EPCM, plant stays in production.</p>
-      <p class="story">The process is confidential: no public layer. Five review items in the plan name the EPCM firm and lower its score; settle them and the dashboard follows. Bidders are not prequalified on BIM (step 12).</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/industriel-usine.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/industriel-usine.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/industriel-usine/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/industriel-usine.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="fonds-immeuble">
-      <h3>Real estate fund: renovation of an occupied office building</h3><span class="tag">In French</span>
+    <article class="ex" id="fonds-immeuble" data-asset="building" data-sector="civic" data-work="reno" data-mode="dbb">
+      <a class="pic" href="../examples/fonds-immeuble/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="66" y="14" width="56" height="54"/><g class="w"><rect x="72" y="20" width="4" height="5"/><rect x="82" y="20" width="4" height="5"/><rect x="92" y="20" width="4" height="5"/><rect class="b b1" x="102" y="20" width="4" height="5"/><rect x="112" y="20" width="4" height="5"/><rect x="72" y="29" width="4" height="5"/><rect x="82" y="29" width="4" height="5"/><rect x="92" y="29" width="4" height="5"/><rect x="102" y="29" width="4" height="5"/><rect class="b b1" x="112" y="29" width="4" height="5"/><rect x="72" y="38" width="4" height="5"/><rect x="82" y="38" width="4" height="5"/><rect class="b b1" x="92" y="38" width="4" height="5"/><rect x="102" y="38" width="4" height="5"/><rect x="112" y="38" width="4" height="5"/><rect x="72" y="47" width="4" height="5"/><rect x="82" y="47" width="4" height="5"/><rect x="92" y="47" width="4" height="5"/><rect x="102" y="47" width="4" height="5"/><rect x="112" y="47" width="4" height="5"/><rect class="b b3" x="72" y="56" width="4" height="5"/><rect x="82" y="56" width="4" height="5"/><rect x="92" y="56" width="4" height="5"/><rect x="102" y="56" width="4" height="5"/><rect x="112" y="56" width="4" height="5"/></g><path class="a" d="M122 14v54M132 14v54M122 26h10M122 40h10M122 54h10"/><path class="a mv-rise2" d="M124 60h6"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/fonds-immeuble/">Real estate fund: renovation of an occupied office building</a></h3>
+      <ul class="tags"><li>Public buildings and offices</li><li>Existing asset</li><li class="m">Design-bid-build</li><li class="l">In French</li></ul>
       <p class="who">Asset management at an institutional fund. Existing building, tenant fit-outs, decarbonisation, small firms.</p>
-      <p class="story">A full laser scan is ordered at the start, so the firms model on a reliable base. Remove it in step 3 and watch the firms slow down.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/fonds-immeuble.openbep.json&amp;lang=fr">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/fonds-immeuble.openbep.json&amp;lang=fr&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/fonds-immeuble/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/fonds-immeuble.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
     </article>
-  </div>
-  <h2>Other countries</h2>
+    <article class="ex" id="centre-donnees" data-asset="building" data-sector="industry" data-work="new" data-mode="db">
+      <a class="pic" href="../examples/centre-donnees/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="30" y="34" width="120" height="34"/><path d="M40 34v-8h14v8M62 34v-8h14v8M84 34v-8h14v8M106 34v-8h14v8"/><g class="w"><rect class="b b1" x="38" y="42" width="6" height="4"/><rect x="49" y="42" width="6" height="4"/><rect x="60" y="42" width="6" height="4"/><rect class="b b1" x="71" y="42" width="6" height="4"/><rect x="82" y="42" width="6" height="4"/><rect class="b b3" x="93" y="42" width="6" height="4"/><rect x="104" y="42" width="6" height="4"/><rect x="115" y="42" width="6" height="4"/><rect class="b b3" x="126" y="42" width="6" height="4"/><rect x="137" y="42" width="6" height="4"/><rect x="38" y="52" width="6" height="4"/><rect class="b b3" x="49" y="52" width="6" height="4"/><rect x="60" y="52" width="6" height="4"/><rect x="71" y="52" width="6" height="4"/><rect class="b b3" x="82" y="52" width="6" height="4"/><rect x="93" y="52" width="6" height="4"/><rect class="b b2" x="104" y="52" width="6" height="4"/><rect x="115" y="52" width="6" height="4"/><rect x="126" y="52" width="6" height="4"/><rect class="b b2" x="137" y="52" width="6" height="4"/></g><rect x="156" y="48" width="20" height="20"/><path class="a ln" d="M150 56h6"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/centre-donnees/">Data centre operator: new 24 MW building</a></h3>
+      <ul class="tags"><li>Industrial and commercial</li><li>New construction</li><li class="m">Design-build</li><li class="l">In French</li></ul>
+      <p class="who">Construction team of a private operator. Very short schedule, repeated halls, design-build, prefabricated mechanical and electrical.</p>
+      <p class="acts"><a class="btn pri" href="../examples/centre-donnees/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/centre-donnees.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="bureaux-logements" data-asset="building" data-sector="housing" data-work="reno" data-mode="cm">
+      <a class="pic" href="../examples/bureaux-logements/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="72" y="10" width="56" height="58"/><path d="M100 10v58"/><g class="w"><rect x="77" y="16" width="4" height="5"/><rect x="87" y="16" width="4" height="5"/><rect x="77" y="25" width="4" height="5"/><rect x="87" y="25" width="4" height="5"/><rect x="77" y="34" width="4" height="5"/><rect x="87" y="34" width="4" height="5"/><rect x="77" y="43" width="4" height="5"/><rect x="87" y="43" width="4" height="5"/><rect x="77" y="52" width="4" height="5"/><rect x="87" y="52" width="4" height="5"/><rect x="77" y="61" width="4" height="5"/><rect x="87" y="61" width="4" height="5"/></g><g><path class="a" d="M104 22h20M106 22v-5M114 22v-5M122 22v-5"/><path class="a" d="M104 33h20M106 33v-5M114 33v-5M122 33v-5"/><path class="a" d="M104 44h20M106 44v-5M114 44v-5M122 44v-5"/><path class="a" d="M104 55h20M106 55v-5M114 55v-5M122 55v-5"/><path class="a" d="M104 66h20M106 66v-5M114 66v-5M122 66v-5"/></g><path class="a mv-rise2" d="M134 60h8"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/bureaux-logements/">Developer: conversion of an office building into 180 homes</a></h3>
+      <ul class="tags"><li>Housing</li><li>Existing asset</li><li class="m">Construction management</li><li class="l">In French</li></ul>
+      <p class="who">Private developer. A 1968 office tower emptied of tenants, structure kept, new envelope, construction management.</p>
+      <p class="acts"><a class="btn pri" href="../examples/bureaux-logements/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/bureaux-logements.openbep.json&amp;lang=fr">Open in the Builder</a></p>
+      </div>
+    </article>
+  </div></section>
+  <section class="grp"><h2>Elsewhere in Canada</h2>
   <div class="exs">
-    <article class="ex" id="japon-entrepot">
-      <h3>Japanese design-build contractor: logistics warehouse in Tokyo</h3><span class="tag">In Japanese</span>
+    <article class="ex" id="on-hospital-p3" data-asset="building" data-sector="health" data-work="new" data-mode="p3">
+      <a class="pic" href="../examples/on-hospital-p3/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="52" y="22" width="62" height="46"/><rect x="114" y="38" width="44" height="30"/><g class="w"><rect x="60" y="30" width="4" height="5"/><rect x="69" y="30" width="4" height="5"/><rect class="b b3" x="78" y="30" width="4" height="5"/><rect x="87" y="30" width="4" height="5"/><rect x="96" y="30" width="4" height="5"/><rect x="60" y="39" width="4" height="5"/><rect x="69" y="39" width="4" height="5"/><rect class="b b2" x="78" y="39" width="4" height="5"/><rect x="87" y="39" width="4" height="5"/><rect x="96" y="39" width="4" height="5"/><rect x="60" y="48" width="4" height="5"/><rect class="b b3" x="69" y="48" width="4" height="5"/><rect x="78" y="48" width="4" height="5"/><rect x="87" y="48" width="4" height="5"/><rect x="96" y="48" width="4" height="5"/></g><g class="w"><rect x="121" y="45" width="4" height="5"/><rect class="b b2" x="129" y="45" width="4" height="5"/><rect x="137" y="45" width="4" height="5"/><rect x="145" y="45" width="4" height="5"/><rect x="121" y="54" width="4" height="5"/><rect x="129" y="54" width="4" height="5"/><rect x="137" y="54" width="4" height="5"/><rect x="145" y="54" width="4" height="5"/></g><path class="a" d="M83 8v10M78 13h10"/><path d="M40 68V56h12"/><circle class="a mv-pulse" cx="83" cy="13" r="9"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/on-hospital-p3/">Ontario hospital: new patient tower as a public-private partnership</a></h3>
+      <ul class="tags"><li>Health</li><li>New construction</li><li class="m">Public-private partnership</li></ul>
+      <p class="who">Redevelopment office of a hospital, with a provincial infrastructure agency. Design, build, finance and maintain for 30 years by one project company.</p>
+      <p class="acts"><a class="btn pri" href="../examples/on-hospital-p3/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/on-hospital-p3.openbep.json&amp;lang=en">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="bc-school-timber" data-asset="building" data-sector="edu" data-work="new" data-mode="cm">
+      <a class="pic" href="../examples/bc-school-timber/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M40 68V40h120v28"/><path d="M84 40V26l16-10 16 10v14"/><circle class="a" cx="100" cy="29" r="4"/><g class="w"><rect class="b b1" x="48" y="47" width="4" height="5"/><rect x="58" y="47" width="4" height="5"/><rect x="68" y="47" width="4" height="5"/><rect x="48" y="57" width="4" height="5"/><rect class="b b2" x="58" y="57" width="4" height="5"/><rect x="68" y="57" width="4" height="5"/></g><g class="w"><rect x="124" y="47" width="4" height="5"/><rect x="134" y="47" width="4" height="5"/><rect class="b b3" x="144" y="47" width="4" height="5"/><rect x="124" y="57" width="4" height="5"/><rect x="134" y="57" width="4" height="5"/><rect x="144" y="57" width="4" height="5"/></g><rect x="94" y="52" width="12" height="16"/><path d="M168 68V30"/><path class="a mv-flag" d="M168 30h14l-4 5 4 5h-14"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/bc-school-timber/">British Columbia school district: mass timber elementary school</a></h3>
+      <ul class="tags"><li>Education and research</li><li>New construction</li><li class="m">Construction management</li></ul>
+      <p class="who">Capital projects team of a school district. Mass timber structure fabricated off site, construction management, seismic design.</p>
+      <p class="acts"><a class="btn pri" href="../examples/bc-school-timber/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/bc-school-timber.openbep.json&amp;lang=en">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="ab-recreation-ipd" data-asset="building" data-sector="culture" data-work="new" data-mode="ipd">
+      <a class="pic" href="../examples/ab-recreation-ipd/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M28 68V46q72-34 144 0v22"/><path d="M28 46q72-20 144 0"/><rect x="92" y="52" width="16" height="16"/><path class="wv" d="M40 60q5-3 10 0t10 0 10 0 10 0"/><path class="a mv-skate" d="M124 60l8-6 8 6 8-6 8 6"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/ab-recreation-ipd/">Alberta municipality: recreation centre by integrated project delivery</a></h3>
+      <ul class="tags"><li>Culture and sport</li><li>New construction</li><li class="m">Integrated project delivery</li></ul>
+      <p class="who">Facility planning group of a city. Twin arenas, pool and gym, one multi-party contract with shared savings and shared risk.</p>
+      <p class="acts"><a class="btn pri" href="../examples/ab-recreation-ipd/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/ab-recreation-ipd.openbep.json&amp;lang=en">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="federal-heritage-office" data-asset="building" data-sector="civic" data-work="reno" data-mode="cm">
+      <a class="pic" href="../examples/federal-heritage-office/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M44 68V34h84v34"/><path d="M40 34h92l-46-18z"/><path d="M54 68V40M66 68V40M78 68V40M94 68V40M106 68V40M118 68V40"/><path class="a" d="M138 68V22M152 68V22M138 30h14M138 44h14M138 58h14M138 30l14 14M152 44l-14 14"/><path class="a mv-rise2" d="M140 62h10"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/federal-heritage-office/">Federal department: rehabilitation of a heritage office building</a></h3>
+      <ul class="tags"><li>Public buildings and offices</li><li>Existing asset</li><li class="m">Construction management</li></ul>
+      <p class="who">Real property branch of a federal department. A 1930s stone building, occupied in phases, heritage fabric to protect, bilingual deliverables.</p>
+      <p class="acts"><a class="btn pri" href="../examples/federal-heritage-office/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/federal-heritage-office.openbep.json&amp;lang=en">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="airport-terminal" data-asset="building" data-sector="transport" data-work="new" data-mode="pdb">
+      <a class="pic" href="../examples/airport-terminal/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M20 68V44q40-14 96 0v24"/><g class="w"><rect x="28" y="52" width="7" height="6"/><rect x="39" y="52" width="7" height="6"/><rect class="b b3" x="50" y="52" width="7" height="6"/><rect x="61" y="52" width="7" height="6"/><rect x="72" y="52" width="7" height="6"/><rect class="b b3" x="83" y="52" width="7" height="6"/><rect x="94" y="52" width="7" height="6"/><rect x="105" y="52" width="7" height="6"/></g><path d="M116 52h16v8"/><g class="mv-plane"><path class="a" d="M132 58h40q8 0 10 4h-50zM152 58l8-12h5l-3 12M170 58l5-8h3l-1 8"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/airport-terminal/">Airport authority: terminal expansion with baggage handling</a></h3>
+      <ul class="tags"><li>Transport</li><li>New construction</li><li class="m">Progressive design-build</li></ul>
+      <p class="who">Infrastructure group of an airport authority. New pier, baggage handling system, work beside live operations, progressive design-build.</p>
+      <p class="acts"><a class="btn pri" href="../examples/airport-terminal/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/airport-terminal.openbep.json&amp;lang=en">Open in the Builder</a></p>
+      </div>
+    </article>
+    <article class="ex" id="wastewater-upgrade" data-asset="works" data-sector="utility" data-work="reno" data-mode="db">
+      <a class="pic" href="../examples/wastewater-upgrade/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><ellipse class="f" cx="56" cy="56" rx="30" ry="9"/><path d="M26 56v8q30 12 60 0v-8"/><g class="mv-spin" style="transform-origin:56px 56px"><path class="a" d="M30 56h52"/></g><rect class="f" x="112" y="36" width="56" height="32"/><path d="M112 36l28-10 28 10"/><path class="a ln" d="M86 60h26M168 56h24"/><g class="w"><rect x="120" y="46" width="4" height="5"/><rect class="b b2" x="131" y="46" width="4" height="5"/><rect x="142" y="46" width="4" height="5"/><rect x="153" y="46" width="4" height="5"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/wastewater-upgrade/">Regional utility: wastewater treatment plant upgrade</a></h3>
+      <ul class="tags"><li>Energy and water</li><li>Existing asset</li><li class="m">Design-build</li></ul>
+      <p class="who">Capital delivery team of a regional water utility. Plant in operation, process and large pipes, plant design tools beside Revit, design-build.</p>
+      <p class="acts"><a class="btn pri" href="../examples/wastewater-upgrade/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/wastewater-upgrade.openbep.json&amp;lang=en">Open in the Builder</a></p>
+      </div>
+    </article>
+  </div></section>
+  <section class="grp"><h2>Other countries</h2>
+  <div class="exs">
+    <article class="ex" id="japon-entrepot" data-asset="building" data-sector="industry" data-work="new" data-mode="db">
+      <a class="pic" href="../examples/japon-entrepot/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><path class="f" d="M24 68V40l56-12 56 12v28"/><rect x="36" y="50" width="14" height="18"/><rect x="58" y="50" width="14" height="18"/><rect x="80" y="50" width="14" height="18"/><rect x="102" y="50" width="14" height="18"/><g class="mv-dock"><rect class="a" x="146" y="52" width="26" height="12"/><path class="a" d="M172 56h8l4 4v4h-12"/><circle cx="154" cy="66" r="2.5"/><circle cx="176" cy="66" r="2.5"/></g></svg></a>
+      <div class="in">
+      <h3><a href="../examples/japon-entrepot/">Japanese design-build contractor: logistics warehouse in Tokyo</a></h3>
+      <ul class="tags"><li>Industrial and commercial</li><li>New construction</li><li class="m">Design-build</li><li class="l">In Japanese</li></ul>
       <p class="who">BIM department of a large design-build contractor. Private client, steel and MEP by subcontractors.</p>
-      <p class="story">The steel and MEP subcontractors have no BIM coordinator, and the dashboard shows the delay. Add one in step 7 and watch the change.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/japon-entrepot.openbep.json&amp;lang=ja">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/japon-entrepot.openbep.json&amp;lang=ja&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/japon-entrepot/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/japon-entrepot.openbep.json&amp;lang=ja">Open in the Builder</a></p>
+      </div>
     </article>
-    <article class="ex" id="us-retail-store">
-      <h3>US retail owner: prototype store</h3>
+    <article class="ex" id="us-retail-store" data-asset="building" data-sector="industry" data-work="new" data-mode="dbb">
+      <a class="pic" href="../examples/us-retail-store/" tabindex="-1" aria-hidden="true"><svg class="ex-art" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="g" d="M4 68H196"/><rect class="f" x="46" y="30" width="108" height="38"/><path class="a" d="M46 30h108l6 10H40z"/><rect x="60" y="46" width="30" height="16"/><rect x="110" y="46" width="30" height="16"/><rect x="94" y="48" width="12" height="20"/><rect class="a b b1" x="82" y="18" width="36" height="8"/></svg></a>
+      <div class="in">
+      <h3><a href="../examples/us-retail-store/">US retail owner: prototype store</a></h3>
+      <ul class="tags"><li>Industrial and commercial</li><li>New construction</li><li class="m">Design-bid-build</li></ul>
       <p class="who">Design and construction standards at a large retail owner. Repeat prototype, design-bid-build, own facilities team.</p>
-      <p class="story">Neither the structural nor the MEP firm has a BIM coordinator named, and the owner has no BIM representative. Name them in steps 7 and 2 and watch the dashboard rise.</p>
-      <p class="acts"><a class="btn pri" href="../app/bep-builder.html?plan=/examples/plans/us-retail-store.openbep.json&amp;lang=en">Open in the Builder</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/us-retail-store.openbep.json&amp;lang=en&amp;view=dashboard">See its dashboard</a></p>
+      <p class="acts"><a class="btn pri" href="../examples/us-retail-store/">See this example</a> <a class="btn" href="../app/bep-builder.html?plan=/examples/plans/us-retail-store.openbep.json&amp;lang=en">Open in the Builder</a></p>
+      </div>
     </article>
-  </div>
+  </div></section>
+  <p class="sim">These owners and projects are made up to show what a plan looks like for each kind of client. The models, firms and numbers in the dashboards are simulated from the plan. No real project was measured, and no owner has reviewed its example.</p>
 </main>
+<script>
+(function(){var f=document.getElementById('exf'),n=document.getElementById('exn'),none=document.getElementById('exnone'),S=[].slice.call(f.querySelectorAll('select')),q=new URLSearchParams(location.search);
+f.hidden=false;S.forEach(function(s){var v=q.get(s.dataset.f);if(v&&[].some.call(s.options,function(o){return o.value===v}))s.value=v});
+function go(){var k=0;[].forEach.call(document.querySelectorAll('.ex'),function(c){var ok=S.every(function(s){return !s.value||c.dataset[s.dataset.f]===s.value});c.hidden=!ok;if(ok)k++});
+[].forEach.call(document.querySelectorAll('.grp'),function(g){g.hidden=!g.querySelector('.ex:not([hidden])')});n.textContent=k+' '+(k===1?'example':'examples');none.hidden=k>0;
+var p=S.filter(function(s){return s.value}).map(function(s){return s.dataset.f+'='+s.value}).join('&');history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}
+S.forEach(function(s){s.addEventListener('change',go)});go()})();
+</script>
 </body>
 </html>
