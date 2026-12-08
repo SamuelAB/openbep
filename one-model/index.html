@@ -5,9 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n>One shared model of the world</title>
 <meta name="description" data-i18n-attr content="OpenBEP's long-term goal: publicly funded buildings hand over their BIM, a safe public part of each model joins one shared model, first of a city, then of a province, a country and the world, and it converges on one standard over time. What exists, what is missing, and the steps.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="One shared model of the world">
+<meta property="og:description" content="OpenBEP's long-term goal: publicly funded buildings hand over their BIM, a safe public part of each model joins one shared model, first of a city, then of a province, a country and the world, and it converges on one standard over time. What exists, what is missing, and the steps.">
+<meta property="og:url" content="https://openbep.com/one-model/">
+<meta property="og:image" content="https://openbep.com/assets/og/one-model-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../why/why.css">
+<link rel="stylesheet" href="../why/why.css?v=f1d64a77">
 <style>
   ol.steps li{margin:10px 0}
   .layers{display:grid;gap:10px;margin:16px 0}
@@ -48,6 +58,44 @@
   .om-ill .sA,.om-ill .sB,.om-ill .chip,.om-ill .pA,.om-ill .pB{opacity:0}
   .om-ill .mer{transform-origin:470px 132px;transform:scaleX(var(--s))}
   .om-ill .spin{transform:translateX(calc(var(--a)*var(--p)))}
+  .om-ill text.tok{fill:var(--muted);font:600 12px var(--f-body);text-anchor:middle}
+  .om-ill text.tok.ink{fill:var(--ink)}
+  .om-ill text.tok.acc{fill:var(--accent)}
+  .om-ill text.tok.sm{font-size:8.5px}
+  .om-ill .stc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.3}
+  .om-ill .stk{fill:none;stroke:var(--good);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .a-use{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .om-ill .a-lk{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.7;stroke-dasharray:1;stroke-dashoffset:0}
+  .om-ill .a-sofa{fill:var(--surface);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+  .om-ill .a-dim{fill:none;stroke:var(--accent);stroke-width:1}
+  .om-ill .a-gh{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 2;opacity:.7}
+  .om-ill .a-row{fill:var(--muted);opacity:.5}
+  .om-ill .a-x{opacity:0}
+  .om-ill .a-on,.om-ill .a-on2{fill:var(--accent)}
+  .om-ill .a-arr{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+  .om-ill .b-scr{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-linecap:round;opacity:.8}
+  .om-ill .b-box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+  .om-ill .b-spark{fill:var(--accent)}
+  .om-ill .b-cv{fill:var(--surface);stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 3}
+  .om-ill .b-cvl{fill:none;stroke:var(--muted);stroke-width:.9;stroke-dasharray:2 3}
+  .om-ill .b-tc{fill:var(--surface);stroke:var(--muted);stroke-width:1.1;stroke-dasharray:2.5 2}
+  .om-ill .b-tl{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round}
+  .om-ill .b-c1{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;opacity:0}
+  .om-ill .b-c2{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 2;opacity:0}
+  .om-ill .c-cont{fill:none;stroke:var(--muted);stroke-width:.9;opacity:.8}
+  .om-ill .c-ico{fill:var(--surface);stroke:var(--line);stroke-width:1}
+  .om-ill .c-gov{stroke-width:1.3}
+  .om-ill .c-slot{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3}
+  .om-ill .c-frame{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+  .om-ill .c-tb{fill:var(--surface)}
+  .om-ill .c-te{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .c-hill{fill:var(--surface);stroke:var(--accent);stroke-width:1.3}
+  .om-ill .c-fl{fill:none;stroke:var(--accent);stroke-width:1;opacity:.7}
+  .om-ill .c-mound{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .d-doc{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+  .om-ill .d-no{fill:var(--surface);stroke:var(--line);stroke-width:1.4}
+  .om-ill .d-own{fill:var(--surface);stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2.5 2}
+  .om-ill .d-plus{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round}
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .om-ill .tag text{fill:#0B1020}}
   :root[data-theme="dark"] .om-ill .tag text{fill:#0B1020}
   @media (prefers-reduced-motion: no-preference){
@@ -69,6 +117,19 @@
     .om-ill .lv2{animation:om-l2 14s ease-in-out infinite}
     .om-ill .lv3{animation:om-l3 14s ease-in-out infinite}
     .om-ill .lv4{animation:om-l4 14s ease-in-out infinite}
+    .om-ill .a-lk{animation:om-alk 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-on{animation:om-aon 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-st{animation:om-ast 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-x{animation:om-ax 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.2s)}
+    .om-ill .a-mv{animation:om-amv 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .b-c1{animation:om-bc1 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-c2{animation:om-bc2 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-bd{animation:om-bbd 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-new{animation:om-bnew 14s ease-in-out infinite}
+    .om-ill .b-st{animation:om-bst 14s ease-in-out infinite}
+    .om-ill .c-t1{animation:om-ct1 14s ease-in-out infinite}
+    .om-ill .c-mod{animation:om-cmod 14s ease-in-out infinite}
+    .om-ill .c-t2{animation:om-ct2 14s ease-in-out infinite}
   }
   @keyframes om-a{0%{opacity:0;transform:scale(1.35)}7%,33%{opacity:1;transform:none}41%,100%{opacity:0;transform:scale(.55)}}
   @keyframes om-b{0%,33%{opacity:0;transform:scale(1.5)}41%,57%{opacity:1;transform:none}65%,100%{opacity:0;transform:scale(.55)}}
@@ -88,6 +149,19 @@
   @keyframes om-l2{0%,14%{opacity:0;transform:translateY(6px)}24%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
   @keyframes om-l3{0%,28%{opacity:0;transform:translateY(6px)}38%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
   @keyframes om-l4{0%,42%{opacity:0;transform:translateY(6px)}52%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-alk{0%,5%{stroke-dashoffset:1;opacity:.7}14%,94%{stroke-dashoffset:0;opacity:.7}97%,100%{stroke-dashoffset:0;opacity:0}}
+  @keyframes om-aon{0%,13%{opacity:0}19%,94%{opacity:1}97%,100%{opacity:0}}
+  @keyframes om-ast{0%,24%{opacity:0;transform:scale(1.5)}31%,94%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-ax{0%,40%{opacity:1;transform:none}50%,96%{opacity:0;transform:translateY(5px)}97%{opacity:0;transform:none}100%{opacity:1;transform:none}}
+  @keyframes om-amv{0%,57%{opacity:0;transform:translate(-268px,var(--dy))}61%{opacity:1;transform:translate(-268px,var(--dy))}76%,94%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-bc1{0%,3%{opacity:0;transform:translate(108px,118px)}6%{opacity:1;transform:translate(108px,118px)}16%{opacity:1;transform:translate(221px,118px)}19%,100%{opacity:0;transform:translate(221px,118px)}}
+  @keyframes om-bc2{0%,17%{opacity:0;transform:translate(221px,118px)}20%{opacity:1;transform:translate(221px,118px)}32%{opacity:1;transform:translate(var(--x),160px)}36%,100%{opacity:0;transform:translate(var(--x),160px)}}
+  @keyframes om-bbd{0%,30%{opacity:0}37%,93%{opacity:1}96%,100%{opacity:0}}
+  @keyframes om-bnew{0%,50%{opacity:0;transform:translateY(-12px)}61%,93%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes om-bst{0%,63%{opacity:0;transform:scale(1.5)}70%,93%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes om-ct1{0%,2%{opacity:0;transform:translateY(-116px)}6%,9%{opacity:1;transform:translateY(-116px)}24%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-cmod{0%,31%{opacity:0}44%,93%{opacity:1}97%,100%{opacity:0}}
+  @keyframes om-ct2{0%,54%{opacity:0;transform:translateY(116px)}58%,60%{opacity:1;transform:translateY(116px)}76%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
 </style>
 </head>
 <body>
@@ -165,7 +239,7 @@
   <p data-i18n>Imagine instead that every project the city delivers, and later every project in the province and the country, followed one shared set of rules. Then a city could ask questions across all its buildings at once: which roofs reach the end of their expected service life before 2030, how many fire doors are rated 90 minutes, how much embodied carbon went into the buildings it delivered last year. The standard is open, so other countries can adopt it too, and Canada can go first. Step by step, from a building to a city, a province, a country and then other countries, it becomes one shared model of the world.</p>
   <p data-i18n>This is a goal for decades, not for next year. But every building delivered on the same standard brings it closer, and the alternative is what we have now: thousands of standards that don't talk to each other, and a door, a fire rating or a material modelled a different way on every project.</p>
 
-  <h2 data-i18n>How it would work</h2>
+  <h2 class="hi hi-model" data-i18n>How it would work</h2>
   <ol class="steps">
     <li data-i18n><strong>The original model is handed over.</strong> Every building paid for with public money delivers its native model, in Revit or whatever software made it, to the public owner, which keeps it as the record.</li>
     <li data-i18n><strong>A public layer is shared.</strong> A lighter, read-only copy holds only what is safe and useful to share, in levels (see below). For most buildings that means the outside skin, not the interior, even though the government keeps the full model. The public layers of all buildings are joined into one city model.</li>
@@ -190,8 +264,36 @@
     <li data-i18n><strong>The full model, only for those who need it.</strong> The building's owner, a buyer, and a team actively designing a renovation get the complete original model. Nobody else does.</li>
   </ol>
 
-  <h2 data-i18n>Which data counts as official</h2>
+  <h2 class="hi hi-check" data-i18n>Which data counts as official</h2>
   <p data-i18n>Many designers worry that their models will be used for things they never agreed to, and they hesitate to stand behind their parameter values. That is understandable: most models today were not made to any shared plan, so their data was never meant to be relied on. A shared model only works if everyone knows which values they can trust and who answers for them.</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 236" aria-hidden="true" focusable="false">
+    <rect width="640" height="236" fill="url(#omg)"/>
+    <path class="solid" d="M30 74h44l16 16v62H30z"/><path class="thin" d="M74 74v16h16"/><text class="tok ink" x="56" y="108">BEP</text>
+    <path class="a-use" d="M40 120h40M40 130h40M40 140h40"/>
+    <path class="a-lk" pathLength="1" style="--i:0" d="M90 120C134 120 132 96 176 96"/>
+    <path class="a-lk" pathLength="1" style="--i:1" d="M90 130C134 130 132 141 176 141"/>
+    <path class="a-lk" pathLength="1" style="--i:2" d="M90 140C134 140 132 171 176 171"/>
+    <rect class="solid" x="176" y="20" width="194" height="196" rx="5"/><line class="thin" x1="176" y1="82" x2="370" y2="82"/>
+    <g class="a-sofa"><rect x="245" y="34" width="56" height="22" rx="4"/><rect x="247" y="51" width="26" height="13" rx="2"/><rect x="273" y="51" width="26" height="13" rx="2"/><rect x="237" y="45" width="10" height="21" rx="3"/><rect x="299" y="45" width="10" height="21" rx="3"/><path d="M242 66v4M304 66v4"/></g>
+    <path class="a-dim" d="M237 76h72M237 73v6M309 73v6M318 34v32M315 34h6M315 66h6"/>
+    <path class="a-gh" d="M190 107h8v8h-8zM206 108h74v6h-74zM294 108h22v6h-22zM190 122h8v8h-8zM206 123h48v6h-48zM294 123h36v6h-36zM190 152h8v8h-8zM206 153h80v6h-80zM294 153h18v6h-18zM190 182h8v8h-8zM206 183h70v6h-70zM294 183h26v6h-26zM190 197h8v8h-8zM206 198h58v6h-58zM294 198h32v6h-32z"/>
+    <path class="a-row a-x" style="--i:0" d="M190 107h8v8h-8zM206 108h74v6h-74zM294 108h22v6h-22z"/>
+    <path class="a-row a-x" style="--i:1" d="M190 122h8v8h-8zM206 123h48v6h-48zM294 123h36v6h-36z"/>
+    <path class="a-row a-x" style="--i:2" d="M190 152h8v8h-8zM206 153h80v6h-80zM294 153h18v6h-18z"/>
+    <path class="a-row a-x" style="--i:3" d="M190 182h8v8h-8zM206 183h70v6h-70zM294 183h26v6h-26z"/>
+    <path class="a-row a-x" style="--i:4" d="M190 197h8v8h-8zM206 198h58v6h-58zM294 198h32v6h-32z"/>
+    <path class="a-row" d="M190 92h8v8h-8zM206 93h62v6h-62zM294 93h30v6h-30z"/><path class="a-on" style="--i:0" d="M190 92h8v8h-8zM206 93h62v6h-62zM294 93h30v6h-30z"/><g transform="translate(350 96)"><g class="a-st" style="--i:0"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="a-row" d="M190 137h8v8h-8zM206 138h56v6h-56zM294 138h28v6h-28z"/><path class="a-on" style="--i:1" d="M190 137h8v8h-8zM206 138h56v6h-56zM294 138h28v6h-28z"/><g transform="translate(350 141)"><g class="a-st" style="--i:1"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="a-row" d="M190 167h8v8h-8zM206 168h44v6h-44zM294 168h34v6h-34z"/><path class="a-on" style="--i:2" d="M190 167h8v8h-8zM206 168h44v6h-44zM294 168h34v6h-34z"/><g transform="translate(350 171)"><g class="a-st" style="--i:2"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="border" d="M409 24V212"/><path class="a-arr" d="M396 44h26M416 38l6 6-6 6"/>
+    <rect class="solid" x="448" y="74" width="180" height="104" rx="5"/>
+    <g class="tag"><line x1="538" y1="74" x2="538" y2="54"/><circle cx="538" cy="74" r="3"/><rect x="516" y="36" width="44" height="19" rx="4"/><text x="538" y="49" text-anchor="middle">.rvt</text></g>
+    <g class="a-mv" style="--i:0;--dy:-4px"><path class="a-on2" d="M458 96h8v8h-8zM474 97h62v6h-62zM562 97h30v6h-30z"/><g transform="translate(618 100)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <g class="a-mv" style="--i:1;--dy:15px"><path class="a-on2" d="M458 122h8v8h-8zM474 123h56v6h-56zM562 123h28v6h-28z"/><g transform="translate(618 126)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <g class="a-mv" style="--i:2;--dy:19px"><path class="a-on2" d="M458 148h8v8h-8zM474 149h44v6h-44zM562 149h34v6h-34z"/><g transform="translate(618 152)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+  </svg>
+  </figure>
   <ul>
     <li data-i18n><strong>Approved BIM uses make data official.</strong> The plan lists the BIM uses the owner approved. The parameters those uses need are official: the designer of record approves and stamps them, and is accountable if they are wrong. The BEP Builder's contract section already says models are fit only for the BIM uses in the plan, and that any other use is at the user's own risk.</li>
     <li data-i18n><strong>Anything outside the approved uses stays out of the model.</strong> A sofa family does not need the length of each cushion; it needs its overall size. Many manufacturer families arrive with hundreds of parameters that no approved use asks for. Those are removed before handover, so what is left is data someone answers for.</li>
@@ -199,16 +301,49 @@
   </ul>
   <p class="note" data-i18n>Two tools would help, and are planned as separate work: a Revit add-in that strips unused types and parameters from families, and a standard family library that gives one best-practice way to model doors, walls, floors, roofs and their material layers while still allowing for different products and BIM uses.</p>
 
-  <h2 data-i18n>Moving existing models across</h2>
+  <h2 class="hi hi-export" data-i18n>Moving existing models across</h2>
   <p data-i18n>Many models already exist, made to many different standards or none. They can't all be redone by hand. The move would happen two ways at once, and each value would say where it came from.</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 230" aria-hidden="true" focusable="false">
+    <rect width="640" height="230" fill="url(#omg)"/>
+    <g transform="rotate(-5 66 66)"><rect class="mass" x="36" y="42" width="60" height="48" rx="2"/><path class="b-scr" d="M44 54h44M44 64h30M44 74h38"/></g>
+    <g transform="rotate(4 78 118)"><rect class="mass" x="48" y="94" width="60" height="48" rx="8"/><path class="b-scr" d="M58 104h10v10h-10zM74 104h10v10h-10zM90 104h8v10h-8zM58 122h10v10h-10zM74 122h10v10h-10z"/></g>
+    <g transform="rotate(-3 62 170)"><rect class="mass" x="32" y="146" width="60" height="48"/><path class="b-scr" d="M40 186l14-32M54 186l14-32M68 186l14-32"/></g>
+    <path class="link" d="M122 118H184M258 118H318"/><path class="a-arr" d="M310 112l6 6-6 6"/>
+    <rect class="b-box" x="190" y="87" width="62" height="62" rx="12"/><path class="b-spark" d="M218 100c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17zM238 98c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/>
+    <line class="ground" x1="322" y1="192" x2="616" y2="192"/>
+    <g class="b-bd" style="--i:0"><rect class="b-cv" x="338" y="120" width="58" height="72"/><path class="b-cvl" d="M338 142h58M338 164h58M338 186h58"/><g transform="translate(367 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-bd" style="--i:1"><rect class="b-cv" x="424" y="132" width="76" height="60"/><path class="b-cvl" d="M424 154h76M424 176h76"/><g transform="translate(462 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-bd" style="--i:2"><rect class="b-cv" x="528" y="104" width="70" height="88"/><path class="b-cvl" d="M528 126h70M528 148h70M528 170h70"/><g transform="translate(563 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-new"><rect class="solid" x="424" y="96" width="76" height="36"/><g class="glass"><rect x="433" y="105" width="9" height="16"/><rect x="450" y="105" width="9" height="16"/><rect x="467" y="105" width="9" height="16"/><rect x="484" y="105" width="9" height="16"/></g></g><g transform="translate(462 80)"><g class="b-st"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <rect class="b-c1" style="--i:0" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:0;--x:367px" x="-6" y="-7" width="12" height="14" rx="1"/>
+    <rect class="b-c1" style="--i:1" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:1;--x:462px" x="-6" y="-7" width="12" height="14" rx="1"/>
+    <rect class="b-c1" style="--i:2" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:2;--x:563px" x="-6" y="-7" width="12" height="14" rx="1"/>
+  </svg>
+  </figure>
   <ol class="steps">
     <li data-i18n><strong>New work is stamped.</strong> When a building is renovated, whatever the project creates or changes follows the shared standard and is approved and stamped by its designers. Those values become official.</li>
     <li data-i18n><strong>Old work is converted, and labelled as converted.</strong> Existing models can be mapped to the shared standard in bulk, most likely with the help of AI. Converted values are useful but not official: they are marked "converted, not stamped" until a later project checks and stamps them.</li>
     <li data-i18n><strong>Everyone can see the difference.</strong> Anyone reading the shared model can tell a stamped value from a converted one, and decide how far to rely on it.</li>
   </ol>
 
-  <h2 data-i18n>The ground too: one shared terrain model</h2>
+  <h2 class="hi hi-terrain" data-i18n>The ground too: one shared terrain model</h2>
   <p data-i18n>The same idea works for the ground the buildings stand on. Today each project surveys its site again, and the survey goes into a drawer when the project ends.</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 236" aria-hidden="true" focusable="false">
+    <defs><path id="omt" d="M30 28C120 16 180 40 250 30S400 12 470 28 570 40 610 24M30 46C110 32 170 62 250 48S400 28 470 46 570 58 610 40M30 64C100 52 180 80 260 66S410 46 480 64 560 76 610 60M30 82C110 70 190 98 270 84S420 64 490 82 570 94 610 80"/><clipPath id="omm"><rect x="30" y="20" width="580" height="80" rx="6"/></clipPath><clipPath id="oms"><rect x="190" y="30" width="90" height="60"/></clipPath></defs>
+    <rect width="640" height="236" fill="url(#omg)"/>
+    <rect class="land" x="30" y="20" width="580" height="80" rx="6"/><g class="c-cont" clip-path="url(#omm)"><use href="#omt"/></g>
+    <rect class="c-ico" x="40" y="29" width="36" height="34" rx="4"/><path class="ln c-gov" d="M47 43l11-8 11 8zM50 46v9M55.3 46v9M60.7 46v9M66 46v9M46 58h24"/>
+    <rect class="c-slot" x="190" y="30" width="90" height="60"/>
+    <path class="a-arr" d="M172 108v28M166 130l6 6 6-6M298 138v-28M292 116l6-6 6 6"/>
+    <line class="ground" x1="344" y1="204" x2="604" y2="204"/><circle class="tree" cx="372" cy="186" r="11"/><line class="ln" x1="372" y1="197" x2="372" y2="204"/>
+    <g class="c-mod"><rect class="pub" x="416" y="152" width="74" height="52"/><path class="c-fl" d="M416 178h74"/><path class="c-mound" d="M510 204q38-44 76 0z"/></g>
+    <rect class="c-frame" x="190" y="146" width="90" height="60"/>
+    <g transform="translate(0 116)"><g class="c-t1"><rect class="c-tb" x="190" y="30" width="90" height="60"/><g class="c-cont" clip-path="url(#oms)"><use href="#omt"/></g><g class="c-mod"><rect class="pub" x="204" y="42" width="30" height="26"/><ellipse class="c-hill" cx="256" cy="68" rx="15" ry="10"/><ellipse class="c-hill" cx="256" cy="68" rx="7" ry="4.5"/></g><rect class="c-te" x="190" y="30" width="90" height="60"/></g></g>
+    <g class="c-t2"><rect class="c-tb" x="190" y="30" width="90" height="60"/><g class="c-cont" clip-path="url(#oms)"><use href="#omt"/></g><rect class="pub" x="204" y="42" width="30" height="26"/><ellipse class="c-hill" cx="256" cy="68" rx="15" ry="10"/><ellipse class="c-hill" cx="256" cy="68" rx="7" ry="4.5"/><rect class="c-te" x="190" y="30" width="90" height="60"/></g>
+  </svg>
+  </figure>
   <ul>
     <li data-i18n><strong>The government holds the central version.</strong> A near-live model of the terrain, kept by a public body to one standard.</li>
     <li data-i18n><strong>A project is handed its piece.</strong> At the start, the design team receives the terrain of its site and of the surroundings, instead of surveying or tracing them again.</li>
@@ -217,7 +352,7 @@
   <p data-i18n>Canada already has a strong start. Natural Resources Canada's elevation strategy has integrated airborne lidar <q>covering 99 of Canada's 100 largest cities</q>, in areas where <q>over 96% of Canada's population lives</q>, and publishes it as open terrain models at 1 to 2 metres.<sup><a href="#s17">17</a></sup> What is missing is the return trip: a survey taken every few years is a snapshot, and nothing yet sends each project's changes back into it.</p>
 
   <div class="box key">
-    <h2 data-i18n>The idea in short</h2>
+    <h2 class="hi hi-bulb" data-i18n>The idea in short</h2>
     <ul>
       <li data-i18n><strong>Public money, public model.</strong> A building paid for with taxes hands over its original model, and a safe public layer of it joins the city model.</li>
       <li data-i18n><strong>The duty passes with the building.</strong> Whoever owns or renovates it next keeps the public layer current.</li>
@@ -230,13 +365,13 @@
     </ul>
   </div>
 
-  <h2 data-i18n>Why it doesn't happen today</h2>
+  <h2 class="hi hi-issue" data-i18n>Why it doesn't happen today</h2>
   <p data-i18n>This is not anyone's failure. It is how the industry grew. Each owner writes its own BIM requirements, so each one tends to name things its own way. Firms then build their own templates to match each owner, and the data that comes back at handover fits only that owner's spreadsheet.</p>
   <p data-i18n>In Canada there is a second reason: construction is regulated by the provinces and territories. The National Research Council notes that Canada's national model codes <q>have no legal status until they are adopted by the provinces and territories</q>.<sup><a href="#s1">1</a></sup> A shared BIM data set would likely grow the same way, by owners choosing to adopt it. That is harder than it sounds: the 2024 national report by buildingSMART Canada and the National Research Council notes that the leading countries got there through <q>regulatory mandates</q>, and Singapore and Japan below are examples of that.<sup><a href="#s15">15</a></sup></p>
   <p data-i18n>The standards we have mostly describe how to exchange and manage information, not what the information is. Part 2 of ISO 19650, published as a Canadian standard in November 2024, sets out how information is managed while a project is delivered; its scope does not include a list of parameters.<sup><a href="#s2">2</a></sup> ISO 23386 sets out how to define properties and maintain linked data dictionaries, and says plainly that providing their content <q>is not in the scope</q> of the standard.<sup><a href="#s3">3</a></sup></p>
   <p data-i18n>The open national building database we found is mostly outlines on a map. Statistics Canada's Open Database of Buildings is a harmonized collection of open building data that is <q>primarily building footprints</q>; its current version holds about 4.4 million footprints from seven provinces and one territory.<sup><a href="#s4">4</a></sup> It is a good start, and it shows how far we are from a national record of what is inside those footprints.</p>
 
-  <h2 data-i18n>Who is already working on this</h2>
+  <h2 class="hi hi-firm" data-i18n>Who is already working on this</h2>
   <p data-i18n>The idea of joining building data at a city or national scale is not new. Several countries have public programs for it, each in its own way.</p>
   <ul class="evidence">
     <li data-i18n><strong>United Kingdom.</strong> In December 2018, the Centre for Digital Built Britain published the Gemini Principles to guide a national digital twin, which it described as <q>an ecosystem of digital twins that are connected by securely shared data</q>.<sup><a href="#s5">5</a></sup> The centre completed its five-year mission and closed at the end of September 2022; its principles are still a useful checklist.<sup><a href="#s5">5</a></sup></li>
@@ -247,20 +382,29 @@
     <li data-i18n><strong>Canada.</strong> The 2024 report by buildingSMART Canada and the National Research Council says that <q>a Canadian data dictionary</q> could be <q>aligned with global standards</q>, so that firms working across borders <q>face minimal friction</q>.<sup><a href="#s15">15</a></sup> It adds that with <q>a globally aligned data dictionary, Canada can harmonize classifications, definitions, and terminologies across multiple sectors and industries</q>.<sup><a href="#s15">15</a></sup> On mandates, it suggests Canada <q>could consider</q> them for public projects.<sup><a href="#s15">15</a></sup> We found no public Canadian dictionary of that kind yet.</li>
   </ul>
 
-  <h2 data-i18n>Canada can lead instead of wait</h2>
+  <h2 class="hi hi-milestone" data-i18n>Canada can lead instead of wait</h2>
   <p data-i18n>So far, Canada's national documents recommend and consider; they do not decide. That is how consensus bodies work, and it is slow. Singapore and Japan did not wait for a world agreement: each wrote its own national rules and put them to work on real permits.<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup></p>
   <p data-i18n>Canada can do the same. Write the dictionary, use it on public projects, publish it openly, and invite other provinces and countries to comment, reuse it or map their own to it. A working standard that others can improve moves faster than a perfect one still being discussed. Each country that adopts the same open standard adds its buildings to the same shared model, and that is how a model of one city can grow into a model of the world. OpenBEP's shared parameters, plan rules and country profiles are a first draft anyone can test today.</p>
 
-  <h2 data-i18n>How the layers fit together</h2>
+  <h2 class="hi hi-layers" data-i18n>How the layers fit together</h2>
   <p data-i18n>A "unified international BIM execution plan" does not mean that Tokyo and Montreal sign the same document. It means they build on the same layers and only write their own rules where they really differ.</p>
   <div class="layers">
     <div data-i18n><b>1. International</b> What works is worth reusing: IDS for requirements software can check, BCF for issues, bSDD for published definitions, and ISO 19650 for how information is managed. The exchange format is not settled. IFC is today's open standard, but it is hard to implement and hard to read, and buildingSMART still calls its next version's examples <q>not suitable for production use</q>.<sup><a href="#s18">18</a></sup> Canada should not take it as the final answer (<a href="../formats/">see why a file format won't fix vague BIM</a>).</div>
     <div data-i18n><b>2. National</b> One dictionary of parameters, in the country's languages, with fixed identifiers, mapped to IFC and published in bSDD. It also holds the country's classification codes and rules: the coordinate system for site surveys, holidays, permit review steps. Some classification tables are licensed by their publishers, which a national open dictionary has to respect. In OpenBEP these rules are country profiles (Canada, Japan).</div>
     <div data-i18n><b>3. Owner</b> Each owner's plan picks the BIM uses it needs, the elements, the level of development at each stage, and who does what. Two owners can ask for different amounts of data and still use the same names for what they ask.</div>
   </div>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 250" aria-hidden="true" focusable="false">
+    <rect width="640" height="250" fill="url(#omg)"/>
+    <g class="lv1"><rect class="solid" x="70" y="190" width="530" height="43" rx="5"/><rect class="off" x="96" y="201" width="56" height="21" rx="4"/><text class="tok" x="124" y="215.5">IDS</text><rect class="off" x="162" y="201" width="56" height="21" rx="4"/><text class="tok" x="190" y="215.5">BCF</text><rect class="off" x="228" y="201" width="64" height="21" rx="4"/><text class="tok" x="260" y="215.5">bSDD</text><rect class="off" x="302" y="201" width="96" height="21" rx="4"/><text class="tok" x="350" y="215.5">ISO 19650</text><text class="num" x="44" y="216">1</text></g>
+    <g class="lv2"><rect class="pub" x="70" y="124" width="530" height="52" rx="5"/><text class="tok acc" x="106" y="154.5">OB_</text><g class="dot"><rect x="146" y="141" width="28" height="18" rx="3"/><rect x="186" y="141" width="28" height="18" rx="3"/><rect x="226" y="141" width="28" height="18" rx="3"/><rect x="266" y="141" width="28" height="18" rx="3"/><rect x="306" y="141" width="28" height="18" rx="3"/><rect x="346" y="141" width="28" height="18" rx="3"/><rect x="386" y="141" width="28" height="18" rx="3"/><rect x="426" y="141" width="28" height="18" rx="3"/><rect x="466" y="141" width="28" height="18" rx="3"/><rect x="506" y="141" width="28" height="18" rx="3"/></g><text class="num" x="44" y="155">2</text></g>
+    <g class="lv3"><rect class="solid" x="70" y="68" width="530" height="36" rx="5"/><path class="d-doc" d="M82 73h22l8 8v18H82z"/><text class="tok ink sm" x="97" y="95">BEP</text><path class="geo" d="M160 141V86M200 141V86M240 141V86M280 141V86M320 141V86M360 141V86M400 141V86M440 141V86M480 141V86M520 141V86"/><circle class="d-no" cx="160" cy="86" r="6"/><circle class="pip-on" cx="200" cy="86" r="6"/><circle class="pip-on" cx="240" cy="86" r="6"/><circle class="pip-on" cx="280" cy="86" r="6"/><circle class="d-no" cx="320" cy="86" r="6"/><circle class="d-no" cx="360" cy="86" r="6"/><circle class="d-no" cx="400" cy="86" r="6"/><circle class="pip-on" cx="440" cy="86" r="6"/><circle class="pip-on" cx="480" cy="86" r="6"/><circle class="pip-on" cx="520" cy="86" r="6"/><rect class="d-own" x="553" y="79" width="14" height="14" rx="3"/><path class="d-plus" d="M556.5 86h7M560 82.5v7"/></g>
+    <g class="lv4"><rect class="solid" x="70" y="20" width="530" height="36" rx="5"/><path class="d-doc" d="M82 25h22l8 8v18H82z"/><text class="tok ink sm" x="97" y="47">BEP</text><path class="geo" d="M160 80V38M200 80V38M240 80V38M280 80V38M320 80V38M360 80V38M400 80V38M440 80V38M480 80V38M520 80V38"/><circle class="pip-on" cx="160" cy="38" r="6"/><circle class="pip-on" cx="200" cy="38" r="6"/><circle class="pip-on" cx="240" cy="38" r="6"/><circle class="d-no" cx="280" cy="38" r="6"/><circle class="pip-on" cx="320" cy="38" r="6"/><circle class="d-no" cx="360" cy="38" r="6"/><circle class="d-no" cx="400" cy="38" r="6"/><circle class="pip-on" cx="440" cy="38" r="6"/><circle class="d-no" cx="480" cy="38" r="6"/><circle class="d-no" cx="520" cy="38" r="6"/><text class="num" x="44" y="67">3</text></g>
+  </svg>
+  </figure>
   <p data-i18n>The rule that makes merging possible is simple: an owner may ask for less, or add its own parameters, but it may not rename a shared one or give an old name a new meaning.</p>
 
-  <h2 data-i18n>What OpenBEP already has</h2>
+  <h2 class="hi hi-plan" data-i18n>What OpenBEP already has</h2>
   <p data-i18n>OpenBEP started as a plan writer, but it already holds a seed of the national layer. Everything below is in the public repository.</p>
   <ul>
     <li data-i18n><strong>A shared parameter list with fixed identifiers.</strong> 387 Revit shared parameters with the OB_ prefix, in version 0.1. Each has one name and one fixed GUID (a unique code Revit uses to recognize the parameter), with English and French labels. The GUID comes from the parameter's original name and does not change when a name is corrected: the prefix changed from CA_ to OB_ in October 2026 and no GUID changed.<sup><a href="#s16">16</a></sup></li>
@@ -276,7 +420,7 @@
   </ul>
   <p data-i18n>We are Revit-first on purpose: the native model stays the contract master, and it is where the data is made and kept up to date. Shared parameters are how Revit carries the same field across every project. IFC copies are made from it when a use needs them, and carry the same names in their property sets.</p>
 
-  <h2 data-i18n>What is missing</h2>
+  <h2 class="hi hi-uses" data-i18n>What is missing</h2>
   <ul>
     <li data-i18n><strong>A register for building identifiers.</strong> The plan now records a building identifier and the register it comes from. Which register a city and a province would both recognize is still open; until then each owner uses its own.</li>
     <li data-i18n><strong>A published dictionary.</strong> The OB_ parameters are written in the bSDD import format, in English and French, but not yet uploaded to bSDD, so other software still has no standard place to find them.</li>
@@ -285,7 +429,7 @@
     <li data-i18n><strong>Governance.</strong> A shared dictionary needs a body that accepts requests, reviews them and publishes versions. ISO 23386 describes how; we found no one in Canada doing it yet for a parameter list like this one. OpenBEP has written its own rules for now.<sup><a href="#s3">3</a></sup></li>
   </ul>
 
-  <h2 data-i18n>The steps, in order</h2>
+  <h2 class="hi hi-steps" data-i18n>The steps, in order</h2>
   <ol class="steps">
     <li data-i18n><strong>Freeze the names.</strong> The lock is in place; what remains is to publish version 1.0 of the OB_ list. From then on, a name and its GUID are never reused for something else; changes only add new parameters or retire old ones.</li>
     <li data-i18n><strong>Write the public layer into the plan.</strong> Built: the BEP Builder lets the owner set what the public layer shows, down to each element type and parameter, so every firm knows from day one what will be shared.</li>
@@ -300,7 +444,7 @@
     <li data-i18n><strong>Keep the exchange format open to change.</strong> Ask for the native model plus whatever exchange format a BIM use really needs. If a better open format than IFC appears, the shared names carry over unchanged.</li>
   </ol>
 
-  <h2 data-i18n>The hard problems</h2>
+  <h2 class="hi hi-lock" data-i18n>The hard problems</h2>
   <ul>
     <li data-i18n><strong>Security.</strong> A merged model of a city's prisons, hospitals and water plants is a sensitive thing. The plan must say who sees which layers, and some data should never leave the owner. Even the UK's definition of a national digital twin speaks of <q>securely shared data</q>.<sup><a href="#s5">5</a></sup></li>
     <li data-i18n><strong>Passing the duty to the next owner.</strong> A construction contract binds the people who signed it, not a future buyer. Making each new owner keep the public layer current would likely need a public rule, such as a city bylaw or a condition attached to permits. That is for cities and provinces to decide.</li>
@@ -314,7 +458,7 @@
     <li data-i18n><strong>Cost and patience.</strong> A shared dictionary only pays back once many projects use it. The first owners carry the cost of going first.</li>
   </ul>
 
-  <h2 data-i18n>What we are not saying</h2>
+  <h2 class="hi hi-info" data-i18n>What we are not saying</h2>
   <ul>
     <li data-i18n>We are not saying everything should live in one Revit file. The shared model is many models joined by shared names.</li>
     <li data-i18n>We are not saying every detail of a building should be public. Only a safe public layer is shared; the full model stays with the owner.</li>
@@ -325,7 +469,7 @@
     <li data-i18n>We are not saying any country has finished this. Each of the examples above is a work in progress.</li>
   </ul>
 
-  <h2 id="sources" data-i18n>Sources</h2>
+  <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
   <p class="note" data-i18n>Every link below was opened and checked on December 6, 2026. Page numbers are PDF pages. Quotes are word for word.</p>
   <ol class="sources">
     <li id="s1">National Research Council Canada, <a href="https://nrc.canada.ca/en/corporate/planning-reporting/evaluation-nrcs-codes-canada"><cite>Evaluation of NRC's Codes Canada</cite></a>, <span data-i18n>page dated 2021-02-23</span>.</li>

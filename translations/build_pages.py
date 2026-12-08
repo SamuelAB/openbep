@@ -74,6 +74,29 @@ def variants(page, lang):
     return page
 
 
+OG_LOCALE = {'fr': 'fr_CA', 'ja': 'ja_JP'}
+
+
+def social(page, lang):
+    """Link preview tags (Open Graph) of a language page: its own address, locale and preview card.
+    og:title and og:description carry data-i18n-attr on the master, so they are translated like any string.
+    The card is assets/og/<page>-<lang>.png (made by assets/og/build_og.js); without one the English card stays."""
+    def meta(prop, fn):
+        nonlocal page
+        page = re.sub(r'(<meta property="%s" content=")([^"]*)(")' % re.escape(prop),
+                      lambda m: m.group(1) + fn(m.group(2)) + m.group(3), page, count=1)
+
+    def card(url):
+        own = re.sub(r'-en\.png$', '-%s.png' % lang, url)
+        local = own.split('openbep.com/', 1)[-1]
+        return own if os.path.exists(os.path.join(ROOT, local)) else url
+
+    meta('og:url', lambda u: u + lang + '/')
+    meta('og:image', card)
+    meta('og:locale', lambda v: OG_LOCALE.get(lang, v))
+    return page
+
+
 def translate(page, lang, table, missing):
     page = variants(page, lang)
     def body(m):
@@ -97,6 +120,7 @@ def translate(page, lang, table, missing):
     out = UNIT.sub(body, page)
     out = re.sub(r'<[^>]*\bdata-i18n-attr\b[^>]*>', attrs, out)
     out = re.sub(r'<html lang="en"', '<html lang="%s"' % lang, out, count=1)
+    out = social(out, lang)
     # Links into the app open it in the page's language.
     out = out.replace('bep-builder.html?lang=en', 'bep-builder.html?lang=%s' % lang)
     # The LOD page reads ?lang= (the master links to it with ?lang=en).
