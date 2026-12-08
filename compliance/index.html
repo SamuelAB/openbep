@@ -61,6 +61,7 @@ button,select{font:inherit;color:inherit}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-left:auto}
 .top nav a{color:#c8e2f4;text-decoration:none}.top nav a:hover{text-decoration:underline}
 .top nav a[aria-current]{color:var(--on-bar);font-weight:500}
+.top select[data-i18n-lang]{background:transparent;color:var(--on-bar);border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:5px 8px;font-size:13px}.top select[data-i18n-lang] option{color:#111;background:#fff}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px 48px}
 .example{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line2);border-left:4px solid #eca500;background:var(--warn-soft);border-radius:var(--r-md);font-size:13px}
 .example b{font-weight:700}
@@ -643,7 +644,7 @@ function init(data){
   [D.plan.name,D.plan.owner,D.plan.delivery,...ROLES.flatMap(r=>[r.code,r.role,r.firm,r.document]),...MS.map(m=>m.name),...D.plan.goals.flatMap(g=>[g.name,...(g.uses||[])]),...(D.plan.escalation||[]),...(D.plan.holidays||[]).map(h=>h.name),
    ...D.valueChecks.map(x=>x.label),...D.rules.flatMap(x=>[x.label,(/, from (.+)$/.exec(x.limitText)||[])[1]]),D.model.server,D.model.source,D.model.schedule].forEach(tk);
   $('#pName').textContent=D.plan.name;
-  $('#pSub').textContent=[D.model.server,D.model.source&&'model '+D.model.source,D.plan.delivery,D.model.schedule].filter(Boolean).join(' · ');
+  $('#pSub').innerHTML=[D.model.server&&`<span>${esc(D.model.server)}</span>`,D.model.source&&`<span>Model file:</span> <span data-notr>${esc(D.model.source)}</span>`,D.plan.delivery&&`<span>${esc(D.plan.delivery)}</span>`,D.model.schedule&&`<span>${esc(D.model.schedule)}</span>`].filter(Boolean).join(' · ');  // one span per part, so each part is translated on its own and the file name never is
   const opt=(v,i)=>`<option value="${i}">${esc(v.label)} · ${dMed(dayOf(v))}${checked(v)?'':' · not checked'}</option>`;
   $('#selV').innerHTML=V.map(opt).join('');
   $('#selV').onchange=e=>{select(+e.target.value)};
@@ -918,7 +919,7 @@ function overview(all){
   const who=s=>`${chip(s.c)} ${esc(roleOf(s.c).role)}`;
   {const o=overall(v),failR=D.rules.filter(r=>!v.rules[r.id].pass).length,ok=o>=m.targetPercent&&!failR,left=workingWeeks(now(),m.date);
    $('#sum1').innerHTML=`<div class="gate one ${ok?'pass':'fail'}" role="status"><div class="gt">${ok?'✓':'✕'} ${left?(ok?'On course to pass':'Not on course to pass'):(ok?'Passes':'Does not pass')} ${esc(m.name)}, ${left?'due':'judged'} ${dLong(m.date)}</div><div>${pct(o)} of the required values are filled, against a target of ${m.targetPercent} %${D.rules.length?`, and ${failR?failR+' of '+D.rules.length+' model rules fail':'every model rule passes'}`:''}.${worst?` Needs attention first: <button class="lnk" type="button" ${goAttr(worst.c)}>${esc(roleOf(worst.c).role)}</button>.`:''}${best?` Doing well: <button class="lnk" type="button" ${goAttr(best.c)}>${esc(roleOf(best.c).role)}</button>.`:''}</div></div>`}
-  $('#lead').innerHTML=S.length<2?'':`<div class="lead">${worst?`<div class="bad"><div class="k">Needs attention first</div><div class="t">${who(worst)}</div><div class="note">${worst.late.t}.${tg&&worst.p.gap?` Owns ${pct(100*worst.p.gap/tg,0)} of what the model is missing.`:''}${Object.keys(worst.holds).length?` Holds back ${Object.keys(worst.holds).map(esc).join(', ')}.`:''}${worst.R.run?` Missed ${worst.R.run} milestone${worst.R.run===1?'':'s'} in a row.`:''}</div><button class="btn" type="button" ${goAttr(worst.c)}>Open ${esc(worst.c)}</button></div>`:''}
+  $('#lead').innerHTML=S.length<2?'':`<div class="lead">${worst?`<div class="bad"><div class="k">Needs attention first</div><div class="t">${who(worst)}</div><div class="note"><span>${worst.late.t}.</span>${tg&&worst.p.gap?` <span>Owns ${pct(100*worst.p.gap/tg,0)} of what the model is missing.</span>`:''}${Object.keys(worst.holds).length?` <span>Holds back</span> <span data-notr>${Object.keys(worst.holds).map(esc).join(', ')}</span>.`:''}${worst.R.run?` <span>Missed ${worst.R.run} milestone${worst.R.run===1?'':'s'} in a row.</span>`:''}</div><button class="btn" type="button" ${goAttr(worst.c)}>Open ${esc(worst.c)}</button></div>`:''}
     ${best?`<div class="good"><div class="k">Doing well</div><div class="t">${who(best)}</div><div class="note">${best.late.t}. ${best.mine.length?`${best.mine.length} open, none past its date`:'Nothing open'}.${best.payMiss?'':' It meets the plan\'s payment conditions.'}</div><button class="btn" type="button" ${goAttr(best.c)}>Open ${esc(best.c)}</button></div>`:`<div><div class="k">Doing well</div><div class="t">No firm is on track at this version</div></div>`}</div>`;
   $('#firms').innerHTML=S.map(s=>{const c=s.c,ro=roleOf(c),hk=Object.keys(s.holds);
     const li=(cls,ic,b,sm)=>`<li><span class="ib ${cls}">${ico(ic)}</span><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span></li>`;

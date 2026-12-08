@@ -53,7 +53,7 @@ function trText(k,T,L,part){if(!k) return null; if(!/[A-Za-z]/.test(k)) return k
     if(S.size!==TN){TN=S.size; const t=[...S].filter(x=>x&&/\S/.test(x)).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
       TRE=new RegExp((t.length?'(?<![\\p{L}\\d])(?:'+t.join('|')+')(?![\\p{L}\\d])|':'')+I18N_NUM.source,'gu')}
     const vals=[]; const key=k.replace(TRE,m=>{vals.push(m); return '{'+vals.length+'}'}); return vals.length?[key,vals]:null}
-  const tokTr=(k,T)=>{if(/[^:]:$/.test(k)){const t=tokTr(k.slice(0,-1).trim(),T); return t&&t+I18N_COLON(L)} const q=tokKey(k), t=q&&T[q[0]]; return t?t.replace(/\{(\d+)\}/g,(x,i)=>q[1][i-1]??x):null};
+  const tokTr=(k,T)=>{if(/[^:]:$/.test(k)){const t=tokTr(k.slice(0,-1).trim(),T); return t&&t+I18N_COLON(L)} const q=tokKey(k), t=q&&T[q[0]]; return t?t.replace(/\{(\d+)\}/g,(x,i)=>{const v=q[1][i-1]; if(v==null) return x; return (L!=='en'&&/[A-Za-z]{3}/.test(v)&&(T[v]||trText(v,T,L,1)))||v}):null};  // a token (a milestone or rule name from the data) is itself translated when the dictionary has it
   // On such a page, French numbers get French typography (12 345, 8,5).
   const frN=x=>x&&L==='fr'&&window.OPENBEP_TOKENS?x.replace(/(\d),(?=\d{3}(?!\d))/g,'$1\u202f').replace(/(\d)\.(?=\d)/g,'$1,'):x;
   function tr2(k,T){const x=trText(k,T,L)||tokTr(k,T); if(x||!window.OPENBEP_TOKENS) return frN(x);
