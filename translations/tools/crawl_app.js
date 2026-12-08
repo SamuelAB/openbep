@@ -165,7 +165,7 @@ for (const rel of ['app/scorecard.html', 'lod/index.html', 'maturity/index.html'
   // Owner maturity: the example, then levels that raise every warning, then the empty page.
   if (rel === 'maturity/index.html') {
     await record(p2, rel);
-    for (const [id, k, v] of [['tech', 'tgt', '5'], ['info', 'tgt', '0'], ['process', 'tgt', '4'], ['people', 'now', '0'], ['goals', 'now', '3']]) { await p2.locator(`[data-r="${id}"][data-rk="${k}"][value="${v}"]`).check(); await p2.waitForTimeout(80); }
+    for (const [id, k, v] of [['tech', 'tgt', '5'], ['info', 'tgt', '0'], ['process', 'tgt', '4'], ['people', 'now', '0'], ['goals', 'now', '3']]) { if (!(await p2.locator(`#a-${id}.open`).count())) await p2.locator(`.ahd[data-open="${id}"]`).click(); await p2.locator(`[data-r="${id}"][data-rk="${k}"][value="${v}"]`).check(); await p2.waitForTimeout(80); }
     await record(p2, rel);
     await p2.locator('#clearBtn').click(); await p2.locator('#clearBtn').click(); await p2.waitForTimeout(150); await record(p2, rel);
     await p2.locator('#planBtn').click(); await p2.waitForTimeout(100); await record(p2, rel);
