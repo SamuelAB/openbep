@@ -1,0 +1,1454 @@
+{
+ "example": false,
+ "weights": {
+  "method": 25,
+  "team": 25,
+  "capacity": 20,
+  "handover": 10,
+  "interfaces": 10,
+  "ai": 10
+ },
+ "need": {},
+ "lod": {
+  "t.ahu.ops": "500",
+  "t.pump.ops": "500",
+  "t.boiler.ops": "500",
+  "t.fan.ops": "500",
+  "t.heat_exchanger.ops": "500",
+  "t.water_heater.ops": "500",
+  "t.damper.ops": "500",
+  "t.valve.ops": "500",
+  "t.fire_alarm_device.ops": "500",
+  "t.distribution_board.ops": "500",
+  "t.transformer.ops": "500",
+  "t.elevator.ops": "500",
+  "t.door.ops": "500"
+ },
+ "project": {
+  "name": "Exemple : deux ascenseurs et agrandissement de l’édicule, station de métro en service",
+  "owner": "Société de transport collectif, bureau de projets (exemple)",
+  "juris": "qc",
+  "asset": "station",
+  "renovation": true,
+  "stages": {
+   "plan": true,
+   "concept": true,
+   "prelim": true,
+   "final": true,
+   "constr": true,
+   "ops": true
+  },
+  "current": "prelim",
+  "sensitivity": "sensitive",
+  "interfaces": true,
+  "deliv": "dbb",
+  "size": "medium"
+ },
+ "owner": {
+  "maturity": 2,
+  "goals": {
+   "cost": true,
+   "change": true,
+   "handover": true,
+   "carbon": true,
+   "transparency": true,
+   "capability": true
+  },
+  "review": 10,
+  "decide": 15,
+  "records": 30,
+  "rfi": 5,
+  "provides": {
+   "drawings": true,
+   "surveys": true,
+   "standards": true,
+   "asset": true,
+   "program": true,
+   "access": true,
+   "decider": true
+  },
+  "lead": {
+   "name": "Chargée de projet, bureau de projets (nom à inscrire)",
+   "org": "Société de transport, bureau de projets (exemple)",
+   "email": "bim.representative@example.com",
+   "phone": "514-555-0100",
+   "yrs": 8,
+   "cert": true,
+   "pc": "ws",
+   "vr": true
+  },
+  "quality": "assess",
+  "tolerance": "",
+  "conseq": {},
+  "air": {
+   "classes": {
+    "mech": true,
+    "elec": true,
+    "plumb": true,
+    "fire": true,
+    "vert": true,
+    "doors": true
+   },
+   "system": "Système de gestion de l’entretien de la société; chaque actif reçoit son code de la nomenclature d’actifs de la société avant la mise en service",
+   "set": "owner",
+   "who": "contractor"
+  },
+  "ops": {
+   "name": "Surintendant de l’entretien des stations (nom à inscrire)",
+   "org": "Société de transport, entretien des infrastructures (exemple)",
+   "email": "technical.services@example.com"
+  },
+  "design": {
+   "options": 2,
+   "hours": 120,
+   "rate": 165,
+   "show": "biweekly"
+  },
+  "cap": {
+   "have": 9,
+   "advName": "Conseiller BIM (nom à inscrire)",
+   "advOrg": "Équipe d’expertise BIM du donneur d’ouvrage (à inscrire)",
+   "advH": 6,
+   "train": 16
+  }
+ },
+ "records": [
+  {
+   "type": "survey",
+   "disc": "civil",
+   "cover": "all",
+   "parts": "",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "2"
+  },
+  {
+   "type": "cad",
+   "disc": "civil",
+   "cover": "most",
+   "parts": "Plans d’origine de la station (1976) numérisés; les conduits et les câbles ajoutés depuis n’y figurent pas",
+   "madeBy": "owner",
+   "made": "2019",
+   "updated": "2024",
+   "legib": "na",
+   "avail": "now",
+   "rel": "partial",
+   "err": "10"
+  },
+  {
+   "type": "pdf",
+   "disc": "geo",
+   "cover": "all",
+   "parts": "Études géotechniques et environnementales du site",
+   "madeBy": "designer",
+   "made": "2025",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": ""
+  },
+  {
+   "type": "scan",
+   "disc": "arch",
+   "cover": "all",
+   "parts": "Plans d’architecture d’origine",
+   "madeBy": "designer",
+   "made": "1976",
+   "updated": "",
+   "legib": "fair",
+   "avail": "now",
+   "rel": "unknown",
+   "err": ""
+  },
+  {
+   "type": "scan",
+   "disc": "str",
+   "cover": "all",
+   "parts": "Plans de structure d’origine, voûte et murs de soutènement",
+   "madeBy": "designer",
+   "made": "1976",
+   "updated": "",
+   "legib": "fair",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "cad",
+   "disc": "mech",
+   "cover": "part",
+   "parts": "Ventilation de la station, mise à jour en 2009",
+   "madeBy": "designer",
+   "made": "2009",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": "15"
+  },
+  {
+   "type": "cad",
+   "disc": "elec",
+   "cover": "part",
+   "parts": "Distribution électrique et éclairage, mise à jour en 2014",
+   "madeBy": "designer",
+   "made": "2014",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "pdf",
+   "disc": "plumb",
+   "cover": "part",
+   "parts": "Drainage et pompes de la station",
+   "madeBy": "designer",
+   "made": "1976",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "unknown",
+   "err": ""
+  },
+  {
+   "type": "pdf",
+   "disc": "fire",
+   "cover": "most",
+   "parts": "Alarme incendie et canalisations d’incendie",
+   "madeBy": "designer",
+   "made": "2014",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "cloud",
+   "disc": "all",
+   "cover": "all",
+   "parts": "Station complète, balayée de nuit avant la conception",
+   "madeBy": "surveyor",
+   "made": "2027",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "1"
+  }
+ ],
+ "opts": {
+  "survey.cad": true,
+  "survey.topo": true,
+  "survey.sue": true,
+  "survey.control": true,
+  "site.context": true,
+  "site.geo": true,
+  "site.flood": true,
+  "site.climate": true,
+  "program.rooms": true,
+  "program.sheets": true,
+  "authoring.native": true,
+  "authoring.coords": true,
+  "authoring.share": true,
+  "doc2d.all": true,
+  "doc2d.check": true,
+  "review.meetings": true,
+  "review.viewer": true,
+  "review.issues": true,
+  "code.plans": true,
+  "code.access": true,
+  "qto.main": true,
+  "qto.uniformat": true,
+  "qto.5d": true,
+  "qto.risk": true,
+  "coord.cycle": true,
+  "coord.trades": true,
+  "coord.rules": true,
+  "interfaces.register": true,
+  "interfaces.model": true,
+  "interfaces.report": true,
+  "commission.certs": true,
+  "commission.status": true,
+  "commission.fixed": true,
+  "change.versions": true,
+  "change.linked": true,
+  "change.public": true,
+  "asbuilt.redlines": true,
+  "asbuilt.verified": true,
+  "asbuilt.lod500": true,
+  "asbuilt.ops": true,
+  "handover.list": true,
+  "handover.checked": true,
+  "handover.import": true,
+  "handover.staged": true,
+  "maint.tasks": true,
+  "maint.access": true,
+  "security.lifesafety": true
+ },
+ "people": [
+  {
+   "name": "Gestionnaire BIM 1 (nom à inscrire)",
+   "role": "bimm",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "Gestionnaire BIM de 3 projets publics",
+   "email": "person0@example.com",
+   "phone": "514-555-0201",
+   "yrs": 12,
+   "yrsTool": 10,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "Coordonnateur BIM 2 (nom à inscrire)",
+   "role": "coord",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 80,
+   "proof": "Coordination de 2 projets institutionnels",
+   "email": "person1@example.com",
+   "phone": "514-555-0202",
+   "yrs": 9,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "Coordonnateur BIM 3 (nom à inscrire)",
+   "role": "coord",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 70,
+   "proof": "Coordination de 2 projets institutionnels",
+   "email": "person2@example.com",
+   "phone": "514-555-0402",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "Équipe de modélisation en architecture (4)",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "Liste nominative en annexe, maquette type évaluée",
+   "email": "",
+   "phone": "",
+   "yrs": 5,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Modélisateur en structure (nom à inscrire)",
+   "role": "mod",
+   "firm": 1,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "Maquettes de structure de bâtiments institutionnels",
+   "email": "person4@example.com",
+   "phone": "514-555-0301",
+   "yrs": 14,
+   "yrsTool": 11,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Équipe de modélisation en mécanique et électricité (3)",
+   "role": "mod",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "Liste nominative en annexe, maquette type évaluée",
+   "email": "",
+   "phone": "",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Modélisateur en génie civil (nom à inscrire)",
+   "role": "mod",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 40,
+   "proof": "Maquettes de site dans Civil 3D et Revit",
+   "email": "person6@example.com",
+   "phone": "514-555-0501",
+   "yrs": 8,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Analyste en énergie 8 (nom à inscrire)",
+   "role": "energy",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 34,
+   "proof": "Modèles énergétiques de 6 bâtiments institutionnels",
+   "email": "person7@example.com",
+   "phone": "514-555-0403",
+   "yrs": 10,
+   "yrsTool": 9,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Consultant en codes 9 (nom à inscrire)",
+   "role": "code",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 10,
+   "proof": "Analyses de code pour des bâtiments publics",
+   "email": "person8@example.com",
+   "phone": "514-555-0203",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Estimateur 10 (nom à inscrire)",
+   "role": "est",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 48,
+   "proof": "Estimations tirées de la maquette selon UNIFORMAT II",
+   "email": "person9@example.com",
+   "phone": "514-555-0601",
+   "yrs": 13,
+   "yrsTool": 7,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Responsable de la mise en service 11 (nom à inscrire)",
+   "role": "integ",
+   "firm": 5,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "Mise en service de systèmes de CVCA et électriques",
+   "email": "person10@example.com",
+   "phone": "514-555-0701",
+   "yrs": 16,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Responsable des données d’actifs 13 (nom à inscrire)",
+   "role": "fm",
+   "firm": 6,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "Données d’actifs de bâtiments publics; configuration du système d’entretien",
+   "email": "person12@example.com",
+   "phone": "514-555-0102",
+   "yrs": 11,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Responsable des données d’actifs 14 (nom à inscrire)",
+   "role": "fm",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 20,
+   "proof": "Données d’actifs de 2 bâtiments institutionnels",
+   "email": "person13@example.com",
+   "phone": "514-555-0404",
+   "yrs": 7,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Conseiller en sécurité 15 (nom à inscrire)",
+   "role": "sec",
+   "firm": 6,
+   "skill": "senior",
+   "pct": 5,
+   "proof": "Conseiller en sécurité pour des bâtiments publics",
+   "email": "person14@example.com",
+   "phone": "514-555-0103",
+   "yrs": 12,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Arpenteur-géomètre 16 (nom à inscrire)",
+   "role": "scan",
+   "firm": "c",
+   "skill": "senior",
+   "pct": 25,
+   "proof": "Arpenteur-géomètre; relevés tel que construit des services enfouis",
+   "email": "person15@example.com",
+   "phone": "514-555-0801",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Coordonnateur BIM (nom à inscrire)",
+   "role": "coord",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "Coordination BIM en structure, 4 bâtiments institutionnels",
+   "email": "coord1@example.com",
+   "phone": "514-555-0900",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Coordonnateur BIM (nom à inscrire)",
+   "role": "coord",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "Coordination BIM en génie civil et travaux de site",
+   "email": "coord3@example.com",
+   "phone": "514-555-0900",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  }
+ ],
+ "firms": [
+  {
+   "role": "Architecte",
+   "name": "Firme d’architecture (à inscrire)",
+   "disc": "Architecture, programmation fonctionnelle, responsable BIM de l’équipe de conception",
+   "contact": "Architecte responsable (nom à inscrire)",
+   "email": "contact0@example.com",
+   "phone": "514-555-0201",
+   "stations": 8,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "draft": true
+   },
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "Réviseur (nom à inscrire)",
+   "auth": "revit"
+  },
+  {
+   "role": "Ingénieur en structure",
+   "name": "Firme de génie en structure (à inscrire)",
+   "disc": "Structure",
+   "contact": "Ingénieur en structure responsable (nom à inscrire)",
+   "email": "contact1@example.com",
+   "phone": "514-555-0301",
+   "stations": 3,
+   "cpu": "12 cœurs, 2024",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 8 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "Ingénieur en mécanique et électricité",
+   "name": "Firme de génie mécanique et électrique (à inscrire)",
+   "disc": "Mécanique, plomberie, protection incendie, électricité, régulation, énergie",
+   "contact": "Ingénieur en mécanique et électricité responsable (nom à inscrire)",
+   "email": "contact2@example.com",
+   "phone": "514-555-0401",
+   "stations": 6,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "check": true
+   },
+   "access": "suggest",
+   "conn": "Module complémentaire Revit",
+   "host": "canada",
+   "checker": "Réviseur (nom à inscrire)",
+   "auth": "revit"
+  },
+  {
+   "role": "Ingénieur civil",
+   "name": "Firme de génie civil (à inscrire)",
+   "disc": "Travaux de site, raccordements aux services du campus, eaux pluviales",
+   "contact": "Ingénieur civil responsable (nom à inscrire)",
+   "email": "contact3@example.com",
+   "phone": "514-555-0501",
+   "stations": 2,
+   "cpu": "12 cœurs, 2024",
+   "ram": 32,
+   "gpu": "Carte graphique de station de travail, 8 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "Économiste de la construction",
+   "name": "Économiste de la construction (à inscrire)",
+   "disc": "Estimations des coûts à chaque jalon, évaluation du prix des changements",
+   "contact": "Économiste de la construction responsable (nom à inscrire)",
+   "email": "contact4@example.com",
+   "phone": "514-555-0601",
+   "stations": 2,
+   "cpu": "8 cœurs, 2024",
+   "ram": 32,
+   "gpu": "Carte graphique de portable",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Visionneuse de maquettes (aucune modélisation)"
+  },
+  {
+   "role": "Agent de mise en service",
+   "name": "Agent de mise en service (à inscrire)",
+   "disc": "Mise en service des systèmes mécaniques et électriques",
+   "contact": "Agent de mise en service responsable (nom à inscrire)",
+   "email": "contact5@example.com",
+   "phone": "514-555-0701",
+   "stations": 2,
+   "cpu": "8 cœurs, 2024",
+   "ram": 32,
+   "gpu": "Carte graphique de portable",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Visionneuse de maquettes (aucune modélisation)"
+  },
+  {
+   "role": "Donneur d’ouvrage",
+   "name": "Société de transport, bureau de projets (exemple)",
+   "disc": "Exigences, normes de la société, revue aux jalons, réception des données d’actifs",
+   "contact": "Responsable du donneur d’ouvrage (nom à inscrire)",
+   "email": "contact6@example.com",
+   "phone": "514-555-0100",
+   "stations": 3,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Visionneuse de maquettes (aucune modélisation)"
+  }
+ ],
+ "comm": {
+  "channel": "teams",
+  "shared": true,
+  "ownerIn": true,
+  "logged": true,
+  "respH": 24,
+  "cadence": "weekly",
+  "issues": "bcf",
+  "cde": "owner",
+  "cdeName": "Plateforme de gestion documentaire de la société; les états en cours, partagé, publié et archivé suivent sa procédure de contrôle des documents",
+  "keep": true,
+  "projAcct": true,
+  "kpNotice": 10,
+  "kpOverlap": 10,
+  "kpApprove": true,
+  "kpEqual": true,
+  "kpNote": true,
+  "holPause": true,
+  "absDays": 15,
+  "absCover": true,
+  "hol": [
+   {
+    "n": "Vacances de la construction",
+    "f": "2027-07-18",
+    "t": "2027-07-31"
+   },
+   {
+    "n": "Congé des Fêtes",
+    "f": "2027-12-24",
+    "t": "2028-01-04"
+   },
+   {
+    "n": "Vacances de la construction",
+    "f": "2028-07-16",
+    "t": "2028-07-29"
+   },
+   {
+    "n": "Congé des Fêtes",
+    "f": "2028-12-23",
+    "t": "2029-01-03"
+   },
+   {
+    "n": "Vacances de la construction (dates prévues)",
+    "f": "2029-07-15",
+    "t": "2029-07-28"
+   },
+   {
+    "n": "Congé des Fêtes",
+    "f": "2029-12-22",
+    "t": "2030-01-03"
+   }
+  ]
+ },
+ "practices": {
+  "least": true,
+  "harness": true,
+  "approval": true,
+  "log": true,
+  "creds": true,
+  "untrusted": true,
+  "rollback": true,
+  "sensitive": true
+ },
+ "ms": {
+  "start": "2027-01-11",
+  "exist": "2027-02-26",
+  "concept": "2027-04-30",
+  "freeze": "2027-05-14",
+  "prelim50": "2027-06-18",
+  "prelim100": "2027-09-03",
+  "final50": "2027-11-05",
+  "ops60": "2027-11-26",
+  "final90": "2028-01-28",
+  "final100": "2028-03-10",
+  "award": "2028-05-26",
+  "cstart": "2028-07-03",
+  "subst": "2030-03-29",
+  "handover": "2030-04-26",
+  "ops12": "2031-04-25"
+ },
+ "award": "qp",
+ "resp": {
+  "arch": {
+   "des": "0",
+   "con": "c"
+  },
+  "str": {
+   "des": "1",
+   "con": "c"
+  },
+  "mech": {
+   "des": "2",
+   "con": "c"
+  },
+  "plumb": {
+   "des": "2",
+   "con": "c"
+  },
+  "fire": {
+   "des": "2",
+   "con": "c"
+  },
+  "elec": {
+   "des": "2",
+   "con": "c"
+  },
+  "civil": {
+   "des": "3",
+   "con": "c"
+  },
+  "land": {
+   "des": "0",
+   "con": "c"
+  },
+  "geo": {
+   "des": "3",
+   "con": "c"
+  }
+ },
+ "raci": {
+  "bep": "lead",
+  "fed": "lead",
+  "qc": "disc",
+  "cde": "owner",
+  "lod": "owner",
+  "asset": "owner",
+  "asb": "contractor",
+  "accept": "owner"
+ },
+ "info": {
+  "prec": "draw",
+  "crs": "mtm",
+  "naming": "iso",
+  "split": "Une par discipline; l’existant (nuage de points et maquette des conditions existantes) dans sa propre maquette; une maquette des phases de travaux de nuit",
+  "datum": "NAD83(SCRS) / MTM, fuseau du site; référence altimétrique confirmée par l’arpenteur-géomètre",
+  "ckroute": "ifc",
+  "ifcWhy": {
+   "archive": true,
+   "ids": true
+  }
+ },
+ "locks": {
+  "coords": true,
+  "units": true,
+  "grids": true,
+  "split": true,
+  "naming": true,
+  "ifc": true,
+  "cdeL": true,
+  "lodL": true
+ },
+ "mea": {
+  "elec.1": {
+   "by": {
+    "concept": "0",
+    "prelim": "0"
+   },
+   "at": "final90"
+  },
+  "str.1": {
+   "by": {
+    "concept": "0"
+   }
+  }
+ },
+ "abp": {
+  "arch": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Finis des locaux, portes, cloisons déplacées au chantier"
+  },
+  "str": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Ouvertures de dalle telles que construites, éléments encastrés"
+  },
+  "mech": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Étiquettes d’équipement, numéros de série, emplacement des robinets tels qu’installés"
+  },
+  "plumb": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Tuyaux dissimulés, regards de nettoyage, robinets d’arrêt"
+  },
+  "fire": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Têtes de gicleurs, robinets, dispositifs d’alarme"
+  },
+  "elec": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Tableaux de répartition, circuits, conduits dissimulés"
+  },
+  "civil": {
+   "scope": "field",
+   "meth": "scan",
+   "by": "surveyor",
+   "chk": 10,
+   "info": "Raccordements aux services municipaux, relevés avant remblayage",
+   "tol": 25
+  },
+  "_": {
+   "due": 30
+  }
+ },
+ "contract": {
+  "fund": "gov",
+  "fee": "incl",
+  "hold": 10,
+  "cont": 5,
+  "contBy": "owner",
+  "priceFmt": "both",
+  "coMk": 10,
+  "coLimit": 25000,
+  "coDays": 10,
+  "co": {
+   "coCause": true,
+   "coItem": true,
+   "coWritten": true
+  },
+  "coErr": "insurer",
+  "pay": {
+   "concept": 15,
+   "prelim100": 20,
+   "final100": 30,
+   "subst": 20,
+   "handover": 15
+  },
+  "lev": {
+   "bepPay": true,
+   "bepAcc": true
+  },
+  "pl": 2000000,
+  "plAgg": 4000000,
+  "insConfirm": true,
+  "insCert": true,
+  "ip": "licence",
+  "retain": 10,
+  "dl": {
+   "bim": 5,
+   "lead": 10,
+   "exec": 15,
+   "med": 30
+  },
+  "final": "arb",
+  "noStop": true,
+  "keepHist": true,
+  "annex": "narrow",
+  "bepSt": "binding",
+  "prec": "contract",
+  "form": "Contrats types de la société de transport (services professionnels, puis construction au plus bas soumissionnaire conforme), avec les clauses BIM du présent plan",
+  "flowDown": true,
+  "authUse": true,
+  "pubOnly": true,
+  "noWarr": true,
+  "titleWarr": true,
+  "moral": true,
+  "teamLic": true,
+  "ownerRead": true,
+  "exitHand": true,
+  "exitDays": 10,
+  "conf": true,
+  "secret": true,
+  "publicity": true,
+  "privacy": true,
+  "cureDays": 10,
+  "brNotice": true,
+  "brWithhold": true,
+  "brRecord": true,
+  "archOwner": true,
+  "destroy": true,
+  "noShift": true,
+  "consist": true,
+  "ownModel": true,
+  "scopeFixed": true
+ },
+ "ud": {
+  "survey": {
+   "tool": "Station totale et GNSS sur des points de contrôle géodésiques; géoradar et localisation pour les services enfouis",
+   "by": "surveyor",
+   "chk": "owner",
+   "due": "exist",
+   "qa": "Cheminement fermé sur les points de contrôle; services enfouis vérifiés par puits d’exploration aux croisements",
+   "cont": "Les points de contrôle manquants sont rétablis avant que la modélisation ne s’y appuie",
+   "fmts": {
+    "native": true
+   }
+  },
+  "site": {
+   "tool": "Maquette de site Revit liée aux surfaces Civil 3D",
+   "by": "f3",
+   "chk": "owner",
+   "due": "exist",
+   "qa": "Maquette de site vérifiée par rapport au relevé, à 25 mm près",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "program": {
+   "tool": "Fiches techniques des locaux dans la plateforme de collaboration, rédigées en ateliers avec les utilisateurs et l’exploitation",
+   "by": "lead",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "Superficies des locaux de la maquette à moins de 3 % du programme; chaque fiche technique de local complète",
+   "cont": "Si le programme est en retard, la conception se poursuit sur des hypothèses consignées au registre des décisions",
+   "fmts": {
+    "native": true
+   },
+   "writer": "lead",
+   "pdue": "freeze",
+   "tol": 3
+  },
+  "authoring": {
+   "tool": "Revit; fichiers natifs remis à chaque jalon",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Chaque firme exécute la vérification des exigences par élément avant chaque téléversement",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "doc2d": {
+   "tool": "Feuillets Revit",
+   "by": "lead",
+   "chk": "owner",
+   "due": "final100",
+   "qa": "Vérification de la concordance entre la maquette et les feuillets avant chaque émission",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "review": {
+   "tool": "Comptes de consultation du donneur d’ouvrage sur la plateforme de collaboration; commentaires en format BCF",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Chaque commentaire a un responsable et une échéance; les commentaires fermés sont confirmés dans la maquette suivante",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "vr": {
+   "tool": "Séances de réalité virtuelle dans la salle de conception intégrée",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Les utilisateurs et le personnel d’entretien signent le compte rendu de la séance",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "viz": {
+   "tool": "Vues 3D au trait tirées de la maquette",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "energy": {
+   "tool": "Modèle énergétique à chaque jalon; carbone intrinsèque de la structure et de l’enveloppe",
+   "by": "f2",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Les données d’entrée du modèle concordent avec la conception; résultats revus par un second analyste",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "code": {
+   "tool": "Plans d’analyse de code et vérifications d’accessibilité tirés de la maquette",
+   "by": "f0",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Chaque résultat de règle est revu par le consultant en codes",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "qto": {
+   "tool": "Quantités selon UNIFORMAT II tirées des maquettes",
+   "by": "f4",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Quantités rapprochées de l’estimation à 3 % près; fourchettes P50 et P90 à chaque jalon",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "coord": {
+   "tool": "Détection d’interférences à chaque cycle de partage de deux semaines",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Aucune interférence critique ouverte au jalon; rapport d’interférences revu par le coordonnateur BIM",
+   "cont": "Si une discipline manque un cycle, ses interférences sont reportées au cycle suivant et signalées au donneur d’ouvrage",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "interfaces": {
+   "tool": "Registre des interfaces avec l’exploitation : fermetures de voie, coupures électriques et travaux de nuit planifiés avec le centre de contrôle",
+   "by": "f3",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Chaque interface a un responsable, une date et l’élément de maquette qu’elle touche",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "commission": {
+   "tool": "Rapports d’essais liés aux systèmes dans la plateforme de collaboration",
+   "by": "f5",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "Critères de réussite fixes; changements signalés",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "change": {
+   "tool": "Les ordres de changement renvoient aux versions et aux éléments de la maquette",
+   "by": "lead",
+   "chk": "owner",
+   "due": "cstart",
+   "qa": "Chaque changement est lié aux éléments et au coût",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "asbuilt": {
+   "tool": "Maquette d’archives établie d’après les changements de l’entrepreneur; services dissimulés vérifiés avant la fermeture des murs et plafonds",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "Vérification ponctuelle du donneur d’ouvrage par rapport au dossier tel que construit",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "handover": {
+   "tool": "Données d’actifs selon la nomenclature d’actifs de la société, importées dans son système de gestion de l’entretien",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "Données vérifiées par rapport aux exigences d’information sur les actifs avant l’acceptation; essai d’importation à 50 % des travaux",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "space": {
+   "tool": "Liste et superficies des locaux à la remise, selon la convention de nommage des locaux du donneur d’ouvrage",
+   "by": "lead",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "maint": {
+   "tool": "Tâches d’entretien par type d’équipement; accès d’entretien vérifiés dans la maquette",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "Le personnel d’exploitation revoit les accès dans la maquette avant la conception définitive à 90 %",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "monitor": {
+   "tool": "Compteurs localisés et étiquetés dans la maquette",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "security": {
+   "tool": "Éléments de sécurité des personnes étiquetés à l’intention du service de sécurité incendie",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  }
+ },
+ "kpiA": {
+  "base": "past",
+  "rev": 6,
+  "ind": {
+   "co": true,
+   "rfi": true,
+   "slip": true,
+   "field": true,
+   "asset": true,
+   "fill": true,
+   "owner": true
+  }
+ },
+ "tender": {
+  "formula": "pts",
+  "model": "info",
+  "prequal": true
+ },
+ "coreEl": false,
+ "elUse": {
+  "light_fixture": true,
+  "door": true,
+  "wall_interior": true,
+  "wall_exterior": true,
+  "air_terminal": true,
+  "ahu": true,
+  "structural_column": true,
+  "plumbing_fixture": true,
+  "footing": true,
+  "pile": false,
+  "retaining_wall": false,
+  "slab": true,
+  "roof": true,
+  "beam": true,
+  "structural_member": true,
+  "rebar": false,
+  "curtain_wall": true,
+  "window": true,
+  "ceiling": true,
+  "stair": true,
+  "ramp": true,
+  "railing": true,
+  "furniture_casework": true,
+  "specialty_equipment": true,
+  "elevator": true,
+  "duct": true,
+  "damper": true,
+  "pipe": true,
+  "valve": true,
+  "pump": true,
+  "boiler": true,
+  "chiller": false,
+  "cooling_tower": false,
+  "fan": true,
+  "vav_box": false,
+  "heat_exchanger": true,
+  "water_heater": true,
+  "sprinkler": true,
+  "fire_alarm_device": true,
+  "distribution_board": true,
+  "transformer": true,
+  "generator": false,
+  "cable_carrier": true,
+  "wiring_device": true,
+  "comm_security_device": true,
+  "space": true,
+  "zone": true,
+  "site_terrain": true,
+  "paving_parking": true,
+  "utility_pipe": true,
+  "utility_structure": true,
+  "road_pavement": false,
+  "road_barrier": false,
+  "signage": true,
+  "rail_track": false,
+  "rail_turnout": false,
+  "rail_signal": false,
+  "ocs_support": false,
+  "rail_platform": false,
+  "bridge_superstructure": false,
+  "bridge_substructure": false,
+  "bridge_bearing": false,
+  "tunnel_lining": false,
+  "baggage_handling": false,
+  "boarding_bridge": false
+ },
+ "mrule": {
+  "unique-value": {
+   "on": true
+  },
+  "warnings-max": {
+   "on": true,
+   "p": {
+    "total": 250
+   }
+  },
+  "no-identical-instances": {
+   "on": true
+  },
+  "one-grid-set": {
+   "on": true
+  },
+  "one-level-set": {
+   "on": true
+  },
+  "elements-on-level": {
+   "on": true
+  },
+  "worksets-named": {
+   "on": true,
+   "p": {
+    "names": [
+     "Niveaux et quadrillages partagés",
+     "Liens"
+    ]
+   }
+  },
+  "export-view-present": {
+   "on": true,
+   "p": {
+    "viewName": "OB-EXPORT-3D"
+   }
+  },
+  "no-in-place-families": {
+   "on": true,
+   "p": {
+    "maxCount": 5
+   }
+  },
+  "no-imported-cad": {
+   "on": true
+  },
+  "real-material": {
+   "on": true
+  }
+ },
+ "sw": {
+  "app": "both",
+  "req": {
+   "collab": true,
+   "native": true,
+   "d2": true,
+   "params": true,
+   "viewer": true,
+   "ca": true,
+   "lic": true,
+   "ifc": true,
+   "pts": true
+  }
+ },
+ "cls": {
+  "est": {
+   "sys": "uf",
+   "par": "asm"
+  },
+  "spec": {
+   "sys": "mf",
+   "par": "key"
+  },
+  "asset": {
+   "sys": "owner",
+   "par": "other",
+   "pn": "Champ de catégorie d’actif du donneur d’ouvrage (à nommer)"
+  },
+  "space": {
+   "sys": "owner",
+   "par": "other",
+   "pn": "Champ de type de local du donneur d’ouvrage (à nommer)"
+  }
+ },
+ "msName": {
+  "prelim100": "Dossier préliminaire approuvé",
+  "final100": "Plans et devis définitifs pour appel d’offres",
+  "subst": "Mise en service des ascenseurs"
+ },
+ "lang": "fr",
+ "country": "ca"
+}
