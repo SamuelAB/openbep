@@ -13,6 +13,17 @@ The list only works if a name means the same thing on every project, this year a
 
 A check runs on every change to the repository (`python3 shared-parameters/freeze.py --check`). It fails if a locked name, GUID or data type changed, if a locked parameter disappeared, or if a new parameter was added without being locked.
 
+## How the list converges over time
+
+Today, parameter names on real projects are wild: every firm and every family invents its own. The list does not fix that in one step. It gives each name a path towards one official name, and the lock records every step, so values can always be carried forward.
+
+1. **Wild names** (a firm's own `Supply Air L/s`, a manufacturer's `CFM_Design`) are mapped to an OpenBEP parameter when a project adopts the list.
+2. **Older, more specific OpenBEP names** stay valid. Up to list version 0.1, some names carried their unit (`OB_DesignSupplyAirflow_Ls`). Since version 0.67 of the Builder the unit is in the data type instead (`OB_DesignSupplyAirflow`, Revit type HVAC_AIR_FLOW), so one parameter holds any unit. The old names are retired, not deleted: the lock's `Replaced by` column says where each one goes, and models that hold them keep working.
+3. **Official names in other languages** may be published for owners who need them (for example a French list for Quebec). Each is a real shared parameter with its own GUID and the same data type and unit as the English one, and the lock names the English parameter it maps to. Because both are typed and locked, their values can be merged without guessing.
+4. **The end state is one official English name** for each piece of information. Every other name in the lock (unit-specific, other language, retired) points to it, directly or through the parameters that replaced it.
+
+So a team can fill in a French parameter, or keep an older one, today, and the information still reaches the single English name later. What breaks that path is a parameter with no data type, no unit or no lock entry, which is why the rules above exist.
+
 ## Asking for a change
 
 Open an issue at [github.com/SamuelAB/openbep/issues](https://github.com/SamuelAB/openbep/issues) and say:
