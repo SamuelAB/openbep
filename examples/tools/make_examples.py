@@ -1293,6 +1293,7 @@ function go(){{var k=0;[].forEach.call(document.querySelectorAll('.ex'),function
 var p=S.filter(function(s){{return s.value}}).map(function(s){{return s.dataset.f+'='+s.value}}).join('&');history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}}
 S.forEach(function(s){{s.addEventListener('change',go)}});go()}})();
 </script>
+<script src="{P['up']}assets/langlinks.js" defer></script>
 </body>
 </html>
 """
@@ -1381,6 +1382,7 @@ def sheet_page(ex, sh):
   <p>{T['p_next']}</p>
   <p class="acts"><a class="btn pri" href="{esc(b)}">{T['open']}</a> <a class="btn" href="{esc(b + '&view=dashboard')}">{T['dash']}</a> <a class="btn" href="{gal}">{T['back']}</a></p>
 </main>
+<script src="{up}assets/langlinks.js" defer></script>
 </body>
 </html>
 """
