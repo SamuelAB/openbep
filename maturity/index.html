@@ -124,6 +124,19 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 .tile .t{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
 .tile .v.small{font-size:16px;line-height:1.3}
 /* Gap chart: one row per area, a 0 to 5 track, each person's today as a small dot, the agreed today and target joined by an arrow. */
+.gapx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.gapx .box{margin:0}.gapx b{display:block;font-family:var(--f-display);font-size:15px;margin-bottom:4px}.gapx ul{margin:0;padding-left:18px;font-size:14px}.gapx li{margin:2px 0}.gapx p{margin:0;font-size:14px}
+.gapx .k{border-left:5px solid var(--accent)}.gapx .s{border-left:5px solid var(--good)}.gapx .w{border-left:5px solid var(--warn)}
+.gr{display:grid;grid-template-columns:84px minmax(140px,230px) minmax(0,1fr) 120px;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.gr .athumb{width:100%}.gr:last-child{border-bottom:0}.gr.hd{padding:0 0 4px;border:0}
+.gr .gn .an{font-weight:600}
+.bar{position:relative;height:26px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--sunk) 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);overflow:hidden}
+.bar .now{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:7px 0 0 7px}
+.bar .gp{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--good) 0 6px,color-mix(in srgb,var(--good) 55%,var(--surface)) 6px 12px);border-radius:0 7px 7px 0}
+.bar .tgm{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--good);border-radius:2px}
+.scale5{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--f-mono)}
+.gv{font-size:13px;white-space:nowrap}.gv .up{font-weight:700;color:var(--good);margin-left:4px}
+.lg-gap{background:repeating-linear-gradient(135deg,var(--good) 0 4px,var(--good-soft) 4px 8px)!important}
 .chart{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:0 14px;align-items:center}
 .chart .lab{padding:9px 0;font-weight:600;font-size:14px;border-bottom:1px solid var(--line)}
 .chart .cell{padding:9px 0;border-bottom:1px solid var(--line)}
@@ -159,7 +172,7 @@ dl.pv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;
 .ponly{display:none}
 .ml{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:820px){.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:1fr}.how{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{grid-template-columns:1fr}.chart .lab{border:0;padding-bottom:0}}
+@media (max-width:820px){.gapx{grid-template-columns:1fr}.gr{grid-template-columns:64px minmax(0,1fr)}.gr .bar,.gr .scale5{grid-column:1/-1}.gr .gv{grid-column:1/-1}.gr.hd .hl{display:none}.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-template-columns:1fr}.how{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{grid-template-columns:1fr}.chart .lab{border:0;padding-bottom:0}}
 @media (max-width:640px){
   .area .ahead{grid-template-columns:1fr}
   .lvls{grid-template-columns:1fr}.lv{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;gap:10px}
@@ -173,7 +186,7 @@ dl.pv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;
   .ponly{display:block}span.ponly{display:inline}
   .box,.area,.act,.tile,.signoff,.chart .lab,.chart .cell{break-inside:avoid;border-color:#bbb}
   .tw{border-color:#bbb;overflow:visible}.cmp tr{break-inside:avoid}.cmp td:nth-last-child(-n+2),.cmp th:nth-last-child(-n+2){min-width:105px}
-  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.gr{break-inside:avoid;grid-template-columns:60px minmax(120px,180px) minmax(0,1fr) 84px;padding:6px 0}.gr .bar,.gr .scale5,.gr .gv{grid-column:auto}.gr.hd .hl{display:block}.box.gapbox{break-inside:auto}.gapx{grid-template-columns:repeat(3,minmax(0,1fr))}
   .chart{grid-template-columns:minmax(150px,220px) minmax(0,1fr)}.chart .lab{border-bottom:1px solid var(--line);padding-bottom:9px}
   section{margin-top:16px} h2{break-after:avoid} h2+.note{break-after:avoid}
   a{color:#000;text-decoration:none}
@@ -526,15 +539,11 @@ dl.pv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;
 </section>
 
 <section id="cmpSec">
-  <h2>Results</h2>
-  <div id="tiles" class="tiles"></div>
-  <div id="cmp"></div>
-</section>
-
-<section id="gapSec">
   <h2>The gap</h2>
-  <div class="box"><div id="chart"></div>
-  <div class="legend"><span><i style="background:var(--accent)"></i>Today's level</span><span><i style="background:var(--surface);border:3px solid var(--good)"></i>Target level</span></div></div>
+  <div id="tiles" class="tiles"></div>
+  <div id="gapTxt"></div>
+  <div class="box gapbox"><div id="cmp"></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>Today's level</span><span><i class="lg-gap"></i>Gap to the target</span></div></div>
 </section>
 
 <section id="actSec">
@@ -765,11 +774,16 @@ function render(){
 function renderTeam(){const S=summary(), L=document.documentElement.lang||'en';
   AREAS.forEach(([id])=>{const u=document.getElementById('w-'+id); if(u) u.innerHTML=warns(id).map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')});
   $('#tiles').innerHTML=`<div class="tile"><div class="v">${rated()} / ${AREAS.length}</div><div class="t">Areas rated</div></div><div class="tile"><div class="v">${S.now==null?'–':S.now.toLocaleString(L)}</div><div class="t">Average today</div></div><div class="tile"><div class="v">${S.tgt==null?'–':S.tgt.toLocaleString(L)}</div><div class="t">Average target</div></div><div class="tile"><div class="v ${S.big?'small':''}">${S.big?`<span>${esc(NAME[S.big.id])}</span><br><span>${S.big.now} → ${S.big.tgt}</span>`:'–'}</div><div class="t">Largest gap</div></div>`;
-  $('#cmp').innerHTML=!rated()?'<p class="empty">Results appear once the team has rated an area.</p>':`<div class="tw cmp"><table><thead><tr><th>Area</th><th>Today's level</th><th>Target level</th></tr></thead><tbody>${AREAS.map(([id,nm])=>{const w=warns(id), r=D.r[id]||{}, n=team(id,'now'), t=team(id,'tgt'), lv=(v,c)=>v==null?'–':`<span class="lvp ${c}">${v}</span> <span>${esc(LVL[v])}</span>`;
-    return `<tr><td><div class="rt"><figure class="mat-ill lvl-ill athumb">${(LVLILL[id]||[])[n==null?0:n]||''}</figure><div><span class="an">${esc(nm)}</span>${(r.note||'').trim()?`<ul class="notes"><li data-notr>${esc(r.note)}</li></ul>`:''}${w.length?`<ul class="warns">${w.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`:''}</div></div></td><td><span class="ml">Today's level</span>${lv(n,'n')}</td><td><span class="ml">Target level</span>${lv(t,'t')}</td></tr>`}).join('')}</tbody></table></div>`;
-  // Chart
-  $('#chart').innerHTML=`<div class="chart"><span></span><div class="scale">${[0,1,2,3,4,5].map(i=>`<span>${i}</span>`).join('')}</div>${AREAS.map(([id,nm])=>{const n=team(id,'now'), t=team(id,'tgt'), x=v=>v*20;
-    return `<div class="lab">${esc(nm)}</div><div class="cell"><div class="track" role="img" aria-label="${esc(nm)}: ${n==null?'–':n} → ${t==null?'–':t}"><div class="rail"></div>${[0,1,2,3,4,5].map(i=>`<div class="tk" style="left:${x(i)}%"></div>`).join('')}${n!=null&&t!=null&&t>n?`<div class="gap" style="left:${x(n)}%;width:${x(t-n)}%"></div>`:''}${t!=null?`<div class="tg" style="left:${x(t)}%"></div>`:''}${n!=null?`<div class="nw" style="left:${x(n)}%"></div>`:''}</div></div>`}).join('')}</div>`;
+  // The gap: one row per area, today in blue, the gap to the target hatched in green, with the reasons to read first.
+  const rows=AREAS.map(([id,nm])=>{const w=warns(id), r=D.r[id]||{}, n=team(id,'now'), t=team(id,'tgt');
+    return `<div class="gr"><figure class="mat-ill lvl-ill athumb">${(LVLILL[id]||[])[n==null?0:n]||''}</figure><div class="gn"><span class="an">${esc(nm)}</span>${(r.note||'').trim()?`<ul class="notes"><li data-notr>${esc(r.note)}</li></ul>`:''}${w.length?`<ul class="warns">${w.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`:''}</div>
+    <div class="bar" role="img" aria-label="${esc(nm)}: ${n==null?'–':n} → ${t==null?'–':t}">${n?`<div class="now" style="width:${n*20}%"></div>`:''}${n!=null&&t!=null&&t>n?`<div class="gp" style="left:${n*20}%;width:${(t-n)*20}%"></div>`:''}${t!=null?`<div class="tgm" style="left:${t*20}%"></div>`:''}</div>
+    <div class="gv">${n==null?'–':`<span class="lvp n">${n}</span>`} → ${t==null?'–':`<span class="lvp t">${t}</span>`}${n!=null&&t!=null&&t>n?`<span class="up">+${t-n}</span>`:''}</div></div>`});
+  $('#cmp').innerHTML=!rated()?'<p class="empty">The gap appears once the team has rated an area.</p>':`<div class="gr hd"><span></span><span class="hl"></span><div class="scale5"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>${rows.join('')}`;
+  const G=S.rows.filter(r=>r.tgt>r.now).sort((a,b)=>(b.tgt-b.now)-(a.tgt-a.now)), done=S.rows.filter(r=>r.tgt<=r.now), nw=AREAS.filter(a=>warns(a[0]).length).length, base=G.some(r=>r.id==='people'||r.id==='goals');
+  $('#gapTxt').innerHTML=!S.rows.length?'':`<div class="gapx"><div class="box k"><b>What the gap means</b><p>Each step up is roughly a year of steady work: a named person, a budget and a habit that sticks.</p>${G.length?`<ul>${G.slice(0,3).map(r=>`<li><span>${esc(NAME[r.id])}</span> <span>${r.now} → ${r.tgt}</span></li>`).join('')}</ul>`:''}</div>
+    <div class="box s"><b>Start here</b>${base?'<p>Start with People and skills and Goals and leadership: the other areas depend on them.</p>':'<p>Start with the largest gap, and give it a named lead and a date.</p>'}${done.length?`<p class="note"><span>Already at target:</span> ${done.map(r=>`<span>${esc(NAME[r.id])}</span>`).join(', ')}</p>`:''}</div>
+    <div class="box w"><b>Check before you agree</b>${nw?`<p>Areas with a warning: ${nw}. Read them before you agree on the plan.</p>`:'<p>No warnings: the targets look realistic for the time you set.</p>'}</div></div>`;
   // Actions
   const gaps=AREAS.filter(([id])=>{const n=team(id,'now'), t=team(id,'tgt'); return n!=null&&t!=null&&t>n});
   // The heading and its intro are written here, in one block with the first card, so that print never leaves them alone at the foot of a page.
