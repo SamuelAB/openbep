@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n>Whoever pays for the building gets the model</title>
+<meta name="description" data-i18n-attr content="Why the owner who pays for a building should receive the whole native model, not only an IFC export; why public money makes the case even stronger; and how to protect firms against copying without blocking future renovations.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="Whoever pays for the building gets the model">
+<meta property="og:description" content="Why the owner who pays for a building should receive the whole native model, not only an IFC export; why public money makes the case even stronger; and how to protect firms against copying without blocking future renovations.">
+<meta property="og:url" content="https://openbep.com/model-ownership/">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../why/why.css?v=f1d64a77">
+<style>
+  ol.steps li{margin:10px 0}
+  .own-ill{margin:20px auto 24px;max-width:680px}
+  .own-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .own-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .own-ill .thin{fill:none;stroke:var(--muted);stroke-width:1;stroke-linecap:round}
+  .own-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .own-ill .soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
+  .own-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .own-ill .path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 5}
+  .own-ill .tok rect{fill:var(--accent)}
+  .own-ill .tok text{fill:#fff;font:600 11px var(--f-body);text-anchor:middle}
+  .own-ill .ghost rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+  .own-ill .ghost text{fill:var(--muted);font:600 11px var(--f-body);text-anchor:middle}
+  .own-ill .eye{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .own-ill .eyep{fill:var(--muted)}
+  .own-ill .xmark{fill:none;stroke:var(--bad);stroke-width:2.2;stroke-linecap:round}
+  .own-ill .ok{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .okc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+  .own-ill .rowt{fill:var(--ink);font:500 11px var(--f-body)}
+  .own-ill .rowt.mut{fill:var(--muted)}
+  .own-ill .strike{stroke:var(--bad);stroke-width:1.6;stroke-linecap:round}
+  .own-ill .crane{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .shelf{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+  .own-ill .link{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8}
+  .own-ill .lock{fill:var(--surface);stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .dot{fill:var(--accent)}
+  /* Final frame (also what reduced-motion users see) */
+  .own-ill .tA{transform:translateX(436px)}
+  .own-ill .gA{transform:translateX(436px);opacity:.6}
+  .own-ill .x1{opacity:1}
+  .own-ill .reno{opacity:1}
+  .own-ill .cut{opacity:0}
+  .own-ill .strike{opacity:0}
+  .own-ill .chk{opacity:1}
+  .own-ill .fam{opacity:1;transform:none}
+  .own-ill .lk{opacity:.8}
+  @media (prefers-reduced-motion: no-preference){
+    .own-ill .tA{animation:own-tok 12s ease-in-out infinite}
+    .own-ill .gA{animation:own-ghost 12s ease-in-out infinite}
+    .own-ill .x1{animation:own-x 12s ease-in-out infinite}
+    .own-ill .reno{animation:own-reno 12s ease-in-out infinite}
+    .own-ill .cut{animation:own-cut 10s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
+    .own-ill .strike{animation:own-strike 10s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
+    .own-ill .chk{animation:own-chk 10s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+    .own-ill .fam{animation:own-fam 12s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
+    .own-ill .lk{animation:own-lk 12s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
+  }
+  @keyframes own-tok{0%,6%{transform:none;opacity:0}10%{transform:none;opacity:1}34%,48%{transform:translateX(218px);opacity:1}74%,92%{transform:translateX(436px);opacity:1}100%{transform:translateX(436px);opacity:0}}
+  @keyframes own-ghost{0%,10%{transform:none;opacity:0}14%{transform:none;opacity:.9}38%,50%{transform:translateX(218px);opacity:.8}78%,92%{transform:translateX(436px);opacity:.6}100%{transform:translateX(436px);opacity:0}}
+  @keyframes own-x{0%,78%{opacity:0}84%,92%{opacity:1}100%{opacity:0}}
+  @keyframes own-reno{0%,74%{opacity:0}82%,94%{opacity:1}100%{opacity:0}}
+  @keyframes own-strike{0%,20%{opacity:0}28%,46%{opacity:1}54%,100%{opacity:0}}
+  @keyframes own-cut{0%,40%{opacity:1;transform:none}56%,90%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:none}}
+  @keyframes own-chk{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+  @keyframes own-fam{0%,8%{opacity:0;transform:translateY(-10px)}18%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes own-lk{0%,28%{opacity:0}40%,92%{opacity:.8}100%{opacity:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">OpenBEP</a>
+    <nav class="top-links">
+      <a href="../why/" data-i18n>Why OpenBEP</a>
+      <a href="../app/bep-builder.html?lang=en" data-i18n>Open the BEP Builder</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n>Whoever pays for the building gets the model</h1>
+  <p class="lede" data-i18n><strong>An owner who pays for a building should receive its whole native model, the file the design team actually works in, not only an export. When the owner is the public, the case is even stronger: public money, public model.</strong> Firms can still be protected against copying by others. That protection must not stop the next team from renovating the building.</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 220" role="presentation">
+    <line class="ground" x1="20" y1="178" x2="660" y2="178"/>
+    <path class="path" d="M120 120 H560"/>
+    <!-- design firm: a drafting desk -->
+    <g><rect class="solid" x="70" y="86" width="100" height="70" rx="6"/><path class="ln" d="M84 140 L130 100 L156 140"/><path class="thin" d="M84 148 H156"/><line class="ln" x1="90" y1="156" x2="90" y2="178"/><line class="ln" x1="150" y1="156" x2="150" y2="178"/></g>
+    <!-- owner: the building -->
+    <g><rect class="solid" x="290" y="70" width="100" height="108"/><path class="thin" d="M306 88h16M334 88h16M362 88h16M306 108h16M334 108h16M362 108h16M306 128h16M334 128h16M362 128h16"/><rect class="soft" x="328" y="150" width="24" height="28"/></g>
+    <!-- renovation team: crane over the building -->
+    <g class="reno"><path class="crane" d="M520 178 V64 H620 M520 76 L548 64 M600 64 V96"/><rect class="soft" x="590" y="96" width="20" height="16"/></g>
+    <g><rect class="solid" x="508" y="120" width="84" height="58"/><path class="thin" d="M522 136h14M548 136h14M574 136h10M522 154h14M548 154h14"/></g>
+    <!-- the native model travels all the way -->
+    <g class="tA"><g class="tok"><rect x="96" y="104" width="48" height="22" rx="11"/><text x="120" y="119">.rvt</text></g></g>
+    <!-- an export only reaches the owner and stops -->
+    <g class="gA"><g class="ghost"><rect x="96" y="36" width="48" height="22" rx="11"/><text x="120" y="51">IFC</text></g></g>
+    <g class="x1"><path class="eye" d="M590 47 q12 -10 24 0 q-12 10 -24 0Z"/><circle class="eyep" cx="602" cy="47" r="2.6"/><path class="thin" d="M622 54 L634 40 M622 54 l-1 3 l3 -1"/><path class="xmark" d="M619 40 L637 56"/></g>
+  </svg>
+  </figure>
+
+  <h2 class="hi hi-bulb" data-i18n>The idea in short</h2>
+  <ul>
+    <li data-i18n>The owner pays for the design, so the owner receives the whole native model at each milestone and at handover. That is part of the contract, written in the tender, so every bidder knows it and prices it before bidding.</li>
+    <li data-i18n>The model is for the BIM uses the owner approved. Whole means every element, view and sheet needed to keep working. Before delivery, firms remove only the parameters no approved use needs, never geometry, views or required data.</li>
+    <li data-i18n>Firms keep their copyright and can be protected against copying of their design on other projects. That protection never covers the owner, or the firms the owner hires to operate, renovate, extend or demolish the same building.</li>
+    <li data-i18n>An IFC export alone is not enough. With today's authoring tools, it works as a copy for reading and checking, not a file the next team can keep working in. Ask for it on top of the native model when a use needs it.</li>
+    <li data-i18n>An open, standard object library shrinks the worry about firms' own content: if everyone builds with the same public families, there is nothing private in them to lose.</li>
+    <li data-i18n>Sensitive and secret buildings are the exception, and only for who may see the model, not for whether the owner gets it.</li>
+  </ul>
+  <p class="note" data-i18n>This page states OpenBEP's position and points to public law and contract sources. It is not legal advice. Have a lawyer review any clause before you use it.</p>
+
+  <h2 class="hi hi-owner" data-i18n>Any owner who pays should get the model</h2>
+  <p data-i18n>When a hospital, a school board, a developer or a family business commissions a building, it pays for the design work, and the model is where that work now lives. The drawings are printed from it, the quantities are counted from it, and the next renovation starts from it. An owner that receives only PDFs or an export has paid for the work but cannot use it fully.</p>
+  <p data-i18n>When the design firm keeps the only working copy, the owner is tied to that firm for every later change, or pays someone else to model the building again. That is not anyone's bad intent. It is how contracts were written when the deliverable was a set of paper drawings, and the contracts have not caught up with the model. Owners notice it late. Andy Hamer wrote in 2015 that his team had met owners who wanted to use <q>“their” BIM data post design and construction</q> <q>only to find they didn't actually own “their” data</q>.<sup><a href="#s5">5</a></sup></p>
+  <p data-i18n>Our position is simple: you do the modelling, you hand over the whole native model. When the model stays behind, renovations often start from scratch or from a stale export. That costs the whole industry.</p>
+
+  <h2 class="hi hi-building" data-i18n>Public money makes the case stronger</h2>
+  <ul>
+    <li data-i18n><strong>The public paid for it.</strong> A model of a school, a courthouse or a water plant was paid for with taxes. It should stay with the public body for the whole life of the building, like the building itself.</li>
+    <li data-i18n><strong>Fair competition later.</strong> When a public body tenders a renovation, every bidder should start from the same model. If only the original firm can work in it, the next tender is not really open.</li>
+    <li data-i18n><strong>The public record.</strong> Public bodies already keep plans of their buildings for decades. The native model is the plan now. It belongs in the same archive, with an open-format copy beside it so it can still be read when the software has moved on.</li>
+    <li data-i18n><strong>The shared model of a city.</strong> OpenBEP's long-term goal is that the safe part of every publicly funded model joins one shared model. That starts with the owner holding the original. <a href="../one-model/">See one shared model of the world.</a></li>
+    <li data-i18n><strong>Public does not mean published.</strong> The public body holds the model. Who else may see it is a separate decision, and most of it stays with the owner.</li>
+  </ul>
+  <p data-i18n>Quebec's public owners are heading this way. Their 2026 template for BIM requirements describes the public owner as, in the end, the owner of all final BIM deliverables. It leaves the choice between assigning the copyright and licensing it to each contract, and lists native formats among the formats an owner may require.<sup><a href="#s3">3</a></sup></p>
+
+  <h2 class="hi hi-book" data-i18n>What the law and the model contracts say today</h2>
+  <ul>
+    <li data-i18n><strong>By default, the author owns the copyright.</strong> Canada's Copyright Act makes the author the first owner of the copyright (section 13(1)). When an employee makes the work for an employer, the employer owns it, unless they agreed otherwise (section 13(3)). So without a contract term, each design firm normally owns the copyright in the parts it authored. Work prepared under the direction or control of the Crown or a government department is a special case: the copyright can belong to the Crown unless agreed otherwise (section 12). How far that reaches is a question for a lawyer.<sup><a href="#s1">1</a></sup></li>
+    <li data-i18n><strong>A contract can change that, in writing.</strong> Copyright can be assigned, or an exclusive licence granted, only in writing signed by the owner or the owner's agent (sections 13(4) and 13(7)). Other licences can exist without writing, but then nobody knows their limits, so write it down. Moral rights (the author's right to be named and to object to changes that harm the work's integrity) cannot be assigned but can be waived (section 14.1(2)), and a waiver given to the owner can be relied on by the people the owner hires (section 14.1(4)).<sup><a href="#s1">1</a></sup> Owning the file and owning the copyright are two different things: the contract has to deal with both.</li>
+    <li data-i18n><strong>Quebec's public owners have agreed on wording for renovation rights.</strong> Their working group's harmonised BIM clauses (GTDOP, version 1.01, approved June 2026) are model wording that each public body adapts and approves. When copyright is not assigned, they give the public owner a non-exclusive, perpetual licence to use and modify the models. In our translation, it covers the right to <q>build, maintain, transform, demolish or rebuild</q> any building made from them, <q>for any purpose related to the project or to the operation of the works</q>. The same clauses ask each firm to waive its moral rights so the owner can use the work fully.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>The same clauses already limit other firms.</strong> Other firms on the project get a narrower licence: design, coordination and construction of that project only, within the authorised BIM uses. Any other use is at their own risk.<sup><a href="#s2">2</a></sup> That is the start of the protection firms want: a narrow licence for everyone except the owner. The Quebec text stops short of an express ban on reuse elsewhere. Our clause 5 below adds one.</li>
+    <li data-i18n><strong>One widely used model protocol still limits changes and extensions.</strong> When the firm's appointment says nothing else about intellectual property, the UK BIM Framework's Information Protocol (edition 6, 2023) leaves copyright with the firm and gives the client a licence for purposes that include refurbishment and extension. But unless the firm's appointment has been terminated, that licence does not include changing the material without the firm's consent (not to be unreasonably withheld), and it never includes reproducing the firm's designs for any extension of the works.<sup><a href="#s4">4</a></sup> Under these default terms, an owner who wants to extend the building with another firm has to negotiate. That is the structural lag this page is about.</li>
+  </ul>
+  <p data-i18n>None of this needs a new law. It needs owners to write the terms into every tender, and to stop accepting a licence that leaves out changing the model or extending the building.</p>
+
+  <h2 class="hi hi-export" data-i18n>“We'll only send the IFC”</h2>
+  <p data-i18n>Some firms offer an IFC file, or another open format, instead of the native model, because they fear their work will be taken. The fear is understandable. The answer does not solve it.</p>
+  <ul>
+    <li data-i18n><strong>An export is a copy, not the working file.</strong> In the tools most firms use, opening an IFC file creates a new model, and most of the families, views and sheets the design team built do not come back in editable form. The next team ends up rebuilding. <a href="../formats/">See why a file format won't fix vague BIM.</a></li>
+    <li data-i18n><strong>An export does not protect the design.</strong> The geometry and the data are in the IFC file, and the drawings show the design anyway. What an export hides is the firm's working content: families, view set-ups, schedules. That is a real concern, and the sections below answer it. But that same content is what the next team needs to keep working on the building.</li>
+    <li data-i18n><strong>The contract is the protection.</strong> What stops copying is a clause that limits who may use the design and for what, not a file format. Write that clause, and send the native model.</li>
+    <li data-i18n><strong>Open formats still have their place.</strong> Ask for IFC or another export on top of the native model when a named use needs it, such as an automatic data check against an IDS file (a machine-readable list of required data), a permit review or a party without the authoring software.</li>
+  </ul>
+  <p data-i18n>The same holds for other ways of sharing less. Some tools share a lighter coordination file (NWC) while, as one 2022 Revit add-in announcement puts it, <q>retaining intellectual property within RVT files</q>.<sup><a href="#s6">6</a></sup> That is useful between firms during design. It is not a handover to the owner.</p>
+
+  <h2 class="hi hi-lock" data-i18n>What the firm still keeps</h2>
+  <ul>
+    <li data-i18n><strong>Its copyright, if the owner chooses a licence.</strong> The owner does not need the copyright to renovate. A licence that covers use, change and reuse for the life of the building is enough, as Quebec's clauses show.</li>
+    <li data-i18n><strong>Protection against copying.</strong> Nobody may reuse the design for another building, sell it or publish it, except as the contract allows. The owner itself can be bound by that too.</li>
+    <li data-i18n><strong>Its know-how.</strong> A firm can keep reusing its own details, families and methods on other projects. Quebec's template points to a priority action of the public owners' group: when rights are assigned, give the author a non-exclusive licence that does not limit its reuse of its own model elements.<sup><a href="#s3">3</a></sup> Templates, scripts and detail libraries that are not in the delivered model stay with the firm.</li>
+    <li data-i18n><strong>No blame for other people's changes, if the contract says so.</strong> Our clause 6 below makes the team that changes a model answer for its changes, and limits the original firm to what it delivered, up to the level of development (how complete and reliable each element is) the plan states. Quebec's clauses already say no party guarantees the data it shares unless the contract says so.<sup><a href="#s2">2</a></sup></li>
+  </ul>
+  <p data-i18n>What the contract should not leave in place is a need for the first firm's consent before the owner can change its own building. Renovation by the owner's next team is not copying. It is the reason the model was paid for.</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 230" role="presentation">
+    <rect class="solid" x="60" y="22" width="300" height="186" rx="10"/>
+    <path class="thin" d="M60 52 H360"/>
+    <!-- a door family -->
+    <rect class="soft" x="84" y="30" width="14" height="18" rx="1"/><circle class="dot" cx="95" cy="40" r="1.5"/>
+    <text class="rowt" x="110" y="43">OB_Door_Single</text>
+    <!-- rows the approved uses need -->
+    <g><text class="rowt" x="84" y="78">OB_FireRating</text><text class="rowt mut" x="300" y="78">90 min</text><g class="chk" style="--i:0"><circle class="okc" cx="380" cy="74" r="9"/><path class="ok" d="M375 74 l4 4 l7 -8"/></g></g>
+    <g><text class="rowt" x="84" y="104">OB_AssetTag</text><text class="rowt mut" x="300" y="104">D-2041</text><g class="chk" style="--i:1"><circle class="okc" cx="380" cy="100" r="9"/><path class="ok" d="M375 100 l4 4 l7 -8"/></g></g>
+    <g><text class="rowt" x="84" y="130">OB_Width</text><text class="rowt mut" x="300" y="130">915</text><g class="chk" style="--i:2"><circle class="okc" cx="380" cy="126" r="9"/><path class="ok" d="M375 126 l4 4 l7 -8"/></g></g>
+    <!-- rows no approved use needs: struck out, then removed -->
+    <g class="cut" style="--i:0"><text class="rowt mut" x="84" y="156">Office_Promo_Code</text><text class="rowt mut" x="300" y="156">X-17</text><line class="strike" style="--i:0" x1="80" y1="152" x2="340" y2="152"/></g>
+    <g class="cut" style="--i:1"><text class="rowt mut" x="84" y="182">Office_Internal_Note</text><text class="rowt mut" x="300" y="182">QA-3</text><line class="strike" style="--i:1" x1="80" y1="178" x2="340" y2="178"/></g>
+    <!-- the cleaned family goes into the delivered model -->
+    <path class="link" d="M410 115 H470"/>
+    <g><rect class="solid" x="480" y="60" width="140" height="110" rx="8"/><path class="thin" d="M496 86h108M496 110h108M496 134h70"/><g class="tok"><rect x="526" y="146" width="48" height="20" rx="10"/><text x="550" y="160">.rvt</text></g></g>
+  </svg>
+  </figure>
+
+  <h2 class="hi hi-params" data-i18n>Only what the approved uses need</h2>
+  <p data-i18n>The owner gets the whole model, but the model is for the BIM uses the owner approved in the plan, such as coordination, quantities or maintenance. Every parameter in it should serve one of those uses.</p>
+  <ul>
+    <li data-i18n><strong>Clean before you deliver.</strong> Parameters that no approved use needs come out: a manufacturer's marketing fields, a firm's internal tracking codes, a cushion size on a sofa. They are noise for the owner, and some hold internal content a firm has no reason to share.</li>
+    <li data-i18n><strong>It can be mostly automated.</strong> Removing unused parameters is repetitive work that scripts and AI tools can do, with a check that schedules, tags and formulas still work afterwards. OpenBEP is building a clean-up tool for its Revit add-in for this.</li>
+    <li data-i18n><strong>The approved values are the ones that count.</strong> What is left is checked against the plan, and the designer answers for it up to the level of development stated. <a href="../one-model/">See which data counts as official.</a></li>
+  </ul>
+  <p data-i18n>So a firm that sends the whole model does not send its whole office. It sends the building, with the data the owner asked for.</p>
+
+  <h2 class="hi hi-layers" data-i18n>A shared library removes most of the worry</h2>
+  <p data-i18n>Much of what firms call their intellectual property sits in their families (the reusable Revit components a model is built from): doors, windows, equipment and wall types they built over years. If the city, the province or the whole industry publishes an open library of well-made, standard families that carry only the parameters approved uses need, that part of the worry shrinks. A firm that builds with the public families has nothing private in them to protect, and a renovation team picks them up without surprises.</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 200" role="presentation">
+    <rect class="shelf" x="250" y="20" width="180" height="64" rx="8"/>
+    <g class="fam" style="--i:0"><rect class="solid" x="266" y="32" width="22" height="40" rx="2"/><circle class="dot" cx="283" cy="53" r="1.6"/></g>
+    <g class="fam" style="--i:1"><rect class="solid" x="300" y="36" width="34" height="30"/><path class="thin" d="M317 36v30M300 51h34"/></g>
+    <g class="fam" style="--i:2"><rect class="solid" x="346" y="44" width="30" height="22" rx="3"/><path class="thin" d="M350 66v8M372 66v8"/></g>
+    <g class="fam" style="--i:3"><rect class="solid" x="388" y="32" width="28" height="40" rx="2"/><path class="thin" d="M392 42h20M392 52h20M392 62h20"/></g>
+    <path class="link lk" style="--i:0" d="M290 84 L120 130"/>
+    <path class="link lk" style="--i:1" d="M340 84 V130"/>
+    <path class="link lk" style="--i:2" d="M390 84 L560 130"/>
+    <g><rect class="solid" x="80" y="130" width="80" height="48"/><path class="thin" d="M92 144h12M116 144h12M140 144h10M92 160h12M116 160h12"/></g>
+    <g><rect class="solid" x="300" y="118" width="80" height="60"/><path class="thin" d="M312 132h12M336 132h12M360 132h10M312 148h12M336 148h12M312 164h12"/></g>
+    <g><rect class="solid" x="520" y="138" width="80" height="40"/><path class="thin" d="M532 150h12M556 150h12M580 150h10"/></g>
+    <line class="ground" x1="40" y1="178" x2="640" y2="178"/>
+  </svg>
+  </figure>
+
+  <p data-i18n>OpenBEP has started one: a first <a href="https://github.com/SamuelAB/openbep/tree/main/library">family library</a> of generic Revit families that already carry the OpenBEP shared parameters, with the same names on every project. It is a first step, not a finished library.</p>
+
+  <h2 class="hi hi-lock" data-i18n>Sensitive and secret buildings</h2>
+  <p data-i18n>Prisons, defence sites, some utility and transit facilities and some courthouses need tighter rules. There, the security plan limits who may see and hold the model, and nothing goes into any shared or public layer. That narrows who else sees the model. It is not a reason for the firm to keep it: the owner of a sensitive building needs its full model even more, kept under its own control. The BEP Builder's AI and security step sets this per project.</p>
+
+  <h2 class="hi hi-plan" data-i18n>What to write in the contract</h2>
+  <p data-i18n>Our wording, to adapt with your lawyer. The BEP Builder's Contract and money step already holds most of these as clauses you can tick.</p>
+  <ol class="steps">
+    <li data-i18n><strong>Deliverable.</strong> Each firm delivers its complete native models, in the agreed software and version, at every milestone in the plan and at handover, together with any export a named BIM use needs and an open-format copy for the archive. This includes subconsultants' models, and the contractor's models where the plan lists them. Each firm writes the same terms into its subcontracts.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>Clean data.</strong> Before each delivery, each firm removes parameters that no approved BIM use needs. Parameters the plan requires stay, with their values.</li>
+    <li data-i18n><strong>Rights.</strong> Either the copyright is assigned to the owner, or each firm grants the owner a perpetual, irrevocable licence to use, change, reuse and have others work on the models for the operation, maintenance, renovation, extension and demolition of the building. The licence survives the end of the contract. Each firm guarantees it holds the rights to what it delivers, including manufacturer or other third-party content in the model.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>Moral rights.</strong> Each firm waives its moral rights in the models and gets the same waiver from its staff and subconsultants.</li>
+    <li data-i18n><strong>Protection for the firm.</strong> Nobody may use the design for another building, or publish or sell it, without the firm's consent. Other firms on the project use the models only for the approved BIM uses on this project.</li>
+    <li data-i18n><strong>Responsibility.</strong> Each firm answers for the models it delivered, up to the stated level of development, for the BIM uses in the plan. It does not guarantee them for later uses. Whoever reuses a model checks it first, and whoever changes it answers for the changes.</li>
+    <li data-i18n><strong>Know-how.</strong> Each firm may keep reusing its own standard details, families and methods on other projects, unless the design is unique to this building.</li>
+    <li data-i18n><strong>Security.</strong> For sensitive projects, the security plan sets who may hold and see each model. It never removes the delivery to the owner.</li>
+  </ol>
+  <p data-i18n><a href="../app/bep-builder.html?lang=en">Open the BEP Builder</a> and go to Contract and money to set these for a project.</p>
+
+  <h2 class="hi hi-quote" data-i18n>What practitioners say</h2>
+  <p data-i18n>From public LinkedIn articles and comments, word for word, including people who disagree. These posts are old: we found few recent public ones we could read in full.</p>
+  <ul class="evidence">
+    <li data-i18n>Andy Hamer, 2015: <q>The point is to recognized models and data have a life after the project has been completed and future access needs to be addressed not assumed!</q><sup><a href="#s5">5</a></sup></li>
+    <li data-i18n>Robert Klaschka, replying under the same article, on UK practice: <q>Release of the model and ownership by the client is a contractual requirement.</q><sup><a href="#s5">5</a></sup> He points to the CIC BIM Protocol. Its successor, the Information Protocol, grants the client a licence rather than ownership, with the limits described above.<sup><a href="#s4">4</a></sup></li>
+    <li data-i18n>Adam Nicholes, 2015, on owners who have started <q>providing the finished model to future architects and engineers as the 'As-Built' documents for new renovations and/or additions</q>.<sup><a href="#s7">7</a></sup></li>
+  </ul>
+  <p class="claim" data-i18n>The other side</p>
+  <ul class="evidence">
+    <li data-i18n>Brian Myers, replying to Nicholes: <q>I don't believe the Architect OR the contractor should be expected to hand over their model... both should charge for the precise deliverable the client demands above and beyond what is required within their traditional scope of work.</q><sup><a href="#s7">7</a></sup></li>
+  </ul>
+  <p data-i18n>We agree with half of that: the work should be paid. That is why the model belongs in the scope and the price from the tender, not in a negotiation after handover. Once it is in the tender, every bidder prices it, and the owner has paid for it.</p>
+
+  <h2 class="hi hi-info" data-i18n>What we are not saying</h2>
+  <ul>
+    <li data-i18n>We are not saying firms lose their copyright. A licence that covers the life of the building is enough; assignment is the owner's choice.</li>
+    <li data-i18n>We are not saying anyone may copy a firm's design. Reuse on other buildings stays protected.</li>
+    <li data-i18n>We are not saying firms that hold back models act in bad faith. The contracts were written for paper drawings, and many still are.</li>
+    <li data-i18n>We are not saying IFC is useless. It is a good export for named uses. It is not the handover.</li>
+    <li data-i18n>We are not saying every model goes public. The owner gets the model; only a safe public layer would ever be shared, and sensitive buildings share nothing.</li>
+  </ul>
+
+  <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
+  <p class="note" data-i18n>Every link below was opened and checked on December 8, 2026. Page numbers are PDF pages. Quotes from French sources are our translation; the other quotes are word for word.</p>
+  <ol class="sources">
+    <li id="s1"><span data-i18n>Government of Canada,</span> <a href="https://laws-lois.justice.gc.ca/eng/acts/c-42/page-3.html"><cite>Copyright Act</cite></a>, R.S.C. 1985, c. C-42, <span data-i18n>sections 12, 13(1), 13(3), 13(4), 13(7), 14.1(2) and 14.1(4)</span>.</li>
+    <li id="s2"><span data-i18n>Quebec public owners' working group (GTDOP), CO-BÂTIR,</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/3.3.3_recommandationsclausesbim_gtdop_v1.01.pdf"><cite lang="fr">Ensemble de libellés contractuels harmonisés pour le BIM</cite></a>, <span data-i18n>version 1.01, approved June 19, 2026, PDF pages 4, 8 and 9</span>.</li>
+    <li id="s3"><span data-i18n>Quebec government BIM roadmap, CO-BÂTIR,</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf"><cite lang="fr">Gabarit de cahier d’exigences BIM</cite></a>, <span data-i18n>version of April 10, 2026, PDF pages 10, 11 and 16</span>.</li>
+    <li id="s4">UK BIM Framework, <a href="https://imiframework.org/wp-content/uploads/2023/07/Protocols-Pt2-_Ed6.docx"><cite>Information Protocol to support BS EN ISO 19650-2</cite></a>, <span data-i18n>edition 6, 2023, clauses 8.2 to 8.5 and the definition of Permitted Purpose</span>.</li>
+    <li id="s5">A. Hamer, <a href="https://www.linkedin.com/pulse/who-owns-your-bim-models-data-andy-hamer"><cite>Who owns your BIM Models and Data?</cite></a>, LinkedIn, <span data-i18n>May 5, 2015, with the comment by R. Klaschka (on the CIC BIM Protocol)</span>.</li>
+    <li id="s6">M. Ramolla, <a href="https://www.linkedin.com/posts/marco-ramolla-2b56391a_revit-nwc-modelcoordination-activity-6982743888557940737-utYt"><span data-i18n>LinkedIn post announcing the Publish NWC add-in for Revit</span></a>, <span data-i18n>October 2022</span>.</li>
+    <li id="s7">A. Nicholes, <a href="https://www.linkedin.com/pulse/bim-deliverables-whos-responsibility-adam-nicholes-associate-aia"><cite>BIM Deliverable's: Who's responsibility is it?</cite></a>, LinkedIn, <span data-i18n>May 1, 2015, with the comment by B. Myers</span>.</li>
+  </ol>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n>OpenBEP is an independent open project. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under Apache 2.0. Source on <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
