@@ -120,6 +120,23 @@ for (const lang of ['en']) {
   await page.locator('#steps [data-step="13"]').click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
 }
+// LOD pack of one team: the list in the LOD matrix step, the pack of the designer and of the contractor, the test of a simulated
+// export in the pack and in Element requirements (one team, then every team), and the empty result.
+{
+  await page.evaluate(() => { localStorage.clear(); }); await page.reload();
+  if (await page.locator('#ctrySel').count()) await page.selectOption('#ctrySel', 'ca');
+  await page.selectOption('#langSel', 'en');
+  await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
+  const grab = async () => { for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]); };
+  await page.locator('#steps [data-step="5"]').click(); await page.waitForTimeout(150); await openAll(); await grab();
+  for (const v of ['0', '1', 'c']) { if (!(await page.locator(`[data-pack="${v}"]`).count())) continue;
+    await page.locator(`[data-pack="${v}"]`).first().click(); await page.waitForTimeout(300); await openAll(); await grab();
+    for (const m of ['final90', 'prelim100', 'handover']) { await page.selectOption('#mck-ms', m); await page.locator('#mckSample').click(); await page.waitForTimeout(400); await openAll(); await grab(); }
+    await page.locator('#pkBack').click(); await page.waitForTimeout(200); }
+  await page.locator('#steps [data-step="6"]').click(); await page.waitForTimeout(150); await openAll();
+  await page.locator('#mckSample').click(); await page.waitForTimeout(500); await openAll(); await grab();
+  await page.selectOption('#mck-firm', { index: 1 }); await page.locator('#mckSample').click(); await page.waitForTimeout(500); await openAll(); await grab();
+}
 // Other site pages use translations/i18n.js; record what they show too.
 const record = async (p2, rel) => {
   for (const k of await p2.evaluate(() => window.openbepStrings ? window.openbepStrings() : [])) {
