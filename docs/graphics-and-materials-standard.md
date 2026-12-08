@@ -196,6 +196,142 @@ Two kinds of generic:
 - **`OB_<Class>_Generic`** (`OB_Concrete_Generic`, `OB_Masonry_Generic`): the class is known, the exact material isn't yet. Allowed at LOD 100 and 200, and counted, since early estimates need it.
 - **`OB_Generic_<Kind>`** (`OB_Generic_Metal`, `OB_Generic_Plastic`): materials nobody counts. Furniture, equipment, appliances and fixtures use these, so the thirty plastics of a loaded toaster become one `OB_Generic_Plastic`. Quantity take-offs skip every material starting with `OB_Generic_`. A project whose uses need those materials (visualisation, a furniture inventory) lists the exceptions in the plan.
 
+### Official list
+
+The materials of the OpenBEP template: a project uses these names, and adds its own only as `OB_X_` names agreed with the owner's BIM lead. *Used in* says where each one usually goes, to help find it; it does not stop a material being used elsewhere. The list grows by pull request: a new material must follow the pattern, fit one of the 12 classes and not duplicate a listed one.
+
+| Name | Class | Used in | Counted | Matériau (FR) |
+| --- | --- | --- | --- | --- |
+| `OB_Concrete_Generic` | Concrete | Structure | Yes | Béton (à préciser) |
+| `OB_Concrete_CastInPlace_25MPa` | Concrete | Structure | Yes | Béton coulé en place 25 MPa |
+| `OB_Concrete_CastInPlace_30MPa` | Concrete | Structure | Yes | Béton coulé en place 30 MPa |
+| `OB_Concrete_CastInPlace_35MPa` | Concrete | Structure | Yes | Béton coulé en place 35 MPa |
+| `OB_Concrete_CastInPlace_45MPa` | Concrete | Structure | Yes | Béton coulé en place 45 MPa |
+| `OB_Concrete_CastInPlace_32MPa-AirEntrained` | Concrete | Site | Yes | Béton coulé en place 32 MPa à air entraîné |
+| `OB_Concrete_Precast_50MPa` | Concrete | Structure | Yes | Béton préfabriqué 50 MPa |
+| `OB_Concrete_Precast_Architectural` | Concrete | Envelope | Yes | Béton préfabriqué architectural |
+| `OB_Concrete_Topping_25MPa` | Concrete | Structure | Yes | Chape de béton 25 MPa |
+| `OB_Concrete_LeanMix` | Concrete | Structure | Yes | Béton maigre |
+| `OB_Concrete_Grout_Structural` | Concrete | Structure | Yes | Coulis structural |
+| `OB_Masonry_Generic` | Masonry | Envelope | Yes | Maçonnerie (à préciser) |
+| `OB_Masonry_ConcreteBlock_Normal` | Masonry | Structure | Yes | Bloc de béton |
+| `OB_Masonry_ConcreteBlock_Lightweight` | Masonry | Interior | Yes | Bloc de béton léger |
+| `OB_Masonry_ConcreteBlock_Architectural` | Masonry | Envelope | Yes | Bloc de béton architectural |
+| `OB_Masonry_Brick_Red-Matte` | Masonry | Envelope | Yes | Brique rouge mate |
+| `OB_Masonry_Brick_Grey-Smooth` | Masonry | Envelope | Yes | Brique grise lisse |
+| `OB_Masonry_Brick_Red-Paver` | Masonry | Site | Yes | Pavé de brique rouge |
+| `OB_Masonry_Stone_Limestone` | Masonry | Envelope | Yes | Pierre calcaire |
+| `OB_Masonry_Stone_Granite` | Masonry | Envelope | Yes | Granit |
+| `OB_Masonry_Stone_Granite-Paver` | Masonry | Site | Yes | Pavé de granit |
+| `OB_Masonry_Mortar_TypeS` | Masonry | Envelope | Yes | Mortier type S |
+| `OB_Metal_Generic` | Metal | Structure | Yes | Métal (à préciser) |
+| `OB_Metal_Steel_350W` | Metal | Structure | Yes | Acier 350W |
+| `OB_Metal_Steel_300W` | Metal | Structure | Yes | Acier 300W |
+| `OB_Metal_Steel_HSS-350W` | Metal | Structure | Yes | Profilé tubulaire (HSS) 350W |
+| `OB_Metal_Steel_Galvanized` | Metal | Structure | Yes | Acier galvanisé |
+| `OB_Metal_Steel_Deck` | Metal | Structure | Yes | Tablier métallique |
+| `OB_Metal_Steel_Rebar-400W` | Metal | Structure | Yes | Armature 400W |
+| `OB_Metal_Steel_Stud-Light` | Metal | Interior | Yes | Montant d'acier léger |
+| `OB_Metal_Steel_Painted` | Metal | Finishes | Yes | Acier peint |
+| `OB_Metal_Stainless_316` | Metal | Finishes | Yes | Acier inoxydable 316 |
+| `OB_Metal_Aluminium_Anodized` | Metal | Envelope | Yes | Aluminium anodisé |
+| `OB_Metal_Aluminium_Painted` | Metal | Envelope | Yes | Aluminium peint |
+| `OB_Metal_Aluminium_Mullion` | Metal | Envelope | Yes | Meneau d'aluminium |
+| `OB_Metal_Copper_Sheet` | Metal | Roofing | Yes | Tôle de cuivre |
+| `OB_Metal_Zinc_Sheet` | Metal | Envelope | Yes | Tôle de zinc |
+| `OB_Metal_Panel_Insulated` | Metal | Envelope | Yes | Panneau métallique isolé |
+| `OB_Metal_Cladding_Corrugated` | Metal | Envelope | Yes | Revêtement métallique ondulé |
+| `OB_Wood_Generic` | Wood | Structure | Yes | Bois (à préciser) |
+| `OB_Wood_Lumber_SPF` | Wood | Structure | Yes | Bois d'œuvre É-P-S |
+| `OB_Wood_Lumber_Treated` | Wood | Site | Yes | Bois traité |
+| `OB_Wood_Glulam` | Wood | Structure | Yes | Bois lamellé-collé |
+| `OB_Wood_CLT` | Wood | Structure | Yes | Bois lamellé-croisé |
+| `OB_Wood_LVL` | Wood | Structure | Yes | Bois de placage stratifié (LVL) |
+| `OB_Wood_Plywood_Sheathing` | Wood | Envelope | Yes | Contreplaqué de revêtement |
+| `OB_Wood_OSB_Sheathing` | Wood | Envelope | Yes | Panneau OSB de revêtement |
+| `OB_Wood_Oak_Flooring` | Wood | Finishes | Yes | Plancher de chêne |
+| `OB_Wood_Maple_Flooring` | Wood | Finishes | Yes | Plancher d'érable |
+| `OB_Wood_Oak_CeilingSlat` | Wood | Finishes | Yes | Lattes de plafond en chêne |
+| `OB_Wood_Cedar_Siding` | Wood | Envelope | Yes | Revêtement de cèdre |
+| `OB_Wood_Veneer_Birch` | Wood | Finishes | Yes | Placage de bouleau |
+| `OB_Wood_MDF` | Wood | Interior | Yes | Panneau de fibres (MDF) |
+| `OB_Gypsum_Generic` | Gypsum | Interior | Yes | Gypse (à préciser) |
+| `OB_Gypsum_Board_Regular` | Gypsum | Interior | Yes | Gypse ordinaire |
+| `OB_Gypsum_Board_TypeX` | Gypsum | Interior | Yes | Gypse type X |
+| `OB_Gypsum_Board_MoistureResistant` | Gypsum | Interior | Yes | Gypse résistant à l'humidité |
+| `OB_Gypsum_Board_Abuse` | Gypsum | Interior | Yes | Gypse résistant aux impacts |
+| `OB_Gypsum_Sheathing_Exterior` | Gypsum | Envelope | Yes | Gypse de revêtement extérieur |
+| `OB_Gypsum_Plaster` | Gypsum | Finishes | Yes | Plâtre |
+| `OB_Insulation_Generic` | Insulation | Envelope | Yes | Isolant (à préciser) |
+| `OB_Insulation_MineralWool_Batt` | Insulation | Envelope | Yes | Laine minérale en matelas |
+| `OB_Insulation_MineralWool_Board` | Insulation | Envelope | Yes | Laine minérale en panneau |
+| `OB_Insulation_FibreGlass_Batt` | Insulation | Envelope | Yes | Fibre de verre en matelas |
+| `OB_Insulation_XPS_Board` | Insulation | Envelope | Yes | Polystyrène extrudé |
+| `OB_Insulation_EPS_Board` | Insulation | Envelope | Yes | Polystyrène expansé |
+| `OB_Insulation_Polyiso_Board` | Insulation | Roofing | Yes | Polyisocyanurate |
+| `OB_Insulation_SprayFoam_Closed` | Insulation | Envelope | Yes | Uréthane giclé à cellules fermées |
+| `OB_Insulation_Cellulose_Blown` | Insulation | Envelope | Yes | Cellulose soufflée |
+| `OB_Insulation_Acoustic_Batt` | Insulation | Interior | Yes | Isolant acoustique en matelas |
+| `OB_Membrane_Generic` | Membrane | Envelope | Yes | Membrane (à préciser) |
+| `OB_Membrane_AirVapour_SelfAdhered` | Membrane | Envelope | Yes | Pare-air/vapeur autocollant |
+| `OB_Membrane_Vapour_Polyethylene` | Membrane | Envelope | Yes | Pare-vapeur de polyéthylène |
+| `OB_Membrane_WeatherBarrier` | Membrane | Envelope | Yes | Pare-intempéries |
+| `OB_Membrane_Roofing_SBS` | Membrane | Roofing | Yes | Membrane de toiture SBS |
+| `OB_Membrane_Roofing_TPO` | Membrane | Roofing | Yes | Membrane de toiture TPO |
+| `OB_Membrane_Roofing_EPDM` | Membrane | Roofing | Yes | Membrane de toiture EPDM |
+| `OB_Membrane_Waterproofing_Foundation` | Membrane | Structure | Yes | Imperméabilisation de fondation |
+| `OB_Membrane_Drainage_Board` | Membrane | Structure | Yes | Panneau de drainage |
+| `OB_Glass_Generic` | Glass | Envelope | Yes | Verre (à préciser) |
+| `OB_Glass_Float_Clear` | Glass | Envelope | Yes | Verre flotté clair |
+| `OB_Glass_Tempered_Clear` | Glass | Envelope | Yes | Verre trempé clair |
+| `OB_Glass_Laminated_Clear` | Glass | Envelope | Yes | Verre feuilleté clair |
+| `OB_Glass_IGU_Double-LowE` | Glass | Envelope | Yes | Vitrage double faible émissivité |
+| `OB_Glass_IGU_Triple-LowE` | Glass | Envelope | Yes | Vitrage triple faible émissivité |
+| `OB_Glass_Spandrel_Opaque` | Glass | Envelope | Yes | Verre allège opaque |
+| `OB_Glass_Frosted` | Glass | Interior | Yes | Verre dépoli |
+| `OB_Glass_FireRated` | Glass | Interior | Yes | Verre résistant au feu |
+| `OB_Finish_Generic` | Finish | Finishes | Yes | Fini (à préciser) |
+| `OB_Finish_Paint_Latex-Eggshell` | Finish | Finishes | Yes | Peinture latex coquille d'œuf |
+| `OB_Finish_Paint_Latex-SemiGloss` | Finish | Finishes | Yes | Peinture latex semi-lustrée |
+| `OB_Finish_Paint_Epoxy` | Finish | Finishes | Yes | Peinture époxy |
+| `OB_Finish_Tile_Ceramic` | Finish | Finishes | Yes | Carreau de céramique |
+| `OB_Finish_Tile_Porcelain` | Finish | Finishes | Yes | Carreau de porcelaine |
+| `OB_Finish_Tile_Quarry` | Finish | Finishes | Yes | Carreau de terre cuite |
+| `OB_Finish_Terrazzo` | Finish | Finishes | Yes | Terrazzo |
+| `OB_Finish_Resilient_LVT` | Finish | Finishes | Yes | Carreau de vinyle de luxe |
+| `OB_Finish_Resilient_Sheet` | Finish | Finishes | Yes | Revêtement de sol souple en feuille |
+| `OB_Finish_Resilient_Rubber` | Finish | Finishes | Yes | Revêtement de caoutchouc |
+| `OB_Finish_Carpet_Tile` | Finish | Finishes | Yes | Tapis en carreaux |
+| `OB_Finish_Concrete_Sealed` | Finish | Finishes | Yes | Béton scellé |
+| `OB_Finish_AcousticTile_Mineral` | Finish | Finishes | Yes | Carreau acoustique minéral |
+| `OB_Finish_AcousticPanel_Fabric` | Finish | Finishes | Yes | Panneau acoustique en tissu |
+| `OB_Finish_Stucco_Acrylic` | Finish | Envelope | Yes | Crépi acrylique |
+| `OB_Finish_FibreCement_Panel` | Finish | Envelope | Yes | Panneau de fibrociment |
+| `OB_Plastic_Generic` | Plastic | Interior | Yes | Plastique (à préciser) |
+| `OB_Plastic_PVC` | Plastic | Services | Yes | PVC |
+| `OB_Plastic_HDPE` | Plastic | Services | Yes | Polyéthylène haute densité |
+| `OB_Plastic_Laminate_HPL` | Plastic | Finishes | Yes | Stratifié haute pression |
+| `OB_Plastic_SolidSurface` | Plastic | Finishes | Yes | Surface solide |
+| `OB_Plastic_Polycarbonate_Clear` | Plastic | Envelope | Yes | Polycarbonate clair |
+| `OB_Earth_Generic` | Earth | Site | Yes | Sol (à préciser) |
+| `OB_Earth_Soil_Native` | Earth | Site | Yes | Sol en place |
+| `OB_Earth_Soil_Topsoil` | Earth | Site | Yes | Terre végétale |
+| `OB_Earth_Gravel_Granular-A` | Earth | Site | Yes | Gravier granulaire A |
+| `OB_Earth_Gravel_Granular-B` | Earth | Site | Yes | Gravier granulaire B |
+| `OB_Earth_Gravel_Clear-Stone` | Earth | Site | Yes | Pierre nette |
+| `OB_Earth_Sand` | Earth | Site | Yes | Sable |
+| `OB_Earth_Asphalt_Paving` | Earth | Site | Yes | Enrobé bitumineux |
+| `OB_Earth_Rock` | Earth | Site | Yes | Roc |
+| `OB_Earth_Grass` | Earth | Site | Yes | Gazon |
+| `OB_Generic_Metal` | Generic | Furniture and equipment | No | Métal générique |
+| `OB_Generic_Plastic` | Generic | Furniture and equipment | No | Plastique générique |
+| `OB_Generic_Wood` | Generic | Furniture and equipment | No | Bois générique |
+| `OB_Generic_Glass` | Generic | Furniture and equipment | No | Verre générique |
+| `OB_Generic_Fabric` | Generic | Furniture and equipment | No | Tissu générique |
+| `OB_Generic_Rubber` | Generic | Furniture and equipment | No | Caoutchouc générique |
+| `OB_Generic_Ceramic` | Generic | Furniture and equipment | No | Céramique générique |
+| `OB_Generic_Light` | Generic | Furniture and equipment | No | Source lumineuse générique |
+
 ### Data each material must carry
 
 | Revit field | When | Rule | Champ (FR) |
