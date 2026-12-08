@@ -15,6 +15,70 @@
   .claim{font-weight:600;margin:28px 0 4px}
   ol.steps li{margin:8px 0}
   .disclose{border-left:3px solid var(--line);padding:6px 12px;background:var(--surface);border-radius:0 var(--r) var(--r) 0}
+  /* animated illustrations (this page only) */
+  .fmt-ill{margin:18px 0 26px;--fmt-age:#F1DEA6;--fmt-on:#fff}
+  .fmt-ill.small{max-width:420px;margin:18px auto 26px}
+  .fmt-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fmt-ill{--fmt-age:#4A3F1C;--fmt-on:#0B1020}}
+  :root[data-theme="dark"] .fmt-ill{--fmt-age:#4A3F1C;--fmt-on:#0B1020}
+  .fmt-ill .grid{stroke:var(--line);stroke-width:.6;fill:none}
+  .fmt-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .fmt-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .fmt-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+  .fmt-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8}
+  .fmt-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .fmt-ill .new{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .fmt-ill .paper{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+  .fmt-ill .age{fill:var(--fmt-age);opacity:.8}
+  .fmt-ill .print{opacity:.5}
+  .fmt-ill .print .ln,.fmt-ill .print .ground{stroke-width:1.1}
+  .fmt-ill .pill{fill:var(--accent)}
+  .fmt-ill .pill-o{fill:var(--surface);stroke:var(--muted);stroke-width:1}
+  .fmt-ill text{font:600 13px var(--f-body);letter-spacing:.02em}
+  .fmt-ill .on{fill:var(--fmt-on)}
+  .fmt-ill .off{fill:var(--muted)}
+  .fmt-ill .lead{stroke:var(--accent);stroke-width:1.2}
+  .fmt-ill .dot{fill:var(--accent)}
+  .fmt-ill .arrow{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+  .fmt-ill .arrow .dash{stroke-dasharray:5 5}
+  .fmt-ill .sym{font:700 34px var(--f-display);text-anchor:middle}
+  .fmt-ill .neq{fill:var(--bad)}
+  .fmt-ill .eq{fill:var(--muted)}
+  .fmt-ill .v1,.fmt-ill .v2{opacity:0}
+  .fmt-ill .sheet{transform-origin:100px 136px;transform:translate(350px,0) rotate(3deg)}
+  .fmt-ill .wing-o{stroke-dasharray:1;stroke-dashoffset:0}
+  .fmt-ill .fog{fill:var(--accent-soft);stroke:var(--accent);stroke-width:5;stroke-linejoin:round;opacity:.8}
+  .fmt-ill .vague{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:2 5;stroke-linecap:round;stroke-linejoin:round}
+  .fmt-ill .q{font:700 22px var(--f-display);text-anchor:middle;fill:var(--muted)}
+  .fmt-ill .copy{transform:translate(200px,0)}
+  @media (prefers-reduced-motion: no-preference){
+    .fmt-ill .sheet{animation:fmt-sheet 14s ease-in-out infinite}
+    .fmt-ill .age{animation:fmt-age 14s ease-in-out infinite}
+    .fmt-ill .print{animation:fmt-print 14s ease-in-out infinite}
+    .fmt-ill .arrow{animation:fmt-arrow 14s ease-in-out infinite}
+    .fmt-ill .wing-o{animation:fmt-wing-o 14s ease-in-out infinite}
+    .fmt-ill .wing-f{animation:fmt-wing-f 14s ease-in-out infinite}
+    .fmt-ill .new{animation:fmt-new 14s ease-in-out infinite}
+    .fmt-ill .v1{animation:fmt-v1 14s ease-in-out infinite}
+    .fmt-ill .v2{animation:fmt-v2 14s ease-in-out infinite}
+    .fmt-ill .v3{animation:fmt-v3 14s ease-in-out infinite}
+    .fmt-ill .neq{animation:fmt-neq 14s ease-in-out infinite}
+    .fmt-ill .copy{animation:fmt-copy 10s ease-in-out infinite}
+    .fmt-ill .eq{animation:fmt-eq 10s ease-in-out infinite}
+  }
+  @keyframes fmt-sheet{0%,4%{opacity:0;transform:translate(0,0) rotate(0deg)}14%,18%{opacity:1;transform:translate(0,0) rotate(0deg)}32%,90%{opacity:1;transform:translate(350px,0) rotate(3deg)}97%{opacity:0;transform:translate(350px,0) rotate(3deg)}100%{opacity:0;transform:translate(0,0) rotate(0deg)}}
+  @keyframes fmt-age{0%,50%{opacity:0}76%,100%{opacity:.8}}
+  @keyframes fmt-print{0%,50%{opacity:1}76%,100%{opacity:.5}}
+  @keyframes fmt-arrow{0%,20%{opacity:0}32%,66%{opacity:1}78%,90%{opacity:.45}97%,100%{opacity:0}}
+  @keyframes fmt-wing-o{0%,35%{opacity:0;stroke-dashoffset:1}36%{opacity:1;stroke-dashoffset:1}50%,90%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-wing-f{0%,42%{opacity:0}54%,90%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-new{0%,56%{opacity:0}68%,90%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-v1{0%,38%{opacity:1}46%,92%{opacity:0}100%{opacity:1}}
+  @keyframes fmt-v2{0%,38%{opacity:0}46%,56%{opacity:1}64%,100%{opacity:0}}
+  @keyframes fmt-v3{0%,56%{opacity:0}64%,92%{opacity:1}100%{opacity:0}}
+  @keyframes fmt-neq{0%,72%{opacity:0}84%,90%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-copy{0%,8%{opacity:0;transform:translate(0,0)}24%,30%{opacity:1;transform:translate(0,0)}52%,88%{opacity:1;transform:translate(200px,0)}96%{opacity:0;transform:translate(200px,0)}100%{opacity:0;transform:translate(0,0)}}
+  @keyframes fmt-eq{0%,54%{opacity:0}68%,88%{opacity:1}96%,100%{opacity:0}}
 </style>
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
 </head>
@@ -40,10 +104,55 @@
 <main class="wrap">
   <h1 data-i18n>ファイル形式では曖昧なBIMは直らない</h1>
   <p class="lede" data-i18n><strong>IFCやCOBieのファイルは、モデルを印刷したものです。計画ではなく、すぐに古くなります。</strong></p>
+  <figure class="fmt-ill" aria-hidden="true">
+    <svg viewBox="0 0 560 260" aria-hidden="true" focusable="false">
+      <defs><pattern id="fmt-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs>
+      <rect width="560" height="260" fill="url(#fmt-gp)"/>
+      <line class="ground" x1="14" y1="200" x2="250" y2="200"/>
+      <rect class="solid" x="50" y="110" width="100" height="90"/>
+      <line class="thin" x1="50" y1="155" x2="150" y2="155"/>
+      <g class="glass"><rect x="62" y="121" width="18" height="24"/><rect x="91" y="121" width="18" height="24"/><rect x="120" y="121" width="18" height="24"/><rect x="62" y="166" width="18" height="22"/><rect x="91" y="166" width="18" height="34"/><rect x="120" y="166" width="18" height="22"/></g>
+      <g class="wing-f"><rect x="150" y="155" width="74" height="45" fill="var(--surface)"/><g class="glass"><rect x="163" y="166" width="18" height="22"/><rect x="193" y="166" width="18" height="22"/></g></g>
+      <path class="ln wing-o" pathLength="1" d="M150 155H224V200"/>
+      <rect class="new" x="91" y="121" width="47" height="24"/>
+      <line class="lead" x1="62" y1="94" x2="62" y2="110"/><circle class="dot" cx="62" cy="110" r="2.4"/>
+      <rect class="pill" x="50" y="72" width="76" height="22" rx="5"/>
+      <text class="on" x="59" y="87.5">.rvt</text>
+      <text class="on v1" x="95" y="87.5">v1</text><text class="on v2" x="95" y="87.5">v2</text><text class="on v3" x="95" y="87.5">v3</text>
+      <g class="arrow"><path class="dash" d="M240 100C282 74 326 74 362 96"/><path d="M352 86.5L362 96L348.5 98"/></g>
+      <text class="sym neq" x="297" y="170">≠</text>
+      <g class="sheet">
+        <path class="paper" d="M20 40H164L180 56V232H20Z"/>
+        <path class="age" d="M20 40H164L180 56V232H20Z"/>
+        <path class="paper" style="fill:none" d="M20 40H164L180 56V232H20Z"/>
+        <path class="paper" d="M164 40V56H180Z"/>
+        <g class="print">
+          <line class="ground" x1="34" y1="200" x2="166" y2="200"/>
+          <rect class="ln" x="50" y="110" width="100" height="90"/>
+          <line class="thin" x1="50" y1="155" x2="150" y2="155"/>
+          <g class="thin"><rect x="62" y="121" width="18" height="24"/><rect x="91" y="121" width="18" height="24"/><rect x="120" y="121" width="18" height="24"/><rect x="62" y="166" width="18" height="22"/><rect x="91" y="166" width="18" height="34"/><rect x="120" y="166" width="18" height="22"/></g>
+        </g>
+        <rect class="pill-o" x="50" y="72" width="76" height="22" rx="5"/>
+        <text class="off" x="59" y="87.5">.ifc</text><text class="off" x="95" y="87.5">v1</text>
+      </g>
+    </svg>
+  </figure>
   <p data-i18n>日本は慎重な道を選びました。2026年4月、建築確認に「BIM図面審査」が導入されました。設計者はBIMモデルから出力したPDFの図書と、同じモデルから同時に出力したIFCファイルを提出します。審査の対象はPDFの図書です。IFCファイルは審査者が建物の形状を理解する助けとなるもので、国土交通省のマニュアルは、IFCデータのみに含まれる情報に基づいた判断は行わないとしています。<sup><a href="#s38">38</a></sup>BIMデータそのものの審査は2029年春の開始が予定されています。<sup><a href="#s38">38</a></sup></p>
   <p data-i18n>このページはもともと北米向けに書きました。北米では、すべてのプロジェクトでIFCとオープンなツールを義務づければBIMの問題は解決する、という見方がよく聞かれます。カナダでその見方を主導しているのは、IFCを管理する団体のカナダ支部であるbuildingSMART Canadaです。同支部がカナダ国立研究機構と2024年にまとめた報告書は、カナダは<q>公共プロジェクトに明確なオープンBIMの義務を設けることができる</q>としています。<sup><a href="#s40">40</a></sup></p>
   <p data-i18n>オープンBIMの主張の多くには賛成です。賛成できないのは、よく耳にする「公共の発注者がすべてのプロジェクトでIFCとオープンなツールを義務づければ、業界のBIMの問題はなくなる」という考えです。</p>
   <p data-i18n>私たちの経験では、主な問題はファイル形式ではありません。発注者が何に使うのかを言わずに「BIM」を求めることです。曖昧なモデルをIFCで保存しても、曖昧なモデルのままです。</p>
+  <figure class="fmt-ill small" aria-hidden="true">
+    <svg viewBox="0 0 420 150" aria-hidden="true" focusable="false">
+      <defs><filter id="fmt-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+      <path class="paper" d="M60 14H144L160 30V136H60Z"/><path class="paper" d="M144 14V30H160Z"/>
+      <path class="paper" d="M260 14H344L360 30V136H260Z"/><path class="paper" d="M344 14V30H360Z"/>
+      <rect class="pill" x="84" y="106" width="52" height="20" rx="5"/><text class="on" x="110" y="120.5" text-anchor="middle">.rvt</text>
+      <rect class="pill-o" x="284" y="106" width="52" height="20" rx="5"/><text class="off" x="310" y="120.5" text-anchor="middle">.ifc</text>
+      <g><path class="fog" filter="url(#fmt-blur)" d="M86 92V62L110 44L134 62V92Z"/><path class="vague" d="M84 94V60L110 41L136 60V94Z"/><text class="q" x="110" y="85">?</text></g>
+      <text class="sym eq" x="210" y="86">=</text>
+      <g class="copy"><path class="fog" filter="url(#fmt-blur)" d="M86 92V62L110 44L134 62V92Z"/><path class="vague" d="M84 94V60L110 41L136 60V94Z"/><text class="q" x="110" y="85">?</text></g>
+    </svg>
+  </figure>
 
   <div class="box key">
     <h2 data-i18n>要点</h2>

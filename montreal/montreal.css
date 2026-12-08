@@ -15,3 +15,76 @@ code{font-size:.9em;background:var(--sunk);padding:1px 4px;border-radius:4px;ove
 .clause .why{color:var(--muted);font-size:.92rem;margin:6px 0 0}
 .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--sunk);color:var(--muted);margin-left:6px;vertical-align:middle}
 ol.steps li{margin:8px 0}
+
+/* ===== Animated illustration on the Montréal case study (EN and FR pages).
+   Everything is scoped under .mtl-ill. The base rules draw the final frame;
+   the keyframes hold the earlier ones, so prefers-reduced-motion (animation
+   off) shows the finished picture: requirements, one plan per project,
+   buildings delivered, monthly checks, records. ===== */
+.mtl-ill{margin:18px 0 22px;padding:0;max-width:46rem}
+.mtl-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.mtl-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.mtl-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.mtl-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.mtl-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+.mtl-ill .hd{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.mtl-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.mtl-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round}
+.mtl-ill .hill{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+.mtl-ill .ctx rect{fill:var(--surface);stroke:var(--muted);stroke-width:1;stroke-linejoin:round}
+.mtl-ill .ghost .g{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;stroke-linejoin:round}
+.mtl-ill .river path{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:26 14;opacity:.6}
+.mtl-ill .sm{fill:var(--ink);font:700 9.5px var(--f-display);letter-spacing:.03em}
+.mtl-ill .row rect{fill:var(--accent);stroke:var(--accent);stroke-width:1}
+.mtl-ill .row path{fill:none;stroke:var(--surface);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mtl-ill .row .tx{stroke:var(--ink);stroke-width:1.2;opacity:.7}
+.mtl-ill .rail path,.mtl-ill .up .shaft,.mtl-ill .up .head{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mtl-ill .rail path[pathLength],.mtl-ill .up .shaft{stroke-dasharray:1;stroke-dashoffset:0}
+.mtl-ill .up .halo{fill:none;stroke:var(--surface);stroke-width:7}
+.mtl-ill .mo circle{fill:var(--good)}
+.mtl-ill .mo .late{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.mtl-ill .ok circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+.mtl-ill .ok path{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mtl-ill .sh,.mtl-ill .bd,.mtl-ill .pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: no-preference){
+  .mtl-ill .mi-stage,.mtl-ill .mi-stage *{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .mtl-ill .river path{animation:mtl-river 8s linear infinite}
+  .mtl-ill .mi-stage{animation-name:mtl-stage}
+  .mtl-ill .r1{animation-name:mtl-r1}.mtl-ill .r2{animation-name:mtl-r2}.mtl-ill .r3{animation-name:mtl-r3}
+  .mtl-ill .ra{animation-name:mtl-ra}.mtl-ill .rb{animation-name:mtl-rb}.mtl-ill .rc{animation-name:mtl-rc}.mtl-ill .rd{animation-name:mtl-rd}.mtl-ill .rdh{animation-name:mtl-rdh}.mtl-ill .re{animation-name:mtl-re}
+  .mtl-ill .s1{animation-name:mtl-s1}.mtl-ill .s2{animation-name:mtl-s2}.mtl-ill .s3{animation-name:mtl-s3}
+  .mtl-ill .u1 .halo,.mtl-ill .u1 .head{animation-name:mtl-h1}.mtl-ill .u2 .halo,.mtl-ill .u2 .head{animation-name:mtl-h2}.mtl-ill .u3 .halo,.mtl-ill .u3 .head{animation-name:mtl-h3}
+  .mtl-ill .u1 .shaft{animation-name:mtl-u1}.mtl-ill .u2 .shaft{animation-name:mtl-u2}.mtl-ill .u3 .shaft{animation-name:mtl-u3}
+  .mtl-ill .b1{animation-name:mtl-b1}.mtl-ill .b2{animation-name:mtl-b2}.mtl-ill .b3{animation-name:mtl-b3}
+  .mtl-ill .m1{animation-name:mtl-m1}.mtl-ill .m2{animation-name:mtl-m2}.mtl-ill .m3{animation-name:mtl-m3}.mtl-ill .m4{animation-name:mtl-m4}
+  .mtl-ill .kb .pop{animation-name:mtl-kb}.mtl-ill .kd .pop{animation-name:mtl-kd}
+}
+@keyframes mtl-river{to{stroke-dashoffset:-40}}
+@keyframes mtl-stage{0%{opacity:0}4%,95%{opacity:1}100%{opacity:0}}
+@keyframes mtl-r1{0%,5%{opacity:0}12%,100%{opacity:1}}
+@keyframes mtl-r2{0%,8%{opacity:0}15%,100%{opacity:1}}
+@keyframes mtl-r3{0%,11%{opacity:0}18%,100%{opacity:1}}
+@keyframes mtl-ra{0%,16%{stroke-dashoffset:1}26%,100%{stroke-dashoffset:0}}
+@keyframes mtl-rb{0%,27%{stroke-dashoffset:1}33%,100%{stroke-dashoffset:0}}
+@keyframes mtl-rc{0%,35%{stroke-dashoffset:1}41%,100%{stroke-dashoffset:0}}
+@keyframes mtl-rd{0%,64%{stroke-dashoffset:1}71%,100%{stroke-dashoffset:0}}
+@keyframes mtl-re{0%,82%{stroke-dashoffset:1}88%,100%{stroke-dashoffset:0}}
+@keyframes mtl-rdh{0%,67%{opacity:0}73%,100%{opacity:1}}
+@keyframes mtl-s1{0%,22%{opacity:0;transform:translateY(5px)}29%,100%{opacity:1;transform:none}}
+@keyframes mtl-s2{0%,30%{opacity:0;transform:translateY(5px)}37%,100%{opacity:1;transform:none}}
+@keyframes mtl-s3{0%,38%{opacity:0;transform:translateY(5px)}45%,100%{opacity:1;transform:none}}
+@keyframes mtl-u1{0%,44%{stroke-dashoffset:1}52%,100%{stroke-dashoffset:0}}
+@keyframes mtl-h1{0%,48%{opacity:0}54%,100%{opacity:1}}
+@keyframes mtl-u2{0%,46%{stroke-dashoffset:1}54%,100%{stroke-dashoffset:0}}
+@keyframes mtl-h2{0%,50%{opacity:0}56%,100%{opacity:1}}
+@keyframes mtl-u3{0%,48%{stroke-dashoffset:1}56%,100%{stroke-dashoffset:0}}
+@keyframes mtl-h3{0%,52%{opacity:0}58%,100%{opacity:1}}
+@keyframes mtl-b1{0%,52%{opacity:0;transform:translateY(5px)}60%,100%{opacity:1;transform:none}}
+@keyframes mtl-b2{0%,55%{opacity:0;transform:translateY(5px)}63%,100%{opacity:1;transform:none}}
+@keyframes mtl-b3{0%,58%{opacity:0;transform:translateY(5px)}66%,100%{opacity:1;transform:none}}
+@keyframes mtl-m1{0%,70%{opacity:0}77%,100%{opacity:1}}
+@keyframes mtl-m2{0%,73%{opacity:0}80%,100%{opacity:1}}
+@keyframes mtl-m3{0%,76%{opacity:0}83%,100%{opacity:1}}
+@keyframes mtl-m4{0%,79%{opacity:0}86%,100%{opacity:1}}
+@keyframes mtl-kd{0%,84%{opacity:0;transform:scale(.7)}90%,100%{opacity:1;transform:none}}
+@keyframes mtl-kb{0%,86%{opacity:0;transform:scale(.7)}92%,100%{opacity:1;transform:none}}

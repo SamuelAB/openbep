@@ -51,3 +51,108 @@ sup+sup::before{content:",";font-size:.75em}  /* separate adjacent footnote link
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cta{color:#0B1020}}
 :root[data-theme="dark"] .cta{color:#0B1020}
 footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.9rem}
+
+/* ==========================================================================
+   Animated illustrations on /why/ only. Every selector is scoped under
+   .why-ill so nothing leaks to the other pages that load this stylesheet.
+   The base rules draw the final frame; the keyframes hold the earlier ones,
+   so prefers-reduced-motion (animation off) shows the finished picture.
+   ========================================================================== */
+.why-ill{margin:20px 0 24px;padding:0;max-width:40rem}
+.why-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.why-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.why-ill .hatch{stroke:var(--muted);stroke-width:.8}
+.why-ill .ground{stroke:var(--ink);stroke-width:2}
+.why-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.why-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+.why-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.why-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round}
+.why-ill .duct{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.why-ill .rail{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.why-ill .ms path{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+.why-ill .prog{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.why-ill .big{fill:var(--ink);font:700 17px var(--f-display);letter-spacing:.02em}
+.why-ill .sm{fill:var(--ink);font:700 9.5px var(--f-display);letter-spacing:.03em}
+.why-ill .q{fill:var(--bad)}
+.why-ill .cl-o circle{fill:none;stroke:var(--ink);stroke-width:3.2}
+.why-ill .cl-f circle{fill:var(--surface)}
+.why-ill .row rect{fill:var(--accent);stroke:var(--accent);stroke-width:1}
+.why-ill .row path{fill:none;stroke:var(--surface);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .row line{stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;opacity:.7}
+.why-ill .wi-arrow path{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .shaft{stroke-dasharray:1;stroke-dashoffset:0}
+.why-ill .wi-x circle{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.why-ill .wi-x path{fill:none;stroke:var(--bad);stroke-width:1.6;stroke-linecap:round}
+.why-ill .tag rect{fill:var(--accent)}
+.why-ill .tag text{fill:#fff;font:600 10px var(--f-body);letter-spacing:.02em}
+.why-ill .tag line{stroke:var(--accent);stroke-width:1.2}
+.why-ill .tag circle{fill:var(--accent)}
+.why-ill .wi-ok circle,.why-ill .n5 circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+.why-ill .wi-ok path,.why-ill .n5 path{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .why-ill .tag text{fill:#0B1020}}
+:root[data-theme="dark"] .why-ill .tag text{fill:#0B1020}
+.why-ill .wi-cloud,.why-ill .wi-x{opacity:0}
+.why-ill .wi-pc,.why-ill .wi-ok,.why-ill .wi-doc,.why-ill .tag{transform-box:fill-box;transform-origin:center}
+
+/* Small chain inside the #fix box: uses, plan, LOD, parameters, check. */
+.why-ill.why-chain{margin:4px 0 12px;max-width:32rem}
+.why-ill.why-chain svg{background:none;border:0;border-radius:0}
+.why-ill .lk path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+@media (prefers-reduced-motion: no-preference){
+  .why-ill .wi-stage,.why-ill .wi-stage *{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .why-ill .wi-stage{animation-name:wi-stage}
+  .why-ill .wi-cloud{animation-name:wi-cloud}
+  .why-ill .wi-doc{animation-name:wi-doc}
+  .why-ill .r1{animation-name:wi-r1}
+  .why-ill .r2{animation-name:wi-r2}
+  .why-ill .r3{animation-name:wi-r3}
+  .why-ill .shaft{animation-name:wi-shaft}
+  .why-ill .head{animation-name:wi-head}
+  .why-ill .st{animation-name:wi-st}
+  .why-ill .fa{animation-name:wi-fa}
+  .why-ill .me{animation-name:wi-me}
+  .why-ill .wi-x{animation-name:wi-x}
+  .why-ill .t1{animation-name:wi-t1}
+  .why-ill .t2{animation-name:wi-t2}
+  .why-ill .t3{animation-name:wi-t3}
+  .why-ill .prog{animation-name:wi-prog}
+  .why-ill .wi-ok{animation-name:wi-ok}
+  .why-ill .nd,.why-ill .lk path{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .why-ill .n1{animation-name:wc-n1}
+  .why-ill .n2{animation-name:wc-n2}
+  .why-ill .n3{animation-name:wc-n3}
+  .why-ill .n4{animation-name:wc-n4}
+  .why-ill .n5{animation-name:wc-n5}
+  .why-ill .l1{animation-name:wc-l1}
+  .why-ill .l2{animation-name:wc-l2}
+  .why-ill .l3{animation-name:wc-l3}
+  .why-ill .l4{animation-name:wc-l4}
+}
+@keyframes wi-stage{0%{opacity:0}5%,93%{opacity:1}100%{opacity:0}}
+@keyframes wi-cloud{0%,17%{opacity:1}28%,100%{opacity:0}}
+@keyframes wi-doc{0%,19%{opacity:0;transform:translateY(6px)}31%,100%{opacity:1;transform:none}}
+@keyframes wi-r1{0%,30%{opacity:0}37%,100%{opacity:1}}
+@keyframes wi-r2{0%,34%{opacity:0}41%,100%{opacity:1}}
+@keyframes wi-r3{0%,38%{opacity:0}45%,100%{opacity:1}}
+@keyframes wi-shaft{0%,43%{stroke-dashoffset:1}53%,100%{stroke-dashoffset:0}}
+@keyframes wi-head{0%,49%{opacity:0}55%,100%{opacity:1}}
+@keyframes wi-st{0%,50%{transform:translate(-3px,3px) rotate(-4deg)}25%{transform:translate(-2px,1px) rotate(-3deg)}67%,100%{transform:none}}
+@keyframes wi-fa{0%,50%{transform:translate(30px,-18px) rotate(8deg) scale(1.14)}25%{transform:translate(33px,-22px) rotate(10deg) scale(1.14)}67%,100%{transform:none}}
+@keyframes wi-me{0%,50%{transform:translate(24px,-34px) rotate(-13deg) scale(.88)}25%{transform:translate(20px,-30px) rotate(-16deg) scale(.88)}67%,100%{transform:none}}
+@keyframes wi-x{0%,49%{opacity:1}58%,100%{opacity:0}}
+@keyframes wi-t1{0%,66%{opacity:0;transform:translateY(4px)}73%,100%{opacity:1;transform:none}}
+@keyframes wi-t2{0%,69%{opacity:0;transform:translateY(4px)}76%,100%{opacity:1;transform:none}}
+@keyframes wi-t3{0%,72%{opacity:0;transform:translateY(4px)}79%,100%{opacity:1;transform:none}}
+@keyframes wi-prog{0%,77%{stroke-dashoffset:1}86%,100%{stroke-dashoffset:0}}
+@keyframes wi-ok{0%,84%{opacity:0;transform:scale(.7)}90%,100%{opacity:1;transform:none}}
+@keyframes wc-n1{0%,4%{opacity:.28}14%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-n2{0%,20%{opacity:.28}30%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-n3{0%,36%{opacity:.28}46%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-n4{0%,52%{opacity:.28}62%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-n5{0%,68%{opacity:.28}78%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-l1{0%,10%{stroke-dashoffset:1;opacity:1}22%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wc-l2{0%,26%{stroke-dashoffset:1;opacity:1}38%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wc-l3{0%,42%{stroke-dashoffset:1;opacity:1}54%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wc-l4{0%,58%{stroke-dashoffset:1;opacity:1}70%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* end of /why/ illustrations */

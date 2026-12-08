@@ -254,6 +254,87 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 }
 @media (max-width:460px){.tiles{grid-template-columns:1fr}.tile .v{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Illustration at the top of the page: the plan's checklist, checked month after month.
+   Everything is scoped under .cmp-ill. The resting state (no animation) is the finished picture,
+   so prefers-reduced-motion shows the final frame. */
+.cmp-ill{margin:14px 0 0;padding:0;max-width:680px;--cmp-on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmp-ill{--cmp-on:#0b1020}}
+:root[data-theme="dark"] .cmp-ill{--cmp-on:#0b1020}
+.wrap:has(#app:not([data-level="1"])) .cmp-ill{display:none}
+@media print{.cmp-ill{display:none}}
+.cmp-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.cmp-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.cmp-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.cmp-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.cmp-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+.cmp-ill .big{fill:var(--ink);font:700 17px var(--font);letter-spacing:.02em}
+.cmp-ill .row .tx{stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;opacity:.7}
+.cmp-ill .row .val{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.cmp-ill .ok rect{fill:var(--good);stroke:var(--good);stroke-width:1}
+.cmp-ill .ok path,.cmp-ill .no path{fill:none;stroke:var(--cmp-on);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cmp-ill .no rect{fill:var(--bad);stroke:var(--bad);stroke-width:1}
+.cmp-ill .no .gap{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1;stroke-dasharray:3 2}
+.cmp-ill .no{opacity:0}
+.cmp-ill .arrow path{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmp-ill .draw{stroke-dasharray:1;stroke-dashoffset:0}
+.cmp-ill .axis{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.cmp-ill .tick{stroke:var(--muted);stroke-width:1}
+.cmp-ill .ms{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+.cmp-ill .bar{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 3;stroke-linecap:round;opacity:.8}
+.cmp-ill .line{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cmp-ill .pt{fill:var(--surface);stroke:var(--accent);stroke-width:1.8}
+.cmp-ill .pt.miss{stroke:var(--bad)}
+.cmp-ill .coin text{font:700 13px var(--font);text-anchor:middle}
+.cmp-ill .wait circle{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+.cmp-ill .wait text{fill:var(--muted)}
+.cmp-ill .held .c{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.5}
+.cmp-ill .held text{fill:var(--bad)}
+.cmp-ill .held .b{fill:var(--bad)}
+.cmp-ill .paid .c{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+.cmp-ill .paid text{fill:var(--good)}
+.cmp-ill .paid .b{fill:var(--good)}
+.cmp-ill .coin .m{fill:none;stroke:var(--cmp-on);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cmp-ill .held{opacity:0}
+.cmp-ill .paid,.cmp-ill .held{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  .cmp-ill .stage,.cmp-ill .stage *{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .cmp-ill .stage{animation-name:cmp-stage}
+  .cmp-ill .shaft{animation-name:cmp-shaft}
+  .cmp-ill .head{animation-name:cmp-head}
+  .cmp-ill .sa{animation-name:cmp-sa}
+  .cmp-ill .sb{animation-name:cmp-sb}
+  .cmp-ill .sc{animation-name:cmp-sc}
+  .cmp-ill .p0{animation-name:cmp-p0}
+  .cmp-ill .p1{animation-name:cmp-p1}
+  .cmp-ill .p2{animation-name:cmp-p2}
+  .cmp-ill .p3{animation-name:cmp-p3}
+  .cmp-ill .p4{animation-name:cmp-p4}
+  .cmp-ill .p5{animation-name:cmp-p5}
+  .cmp-ill .p6{animation-name:cmp-p6}
+  .cmp-ill .c1 .paid{animation-name:cmp-paid1}
+  .cmp-ill .c2 .held{animation-name:cmp-held}
+  .cmp-ill .c2 .paid{animation-name:cmp-paid2}
+  .cmp-ill .r3 .no{animation-name:cmp-no}
+  .cmp-ill .r3 .ok{animation-name:cmp-ok}
+}
+@keyframes cmp-stage{0%,100%{opacity:0}5%,94%{opacity:1}}
+@keyframes cmp-shaft{0%,3%{stroke-dashoffset:1}12%,100%{stroke-dashoffset:0}}
+@keyframes cmp-head{0%,9%{opacity:0}14%,100%{opacity:1}}
+@keyframes cmp-sa{0%,10%{stroke-dashoffset:1}27%,100%{stroke-dashoffset:0}}
+@keyframes cmp-sb{0%,35%{stroke-dashoffset:1}53%,100%{stroke-dashoffset:0}}
+@keyframes cmp-sc{0%,71%{stroke-dashoffset:1}82%,100%{stroke-dashoffset:0}}
+@keyframes cmp-p0{0%,6%{opacity:0}11%,100%{opacity:1}}
+@keyframes cmp-p1{0%,14%{opacity:0}19%,100%{opacity:1}}
+@keyframes cmp-p2{0%,23%{opacity:0}28%,100%{opacity:1}}
+@keyframes cmp-p3{0%,37%{opacity:0}42%,100%{opacity:1}}
+@keyframes cmp-p4{0%,43%{opacity:0}48%,100%{opacity:1}}
+@keyframes cmp-p5{0%,49%{opacity:0}54%,100%{opacity:1}}
+@keyframes cmp-p6{0%,78%{opacity:0}83%,100%{opacity:1}}
+@keyframes cmp-paid1{0%,27%{opacity:0;transform:scale(.85)}36%,100%{opacity:1;transform:none}}
+@keyframes cmp-held{0%,53%{opacity:0}61%,82%{opacity:1}90%,100%{opacity:0}}
+@keyframes cmp-paid2{0%,82%{opacity:0;transform:scale(.85)}91%,100%{opacity:1;transform:none}}
+@keyframes cmp-no{0%,63%{opacity:1}72%,100%{opacity:0}}
+@keyframes cmp-ok{0%,63%{opacity:0}72%,100%{opacity:1}}
 </style>
 
 <header class="top"><div class="in">
@@ -271,6 +352,33 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 
 <main class="wrap">
   <p class="example" role="note"><b>Example data, simulated.</b> No real model, firm or checking platform was measured. The numbers are invented for the example school plan to show what this screen must make visible: a firm that slows down, a plan that asks for more at each milestone, a holiday, a version that could not be checked, and a contractor who joins after award.</p>
+
+  <figure class="cmp-ill">
+    <svg viewBox="0 0 640 230" aria-hidden="true" focusable="false">
+      <defs><pattern id="cmp-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs>
+      <rect width="640" height="230" fill="url(#cmp-gp)"/>
+      <g class="stage">
+        <path class="solid" d="M28 40h102l16 16v142h-118z"/><path class="ln" d="M130 40v16h16"/>
+        <text class="big" x="40" y="68">BEP</text><line class="thin" x1="40" y1="77" x2="134" y2="77"/>
+        <g class="row r1"><line class="tx" x1="60" y1="98" x2="98" y2="98"/><g class="ok"><rect x="40" y="92" width="12" height="12" rx="2"/><path d="M43 98l2.5 2.5l4-5"/><rect class="val" x="108" y="93" width="26" height="10" rx="3"/></g></g>
+        <g class="row r2"><line class="tx" x1="60" y1="124" x2="98" y2="124"/><g class="ok"><rect x="40" y="118" width="12" height="12" rx="2"/><path d="M43 124l2.5 2.5l4-5"/><rect class="val" x="108" y="119" width="26" height="10" rx="3"/></g></g>
+        <g class="row r3"><line class="tx" x1="60" y1="150" x2="98" y2="150"/><g class="no"><rect x="40" y="144" width="12" height="12" rx="2"/><path d="M43.5 147.5l5 5M48.5 147.5l-5 5"/><rect class="gap" x="108" y="145" width="26" height="10" rx="3"/></g><g class="ok"><rect x="40" y="144" width="12" height="12" rx="2"/><path d="M43 150l2.5 2.5l4-5"/><rect class="val" x="108" y="145" width="26" height="10" rx="3"/></g></g>
+        <g class="row r4"><line class="tx" x1="60" y1="176" x2="98" y2="176"/><g class="ok"><rect x="40" y="170" width="12" height="12" rx="2"/><path d="M43 176l2.5 2.5l4-5"/><rect class="val" x="108" y="171" width="26" height="10" rx="3"/></g></g>
+        <g class="arrow"><path class="shaft draw" pathLength="1" d="M154 124H206"/><path class="head" d="M199 118l8 6l-8 6"/></g>
+        <path class="ms" d="M324 48V192M450 48V192M576 48V192"/>
+        <line class="axis" x1="224" y1="200" x2="612" y2="200"/><path class="tick" d="M240 200v5M282 200v5M324 200v5M366 200v5M408 200v5M450 200v5M492 200v5M534 200v5M576 200v5"/>
+        <path class="solid" d="M324 193l7 7l-7 7l-7-7z"/><path class="solid" d="M450 193l7 7l-7 7l-7-7z"/><path class="solid" d="M576 193l7 7l-7 7l-7-7z"/>
+        <path class="bar" d="M298 150H350M424 108H508M550 72H602"/>
+        <path class="line draw sa" pathLength="1" d="M240 178L282 160L324 138"/>
+        <path class="line draw sb" pathLength="1" d="M324 138L366 128L408 125L450 124"/>
+        <path class="line draw sc" pathLength="1" d="M450 124L492 98"/>
+        <circle class="pt p0" cx="240" cy="178" r="3.6"/><circle class="pt p1" cx="282" cy="160" r="3.6"/><circle class="pt p2" cx="324" cy="138" r="3.6"/><circle class="pt p3" cx="366" cy="128" r="3.6"/><circle class="pt p4" cx="408" cy="125" r="3.6"/><circle class="pt p5 miss" cx="450" cy="124" r="3.6"/><circle class="pt p6" cx="492" cy="98" r="3.6"/>
+        <g class="coin c1"><g class="wait"><circle cx="324" cy="32" r="12"/><text x="324" y="36.6">$</text></g><g class="paid"><circle class="c" cx="324" cy="32" r="12"/><text x="324" y="36.6">$</text><circle class="b" cx="334" cy="41" r="6"/><path class="m" d="M331 41l2.2 2.2l3.6-4.4"/></g></g>
+        <g class="coin c2"><g class="wait"><circle cx="450" cy="32" r="12"/><text x="450" y="36.6">$</text></g><g class="held"><circle class="c" cx="450" cy="32" r="12"/><text x="450" y="36.6">$</text><circle class="b" cx="460" cy="41" r="6"/><path class="m" d="M458 38.5v5M462 38.5v5"/></g><g class="paid"><circle class="c" cx="450" cy="32" r="12"/><text x="450" y="36.6">$</text><circle class="b" cx="460" cy="41" r="6"/><path class="m" d="M457 41l2.2 2.2l3.6-4.4"/></g></g>
+        <g class="coin c3"><g class="wait"><circle cx="576" cy="32" r="12"/><text x="576" y="36.6">$</text></g></g>
+      </g>
+    </svg>
+  </figure>
 
   <div class="head">
     <div>

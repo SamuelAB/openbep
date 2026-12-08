@@ -131,6 +131,69 @@ code{font-family:var(--f-mono);font-size:.9em;overflow-wrap:anywhere}
 .src{margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
 @media (max-width:560px){.cards b{font-size:22px}.cards a{padding:10px 12px}}
 @media print{.find,.sitenav,.dls,.filters,.cards,.jump{display:none}body{background:#fff}tr.hide{display:table-row}th{position:static}}
+/* Animated picture under the intro: four spellings of one storey become one level name, which the material tag
+   and the view name then reuse. Scoped under .nm-ill. The rules outside the motion query draw the finished picture,
+   so prefers-reduced-motion shows that. Only universal tokens in the SVG: it is not translated. */
+.nm-ill{margin:14px 0 6px;padding:0;max-width:680px;--nm-good:#2C7A4B;--nm-good-soft:#E2F2E8;--nm-oak:#EBD3A8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nm-ill{--nm-good:#63C78F;--nm-good-soft:#15301F;--nm-oak:#5A4524}}
+:root[data-theme="dark"] .nm-ill{--nm-good:#63C78F;--nm-good-soft:#15301F;--nm-oak:#5A4524}
+.nm-ill svg{display:block;width:100%;height:auto;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.nm-ill text{font:500 12.5px var(--f-mono);fill:var(--ink);text-anchor:middle}
+.nm-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.nm-ill .hatch{stroke:var(--muted);stroke-width:.8}
+.nm-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.nm-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linecap:round;opacity:.75}
+.nm-ill .oak{fill:var(--nm-oak);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+.nm-ill .m{opacity:.5}
+.nm-ill .m rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.1;stroke-dasharray:4 3}
+.nm-ill .m text{fill:var(--muted)}
+.nm-ill .fan,.nm-ill .lk{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.nm-ill .lvl line{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:14 4 2 4}
+.nm-ill .lvl circle{fill:var(--surface);stroke:var(--accent);stroke-width:1.4}
+.nm-ill .lvl path{fill:var(--accent)}
+.nm-ill .on rect{fill:var(--accent)}
+.nm-ill .on text{fill:var(--on-accent);font-weight:600}
+.nm-ill .ok circle{fill:var(--nm-good-soft);stroke:var(--nm-good);stroke-width:1.4}
+.nm-ill .ok path{fill:none;stroke:var(--nm-good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nm-ill .ld{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0}
+.nm-ill .dot{fill:var(--ink)}
+.nm-ill .tag>rect:first-child{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.nm-ill .tag text{font-size:12px;text-anchor:start}
+.nm-ill .seg rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:.9}
+.nm-ill .seg.on rect{fill:var(--accent)}
+.nm-ill .seg .d{fill:var(--muted)}
+.nm-ill .chip,.nm-ill .ok,.nm-ill .tag,.nm-ill .seg{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: no-preference){
+  .nm-ill .stage,.nm-ill .stage *{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .nm-ill .stage{animation-name:nm-stage}
+  .nm-ill .m1{animation-name:nm-m1}.nm-ill .m2{animation-name:nm-m2}.nm-ill .m3{animation-name:nm-m3}.nm-ill .m4{animation-name:nm-m4}
+  .nm-ill .f1{animation-name:nm-f1}.nm-ill .f2{animation-name:nm-f2}.nm-ill .f3{animation-name:nm-f3}.nm-ill .f4{animation-name:nm-f4}
+  .nm-ill .chip{animation-name:nm-chip}.nm-ill .lvl{animation-name:nm-lvl}.nm-ill .ok{animation-name:nm-ok}
+  .nm-ill .ld{animation-name:nm-ld}.nm-ill .dot{animation-name:nm-dot}.nm-ill .tag{animation-name:nm-tag}
+  .nm-ill .lk{animation-name:nm-lk}
+  .nm-ill .s1{animation-name:nm-s1}.nm-ill .s2{animation-name:nm-s2}.nm-ill .s3{animation-name:nm-s3}.nm-ill .s4{animation-name:nm-s4}.nm-ill .s5{animation-name:nm-s5}
+}
+@keyframes nm-stage{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+@keyframes nm-m1{0%,5%{opacity:1}14%,100%{opacity:.5}}
+@keyframes nm-m2{0%,9%{opacity:1}18%,100%{opacity:.5}}
+@keyframes nm-m3{0%,13%{opacity:1}22%,100%{opacity:.5}}
+@keyframes nm-m4{0%,17%{opacity:1}26%,100%{opacity:.5}}
+@keyframes nm-f1{0%,5%{stroke-dashoffset:1}15%,100%{stroke-dashoffset:0}}
+@keyframes nm-f2{0%,9%{stroke-dashoffset:1}19%,100%{stroke-dashoffset:0}}
+@keyframes nm-f3{0%,13%{stroke-dashoffset:1}23%,100%{stroke-dashoffset:0}}
+@keyframes nm-f4{0%,17%{stroke-dashoffset:1}27%,100%{stroke-dashoffset:0}}
+@keyframes nm-chip{0%,25%{opacity:0;transform:translateX(-8px)}35%,100%{opacity:1;transform:none}}
+@keyframes nm-lvl{0%,30%{opacity:0}41%,100%{opacity:1}}
+@keyframes nm-ok{0%,37%{opacity:0;transform:scale(.7)}47%,100%{opacity:1;transform:none}}
+@keyframes nm-dot{0%,44%{opacity:0}50%,100%{opacity:1}}
+@keyframes nm-ld{0%,45%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+@keyframes nm-tag{0%,50%{opacity:0;transform:translateY(-6px)}60%,100%{opacity:1;transform:none}}
+@keyframes nm-lk{0%,57%{stroke-dashoffset:1}77%,100%{stroke-dashoffset:0}}
+@keyframes nm-s1{0%,59%{opacity:0;transform:translateY(6px)}68%,100%{opacity:1;transform:none}}
+@keyframes nm-s2{0%,63%{opacity:0;transform:translateY(6px)}72%,100%{opacity:1;transform:none}}
+@keyframes nm-s3{0%,67%{opacity:0;transform:translateY(6px)}76%,100%{opacity:1;transform:none}}
+@keyframes nm-s4{0%,71%{opacity:0;transform:translateY(6px)}80%,100%{opacity:1;transform:none}}
+@keyframes nm-s5{0%,76%{opacity:0;transform:translateY(-6px)}87%,100%{opacity:1;transform:none}}
 .hr{display:flex;gap:14px;align-items:center}.lg{font-size:14px}
 </style>
 </head>
@@ -150,6 +213,44 @@ only:fr--><a class="btn" href="../app/bep-builder.html?lang=en" data-i18n data-i
   <h1 data-i18n>Naming lists</h1>
   <p class="lead" data-i18n>Every name OpenBEP fixes, in one place: the rules every name follows, model files, levels and views, Revit shared parameters, materials, line patterns and styles, text and dimension types, and families. Use these names as they are, so the same thing has the same name in every model and from every firm.</p>
   <p class="note" data-i18n>Names are code: English, no accents, starting with <code>OB_</code>. Each list can be downloaded as a CSV that opens in Excel.</p>
+<figure class="nm-ill">
+  <svg viewBox="0 0 520 270" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="nm-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern>
+      <pattern id="nm-hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern>
+    </defs>
+    <rect width="520" height="270" fill="url(#nm-gp)"/>
+    <rect class="solid" x="420" y="28" width="12" height="64"/>
+    <rect class="solid" x="420" y="110" width="12" height="72"/>
+    <rect class="solid" x="286" y="97" width="154" height="13"/><rect x="286" y="97" width="154" height="13" fill="url(#nm-hp)"/>
+    <rect class="oak" x="286" y="92" width="134" height="5"/>
+    <path class="thin" d="M320 92v5M354 92v5M388 92v5"/>
+    <g class="stage">
+      <g class="m m1" transform="rotate(-4 65 42)"><rect x="30" y="30" width="70" height="24" rx="5"/><text x="65" y="46.5">Level 2</text></g>
+      <g class="m m2" transform="rotate(5 149 76)"><rect x="128" y="64" width="42" height="24" rx="5"/><text x="149" y="80.5">L02</text></g>
+      <g class="m m3" transform="rotate(3 72 118)"><rect x="18" y="106" width="108" height="24" rx="5"/><text x="72" y="122.5">Second floor</text></g>
+      <g class="m m4" transform="rotate(-5 143 164)"><rect x="112" y="152" width="62" height="24" rx="5"/><text x="143" y="168.5">niv. 2</text></g>
+      <path class="fan f1" pathLength="1" d="M104 40C180 36 200 74 256 74"/>
+      <path class="fan f2" pathLength="1" d="M174 78C204 80 226 74 256 74"/>
+      <path class="fan f3" pathLength="1" d="M130 121C200 124 200 74 256 74"/>
+      <path class="fan f4" pathLength="1" d="M178 161C236 156 208 74 256 74"/>
+      <g class="lvl"><line x1="262" y1="92" x2="461" y2="92"/><circle cx="470" cy="92" r="9"/><path d="M470 92h9a9 9 0 0 0-9-9zM470 92h-9a9 9 0 0 0 9 9z"/></g>
+      <g class="chip on"><rect x="262" y="62" width="74" height="24" rx="5"/><text x="299" y="78.5">2ND-FLR</text></g>
+      <g class="ok"><circle cx="352" cy="74" r="8"/><path d="M348 74.2l3 3l5-6"/></g>
+      <circle class="dot" cx="304" cy="94.5" r="2"/>
+      <path class="ld" pathLength="1" d="M304 94.5V136"/>
+      <g class="tag"><rect x="286" y="136" width="120" height="24" rx="4"/><rect class="oak" x="292" y="142" width="12" height="12" rx="2"/><text x="311" y="152.5">OB_Floor_Oak</text></g>
+      <path class="lk" pathLength="1" d="M470 101V220"/>
+      <rect class="solid" x="150" y="214" width="46" height="38" rx="3"/>
+      <path class="thin" d="M158 222h30v22h-30zM170 222v10h-12M188 234h-9"/>
+      <g class="seg s1"><rect x="215" y="220" width="24" height="26" rx="4"/><text x="227" y="237.5">N</text></g>
+      <g class="seg s2"><text class="d" x="245" y="237.5">-</text><rect x="251" y="220" width="40" height="26" rx="4"/><text x="271" y="237.5">CON</text></g>
+      <g class="seg s3"><text class="d" x="297" y="237.5">-</text><rect x="303" y="220" width="46" height="26" rx="4"/><text x="326" y="237.5">PLAN</text></g>
+      <g class="seg s4"><text class="d" x="355" y="237.5">-</text><rect x="361" y="220" width="62" height="26" rx="4"/><text x="392" y="237.5">EGRESS</text></g>
+      <g class="seg s5 on"><text class="d" x="429" y="237.5">-</text><rect x="435" y="220" width="70" height="26" rx="4"/><text x="470" y="237.5">2ND-FLR</text></g>
+    </g>
+  </svg>
+</figure>
 </div>
 
 <div class="cards" id="cards"></div>
