@@ -1215,6 +1215,7 @@ def head(lang, title, desc, up, canonical):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{up}why/why.css?v={css_v()}">
 <link rel="stylesheet" href="{up}examples/examples.css?v={css_v(text=EX_CSS + art.CSS)}">
+<link rel="stylesheet" href="{up}assets/icons.css?v={css_v('assets/icons.css')}">
 </head>"""
 
 

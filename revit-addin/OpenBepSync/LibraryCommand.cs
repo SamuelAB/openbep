@@ -35,6 +35,14 @@ namespace OpenBepSync
                 if (view != null) { try { uidoc.ActiveView = view; } catch { } }
                 TaskDialog.Show("OpenBEP family library", placed);
             }
+            // 5. With a project open, the wall, floor, roof and ceiling types of compositions.csv.
+            var comps = Path.Combine(Path.GetDirectoryName(dlg.FileName) ?? "", "compositions.csv");
+            if (uidoc?.Document != null && !uidoc.Document.IsFamilyDocument && File.Exists(comps))
+            {
+                var list = CompositionList.Read(comps, out var errors);
+                if (errors.Count > 0) TaskDialog.Show("OpenBEP compositions", "compositions.csv has problems:\n" + string.Join("\n", errors.Take(10)));
+                else TaskDialog.Show("OpenBEP compositions", string.Join("\n", CompositionBuilder.Build(uidoc.Document, list).Take(40)));
+            }
             return res;
         }
 
