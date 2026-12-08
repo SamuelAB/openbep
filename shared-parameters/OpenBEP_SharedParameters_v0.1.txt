@@ -24,7 +24,7 @@ PARAM	c906ec1d-fa27-5765-adc3-bed8c181e526	OB_ExpectedServiceLife	TEXT		1	1	Expe
 PARAM	21706a78-61a3-591f-a97a-1a5cf6f3573e	OB_FinishColour	TEXT		1	1	Finish colour. Visible finish colour.	1
 PARAM	662ec1de-6557-5ffa-bade-097aa5819ed3	OB_FireResistanceRating	TEXT		1	1	Fire-resistance rating. Fire rating of the fire or fire/smoke damper.	1
 PARAM	bfeb7680-37fc-51c0-b00b-f85a3f61cde4	OB_FireResistanceRating_min	INTEGER		1	1	Fire-resistance rating (min). Fire-resistance rating of the assembly, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Blank means not filled in.	1
-PARAM	8865cf1b-81e7-502f-a627-478cf20f3508	OB_GrossWeight_kg	NUMBER		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
+PARAM	b75408ba-6a9b-5c84-935d-bffbe4de3f56	OB_GrossWeight	NUMBER		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
 PARAM	8f4804fd-a424-5a04-8cfb-f12df926641c	OB_InfoSource	TEXT		1	1	Information source. Where the element's data came from: the model, drawing or survey, and the tool that converted it. Optional: asked only when the owner switches it on.	1
 PARAM	13f04a2a-24fc-51e4-8bed-716e210f4955	OB_InfoStatus	TEXT		1	1	Information status (stamped / converted / unknown). Whether the element's data was approved and stamped by its designer (STAMPED), mapped from an older model and not yet checked (CONVERTED), or of unknown origin (UNKNOWN). Optional: asked only when t	1
 PARAM	f4fd1488-3ba3-5ecd-913a-8b8ba1f1a31a	OB_InstallationDate	TEXT		1	1	Installation date. Date the unit was installed.	1
@@ -47,7 +47,7 @@ PARAM	6f27fa46-6071-5f42-9d59-cbddd971ce53	OB_WarrantyStartDate	TEXT		1	1	Warran
 PARAM	d1ffbccf-01e0-503c-b2ae-3eb461d7140d	OB_ASTC	INTEGER		2	1	Apparent sound transmission class (ASTC). Apparent sound transmission class of the separation between occupancies, flanking paths included, a whole number from 20 to 80.	1
 PARAM	9de341f9-dcfc-5921-ba65-82e5ee7025da	OB_AccessibleCeiling	YESNO		2	1	Accessible (demountable) ceiling. Ceiling allows access to the plenum (lay-in tiles or access panels).	1
 PARAM	783c7406-f04c-5678-99c4-1c7190c1de23	OB_AcousticRating	TEXT		2	1	Acoustic rating (STC / ASTC). Sound transmission class of the assembly.	1
-PARAM	dfd2ed76-f045-51e5-8d5e-06d3782e2da8	OB_AirLeakageRate_Lsm2	NUMBER		2	1	Air leakage rate (L/(sm2)). Tested air infiltration of the assembly.	1
+PARAM	63d4a6a0-a66c-5339-9fed-358eaccebf29	OB_AirLeakageRate	NUMBER		2	1	Air leakage rate (L/(s m2)). Tested air infiltration of the assembly.	1
 PARAM	86719345-13d1-5528-b048-2fa72ac7aa2c	OB_BarrierFree	YESNO		2	1	Barrier-free (accessible). Door meets barrier-free requirements.	1
 PARAM	4e542bbf-e07e-5371-a871-b9e235bfe630	OB_BarrierFreeFeatures	YESNO		2	1	Barrier-free features. Element meets the barrier-free design requirements that apply to it.	1
 PARAM	257502ba-a35d-5cc1-8d44-1767ddfc361b	OB_BirdFriendlyGlazing	YESNO		2	1	Bird-friendly glazing. Glazing treated to reduce bird collisions (CSA A460). Owner property set.	1
@@ -56,7 +56,7 @@ PARAM	3ca1e9af-c985-51f3-a09d-816c7e0aef41	OB_CarInsideDimensions	TEXT		2	1	Car 
 PARAM	9ac0e317-e51c-5a35-888e-0efa17d7d0c6	OB_CeilingSystem	TEXT		2	1	Ceiling system. Ceiling system, tile and suspension type.	1
 PARAM	1e1420df-eddd-5289-a06e-d65008387d16	OB_CombustibleConstruction	YESNO		2	1	Combustible construction. Assembly contains combustible materials.	1
 PARAM	9ebf5765-6427-5136-87ea-ea412dc34fb3	OB_CurtainWallSystem	TEXT		2	1	Curtain wall system. Framing system type and depth.	1
-PARAM	f90e8ef0-cc3e-55df-9e74-b79609d62fa6	OB_DesignLoad_kNm	NUMBER		2	1	Design load (kN/m). Horizontal design load on the guard. Owner property set.	1
+PARAM	4383848e-72c8-5d6f-927b-b89302efa7ba	OB_DesignLineLoad	NUMBER		2	1	Design load (kN/m). Horizontal design load on the guard. Owner property set.	1
 PARAM	a4448e7a-9361-5673-9bbd-333eed943e7b	OB_DesignTemperatureSetPoints	TEXT		2	1	Design temperature set-points (C). Heating and cooling set-points.	1
 PARAM	ef5df88b-15ca-587f-8f45-1dfab1b9564b	OB_ExtendsToStructure	YESNO		2	1	Extends to structure. Wall runs to the underside of the structure above.	1
 PARAM	a137b84c-9b01-5582-98ba-3eb3a060c88a	OB_Finish	MULTILINETEXT		2	1	Finish. Visible finish of the ceiling.	1
@@ -86,15 +86,15 @@ PARAM	21d640c4-228a-56ca-8e22-478ee4f89e01	OB_NonSlipSurface	YESNO		2	1	Non-slip
 PARAM	5b1b1ff7-b404-5552-835c-c146696eb461	OB_OccupantLoad	NUMBER		2	1	Occupant load. Design occupant load.	1
 PARAM	4b04b51f-b5ac-58e5-949d-d8fb2c935ae8	OB_OperationPartitioning	TEXT		2	1	Operation / partitioning. Panel arrangement and operation (fixed, casement, awning ...).	1
 PARAM	dea5b738-1317-5850-b57b-86f311b0bf71	OB_OperationType	TEXT		2	1	Operation type. Swing / sliding / folding operation.	1
-PARAM	bc7fa59f-cf8c-519b-8568-1d3ffa93f08a	OB_OutdoorAirVentilation_Ls	NUMBER		2	1	Outdoor-air ventilation (L/s). Design outdoor-air rate for the space.	1
+PARAM	491b9642-cbdd-5bc5-ae57-01c06299efc0	OB_OutdoorAirVentilation	HVAC_AIR_FLOW		2	1	Outdoor-air ventilation (L/s). Design outdoor-air rate for the space.	1
 PARAM	5b00a6d7-619e-5e77-9db8-dbe3193c3508	OB_PartOfAnExit	YESNO		2	1	Part of an exit. Stair or ramp is part of a required exit.	1
 PARAM	b65f95f1-116b-55f6-ae79-f8e57388ea91	OB_PerformanceClass	TEXT		2	1	Performance class (NAFS). Performance class and grade (wind, water, structural) under NAFS and the Canadian supplement.	1
 PARAM	bcfb99e9-e769-55b2-8051-6361695294b2	OB_ProgramArea	AREA		2	1	Program area (m2). Area required by the functional program.	1
-PARAM	dc6846d4-2891-5bfc-a4ab-6d74eccd996a	OB_RatedLoad_kg	NUMBER		2	1	Rated load (kg). Rated load of the car.	1
+PARAM	acdf2e4a-9ea8-50d7-ad71-bbdd53c33d53	OB_RatedLoad	NUMBER		2	1	Rated load (kg). Rated load of the car.	1
 PARAM	8d688d71-ce91-5c2c-ba65-7f37ff120b43	OB_RatedPassengers	NUMBER		2	1	Rated passengers. Rated number of passengers.	1
-PARAM	7cecdf0a-dcfc-5e44-8346-d299ead2c367	OB_RatedSpeed_ms	NUMBER		2	1	Rated speed (m/s). Rated car or step speed.	1
+PARAM	7d0a0c0b-bc52-5e70-91a2-cb9dd2f5960c	OB_RatedSpeed	NUMBER		2	1	Rated speed (m/s). Rated car or step speed.	1
 PARAM	129a675e-9bc5-5b54-a477-afe1a0ae1c98	OB_RegulatorDeviceNumber	TEXT		2	1	Regulator device number. Device number issued by the provincial regulator.	1
-PARAM	25521c22-a285-51c2-af98-816f6e5d1dde	OB_RequiredIlluminance_lx	NUMBER		2	1	Required illuminance (space) (lx). Target maintained illuminance. Belongs to the SPACE, not the luminaire (SQI GRD lists 'Nombre de LUX' on the fixture).	1
+PARAM	9426eb84-b319-5402-bddc-0fe14e776f6b	OB_RequiredIlluminance	NUMBER		2	1	Required illuminance (space) (lx). Target maintained illuminance. Belongs to the SPACE, not the luminaire (SQI GRD lists 'Nombre de LUX' on the fixture).	1
 PARAM	130d152d-a131-52aa-b9f9-588fcaccca7a	OB_RetroreflectiveSheeting	TEXT		2	1	Retroreflective sheeting. Sheeting type for road signs.	1
 PARAM	608f875f-b8f8-5f32-b5c5-e5a6f9286b25	OB_RoofingMembraneSystem	TEXT		2	1	Roofing membrane system. Membrane type of the roof assembly.	1
 PARAM	9886d4d5-7706-5ec7-8a28-125fe7c31aef	OB_STC	INTEGER		2	1	Sound transmission class (STC). Sound transmission class of the assembly, a whole number from 20 to 80.	1
@@ -121,9 +121,9 @@ PARAM	3e9e7f2b-992a-5f0e-822f-a121424eb597	OB_CoatingCorrosionProtection	TEXT		3
 PARAM	1fca5d77-2a21-5e17-9fb1-fea6e92270d8	OB_ConcreteCover	LENGTH		3	1	Concrete cover (mm). Nominal concrete cover to reinforcement.	1
 PARAM	fe94060a-4d36-5faf-8a21-5989a403643d	OB_ConcreteExposureClass	TEXT		3	1	Concrete exposure class. Exposure class (CSA A23.1 in Canada).	1
 PARAM	5de5af45-2dc9-5ef6-9964-f3893b5b0bfc	OB_DelegatedDesign	YESNO		3	1	Delegated (supplier) design. Element is designed by the supplier's engineer (joists, trusses, connections, precast).	1
-PARAM	d7c0cd8c-315b-5f11-84f7-4955272d0471	OB_DesignAxialResistance_kN	NUMBER		3	1	Design axial resistance (kN). Factored axial resistance per pile.	1
-PARAM	1ab8b906-9922-5e61-89be-f4a84f587a01	OB_DesignBearingResistance_kPa	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
-PARAM	03b6f9a2-176f-5ec2-ae58-dfc9f9144a4e	OB_DesignLiveLoad_kPa	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
+PARAM	64014356-7498-5321-9015-34a3b1d2bd95	OB_DesignAxialResistance	FORCE		3	1	Design axial resistance (kN). Factored axial resistance per pile.	1
+PARAM	40b48da4-5e7d-5e9c-9be6-a9fa5eb9ed9d	OB_DesignBearingResistance	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
+PARAM	426745f1-bff5-5ab5-b815-200055347310	OB_DesignLiveLoad	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
 PARAM	cc1f2cd3-2e4f-5b8d-a750-f1648c442d5c	OB_DiameterSection	TEXT		3	1	Diameter / section. Pile diameter or section size.	1
 PARAM	97d9e3d4-3cec-548a-9032-afcd28c95300	OB_DrainageProvisions	MULTILINETEXT		3	1	Drainage provisions. Drainage behind the wall.	1
 PARAM	c3533fc8-a506-5e8a-9fe3-879ef8d3799b	OB_FireProtection	TEXT		3	1	Fire protection. Applied fire protection (spray, board, intumescent) and rating.	1
@@ -131,102 +131,102 @@ PARAM	5d9fd607-f83c-528a-836c-66c4ab77a011	OB_FrostProtectionDepth	LENGTH		3	1	F
 PARAM	a0e15cf3-6a6b-5534-a353-137b3ec58afc	OB_IIC	INTEGER		3	1	Impact insulation class (IIC). Impact insulation class of the floor assembly, a whole number from 20 to 80.	1
 PARAM	5837d5bd-5f54-5057-afb3-3ed88b4a5e51	OB_InstallationRecord	MULTILINETEXT		3	1	Installation record. As-installed length, set or refusal and test result reference.	1
 PARAM	c0c53cb9-79ee-5b97-90d6-fb9f1e6a0024	OB_ReinforcementGrade	TEXT		3	1	Reinforcement grade. Grade of reinforcing steel.	1
-PARAM	43c350e1-7b60-5569-b8db-3f4d2e642e46	OB_ReinforcementRatio_kgm3	NUMBER		3	1	Reinforcement ratio (kg/m3). Reinforcement mass per concrete volume (for cost before detailing).	1
+PARAM	eb9df147-79e4-5ff4-a1a3-de4d0b36e8e8	OB_ReinforcementRatio	MASS_DENSITY		3	1	Reinforcement ratio (kg/m3). Reinforcement mass per concrete volume (for cost before detailing).	1
 PARAM	82f59833-01b7-5c30-a602-dc5676f2f269	OB_Span	LENGTH		3	1	Span (mm). Clear or design span between supports.	1
-PARAM	0b815374-04ec-51ea-952e-9a23ce7e3ea5	OB_TotalMass_kg	NUMBER		3	1	Total mass (kg). Total mass of reinforcement for take-off.	1
+PARAM	994e16dd-f01a-5bf0-9ecc-f4b76295f6e6	OB_TotalMass	NUMBER		3	1	Total mass (kg). Total mass of reinforcement for take-off.	1
 PARAM	2bae5797-bbc2-544c-8196-f9e3a186c193	OB_WallSystem	TEXT		3	1	Wall system. Retaining system (cantilever, MSE, gabion, soldier pile ...).	1
 PARAM	7ff90dd6-70dc-5fd7-97c3-55b470cb9da4	OB_AccessDoorProvided	YESNO		4	1	Access door provided. Duct access door is provided for inspection and reset. Owner property set.	1
 PARAM	0260cd90-ef56-59c2-a1dd-ad5f936da798	OB_ActuationOperation	TEXT		4	1	Actuation / operation. How the damper is operated (gravity, spring, motorized ...).	1
 PARAM	630c57ff-6a23-509a-8f67-0a2e00767e60	OB_CapacityControl	TEXT		4	1	Capacity control. How fan capacity is controlled.	1
 PARAM	28e22e34-d9ec-5e8f-8af8-06bf248c5793	OB_CircuitType	TEXT		4	1	Circuit type. Open or closed circuit.	1
 PARAM	e406de54-15d6-505b-a214-3421c8583550	OB_Construction	TEXT		4	1	Construction (factory / site-built). Factory-built or constructed on site.	1
-PARAM	44201596-9941-5298-9935-137558b0c7e4	OB_CoolingCapacity_kW	NUMBER		4	1	Cooling capacity (kW). Rated cooling capacity.	1
+PARAM	91c57bb0-24c0-53d5-9b08-fe7ba180b38f	OB_CoolingCapacity	HVAC_COOLING_LOAD		4	1	Cooling capacity (kW). Rated cooling capacity.	1
 PARAM	5fe0cccc-7554-5302-8bf2-2e450847463c	OB_CrossSectionShape	TEXT		4	1	Cross-section shape. Round, rectangular or flat-oval.	1
 PARAM	b25b2918-a222-5ba5-a9e5-9b8a300231fb	OB_DesignFlows	TEXT		4	1	Design flows (primary / secondary) (L/s). Design flows on each side. No common IFC property.	1
-PARAM	3eb5d3fe-0a32-56e6-ac33-1ebb8fe4f687	OB_DesignSupplyAirflow_Ls	NUMBER		4	1	Design supply airflow (L/s). Design supply airflow. IFC has no AHU-level airflow property; use owner pset or the supply fan (Pset_FanTypeCommon.NominalAirFlowRate).	1
-PARAM	18a091bb-64c7-5f48-8cba-753fc09ade66	OB_DesignSupplyTemperature_C	NUMBER		4	1	Design supply temperature (C). Design outlet water temperature.	1
-PARAM	b00c93fe-42f1-5a8e-98e9-ae99f9415e2a	OB_DesignWetBulbTemperature_C	NUMBER		4	1	Design wet-bulb temperature (C). Ambient design wet-bulb temperature.	1
+PARAM	9b0f2be8-c0e4-5424-ae97-05b4160e2cdd	OB_DesignSupplyAirflow	HVAC_AIR_FLOW		4	1	Design supply airflow (L/s). Design supply airflow. IFC has no AHU-level airflow property; use owner pset or the supply fan (Pset_FanTypeCommon.NominalAirFlowRate).	1
+PARAM	b5bf8732-38ca-5ffe-8d77-e16a270cba36	OB_DesignSupplyTemperature	PIPING_TEMPERATURE		4	1	Design supply temperature ( C). Design outlet water temperature.	1
+PARAM	20c9dbe9-46be-55fc-872f-55a2e563e1a0	OB_DesignWetBulbTemperature	HVAC_TEMPERATURE		4	1	Design wet-bulb temperature ( C). Ambient design wet-bulb temperature.	1
 PARAM	9ebff48b-2f44-596d-a66d-49a1a4fa380e	OB_DriveType	TEXT		4	1	Drive type. Traction, MRL, hydraulic ...	1
 PARAM	63359bc0-18be-5351-a176-1dad46ef0fbc	OB_DynamicStaticRating	TEXT		4	1	Dynamic / static rating. Whether the fire damper is rated to close against airflow.	1
-PARAM	48e7b24e-1181-5ce7-8f75-f6e137e8cb41	OB_ExternalStaticPressure_Pa	NUMBER		4	1	External static pressure (Pa). Design external static pressure.	1
+PARAM	1d716693-c666-5755-8180-d3f832329f95	OB_ExternalStaticPressure	HVAC_PRESSURE		4	1	External static pressure (Pa). Design external static pressure.	1
 PARAM	9a49326b-fb8c-5413-95d7-5099316e4de0	OB_FaceType	TEXT		4	1	Face type. Diffuser / grille face type.	1
 PARAM	45b04f3d-fd46-5113-b75a-25b3ec629455	OB_FanArrangement	TEXT		4	1	Fan arrangement. Blow-through or draw-through.	1
-PARAM	94f71443-392e-5642-83e4-ef313ecb83bc	OB_FanMotorPower_kW	NUMBER		4	1	Fan motor power (kW). Nameplate motor power of supply fan(s).	1
+PARAM	001db7fd-6945-54f2-a4b5-7e51ca26e329	OB_FanMotorPower	ELECTRICAL_POWER		4	1	Fan motor power (kW). Nameplate motor power of supply fan(s).	1
 PARAM	d6b243af-ce9c-5868-87d9-4e8746d6ffb7	OB_FanPowered	YESNO		4	1	Fan-powered. Terminal unit includes a fan.	1
 PARAM	576bf4fe-557d-5111-afce-c4a0e8fddfdd	OB_FilterRating	TEXT		4	1	Filter rating (MERV). Final filter efficiency.	1
 PARAM	dc51359e-0d09-54b2-b2b2-d48bb4f71184	OB_FiringOperatingMode	TEXT		4	1	Firing / operating mode. Fixed, two-step or modulating firing.	1
 PARAM	b799de3d-cedf-5759-bad3-3e8da60fe0be	OB_FlowArrangement	TEXT		4	1	Flow arrangement. Counter, cross or parallel flow.	1
 PARAM	ce910952-0fb5-5685-ab3d-c5f8407909f2	OB_FullLoadEfficiency	NUMBER		4	1	Full-load efficiency (COP). Rated coefficient of performance.	1
 PARAM	eae50db5-ca1e-54b2-9686-863a52a136d9	OB_HasIntegralDamperControl	YESNO		4	1	Has integral damper / control. Terminal includes a balancing damper or control.	1
-PARAM	549db1fe-f7ca-5fc9-91a3-ae24177a2840	OB_HeatRecoveryEffectiveness_pct	NUMBER		4	1	Heat-recovery effectiveness (%). Sensible effectiveness of the heat-recovery section.	1
-PARAM	a9e5867d-915b-5fa2-b0f0-6da4f3a79039	OB_HeatRejectionCapacity_kW	NUMBER		4	1	Heat rejection capacity (kW). Nominal capacity of the tower.	1
-PARAM	09324dfe-c37e-5b8b-9020-1dfe27ab0c17	OB_HeatRejectionRate_kW	NUMBER		4	1	Heat rejection rate (kW). Nominal heat rejected.	1
-PARAM	636a6e6e-39dd-535c-bc10-9b99b9bff5fb	OB_HeatTransferCapacity_kW	NUMBER		4	1	Heat transfer capacity (kW). Design heat transfer rate. No common IFC property.	1
-PARAM	2b74e1a2-9ebb-5bd7-a772-675c537ec259	OB_HeatingCapacity_kW	NUMBER		4	1	Heating capacity (kW). Design heating capacity.	1
-PARAM	a7395f72-f06a-53d5-a053-525616b7b056	OB_HeatingOutput_kW	NUMBER		4	1	Heating output (kW). Rated heating output. No common IFC property.	1
+PARAM	87f2504b-2344-59ff-94c4-05eb1a22f756	OB_HeatRecoveryEffectivenessPercent	NUMBER		4	1	Heat-recovery effectiveness (%). Sensible effectiveness of the heat-recovery section.	1
+PARAM	e221f2e5-5a8f-50c4-85e2-703e88a219df	OB_HeatRejectionCapacity	HVAC_COOLING_LOAD		4	1	Heat rejection capacity (kW). Nominal capacity of the tower.	1
+PARAM	ce196a31-aa9b-5fb5-b0f8-aa2e07d85484	OB_HeatRejectionRate	HVAC_COOLING_LOAD		4	1	Heat rejection rate (kW). Nominal heat rejected.	1
+PARAM	569df752-c510-5891-83df-c6ad6aa2da9a	OB_HeatTransferCapacity	HVAC_HEATING_LOAD		4	1	Heat transfer capacity (kW). Design heat transfer rate. No common IFC property.	1
+PARAM	162023f2-bc6a-52b7-9f1a-873688651426	OB_HeatingCapacity	HVAC_HEATING_LOAD		4	1	Heating capacity (kW). Design heating capacity.	1
+PARAM	0d1cce62-8656-5ade-80c1-40bbe1e4a272	OB_HeatingOutput	HVAC_HEATING_LOAD		4	1	Heating output (kW). Rated heating output. No common IFC property.	1
 PARAM	6d54be01-068d-51c9-b8fb-e5a5cd10c8e0	OB_InletSize	LENGTH		4	1	Inlet size (mm). Nominal inlet / damper diameter.	1
-PARAM	45f08c9d-d447-58ae-9e7b-391f705a705e	OB_InputPower_kW	NUMBER		4	1	Input power (kW). Nominal electrical input.	1
-PARAM	2a418373-6fd0-548b-9391-9950c9aac062	OB_InputRating_kW	NUMBER		4	1	Input rating (kW). Rated energy input.	1
-PARAM	0e3f57b1-62c3-5bf5-99e3-46730c0f160b	OB_LeakageWhenClosed_Ls	NUMBER		4	1	Leakage when closed (L/s). Leakage at the rated pressure when fully closed.	1
-PARAM	8af2ce5a-e2b1-5550-868a-e672ae0895b3	OB_MakeUpWaterRequirement_Ls	NUMBER		4	1	Make-up water requirement (L/s). Make-up water flow.	1
-PARAM	473dd2ba-d916-59de-add2-47d8c6d78a32	OB_MinimumMaximumAirflow_Ls	NUMBER		4	1	Minimum / maximum airflow (L/s). Airflow range set at commissioning.	1
-PARAM	dccb2e29-1335-5405-bd6c-d417700f80ec	OB_MinimumOutdoorAirflow_Ls	NUMBER		4	1	Minimum outdoor airflow (L/s). Minimum outdoor air (ventilation) rate.	1
+PARAM	88042a59-46e2-5b2d-b46a-8677f1719bdc	OB_InputPower	ELECTRICAL_POWER		4	1	Input power (kW). Nominal electrical input.	1
+PARAM	a96d8190-0f57-5fff-9142-5b5a817899e0	OB_InputRating	ELECTRICAL_POWER		4	1	Input rating (kW). Rated energy input.	1
+PARAM	3eac9831-8f58-5069-9b09-a40a168ebc23	OB_LeakageWhenClosed	HVAC_AIR_FLOW		4	1	Leakage when closed (L/s). Leakage at the rated pressure when fully closed.	1
+PARAM	602494f0-b8be-5b1d-b49a-1fe742d70503	OB_MakeUpWaterRequirement	PIPING_FLOW		4	1	Make-up water requirement (L/s). Make-up water flow.	1
+PARAM	08569577-4ae7-5580-82ff-86b8b41641ad	OB_MinimumMaximumAirflow	HVAC_AIR_FLOW		4	1	Minimum / maximum airflow (L/s). Airflow range set at commissioning.	1
+PARAM	41cf5fde-01ba-537d-b089-4c6f16d7f593	OB_MinimumOutdoorAirflow	HVAC_AIR_FLOW		4	1	Minimum outdoor airflow (L/s). Minimum outdoor air (ventilation) rate.	1
 PARAM	c522b3fc-16fc-5796-9e01-90383cc4e2c0	OB_NoiseCriterionAtDesignFlow	TEXT		4	1	Noise criterion (NC) at design flow. Manufacturer NC at design airflow. No IFC standard property - owner property set.	1
-PARAM	d054aca8-250a-5799-97d1-c83fe374fe57	OB_NominalAirflow_Ls	NUMBER		4	1	Nominal airflow (L/s). Nominal airflow through the damper.	1
+PARAM	b59a6bd3-ee67-5775-8938-b54c5580284a	OB_NominalAirflow	HVAC_AIR_FLOW		4	1	Nominal airflow (L/s). Nominal airflow through the damper.	1
 PARAM	7ffd681a-57b4-512b-a05f-da746eb4215e	OB_NumberOfCells	NUMBER		4	1	Number of cells. Number of cells.	1
 PARAM	21202cce-f046-51dd-b2cd-f095354d6e2b	OB_NumberOfPlates	NUMBER		4	1	Number of plates. Plate count of a plate exchanger.	1
 PARAM	89211d95-b559-5e3a-91ee-177baf031875	OB_PartLoadEfficiency	NUMBER		4	1	Part-load efficiency (IPLV). Integrated part-load value. No common IFC property.	1
-PARAM	de3092ff-b4ef-5f16-9616-7e535f2d424f	OB_PressureClass_Pa	NUMBER		4	1	Pressure class (Pa). Construction pressure class.	1
-PARAM	feff18a3-4751-5471-b4ca-cf0018a7c426	OB_PressureRating_kPa	NUMBER		4	1	Pressure rating (kPa). Maximum allowable working pressure.	1
+PARAM	67f0d85f-b647-5b6f-be24-aa1cca1a79c9	OB_PressureClass	HVAC_PRESSURE		4	1	Pressure class (Pa). Construction pressure class.	1
+PARAM	db4f70df-9ab9-5531-8133-07c8a6ce1864	OB_PressureRating	PIPING_PRESSURE		4	1	Pressure rating (kPa). Maximum allowable working pressure.	1
 PARAM	6825e8e3-2d7f-5f3c-9ac9-2742c37097cb	OB_Refrigerant	TEXT		4	1	Refrigerant. Refrigerant type and charge (owner property set).	1
 PARAM	ba921ff9-3632-5d57-885b-0dd30e2bd762	OB_ReheatType	TEXT		4	1	Reheat type. Electric, hydronic or none.	1
-PARAM	7acce98f-2d79-5088-8a4f-a9887ae3d906	OB_ReleaseTemperature_C	NUMBER		4	1	Release temperature (C). Fusible link or sensor release temperature.	1
+PARAM	f250b684-e29b-5f6f-8ec0-9680005e0243	OB_ReleaseTemperature	HVAC_TEMPERATURE		4	1	Release temperature ( C). Fusible link or sensor release temperature.	1
 PARAM	2692525e-cb5b-5de1-a38e-ee85d837e00e	OB_SealLeakageClass	TEXT		4	1	Seal / leakage class. Duct sealing or leakage class.	1
 PARAM	dd95fb12-f6f3-5dba-a1f1-f0d0efecb7ac	OB_Shape	TEXT		4	1	Shape. Face shape.	1
-PARAM	59f54f77-8ffb-5d53-9312-faf47d529410	OB_StaticPressure_Pa	NUMBER		4	1	Static pressure (Pa). Design static pressure.	1
-PARAM	50f5cda1-c8bd-5a07-a657-e8c9cbce126d	OB_ThermalEfficiency_pct	NUMBER		4	1	Thermal efficiency (%). Rated thermal or seasonal efficiency used for energy modelling.	1
+PARAM	e8699ce9-c1b6-5fd3-b724-cbaca5f64003	OB_StaticPressure	HVAC_PRESSURE		4	1	Static pressure (Pa). Design static pressure.	1
+PARAM	d6e50c52-f996-5ed4-b393-6f8f38bf7e3b	OB_ThermalEfficiencyPercent	NUMBER		4	1	Thermal efficiency (%). Rated thermal or seasonal efficiency used for energy modelling.	1
 PARAM	c85c2b7d-831b-54c4-a98c-768bdae5b970	OB_ThrowLength	LENGTH		4	1	Throw length (m). Throw at the design terminal velocity.	1
-PARAM	2482afeb-2e72-51a1-87ac-7b500d206924	OB_TotalCoolingCapacity_kW	NUMBER		4	1	Total cooling capacity (kW). Design total cooling capacity.	1
+PARAM	b1484bdc-b367-5a1d-b2ed-4cad8f6fe7ec	OB_TotalCoolingCapacity	HVAC_COOLING_LOAD		4	1	Total cooling capacity (kW). Design total cooling capacity.	1
 PARAM	8023ebe8-9213-5327-aae6-c8fe375d0609	OB_BarrierFreeFixture	YESNO		5	1	Barrier-free fixture. Fixture and mounting meet barrier-free design requirements. No IFC standard property.	1
 PARAM	98f1b834-21bf-57bf-a0c7-7186d596a887	OB_BaseDriveArrangement	TEXT		5	1	Base / drive arrangement. Base type and drive connection.	1
 PARAM	8c9070ea-a722-59a3-be4b-6537d81698c4	OB_ConnectionSize	LENGTH		5	1	Connection size (mm). Suction / discharge connection size.	1
 PARAM	f500b071-894a-5cfe-a994-76483d8206d0	OB_CoverageArea	AREA		5	1	Coverage area (m2). Area covered by the detector.	1
-PARAM	4ae2c484-1ae6-50d1-b21b-ebb35d2716c4	OB_DesignHead_kPa	NUMBER		5	1	Design head (kPa). Total dynamic head at design flow. No common IFC property.	1
+PARAM	51e5804d-eb64-5478-8711-2d5aa2d022a3	OB_DesignHead	PIPING_PRESSURE		5	1	Design head (kPa). Total dynamic head at design flow. No common IFC property.	1
 PARAM	6aa62046-4825-57ac-a098-aa0781f566ab	OB_FlowCoefficient	NUMBER		5	1	Flow coefficient (Kv / Cv). Flow coefficient used for balancing and control valve sizing.	1
 PARAM	9ead8926-4de9-503d-a6e1-040e95fff1fa	OB_FlowRateFlushVolume	TEXT		5	1	Flow rate / flush volume (L/min or Lpf). Water use per flush or per minute (water-efficiency and energy credits). No IFC standard property.	1
 PARAM	30483a46-3925-5388-b668-4a54527d5149	OB_HazardClassification	TEXT		5	1	Hazard classification. Occupancy hazard used for design (NFPA 13 as referenced by the NBC). Owner property set.	1
 PARAM	6d0f3718-bb83-5c66-97e5-b82a4feef9c8	OB_JointType	TEXT		5	1	Joint type. Jointing method (welded, grooved, soldered, push-on ...).	1
 PARAM	0637c71c-0f62-5165-b8d0-6306102a6733	OB_KFactor	NUMBER		5	1	K-factor. Discharge coefficient of the sprinkler.	1
-PARAM	669db385-9557-5c09-8b2c-f968e908caa2	OB_MotorNameplatePower_kW	NUMBER		5	1	Motor nameplate power (kW). Nameplate power of the driving motor.	1
+PARAM	b8e578cd-156a-5f7e-9794-53f4370829fe	OB_MotorNameplatePower	ELECTRICAL_POWER		5	1	Motor nameplate power (kW). Nameplate power of the driving motor.	1
 PARAM	8ff84c9e-83f1-5990-b4ef-9f3d145cb049	OB_NominalLength	LENGTH		5	1	Nominal length (mm). Nominal length.	1
-PARAM	212c3b0b-7567-5df5-b9be-11124b530443	OB_NominalSpeed_rpm	NUMBER		5	1	Nominal speed (rpm). Nominal fan speed.	1
+PARAM	d8400f18-0b7c-5552-ab3d-7f0dadd9956f	OB_NominalSpeedRpm	NUMBER		5	1	Nominal speed (rpm). Nominal shaft speed.	1
 PARAM	0ef0bba7-62fa-5fa9-a699-d0cdc06f5e07	OB_NominalWidth	LENGTH		5	1	Nominal width (mm). Nominal width.	1
 PARAM	e1692a30-c5cd-52f7-9ef1-8676d56a2b84	OB_NormallyOpen	YESNO		5	1	Normally open. Normal operating position of an isolating valve.	1
 PARAM	3dee3c89-ebfc-555a-9116-6d9519a0d58c	OB_Operation	TEXT		5	1	Operation. Manual (lever, wheel) or actuated.	1
-PARAM	14db58f9-bc85-5cc6-9cc1-ec706d064806	OB_RecoveryRate_Lh	NUMBER		5	1	Recovery rate (L/h). Recovery at the design temperature rise. No common IFC property.	1
+PARAM	47c5f72f-90ef-59ee-9cd1-17c18c89165a	OB_RecoveryRate	PIPING_FLOW		5	1	Recovery rate (L/h). Recovery at the design temperature rise. No common IFC property.	1
 PARAM	f1a22acd-b545-56f2-8824-f2ee1b79d17a	OB_Response	TEXT		5	1	Response. Standard or quick response.	1
 PARAM	af9b1f8c-d4ea-562b-8101-4e1c5f333e21	OB_SprinklerType	TEXT		5	1	Sprinkler type. Pendent, upright, sidewall, concealed ...	1
-PARAM	f600730a-fb5f-56e5-a305-ab7329527b65	OB_StorageCapacity_L	NUMBER		5	1	Storage capacity (L). Stored water volume.	1
-PARAM	780a0c1e-02c0-5630-a227-e331037e1b96	OB_StorageSetPoint_C	NUMBER		5	1	Storage set-point (C). Storage temperature (Legionella control). Owner property set.	1
-PARAM	92cabb78-4683-5744-bb8c-249f2f098103	OB_TemperatureRating_C	NUMBER		5	1	Temperature rating (C). Activation temperature.	1
+PARAM	069a040a-4c98-531d-80a6-4afb30de5d9e	OB_StorageCapacity	VOLUME		5	1	Storage capacity (L). Stored water volume.	1
+PARAM	cac0895a-e497-5fa6-9bd4-ee24e9fead39	OB_StorageSetPoint	PIPING_TEMPERATURE		5	1	Storage set-point ( C). Storage temperature (Legionella control). Owner property set.	1
+PARAM	3f19d3af-4b65-56a0-a2b5-687349515861	OB_TemperatureRating	PIPING_TEMPERATURE		5	1	Temperature rating ( C). Activation temperature.	1
 PARAM	0ac19865-4245-55c7-b3f3-87d9b0ce07ba	OB_ValveMechanism	TEXT		5	1	Valve mechanism. Ball, butterfly, gate, globe, check ...	1
 PARAM	2ae670cd-fb06-59a6-9e7f-7e89d4c07805	OB_VariableFrequencyDrive	YESNO		5	1	Variable-frequency drive. Motor is controlled by a VFD. Owner property set.	1
-PARAM	55a21ab7-a531-5e97-9a45-ccf26a1d695d	OB_WorkingPressureRating_kPa	NUMBER		5	1	Working pressure rating (kPa). Rated working pressure of pipe and fittings.	1
-PARAM	0202c9d2-c9a5-5e5a-9dbb-f78d5934f3e9	OB_WorkingTestPressure_kPa	NUMBER		5	1	Working / test pressure (kPa). Rated working and test pressure.	1
+PARAM	56ed7f95-149e-5527-8eb3-81678d4b79f0	OB_WorkingPressureRating	PIPING_PRESSURE		5	1	Working pressure rating (kPa). Rated working pressure of pipe and fittings.	1
+PARAM	faf61c54-9b92-54d5-bc41-d54c46eb8b7d	OB_WorkingTestPressure	PIPING_PRESSURE		5	1	Working / test pressure (kPa). Rated working and test pressure.	1
 PARAM	f7bf608d-5c6d-54f3-95d5-35f9a3df21bd	OB_CSAConfiguration	TEXT		6	1	CSA configuration. Receptacle configuration (CSA C22.2 No. 42).	1
 PARAM	b33a8479-fe6b-5ba7-b45a-f52c3511e66f	OB_CatalogueArticleNumber	TEXT		6	1	Catalogue / article number. Full ordering code of the product.	1
 PARAM	2cf25718-52b9-549b-8993-8195061770bc	OB_ColourRenderingIndex	INTEGER		6	1	Colour rendering index. CRI (Ra) of the light source.	1
 PARAM	af0d7b05-3b1e-5736-895b-72c4868da022	OB_DetectionSetPoint	TEXT		6	1	Detection set point. Set point of heat, smoke or fire detection.	1
 PARAM	b729f40e-f33e-547d-a6cc-148053c7c9fb	OB_DeviceAddress	TEXT		6	1	Device address. Loop and device address in the fire alarm panel. Owner property set.	1
-PARAM	7cb6a881-e868-5a9f-9dfc-db597a90e0e0	OB_Efficiency_pct	NUMBER		6	1	Efficiency (%). Rated efficiency (CSA C802 for distribution transformers).	1
+PARAM	1bd82ee8-d933-5316-a459-1e171c4e3d23	OB_EfficiencyPercent	NUMBER		6	1	Efficiency (%). Rated efficiency (CSA C802 for distribution transformers).	1
 PARAM	0ab15a8a-01e8-5a9f-8f14-5a858cc7ac32	OB_EmergencySecurityLightingType	TEXT		6	1	Emergency / security lighting type. Whether and how the fixture serves emergency lighting.	1
-PARAM	8fa1172b-6c66-5068-aaee-aca70202d44f	OB_FillRatio_pct	NUMBER		6	1	Fill ratio (%). Cable fill as a share of capacity. Owner property set.	1
-PARAM	580acb15-8f8b-5619-a444-1d4840ecd19e	OB_FuelAutonomy_h	NUMBER		6	1	Fuel autonomy (h). Run time at full load from on-site fuel (CSA C282).	1
-PARAM	cde9005b-6d19-59ea-87b0-894ccf55abcd	OB_FuelTankCapacity_L	NUMBER		6	1	Fuel tank capacity (L). Base or day tank capacity.	1
-PARAM	43f9d2a6-3d22-5dda-99a5-700f7f3bb09e	OB_GeneratorEfficiency_pct	NUMBER		6	1	Generator efficiency (%). Electrical efficiency of the generator.	1
+PARAM	82b97f11-7ce9-57e2-99ca-d2b1e50f5a7f	OB_FillRatioPercent	NUMBER		6	1	Fill ratio (%). Cable fill as a share of capacity. Owner property set.	1
+PARAM	3a16815b-8c98-555e-a0a9-3353ef637369	OB_FuelAutonomyHours	NUMBER		6	1	Fuel autonomy (h). Run time at full load from on-site fuel (CSA C282).	1
+PARAM	8b0bae95-373d-5636-be3f-43bc2ba3bc3f	OB_FuelTankCapacity	VOLUME		6	1	Fuel tank capacity (L). Base or day tank capacity.	1
+PARAM	8a0f1e92-4135-5f7b-9ab6-b288159aeffa	OB_GeneratorEfficiencyPercent	NUMBER		6	1	Generator efficiency (%). Electrical efficiency of the generator.	1
 PARAM	e01bb3e5-b7fc-54d3-8d7c-5145a6c3e817	OB_GroundFaultProtected	YESNO		6	1	Ground-fault protected (GFCI). Device is or is protected by a ground-fault circuit interrupter.	1
 PARAM	fe99153b-66b1-5b73-9f00-92b6a3f34c3a	OB_HasCover	YESNO		6	1	Has cover. Tray is fitted with a cover.	1
-PARAM	c6986814-3d58-51b2-8e52-30bad9c8e228	OB_HeatGainToSpace_W	NUMBER		6	1	Heat gain to space (W). Sensible heat released to the occupied space (feeds load calcs).	1
+PARAM	3bad14d6-dcdd-5051-86b9-3f41a4c266c0	OB_HeatGainToSpace	HVAC_COOLING_LOAD		6	1	Heat gain to space (W). Sensible heat released to the occupied space (feeds load calcs).	1
 PARAM	840d722d-5d6e-5a55-9351-3d003d034de5	OB_IPRating	TEXT		6	1	IP rating. Ingress protection rating (wet / damp locations).	1
 PARAM	b48ae904-c9d7-5e5e-a81e-2a86c2aa898f	OB_Impedance	TEXT		6	1	Impedance (%). Short-circuit impedance.	1
 PARAM	6de83961-5206-5b1d-8324-cec7f103b281	OB_LampLightSourceType	TEXT		6	1	Lamp / light source type. Light-emitting technology of the source.	1
@@ -239,29 +239,29 @@ PARAM	0137d767-d4eb-582f-9513-235f0e5c5099	OB_NumberOfSockets	NUMBER		6	1	Number
 PARAM	e117e9b2-92ef-5bc0-93a8-1c8d8fee26d7	OB_OnEmergencyLifeSafetyPower	YESNO		6	1	On emergency / life-safety power. Element is fed from the emergency or life-safety power system. Owner property set.	1
 PARAM	fe104e4d-70e4-554e-b596-afeea8ebfd04	OB_Placing	TEXT		6	1	Placing (ceiling / wall / floor ...). Where the luminaire is placed.	1
 PARAM	d05f6ea2-5e2e-524f-bb23-ef01f5f93c44	OB_PowerSource	TEXT		6	1	Power source. PoE, 24 V or line voltage.	1
-PARAM	cc8f359d-b8af-5416-842a-c2319d5acabe	OB_PrimaryVoltage_V	NUMBER		6	1	Primary voltage (V). Primary voltage.	1
-PARAM	c967ff19-707a-5aac-8ebc-2153db381ac1	OB_RatedOutput_kW	NUMBER		6	1	Rated output (kW). Standby (or prime) rated output.	1
-PARAM	752f0555-9312-557f-b9e6-1496ea9c326f	OB_RatedPower_kVA	NUMBER		6	1	Rated power (kVA). Rated apparent power.	1
-PARAM	76ada84a-83d0-5ff2-b4bc-7c67c3e3ccb0	OB_SecondaryVoltage_V	NUMBER		6	1	Secondary voltage (V). Secondary voltage.	1
+PARAM	bcc1634f-11ae-5e76-b296-ae077b1fd9a7	OB_PrimaryVoltage	ELECTRICAL_POTENTIAL		6	1	Primary voltage (V). Primary voltage.	1
+PARAM	3b09cad1-c083-517b-89fa-f794d9b589b9	OB_RatedApparentPower	ELECTRICAL_APPARENT_POWER		6	1	Rated power (kVA). Rated apparent power.	1
+PARAM	90803070-11cf-5e4e-a5c1-f15b0586a2fe	OB_RatedOutput	ELECTRICAL_POWER		6	1	Rated output (kW). Standby (or prime) rated output.	1
+PARAM	c85e628c-7857-51f0-b6c7-36fc97bdc96c	OB_SecondaryVoltage	ELECTRICAL_POTENTIAL		6	1	Secondary voltage (V). Secondary voltage.	1
 PARAM	4f2e244a-91aa-58d0-afca-c8a5b7b3eaa2	OB_SecurityZone	TEXT		6	1	Security zone. Security zone the device controls or monitors. Owner property set.	1
 PARAM	51ba43d1-70c1-52df-93e9-9f102a6048d8	OB_SwitchFunction	TEXT		6	1	Switch function. On/off, two-way, dimmer ...	1
 PARAM	a6c8a51e-c02f-5331-8462-eea906494bd9	OB_TrayConduitType	TEXT		6	1	Tray / conduit type. Ladder, ventilated tray, EMT, RMC, PVC ...	1
 PARAM	7b74fc42-5d12-58de-8bc9-604233b32122	OB_Type	TEXT		6	1	Type (dry / liquid-filled). Insulation medium and temperature rise. No common IFC property.	1
 PARAM	235cc176-c2e5-52f2-8df2-e63e890ffffd	OB_VectorGroup	TEXT		6	1	Vector group. Winding connection and phase shift.	1
 PARAM	f02b870d-5d2d-5609-bc52-148a02f50673	OB_VideoResolution	TEXT		6	1	Video resolution. Camera resolution.	1
-PARAM	180e7034-d21a-5157-b64a-c119caae4873	OB_VisualSignalIntensity_cd	NUMBER		6	1	Visual signal intensity (cd). Strobe intensity of visual signal appliances.	1
+PARAM	bf3d4bda-a2db-5214-acea-2ddd481da703	OB_VisualSignalIntensity	NUMBER		6	1	Visual signal intensity (cd). Strobe intensity of visual signal appliances.	1
 PARAM	af65a49a-afde-5b20-9fd2-cbd991fb448c	OB_BarrierSystemTestLevel	TEXT		7	1	Barrier system / test level. Barrier system and crash test level.	1
 PARAM	1bf01e2b-0e11-5c1b-9834-22bbb87f8a96	OB_BeddingClass	TEXT		7	1	Bedding class. Bedding and embedment.	1
 PARAM	91db36d0-40e1-51c8-93f7-9877216a1a27	OB_ChamberSize	TEXT		7	1	Chamber size (mm). Chamber diameter or length x width.	1
 PARAM	cc961b22-6179-5a1c-a992-702eb48240cb	OB_CoordinateReferenceSystem	TEXT		7	1	Coordinate reference system. Horizontal datum and projection, and vertical datum.	1
 PARAM	03bc3ca7-001f-56e0-884e-ee9ce64f84ac	OB_CoverFrame	TEXT		7	1	Cover / frame. Cover material and load rating.	1
-PARAM	0854613c-e882-573b-952a-76ae311bf893	OB_CrossSlope_pct	NUMBER		7	1	Cross slope (%). Cross slope for drainage.	1
+PARAM	397a1ed4-cb74-5afd-978f-033eae7ed73a	OB_CrossSlopePercent	NUMBER		7	1	Cross slope (%). Cross slope for drainage.	1
 PARAM	4265a600-5010-558a-bac6-66508dc24e18	OB_CulvertOpening	TEXT		7	1	Culvert opening (mm). Internal width and clear depth of a culvert.	1
 PARAM	3603e3f5-adca-57bc-9f19-748f3b17a6f7	OB_CurbType	TEXT		7	1	Curb type. Curb profile, upstand and mountability.	1
 PARAM	8db7bbb6-3076-5b03-9d3d-df5ba1e64e51	OB_CutFillVolumes	VOLUME		7	1	Cut / fill volumes (m3). Earthworks quantities.	1
 PARAM	948a50cd-76f9-5c2f-a607-9a9b6932ec5b	OB_Depth	LENGTH		7	1	Depth (m). Rim to invert depth.	1
 PARAM	c0b770e1-db00-5c40-9836-54a111b63ebe	OB_DepthOfCover	LENGTH		7	1	Depth of cover (mm). Minimum cover over the crown.	1
-PARAM	c229d5fa-5fe9-584f-ab9a-10092d5b3810	OB_DesignSpeed_kmh	NUMBER		7	1	Design speed (km/h). Design speed of the road segment.	1
+PARAM	167c6fe0-4f4a-5de9-902b-33b3ed7bcaa4	OB_DesignSpeed	NUMBER		7	1	Design speed (km/h). Design speed of the road segment.	1
 PARAM	5a52b401-ac2a-528d-b25c-c14c62950f96	OB_DropStructure	YESNO		7	1	Drop structure. Chamber includes a backdrop / drop pipe.	1
 PARAM	d1a0f61c-00b8-536c-ba1f-4edb5166e2b3	OB_EndTerminal	TEXT		7	1	End terminal. Terminal type (if element is a terminal).	1
 PARAM	77dade24-dfc8-5159-877f-51f4a828386a	OB_FromToStructure	TEXT		7	1	From / to structure. Upstream and downstream structures (network topology).	1
@@ -270,7 +270,7 @@ PARAM	e0df708a-22fe-5c26-be90-58a45feaf2be	OB_HasStepsLadder	YESNO		7	1	Has step
 PARAM	00b8a3c6-59a1-5ceb-89d3-a36d2f78f4bd	OB_InvertElevation	LENGTH		7	1	Invert elevation(s) (m). Invert of the chamber and of each connected pipe.	1
 PARAM	d1de3aa4-d766-5e14-bb83-93c2364cac80	OB_LaneWidth	LENGTH		7	1	Lane width (m). Through-lane width.	1
 PARAM	a31f1055-bacf-5f05-9479-c4cfe6264478	OB_LayerFunction	TEXT		7	1	Layer function. Surface, binder, base, subbase or subgrade layer.	1
-PARAM	f5b29f37-b125-5d01-bb74-e7494ccbdaeb	OB_LayerMass_t	NUMBER		7	1	Layer mass (t). Mass of the layer (asphalt tonnage).	1
+PARAM	3e387a5c-c473-5ecd-97b8-7961819c6897	OB_LayerMass	NUMBER		7	1	Layer mass (t). Mass of the layer (asphalt tonnage).	1
 PARAM	de5d3e52-618d-535d-b8a7-fc4c9e95b7f4	OB_LayerThickness	LENGTH		7	1	Layer thickness (mm). Nominal thickness of the layer.	1
 PARAM	38ada2e5-9e52-52be-824e-4268c9f8c417	OB_LayerVolume	VOLUME		7	1	Layer volume (m3). Volume of the layer for take-off.	1
 PARAM	73bda9dc-da6b-501c-a80f-e697abfb6376	OB_MixMaterialSpecification	TEXT		7	1	Mix / material specification. Mix type, binder grade or aggregate gradation.	1
@@ -283,12 +283,12 @@ PARAM	4f1185af-24b4-56d2-87f2-7669e59dbbd5	OB_PavementType	TEXT		7	1	Pavement ty
 PARAM	958209e2-fad2-52f6-8e98-7c9c4062f48e	OB_PipeClass	TEXT		7	1	Pipe class. Pipe class, DR / SDR or strength class.	1
 PARAM	8eb95d71-d0bc-5f46-8468-178b766fc0c0	OB_PostSpacing	LENGTH		7	1	Post spacing (mm). Post spacing.	1
 PARAM	b0bbe208-c5e8-5638-ade7-896b3b2b9aa1	OB_RimCoverElevation	LENGTH		7	1	Rim / cover elevation (m). Elevation of the cover or grate.	1
-PARAM	e11a116b-bcf8-5560-b0aa-8d0eb1f9efac	OB_RoughnessAtHandover_mkm	NUMBER		7	1	Roughness (IRI) at handover (m/km). Measured International Roughness Index.	1
+PARAM	9fdcc4cb-a70e-5dc6-8183-2e836d6dfb03	OB_RoughnessIRIAtHandover	NUMBER		7	1	Roughness (IRI) at handover (m/km). Measured International Roughness Index.	1
 PARAM	e69631c3-fe17-57cd-9da0-d4eea7b88a83	OB_SiteArea	AREA		7	1	Site area (m2). Total site area.	1
 PARAM	7d7beddf-eb63-56bd-97cc-636f7891b101	OB_SurveySourceAndDate	TEXT		7	1	Survey source and date. Source and date of the topographic data.	1
 PARAM	ca53ac2c-5dd3-5d33-b542-ca85fd951888	OB_TransitionSection	YESNO		7	1	Transition section. Element is a transition between barrier systems.	1
 PARAM	70116548-10e4-5c5c-b22f-2d1f2930baa4	OB_UtilityService	TEXT		7	1	Utility service. Storm, sanitary, combined, water, gas, electrical duct bank ...	1
-PARAM	f8fa217d-d1ac-54be-80c3-0022afa5a350	OB_ApproachSpeed_kmh	NUMBER		8	1	Approach speed (km/h). Approach speed used for sighting and braking.	1
+PARAM	fd7262c1-5cdf-5c0e-82f3-d1caba8c40de	OB_ApproachSpeed	NUMBER		8	1	Approach speed (km/h). Approach speed used for sighting and braking.	1
 PARAM	2b363b92-fc51-5632-b78e-196558e0234e	OB_BallastDepth	LENGTH		8	1	Ballast depth (mm). Ballast depth below the tie.	1
 PARAM	48dff494-d3cb-5aae-aa05-cf8eb7c8c406	OB_BallastedTrack	YESNO		8	1	Ballasted track. Ballasted (true) or slab / embedded track (false).	1
 PARAM	49097711-ebf9-57f8-b2a3-e57f73b9a8db	OB_Cant	LENGTH		8	1	Cant (superelevation) (mm). Applied cant on curves (from the cant alignment).	1
@@ -298,7 +298,7 @@ PARAM	88df1f47-eb32-5364-8a98-edf4a963eb15	OB_DesignCodeAndLiveLoad	TEXT		8	1	De
 PARAM	ddcfe105-f96d-5a54-8df1-33acf7027dbe	OB_DesignMovementRange	TEXT		8	1	Design movement range (mm). Longitudinal and transverse movement range.	1
 PARAM	f0d18794-bda0-5b99-aa15-7eb484d81612	OB_DisplacementAccommodated	YESNO		8	1	Displacement accommodated. Bearing allows translation.	1
 PARAM	572fafe0-1704-56f9-9dcf-16fa998abaf3	OB_DivergingRadius	LENGTH		8	1	Diverging radius (m). Radius of the diverging route.	1
-PARAM	d0873dc4-df06-5ab9-8be5-07f8dcc8f2b9	OB_DivergingSpeed_kmh	NUMBER		8	1	Diverging speed (km/h). Maximum speed on the diverging route.	1
+PARAM	9b5dc134-9e50-5aac-8ab4-3ff896b61076	OB_DivergingSpeed	NUMBER		8	1	Diverging speed (km/h). Maximum speed on the diverging route.	1
 PARAM	ef93f530-b735-5e07-bebf-fffaf3b2e0f0	OB_EdgeOffsetFromTrack	LENGTH		8	1	Edge offset from track (mm). Horizontal distance from track centreline to platform edge. Owner property set.	1
 PARAM	274cc9f5-dd0d-560b-9528-b8e0b398a076	OB_ElectricalClearance	LENGTH		8	1	Electrical clearance (mm). Minimum electrical clearance to structures.	1
 PARAM	0a888ead-7e76-5888-95e6-38a5f6d18fc6	OB_FasteningSystem	TEXT		8	1	Fastening system. Rail fastening system.	1
@@ -306,7 +306,7 @@ PARAM	1eb78d4e-0f91-58fe-a08b-3f61c653518f	OB_GasketWaterproofing	TEXT		8	1	Gask
 PARAM	1ee76d2c-1088-5547-9445-3d1eca27451a	OB_Hand	TEXT		8	1	Hand. Left or right hand.	1
 PARAM	52f02467-a068-52e0-ab1f-34d24d65bd75	OB_InspectionElementReference	TEXT		8	1	Inspection element reference. Element code in the owner's structure inspection manual.	1
 PARAM	025e91b7-e1f5-5e62-b111-cb2778cdfa88	OB_InternalDiameter	LENGTH		8	1	Internal diameter (mm). Internal diameter of the lining.	1
-PARAM	245963fb-8155-50a9-b53c-264485bab79d	OB_LineSpeed_kmh	NUMBER		8	1	Line speed (km/h). Design or permitted speed. Owner property set.	1
+PARAM	156288cf-81e5-5523-ad32-e5bb30c2c115	OB_LineSpeed	NUMBER		8	1	Line speed (km/h). Design or permitted speed. Owner property set.	1
 PARAM	983c2f72-5116-50b5-a110-3bb279763b98	OB_LiningThickness	LENGTH		8	1	Lining thickness (mm). Segment or lining thickness.	1
 PARAM	1f39a7eb-2af1-59a0-9a3c-324d972b299f	OB_NumberOfLampsAspects	NUMBER		8	1	Number of lamps / aspects. Number of lamps.	1
 PARAM	0283bc8b-4e93-5ab4-bd58-1ae973622da0	OB_PlatformHeightAboveRail	LENGTH		8	1	Platform height above rail (mm). Height of the platform edge above top of rail. Owner property set.	1
@@ -335,7 +335,7 @@ PARAM	5f9f453b-bd16-596a-9a1c-8aabeeab961d	OB_TieSpacing	LENGTH		8	1	Tie spacing
 PARAM	c43473a3-c52f-5c96-a0ab-ffd0883da08a	OB_TrackGauge	LENGTH		8	1	Track gauge (mm). Nominal gauge.	1
 PARAM	740fde81-5e64-51dd-9ade-fa2656a00e5c	OB_TrackIdentifier	TEXT		8	1	Track identifier. Track number or ID used by operations.	1
 PARAM	dac3e981-c200-5819-86a5-bd6403cb5b5f	OB_TurnoutType	TEXT		8	1	Turnout type. Turnout designation.	1
-PARAM	79dbd273-c20f-5520-9aa2-00a48d5da067	OB_VerticalLoadCapacity_kN	NUMBER		8	1	Vertical load capacity (kN). Factored vertical capacity of the bearing.	1
+PARAM	50f2f576-92f4-5273-b53b-74063bd34f53	OB_VerticalLoadCapacity	FORCE		8	1	Vertical load capacity (kN). Factored vertical capacity of the bearing.	1
 PARAM	bf946e13-9c2f-5167-a50e-cc05abeb128e	OB_WearingSurfaceWaterproofing	TEXT		8	1	Wearing surface / waterproofing. Deck protection system.	1
 PARAM	71ca8f51-29df-554b-ae4b-4f90a857311e	OB_AircraftServed	TEXT		9	1	Aircraft served. Range of aircraft the bridge must reach, by aerodrome reference code letter or by aircraft model.	1
 PARAM	db066e0e-5a05-57ef-9d18-7309f40f9cc3	OB_BaggageSystemFunction	TEXT		9	1	Baggage system function. Role of the section in the baggage flow: check-in, collector, screening, sortation, make-up, early bag storage, transfer or reclaim.	1
@@ -344,7 +344,7 @@ PARAM	7a711f47-05d8-5d65-b6d0-9d77f6480dc6	OB_BoardingBridgeType	TEXT		9	1	Board
 PARAM	fda9ff10-ea98-540e-9827-dc5cdf571ae3	OB_CabFloorHeightRange	TEXT		9	1	Cab floor height range. Lowest and highest cab floor height, which sets the aircraft door sills the bridge can reach.	1
 PARAM	766e8af9-b2ad-5395-a231-2418ed17f131	OB_ControlZone	TEXT		9	1	Control zone. Motor control panel or control zone that powers and controls the section.	1
 PARAM	6e51951f-cb7b-5142-8bae-27aeb904111e	OB_ConveyorSectionID	TEXT		9	1	Conveyor section ID. Identifier the controls use for the section, so the model, the control screens and the maintenance system name it the same way.	1
-PARAM	e7e48ad2-adc8-5ace-8e51-fde75857e572	OB_ConveyorSpeed_ms	NUMBER		9	1	Conveyor speed (m/s). Design belt speed of the section.	1
+PARAM	4fcc232a-492b-58c5-bf3c-4e50a090d705	OB_ConveyorSpeed	NUMBER		9	1	Conveyor speed (m/s). Design belt speed of the section.	1
 PARAM	2e0d728f-2487-51b9-9598-7348eda45c61	OB_DesignThroughput	NUMBER		9	1	Design throughput (bags/h). Number of bags per hour the section is designed to carry.	1
 PARAM	c026a502-cf9f-54d1-9c89-25654a43804f	OB_ExtendedLength	LENGTH		9	1	Extended length (mm). Length from rotunda centre to cab front with the tunnels fully extended.	1
 PARAM	7e66e5ab-ee48-5736-af26-015dac4545b7	OB_GateNumber	TEXT		9	1	Gate number. Gate the boarding bridge serves.	1
@@ -353,50 +353,50 @@ PARAM	bee30006-db9d-5526-b32c-acd1d2ca1d2c	OB_PreconditionedAirUnit	YESNO		9	1	P
 PARAM	4e3849d5-77a0-5092-a803-b2dddd3ef9fc	OB_RetractedLength	LENGTH		9	1	Retracted length (mm). Length from rotunda centre to cab front with the tunnels fully retracted.	1
 PARAM	066b7e6e-4d75-5ec6-9092-ae726526157e	OB_TopOfBeltHeight	LENGTH		9	1	Top of belt height (mm). Height of the conveying surface above finished floor, used to check clearances with structure, ceilings, doors and other services.	1
 PARAM	a467f973-1032-561e-b526-93996ce686e5	OB_AccuracyClass	TEXT		10	1	Accuracy class. Metering or protection accuracy class.	1
-PARAM	e8c071c5-4bf4-5fea-acae-3cbaeb789680	OB_Ampacity_A	NUMBER		10	1	Ampacity (A). Current the conductor carries at its design temperature.	1
-PARAM	8abf3abb-955f-5dfb-91a3-691059e2f2e8	OB_BasicInsulationLevel_kV	NUMBER		10	1	Basic insulation level (BIL) (kV). Lightning impulse withstand voltage.	1
-PARAM	7d152b39-8df2-5d48-bc2b-623247f9ad1d	OB_BatteryCapacity_Ah	NUMBER		10	1	Battery capacity (Ah). Rated capacity of the station battery.	1
+PARAM	6cb9ecb9-70af-5644-b99d-1f04b0f7f456	OB_Ampacity	ELECTRICAL_CURRENT		10	1	Ampacity (A). Current the conductor carries at its design temperature.	1
+PARAM	1a512bf6-75cd-5208-ac40-0d0e22874b6f	OB_BasicInsulationLevel	ELECTRICAL_POTENTIAL		10	1	Basic insulation level (BIL) (kV). Lightning impulse withstand voltage.	1
+PARAM	56e91c92-906e-57c7-9422-4ac010b8175c	OB_BatteryCapacity	NUMBER		10	1	Battery capacity (Ah). Rated capacity of the station battery.	1
 PARAM	48f963fd-5350-5ac9-9739-8bffdfd78a41	OB_BayDesignation	TEXT		10	1	Bay designation. Bay or position of the equipment in the substation layout.	1
 PARAM	7b701198-ceea-5ee3-8139-6fc8d20a0a5d	OB_BurialDepth	LENGTH		10	1	Burial depth (mm). Depth of the buried conductor, duct or cable below finished grade.	1
 PARAM	8d534f37-a707-5d6a-ab2c-60e80462c579	OB_CableInsulation	TEXT		10	1	Cable insulation. Insulation system of a high-voltage or medium-voltage cable.	1
 PARAM	149332d9-cc66-5853-89b4-407a4f19aca1	OB_CircuitDesignation	TEXT		10	1	Circuit designation. Owner's number of the line or circuit the element belongs to.	1
 PARAM	b1b4749b-de29-566b-b33a-b0e0151532e7	OB_ConductorTypeAndSize	TEXT		10	1	Conductor type and size. Conductor, bus tube or cable designation with its size.	1
 PARAM	d18982e0-83ed-5241-820c-042987c0ac41	OB_ConductorsPerPhase	INTEGER		10	1	Conductors per phase. Number of sub-conductors in each phase bundle.	1
-PARAM	84f56e98-73d2-5d2c-aff7-a479be95629b	OB_ControlVoltage_V	NUMBER		10	1	Control voltage (V). Auxiliary supply voltage of the panel or mechanism, direct current unless stated.	1
+PARAM	b0c45758-8403-5006-a9e5-c6e2719c5f55	OB_ControlVoltage	ELECTRICAL_POTENTIAL		10	1	Control voltage (V). Auxiliary supply voltage of the panel or mechanism, direct current unless stated.	1
 PARAM	78d2a96e-b825-5db4-8b58-a17ff966f490	OB_CoolingClass	TEXT		10	1	Cooling class. Cooling method code of the transformer or reactor.	1
 PARAM	2fa83447-ebe8-5cc9-b97e-0c3c505a3781	OB_DesignSag	LENGTH		10	1	Design sag (m). Sag of the span in the load case that governs clearance: maximum conductor temperature or ice.	1
-PARAM	54fbd66a-a61d-5806-b743-7efb3a3c6a38	OB_DesignTension_kN	NUMBER		10	1	Design tension (kN). Maximum design tension of the conductor, in the load case that governs.	1
+PARAM	fc958e2c-0482-5844-b26c-18435e7b9a67	OB_DesignTension	FORCE		10	1	Design tension (kN). Maximum design tension of the conductor, in the load case that governs.	1
 PARAM	b468acd1-ed85-56bd-9a29-e592610e056a	OB_DuctArrangement	TEXT		10	1	Duct arrangement. Number, size and encasement of the ducts in the bank.	1
 PARAM	ea36c311-755c-5e51-87c1-1a822757b0ab	OB_ElectricalPhase	TEXT		10	1	Electrical phase. Phase the single-phase item belongs to (A, B or C), or 3 for a three-phase unit.	1
 PARAM	f7821599-7d08-5413-bbb5-f3e4e6738f5f	OB_GISFeatureIdentifier	TEXT		10	1	GIS feature identifier. Identifier of the same object in the owner's geographic information system, so the model and the map can be joined.	1
-PARAM	3a593ec4-f74b-59db-b66f-eb96ccf0c637	OB_InsulatingGasMass_kg	NUMBER		10	1	Insulating gas mass (kg). Mass of insulating gas in the equipment as filled, for the gas inventory.	1
-PARAM	0705bae2-8b91-5301-b0b1-e5531b303ded	OB_InsulatingLiquidVolume_L	NUMBER		10	1	Insulating liquid volume (L). Volume of insulating liquid, which sizes the containment.	1
+PARAM	a488fdde-27c2-5723-8833-4009ae1464a4	OB_InsulatingGasMass	NUMBER		10	1	Insulating gas mass (kg). Mass of insulating gas in the equipment as filled, for the gas inventory.	1
+PARAM	400b7651-9437-507b-90f3-3b68bc5b5bcd	OB_InsulatingLiquidVolume	VOLUME		10	1	Insulating liquid volume (L). Volume of insulating liquid, which sizes the containment.	1
 PARAM	c8ba931e-111b-5fa2-b056-c380f15a02df	OB_InsulatingMedium	TEXT		10	1	Insulating medium. Gas, liquid or solid that insulates the live parts: SF6, vacuum, air, mineral oil, ester.	1
 PARAM	b400c877-d52f-577d-87a5-8fc39fa1299b	OB_InsulatorString	TEXT		10	1	Insulator string. Insulator material, number of units and arrangement.	1
 PARAM	05d22691-0376-5d40-bc36-fdcac8e4b8d9	OB_LandRight	TEXT		10	1	Land right. Owner's right on the land: owned, servitude (easement), permit or lease.	1
-PARAM	c308148f-255c-5765-8e2a-50a73f4f1ae8	OB_LineAngle_deg	NUMBER		10	1	Line angle ( ). Change of direction of the line at the support.	1
+PARAM	59e28099-f9ea-5c98-ab3b-3c89251e6545	OB_LineAngle	ANGLE		10	1	Line angle ( ). Change of direction of the line at the support.	1
 PARAM	67b24873-63de-5140-a4ff-4e9d0872890b	OB_LineFoundationType	TEXT		10	1	Line foundation type. Foundation of the line support: grillage, drilled shaft, rock anchor, pile.	1
 PARAM	873926c8-01ac-5408-b3ba-2abac24690bc	OB_LineStructureType	TEXT		10	1	Line structure type. Kind of line support and its function: suspension, angle, dead-end, on a lattice tower, tubular pole or wood pole.	1
 PARAM	128f12eb-5757-5dd7-b814-2ab8e15bb194	OB_LotNumber	TEXT		10	1	Lot number. Lot number in the land register (cadastre) the zone lies on.	1
-PARAM	4d8f27ed-112c-5664-a9b0-0cddbf4e8a28	OB_MaximumContinuousOperatingVoltage_kV	NUMBER		10	1	Maximum continuous operating voltage (kV). Highest voltage a surge arrester withstands continuously.	1
-PARAM	5ed1a9f1-2b49-5850-b876-973d480a83c8	OB_MeasuredGroundResistance_ohm	NUMBER		10	1	Measured ground resistance ( ). Resistance of the grounding system measured after installation.	1
+PARAM	c4d3a967-b9ed-57fa-8ace-771d3701e3b0	OB_MaximumContinuousOperatingVoltage	ELECTRICAL_POTENTIAL		10	1	Maximum continuous operating voltage (kV). Highest voltage a surge arrester withstands continuously.	1
+PARAM	02b29525-923e-538e-94e4-e0f10ad2bd9a	OB_MeasuredGroundResistance	NUMBER		10	1	Measured ground resistance ( ). Resistance of the grounding system measured after installation.	1
 PARAM	2a696146-68ea-598c-81b5-cc2286b0089c	OB_MinimumClearanceToGround	LENGTH		10	1	Minimum clearance to ground (m). Lowest design height of the conductor above ground or the crossed object in the span.	1
-PARAM	c6c92208-c994-5228-95b2-0a6de19365e8	OB_NominalSystemVoltage_kV	NUMBER		10	1	Nominal system voltage (kV). Nominal voltage of the system the equipment is connected to.	1
+PARAM	db2a8027-478d-5f18-a700-282f42929e9d	OB_NominalSystemVoltage	ELECTRICAL_POTENTIAL		10	1	Nominal system voltage (kV). Nominal voltage of the system the equipment is connected to.	1
 PARAM	0aeb59a4-b83c-57db-857d-a58dfdee5edc	OB_OperatingMechanism	TEXT		10	1	Operating mechanism. How the device is operated: spring, hydraulic, pneumatic, motor or manual.	1
 PARAM	a8e40068-0eab-5721-a04b-dfefdc180701	OB_PhaseSpacing	LENGTH		10	1	Phase spacing (mm). Centre-to-centre distance between phases.	1
 PARAM	2aee87c0-4c4b-54cc-9a1f-c78fda3fe9c5	OB_PhaseToGroundClearance	LENGTH		10	1	Phase-to-ground clearance (mm). Minimum air distance between live parts and grounded parts that the design keeps.	1
 PARAM	7f6ac95a-1a9c-5a04-bd91-ba0a0750880e	OB_ProtectionOrControlFunction	TEXT		10	1	Protection or control function. What the panel or device does in the protection and control scheme.	1
-PARAM	1293bdaa-7b31-5050-b091-6b1105a7f9f0	OB_RatedContinuousCurrent_A	NUMBER		10	1	Rated continuous current (A). Current the equipment carries continuously.	1
-PARAM	d4d7593b-b8cd-5518-bba6-8cd29a89d7ca	OB_RatedMaximumVoltage_kV	NUMBER		10	1	Rated maximum voltage (kV). Highest system voltage the equipment is rated for.	1
+PARAM	b10e4dc7-04e0-5473-8759-c44d7c0e9136	OB_RatedContinuousCurrent	ELECTRICAL_CURRENT		10	1	Rated continuous current (A). Current the equipment carries continuously.	1
+PARAM	8d1a62dc-3a11-5b65-a7b4-a509be7a0954	OB_RatedMaximumVoltage	ELECTRICAL_POTENTIAL		10	1	Rated maximum voltage (kV). Highest system voltage the equipment is rated for.	1
 PARAM	96338657-bf78-5b56-91e6-dfa6f1f22d6d	OB_RatedPowerByCoolingMode	TEXT		10	1	Rated power by cooling mode. Rated power of the transformer or reactor in each cooling mode.	1
 PARAM	8a6c81ee-2ee8-56b6-91ea-4f688d97dca8	OB_RightOfWayWidth	LENGTH		10	1	Right-of-way width (m). Width of the corridor reserved for the line.	1
-PARAM	8ceebf3c-0649-5f48-a8db-6d58746e3d5b	OB_ShortCircuitBreakingCurrent_kA	NUMBER		10	1	Rated short-circuit breaking current (kA). Fault current the device can interrupt.	1
-PARAM	a37fbdfb-aaef-55f1-b272-dfe3993afb8f	OB_ShortTimeWithstandCurrent_kA	NUMBER		10	1	Rated short-time withstand current (kA). Fault current the equipment carries for its rated duration without damage.	1
+PARAM	98fa4025-3236-5b1a-9684-214f99ead477	OB_ShortCircuitBreakingCurrent	ELECTRICAL_CURRENT		10	1	Rated short-circuit breaking current (kA). Fault current the device can interrupt.	1
+PARAM	8b6b0855-1f23-5513-9a40-3e442c3f6c57	OB_ShortTimeWithstandCurrent	ELECTRICAL_CURRENT		10	1	Rated short-time withstand current (kA). Fault current the equipment carries for its rated duration without damage.	1
 PARAM	23a6aa03-8497-5a02-9751-d8aa74036832	OB_SingleLineDiagramReference	TEXT		10	1	Single-line diagram reference. Device designation on the single-line diagram, so the model and the diagram name the same thing.	1
-PARAM	f6deb832-92bf-57aa-8122-319b96a26cde	OB_SoundPressureLevel_dBA	NUMBER		10	1	Sound pressure level (dB(A)). Guaranteed sound pressure level at rated conditions.	1
+PARAM	50af4a31-d595-5108-916a-10d5a10a6967	OB_SoundPressureLevelDBA	NUMBER		10	1	Sound pressure level (dB(A)). Guaranteed sound pressure level at rated conditions.	1
 PARAM	3b5d1e6a-ce2b-5ce7-9207-b12027c1e587	OB_SpareDucts	INTEGER		10	1	Spare ducts. Number of empty ducts left for future circuits.	1
 PARAM	7c4b03bb-1dc4-5103-b8ec-c404eb3fe651	OB_StructureHeight	LENGTH		10	1	Structure height (m). Height of the line support above its foundation.	1
-PARAM	40354e52-69e1-5c11-a3fd-b643d0a14aec	OB_SwitchingImpulseLevel_kV	NUMBER		10	1	Switching impulse level (kV). Switching impulse withstand voltage, where the voltage class calls for one.	1
+PARAM	0af48d8a-24e6-5406-8e60-b467abc5f90c	OB_SwitchingImpulseLevel	ELECTRICAL_POTENTIAL		10	1	Switching impulse level (kV). Switching impulse withstand voltage, where the voltage class calls for one.	1
 PARAM	f82b133b-badd-52ed-b82d-6f8de405eb2d	OB_TapChanger	TEXT		10	1	Tap changer. Type of tap changer and its range.	1
 PARAM	e2f4ef0f-245f-5021-b0a3-813a044ebed9	OB_TransformationRatio	TEXT		10	1	Transformation ratio. Ratio of an instrument transformer.	1
 PARAM	f217e186-3bea-52b8-82dd-a08ea1dc51a8	OB_VegetationManagementClass	TEXT		10	1	Vegetation management class. How vegetation is managed in the zone.	1

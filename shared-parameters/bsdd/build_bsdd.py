@@ -16,6 +16,13 @@ ROOT = HERE.parent.parent
 ORG, DICT, NAME = 'openbep', 'parameters', 'OpenBEP parameters'
 REF = json.loads((HERE / 'ref' / 'bsdd_codes.json').read_text(encoding='utf-8'))
 UNITS, IFC = set(REF['units']), set(REF['ifcClasses'])
+IFC_PROPS, IFC_VALUES = set(REF['ifcProperties']), REF['ifcAllowedValues']
+IFC_URI = 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/'
+# ISO 80000 dimensions (length, mass, time, electric current, temperature, amount of substance, luminous intensity).
+DIMENSION = {'mm': '1 0 0 0 0 0 0', 'm': '1 0 0 0 0 0 0', 'm²': '2 0 0 0 0 0 0', 'm³': '3 0 0 0 0 0 0', 'kg': '0 1 0 0 0 0 0', 't': '0 1 0 0 0 0 0',
+             'W': '2 1 -3 0 0 0 0', 'kW': '2 1 -3 0 0 0 0', 'Pa': '-1 1 -2 0 0 0 0', 'kPa': '-1 1 -2 0 0 0 0', 'kN': '1 1 -2 0 0 0 0',
+             'A': '0 0 0 1 0 0 0', 'kA': '0 0 0 1 0 0 0', 'V': '2 1 -3 -1 0 0 0', 'kV': '2 1 -3 -1 0 0 0', '°C': '0 0 0 0 1 0 0',
+             'm/s': '1 0 -1 0 0 0 0', 'km/h': '1 0 -1 0 0 0 0', 'l/s': '3 0 -1 0 0 0 0', 'l': '3 0 0 0 0 0 0', 'cd': '0 0 0 0 0 0 1'}
 # OpenBEP unit text -> bSDD unit code, where the two are written differently.
 UNIT_MAP = {'L/s': 'l/s', 'L': 'l', 'L/h': 'l/h', 'Ω': 'Ohm', '°': 'deg'}
 TYPES = {'TEXT': 'String', 'MULTILINETEXT': 'String', 'YESNO': 'Boolean', 'INTEGER': 'Integer'}
@@ -49,12 +56,23 @@ def build():
         e = {'Code': n, 'Name': name, 'Definition': definition, 'DataType': TYPES.get(p['type'], 'Real'), 'Uid': p['guid'],
              'CountryOfOrigin': 'CA', 'CreatorLanguageIsoCode': 'en-CA', 'Status': 'Active' if lock[n]['Status'] == 'active' else 'Inactive'}
         u = UNIT_MAP.get(s.get('u'), s.get('u'))
-        if u in UNITS: e['Units'] = [u]
+        if u in UNITS:
+            e['Units'] = [u]
+            if u in DIMENSION and e['DataType'] in ('Real', 'Integer'): e['Dimension'] = DIMENSION[u]
         elif s.get('u'): e['Definition'] += f' Unit: {s["u"]}.'
         if s.get('ex'): e['Example'] = str(s['ex'])
         vr = s.get('vr')
         if vr and vr.get('allowed'): e['AllowedValues'] = [{'Code': str(v), 'Value': str(v)} for v in vr['allowed']]
         elif vr: e['MinInclusive'], e['MaxInclusive'] = vr['min'], vr['max']
+        # The IFC 4.3 property the list maps this parameter to (lod/spec.json, ip), so software can follow the link.
+        twin = next((i for i in (s.get('ip') or []) if i in IFC_PROPS), None)
+        if twin:
+            e['PropertyRelations'] = [{'RelatedPropertyName': twin, 'RelatedPropertyUri': IFC_URI + twin, 'RelationType': 'IsSimilarTo'}]
+            # An enumerated parameter takes IFC's own list of values when our example value is one of them.
+            vals = IFC_VALUES.get(twin)
+            if vals and 'enum' in (s.get('t') or '') and str(s.get('ex')) in vals and 'AllowedValues' not in e:
+                e['AllowedValues'] = [{'Code': v, 'Value': v} for v in vals]
+        if n == 'OB_InfoStatus': e['AllowedValues'] = [{'Code': v, 'Value': v} for v in ('STAMPED', 'CONVERTED', 'UNKNOWN')]
         if lock[n]['Replaced by']: e['ReplacingObjectCodes'] = [lock[n]['Replaced by']]
         props_en.append(e)
         f = {'Code': n}
@@ -124,4 +142,4 @@ if __name__ == '__main__':
     if stale: sys.exit('Out of date: ' + ', '.join(stale) + '. Run python3 shared-parameters/bsdd/build_bsdd.py')
     en, fr = files['openbep-bsdd-en.json'], files['openbep-bsdd-fr.json']
     print(f'bSDD files {"up to date" if "--check" in sys.argv else "written"}: {len(en["Properties"])} properties, {len(en["Classes"])} classes, '
-          f'{sum(len(c["ClassProperties"]) for c in en["Classes"])} class properties; French names for {sum("Name" in p for p in fr["Properties"])} properties, French definitions for {sum("Definition" in p for p in fr["Properties"])}')
+          f'{sum(len(c["ClassProperties"]) for c in en["Classes"])} class properties, {sum("PropertyRelations" in p for p in en["Properties"])} linked to an IFC 4.3 property, {sum("AllowedValues" in p for p in en["Properties"])} with allowed values; French names for {sum("Name" in p for p in fr["Properties"])} properties, French definitions for {sum("Definition" in p for p in fr["Properties"])}')

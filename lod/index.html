@@ -2,6 +2,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenBEP LOD Specification</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="OpenBEP LOD Specification">
+<meta property="og:description" content="&quot;LOD 300&quot; alone says almost nothing. For each kind of element, this page lists what must be drawn in 3D and which Revit parameters it must carry at each level, and which BIM uses need it.">
+<meta property="og:url" content="https://openbep.com/lod/">
+<meta property="og:image" content="https://openbep.com/assets/og/lod-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -120,6 +130,96 @@ details.lvls>summary,details.caveat>summary{cursor:pointer;font-weight:600}
 details.lvls>summary{font-family:var(--f-display);font-size:16px}
 details.caveat>summary h3{display:inline;margin:0}
 @media print{.side,.filters,.top .bar,.actions,.intro .legend,.sitenav,.jump{display:none}.mcards{display:none!important}.tw{display:block!important}details.lvls,details.caveat{display:block}.layout{display:block}body{background:#fff}.tw{overflow:visible;max-height:none}}
+/* Intro illustrations: one door growing from LOD 100 to 400 (LOD 500 is a separate site check, never a step),
+   and a small LOD matrix where an element changes author at a stage. The resting state of every part is
+   the finished picture, so prefers-reduced-motion (animation off) shows it complete. */
+.lod-ills{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 6px;max-width:760px;
+  --c100:#6F8796;--c200:#2E9E8F;--c300:#2E6FD9;--c350:#7B5CC4;--c400:#D98A1C;--c500:#B23A48;--on:#fff;--on4:#16233a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lod-ills{--c100:#8FA6B4;--c200:#45B8A8;--c300:#6C9BF0;--c350:#A58BE3;--c400:#E8A548;--c500:#E0727F;--on:#0B1020;--on4:#0B1020}}
+:root[data-theme="dark"] .lod-ills{--c100:#8FA6B4;--c200:#45B8A8;--c300:#6C9BF0;--c350:#A58BE3;--c400:#E8A548;--c500:#E0727F;--on:#0B1020;--on4:#0B1020}
+.lod-ill{margin:0;padding:0;min-width:0;flex:440 1 0}
+.lod-ill.mx{flex-grow:280}
+@media (max-width:560px){.lod-ill,.lod-ill.mx{flex:1 1 100%}.lod-ill.mx{max-width:300px;margin:0 auto}}
+.lod-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.lod-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.lod-ill .hatch{stroke:var(--muted);stroke-width:.8}
+.lod-ill .ground{stroke:var(--ink);stroke-width:2}
+.lod-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.lod-ill .soft{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.lod-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+.lod-ill .rail{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.lod-ill text{font:600 9px var(--f-mono);text-anchor:middle}
+.lod-ill .lbl{fill:var(--muted);font:700 11px var(--f-display);letter-spacing:.04em}
+.lod-ill .g100{--c:var(--c100)}.lod-ill .g200{--c:var(--c200)}.lod-ill .g300{--c:var(--c300)}.lod-ill .g350{--c:var(--c350)}.lod-ill .g400{--c:var(--c400)}.lod-ill .g500{--c:var(--c500)}
+.lod-ill .s{fill:none;stroke:var(--c);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.lod-ill .s.f{fill:var(--surface)}
+.lod-ill .s.d{stroke-dasharray:5 3}
+.lod-ill .s.t{stroke-width:1}
+.lod-ill .w{fill:var(--c);fill-opacity:.14}
+.lod-ill .b{fill:var(--c)}
+.lod-ill .n{fill:var(--c)}
+.lod-ill .k rect{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.lod-ill .k text{fill:var(--muted)}
+.lod-ill .k line{stroke:var(--muted);stroke-width:1.2}
+.lod-ill .kl rect{fill:var(--c)}
+.lod-ill .kl text,.lod-ill .tagt{fill:var(--on)}
+.lod-ill .g400 .tagt,.lod-ill .kl.g400 text{fill:var(--on4)}
+.lod-ill .k5 rect{fill:var(--surface);stroke:var(--c);stroke-width:1.2;stroke-dasharray:3 2.5}
+.lod-ill .k5 text{fill:var(--c)}
+.lod-ill .sv{fill:none;stroke:var(--c);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.lod-ill .sv.d{stroke-width:1;stroke-dasharray:2 4}
+.lod-ill .ms path{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+.lod-ill .ms text{fill:var(--muted);font-size:8px}
+.lod-ill .msl path{fill:var(--accent);stroke:var(--accent);stroke-width:1.2;stroke-linejoin:round}
+.lod-ill .msl text{fill:var(--on-accent);font-size:8px}
+.lod-ill .prog{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.lod-ill .cell>rect:first-child{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.lod-ill .cell.ho>rect:first-child{fill:var(--accent-soft);stroke:var(--accent)}
+.lod-ill .cell>text{fill:var(--ink)}
+.lod-ill .cell .ch{fill:var(--c)}
+.lod-ill .cell .ct{fill:var(--on);font-size:8px}
+.lod-ill .cell.g400 .ct{fill:var(--on4)}
+.lod-ill .hand{fill:var(--accent);stroke:var(--surface);stroke-width:1.5;stroke-linejoin:round;paint-order:stroke}
+.lod-ill .p100,.lod-ill .p200{opacity:0}
+.lod-ill .p200,.lod-ill .cell,.lod-ill .hand,.lod-ill .msl{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: no-preference){
+  .lod-ill .anim,.lod-ill .anim *{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .lod-ill .anim{animation-name:li-stage}
+  .lod-ill .p100{animation-name:li-100}
+  .lod-ill .p200{animation-name:li-200}
+  .lod-ill .p300{animation-name:li-300}
+  .lod-ill .p350{animation-name:li-350}
+  .lod-ill .p400{animation-name:li-400}
+  .lod-ill .q200{animation-name:li-q200}
+  .lod-ill .q300{animation-name:li-q300}
+  .lod-ill .q350{animation-name:li-q350}
+  .lod-ill .q400{animation-name:li-q400}
+  .lod-ill .c1{animation-name:lm-c1}
+  .lod-ill .c2{animation-name:lm-c2}
+  .lod-ill .c3{animation-name:lm-c3}
+  .lod-ill .c4{animation-name:lm-c4}
+  .lod-ill .h2{animation-name:lm-h2}
+  .lod-ill .h4{animation-name:lm-h4}
+  .lod-ill .prog{animation-name:lm-prog}
+}
+@keyframes li-stage{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+@keyframes li-100{0%,16%{opacity:1}27%,100%{opacity:0}}
+@keyframes li-200{0%,16%{opacity:0;transform:translateY(5px)}27%,34%{opacity:1;transform:none}45%,100%{opacity:0;transform:none}}
+@keyframes li-300{0%,34%{opacity:0}45%,100%{opacity:1}}
+@keyframes li-350{0%,52%{opacity:0}63%,100%{opacity:1}}
+@keyframes li-400{0%,70%{opacity:0}81%,100%{opacity:1}}
+@keyframes li-q200{0%,16%{opacity:0}27%,100%{opacity:1}}
+@keyframes li-q300{0%,34%{opacity:0}45%,100%{opacity:1}}
+@keyframes li-q350{0%,52%{opacity:0}63%,100%{opacity:1}}
+@keyframes li-q400{0%,70%{opacity:0}81%,100%{opacity:1}}
+@keyframes lm-c1{0%,3%{opacity:0;transform:translateY(4px)}14%,100%{opacity:1;transform:none}}
+@keyframes lm-c2{0%,22%{opacity:0;transform:translateY(4px)}33%,100%{opacity:1;transform:none}}
+@keyframes lm-c3{0%,42%{opacity:0;transform:translateY(4px)}53%,100%{opacity:1;transform:none}}
+@keyframes lm-c4{0%,62%{opacity:0;transform:translateY(4px)}73%,100%{opacity:1;transform:none}}
+@keyframes lm-h2{0%,25%{opacity:0;transform:translateX(-12px)}37%,100%{opacity:1;transform:none}}
+@keyframes lm-h4{0%,65%{opacity:0;transform:translateX(-12px)}77%,100%{opacity:1;transform:none}}
+@keyframes lm-prog{0%,22%{stroke-dashoffset:1}33%,42%{stroke-dashoffset:.667}53%,62%{stroke-dashoffset:.333}73%,100%{stroke-dashoffset:0}}
+@media print{.lod-ills{display:none}}
 </style>
 <script src="../translations/strings.js"></script>
 <script src="../translations/i18n.js"></script>
@@ -141,6 +241,74 @@ details.caveat>summary h3{display:inline;margin:0}
   <p class="lead">"LOD 300" alone says almost nothing. For each kind of element, this page lists what must be drawn in 3D and which Revit parameters it must carry at each level, and which BIM uses need it. A BEP or contract can point to these rows, and a model checker can test them.</p>
   <p>The BEP Builder's LOD matrix sets the level of each element type at each stage. This page is what each of those cells means. Each level adds to the one before; geometry and data are listed separately because they mature at different speeds.</p>
   <p class="jump"><a href="#elements">Jump to the element list</a></p>
+  <div class="lod-ills">
+  <figure class="lod-ill">
+    <svg viewBox="0 0 440 250" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="li-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern>
+        <pattern id="li-hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern>
+      </defs>
+      <rect width="440" height="250" fill="url(#li-gp)"/>
+      <rect x="24" y="191" width="392" height="8" fill="url(#li-hp)"/>
+      <rect class="solid" x="56" y="30" width="258" height="160"/>
+      <line class="ground" x1="24" y1="190" x2="416" y2="190"/>
+      <g class="g500"><path class="sv" d="M376 141h16v10h-16zM384 151l-12 39M384 151v39M384 151l12 39M376 144h-5v4h5"/><path class="sv d" d="M366 146L247 122"/><circle class="sv" cx="242" cy="121" r="3.5"/></g>
+      <text class="lbl" x="44" y="228">LOD</text>
+      <g class="k"><line x1="118" y1="224" x2="130" y2="224"/><line x1="174" y1="224" x2="186" y2="224"/><line x1="230" y1="224" x2="242" y2="224"/><line x1="286" y1="224" x2="298" y2="224"/><rect x="74" y="214" width="44" height="20" rx="4"/><text x="96" y="227.5">100</text><rect x="130" y="214" width="44" height="20" rx="4"/><text x="152" y="227.5">200</text><rect x="186" y="214" width="44" height="20" rx="4"/><text x="208" y="227.5">300</text><rect x="242" y="214" width="44" height="20" rx="4"/><text x="264" y="227.5">350</text><rect x="298" y="214" width="44" height="20" rx="4"/><text x="320" y="227.5">400</text></g>
+      <g class="k5 g500"><rect x="362" y="214" width="44" height="20" rx="4"/><text x="384" y="227.5">500</text></g>
+      <g class="anim">
+        <g class="p100 g100"><rect class="s d w" x="145" y="70" width="80" height="120"/><path class="s t" d="M145 70L225 190M225 70L145 190"/></g>
+        <g class="p200 g200"><rect class="s f" x="149" y="74" width="72" height="116"/><rect class="w" style="fill-opacity:.3" x="149" y="74" width="72" height="116"/></g>
+        <g class="p300 g300">
+          <path class="s f" d="M143 190V68h84v122h-6V74h-72v116z"/>
+          <rect class="s f" x="149" y="74" width="72" height="116"/><rect class="w" x="149" y="74" width="72" height="116"/>
+          <path class="s t" d="M159 84h52v40h-52zM159 134h52v30h-52z"/>
+          <path class="s" d="M203 137h9"/><circle class="b" cx="212" cy="137" r="2.6"/>
+          <path class="s t" d="M149 48h72M149 44v8M221 44v8"/><text class="n" x="185" y="43">900</text>
+        </g>
+        <g class="p350 g350">
+          <path class="s d t" d="M139 190V64h92v126"/>
+          <rect class="s w" x="129" y="56" width="112" height="8"/>
+          <path class="s" style="stroke-width:2" d="M139 92h4M139 130h4M139 168h4M227 92h4M227 130h4M227 168h4"/>
+          <rect class="b" x="153" y="77" width="20" height="6" rx="1"/><path class="s" d="M172 79l13-6"/>
+        </g>
+        <g class="p400 g400">
+          <path class="b" d="M146.5 86h5v10h-5zM146.5 127h5v10h-5zM146.5 168h5v10h-5zM217.5 130h5v14h-5z"/>
+          <rect class="s w" x="155" y="171" width="60" height="14"/>
+          <path class="s t" d="M112 132h33"/><rect class="b" x="66" y="123" width="46" height="18" rx="4"/><text class="tagt" x="89" y="135.5">D-101</text>
+        </g>
+        <g class="kl g100"><rect x="74" y="214" width="44" height="20" rx="4"/><text x="96" y="227.5">100</text></g><g class="kl g200 q200"><rect x="130" y="214" width="44" height="20" rx="4"/><text x="152" y="227.5">200</text></g><g class="kl g300 q300"><rect x="186" y="214" width="44" height="20" rx="4"/><text x="208" y="227.5">300</text></g><g class="kl g350 q350"><rect x="242" y="214" width="44" height="20" rx="4"/><text x="264" y="227.5">350</text></g><g class="kl g400 q400"><rect x="298" y="214" width="44" height="20" rx="4"/><text x="320" y="227.5">400</text></g>
+      </g>
+    </svg>
+  </figure>
+  <figure class="lod-ill mx">
+    <svg viewBox="0 0 280 250" aria-hidden="true" focusable="false">
+      <rect width="280" height="250" fill="url(#li-gp)"/>
+      <line class="rail" x1="78" y1="32" x2="246" y2="32"/>
+      <g class="solid"><rect x="12" y="76" width="30" height="7"/><path d="M17 83v14M37 83v14"/></g>
+      <g><rect class="soft" x="20" y="125" width="15" height="30"/><circle cx="31" cy="141" r="1.4" fill="var(--ink)"/><path class="thin" d="M14 155h27"/></g>
+      <path class="soft" d="M11 186h20q9 0 9 9v15h-9v-12q0-3-3-3h-17z"/>
+      <g class="ms"><g transform="translate(78 32)"><path d="M0-10l10 10l-10 10l-10-10z"/><text y="3">1</text></g><g transform="translate(134 32)"><path d="M0-10l10 10l-10 10l-10-10z"/><text y="3">2</text></g><g transform="translate(190 32)"><path d="M0-10l10 10l-10 10l-10-10z"/><text y="3">3</text></g><g transform="translate(246 32)"><path d="M0-10l10 10l-10 10l-10-10z"/><text y="3">4</text></g></g>
+      <g class="anim">
+        <path class="prog" pathLength="1" d="M78 32H246"/>
+        <g transform="translate(78 32)"><g class="msl c1"><path d="M0-10l10 10l-10 10l-10-10z"/><text y="3">1</text></g></g><g transform="translate(134 32)"><g class="msl c2"><path d="M0-10l10 10l-10 10l-10-10z"/><text y="3">2</text></g></g><g transform="translate(190 32)"><g class="msl c3"><path d="M0-10l10 10l-10 10l-10-10z"/><text y="3">3</text></g></g><g transform="translate(246 32)"><g class="msl c4"><path d="M0-10l10 10l-10 10l-10-10z"/><text y="3">4</text></g></g>
+        <g class="cell c1 g100"><rect x="53" y="61" width="50" height="46" rx="5"/><text x="78" y="80">ARCH</text><rect class="ch" x="63" y="87" width="30" height="13" rx="3"/><text class="ct" x="78" y="96.5">100</text></g>
+        <g class="cell c2 g200 ho"><rect x="109" y="61" width="50" height="46" rx="5"/><text x="134" y="80">STRUCT</text><rect class="ch" x="119" y="87" width="30" height="13" rx="3"/><text class="ct" x="134" y="96.5">200</text></g>
+        <g class="cell c3 g300"><rect x="165" y="61" width="50" height="46" rx="5"/><text x="190" y="80">STRUCT</text><rect class="ch" x="175" y="87" width="30" height="13" rx="3"/><text class="ct" x="190" y="96.5">300</text></g>
+        <g class="cell c4 g350"><rect x="221" y="61" width="50" height="46" rx="5"/><text x="246" y="80">STRUCT</text><rect class="ch" x="231" y="87" width="30" height="13" rx="3"/><text class="ct" x="246" y="96.5">350</text></g>
+        <g class="cell c1 g100"><rect x="53" y="117" width="50" height="46" rx="5"/><text x="78" y="136">ARCH</text><rect class="ch" x="63" y="143" width="30" height="13" rx="3"/><text class="ct" x="78" y="152.5">100</text></g>
+        <g class="cell c2 g200"><rect x="109" y="117" width="50" height="46" rx="5"/><text x="134" y="136">ARCH</text><rect class="ch" x="119" y="143" width="30" height="13" rx="3"/><text class="ct" x="134" y="152.5">200</text></g>
+        <g class="cell c3 g300"><rect x="165" y="117" width="50" height="46" rx="5"/><text x="190" y="136">ARCH</text><rect class="ch" x="175" y="143" width="30" height="13" rx="3"/><text class="ct" x="190" y="152.5">300</text></g>
+        <g class="cell c4 g350"><rect x="221" y="117" width="50" height="46" rx="5"/><text x="246" y="136">ARCH</text><rect class="ch" x="231" y="143" width="30" height="13" rx="3"/><text class="ct" x="246" y="152.5">350</text></g>
+        <g class="cell c1 g100"><rect x="53" y="173" width="50" height="46" rx="5"/><text x="78" y="192">MECH</text><rect class="ch" x="63" y="199" width="30" height="13" rx="3"/><text class="ct" x="78" y="208.5">100</text></g>
+        <g class="cell c2 g200"><rect x="109" y="173" width="50" height="46" rx="5"/><text x="134" y="192">MECH</text><rect class="ch" x="119" y="199" width="30" height="13" rx="3"/><text class="ct" x="134" y="208.5">200</text></g>
+        <g class="cell c3 g300"><rect x="165" y="173" width="50" height="46" rx="5"/><text x="190" y="192">MECH</text><rect class="ch" x="175" y="199" width="30" height="13" rx="3"/><text class="ct" x="190" y="208.5">300</text></g>
+        <g class="cell c4 g400 ho"><rect x="221" y="173" width="50" height="46" rx="5"/><text x="246" y="192">CON</text><rect class="ch" x="231" y="199" width="30" height="13" rx="3"/><text class="ct" x="246" y="208.5">400</text></g>
+        <path class="hand h2" d="M102 71.5l9 5.5l-9 5.5z"/><path class="hand h4" d="M214 183.5l9 5.5l-9 5.5z"/>
+      </g>
+    </svg>
+  </figure>
+  </div>
   <details class="lvls" id="lvls" open><summary>What each level means</summary><div class="legend" id="legend"></div></details>
   <details class="caveat" id="cav" open><summary><h3>LOD 500 is not "more of everything"</h3></summary>
   <p>LOD 500 means the model was checked in the field after construction, to a stated accuracy. It is not a step above LOD 400, and it is never assumed: the owner asks for it, pays for it and says who surveys.</p>
@@ -258,7 +426,7 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   const pCards=(idRows.length?`<div class="mk">Identification and classification</div>${idRows.map(pCard).join('')}`:'')+(other.length?`<div class="mk">Data, by the level it is first needed</div>${other.map(pCard).join('')}`:'');
   const gSec=grs.map(g=>`<p class="note"><span class="chip">${esc(g.m)}</span> <span>${esc(g.d)}</span></p>`).join('')+Object.values(D.RW||{}).filter(w=>Object.keys(w.rows||{}).some(o=>o===c.id||grs.some(g=>g.id===o))).map(w=>`<p class="note"><span class="chip">${esc(w.m)}</span> <span>${esc(w.d)}</span></p>`).join('');
   const pRows=(idRows.length?`<tr class="k"><td colspan="${nCol}">Identification and classification</td></tr>${idRows.map(pRow).join('')}`:'')+(other.length?`<tr class="k"><td colspan="${nCol}">Data, by the level it is first needed</td></tr>${other.map(pRow).join('')}`:'');
-  $('#el').innerHTML=`<h2>${esc(c.n)}</h2>
+  $('#el').innerHTML=`<h2><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" style="width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;color:var(--accent);opacity:.85"><use href="/assets/icons.svg#i-lod"/></svg>${esc(c.n)}</h2>
   <p class="meta"><span>Revit categories:</span> <span data-notr>${esc((c.rc||[]).join(', '))}</span></p>
   <p class="meta"><span>Uniformat II:</span> <span data-notr>${esc(c.uf.map(x=>cl('uf',x)).join(' · ')||'–')}</span></p>
   <p class="meta"><span>MasterFormat:</span> <span data-notr>${esc(c.mf.map(x=>cl('mf',x)).join(' · ')||'–')}</span></p>
@@ -268,10 +436,10 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   <p class="edit"><a class="btn" href="../app/bep-builder.html#el=${c.id}">Set its levels and edit these requirements for your project</a> <span class="note">These are the OpenBEP defaults. In the BEP Builder you can move a requirement to another level, drop it, reword what a valid value is or add your own; the result goes into the BEP, the model checker and the IDS file.</span></p>
   <div class="sum">${LV.map(v=>`<div class="${+v>up?'dim':''}"><span class="chip v${v}">LOD ${v}</span>${ik?ILL.svg(ik,v):''}<div>${esc(c.g[v]||'–')}</div></div>`).join('')}</div>
   ${ik&&!['door','duct','ahu'].includes(c.id)?'<p class="note">Sketches show a typical element of this kind, not this exact element type.</p>':''}
-  <h3>Geometry: what must be drawn in 3D</h3>
+  <h3><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" style="width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;color:var(--accent);opacity:.85"><use href="/assets/icons.svg#i-model"/></svg>Geometry: what must be drawn in 3D</h3>
   ${gRows?`<p class="note tnote">✓ marks the level where a requirement starts; the shaded band shows it stays required at every higher level.</p>${up>=500?'<p class="note tnote">A dash (–) at LOD 500 means the requirement is left out there: it is not needed to run the asset.</p>':''}<div class="tw"><table><thead><tr><th>Requirement</th>${lvHead()}<th>Needed for</th></tr></thead><tbody>${gRows}</tbody></table></div><div class="mcards">${gCards}</div>`:'<p class="note">No geometry requirement matches these filters.</p>'}
   ${gHidden?`<p class="hidden-note">${gHidden} geometry requirements hidden by the filters.</p>`:''}
-  <h3>Data: Revit parameters the element must carry</h3>
+  <h3><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" style="width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;color:var(--accent);opacity:.85"><use href="/assets/icons.svg#i-params"/></svg>Data: Revit parameters the element must carry</h3>
   <div class="kinds"><div><span class="rk builtin">Revit built-in</span> Comes with Revit in every model. Nothing to add: fill it.</div><div><span class="rk shared">OpenBEP shared</span> Load it from the OpenBEP shared parameter file and add it as a project parameter on the listed categories. Its fixed GUID lets data from different projects and firms be combined, and it can be tagged and scheduled.</div><div><span class="rk family">Family parameter</span> Defined inside the family by its author; check the family before accepting it.</div></div>
   <p class="note">Plain project parameters, made without a shared parameter file, are not used: they cannot be tagged and do not keep the same identity from one project to the next.</p>
   ${pRows?`<p class="note tnote">✓ marks the level where a requirement starts; the shaded band shows it stays required at every higher level.</p>${up>=500?'<p class="note tnote">A dash (–) at LOD 500 means the requirement is left out there: it is not needed to run the asset.</p>':''}<div class="tw"><table><thead><tr><th>Parameter</th>${lvHead()}<th>Needed for</th><th>${st.ifc?'Revit parameter and IFC export':'Revit parameter'}</th></tr></thead><tbody>${pRows}</tbody></table></div><div class="mcards">${pCards}</div>`:'<p class="note">No parameter matches these filters.</p>'}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Des plans types que vous pouvez modifier · OpenBEP</title>
+<meta name="description" content="Des plans de gestion BIM types pour donneurs d’ouvrage publics et privés. Ouvrez-en un dans le Builder, changez une valeur et voyez son tableau de bord suivre.">
+<!-- Made by examples/tools/make_examples.py: edit that file, not this one. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css?v=f1d64a77">
+<style>
+.wrap{max-width:60rem}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:14px;margin:12px 0 28px}
+.ex{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column}
+.ex h3{margin:0 0 4px;font-size:1.05rem;display:inline}
+.ex .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--sunk);color:var(--muted);margin-left:6px;vertical-align:2px;align-self:flex-start;margin:4px 0 0}
+.ex .who{color:var(--muted);font-size:.92rem;margin:8px 0 6px}
+.ex .story{font-size:.95rem;margin:0 0 12px;flex:1}
+.ex .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.ex .btn{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;background:var(--surface)}
+.ex .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.ex .btn:hover{border-color:var(--accent)}
+.sim{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../fr/">OpenBEP</a>
+    <nav class="top-links">
+      <a href="../../app/bep-builder.html?lang=fr">Ouvrir le BEP Builder</a>
+      <a href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Des plans types que vous pouvez modifier</h1>
+  <p class="lede">Chaque exemple est un plan BIM complet que vous pouvez ouvrir et modifier. Son tableau de bord est simulé à partir du plan lui-même : changez une valeur dans le Builder et le tableau de bord suit, dans le même navigateur.</p>
+  <p class="sim">Les maquettes, les firmes et les chiffres des tableaux de bord sont simulés à partir du plan. Aucun projet réel n’a été mesuré. Les exemples associés à un donneur d’ouvrage nommé sont préparés par OpenBEP à partir de sources publiques; le donneur d’ouvrage ne les a pas révisés.</p>
+  <h2>Comment ça marche</h2>
+  <ol>
+    <li>Ouvrez un exemple dans le Builder. Il remplace le plan enregistré dans votre navigateur (téléchargez d’abord le vôtre si vous en avez un).</li>
+    <li>Cliquez sur <b>Voir le tableau de bord de ce plan</b>, ou ouvrez le lien du tableau de bord ici. Il s’ouvre dans un nouvel onglet.</li>
+    <li>Changez quelque chose dans le Builder : nommez un coordonnateur BIM, raccourcissez le délai de révision du donneur d’ouvrage, ajoutez un jalon. Le tableau de bord refait la simulation en quelques secondes.</li>
+  </ol>
+  <h2>Donneurs d’ouvrage publics du Québec</h2>
+  <div class="exs">
+    <article class="ex" id="montreal">
+      <h3>Ville de Montréal : l’étude de cas</h3>
+      <p class="who">Le plan de l’étude de cas de Montréal, tenu à jour avec elle. Conception-soumission-construction, plusieurs firmes de conception, puis l’entrepreneur à l’adjudication.</p>
+      <p class="story">Ouvrez le tableau de bord, puis changez une valeur dans le Builder (un responsable BIM, un délai de révision du donneur d’ouvrage) : le tableau de bord suit.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="electricite-poste">
+      <h3>Société d’État d’électricité : poste à 315-25 kV</h3>
+      <p class="who">Ingénierie de projets d’un grand réseau électrique. Poste en milieu urbain, outils de conception de postes à côté de Revit, SIG d’entreprise.</p>
+      <p class="story">Le concepteur du bâtiment de commande n’a que des modélisateurs, sans coordonnateur BIM : sa courbe reste sous la cible. Nommez-lui un coordonnateur à l’étape 7 et regardez-la remonter.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/electricite-poste.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/electricite-poste.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="infrastructures-pavillon">
+      <h3>Organisme public de grands projets : nouveau pavillon hospitalier</h3>
+      <p class="who">Gestionnaire de projet public pour un établissement de santé. Gérance de construction, maquettes natives et IFC publiés à chaque jalon.</p>
+      <p class="story">Deux coordonnateurs BIM couvrent l’équipe de conception. Retirez-en un à l’étape 7 et voyez quelle firme glisse sous la cible au jalon suivant.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/infrastructures-pavillon.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/infrastructures-pavillon.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="transports-pont">
+      <h3>Ministère des transports : reconstruction d’un pont et d’un échangeur</h3>
+      <p class="who">Direction des structures d’un ministère. Ouvrage d’art et chaussées, outils civils (Civil 3D, OpenRoads), plus bas soumissionnaire.</p>
+      <p class="story">La firme de génie routier n’a que des modélisateurs, sans coordonnateur BIM : elle remet ses données en retard. Nommez-lui un coordonnateur à l’étape 7 et comparez.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/transports-pont.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/transports-pont.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="css-ecole">
+      <h3>Centre de services scolaire : agrandissement d’une école primaire</h3>
+      <p class="who">Petite équipe des ressources matérielles, en région. Huit classes et un gymnase, école de 1962, firmes locales peu outillées en BIM.</p>
+      <p class="story">Un plan léger, avec peu d’usages BIM. La coordonnatrice de la firme d’architecture est junior, à une journée par semaine, et les plans de l’école de 1962 ne sont pas fiables. Changez l’un ou l’autre (étape 7 ou 3) et le tableau de bord suit.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/css-ecole.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/css-ecole.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="sante-bloc-operatoire">
+      <h3>Établissement de santé : réaménagement du bloc opératoire en milieu occupé</h3>
+      <p class="who">Service immobilier d’un établissement de santé. Travaux par phases dans un hôpital qui reste ouvert, gaz médicaux, équipements médicaux.</p>
+      <p class="story">Les relevés de mécanique et de gaz médicaux ne sont pas fiables : la firme de mécanique doit relever avant de modéliser, et elle part en retard. Ajoutez un balayage laser fiable à l’étape 3 et comparez.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/sante-bloc-operatoire.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/sante-bloc-operatoire.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="train-grande-vitesse">
+      <h3>Projet de train à grande vitesse : tronçon et gare</h3>
+      <p class="who">Promoteur public d’une ligne ferroviaire à grande vitesse. Partenaire privé de codéveloppement, voie, systèmes, ouvrages et une gare.</p>
+      <p class="story">Le partenaire de codéveloppement n’est pas encore choisi : son score vient de ce que l’appel de propositions et le contrat exigent. Retirez la préqualification BIM à l’étape 12 et regardez la phase de construction baisser.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/train-grande-vitesse.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/train-grande-vitesse.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+  </div>
+  <h2>Donneurs d’ouvrage privés du Québec</h2>
+  <div class="exs">
+    <article class="ex" id="promoteur-tour">
+      <h3>Promoteur immobilier : tour résidentielle de 32 étages</h3>
+      <p class="who">Direction conception-construction d’un promoteur privé. Logements locatifs et condos, gérance de construction, firmes engagées de gré à gré.</p>
+      <p class="story">La firme de mécanique et d’électricité n’a que 6 heures par semaine de coordination BIM pour une tour de 32 étages. Montez ses heures à l’étape 7 et sa courbe rattrape les autres.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/promoteur-tour.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/promoteur-tour.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="industriel-usine">
+      <h3>Propriétaire industriel : agrandissement d’une usine en exploitation</h3>
+      <p class="who">Ingénierie des installations d’un fabricant. Procédé confidentiel, réalisé en IAGC (EPCM), usine qui reste en production.</p>
+      <p class="story">Le procédé est confidentiel : aucune couche publique. Cinq points à examiner du plan nomment la firme d’IAGC et baissent son score; réglez-les et le tableau de bord suit. Les soumissionnaires ne sont pas préqualifiés en BIM (étape 12).</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/industriel-usine.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/industriel-usine.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="fonds-immeuble">
+      <h3>Fonds immobilier : rénovation d’un immeuble de bureaux occupé</h3>
+      <p class="who">Gestion d’actifs d’un fonds institutionnel. Bâtiment existant, réaménagements de locataires, décarbonation, petites firmes.</p>
+      <p class="story">Un balayage laser complet est commandé au début du mandat, donc les firmes modélisent sur une base fiable. Retirez-le à l’étape 3 et voyez les firmes ralentir.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/fonds-immeuble.openbep.json&amp;lang=fr">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/fonds-immeuble.openbep.json&amp;lang=fr&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+  </div>
+  <h2>Ailleurs dans le monde</h2>
+  <div class="exs">
+    <article class="ex" id="japon-entrepot">
+      <h3>Entrepreneur japonais en conception-construction : entrepôt logistique à Tokyo</h3><span class="tag">En japonais</span>
+      <p class="who">Service BIM d’un grand entrepreneur en conception-construction. Client privé; charpente d’acier et mécanique-électricité confiées à des sous-traitants.</p>
+      <p class="story">Les sous-traitants en charpente et en mécanique-électricité n’ont pas de coordonnateur BIM, et le tableau de bord montre le retard. Ajoutez-en un à l’étape 7 et regardez la différence.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/japon-entrepot.openbep.json&amp;lang=ja">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/japon-entrepot.openbep.json&amp;lang=ja&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+    <article class="ex" id="us-retail-store">
+      <h3>Grand détaillant américain : magasin prototype</h3><span class="tag">En anglais</span>
+      <p class="who">Normes de conception et de construction d’un grand propriétaire de commerces de détail. Prototype répété, conception-soumission-construction, équipe d’entretien interne.</p>
+      <p class="story">Ni la firme de structure ni celle de mécanique-électricité n’a de coordonnateur BIM nommé, et le propriétaire n’a pas de représentant BIM. Nommez-les aux étapes 7 et 2 et regardez le tableau de bord remonter.</p>
+      <p class="acts"><a class="btn pri" href="../../app/bep-builder.html?plan=/examples/plans/us-retail-store.openbep.json&amp;lang=en">Ouvrir dans le Builder</a> <a class="btn" href="../../app/bep-builder.html?plan=/examples/plans/us-retail-store.openbep.json&amp;lang=en&amp;view=dashboard">Voir son tableau de bord</a></p>
+    </article>
+  </div>
+</main>
+</body>
+</html>

@@ -51,3 +51,212 @@ sup+sup::before{content:",";font-size:.75em}  /* separate adjacent footnote link
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cta{color:#0B1020}}
 :root[data-theme="dark"] .cta{color:#0B1020}
 footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.9rem}
+
+/* ==========================================================================
+   Animated illustrations on /why/ only. Every selector is scoped under
+   .why-ill so nothing leaks to the other pages that load this stylesheet.
+   The base rules draw the final frame; the keyframes hold the earlier ones,
+   so prefers-reduced-motion (animation off) shows the finished picture.
+   ========================================================================== */
+.why-ill{margin:20px 0 24px;padding:0;max-width:40rem}
+.why-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.why-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.why-ill .hatch{stroke:var(--muted);stroke-width:.8}
+.why-ill .ground{stroke:var(--ink);stroke-width:2}
+.why-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.why-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+.why-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.why-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round}
+.why-ill .duct{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.why-ill .rail{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}
+.why-ill .ms path{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+.why-ill .prog{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.why-ill .big{fill:var(--ink);font:700 17px var(--f-display);letter-spacing:.02em}
+.why-ill .sm{fill:var(--ink);font:700 9.5px var(--f-display);letter-spacing:.03em}
+.why-ill .q{fill:var(--bad)}
+.why-ill .cl-o circle{fill:none;stroke:var(--ink);stroke-width:3.2}
+.why-ill .cl-f circle{fill:var(--surface)}
+.why-ill .row rect{fill:var(--accent);stroke:var(--accent);stroke-width:1}
+.why-ill .row path{fill:none;stroke:var(--surface);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .row line{stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;opacity:.7}
+.why-ill .wi-arrow path{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .shaft{stroke-dasharray:1;stroke-dashoffset:0}
+.why-ill .wi-x circle{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.why-ill .wi-x path{fill:none;stroke:var(--bad);stroke-width:1.6;stroke-linecap:round}
+.why-ill .tag rect{fill:var(--accent)}
+.why-ill .tag text{fill:#fff;font:600 10px var(--f-body);letter-spacing:.02em}
+.why-ill .tag line{stroke:var(--accent);stroke-width:1.2}
+.why-ill .tag circle{fill:var(--accent)}
+.why-ill .wi-ok circle,.why-ill .n5 circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+.why-ill .wi-ok path,.why-ill .n5 path{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .why-ill .tag text{fill:#0B1020}}
+:root[data-theme="dark"] .why-ill .tag text{fill:#0B1020}
+.why-ill .wi-cloud,.why-ill .wi-x{opacity:0}
+.why-ill .wi-pc,.why-ill .wi-ok,.why-ill .wi-doc,.why-ill .tag{transform-box:fill-box;transform-origin:center}
+
+/* Small chain inside the #fix box: uses, plan, LOD, parameters, check. */
+.why-ill.why-chain{margin:4px 0 12px;max-width:32rem}
+.why-ill.why-chain svg{background:none;border:0;border-radius:0}
+.why-ill .lk path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+@media (prefers-reduced-motion: no-preference){
+  .why-ill .wi-stage,.why-ill .wi-stage *{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .why-ill .wi-stage{animation-name:wi-stage}
+  .why-ill .wi-cloud{animation-name:wi-cloud}
+  .why-ill .wi-doc{animation-name:wi-doc}
+  .why-ill .r1{animation-name:wi-r1}
+  .why-ill .r2{animation-name:wi-r2}
+  .why-ill .r3{animation-name:wi-r3}
+  .why-ill .shaft{animation-name:wi-shaft}
+  .why-ill .head{animation-name:wi-head}
+  .why-ill .st{animation-name:wi-st}
+  .why-ill .fa{animation-name:wi-fa}
+  .why-ill .me{animation-name:wi-me}
+  .why-ill .wi-x{animation-name:wi-x}
+  .why-ill .t1{animation-name:wi-t1}
+  .why-ill .t2{animation-name:wi-t2}
+  .why-ill .t3{animation-name:wi-t3}
+  .why-ill .prog{animation-name:wi-prog}
+  .why-ill .wi-ok{animation-name:wi-ok}
+  .why-ill .nd,.why-ill .lk path{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .why-ill .n1{animation-name:wc-n1}
+  .why-ill .n2{animation-name:wc-n2}
+  .why-ill .n3{animation-name:wc-n3}
+  .why-ill .n4{animation-name:wc-n4}
+  .why-ill .n5{animation-name:wc-n5}
+  .why-ill .l1{animation-name:wc-l1}
+  .why-ill .l2{animation-name:wc-l2}
+  .why-ill .l3{animation-name:wc-l3}
+  .why-ill .l4{animation-name:wc-l4}
+}
+@keyframes wi-stage{0%{opacity:0}5%,93%{opacity:1}100%{opacity:0}}
+@keyframes wi-cloud{0%,17%{opacity:1}28%,100%{opacity:0}}
+@keyframes wi-doc{0%,19%{opacity:0;transform:translateY(6px)}31%,100%{opacity:1;transform:none}}
+@keyframes wi-r1{0%,30%{opacity:0}37%,100%{opacity:1}}
+@keyframes wi-r2{0%,34%{opacity:0}41%,100%{opacity:1}}
+@keyframes wi-r3{0%,38%{opacity:0}45%,100%{opacity:1}}
+@keyframes wi-shaft{0%,43%{stroke-dashoffset:1}53%,100%{stroke-dashoffset:0}}
+@keyframes wi-head{0%,49%{opacity:0}55%,100%{opacity:1}}
+@keyframes wi-st{0%,50%{transform:translate(-3px,3px) rotate(-4deg)}25%{transform:translate(-2px,1px) rotate(-3deg)}67%,100%{transform:none}}
+@keyframes wi-fa{0%,50%{transform:translate(30px,-18px) rotate(8deg) scale(1.14)}25%{transform:translate(33px,-22px) rotate(10deg) scale(1.14)}67%,100%{transform:none}}
+@keyframes wi-me{0%,50%{transform:translate(24px,-34px) rotate(-13deg) scale(.88)}25%{transform:translate(20px,-30px) rotate(-16deg) scale(.88)}67%,100%{transform:none}}
+@keyframes wi-x{0%,49%{opacity:1}58%,100%{opacity:0}}
+@keyframes wi-t1{0%,66%{opacity:0;transform:translateY(4px)}73%,100%{opacity:1;transform:none}}
+@keyframes wi-t2{0%,69%{opacity:0;transform:translateY(4px)}76%,100%{opacity:1;transform:none}}
+@keyframes wi-t3{0%,72%{opacity:0;transform:translateY(4px)}79%,100%{opacity:1;transform:none}}
+@keyframes wi-prog{0%,77%{stroke-dashoffset:1}86%,100%{stroke-dashoffset:0}}
+@keyframes wi-ok{0%,84%{opacity:0;transform:scale(.7)}90%,100%{opacity:1;transform:none}}
+@keyframes wc-n1{0%,4%{opacity:.28}14%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-n2{0%,20%{opacity:.28}30%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-n3{0%,36%{opacity:.28}46%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-n4{0%,52%{opacity:.28}62%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-n5{0%,68%{opacity:.28}78%,88%{opacity:1}100%{opacity:.28}}
+@keyframes wc-l1{0%,10%{stroke-dashoffset:1;opacity:1}22%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wc-l2{0%,26%{stroke-dashoffset:1;opacity:1}38%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wc-l3{0%,42%{stroke-dashoffset:1;opacity:1}54%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wc-l4{0%,58%{stroke-dashoffset:1;opacity:1}70%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* Three small diagrams further down the page: counted vs measured (wa-),
+   data at handover (wh-), owners converging on needs, contract, check (ww-). */
+.why-ill.why-count,.why-ill.why-hand,.why-ill.why-works{margin:16px 0 20px;max-width:34rem}
+.why-ill .wa-stair,.why-ill .wa-head{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .wa-stair{stroke-dasharray:1;stroke-dashoffset:0}
+.why-ill .wa-ne{fill:var(--muted);font:700 30px var(--f-display)}
+.why-ill .wa-track{fill:none;stroke:var(--line);stroke-width:11}
+.why-ill .wa-ticks{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round}
+.why-ill .wa-needle{transform-origin:372px 138px;transform:rotate(7deg)}
+.why-ill .wa-needle line{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.why-ill .wa-hub{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.why-ill .wh-key circle,.why-ill .wh-key path{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round}
+.why-ill .wh-flow{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .wh-dark rect{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.55}
+.why-ill .wh-no circle{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.why-ill .wh-no path{fill:none;stroke:var(--bad);stroke-width:1.6;stroke-linecap:round}
+.why-ill .wh-yes circle,.why-ill .w3 circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+.why-ill .wh-yes path,.why-ill .w3 path{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.why-ill .wh-yes circle{stroke-width:1.2}.why-ill .wh-yes path{stroke-width:1.6}
+.why-ill .wh-d1 circle,.why-ill .wh-d2 circle{fill:var(--accent);opacity:0}
+.why-ill .ww-chip rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+.why-ill .ww-chip text{fill:var(--ink);font:600 10px var(--f-body);letter-spacing:.04em}
+.why-ill .ww-cv path,.why-ill .ww-lk path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.why-ill .ww-dot{fill:var(--accent)}
+.why-ill .ww-sig{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round}
+@media (prefers-reduced-motion: no-preference){
+  .why-ill .wa-tiles g{animation:wa-tile 12s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.36s)}
+  .why-ill .wa-stair{animation:wa-stair 12s ease-in-out infinite}
+  .why-ill .wa-head{animation:wa-head 12s ease-in-out infinite}
+  .why-ill .wa-needle{animation:wa-needle 6s ease-in-out infinite}
+  .why-ill .wh-d1 circle{animation:wh-d1 6s linear infinite}
+  .why-ill .wh-d2 circle{animation:wh-d2 6s linear infinite}
+  .why-ill .wh-d1 circle:nth-child(2),.why-ill .wh-d2 circle:nth-child(2){animation-delay:2s}
+  .why-ill .wh-d1 circle:nth-child(3),.why-ill .wh-d2 circle:nth-child(3){animation-delay:4s}
+  .why-ill .wh-box{animation:wh-box 6s ease-in-out infinite;animation-delay:-2s;transform-box:fill-box;transform-origin:center}
+  .why-ill .ww-cv path,.why-ill .ww-lk path,.why-ill .ww-nd,.why-ill .ww-dot{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .why-ill .k1{animation-name:ww-k1}
+  .why-ill .k2{animation-name:ww-k2}
+  .why-ill .k3{animation-name:ww-k3}
+  .why-ill .k4{animation-name:ww-k4}
+  .why-ill .k5{animation-name:ww-k5}
+  .why-ill .ww-dot{animation-name:ww-dot}
+  .why-ill .w1{animation-name:ww-w1}
+  .why-ill .m1{animation-name:ww-m1}
+  .why-ill .w2{animation-name:ww-w2}
+  .why-ill .m2{animation-name:ww-m2}
+  .why-ill .w3{animation-name:ww-w3}
+}
+@keyframes wa-tile{0%{opacity:0}6%,82%{opacity:1}92%,100%{opacity:0}}
+@keyframes wa-stair{0%,4%{stroke-dashoffset:1;opacity:1}58%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wa-head{0%,54%{opacity:0}60%,88%{opacity:1}96%,100%{opacity:0}}
+@keyframes wa-needle{0%,100%{transform:rotate(3deg)}50%{transform:rotate(11deg)}}
+@keyframes wh-d1{0%{opacity:0;transform:none}6%{opacity:1}52%{opacity:1;transform:translate(138px,0)}60%{opacity:1;transform:translate(150px,10px)}70%,100%{opacity:0;transform:translate(150px,30px)}}
+@keyframes wh-d2{0%{opacity:0;transform:none}6%{opacity:1}88%{opacity:1;transform:translate(270px,0)}96%,100%{opacity:0;transform:translate(282px,0)}}
+@keyframes wh-box{0%,24%,44%,100%{transform:none}32%{transform:translateY(1.5px)}}
+@keyframes ww-k1{0%,4%{stroke-dashoffset:1;opacity:1}16%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-k2{0%,9%{stroke-dashoffset:1;opacity:1}21%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-k3{0%,14%{stroke-dashoffset:1;opacity:1}26%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-k4{0%,19%{stroke-dashoffset:1;opacity:1}31%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-k5{0%,24%{stroke-dashoffset:1;opacity:1}36%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-dot{0%,14%{opacity:0}20%,88%{opacity:1}98%,100%{opacity:0}}
+@keyframes ww-w1{0%,36%{opacity:.28}44%,88%{opacity:1}98%,100%{opacity:.28}}
+@keyframes ww-m1{0%,44%{stroke-dashoffset:1;opacity:1}53%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-w2{0%,51%{opacity:.28}59%,88%{opacity:1}98%,100%{opacity:.28}}
+@keyframes ww-m2{0%,59%{stroke-dashoffset:1;opacity:1}68%,88%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ww-w3{0%,66%{opacity:.28}74%,88%{opacity:1}98%,100%{opacity:.28}}
+/* end of /why/ illustrations */
+
+/* ==== Shared icons ====
+   One icon set for the whole site: assets/icons.svg (see assets/README.md).
+   .hi puts a small icon before a heading from CSS, so the heading's text (its translation
+   key) stays untouched: <h2 class="hi hi-plan" data-i18n>...</h2>
+   .oi sizes an inline <svg><use href="/assets/icons.svg#i-..."/></svg> to the text. */
+.hi::before{content:"";display:inline-block;width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;background:var(--accent);opacity:.85;
+  -webkit-mask:var(--hi) center/contain no-repeat;mask:var(--hi) center/contain no-repeat}
+.oi{width:1em;height:1em;flex:none;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hi-book{--hi:url(../assets/icons/book.svg)}
+.hi-building{--hi:url(../assets/icons/building.svg)}
+.hi-bulb{--hi:url(../assets/icons/bulb.svg)}
+.hi-check{--hi:url(../assets/icons/check.svg)}
+.hi-dashboard{--hi:url(../assets/icons/dashboard.svg)}
+.hi-export{--hi:url(../assets/icons/export.svg)}
+.hi-firm{--hi:url(../assets/icons/firm.svg)}
+.hi-globe{--hi:url(../assets/icons/globe.svg)}
+.hi-info{--hi:url(../assets/icons/info.svg)}
+.hi-infra{--hi:url(../assets/icons/infra.svg)}
+.hi-issue{--hi:url(../assets/icons/issue.svg)}
+.hi-label{--hi:url(../assets/icons/label.svg)}
+.hi-layers{--hi:url(../assets/icons/layers.svg)}
+.hi-lock{--hi:url(../assets/icons/lock.svg)}
+.hi-lod{--hi:url(../assets/icons/lod.svg)}
+.hi-milestone{--hi:url(../assets/icons/milestone.svg)}
+.hi-model{--hi:url(../assets/icons/model.svg)}
+.hi-owner{--hi:url(../assets/icons/owner.svg)}
+.hi-params{--hi:url(../assets/icons/params.svg)}
+.hi-payment{--hi:url(../assets/icons/payment.svg)}
+.hi-plan{--hi:url(../assets/icons/plan.svg)}
+.hi-quote{--hi:url(../assets/icons/quote.svg)}
+.hi-steps{--hi:url(../assets/icons/steps.svg)}
+.hi-terrain{--hi:url(../assets/icons/terrain.svg)}
+.hi-training{--hi:url(../assets/icons/training.svg)}
+.hi-uses{--hi:url(../assets/icons/uses.svg)}
+@media print{.hi::before{display:none}}
+@media (forced-colors:active){.hi::before{background:CanvasText}}
+/* ==== end Shared icons ==== */
