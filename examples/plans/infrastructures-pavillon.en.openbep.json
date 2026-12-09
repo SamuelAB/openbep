@@ -1,0 +1,1386 @@
+{
+ "example": false,
+ "weights": {
+  "method": 25,
+  "team": 25,
+  "capacity": 20,
+  "handover": 10,
+  "interfaces": 10,
+  "ai": 10
+ },
+ "need": {},
+ "lod": {
+  "t.ahu.ops": "500",
+  "t.pump.ops": "500",
+  "t.boiler.ops": "500",
+  "t.fan.ops": "500",
+  "t.heat_exchanger.ops": "500",
+  "t.water_heater.ops": "500",
+  "t.damper.ops": "500",
+  "t.valve.ops": "500",
+  "t.fire_alarm_device.ops": "500",
+  "t.distribution_board.ops": "500",
+  "t.transformer.ops": "500",
+  "t.elevator.ops": "500",
+  "t.door.ops": "500"
+ },
+ "project": {
+  "name": "Example: new hospital pavilion (public major-projects agency)",
+  "owner": "Public major-projects agency, for a health establishment (example)",
+  "juris": "qc",
+  "asset": "hospital",
+  "renovation": false,
+  "stages": {
+   "plan": true,
+   "concept": true,
+   "prelim": true,
+   "final": true,
+   "constr": true,
+   "ops": true
+  },
+  "current": "prelim",
+  "sensitivity": "public",
+  "interfaces": true,
+  "deliv": "cm",
+  "size": "major"
+ },
+ "owner": {
+  "maturity": 2,
+  "goals": {
+   "cost": true,
+   "change": true,
+   "handover": true,
+   "carbon": true,
+   "transparency": true,
+   "capability": true
+  },
+  "review": 10,
+  "decide": 15,
+  "records": 30,
+  "rfi": 5,
+  "provides": {
+   "drawings": true,
+   "surveys": true,
+   "standards": true,
+   "asset": true,
+   "program": true,
+   "access": true,
+   "decider": true
+  },
+  "lead": {
+   "name": "Owner’s BIM representative (name to enter)",
+   "org": "Owner, project management (unit to be named)",
+   "email": "bim.representative@example.com",
+   "phone": "514-555-0100",
+   "yrs": 8,
+   "cert": true,
+   "pc": "ws",
+   "vr": true
+  },
+  "quality": "assess",
+  "tolerance": "",
+  "conseq": {},
+  "air": {
+   "classes": {
+    "mech": true,
+    "elec": true,
+    "plumb": true,
+    "fire": true,
+    "vert": true,
+    "doors": true
+   },
+   "system": "Health establishment’s maintenance management system; the establishment names it, with its fields, before the design contract is signed",
+   "set": "owner",
+   "who": "contractor"
+  },
+  "ops": {
+   "name": "Hospital technical services lead (name to enter)",
+   "org": "Health establishment that will operate the pavilion (to be named)",
+   "email": "technical.services@example.com"
+  },
+  "design": {
+   "options": 2,
+   "hours": 120,
+   "rate": 165,
+   "show": "biweekly"
+  },
+  "cap": {
+   "have": 9,
+   "advName": "BIM adviser (name to enter)",
+   "advOrg": "Owner’s BIM expertise team (to be named)",
+   "advH": 6,
+   "train": 16
+  }
+ },
+ "records": [
+  {
+   "type": "survey",
+   "disc": "civil",
+   "cover": "all",
+   "parts": "",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "2"
+  },
+  {
+   "type": "cad",
+   "disc": "civil",
+   "cover": "most",
+   "parts": "Existing hospital campus: tunnels, steam, medical gases and electrical feeders to the new pavilion; private services partly unknown",
+   "madeBy": "owner",
+   "made": "2019",
+   "updated": "2024",
+   "legib": "na",
+   "avail": "now",
+   "rel": "partial",
+   "err": "10"
+  },
+  {
+   "type": "pdf",
+   "disc": "geo",
+   "cover": "all",
+   "parts": "Geotechnical and environmental studies of the site",
+   "madeBy": "designer",
+   "made": "2025",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": ""
+  }
+ ],
+ "opts": {
+  "survey.cad": true,
+  "survey.topo": true,
+  "survey.sue": true,
+  "survey.control": true,
+  "site.context": true,
+  "site.geo": true,
+  "site.flood": true,
+  "site.climate": true,
+  "program.rooms": true,
+  "program.sheets": true,
+  "authoring.native": true,
+  "authoring.coords": true,
+  "authoring.share": true,
+  "doc2d.all": true,
+  "doc2d.check": true,
+  "review.meetings": true,
+  "review.viewer": true,
+  "review.issues": true,
+  "vr.sessions": true,
+  "vr.users": true,
+  "energy.each": true,
+  "energy.embodied": true,
+  "energy.wlc": true,
+  "code.plans": true,
+  "code.access": true,
+  "qto.main": true,
+  "qto.uniformat": true,
+  "qto.5d": true,
+  "qto.risk": true,
+  "coord.cycle": true,
+  "coord.trades": true,
+  "coord.rules": true,
+  "interfaces.register": true,
+  "interfaces.model": true,
+  "interfaces.report": true,
+  "commission.certs": true,
+  "commission.status": true,
+  "commission.fixed": true,
+  "change.versions": true,
+  "change.linked": true,
+  "change.public": true,
+  "asbuilt.redlines": true,
+  "asbuilt.verified": true,
+  "asbuilt.lod500": true,
+  "asbuilt.ops": true,
+  "handover.list": true,
+  "handover.checked": true,
+  "handover.import": true,
+  "handover.staged": true,
+  "space.list": true,
+  "space.data": true,
+  "maint.tasks": true,
+  "maint.access": true,
+  "monitor.meters": true,
+  "security.lifesafety": true,
+  "viz.line": true
+ },
+ "people": [
+  {
+   "name": "BIM manager 1 (name to enter)",
+   "role": "bimm",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "BIM manager on 3 public health projects",
+   "email": "person0@example.com",
+   "phone": "514-555-0201",
+   "yrs": 12,
+   "yrsTool": 10,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Workstation graphics card",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "BIM coordinator 2 (name to enter)",
+   "role": "coord",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 80,
+   "proof": "Coordination of 2 hospital projects",
+   "email": "person1@example.com",
+   "phone": "514-555-0202",
+   "yrs": 9,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Workstation graphics card",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "BIM coordinator 3 (name to enter)",
+   "role": "coord",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 70,
+   "proof": "Coordination of 2 hospital projects",
+   "email": "person2@example.com",
+   "phone": "514-555-0402",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Workstation graphics card",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   }
+  },
+  {
+   "name": "Architecture modelling team (4)",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "Named list in an appendix, typical model assessed",
+   "email": "",
+   "phone": "",
+   "yrs": 5,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Structural modeller (name to enter)",
+   "role": "mod",
+   "firm": 1,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "Structural models of institutional buildings",
+   "email": "person4@example.com",
+   "phone": "514-555-0301",
+   "yrs": 14,
+   "yrsTool": 11,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Mechanical and electrical modelling team (3)",
+   "role": "mod",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "Named list in an appendix, typical model assessed",
+   "email": "",
+   "phone": "",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Civil modeller (name to enter)",
+   "role": "mod",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 40,
+   "proof": "Site models in Civil 3D and Revit",
+   "email": "person6@example.com",
+   "phone": "514-555-0501",
+   "yrs": 8,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Energy analyst 8 (name to enter)",
+   "role": "energy",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 34,
+   "proof": "Energy models of 6 institutional buildings",
+   "email": "person7@example.com",
+   "phone": "514-555-0403",
+   "yrs": 10,
+   "yrsTool": 9,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Code consultant 9 (name to enter)",
+   "role": "code",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 10,
+   "proof": "Code analyses for care facilities",
+   "email": "person8@example.com",
+   "phone": "514-555-0203",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Estimator 10 (name to enter)",
+   "role": "est",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 48,
+   "proof": "Estimates taken from the model to UNIFORMAT II",
+   "email": "person9@example.com",
+   "phone": "514-555-0601",
+   "yrs": 13,
+   "yrsTool": 7,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Commissioning lead 11 (name to enter)",
+   "role": "integ",
+   "firm": 5,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "Commissioning of hospital HVAC and medical gas systems",
+   "email": "person10@example.com",
+   "phone": "514-555-0701",
+   "yrs": 16,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Visualization lead 12 (name to enter)",
+   "role": "viz",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 10,
+   "proof": "Renderings and virtual reality for clinical user reviews",
+   "email": "person11@example.com",
+   "phone": "514-555-0204",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Asset data lead 13 (name to enter)",
+   "role": "fm",
+   "firm": 6,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "Asset data for health buildings; maintenance system setup",
+   "email": "person12@example.com",
+   "phone": "514-555-0102",
+   "yrs": 11,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Asset data lead 14 (name to enter)",
+   "role": "fm",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 20,
+   "proof": "Asset data for 2 institutional buildings",
+   "email": "person13@example.com",
+   "phone": "514-555-0404",
+   "yrs": 7,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Security adviser 15 (name to enter)",
+   "role": "sec",
+   "firm": 6,
+   "skill": "senior",
+   "pct": 5,
+   "proof": "Security adviser for public health buildings",
+   "email": "person14@example.com",
+   "phone": "514-555-0103",
+   "yrs": 12,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "Land surveyor 16 (name to enter)",
+   "role": "scan",
+   "firm": "c",
+   "skill": "senior",
+   "pct": 25,
+   "proof": "Land surveyor; as-built surveys of buried utilities",
+   "email": "person15@example.com",
+   "phone": "514-555-0801",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "BIM coordinator (name to enter)",
+   "role": "coord",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "Structural BIM coordination, 2 hospital projects",
+   "email": "coord1@example.com",
+   "phone": "514-555-0900",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "BIM coordinator (name to enter)",
+   "role": "coord",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "BIM coordination in civil engineering and site works",
+   "email": "coord3@example.com",
+   "phone": "514-555-0900",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  }
+ ],
+ "firms": [
+  {
+   "role": "Architect",
+   "name": "Architecture firm (to be named)",
+   "disc": "Architecture, functional programming, BIM lead of the design team",
+   "contact": "Architect in charge (name to enter)",
+   "email": "contact0@example.com",
+   "phone": "514-555-0201",
+   "stations": 8,
+   "cpu": "16 cores, 2025",
+   "ram": 64,
+   "gpu": "Workstation graphics card, 16 GB",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "draft": true
+   },
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "Reviewer (name to enter)",
+   "auth": "revit"
+  },
+  {
+   "role": "Structural engineer",
+   "name": "Structural engineering firm (to be named)",
+   "disc": "Structure",
+   "contact": "Structural engineer in charge (name to enter)",
+   "email": "contact1@example.com",
+   "phone": "514-555-0301",
+   "stations": 3,
+   "cpu": "12 cores, 2024",
+   "ram": 64,
+   "gpu": "Workstation graphics card, 8 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "Mechanical and electrical engineer",
+   "name": "Mechanical and electrical engineering firm (to be named)",
+   "disc": "Mechanical, medical gases, plumbing, fire protection, electrical, controls, energy",
+   "contact": "Mechanical and electrical engineer in charge (name to enter)",
+   "email": "contact2@example.com",
+   "phone": "514-555-0401",
+   "stations": 6,
+   "cpu": "16 cores, 2025",
+   "ram": 64,
+   "gpu": "Workstation graphics card, 16 GB",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "check": true
+   },
+   "access": "suggest",
+   "conn": "Revit add-in",
+   "host": "canada",
+   "checker": "Reviewer (name to enter)",
+   "auth": "revit"
+  },
+  {
+   "role": "Civil engineer",
+   "name": "Civil engineering firm (to be named)",
+   "disc": "Site works, connections to campus services, stormwater",
+   "contact": "Civil engineer in charge (name to enter)",
+   "email": "contact3@example.com",
+   "phone": "514-555-0501",
+   "stations": 2,
+   "cpu": "12 cores, 2024",
+   "ram": 32,
+   "gpu": "Workstation graphics card, 8 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "Cost consultant",
+   "name": "Cost consultant (to be named)",
+   "disc": "Cost estimates at each milestone, pricing of changes",
+   "contact": "Lead cost consultant (name to enter)",
+   "email": "contact4@example.com",
+   "phone": "514-555-0601",
+   "stations": 2,
+   "cpu": "8 cores, 2024",
+   "ram": 32,
+   "gpu": "Laptop graphics card",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Model viewer (no modelling)"
+  },
+  {
+   "role": "Commissioning agent",
+   "name": "Commissioning agent (to be named)",
+   "disc": "Commissioning of the mechanical, medical gas and electrical systems",
+   "contact": "Lead commissioning agent (name to enter)",
+   "email": "contact5@example.com",
+   "phone": "514-555-0701",
+   "stations": 2,
+   "cpu": "8 cores, 2024",
+   "ram": 32,
+   "gpu": "Laptop graphics card",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Model viewer (no modelling)"
+  },
+  {
+   "role": "Owner",
+   "name": "Owner, project management (unit to be named)",
+   "disc": "Project manager’s BIM representative, requirements, quality control at milestones",
+   "contact": "Owner’s lead (name to enter)",
+   "email": "contact6@example.com",
+   "phone": "514-555-0100",
+   "stations": 3,
+   "cpu": "16 cores, 2025",
+   "ram": 64,
+   "gpu": "Workstation graphics card, 16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "Model viewer (no modelling)"
+  }
+ ],
+ "comm": {
+  "channel": "teams",
+  "shared": true,
+  "ownerIn": true,
+  "logged": true,
+  "respH": 24,
+  "cadence": "weekly",
+  "issues": "bcf",
+  "cde": "owner",
+  "cdeName": "Project collaboration platform named by the owner; the four ISO 19650 states (work in progress, shared, published, archived) are kept there as folders and statuses",
+  "keep": true,
+  "projAcct": true,
+  "kpNotice": 10,
+  "kpOverlap": 10,
+  "kpApprove": true,
+  "kpEqual": true,
+  "kpNote": true,
+  "holPause": true,
+  "absDays": 15,
+  "absCover": true,
+  "hol": [
+   {
+    "n": "Construction holiday",
+    "f": "2027-07-25",
+    "t": "2027-08-07"
+   },
+   {
+    "n": "Holiday break",
+    "f": "2027-12-19",
+    "t": "2028-01-01"
+   },
+   {
+    "n": "Construction holiday",
+    "f": "2028-07-23",
+    "t": "2028-08-05"
+   },
+   {
+    "n": "Holiday break",
+    "f": "2028-12-24",
+    "t": "2029-01-06"
+   },
+   {
+    "n": "Construction holiday (expected dates)",
+    "f": "2029-07-22",
+    "t": "2029-08-04"
+   },
+   {
+    "n": "Holiday break",
+    "f": "2029-12-23",
+    "t": "2030-01-05"
+   }
+  ]
+ },
+ "practices": {
+  "least": true,
+  "harness": true,
+  "approval": true,
+  "log": true,
+  "creds": true,
+  "untrusted": true,
+  "rollback": true,
+  "sensitive": true
+ },
+ "ms": {
+  "start": "2027-01-11",
+  "exist": "2027-02-26",
+  "concept": "2027-04-30",
+  "freeze": "2027-05-14",
+  "prelim50": "2027-06-18",
+  "prelim100": "2027-09-03",
+  "final50": "2027-11-05",
+  "ops60": "2027-11-26",
+  "final90": "2028-01-28",
+  "final100": "2028-03-10",
+  "award": "2028-05-26",
+  "cstart": "2028-07-03",
+  "subst": "2030-03-29",
+  "handover": "2030-04-26",
+  "ops12": "2031-04-25"
+ },
+ "award": "qp",
+ "resp": {
+  "arch": {
+   "des": "0",
+   "con": "c"
+  },
+  "str": {
+   "des": "1",
+   "con": "c"
+  },
+  "mech": {
+   "des": "2",
+   "con": "c"
+  },
+  "plumb": {
+   "des": "2",
+   "con": "c"
+  },
+  "fire": {
+   "des": "2",
+   "con": "c"
+  },
+  "elec": {
+   "des": "2",
+   "con": "c"
+  },
+  "civil": {
+   "des": "3",
+   "con": "c"
+  },
+  "land": {
+   "des": "0",
+   "con": "c"
+  },
+  "geo": {
+   "des": "3",
+   "con": "c"
+  }
+ },
+ "raci": {
+  "bep": "lead",
+  "fed": "lead",
+  "qc": "disc",
+  "cde": "owner",
+  "lod": "owner",
+  "asset": "owner",
+  "asb": "contractor",
+  "accept": "owner"
+ },
+ "info": {
+  "prec": "draw",
+  "crs": "mtm",
+  "naming": "iso",
+  "split": "One per discipline; the site and civil works in their own model; medical equipment in its own model",
+  "datum": "NAD83(CSRS) / MTM, zone of the site; height reference confirmed by the land surveyor",
+  "ckroute": "ifc",
+  "ifcWhy": {
+   "archive": true,
+   "ids": true
+  }
+ },
+ "locks": {
+  "coords": true,
+  "units": true,
+  "grids": true,
+  "split": true,
+  "naming": true,
+  "ifc": true,
+  "cdeL": true,
+  "lodL": true
+ },
+ "mea": {
+  "elec.1": {
+   "by": {
+    "concept": "0",
+    "prelim": "0"
+   },
+   "at": "final90"
+  },
+  "str.1": {
+   "by": {
+    "concept": "0"
+   }
+  }
+ },
+ "abp": {
+  "arch": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Room finishes, doors, partitions moved on site"
+  },
+  "str": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Slab openings as built, embedded items"
+  },
+  "mech": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Equipment tags, serial numbers, valve locations, medical gas zone valves as installed"
+  },
+  "plumb": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Concealed pipes, cleanouts, shut-off valves"
+  },
+  "fire": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Sprinkler heads, valves, alarm devices"
+  },
+  "elec": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "Panelboards, circuits, concealed conduits, essential power feeders"
+  },
+  "civil": {
+   "scope": "field",
+   "meth": "scan",
+   "by": "surveyor",
+   "chk": 10,
+   "info": "Connections to campus and municipal services, surveyed before backfilling",
+   "tol": 25
+  },
+  "_": {
+   "due": 30
+  }
+ },
+ "contract": {
+  "fund": "gov",
+  "fee": "incl",
+  "hold": 10,
+  "cont": 5,
+  "contBy": "owner",
+  "priceFmt": "both",
+  "coMk": 10,
+  "coLimit": 25000,
+  "coDays": 10,
+  "co": {
+   "coCause": true,
+   "coItem": true,
+   "coWritten": true
+  },
+  "coErr": "insurer",
+  "pay": {
+   "concept": 15,
+   "prelim100": 20,
+   "final100": 30,
+   "subst": 20,
+   "handover": 15
+  },
+  "lev": {
+   "bepPay": true,
+   "bepAcc": true
+  },
+  "pl": 2000000,
+  "plAgg": 4000000,
+  "insConfirm": true,
+  "insCert": true,
+  "ip": "licence",
+  "retain": 10,
+  "dl": {
+   "bim": 5,
+   "lead": 10,
+   "exec": 15,
+   "med": 30
+  },
+  "final": "arb",
+  "noStop": true,
+  "keepHist": true,
+  "annex": "narrow",
+  "bepSt": "binding",
+  "prec": "contract",
+  "form": "The owner’s standard contracts for professional services and for construction management, with its BIM requirements document and this plan’s clauses attached",
+  "flowDown": true,
+  "authUse": true,
+  "pubOnly": true,
+  "noWarr": true,
+  "titleWarr": true,
+  "moral": true,
+  "teamLic": true,
+  "ownerRead": true,
+  "exitHand": true,
+  "exitDays": 10,
+  "conf": true,
+  "secret": true,
+  "publicity": true,
+  "privacy": true,
+  "cureDays": 10,
+  "brNotice": true,
+  "brWithhold": true,
+  "brRecord": true,
+  "archOwner": true,
+  "destroy": true,
+  "noShift": true,
+  "consist": true,
+  "ownModel": true,
+  "scopeFixed": true
+ },
+ "ud": {
+  "survey": {
+   "tool": "Total station and GNSS on geodetic control points; ground-penetrating radar and locating for buried services",
+   "by": "surveyor",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "Closed traverse on the control points; buried utilities checked by test pits at crossings",
+   "cont": "Missing control points are re-established before modelling relies on them",
+   "fmts": {
+    "native": true
+   }
+  },
+  "site": {
+   "tool": "Revit site model linked to the Civil 3D surfaces",
+   "by": "f3",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "Site model checked against the survey, to within 25 mm",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "program": {
+   "tool": "Room data sheets on the collaboration platform, written in integrated design workshops with the clinical users and technical services",
+   "by": "lead",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "Room areas in the model within 3% of the program; each room data sheet complete",
+   "cont": "If the program is late, the design continues on assumptions recorded in the decision log",
+   "fmts": {
+    "native": true
+   },
+   "writer": "lead",
+   "pdue": "freeze",
+   "tol": 3
+  },
+  "authoring": {
+   "tool": "Revit; native files delivered at each milestone",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Each firm runs the per-element requirements check before each upload",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "doc2d": {
+   "tool": "Revit sheets",
+   "by": "lead",
+   "chk": "owner",
+   "due": "final100",
+   "qa": "Check that the model and sheets agree before each issue",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "review": {
+   "tool": "Owner viewing accounts on the collaboration platform; comments in BCF format",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Each comment has an owner and a due date; closed comments are confirmed in the next model",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "vr": {
+   "tool": "Virtual reality sessions in the integrated design room",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "The clinical users and maintenance staff sign the session minutes",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "viz": {
+   "tool": "3D line views taken from the model",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "energy": {
+   "tool": "Energy model at each milestone; embodied carbon of the structure and envelope",
+   "by": "f2",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "The model’s input data matches the design; results reviewed by a second analyst",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "code": {
+   "tool": "Code analysis plans and accessibility checks taken from the model",
+   "by": "f0",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Each rule result is reviewed by the code consultant",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "qto": {
+   "tool": "UNIFORMAT II quantities taken from the models",
+   "by": "f4",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "Quantities reconciled with the estimate to within 3%; P50 and P90 ranges at each milestone",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "coord": {
+   "tool": "Clash detection at each two-week sharing cycle",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "No open critical clash at the milestone; clash report reviewed by the BIM coordinator",
+   "cont": "If a discipline misses a cycle, its clashes are carried to the next cycle and reported to the owner",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "interfaces": {
+   "tool": "Interface register with the existing hospital (tunnels, steam, medical gases, electrical feeders, IT), the municipality and the electricity distributor, checked in the model at each cycle",
+   "by": "f3",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "Each interface has an owner, a date and the model element it touches",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "commission": {
+   "tool": "Test reports linked to the systems on the collaboration platform",
+   "by": "f5",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "Fixed pass criteria; changes flagged",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "change": {
+   "tool": "Change orders refer to model versions and elements",
+   "by": "lead",
+   "chk": "owner",
+   "due": "cstart",
+   "qa": "Each change is linked to elements and cost",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "asbuilt": {
+   "tool": "Record model built from the contractor’s changes; concealed services checked before walls and ceilings are closed",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "Owner spot check against the as-built record",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "handover": {
+   "tool": "Asset data to the establishment’s template, imported into its maintenance system; assets named to the owner’s asset naming convention",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "Data checked against the asset information requirements before acceptance; trial import at 50% of the works",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "space": {
+   "tool": "Room list and areas at handover, to the owner’s room naming convention",
+   "by": "lead",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "maint": {
+   "tool": "Maintenance tasks by equipment type; maintenance access checked in the model",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "Operations staff review access in the model before final design at 90%",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "monitor": {
+   "tool": "Meters located and labelled in the model",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "security": {
+   "tool": "Life safety elements labelled for the fire department",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  }
+ },
+ "kpiA": {
+  "base": "past",
+  "rev": 6,
+  "ind": {
+   "co": true,
+   "rfi": true,
+   "slip": true,
+   "field": true,
+   "asset": true,
+   "fill": true,
+   "owner": true
+  }
+ },
+ "tender": {
+  "formula": "pts",
+  "model": "info",
+  "prequal": true
+ },
+ "coreEl": false,
+ "elUse": {
+  "light_fixture": true,
+  "door": true,
+  "wall_interior": true,
+  "wall_exterior": true,
+  "air_terminal": true,
+  "ahu": true,
+  "structural_column": true,
+  "plumbing_fixture": true,
+  "footing": true,
+  "pile": false,
+  "retaining_wall": false,
+  "slab": true,
+  "roof": true,
+  "beam": true,
+  "structural_member": true,
+  "rebar": false,
+  "curtain_wall": true,
+  "window": true,
+  "ceiling": true,
+  "stair": true,
+  "ramp": true,
+  "railing": true,
+  "furniture_casework": true,
+  "specialty_equipment": true,
+  "elevator": true,
+  "duct": true,
+  "damper": true,
+  "pipe": true,
+  "valve": true,
+  "pump": true,
+  "boiler": true,
+  "chiller": false,
+  "cooling_tower": false,
+  "fan": true,
+  "vav_box": false,
+  "heat_exchanger": true,
+  "water_heater": true,
+  "sprinkler": true,
+  "fire_alarm_device": true,
+  "distribution_board": true,
+  "transformer": true,
+  "generator": false,
+  "cable_carrier": true,
+  "wiring_device": true,
+  "comm_security_device": true,
+  "space": true,
+  "zone": true,
+  "site_terrain": true,
+  "paving_parking": true,
+  "utility_pipe": true,
+  "utility_structure": true,
+  "road_pavement": false,
+  "road_barrier": false,
+  "signage": true,
+  "rail_track": false,
+  "rail_turnout": false,
+  "rail_signal": false,
+  "ocs_support": false,
+  "rail_platform": false,
+  "bridge_superstructure": false,
+  "bridge_substructure": false,
+  "bridge_bearing": false,
+  "tunnel_lining": false,
+  "baggage_handling": false,
+  "boarding_bridge": false
+ },
+ "mrule": {
+  "unique-value": {
+   "on": true
+  },
+  "warnings-max": {
+   "on": true,
+   "p": {
+    "total": 250
+   }
+  },
+  "no-identical-instances": {
+   "on": true
+  },
+  "one-grid-set": {
+   "on": true
+  },
+  "one-level-set": {
+   "on": true
+  },
+  "elements-on-level": {
+   "on": true
+  },
+  "worksets-named": {
+   "on": true,
+   "p": {
+    "names": [
+     "Shared levels and grids",
+     "Links"
+    ]
+   }
+  },
+  "export-view-present": {
+   "on": true,
+   "p": {
+    "viewName": "OB-EXPORT-3D"
+   }
+  },
+  "no-in-place-families": {
+   "on": true,
+   "p": {
+    "maxCount": 5
+   }
+  },
+  "no-imported-cad": {
+   "on": true
+  },
+  "real-material": {
+   "on": true
+  }
+ },
+ "sw": {
+  "app": "both",
+  "req": {
+   "collab": true,
+   "native": true,
+   "d2": true,
+   "params": true,
+   "viewer": true,
+   "ca": true,
+   "lic": true,
+   "ifc": true,
+   "pts": true
+  }
+ },
+ "cls": {
+  "est": {
+   "sys": "uf",
+   "par": "asm"
+  },
+  "spec": {
+   "sys": "mf",
+   "par": "key"
+  },
+  "asset": {
+   "sys": "owner",
+   "par": "other",
+   "pn": "Owner’s asset category field (to be named)"
+  },
+  "space": {
+   "sys": "owner",
+   "par": "other",
+   "pn": "Owner’s room type field (to be named)"
+  }
+ },
+ "msName": {
+  "subst": "Acceptance with reservations"
+ },
+ "lang": "en",
+ "country": "ca"
+}

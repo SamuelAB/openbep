@@ -1,0 +1,811 @@
+{
+ "example": false,
+ "pub": {
+  "lvl": "skin"
+ },
+ "weights": {
+  "method": 25,
+  "team": 25,
+  "capacity": 20,
+  "handover": 10,
+  "interfaces": 10,
+  "ai": 10
+ },
+ "need": {},
+ "lod": {},
+ "project": {
+  "name": "Exemple : réhabilitation d’un immeuble de bureaux patrimonial des années 1930",
+  "owner": "Ministère fédéral, direction des biens immobiliers (exemple)",
+  "juris": "fed",
+  "asset": "office",
+  "renovation": true,
+  "stages": {
+   "plan": true,
+   "concept": true,
+   "prelim": true,
+   "final": true,
+   "constr": true,
+   "ops": true
+  },
+  "current": "plan",
+  "sensitivity": "sensitive",
+  "interfaces": false,
+  "deliv": "cm",
+  "size": "large"
+ },
+ "owner": {
+  "maturity": 1,
+  "goals": {
+   "cost": true,
+   "change": true,
+   "handover": true
+  },
+  "review": 10,
+  "decide": 15,
+  "records": 30,
+  "rfi": 10,
+  "provides": {
+   "drawings": true,
+   "program": true
+  },
+  "lead": {
+   "name": "Gestionnaire de projet principal (nom à inscrire)",
+   "org": "Ministère fédéral, direction des biens immobiliers (exemple)",
+   "email": "",
+   "phone": ""
+  },
+  "quality": "assess",
+  "tolerance": "",
+  "conseq": {},
+  "air": {
+   "classes": {
+    "mech": true,
+    "elec": true
+   },
+   "system": "Système de gestion de l’entretien du ministère, exploité par son entrepreneur en gestion immobilière",
+   "set": "owner",
+   "who": "contractor"
+  },
+  "ops": {
+   "name": "Gestionnaire immobilier et des installations (nom à inscrire)",
+   "org": "Ministère fédéral, gestion immobilière (exemple)",
+   "email": ""
+  },
+  "design": {
+   "options": 2,
+   "hours": "",
+   "rate": "",
+   "show": "milestones"
+  },
+  "cap": {
+   "have": 3,
+   "advName": "G. Lefebvre",
+   "advOrg": "Firme de conseil en BIM (exemple)",
+   "advH": 4
+  }
+ },
+ "records": [
+  {
+   "type": "scan",
+   "disc": "arch",
+   "cover": "all",
+   "parts": "Plans d’architecture d’origine numérisés",
+   "madeBy": "designer",
+   "made": "1934",
+   "updated": "",
+   "legib": "fair",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "scan",
+   "disc": "str",
+   "cover": "most",
+   "parts": "Plans de structure d’origine; charpente d’acier en partie non documentée",
+   "madeBy": "designer",
+   "made": "1934",
+   "updated": "",
+   "legib": "fair",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "cad",
+   "disc": "mech",
+   "cover": "part",
+   "parts": "Rénovation mécanique de 1988",
+   "madeBy": "designer",
+   "made": "1988",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": "15"
+  },
+  {
+   "type": "pdf",
+   "disc": "elec",
+   "cover": "part",
+   "parts": "Rénovation électrique de 1988",
+   "madeBy": "designer",
+   "made": "1988",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "pdf",
+   "disc": "plumb",
+   "cover": "part",
+   "parts": "Colonnes de plomberie",
+   "madeBy": "designer",
+   "made": "1988",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "unknown",
+   "err": ""
+  },
+  {
+   "type": "pdf",
+   "disc": "fire",
+   "cover": "most",
+   "parts": "Ajout de gicleurs en 2004",
+   "madeBy": "designer",
+   "made": "2004",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "cloud",
+   "disc": "all",
+   "cover": "all",
+   "parts": "Bâtiment complet, intérieur et extérieur, balayé en 2026",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "1"
+  }
+ ],
+ "opts": {
+  "survey.cad": true,
+  "survey.topo": true,
+  "existinfo.desk": true,
+  "exist.drawings": true,
+  "site.context": true,
+  "site.geo": true,
+  "program.rooms": true,
+  "authoring.native": true,
+  "authoring.share": true,
+  "doc2d.all": true,
+  "review.meetings": true,
+  "review.issues": true,
+  "vr.sessions": true,
+  "viz.artistic": true,
+  "qto.main": true,
+  "coord.cycle": true,
+  "asbuilt.redlines": true,
+  "handover.list": true,
+  "handover.checked": true
+ },
+ "people": [
+  {
+   "name": "A. Tremblay",
+   "role": "bimm",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 15,
+   "pc": {
+    "type": "laptop",
+    "ghz": 2.6,
+    "cores": 8,
+    "ram": 16,
+    "gpu": "Carte graphique intégrée",
+    "vram": 0,
+    "sw": "Revit, Bluebeam"
+   },
+   "proof": "Gestionnaire BIM de 2 réhabilitations patrimoniales",
+   "email": "a.tremblay@example.com",
+   "phone": "418-555-0101",
+   "yrs": 2,
+   "yrsTool": 4,
+   "test": "",
+   "sample": "",
+   "refs": "sat"
+  },
+  {
+   "name": "J. Roy",
+   "role": "coord",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 60,
+   "pc": {
+    "type": "desktop",
+    "ghz": 3.4,
+    "cores": 12,
+    "ram": 32,
+    "gpu": "Carte graphique de jeu",
+    "vram": 8,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Coordination de la rénovation d’un immeuble de bureaux fédéral",
+   "email": "j.roy@example.com",
+   "phone": "418-555-0102",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "",
+   "sample": "",
+   "refs": "",
+   "act": ""
+  },
+  {
+   "name": "Stagiaire 1",
+   "role": "mod",
+   "firm": 0,
+   "skill": "intern",
+   "pct": 100,
+   "proof": "Modélisation à partir de nuages de points",
+   "email": "",
+   "phone": "",
+   "yrs": 0,
+   "yrsTool": 1,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "Stagiaire 2",
+   "role": "mod",
+   "firm": 0,
+   "skill": "intern",
+   "pct": 50,
+   "proof": "Modélisation à partir de nuages de points",
+   "email": "",
+   "phone": "",
+   "yrs": 0,
+   "yrsTool": 0,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "M. Pelletier",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 5,
+   "proof": "Modélisation des éléments patrimoniaux",
+   "email": "",
+   "phone": "",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "S. Gagnon",
+   "role": "mod",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "Maquettes de structure de bâtiments en maçonnerie",
+   "email": "s.gagnon@example.com",
+   "phone": "418-555-0201",
+   "yrs": 8,
+   "yrsTool": 7,
+   "test": "",
+   "sample": "given",
+   "refs": ""
+  },
+  {
+   "name": "L. Martin",
+   "role": "mod",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 20,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.8,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks, Enscape"
+   },
+   "proof": "Maquettes MEP dans des bâtiments existants",
+   "email": "l.martin@example.com",
+   "phone": "418-555-0301",
+   "yrs": 12,
+   "yrsTool": 10,
+   "test": "",
+   "sample": "good",
+   "refs": "sat"
+  },
+  {
+   "name": "C. Bergeron",
+   "role": "viz",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 12,
+   "proof": "Rendus pour la revue patrimoniale",
+   "email": "c.bergeron@example.com",
+   "phone": "418-555-0103",
+   "yrs": 5,
+   "yrsTool": 4
+  },
+  {
+   "name": "N. Fortin",
+   "role": "fm",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 20,
+   "proof": "Données d’installations pour des immeubles fédéraux",
+   "email": "n.fortin@example.com",
+   "phone": "418-555-0302",
+   "yrs": 7,
+   "yrsTool": 5
+  }
+ ],
+ "firms": [
+  {
+   "role": "Architecte",
+   "name": "Architecte spécialisé en conservation du patrimoine (exemple)",
+   "disc": "Architecture, conservation du patrimoine, responsable BIM de l’équipe de conception",
+   "contact": "A. Tremblay",
+   "email": "a.tremblay@example.com",
+   "phone": "418-555-0101",
+   "stations": 3,
+   "cpu": "8 cœurs, 2019",
+   "ram": 16,
+   "gpu": "Carte graphique intégrée",
+   "tested": false,
+   "ai": "chatgpt",
+   "aiUses": {
+    "draft": true
+   },
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "Ingénieur en structure",
+   "name": "Ingénieur en structure (exemple)",
+   "disc": "Mise à niveau sismique, stabilisation de la maçonnerie, nouveaux noyaux",
+   "contact": "S. Gagnon",
+   "email": "s.gagnon@example.com",
+   "phone": "418-555-0201",
+   "stations": 1,
+   "cpu": "12 cœurs, 2023",
+   "ram": 32,
+   "gpu": "Carte graphique de station de travail, 8 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "Ingénieur en mécanique et électricité",
+   "name": "Ingénieur en mécanique et électricité (exemple)",
+   "disc": "Nouvelle CVCA dans un entreplafond restreint, plomberie, protection incendie, électricité, systèmes de sécurité",
+   "contact": "L. Martin",
+   "email": "l.martin@example.com",
+   "phone": "418-555-0301",
+   "stations": 2,
+   "cpu": "16 cœurs, 2024",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "check": true
+   },
+   "access": "suggest",
+   "conn": "Module complémentaire Revit",
+   "host": "canada",
+   "checker": "L. Martin",
+   "auth": "revit"
+  }
+ ],
+ "comm": {
+  "channel": "email",
+  "shared": false,
+  "ownerIn": false,
+  "logged": false,
+  "respH": 72,
+  "cadence": "monthly",
+  "issues": "bcf",
+  "cde": "owner",
+  "cdeName": "Plateforme de collaboration de projet du ministère, hébergée au Canada (exemple)"
+ },
+ "practices": {
+  "least": true,
+  "rollback": true
+ },
+ "ms": {
+  "start": "2026-11-02",
+  "exist": "2027-02-26",
+  "concept": "2027-04-30",
+  "prelim50": "2027-06-18",
+  "prelim100": "2027-08-27",
+  "final50": "2027-11-05",
+  "final90": "2028-01-28",
+  "final100": "2028-03-10",
+  "award": "2028-05-12",
+  "cstart": "2028-06-26",
+  "subst": "2029-08-10",
+  "handover": "2029-08-24",
+  "ops12": "2030-08-30",
+  "freeze": "2027-05-14",
+  "ops60": "2027-12-10"
+ },
+ "award": "low",
+ "resp": {
+  "arch": {
+   "des": "0",
+   "con": "0"
+  },
+  "str": {
+   "des": "1",
+   "con": ""
+  },
+  "mech": {
+   "des": "2",
+   "con": ""
+  },
+  "plumb": {
+   "des": "2",
+   "con": ""
+  },
+  "fire": {
+   "des": "2",
+   "con": ""
+  },
+  "elec": {
+   "des": "2",
+   "con": ""
+  }
+ },
+ "raci": {
+  "bep": "lead",
+  "fed": "lead",
+  "qc": "disc"
+ },
+ "info": {
+  "prec": "draw",
+  "crs": "utm",
+  "naming": "iso",
+  "split": "Une par discipline",
+  "bldgId": "FED-OFF-0031",
+  "bldgReg": "Répertoire des biens immobiliers fédéraux",
+  "siteId": "Numéro de bien au répertoire fédéral (exemple)",
+  "terIn": "Données publiques du terrain pour le site et 100 m autour",
+  "terOut": "changed",
+  "terBy": "contractor",
+  "datum": "CGVD2013, NAD83(SCRS) UTM fuseau 18"
+ },
+ "locks": {
+  "coords": true,
+  "units": true,
+  "grids": true,
+  "split": true,
+  "naming": true,
+  "ifc": true,
+  "cdeL": true,
+  "lodL": true
+ },
+ "mea": {
+  "elec.1": {
+   "by": {
+    "concept": "0",
+    "prelim": "0"
+   },
+   "at": "final90"
+  },
+  "str.1": {
+   "by": {
+    "concept": "0"
+   }
+  }
+ },
+ "abp": {
+  "arch": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "str": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "mech": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "plumb": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "fire": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "elec": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  }
+ },
+ "contract": {
+  "fund": "gov",
+  "fee": "incl",
+  "hold": 10,
+  "cont": 5,
+  "contBy": "owner",
+  "priceFmt": "both",
+  "coMk": 10,
+  "coLimit": 25000,
+  "coDays": 10,
+  "co": {
+   "coCause": true,
+   "coItem": true,
+   "coWritten": true
+  },
+  "coErr": "insurer",
+  "pay": {
+   "concept": 15,
+   "prelim100": 20,
+   "final100": 30,
+   "subst": 20,
+   "handover": 15
+  },
+  "lev": {
+   "bepPay": true,
+   "bepAcc": true
+  },
+  "pl": 2000000,
+  "plAgg": 4000000,
+  "insConfirm": true,
+  "insCert": true,
+  "ip": "licence",
+  "retain": 10,
+  "dl": {
+   "bim": 5,
+   "lead": 10,
+   "exec": 15,
+   "med": 30
+  },
+  "final": "arb",
+  "noStop": true,
+  "keepHist": true,
+  "annex": "narrow",
+  "bepSt": "binding",
+  "prec": "contract",
+  "form": "Convention de services professionnels et contrat de gérance de construction du ministère, avec les clauses BIM du présent plan jointes",
+  "flowDown": true,
+  "authUse": true,
+  "pubOnly": true,
+  "noWarr": true,
+  "titleWarr": true,
+  "moral": true,
+  "teamLic": true,
+  "ownerRead": true,
+  "exitHand": true,
+  "exitDays": 10,
+  "conf": true,
+  "secret": true,
+  "publicity": true,
+  "privacy": true,
+  "cureDays": 10,
+  "brNotice": true,
+  "brWithhold": true,
+  "brRecord": true,
+  "archOwner": true,
+  "destroy": true,
+  "noShift": true,
+  "consist": true,
+  "ownModel": true,
+  "scopeFixed": true
+ },
+ "lang": "fr",
+ "country": "ca",
+ "ud": {
+  "survey": {
+   "tool": "Station totale",
+   "chk": "adviser",
+   "fmts": {
+    "cad": true,
+    "pdf": true
+   },
+   "qa": "Cheminement fermé ou vérification GNSS sur les points de contrôle; tolérance indiquée",
+   "cont": "Points de contrôle manquants rétablis avant que la modélisation s’y appuie",
+   "by": "surveyor",
+   "due": "exist"
+  },
+  "existinfo": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "exist": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "site": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "program": {
+   "tool": "Fiches techniques des locaux dans un tableur",
+   "chk": "adviser",
+   "fmts": {
+    "sheet": true
+   },
+   "qa": "Superficies des locaux de la maquette dans la tolérance du programme; chaque fiche technique de local complète",
+   "cont": "Si le programme est en retard, la conception avance sur des hypothèses consignées au registre des décisions",
+   "by": "lead",
+   "due": "exist",
+   "writer": "owner",
+   "pdue": "freeze",
+   "tol": 3
+  },
+  "authoring": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "doc2d": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "review": {
+   "tool": "Revizto",
+   "chk": "adviser",
+   "fmts": {
+    "fed": true,
+    "bcf": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "vr": {
+   "tool": "Enscape",
+   "chk": "adviser",
+   "fmts": {
+    "img": true,
+    "mesh": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "viz": {
+   "tool": "Enscape",
+   "chk": "adviser",
+   "fmts": {
+    "img": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "qto": {
+   "tool": "Quantification Navisworks",
+   "chk": "adviser",
+   "fmts": {
+    "sheet": true
+   },
+   "qa": "Quantités rapprochées de l’estimation dans le pourcentage convenu",
+   "cont": "",
+   "by": "cons",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "coord": {
+   "tool": "Navisworks",
+   "chk": "adviser",
+   "fmts": {
+    "fed": true,
+    "bcf": true,
+    "report": true
+   },
+   "qa": "Aucune interférence critique ouverte au jalon; rapport d’interférences revu par le coordonnateur BIM",
+   "cont": "Si une discipline manque un cycle, ses interférences sont reportées au cycle suivant et signalées au donneur d’ouvrage",
+   "by": "lead",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "asbuilt": {
+   "tool": "Annotations de l’entrepreneur dans l’EDC",
+   "chk": "adviser",
+   "fmts": {
+    "native": true,
+    "pdf": true
+   },
+   "qa": "Vérification ponctuelle du donneur d’ouvrage par rapport au dossier tel que construit",
+   "cont": "",
+   "by": "contractor",
+   "due": "handover"
+  },
+  "handover": {
+   "tool": "Données d’actifs selon le gabarit du ministère, en anglais et en français, chargées dans son système d’entretien",
+   "chk": "owner",
+   "fmts": {
+    "sheet": true,
+    "native": true
+   },
+   "qa": "Données vérifiées par rapport aux exigences d’information sur les actifs avant l’acceptation",
+   "cont": "",
+   "by": "contractor",
+   "due": "handover"
+  }
+ },
+ "msName": {
+  "exist": "Maquette des conditions existantes acceptée",
+  "subst": "Achèvement substantiel et occupation de la première phase"
+ }
+}

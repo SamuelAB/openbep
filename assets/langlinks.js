@@ -9,6 +9,8 @@
    A link that carries hreflang (the language switch, or a card that already says
    "in English") is left exactly as written, and so is a link that opens a plan
    file in the plan's own language (?plan=...&lang=).
+   Every example plan has its own page in each language (examples/<id>/, examples/<id>/fr/,
+   examples/<id>/ja/): they are one entry in PAGES, under the key examples/[star]/.
    PAGES must list every site page and its languages. CI compares it with the
    files in the repository: node translations/tools/lang_links.js */
 (function(){
@@ -20,6 +22,7 @@
     'formats/':{f:['en','fr','ja']},
     'names/':{f:['en','fr']},
     'examples/':{f:['en','fr','ja']},
+    'examples/*/':{f:['en','fr','ja']},
     'montreal/':{f:['en','fr']},
     'montreal/requirements/':{f:['en','fr']},
     'app/bep-builder.html':{q:['en','fr','ja']},
@@ -47,13 +50,16 @@
     if(PAGES[rel]) return [rel,PAGES[rel].q?(u.searchParams.get('lang')||''):PAGES[rel].o?PAGES[rel].o[0]:'en'];
     var m=/^(.*?)(fr|ja|en)\/$/.exec(rel);
     if(m&&PAGES[m[1]]&&PAGES[m[1]].f) return [m[1],m[2]];
+    var e=/^(examples\/(?!fr\/|ja\/)[a-z0-9-]+\/)(?:(fr|ja|en)\/)?$/.exec(rel);
+    if(e) return [e[1],e[2]||'en'];
     return null}
+  function info(k){return PAGES[k]||(/^examples\/[^/]+\/$/.test(k)?PAGES['examples/*/']:null)}
   function target(href,l){
     var u; try{u=new URL(href,location.href)}catch(e){return null}
     var p=page(u); if(!p) return null;
     // A link that opens a plan file in its own language (?plan=...&lang=fr) keeps it: the plan is written in that language.
     if(u.searchParams.get('plan')&&u.searchParams.get('lang')) return null;
-    var P=PAGES[p[0]]; if(P.o) return null;
+    var P=info(p[0]); if(P.o) return null;
     var have=P.f||P.q, t=have.indexOf(l)>=0?l:'en';
     var base=/^(www\.)?openbep\.com$/.test(u.hostname)&&!(u.origin===ROOT.origin)?new URL('https://openbep.com/'):ROOT;
     var n=new URL(p[0]+(P.f&&t!=='en'?t+'/':''),base);

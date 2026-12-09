@@ -1,0 +1,1386 @@
+{
+ "example": false,
+ "weights": {
+  "method": 25,
+  "team": 25,
+  "capacity": 20,
+  "handover": 10,
+  "interfaces": 10,
+  "ai": 10
+ },
+ "need": {},
+ "lod": {
+  "t.ahu.ops": "500",
+  "t.pump.ops": "500",
+  "t.boiler.ops": "500",
+  "t.fan.ops": "500",
+  "t.heat_exchanger.ops": "500",
+  "t.water_heater.ops": "500",
+  "t.damper.ops": "500",
+  "t.valve.ops": "500",
+  "t.fire_alarm_device.ops": "500",
+  "t.distribution_board.ops": "500",
+  "t.transformer.ops": "500",
+  "t.elevator.ops": "500",
+  "t.door.ops": "500"
+ },
+ "project": {
+  "name": "例：新しい病棟（大型公共事業を担う公共機関）",
+  "owner": "大型公共事業を担う公共機関、医療施設のため（例）",
+  "juris": "qc",
+  "asset": "hospital",
+  "renovation": false,
+  "stages": {
+   "plan": true,
+   "concept": true,
+   "prelim": true,
+   "final": true,
+   "constr": true,
+   "ops": true
+  },
+  "current": "prelim",
+  "sensitivity": "public",
+  "interfaces": true,
+  "deliv": "cm",
+  "size": "major"
+ },
+ "owner": {
+  "maturity": 2,
+  "goals": {
+   "cost": true,
+   "change": true,
+   "handover": true,
+   "carbon": true,
+   "transparency": true,
+   "capability": true
+  },
+  "review": 10,
+  "decide": 15,
+  "records": 30,
+  "rfi": 5,
+  "provides": {
+   "drawings": true,
+   "surveys": true,
+   "standards": true,
+   "asset": true,
+   "program": true,
+   "access": true,
+   "decider": true
+  },
+  "lead": {
+   "name": "発注者のBIM担当（氏名を記入）",
+   "org": "発注者、プロジェクト管理（部署を記入）",
+   "email": "bim.representative@example.com",
+   "phone": "514-555-0100",
+   "yrs": 8,
+   "cert": true,
+   "pc": "ws",
+   "vr": true
+  },
+  "quality": "assess",
+  "tolerance": "",
+  "conseq": {},
+  "air": {
+   "classes": {
+    "mech": true,
+    "elec": true,
+    "plumb": true,
+    "fire": true,
+    "vert": true,
+    "doors": true
+   },
+   "system": "医療施設の保全管理システム。設計契約の締結前に、施設がシステム名と項目を指定する",
+   "set": "owner",
+   "who": "contractor"
+  },
+  "ops": {
+   "name": "病院の技術部門責任者（氏名を記入）",
+   "org": "病棟を運営する医療施設（記入）",
+   "email": "technical.services@example.com"
+  },
+  "design": {
+   "options": 2,
+   "hours": 120,
+   "rate": 165,
+   "show": "biweekly"
+  },
+  "cap": {
+   "have": 9,
+   "advName": "BIMアドバイザー（氏名を記入）",
+   "advOrg": "発注者のBIM専門チーム（記入）",
+   "advH": 6,
+   "train": 16
+  }
+ },
+ "records": [
+  {
+   "type": "survey",
+   "disc": "civil",
+   "cover": "all",
+   "parts": "",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "2"
+  },
+  {
+   "type": "cad",
+   "disc": "civil",
+   "cover": "most",
+   "parts": "既存の病院敷地：新病棟への地下通路、蒸気、医療ガス、幹線。敷地内の埋設物は一部不明",
+   "madeBy": "owner",
+   "made": "2019",
+   "updated": "2024",
+   "legib": "na",
+   "avail": "now",
+   "rel": "partial",
+   "err": "10"
+  },
+  {
+   "type": "pdf",
+   "disc": "geo",
+   "cover": "all",
+   "parts": "敷地の地盤・環境調査",
+   "madeBy": "designer",
+   "made": "2025",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": ""
+  }
+ ],
+ "opts": {
+  "survey.cad": true,
+  "survey.topo": true,
+  "survey.sue": true,
+  "survey.control": true,
+  "site.context": true,
+  "site.geo": true,
+  "site.flood": true,
+  "site.climate": true,
+  "program.rooms": true,
+  "program.sheets": true,
+  "authoring.native": true,
+  "authoring.coords": true,
+  "authoring.share": true,
+  "doc2d.all": true,
+  "doc2d.check": true,
+  "review.meetings": true,
+  "review.viewer": true,
+  "review.issues": true,
+  "vr.sessions": true,
+  "vr.users": true,
+  "energy.each": true,
+  "energy.embodied": true,
+  "energy.wlc": true,
+  "code.plans": true,
+  "code.access": true,
+  "qto.main": true,
+  "qto.uniformat": true,
+  "qto.5d": true,
+  "qto.risk": true,
+  "coord.cycle": true,
+  "coord.trades": true,
+  "coord.rules": true,
+  "interfaces.register": true,
+  "interfaces.model": true,
+  "interfaces.report": true,
+  "commission.certs": true,
+  "commission.status": true,
+  "commission.fixed": true,
+  "change.versions": true,
+  "change.linked": true,
+  "change.public": true,
+  "asbuilt.redlines": true,
+  "asbuilt.verified": true,
+  "asbuilt.lod500": true,
+  "asbuilt.ops": true,
+  "handover.list": true,
+  "handover.checked": true,
+  "handover.import": true,
+  "handover.staged": true,
+  "space.list": true,
+  "space.data": true,
+  "maint.tasks": true,
+  "maint.access": true,
+  "monitor.meters": true,
+  "security.lifesafety": true,
+  "viz.line": true
+ },
+ "people": [
+  {
+   "name": "BIMマネージャー1（氏名を記入）",
+   "role": "bimm",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "公共医療プロジェクト3件のBIMマネージャー",
+   "email": "person0@example.com",
+   "phone": "514-555-0201",
+   "yrs": 12,
+   "yrsTool": 10,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用グラフィックカード",
+    "vram": 16,
+    "sw": "Revit、Navisworks"
+   }
+  },
+  {
+   "name": "BIMコーディネーター2（氏名を記入）",
+   "role": "coord",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 80,
+   "proof": "病院2件のコーディネーション",
+   "email": "person1@example.com",
+   "phone": "514-555-0202",
+   "yrs": 9,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用グラフィックカード",
+    "vram": 16,
+    "sw": "Revit、Navisworks"
+   }
+  },
+  {
+   "name": "BIMコーディネーター3（氏名を記入）",
+   "role": "coord",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 70,
+   "proof": "病院2件のコーディネーション",
+   "email": "person2@example.com",
+   "phone": "514-555-0402",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用グラフィックカード",
+    "vram": 16,
+    "sw": "Revit、Navisworks"
+   }
+  },
+  {
+   "name": "建築モデル作成チーム（4名）",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "氏名リストを付録に記載、代表モデルを評価",
+   "email": "",
+   "phone": "",
+   "yrs": 5,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "構造モデラー（氏名を記入）",
+   "role": "mod",
+   "firm": 1,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "公共施設の構造モデル",
+   "email": "person4@example.com",
+   "phone": "514-555-0301",
+   "yrs": 14,
+   "yrsTool": 11,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "機械・電気モデル作成チーム（3名）",
+   "role": "mod",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "氏名リストを付録に記載、代表モデルを評価",
+   "email": "",
+   "phone": "",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "土木モデラー（氏名を記入）",
+   "role": "mod",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 40,
+   "proof": "Civil 3D と Revit の敷地モデル",
+   "email": "person6@example.com",
+   "phone": "514-555-0501",
+   "yrs": 8,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "エネルギー解析担当8（氏名を記入）",
+   "role": "energy",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 34,
+   "proof": "公共施設6件のエネルギーモデル",
+   "email": "person7@example.com",
+   "phone": "514-555-0403",
+   "yrs": 10,
+   "yrsTool": 9,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "法規コンサルタント9（氏名を記入）",
+   "role": "code",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 10,
+   "proof": "医療・介護施設の法規チェック",
+   "email": "person8@example.com",
+   "phone": "514-555-0203",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "積算担当10（氏名を記入）",
+   "role": "est",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 48,
+   "proof": "UNIFORMAT IIに沿ってモデルから算出した概算",
+   "email": "person9@example.com",
+   "phone": "514-555-0601",
+   "yrs": 13,
+   "yrsTool": 7,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "コミッショニング責任者11（氏名を記入）",
+   "role": "integ",
+   "firm": 5,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "病院の空調設備と医療ガス設備のコミッショニング",
+   "email": "person10@example.com",
+   "phone": "514-555-0701",
+   "yrs": 16,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "ビジュアライゼーション担当12（氏名を記入）",
+   "role": "viz",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 10,
+   "proof": "医療スタッフのレビュー用のレンダリングとVR",
+   "email": "person11@example.com",
+   "phone": "514-555-0204",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "資産データ担当13（氏名を記入）",
+   "role": "fm",
+   "firm": 6,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "医療施設の資産データ、保全システムの設定",
+   "email": "person12@example.com",
+   "phone": "514-555-0102",
+   "yrs": 11,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "資産データ担当14（氏名を記入）",
+   "role": "fm",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 20,
+   "proof": "公共施設2件の資産データ",
+   "email": "person13@example.com",
+   "phone": "514-555-0404",
+   "yrs": 7,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "セキュリティ担当15（氏名を記入）",
+   "role": "sec",
+   "firm": 6,
+   "skill": "senior",
+   "pct": 5,
+   "proof": "公共医療施設のセキュリティ担当",
+   "email": "person14@example.com",
+   "phone": "514-555-0103",
+   "yrs": 12,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "測量士16（氏名を記入）",
+   "role": "scan",
+   "firm": "c",
+   "skill": "senior",
+   "pct": 25,
+   "proof": "測量士。埋設物の竣工測量",
+   "email": "person15@example.com",
+   "phone": "514-555-0801",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "BIMコーディネーター（氏名を記入）",
+   "role": "coord",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "構造のBIMコーディネーション、病院2件",
+   "email": "coord1@example.com",
+   "phone": "514-555-0900",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "BIMコーディネーター（氏名を記入）",
+   "role": "coord",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "土木・外構工事のBIMコーディネーション",
+   "email": "coord3@example.com",
+   "phone": "514-555-0900",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  }
+ ],
+ "firms": [
+  {
+   "role": "建築設計者",
+   "name": "建築設計事務所（記入）",
+   "disc": "建築、機能プログラム。設計チームのBIM責任者",
+   "contact": "担当建築家（氏名を記入）",
+   "email": "contact0@example.com",
+   "phone": "514-555-0201",
+   "stations": 8,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、16 GB",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "draft": true
+   },
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "確認担当（氏名を記入）",
+   "auth": "revit"
+  },
+  {
+   "role": "構造技術者",
+   "name": "構造設計事務所（記入）",
+   "disc": "構造",
+   "contact": "担当構造技術者（氏名を記入）",
+   "email": "contact1@example.com",
+   "phone": "514-555-0301",
+   "stations": 3,
+   "cpu": "12コア、2024",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、8 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "設備技術者",
+   "name": "設備設計事務所（記入）",
+   "disc": "機械、医療ガス、衛生、消防、電気、自動制御、エネルギー",
+   "contact": "担当設備技術者（氏名を記入）",
+   "email": "contact2@example.com",
+   "phone": "514-555-0401",
+   "stations": 6,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、16 GB",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "check": true
+   },
+   "access": "suggest",
+   "conn": "Revitアドイン",
+   "host": "canada",
+   "checker": "確認担当（氏名を記入）",
+   "auth": "revit"
+  },
+  {
+   "role": "土木技術者",
+   "name": "土木設計会社（記入）",
+   "disc": "外構、キャンパスのインフラへの接続、雨水",
+   "contact": "担当土木技術者（氏名を記入）",
+   "email": "contact3@example.com",
+   "phone": "514-555-0501",
+   "stations": 2,
+   "cpu": "12コア、2024",
+   "ram": 32,
+   "gpu": "ワークステーション用グラフィックカード、8 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "積算コンサルタント",
+   "name": "積算コンサルタント（記入）",
+   "disc": "各マイルストーンでの概算、変更の価格査定",
+   "contact": "積算責任者（氏名を記入）",
+   "email": "contact4@example.com",
+   "phone": "514-555-0601",
+   "stations": 2,
+   "cpu": "8コア、2024",
+   "ram": 32,
+   "gpu": "ノートPC用グラフィックカード",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "モデルビューアー（モデル作成なし）"
+  },
+  {
+   "role": "コミッショニング担当者",
+   "name": "コミッショニング担当者（記入）",
+   "disc": "機械設備、医療ガス設備、電気設備のコミッショニング",
+   "contact": "コミッショニング責任者（氏名を記入）",
+   "email": "contact5@example.com",
+   "phone": "514-555-0701",
+   "stations": 2,
+   "cpu": "8コア、2024",
+   "ram": 32,
+   "gpu": "ノートPC用グラフィックカード",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "モデルビューアー（モデル作成なし）"
+  },
+  {
+   "role": "発注者",
+   "name": "発注者、プロジェクト管理（部署を記入）",
+   "disc": "プロジェクトマネージャーのBIM担当、要件、マイルストーンでの品質管理",
+   "contact": "発注者側の責任者（氏名を記入）",
+   "email": "contact6@example.com",
+   "phone": "514-555-0100",
+   "stations": 3,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "モデルビューアー（モデル作成なし）"
+  }
+ ],
+ "comm": {
+  "channel": "teams",
+  "shared": true,
+  "ownerIn": true,
+  "logged": true,
+  "respH": 24,
+  "cadence": "weekly",
+  "issues": "bcf",
+  "cde": "owner",
+  "cdeName": "発注者が指定するプロジェクトの共通データ環境。ISO 19650の4つの状態（作業中、共有、公開、保管）をフォルダーとステータスで管理",
+  "keep": true,
+  "projAcct": true,
+  "kpNotice": 10,
+  "kpOverlap": 10,
+  "kpApprove": true,
+  "kpEqual": true,
+  "kpNote": true,
+  "holPause": true,
+  "absDays": 15,
+  "absCover": true,
+  "hol": [
+   {
+    "n": "建設業の夏季休暇",
+    "f": "2027-07-25",
+    "t": "2027-08-07"
+   },
+   {
+    "n": "年末年始休暇",
+    "f": "2027-12-19",
+    "t": "2028-01-01"
+   },
+   {
+    "n": "建設業の夏季休暇",
+    "f": "2028-07-23",
+    "t": "2028-08-05"
+   },
+   {
+    "n": "年末年始休暇",
+    "f": "2028-12-24",
+    "t": "2029-01-06"
+   },
+   {
+    "n": "建設業の夏季休暇（予定日）",
+    "f": "2029-07-22",
+    "t": "2029-08-04"
+   },
+   {
+    "n": "年末年始休暇",
+    "f": "2029-12-23",
+    "t": "2030-01-05"
+   }
+  ]
+ },
+ "practices": {
+  "least": true,
+  "harness": true,
+  "approval": true,
+  "log": true,
+  "creds": true,
+  "untrusted": true,
+  "rollback": true,
+  "sensitive": true
+ },
+ "ms": {
+  "start": "2027-01-11",
+  "exist": "2027-02-26",
+  "concept": "2027-04-30",
+  "freeze": "2027-05-14",
+  "prelim50": "2027-06-18",
+  "prelim100": "2027-09-03",
+  "final50": "2027-11-05",
+  "ops60": "2027-11-26",
+  "final90": "2028-01-28",
+  "final100": "2028-03-10",
+  "award": "2028-05-26",
+  "cstart": "2028-07-03",
+  "subst": "2030-03-29",
+  "handover": "2030-04-26",
+  "ops12": "2031-04-25"
+ },
+ "award": "qp",
+ "resp": {
+  "arch": {
+   "des": "0",
+   "con": "c"
+  },
+  "str": {
+   "des": "1",
+   "con": "c"
+  },
+  "mech": {
+   "des": "2",
+   "con": "c"
+  },
+  "plumb": {
+   "des": "2",
+   "con": "c"
+  },
+  "fire": {
+   "des": "2",
+   "con": "c"
+  },
+  "elec": {
+   "des": "2",
+   "con": "c"
+  },
+  "civil": {
+   "des": "3",
+   "con": "c"
+  },
+  "land": {
+   "des": "0",
+   "con": "c"
+  },
+  "geo": {
+   "des": "3",
+   "con": "c"
+  }
+ },
+ "raci": {
+  "bep": "lead",
+  "fed": "lead",
+  "qc": "disc",
+  "cde": "owner",
+  "lod": "owner",
+  "asset": "owner",
+  "asb": "contractor",
+  "accept": "owner"
+ },
+ "info": {
+  "prec": "draw",
+  "crs": "mtm",
+  "naming": "iso",
+  "split": "分野ごとに1つ。敷地と土木、医療機器はそれぞれ専用のモデル",
+  "datum": "NAD83(CSRS) / MTM、敷地のゾーン。高さの基準は測量士が確認",
+  "ckroute": "ifc",
+  "ifcWhy": {
+   "archive": true,
+   "ids": true
+  }
+ },
+ "locks": {
+  "coords": true,
+  "units": true,
+  "grids": true,
+  "split": true,
+  "naming": true,
+  "ifc": true,
+  "cdeL": true,
+  "lodL": true
+ },
+ "mea": {
+  "elec.1": {
+   "by": {
+    "concept": "0",
+    "prelim": "0"
+   },
+   "at": "final90"
+  },
+  "str.1": {
+   "by": {
+    "concept": "0"
+   }
+  }
+ },
+ "abp": {
+  "arch": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "室の仕上げ、扉、現場で移動した間仕切り"
+  },
+  "str": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "竣工時のスラブ開口、埋込み物"
+  },
+  "mech": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "機器タグ、製造番号、弁の位置、設置時の医療ガスのゾーン弁"
+  },
+  "plumb": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "隠蔽配管、掃除口、止水栓"
+  },
+  "fire": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "スプリンクラーヘッド、弁、警報装置"
+  },
+  "elec": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "分電盤、回路、隠蔽配管、非常用電源の幹線"
+  },
+  "civil": {
+   "scope": "field",
+   "meth": "scan",
+   "by": "surveyor",
+   "chk": 10,
+   "info": "キャンパスと自治体のインフラへの接続。埋戻し前に測量",
+   "tol": 25
+  },
+  "_": {
+   "due": 30
+  }
+ },
+ "contract": {
+  "fund": "gov",
+  "fee": "incl",
+  "hold": 10,
+  "cont": 5,
+  "contBy": "owner",
+  "priceFmt": "both",
+  "coMk": 10,
+  "coLimit": 25000,
+  "coDays": 10,
+  "co": {
+   "coCause": true,
+   "coItem": true,
+   "coWritten": true
+  },
+  "coErr": "insurer",
+  "pay": {
+   "concept": 15,
+   "prelim100": 20,
+   "final100": 30,
+   "subst": 20,
+   "handover": 15
+  },
+  "lev": {
+   "bepPay": true,
+   "bepAcc": true
+  },
+  "pl": 2000000,
+  "plAgg": 4000000,
+  "insConfirm": true,
+  "insCert": true,
+  "ip": "licence",
+  "retain": 10,
+  "dl": {
+   "bim": 5,
+   "lead": 10,
+   "exec": 15,
+   "med": 30
+  },
+  "final": "arb",
+  "noStop": true,
+  "keepHist": true,
+  "annex": "narrow",
+  "bepSt": "binding",
+  "prec": "contract",
+  "form": "発注者の業務委託とCMの標準契約。BIM要求事項書と本計画の条項を添付",
+  "flowDown": true,
+  "authUse": true,
+  "pubOnly": true,
+  "noWarr": true,
+  "titleWarr": true,
+  "moral": true,
+  "teamLic": true,
+  "ownerRead": true,
+  "exitHand": true,
+  "exitDays": 10,
+  "conf": true,
+  "secret": true,
+  "publicity": true,
+  "privacy": true,
+  "cureDays": 10,
+  "brNotice": true,
+  "brWithhold": true,
+  "brRecord": true,
+  "archOwner": true,
+  "destroy": true,
+  "noShift": true,
+  "consist": true,
+  "ownModel": true,
+  "scopeFixed": true
+ },
+ "ud": {
+  "survey": {
+   "tool": "測地基準点でトータルステーションとGNSS。埋設物は地中レーダーと探査",
+   "by": "surveyor",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "基準点で閉合トラバース。交差部で試掘により埋設物を確認",
+   "cont": "欠けている基準点は、モデル作成で使う前に復元する",
+   "fmts": {
+    "native": true
+   }
+  },
+  "site": {
+   "tool": "Civil 3Dのサーフェスとリンクした Revit の敷地モデル",
+   "by": "f3",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "敷地モデルを測量と照合し、誤差25 mm以内",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "program": {
+   "tool": "共通データ環境上の室データシート。医療スタッフと技術部門との統合設計ワークショップで作成",
+   "by": "lead",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "モデルの室面積がプログラムの3%以内。各室データシートが完成していること",
+   "cont": "プログラムが遅れた場合は、決定記録に記載した前提条件に基づいて設計を続ける",
+   "fmts": {
+    "native": true
+   },
+   "writer": "lead",
+   "pdue": "freeze",
+   "tol": 3
+  },
+  "authoring": {
+   "tool": "Revit。各マイルストーンでネイティブファイルを提出",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "各社はアップロードのたびに要素ごとの要件チェックを実行する",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "doc2d": {
+   "tool": "Revitシート",
+   "by": "lead",
+   "chk": "owner",
+   "due": "final100",
+   "qa": "発行のたびにモデルと図面の整合を確認",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "review": {
+   "tool": "共通データ環境上の発注者閲覧アカウント。コメントはBCF形式",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "各コメントに担当者と期限を設定し、解決したコメントは次のモデルで確認する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "vr": {
+   "tool": "統合設計室でのVRセッション",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "医療スタッフと保守担当者がセッションの議事録に署名する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "viz": {
+   "tool": "モデルから作成した3D線画ビュー",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "energy": {
+   "tool": "各マイルストーンでのエネルギーモデル。構造と外皮の内包炭素",
+   "by": "f2",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "モデルの入力データが設計と一致していること。結果は別の解析者が確認",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "code": {
+   "tool": "モデルから作成した法規チェック図とアクセシビリティ確認",
+   "by": "f0",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "各ルールの結果は法規コンサルタントが確認する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "qto": {
+   "tool": "モデルから算出したUNIFORMAT IIによる数量",
+   "by": "f4",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "数量を概算と照合し差3%以内。各マイルストーンでP50とP90の幅を示す",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "coord": {
+   "tool": "2週間ごとの共有サイクルで干渉チェック",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "マイルストーン時点で重大な干渉の未解決なし。干渉レポートはBIMコーディネーターが確認",
+   "cont": "ある分野がサイクルに間に合わない場合、その干渉は次のサイクルに持ち越し、発注者に報告する",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "interfaces": {
+   "tool": "既存病院（地下通路、蒸気、医療ガス、幹線、IT）、自治体、配電事業者とのインターフェース台帳。各サイクルでモデル上で確認",
+   "by": "f3",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "各インターフェースに担当者、期日、関係するモデル要素を設定する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "commission": {
+   "tool": "共通データ環境上で設備システムに紐づけた試験報告書",
+   "by": "f5",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "合格基準を固定し、変更は明示する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "change": {
+   "tool": "変更指示はモデルのバージョンと要素を参照する",
+   "by": "lead",
+   "chk": "owner",
+   "due": "cstart",
+   "qa": "各変更を要素とコストに紐づける",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "asbuilt": {
+   "tool": "施工者の変更から作成した記録モデル。壁と天井を閉じる前に隠蔽部の設備を確認",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "発注者が竣工記録と照らして抜き取り確認",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "handover": {
+   "tool": "施設のテンプレートに沿った資産データを保全システムに取り込む。資産名は発注者の命名規則に従う",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "受領前に資産情報要件に照らしてデータを確認。工事50%時点で試行取込み",
+   "cont": "",
+   "fmts": {
+    "native": true,
+    "ifc": true
+   }
+  },
+  "space": {
+   "tool": "引渡し時の室リストと面積（発注者の室名命名規則による）",
+   "by": "lead",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "maint": {
+   "tool": "機器種別ごとの保守作業。保守動線をモデルで確認",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "実施設計90%の前に、運用担当者がモデル上で保守動線を確認する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "monitor": {
+   "tool": "メーターの位置と名称をモデルに記載",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "security": {
+   "tool": "消防署向けに表示した人命安全関連の要素",
+   "by": "f2",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  }
+ },
+ "kpiA": {
+  "base": "past",
+  "rev": 6,
+  "ind": {
+   "co": true,
+   "rfi": true,
+   "slip": true,
+   "field": true,
+   "asset": true,
+   "fill": true,
+   "owner": true
+  }
+ },
+ "tender": {
+  "formula": "pts",
+  "model": "info",
+  "prequal": true
+ },
+ "coreEl": false,
+ "elUse": {
+  "light_fixture": true,
+  "door": true,
+  "wall_interior": true,
+  "wall_exterior": true,
+  "air_terminal": true,
+  "ahu": true,
+  "structural_column": true,
+  "plumbing_fixture": true,
+  "footing": true,
+  "pile": false,
+  "retaining_wall": false,
+  "slab": true,
+  "roof": true,
+  "beam": true,
+  "structural_member": true,
+  "rebar": false,
+  "curtain_wall": true,
+  "window": true,
+  "ceiling": true,
+  "stair": true,
+  "ramp": true,
+  "railing": true,
+  "furniture_casework": true,
+  "specialty_equipment": true,
+  "elevator": true,
+  "duct": true,
+  "damper": true,
+  "pipe": true,
+  "valve": true,
+  "pump": true,
+  "boiler": true,
+  "chiller": false,
+  "cooling_tower": false,
+  "fan": true,
+  "vav_box": false,
+  "heat_exchanger": true,
+  "water_heater": true,
+  "sprinkler": true,
+  "fire_alarm_device": true,
+  "distribution_board": true,
+  "transformer": true,
+  "generator": false,
+  "cable_carrier": true,
+  "wiring_device": true,
+  "comm_security_device": true,
+  "space": true,
+  "zone": true,
+  "site_terrain": true,
+  "paving_parking": true,
+  "utility_pipe": true,
+  "utility_structure": true,
+  "road_pavement": false,
+  "road_barrier": false,
+  "signage": true,
+  "rail_track": false,
+  "rail_turnout": false,
+  "rail_signal": false,
+  "ocs_support": false,
+  "rail_platform": false,
+  "bridge_superstructure": false,
+  "bridge_substructure": false,
+  "bridge_bearing": false,
+  "tunnel_lining": false,
+  "baggage_handling": false,
+  "boarding_bridge": false
+ },
+ "mrule": {
+  "unique-value": {
+   "on": true
+  },
+  "warnings-max": {
+   "on": true,
+   "p": {
+    "total": 250
+   }
+  },
+  "no-identical-instances": {
+   "on": true
+  },
+  "one-grid-set": {
+   "on": true
+  },
+  "one-level-set": {
+   "on": true
+  },
+  "elements-on-level": {
+   "on": true
+  },
+  "worksets-named": {
+   "on": true,
+   "p": {
+    "names": [
+     "共有レベルと通り芯",
+     "リンク"
+    ]
+   }
+  },
+  "export-view-present": {
+   "on": true,
+   "p": {
+    "viewName": "OB-EXPORT-3D"
+   }
+  },
+  "no-in-place-families": {
+   "on": true,
+   "p": {
+    "maxCount": 5
+   }
+  },
+  "no-imported-cad": {
+   "on": true
+  },
+  "real-material": {
+   "on": true
+  }
+ },
+ "sw": {
+  "app": "both",
+  "req": {
+   "collab": true,
+   "native": true,
+   "d2": true,
+   "params": true,
+   "viewer": true,
+   "ca": true,
+   "lic": true,
+   "ifc": true,
+   "pts": true
+  }
+ },
+ "cls": {
+  "est": {
+   "sys": "uf",
+   "par": "asm"
+  },
+  "spec": {
+   "sys": "mf",
+   "par": "key"
+  },
+  "asset": {
+   "sys": "owner",
+   "par": "other",
+   "pn": "発注者の資産分類フィールド（名称を記入）"
+  },
+  "space": {
+   "sys": "owner",
+   "par": "other",
+   "pn": "発注者の室用途フィールド（名称を記入）"
+  }
+ },
+ "msName": {
+  "subst": "条件付き引渡し"
+ },
+ "lang": "ja",
+ "country": "ca"
+}
