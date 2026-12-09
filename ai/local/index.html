@@ -37,7 +37,7 @@
 
 <main class="wrap">
   <h1 data-i18n>Setting up local AI in a firm</h1>
-  <p class="lede" data-i18n><strong>Local AI runs on computers the firm owns, so project data never goes to an outside service. It is how a firm can use AI on a sensitive project, or for an owner who will not allow outside services. This guide covers what to install, on what hardware, how to give the model the firm's own knowledge, and how to keep it contained.</strong></p>
+  <p class="lede" data-i18n><strong>Local AI runs on computers the firm owns, so, set up correctly, project data does not go to an outside service. It is how a firm can use AI on a sensitive project, or for an owner who will not allow outside services. This guide covers what to install, on what hardware, how to give the model the firm's own knowledge, and how to keep it contained.</strong></p>
 
   <figure class="ai-ill ai-lo-hero">
     <svg aria-hidden="true" viewBox="0 0 520 244" role="presentation">
@@ -111,7 +111,7 @@
     <tbody>
       <tr><td data-i18n><b>gpt-oss-20b</b> (OpenAI, August 2025)</td><td data-i18n>21 billion parameters, 3.6 billion active per word</td><td data-i18n>Runs within 16 GB of memory.<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
       <tr><td data-i18n><b>gpt-oss-120b</b> (OpenAI, August 2025)</td><td data-i18n>117 billion parameters, 5.1 billion active</td><td data-i18n>Fits on one 80 GB data-centre graphics card.<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
-      <tr><td data-i18n><b>Amazon Ergo</b> (Amazon, December 2026)</td><td data-i18n>1.1 trillion parameters, 55 billion active</td><td data-i18n>Not stated in the sources we read. At this size it needs a server with several graphics cards.<sup><a href="#s2">2</a></sup></td><td data-i18n>Amazon Ergo-1.0 Open-Weights License: free for most commercial use, but companies offering it as a hosted service above US$20 million in revenue need a separate agreement.<sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td data-i18n><b>Amazon Ergo</b> (Amazon, December 2026)</td><td data-i18n>1.1 trillion parameters, 55 billion active</td><td data-i18n>Not stated in the sources we read. At this size it needs a server with several graphics cards.<sup><a href="#s2">2</a></sup></td><td data-i18n>Amazon Ergo-1.0 Open-Weights License: commercial use is allowed, but companies offering it as a hosted service with more than US$20 million in revenue need a separate agreement.<sup><a href="#s2">2</a></sup></td></tr>
     </tbody>
   </table>
   </div>
@@ -136,21 +136,21 @@
       <rect class="lo-track" x="124" y="196" width="320" height="16" rx="3"/><g class="lo-b-4"><rect class="lo-goodfill" x="124" y="196" width="316.8" height="16" rx="3"/></g>
       <g class="lo-b-99"><text class="lo-gtxt" x="480" y="209.5">≈99%</text></g>
     </svg>
-    <figcaption data-i18n>In the AECBench tests, models scored 95 to 98 out of 100 on terms, 35 to 63 on reading code tables and 8 to 52 on compliance checks. With the tables rewritten as plain sentences, accuracy on those tasks rose to about 99%.</figcaption></figure>
+    <figcaption data-i18n>In the AECBench tests, models scored 95 to 98 out of 100 on terms, 35 to 63 on reading code tables and 8 to 52 on compliance checks. With the tables rewritten as plain sentences by experts, accuracy on reading them rose to about 99%.</figcaption></figure>
   <ul>
-    <li data-i18n><b>AECBench</b> (Tongji University and partners, September 2025) tested nine models, including the open-weight DeepSeek-R1, DeepSeek-V3 and QwQ-32B, on 23 tasks based on Chinese codes and practice. The tests ran on a server with one 24 GB graphics card. Models recalled terms well (95 to 98 out of 100) but did poorly on reading code tables (35 to 63), compliance checking (8 to 52) and writing professional documents (all under 60). When the code tables were rewritten as plain sentences, accuracy on those tasks rose to about 99%.<sup><a href="#s3">3</a></sup></li>
-    <li data-i18n><b>Qwen-BIM</b> (February 2026) trained a 14-billion-parameter open model on text generated from BIM models. The authors report a 21% gain over the base model on BIM design tasks, and results comparable to general models of 671 billion parameters. It shows that a small model trained on good BIM examples can match much larger ones on a narrow task.<sup><a href="#s4">4</a></sup></li>
+    <li data-i18n><b>AECBench</b> (Tongji University and partners, September 2025) tested nine models, including the open-weight DeepSeek-R1, DeepSeek-V3 and QwQ-32B, on 23 tasks based on Chinese codes and practice. The paper does not say which models ran on the authors' own hardware. Models recalled terms well (95 to 98 out of 100) but did poorly on reading code tables (35 to 63), compliance checking (8 to 52) and writing professional documents (all under 60). When experts rewrote the code tables as plain sentences, average accuracy on reading them rose from about 45% to about 99%; converting the tables automatically reached about 73%.<sup><a href="#s3">3</a></sup></li>
+    <li data-i18n><b>Qwen-BIM</b> (February 2026) trained a 14-billion-parameter open model on text generated from BIM models. The authors report a 21% gain over the base model on BIM design tasks, and results comparable to general models of 671 billion parameters. The authors' result suggests that a small model trained on good BIM examples can match much larger ones on a narrow task.<sup><a href="#s4">4</a></sup></li>
     <li data-i18n><b>AEC-Bench</b> (2026) has 196 tasks on real drawings, schedules and specifications, and <b>Buildrix</b> (2026) has building engineering tasks in eight domains, where AI agents scored 78 out of 100 against 84 for engineers. Neither reports open-weight models in the material we read. Buildrix also found that clear, structured task instructions raised the average score from 27 to 75.<sup><a href="#s5">5</a>, <a href="#s6">6</a></sup></li>
   </ul>
-  <p data-i18n><strong>What to take from this:</strong> current models know the vocabulary but make mistakes with code tables, calculations and compliance. Give them tables as text, give clear step-by-step instructions, and check every result. Before you rely on a model, build a test set of 20 to 50 of your own tasks with known answers, such as names already mapped by hand, and score each model against it.</p>
+  <p data-i18n><strong>What to take from this:</strong> current models know the vocabulary but make mistakes with code tables, calculations and compliance. Give them tables as text, give clear step-by-step instructions, and check every result. Before you rely on a model, build a test set of 20 to 50 of your own tasks with known answers, such as names already mapped by hand, and score each model against it. None of these studies tested French, so on Quebec projects test in French on your own documents.</p>
 
   <h2 class="hi hi-building" data-i18n>3. Hardware</h2>
   <ul>
     <li data-i18n><b>One workstation.</b> A computer with 16 GB or more of graphics memory, or a recent computer with enough shared memory, runs a model the size of gpt-oss-20b for one person. Good for trying tasks and for one user's private work.</li>
-    <li data-i18n><b>One server for the firm.</b> A server with one 80 GB data-centre graphics card runs a model the size of gpt-oss-120b for a team that takes turns. Good for a firm of tens of people.</li>
+    <li data-i18n><b>One server for the firm.</b> A server with one 80 GB data-centre graphics card runs a model the size of gpt-oss-120b for a team that takes turns. How many people it serves depends on the model and the workload; measure it before buying more.</li>
     <li data-i18n><b>Several cards.</b> The largest open models need a server with several large graphics cards. Few AEC firms need this; check first whether a smaller model does the task.</li>
   </ul>
-  <p data-i18n>Speed depends on memory more than anything else. Plan for the model file plus room for long documents, which use memory as they are read. Training a model, even lightly, needs more than running it: OpenAI states gpt-oss-120b can be fine-tuned on a single server node with H100 cards.<sup><a href="#s1">1</a></sup></p>
+  <p data-i18n>The model must fit in memory; if it does not, it runs very slowly or not at all. Plan for the model file plus room for long documents, which use memory as they are read. Training a model, even lightly, needs more than running it: OpenAI states gpt-oss-120b can be fine-tuned on a single server node with H100 cards.<sup><a href="#s1">1</a></sup></p>
   <figure class="ai-ill ai-lo-mem">
     <svg aria-hidden="true" viewBox="0 0 520 214" role="presentation">
       <!-- the model file and a long document -->
@@ -190,7 +190,7 @@
   <ul>
     <li data-i18n>Check what the program listens to. Ollama, for example, accepts requests only from the same computer by default, on port 11434, until someone changes a setting.<sup><a href="#s7">7</a></sup> Keep it that way on workstations.</li>
     <li data-i18n>Check what it sends out. Some programs offer cloud models or web search next to local ones. Ollama has a local-only mode that removes both.<sup><a href="#s7">7</a></sup> Turn such options off, and block the machine's internet access anyway.</li>
-    <li data-i18n>Prefer model files in a format that holds only numbers, not code. A model file is software from outside the firm; OWASP lists the supply chain among the top risks.<sup><a href="#s8">8</a></sup></li>
+    <li data-i18n>Prefer model files in a format that holds only numbers, not code, such as safetensors or GGUF. A model file is software from outside the firm; OWASP lists the supply chain among the top risks.<sup><a href="#s8">8</a></sup></li>
   </ul>
 
   <h2 class="hi hi-firm" data-i18n>5. Giving the model the firm's own knowledge</h2>
@@ -222,6 +222,8 @@
     <li data-i18n>Each answer points to a document a person can open and check.</li>
     <li data-i18n>Access follows the documents: build one index per project, so a user only gets passages from projects they are allowed to see.</li>
     <li data-i18n>Updating is easy: replace the document and rebuild the index. Removing a document removes it from the answers.</li>
+    <li data-i18n>The search runs locally too. Indexing uses a second, smaller model that turns text into numbers; run it on the firm's server, or the documents leave the firm during indexing.</li>
+    <li data-i18n>Scanned PDFs and drawings need text recognition first, done locally. The models above are described for text.</li>
   </ul>
   <h3 data-i18n>Second, only for repeated tasks: train it (fine-tuning)</h3>
   <p data-i18n>Fine-tuning adjusts the model itself with examples, such as hundreds of messy parameter names and the standard name each maps to. It helps when the same task comes back every day and needs a fixed format, as Qwen-BIM shows.<sup><a href="#s4">4</a></sup> It has costs that retrieval does not:</p>
@@ -328,6 +330,7 @@
   <ul>
     <li data-i18n><b>Sign-in.</b> Some programs that run models have no sign-in of their own; Ollama's documentation, for example, points to a proxy server for network access.<sup><a href="#s7">7</a></sup> Put the shared model behind a proxy that uses the firm's accounts, and give access by project.</li>
     <li data-i18n><b>Logs are project data.</b> Questions and answers contain project information. Store logs on the firm's server, protect them like the models, and delete them on the plan's schedule.</li>
+    <li data-i18n><b>Privacy law still applies.</b> Personal information in logs and indexes is covered by the same privacy rules as anywhere else, even when nothing leaves the building.</li>
     <li data-i18n><b>The usual server care.</b> Encrypted disks, updates, backups of the configuration and the indexes, and a named person responsible.</li>
     <li data-i18n><b>Sensitive projects.</b> Put the AI server in the security management plan under ISO 19650-5, with the same access rules as people.<sup><a href="#s10">10</a></sup></li>
   </ul>
@@ -369,6 +372,8 @@
   </table>
   </div>
   <ul>
+    <li data-i18n><b>How staff reach it.</b> Usually a chat page on the firm's network, plus plug-ins in the tools staff already use, all pointing to the same server and the same sign-in.</li>
+    <li data-i18n><b>Who runs it.</b> Name a person responsible for the server, the model versions, the indexes and the logs, as for any other firm system.</li>
     <li data-i18n><b>Pin the version.</b> The BIM execution plan names the model and its version for each AI task, like any other software.</li>
     <li data-i18n><b>Test before switching.</b> Run a new model or version on the firm's test set, compare the scores, and keep the previous version until the new one has been used on a real project.</li>
     <li data-i18n><b>Announce changes.</b> Tell users when the model changes, since its answers will change too.</li>
@@ -424,7 +429,7 @@
   <p class="note" data-i18n>Every link below was opened and checked on December 9, 2026. Quotes are word for word.</p>
   <ol class="sources">
     <li id="s1">OpenAI, <a href="https://huggingface.co/openai/gpt-oss-120b"><cite>gpt-oss-120b model card</cite></a>, <span data-i18n>Hugging Face: 117B parameters with 5.1B active, fits “into a single 80GB GPU”; gpt-oss-20b runs “within 16GB of memory”; Apache 2.0; lists Transformers, vLLM, Ollama, LM Studio and SGLang among ways to run it; “can be fine-tuned on a single H100 node”.</span></li>
-    <li id="s2">Amazon, <a href="https://www.aboutamazon.com/amazon-ergo"><cite>Introducing Amazon Ergo</cite></a>, <span data-i18n>December 1, 2026; and</span> <a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">The Register</a>, <span data-i18n>December 2, 2026: 1.1 trillion parameters, 55 billion active; Amazon Ergo-1.0 Open-Weights License and its revenue condition; weights on Hugging Face.</span></li>
+    <li id="s2">Amazon, <a href="https://www.aboutamazon.com/amazon-ergo"><cite>Introducing Amazon Ergo</cite></a>, <span data-i18n>December 1, 2026: releasing Ergo “as a fully open-weights model”. The figures and licence terms come from</span> <a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">The Register</a>, <span data-i18n>December 2, 2026: 1.1 trillion parameters, 55 billion active; Amazon Ergo-1.0 Open-Weights License and its revenue condition; weights on Hugging Face.</span></li>
     <li id="s3"><span data-i18n>Liang et al.,</span> <a href="https://arxiv.org/abs/2509.18776"><cite>AECBench: A Hierarchical Benchmark for Knowledge Evaluation of Large Language Models in the AEC Field</cite></a>, <span data-i18n>arXiv, September 2025.</span></li>
     <li id="s4"><span data-i18n>Lin et al.,</span> <a href="https://arxiv.org/abs/2602.20812"><cite>Qwen-BIM: developing large language model for BIM-based design with domain-specific benchmark and dataset</cite></a>, <span data-i18n>arXiv, February 2026.</span></li>
     <li id="s5">Nomic, <a href="https://github.com/nomic-ai/aec-bench"><cite>AEC-Bench</cite></a>, <span data-i18n>benchmark repository and paper arXiv:2603.29199, 2026.</span></li>
