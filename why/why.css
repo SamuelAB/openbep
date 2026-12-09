@@ -261,3 +261,17 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
 @media print{.hi::before{display:none}}
 @media (forced-colors:active){.hi::before{background:CanvasText}}
 /* ==== end Shared icons ==== */
+
+/* Long essays (assets/essay.js): list of sections, folded long sections and sources. */
+nav.toc{margin:20px 0 8px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+nav.toc b{display:block;font:700 .8rem var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+nav.toc ol{margin:0;padding-left:1.4em;columns:2 18rem;column-gap:28px}
+nav.toc li{break-inside:avoid;padding:2px 0;line-height:1.4}
+details.more{margin:12px 0 20px}
+details.more>summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(-135deg) translateY(-2px)}
+details.more[open]>summary{margin-bottom:12px}
+details.more>summary:hover{border-color:var(--accent)}
+@media print{details.more>summary,nav.toc{display:none}}

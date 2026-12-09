@@ -1059,7 +1059,11 @@ LABEL = {
                    'transport': 'Transport', 'utility': 'Énergie et eau'},
         'work': {'new': 'Construction neuve', 'reno': 'Ouvrage existant'},
         'mode': {'dbb': 'Mode traditionnel', 'cm': 'Gérance de construction', 'db': 'Conception-construction', 'pdb': 'Conception-construction progressive', 'ipd': 'Réalisation de projet intégrée', 'p3': 'Partenariat public-privé'}},
- 'ja': {'sector': {'industry': '産業・商業施設'}, 'work': {'new': '新築', 'reno': '既存施設'}, 'mode': {'db': '設計施工一貫'}},
+ 'ja': {'asset': {'building': '建築物', 'road': '道路・外構', 'bridge': '橋梁・トンネル', 'rail': '鉄道・駅', 'power': '送電線・変電所', 'works': '上下水道・その他の施設'},
+        'sector': {'edu': '教育・研究', 'health': '医療', 'civic': '公共建築・事務所', 'housing': '住宅', 'industry': '産業・商業施設', 'culture': '文化・スポーツ',
+                   'transport': '交通', 'utility': 'エネルギー・水道'},
+        'work': {'new': '新築', 'reno': '既存施設'},
+        'mode': {'dbb': '設計・施工分離発注', 'cm': 'CM方式', 'db': '設計施工一貫', 'pdb': '段階的な設計施工一括', 'ipd': 'IPD（統合プロジェクト・デリバリー）', 'p3': 'PPP（官民連携）'}},
 }
 
 
@@ -1097,6 +1101,7 @@ def build():
         ex['tags'] = tags(ex, plan_of(ex, files))
     files['examples/index.html'] = page('en')
     files['examples/fr/index.html'] = page('fr')
+    files['examples/ja/index.html'] = page('ja')
     for ex in EXAMPLES:
         sh = sheet_of(ex)
         if sh:
@@ -1185,14 +1190,21 @@ PAGE = {
    sim='These owners and projects are made up to show what a plan looks like for each kind of client. The models, firms and numbers in the dashboards are simulated from the plan. No real project was measured, and no owner has reviewed its example.',
    groups={'public': 'Quebec public owners', 'private': 'Quebec private owners', 'canada': 'Elsewhere in Canada', 'other': 'Other countries'},
    see='See this example', open='Open in the Builder', dash='See its dashboard', lang_note={'fr': 'In French', 'ja': 'In Japanese', 'en': ''}, grp_note={'fr': 'plans in French', 'ja': 'plans in Japanese'}, v_cards='Cards', v_list='List', v_lab='View', cnt=('milestones', 'BIM uses', 'element types'),
-   builder='Open the BEP Builder', other=('fr/', 'fr', 'Français'), f_asset='Kind of asset', f_sector='Sector', f_work='New or existing', f_mode='Contract method', f_all='All', f_n='examples', f_n1='example', f_none='No example matches these choices yet. Change one of them.'),
+   builder='Open the BEP Builder', other=[('fr/', 'fr', 'Français'), ('ja/', 'ja', '日本語')], f_asset='Kind of asset', f_sector='Sector', f_work='New or existing', f_mode='Contract method', f_all='All', f_n='examples', f_n1='example', f_none='No example matches these choices yet. Change one of them.'),
  'fr': dict(htmllang='fr-CA', up='../../', title='Des plans types qui ressemblent à votre projet', css='../examples.css',
    desc='Des plans de gestion BIM complets pour donneurs d’ouvrage publics et privés : hôpitaux, écoles, transport collectif, ponts, usines, habitation. Chacun montre comment il a été adapté et ce qu’il produit.',
    lede='Trouvez un projet qui ressemble au vôtre. Chaque exemple est un plan de gestion BIM complet, adapté à un type de donneur d’ouvrage, avec sa propre norme et son propre mode de réalisation. Ouvrez sa page pour voir ce qu’il produit : l’échéancier, le tableau LOD et un tableau LOD pour chaque firme.',
    sim='Ces donneurs d’ouvrage et ces projets sont fictifs : ils montrent à quoi ressemble un plan pour chaque type de client. Les maquettes, les firmes et les chiffres des tableaux de bord sont simulés à partir du plan. Aucun projet réel n’a été mesuré, et aucun donneur d’ouvrage n’a révisé son exemple.',
    groups={'public': 'Donneurs d’ouvrage publics du Québec', 'private': 'Donneurs d’ouvrage privés du Québec', 'canada': 'Ailleurs au Canada', 'other': 'Ailleurs dans le monde'},
    see='Voir cet exemple', open='Ouvrir dans le générateur', dash='Voir son tableau de bord', lang_note={'en': 'En anglais', 'ja': 'En japonais', 'fr': ''}, grp_note={'en': 'plans en anglais', 'ja': 'plans en japonais'}, v_cards='Fiches', v_list='Liste', v_lab='Affichage', cnt=('jalons', 'usages BIM', 'types d’éléments'),
-   builder='Ouvrir le générateur de plan', other=('../', 'en', 'English'), f_asset='Type d’actif', f_sector='Secteur', f_work='Neuf ou existant', f_mode='Mode de réalisation', f_all='Tous', f_n='exemples', f_n1='exemple', f_none='Aucun exemple ne correspond encore à ces choix. Changez-en un.'),
+   builder='Ouvrir le générateur de plan', other=[('../', 'en', 'English'), ('../ja/', 'ja', '日本語')], f_asset='Type d’actif', f_sector='Secteur', f_work='Neuf ou existant', f_mode='Mode de réalisation', f_all='Tous', f_n='exemples', f_n1='exemple', f_none='Aucun exemple ne correspond encore à ces choix. Changez-en un.'),
+ 'ja': dict(htmllang='ja', up='../../', title='自分のプロジェクトに近い計画例', css='../examples.css',
+   desc='公共・民間の発注者向けのBIM実行計画書の作成例：病院、学校、交通、橋梁、工場、住宅。それぞれ、発注者に合わせた調整と、計画から作られるものを示します。',
+   lede='自分のプロジェクトに近い例を探してください。各例は、ある種類の発注者に合わせた完全なBIM実行計画書で、それぞれの基準と発注方式を持っています。例のページでは、計画から作られるもの（工程、詳細度表、各社の詳細度表）を確認できます。日本語の例は1件で、それ以外は英語またはフランス語の計画です。',
+   sim='これらの発注者とプロジェクトは、発注者の種類ごとに計画がどうなるかを示すための架空のものです。ダッシュボードのモデル、会社、数値は計画からシミュレーションしたものです。実際のプロジェクトは測定しておらず、発注者による確認も受けていません。',
+   groups={'other': 'カナダ以外の国', 'canada': 'カナダ（ケベック州以外）', 'public': 'ケベック州の公共発注者', 'private': 'ケベック州の民間発注者'},
+   see='この例を見る', open='Builderで開く', dash='ダッシュボードを見る', lang_note={'fr': 'フランス語', 'en': '英語', 'ja': ''}, grp_note={'fr': 'フランス語の計画', 'en': '英語の計画'}, v_cards='カード', v_list='一覧', v_lab='表示', cnt=('マイルストーン', 'BIM活用', '要素の種類'),
+   builder='BEP Builderを開く', other=[('../', 'en', 'English'), ('../fr/', 'fr', 'Français')], f_asset='施設の種類', f_sector='分野', f_work='新築・既存', f_mode='発注方式', f_all='すべて', f_n='件', f_n1='件', f_none='この条件に合う例はまだありません。条件を1つ変えてください。'),
 }
 
 # The page of one example, in the language of its plan.
@@ -1256,7 +1268,7 @@ def head(lang, title, desc, up, canonical):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · OpenBEP</title>
+<title>{esc(title)} · {'PGB ouvert' if lang.startswith('fr') else 'OpenBEP'}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="https://openbep.com/{canonical}">
 <meta property="og:title" content="{esc(title)}">
@@ -1275,6 +1287,8 @@ def texts(ex, L):
         return ex.get('en_title', ex['title']), ex.get('en_who', ex['who']), ex.get('en_story', ex['story'])
     if ex['lang'] == L:
         return ex['title'], ex['who'], ex['story']
+    if L + '_title' not in ex:  # no Japanese text for this example yet: its English text, marked as English on the card
+        return texts(ex, 'en')
     return ex[L + '_title'], ex[L + '_who'], ex[L + '_story']
 
 
@@ -1317,14 +1331,14 @@ def page(L):
     o = P['other']
     used = {k: [v for v in LABEL[L][k] if any(ex['tags'][k] == v for ex in EXAMPLES)] for k in ('asset', 'sector', 'work', 'mode')}
     opt = lambda k: f'<option value="">{P["f_all"]}</option>' + ''.join(f'<option value="{v}">{esc(LABEL[L][k][v])}</option>' for v in used[k])
-    return head(P['htmllang'], P['title'], P['desc'], P['up'], 'examples/' + ('fr/' if L == 'fr' else '')) + f"""
+    return head(P['htmllang'], P['title'], P['desc'], P['up'], 'examples/' + ('' if L == 'en' else L + '/')) + f"""
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{P['up']}{'fr/' if L == 'fr' else ''}">{'PGB ouvert' if L == 'fr' else 'OpenBEP'}</a>
+    <a class="brand" href="{P['up']}{'' if L == 'en' else L + '/'}">{'PGB ouvert' if L == 'fr' else 'OpenBEP'}</a>
     <nav class="top-links">
       <a href="{P['up']}app/bep-builder.html?lang={L}">{P['builder']}</a>
-      <a href="{o[0]}" hreflang="{o[1]}" lang="{o[1]}">{o[2]}</a>
+      {' '.join(f'<a href="{x[0]}" hreflang="{x[1]}" lang="{x[1]}">{x[2]}</a>' for x in o)}
     </nav>
   </div>
 </header>
@@ -1399,7 +1413,7 @@ def sheet_page(ex, sh):
     up = '../../'
     t, w, st = ex['title'], ex['who'], ex['story']
     b = up + 'app/bep-builder.html?plan=' + ex['plan'] + '&lang=' + L
-    gal = up + 'examples/' + ('fr/' if L == 'fr' else '')
+    gal = up + 'examples/' + ('' if L == 'en' else L + '/')
     lc = sh['lodcol']
     fcol = {f['v']: f for f in sh['firms']}
 

@@ -44,6 +44,7 @@ button,select{font:inherit;color:inherit}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-left:auto}
 .top nav a{color:#c8e2f4;text-decoration:none}.top nav a:hover{text-decoration:underline}
 .top nav a[aria-current]{color:var(--on-bar);font-weight:500}
+.top select[data-i18n-lang]{background:transparent;color:var(--on-bar);border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:5px 8px;font-size:13px;min-height:0}.top select[data-i18n-lang] option{color:#111;background:#fff}
 .wrap{max-width:1480px;margin:0 auto;padding:0 16px 48px}
 .example{margin:14px 0 0;padding:10px 12px;border:1px solid var(--line2);border-left:4px solid #eca500;background:var(--warn-soft);border-radius:var(--r-md);font-size:13px}
 .note{color:var(--muted);font-size:13px}
@@ -187,6 +188,7 @@ select{min-height:var(--ctl);border:1px solid var(--line2);border-radius:var(--r
     <a href="../../training/">Owner training</a>
     <a href="../../app/scorecard.html">Project scorecard</a>
     <a href="../">Compliance over time</a>
+    <select class="btn" data-i18n-lang data-notr aria-label="Language"></select>
   </nav>
 </div></header>
 
@@ -262,10 +264,16 @@ select{min-height:var(--ctl);border:1px solid var(--line2);border-radius:var(--r
   </div>
 </main>
 
+<script src="../../translations/strings.js"></script>
+<script src="../../translations/i18n.js"></script>
 <script>
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Language (translations/i18n.js). Names from the results file (models, worksets, categories, families, types, levels, checks)
+// are listed in OPENBEP_TOKENS: a sentence is translated whatever name it carries, and a name is translated only when the dictionary has it.
+const TOK=window.OPENBEP_TOKENS=new Set(),tk=x=>(x&&TOK.add(String(x)),x);
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')){const u=new URLSearchParams(location.search);u.set('lang',e.target.value);location.search='?'+u}});
 const fmt=n=>Math.round(n).toLocaleString('en-CA'),pct=(a,b)=>b?(Math.floor(1000*a/b)/10).toFixed(1)+' %':'–';
 const ICONS={
   value:'<rect x="2" y="4" width="12" height="8" rx="1" stroke-dasharray="2 2"/><path d="M5 6.5v3"/>',
@@ -291,6 +299,11 @@ const pop=x=>{let n=0;while(x){n+=x&1;x>>>=1}return n};
 const mask=()=>{const i=D.checks.findIndex(c=>c.id===check);return i<0?(1<<D.checks.length)-1:1<<i};
 const st=(r,M)=>{const q=pop(r[C.req]&M);if(!q) return 'none';const m=pop(r[C.met]&M);return m===q?'ok':m*2>=q?'part':'badc'};
 const nameOf=(k,i)=>S[i]||LV[k].blank;
+// A name from the model stays as typed; the page's own words for a missing name are translated.
+const BLANK=new Set(Object.values(LV).map(l=>l.blank)),nm=v=>BLANK.has(v)?esc(v):`<span data-notr>${esc(v)}</span>`;
+// A share on its own (not inside a sentence) in the reader's number style.
+const LOC={fr:'fr-CA',ja:'ja-JP'}[window.openbepLang?window.openbepLang():'en']||'en-CA';
+const pcL=(a,b)=>b?(Math.floor(1000*a/b)/10).toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1})+'\u00a0%':'–';
 
 function validate(d){const e=[];
   if(!d||d.format!=='openbep-compliance-elements') e.push('format must be "openbep-compliance-elements".');
@@ -304,6 +317,7 @@ function fail(list){$('#app').hidden=true;$('#fail').innerHTML=`<div class="err"
 
 function init(d){const e=validate(d);if(e.length) return fail(e);
   $('#fail').innerHTML='';D=d;S=d.strings;ROWS=d.elements;$('#app').hidden=false;
+  S.forEach(tk);d.checks.forEach(c=>{tk(c.label);tk(c.parameter)});Object.values(LV).forEach(l=>tk(l.blank));tk(d.project&&d.project.name);tk(d.model&&d.model.name);tk(d.version&&d.version.label);
   const n=$('#exNote');n.hidden=!d.example;n.innerHTML=d.example?`<b>Example.</b> ${esc(String(d.note||'').replace(/^SIMULATED\.\s*/,''))}${/build_residence/.test(d.note||'')?' The other compliance page shows a different, invented project; the two examples are not the same building.':''}`:'';
   $('#title').textContent=(d.project&&d.project.name)||'Model';
   $('#sub').textContent=[d.model&&d.model.name,d.version&&d.version.label,d.version&&d.version.date].filter(Boolean).join(' · ');
@@ -330,7 +344,7 @@ function render(){const {rows,auto,keys}=scope(),M=mask(),all=tally(ROWS,(1<<D.c
   // Path.
   const cr=[`<span class="c"><span class="lv">All</span>${path.length||el!=null?`<button class="lnk" type="button" data-depth="0">Whole model</button>`:'<b>Whole model</b>'}</span>`];
   path.forEach((p,i)=>{const last=i===path.length-1&&el==null;
-    cr.push(`<span class="sep">›</span><span class="c"><span class="lv">${LV[keys[i]].one}</span>${last?`<b>${esc(p)}</b>`:`<button class="lnk" type="button" data-depth="${i+1}">${esc(p)}</button>`}</span>`)});
+    cr.push(`<span class="sep">›</span><span class="c"><span class="lv">${LV[keys[i]].one}</span>${last?`<b>${nm(p)}</b>`:`<button class="lnk" type="button" data-depth="${i+1}">${nm(p)}</button>`}</span>`)});
   if(el!=null) cr.push(`<span class="sep">›</span><span class="c"><span class="lv">Element</span><b>id ${el}</b></span>`);
   $('#crumb').innerHTML=cr.join('');
   // The list: groups of the next level, or the elements themselves.
@@ -339,10 +353,10 @@ function render(){const {rows,auto,keys}=scope(),M=mask(),all=tally(ROWS,(1<<D.c
   else{$('#el').innerHTML='';
     if(!leaf){const k=keys[depth],g=new Map();for(const r of rows){const v=nameOf(k,r[C[k]]);(g.get(v)||g.set(v,[]).get(v)).push(r)}
       const list=[...g].map(([v,rs])=>({v,t:tally(rs,M)})).sort((a,b)=>(b.t.req-b.t.met)-(a.t.req-a.t.met)||a.v.localeCompare(b.v));
-      html=list.map(x=>`<li><button class="row" type="button" data-into="${esc(x.v)}"><span class="nm">${esc(x.v)}<span class="sm">${fmt(x.t.n)} element${x.t.n===1?'':'s'} · ${x.t.req?fmt(x.t.req-x.t.met)+' value'+(x.t.req-x.t.met===1?'':'s')+' missing':'nothing required'}</span></span>${bar(x.t)}<span class="pc">${pct(x.t.met,x.t.req)}</span><span class="go" aria-hidden="true">›</span></button></li>`).join('');
+      html=list.map(x=>`<li><button class="row" type="button" data-into="${esc(x.v)}"><span class="nm">${nm(x.v)}<span class="sm">${fmt(x.t.n)} element${x.t.n===1?'':'s'} · ${x.t.req?fmt(x.t.req-x.t.met)+' value'+(x.t.req-x.t.met===1?'':'s')+' missing':'nothing required'}</span></span>${bar(x.t)}<span class="pc">${pcL(x.t.met,x.t.req)}</span><span class="go" aria-hidden="true">›</span></button></li>`).join('');
       $('#h-where').textContent=`Where it is missing: by ${LV[k].one.toLowerCase()}`;$('#more').innerHTML=''}
     else{const list=rows.slice().sort((a,b)=>(pop(b[C.req]&M)-pop(b[C.met]&M))-(pop(a[C.req]&M)-pop(a[C.met]&M))||a[C.id]-b[C.id]),cut=showAll?list:list.slice(0,SHOW);
-      html=cut.map(r=>{const q=pop(r[C.req]&M),m=pop(r[C.met]&M);return `<li><button class="row" type="button" data-el="${r[C.id]}"><span class="nm">Element id ${r[C.id]}<span class="sm">${esc(nameOf('level',r[C.level]))}</span></span><span class="dots" role="img" aria-label="${m} of ${q} required values filled">${D.checks.map((c,i)=>!(M>>i&1)||!(r[C.req]>>i&1)?'':`<i class="${r[C.met]>>i&1?'ok':'badc'}" title="${esc(c.label)}"></i>`).join('')}</span><span class="pc">${q?m+' of '+q:'–'}</span><span class="go" aria-hidden="true">›</span></button></li>`}).join('');
+      html=cut.map(r=>{const q=pop(r[C.req]&M),m=pop(r[C.met]&M);return `<li><button class="row" type="button" data-el="${r[C.id]}"><span class="nm">Element id ${r[C.id]}<span class="sm">${nm(nameOf('level',r[C.level]))}</span></span><span class="dots" role="img" aria-label="${m} of ${q} required values filled">${D.checks.map((c,i)=>!(M>>i&1)||!(r[C.req]>>i&1)?'':`<i class="${r[C.met]>>i&1?'ok':'badc'}" title="${esc(c.label)}"></i>`).join('')}</span><span class="pc">${q?m+' of '+q:'–'}</span><span class="go" aria-hidden="true">›</span></button></li>`}).join('');
       $('#h-where').textContent='Where it is missing: each element';
       $('#more').innerHTML=list.length>cut.length?`<p class="note">Showing the ${SHOW} elements with the most missing, out of ${fmt(list.length)}. <button class="lnk" type="button" id="allBtn">Show all ${fmt(list.length)}</button></p>`:''}
     $('#rows').innerHTML=html}
@@ -354,12 +368,12 @@ function render(){const {rows,auto,keys}=scope(),M=mask(),all=tally(ROWS,(1<<D.c
   $('#checks').innerHTML=el!=null?'':`<ul class="rows">${D.checks.map((c,i)=>{const m=1<<i,rs=here.filter(r=>r[C.req]&m),miss=rs.filter(r=>!(r[C.met]&m));if(!rs.length) return '';
     const t={n:rs.length,ok:rs.length-miss.length,part:0,badc:miss.length,none:0},types=new Set(miss.map(r=>r[C.category]+'|'+r[C.family]+'|'+r[C.type])).size;
     const fix=!miss.length?'Nothing to fix.':c.on==='type'?`Fill ${esc(c.parameter)} on ${fmt(types)} type${types===1?'':'s'}. That fixes ${fmt(miss.length)} element${miss.length===1?'':'s'}.`:c.on==='instance'?`Fill ${esc(c.parameter)} on ${fmt(miss.length)} element${miss.length===1?'':'s'}, one by one.`:`${fmt(miss.length)} element${miss.length===1?'':'s'} to correct, one by one.`;
-    return `<li><button class="chk${check===c.id?' on':''}" type="button" data-check="${esc(c.id)}" aria-pressed="${check===c.id}">${ico(c.icon)}<span><b>${esc(c.label)}</b>${c.help?`<span class="note" style="display:block">${esc(c.help)}</span>`:''}</span>${bar(t)}<span class="num" style="text-align:right">${pct(rs.length-miss.length,rs.length)}</span><span class="fix">${fix}</span></button></li>`}).join('')}</ul>${check?`<p style="margin:8px 0 0"><button class="btn" type="button" data-check="">Show all checks together</button></p>`:''}`;
+    return `<li><button class="chk${check===c.id?' on':''}" type="button" data-check="${esc(c.id)}" aria-pressed="${check===c.id}">${ico(c.icon)}<span><b>${esc(c.label)}</b>${c.help?`<span class="note" style="display:block">${esc(c.help)}</span>`:''}</span>${bar(t)}<span class="num" style="text-align:right">${pcL(rs.length-miss.length,rs.length)}</span><span class="fix">${fix}</span></button></li>`}).join('')}</ul>${check?`<p style="margin:8px 0 0"><button class="btn" type="button" data-check="">Show all checks together</button></p>`:''}`;
   paint(here,M)}
 
 function elCard(r){const same=ROWS.filter(x=>x[C.category]===r[C.category]&&x[C.family]===r[C.family]&&x[C.type]===r[C.type]).length;
-  return `<div class="el"><h3>${esc(nameOf('type',r[C.type]))}</h3>
-  <ul class="facts"><li><span>Element id</span> <b class="num">${r[C.id]}</b></li><li><span>Category</span> ${esc(nameOf('category',r[C.category]))}</li><li><span>Family</span> ${esc(nameOf('family',r[C.family]))}</li><li><span>Level</span> ${esc(nameOf('level',r[C.level]))}</li><li><span>Workset</span> ${esc(nameOf('workset',r[C.workset]))}</li><li><span>Model</span> ${esc(nameOf('model',r[C.model]))}</li></ul>
+  return `<div class="el"><h3>${nm(nameOf('type',r[C.type]))}</h3>
+  <ul class="facts"><li><span>Element id</span> <b class="num">${r[C.id]}</b></li><li><span>Category</span> ${nm(nameOf('category',r[C.category]))}</li><li><span>Family</span> ${nm(nameOf('family',r[C.family]))}</li><li><span>Level</span> ${nm(nameOf('level',r[C.level]))}</li><li><span>Workset</span> ${nm(nameOf('workset',r[C.workset]))}</li><li><span>Model</span> ${nm(nameOf('model',r[C.model]))}</li></ul>
   <table><thead><tr><th>Required value</th><th>Revit parameter</th><th>State</th><th>Where to fix it</th></tr></thead><tbody>${D.checks.map((c,i)=>{const q=r[C.req]>>i&1,m=r[C.met]>>i&1;
     return `<tr><td>${ico(c.icon)} ${esc(c.label)}</td><td class="num">${esc(c.parameter||'–')}</td><td><span class="pill ${!q?'x':m?'y':'n'}">${!q?'Not required':m?'✓ Filled':'✕ Missing'}</span></td><td>${!q||m?'':c.on==='type'?`On the type. It fixes all ${fmt(same)} element${same===1?'':'s'} of this type.`:c.on==='instance'?'On this element.':'On this element, in the model.'}</td></tr>`}).join('')}</tbody></table>
   <p style="margin:10px 0 0"><button class="btn" type="button" data-el="">Back to the list</button></p></div>`}
