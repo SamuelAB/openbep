@@ -1321,7 +1321,7 @@ def page(L):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{P['up']}{'fr/' if L == 'fr' else ''}">OpenBEP</a>
+    <a class="brand" href="{P['up']}{'fr/' if L == 'fr' else ''}">{'PGB ouvert' if L == 'fr' else 'OpenBEP'}</a>
     <nav class="top-links">
       <a href="{P['up']}app/bep-builder.html?lang={L}">{P['builder']}</a>
       <a href="{o[0]}" hreflang="{o[1]}" lang="{o[1]}">{o[2]}</a>
@@ -1445,7 +1445,7 @@ def sheet_page(ex, sh):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{up}{'fr/' if L == 'fr' else 'ja/' if L == 'ja' else ''}">OpenBEP</a>
+    <a class="brand" href="{up}{'fr/' if L == 'fr' else 'ja/' if L == 'ja' else ''}">{'PGB ouvert' if L == 'fr' else 'OpenBEP'}</a>
     <nav class="top-links">
       <a href="{gal}">{T['back']}</a>
       <a href="{up}app/bep-builder.html?lang={L}">{T['builder']}</a>

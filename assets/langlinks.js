@@ -70,12 +70,15 @@
       if(note.textContent!==NOTE[l]) note.textContent=NOTE[l];
       if(a.getAttribute('data-langnote')!=='en') a.setAttribute('data-langnote','en')}
     else if(note){note.remove(); a.removeAttribute('data-langnote')}}
-  function all(){var l=lang(); var as=document.querySelectorAll('a[href]'); for(var i=0;i<as.length;i++) fix(as[i],l)}
+  // French brand is PGB ouvert (Sam, 2026-12-08); the header link says it on every French page.
+  function brand(l){var bs=document.querySelectorAll('a.home,a.brand'); for(var i=0;i<bs.length;i++){var b=bs[i], t=b.textContent.trim();
+    if(l==='fr'&&t==='OpenBEP'){b.textContent='PGB ouvert'; b.setAttribute('data-brand','1')} else if(l!=='fr'&&b.getAttribute('data-brand')){b.textContent='OpenBEP'; b.removeAttribute('data-brand')}}}
+  function all(){var l=lang(); brand(l); var as=document.querySelectorAll('a[href]'); for(var i=0;i<as.length;i++) fix(as[i],l)}
   var timer=0; function soon(){if(!timer) timer=setTimeout(function(){timer=0; busy=true; all(); busy=false},60)}
   var busy=false;
   ['click','auxclick','contextmenu','focusin','mouseover','touchstart'].forEach(function(t){
     document.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]'); if(a) fix(a,lang())},true)});
-  function start(){all(); new MutationObserver(function(){if(!busy) soon()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['lang','href']})}
+  function start(){busy=true; all(); busy=false; new MutationObserver(function(){if(!busy) soon()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['lang','href']})}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
   window.openbepLangLinks={pages:PAGES,target:target,fix:all};
 })();
