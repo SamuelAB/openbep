@@ -1,0 +1,1183 @@
+{
+ "example": false,
+ "weights": {
+  "method": 25,
+  "team": 25,
+  "capacity": 20,
+  "handover": 10,
+  "interfaces": 10,
+  "ai": 10
+ },
+ "need": {},
+ "lod": {
+  "t.hv_transformer.ops": "500",
+  "t.hv_breaker.ops": "500",
+  "t.hv_gis.ops": "500",
+  "t.hv_instrument.ops": "500",
+  "t.hv_bus.ops": "500",
+  "t.hv_protection_panel.ops": "500",
+  "t.hv_grounding.ops": "500",
+  "t.hv_duct_bank.ops": "500",
+  "t.hv_cable.ops": "500",
+  "t.utility_pipe.ops": "500",
+  "t.utility_structure.ops": "500",
+  "t.distribution_board.ops": "500",
+  "t.transformer.ops": "500",
+  "t.generator.ops": "500",
+  "t.ahu.ops": "500",
+  "t.pump.ops": "500",
+  "t.fan.ops": "500",
+  "t.fire_alarm_device.ops": "500",
+  "t.door.ops": "500"
+ },
+ "project": {
+  "name": "例：都市部の新設315-25 kV変電所",
+  "owner": "国営の電力会社（例）",
+  "juris": "qc",
+  "asset": "substation",
+  "renovation": false,
+  "stages": {
+   "plan": true,
+   "concept": true,
+   "prelim": true,
+   "final": true,
+   "constr": true,
+   "ops": true
+  },
+  "current": "prelim",
+  "sensitivity": "sensitive",
+  "interfaces": true,
+  "deliv": "dbb",
+  "size": "large"
+ },
+ "owner": {
+  "maturity": 1,
+  "goals": {
+   "cost": true,
+   "change": true,
+   "handover": true,
+   "capability": true
+  },
+  "review": 10,
+  "decide": 15,
+  "records": 30,
+  "rfi": 5,
+  "provides": {
+   "drawings": true,
+   "surveys": true,
+   "standards": true,
+   "asset": true,
+   "access": true,
+   "decider": true
+  },
+  "lead": {
+   "name": "発注者のBIM担当（氏名を記入）",
+   "org": "発注者のプロジェクトエンジニアリング部門（部署を記入）",
+   "email": "bim.representative@example.com",
+   "phone": "514-555-0100",
+   "yrs": 8,
+   "cert": true,
+   "pc": "ws",
+   "vr": false
+  },
+  "quality": "assess",
+  "tolerance": "",
+  "conseq": {},
+  "air": {
+   "classes": {
+    "hv": true,
+    "prot": true,
+    "ground": true,
+    "mech": true,
+    "elec": true,
+    "fire": true
+   },
+   "system": "発注者の保全管理システムと地理情報システム（GIS）。契約締結前に発注者が両方を指定する",
+   "set": "owner",
+   "who": "contractor"
+  },
+  "ops": {
+   "name": "変電所保全責任者（氏名を記入）",
+   "org": "交通資産の保全（部署を記入）",
+   "email": "maintenance.lead@example.com"
+  },
+  "design": {
+   "options": 2,
+   "hours": 120,
+   "rate": 165,
+   "show": "biweekly"
+  },
+  "cap": {
+   "have": 9,
+   "train": 16,
+   "advName": "BIMアドバイザー（氏名を記入）",
+   "advOrg": "BIM支援業務（記入）",
+   "advH": 6
+  }
+ },
+ "records": [
+  {
+   "type": "survey",
+   "disc": "civil",
+   "cover": "all",
+   "parts": "",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "2"
+  },
+  {
+   "type": "cad",
+   "disc": "civil",
+   "cover": "most",
+   "parts": "敷地周辺の埋設物：上水道、下水道、ガス、通信、発注者の地中線。埋設物の記録は、現地で位置を確認するまで参考扱い。",
+   "madeBy": "owner",
+   "made": "2015",
+   "updated": "2024",
+   "legib": "na",
+   "avail": "now",
+   "rel": "partial",
+   "err": "10"
+  },
+  {
+   "type": "pdf",
+   "disc": "geo",
+   "cover": "all",
+   "parts": "敷地の地盤・環境調査",
+   "madeBy": "designer",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": ""
+  },
+  {
+   "type": "cad",
+   "disc": "power",
+   "cover": "all",
+   "parts": "発注者の標準変電所配置、機器の外形、単線結線図",
+   "madeBy": "owner",
+   "made": "2024",
+   "updated": "2026",
+   "legib": "na",
+   "avail": "now",
+   "rel": "good",
+   "err": ""
+  }
+ ],
+ "opts": {
+  "survey.cad": true,
+  "survey.topo": true,
+  "survey.sue": true,
+  "survey.control": true,
+  "existinfo.desk": true,
+  "existinfo.spot": true,
+  "existinfo.report": true,
+  "site.context": true,
+  "site.geo": true,
+  "authoring.native": true,
+  "authoring.coords": true,
+  "authoring.share": true,
+  "doc2d.main": true,
+  "doc2d.check": true,
+  "review.meetings": true,
+  "review.viewer": true,
+  "review.issues": true,
+  "qto.main": true,
+  "coord.cycle": true,
+  "coord.trades": true,
+  "coord.rules": true,
+  "interfaces.register": true,
+  "interfaces.model": true,
+  "interfaces.report": true,
+  "sched.phasing": true,
+  "commission.certs": true,
+  "commission.status": true,
+  "commission.fixed": true,
+  "change.versions": true,
+  "change.linked": true,
+  "asbuilt.redlines": true,
+  "asbuilt.verified": true,
+  "asbuilt.lod500": true,
+  "handover.list": true,
+  "handover.checked": true,
+  "handover.import": true,
+  "handover.staged": true,
+  "maint.tasks": true,
+  "maint.access": true,
+  "security.iso": true,
+  "security.lifesafety": true
+ },
+ "people": [
+  {
+   "name": "BIMマネージャー（氏名を記入）",
+   "role": "bimm",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "高圧変電所2件のBIMマネージャー",
+   "email": "person1@example.com",
+   "phone": "514-555-1001",
+   "yrs": 12,
+   "yrsTool": 10,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用グラフィックカード",
+    "vram": 16,
+    "sw": "Revit、Navisworks"
+   }
+  },
+  {
+   "name": "BIMコーディネーター、高圧（氏名を記入）",
+   "role": "coord",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 80,
+   "proof": "変電所構内と制御棟のコーディネーション",
+   "email": "person2@example.com",
+   "phone": "514-555-1002",
+   "yrs": 9,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用グラフィックカード",
+    "vram": 16,
+    "sw": "Revit、Navisworks"
+   }
+  },
+  {
+   "name": "BIMコーディネーター、土木（氏名を記入）",
+   "role": "coord",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 60,
+   "proof": "基礎、管路、埋設物のコーディネーション",
+   "email": "person3@example.com",
+   "phone": "514-555-1003",
+   "yrs": 7,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用グラフィックカード",
+    "vram": 16,
+    "sw": "Revit、Navisworks"
+   }
+  },
+  {
+   "name": "モデル作成チーム、高圧（4名）（氏名を記入）",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "氏名リストを付録に記載、サンプルモデルを評価",
+   "email": "person4@example.com",
+   "phone": "514-555-1004",
+   "yrs": 5,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  },
+  {
+   "name": "モデル作成チーム、土木・構造（3名）（氏名を記入）",
+   "role": "mod",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 100,
+   "proof": "氏名リストを付録に記載、サンプルモデルを評価",
+   "email": "person5@example.com",
+   "phone": "514-555-1005",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  },
+  {
+   "name": "モデル作成チーム、建物（2名）（氏名を記入）",
+   "role": "mod",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 80,
+   "proof": "氏名リストを付録に記載、サンプルモデルを評価",
+   "email": "person6@example.com",
+   "phone": "514-555-1006",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  },
+  {
+   "name": "測量士（氏名を記入）",
+   "role": "scan",
+   "firm": 3,
+   "skill": "senior",
+   "pct": 30,
+   "proof": "測量士。埋設物の探査と埋戻し前の竣工測量",
+   "email": "person7@example.com",
+   "phone": "514-555-1007",
+   "yrs": 15,
+   "yrsTool": 8,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  },
+  {
+   "name": "積算担当（氏名を記入）",
+   "role": "est",
+   "firm": 1,
+   "skill": "senior",
+   "pct": 30,
+   "proof": "変電所のモデルから算出した数量",
+   "email": "person8@example.com",
+   "phone": "514-555-1008",
+   "yrs": 12,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  },
+  {
+   "name": "施工手順の計画担当（氏名を記入）",
+   "role": "sched",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 20,
+   "proof": "変電所2件の通電・停電手順",
+   "email": "person9@example.com",
+   "phone": "514-555-1009",
+   "yrs": 11,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  },
+  {
+   "name": "コミッショニング責任者（氏名を記入）",
+   "role": "integ",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 50,
+   "proof": "保護・制御・高圧機器のコミッショニング",
+   "email": "person10@example.com",
+   "phone": "514-555-1010",
+   "yrs": 16,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  },
+  {
+   "name": "資産データ担当（氏名を記入）",
+   "role": "fm",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 40,
+   "proof": "発注者の資産データとGISの担当、保全システムの設定",
+   "email": "person11@example.com",
+   "phone": "514-555-1011",
+   "yrs": 11,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  },
+  {
+   "name": "セキュリティ責任者（氏名を記入）",
+   "role": "sec",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 10,
+   "proof": "重要インフラを担当する発注者のセキュリティ担当",
+   "email": "person12@example.com",
+   "phone": "514-555-1012",
+   "yrs": 12,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "clr": true,
+   "clrOk": true
+  }
+ ],
+ "firms": [
+  {
+   "role": "変電所技術者",
+   "name": "変電所設計会社（名称を記入）",
+   "disc": "高圧設備の配置と機器、母線、保護制御、接地、ケーブル。設計チームのBIM責任者",
+   "contact": "主任技術者、変電所（氏名を記入）",
+   "email": "contact2@example.com",
+   "phone": "514-555-0201",
+   "stations": 8,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit",
+   "code": "POSTE"
+  },
+  {
+   "role": "土木・構造技術者",
+   "name": "土木・構造設計会社（名称を記入）",
+   "disc": "基礎、鉄骨構造、管路とケーブルトレンチ、油流出防止、外構、排水",
+   "contact": "主任土木技術者（氏名を記入）",
+   "email": "contact3@example.com",
+   "phone": "514-555-0301",
+   "stations": 5,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "建物の設計者",
+   "name": "建築・建築設備の設計事務所（名称を記入）",
+   "disc": "制御棟：建築、機械、衛生、消防、建築電気",
+   "contact": "主任建築家（氏名を記入）",
+   "email": "contact4@example.com",
+   "phone": "514-555-0401",
+   "stations": 4,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "測量士",
+   "name": "測量・埋設物探査会社（名称を記入）",
+   "disc": "境界・地形測量、基準点網、埋設物の探査、埋戻し前の竣工測量",
+   "contact": "測量士（氏名を記入）",
+   "email": "contact5@example.com",
+   "phone": "514-555-0501",
+   "stations": 2,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "モデルビューアー（モデル作成なし）"
+  },
+  {
+   "role": "発注者",
+   "name": "発注者のプロジェクトエンジニアリング部門（部署を記入）",
+   "disc": "発注者のBIM担当、基準、資産データ、GIS、セキュリティ",
+   "contact": "発注者のBIM担当（氏名を記入）",
+   "email": "contact1@example.com",
+   "phone": "514-555-0101",
+   "stations": 3,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用グラフィックカード、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "other",
+   "authOther": "モデルビューアー（モデル作成なし）"
+  }
+ ],
+ "comm": {
+  "channel": "teams",
+  "shared": true,
+  "ownerIn": true,
+  "logged": true,
+  "respH": 24,
+  "cadence": "weekly",
+  "issues": "bcf",
+  "cde": "owner",
+  "cdeName": "ISO 19650の状態（作業中、共有、公開、保管）に沿って構成した発注者の共通データ環境。プラットフォームは発注者が指定",
+  "keep": true,
+  "projAcct": true,
+  "kpNotice": 10,
+  "kpOverlap": 10,
+  "kpApprove": true,
+  "kpEqual": true,
+  "kpNote": true,
+  "holPause": true,
+  "absDays": 15,
+  "absCover": true,
+  "hol": [
+   {
+    "n": "建設業の夏季休暇",
+    "f": "2027-07-25",
+    "t": "2027-08-07"
+   },
+   {
+    "n": "年末年始休暇",
+    "f": "2027-12-19",
+    "t": "2028-01-01"
+   },
+   {
+    "n": "建設業の夏季休暇",
+    "f": "2028-07-23",
+    "t": "2028-08-05"
+   },
+   {
+    "n": "年末年始休暇",
+    "f": "2028-12-24",
+    "t": "2029-01-06"
+   },
+   {
+    "n": "建設業の夏季休暇（予定日）",
+    "f": "2029-07-22",
+    "t": "2029-08-04"
+   },
+   {
+    "n": "年末年始休暇",
+    "f": "2029-12-23",
+    "t": "2030-01-05"
+   }
+  ]
+ },
+ "practices": {
+  "least": true,
+  "harness": true,
+  "approval": true,
+  "log": true,
+  "creds": true,
+  "untrusted": true,
+  "rollback": true,
+  "sensitive": true
+ },
+ "ms": {
+  "start": "2027-02-01",
+  "exist": "2027-03-26",
+  "concept": "2027-05-28",
+  "freeze": "2027-06-11",
+  "prelim50": "2027-08-27",
+  "prelim100": "2027-11-05",
+  "final50": "2028-01-28",
+  "ops60": "2028-02-25",
+  "final90": "2028-04-28",
+  "final100": "2028-06-09",
+  "award": "2028-09-01",
+  "cstart": "2028-10-02",
+  "subst": "2030-09-27",
+  "handover": "2030-10-25",
+  "ops12": "2031-10-24"
+ },
+ "award": "qp",
+ "resp": {
+  "arch": {
+   "des": "2",
+   "con": "c"
+  },
+  "str": {
+   "des": "1",
+   "con": "c"
+  },
+  "mech": {
+   "des": "2",
+   "con": "c"
+  },
+  "elec": {
+   "des": "2",
+   "con": "c"
+  },
+  "civil": {
+   "des": "1",
+   "con": "c"
+  },
+  "power": {
+   "des": "0",
+   "con": "c"
+  }
+ },
+ "raci": {
+  "bep": "lead",
+  "fed": "lead",
+  "qc": "disc",
+  "cde": "owner",
+  "lod": "owner",
+  "asset": "owner",
+  "asb": "contractor",
+  "accept": "owner"
+ },
+ "info": {
+  "prec": "draw",
+  "crs": "mtm",
+  "naming": "iso",
+  "split": "高圧構内、土木・構造、制御棟、敷地・埋設物をそれぞれ別のモデルに。用地と権利はGISで管理",
+  "datum": "NAD83(CSRS) / MTMゾーン8。発注者の基準点網に結合。高さの基準は発注者の測量部門が確認",
+  "ckroute": "sched"
+ },
+ "locks": {
+  "coords": true,
+  "units": true,
+  "grids": true,
+  "split": true,
+  "naming": true,
+  "ifc": true,
+  "cdeL": true,
+  "lodL": true
+ },
+ "mea": {
+  "elec.1": {
+   "by": {
+    "concept": "0",
+    "prelim": "0"
+   },
+   "at": "final90"
+  },
+  "str.1": {
+   "by": {
+    "concept": "0"
+   }
+  }
+ },
+ "abp": {
+  "arch": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "制御棟の間仕切り、扉、室名（竣工時）"
+  },
+  "str": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "竣工時の基礎、アンカーボルト、鉄骨、埋込み物"
+  },
+  "mech": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "制御棟の機器タグ、製造番号、弁の位置"
+  },
+  "elec": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10,
+   "info": "建物の分電盤表、回路、隠蔽配管"
+  },
+  "civil": {
+   "scope": "field",
+   "meth": "scan",
+   "by": "surveyor",
+   "chk": 10,
+   "info": "管路、トレンチ、排水、油流出防止設備とすべての埋設物を、埋戻し前にX・Y・Zで測量",
+   "tol": 25
+  },
+  "power": {
+   "scope": "field",
+   "meth": "scan",
+   "by": "surveyor",
+   "chk": 10,
+   "info": "高圧機器の位置、銘板データ、母線とケーブルの経路、埋戻し前に測量した接地網",
+   "tol": 25
+  },
+  "_": {
+   "due": 30
+  }
+ },
+ "contract": {
+  "fund": "capital",
+  "fee": "incl",
+  "hold": 10,
+  "cont": 5,
+  "contBy": "owner",
+  "priceFmt": "both",
+  "coMk": 10,
+  "coLimit": 25000,
+  "coDays": 10,
+  "co": {
+   "coCause": true,
+   "coItem": true,
+   "coWritten": true
+  },
+  "coErr": "insurer",
+  "pay": {
+   "concept": 15,
+   "prelim100": 20,
+   "final100": 30,
+   "subst": 20,
+   "handover": 15
+  },
+  "lev": {
+   "bepPay": true,
+   "bepAcc": true
+  },
+  "pl": 2000000,
+  "plAgg": 4000000,
+  "insConfirm": true,
+  "insCert": true,
+  "ip": "licence",
+  "retain": 10,
+  "dl": {
+   "bim": 5,
+   "lead": 10,
+   "exec": 15,
+   "med": 30
+  },
+  "final": "arb",
+  "noStop": true,
+  "keepHist": true,
+  "annex": "narrow",
+  "bepSt": "binding",
+  "prec": "contract",
+  "form": "発注者の業務委託と工事の標準契約。本計画のBIM条項を特記条項として追加",
+  "flowDown": true,
+  "authUse": true,
+  "pubOnly": true,
+  "noWarr": true,
+  "titleWarr": true,
+  "moral": true,
+  "teamLic": true,
+  "ownerRead": true,
+  "exitHand": true,
+  "exitDays": 10,
+  "conf": true,
+  "secret": true,
+  "publicity": true,
+  "privacy": true,
+  "cureDays": 10,
+  "brNotice": true,
+  "brWithhold": true,
+  "brRecord": true,
+  "archOwner": true,
+  "destroy": true,
+  "noShift": true,
+  "consist": true,
+  "ownModel": true,
+  "scopeFixed": true,
+  "cyber": 2000000
+ },
+ "ud": {
+  "survey": {
+   "tool": "発注者の基準点網でトータルステーションとGNSS。埋設物は電磁誘導探査と地中レーダー",
+   "by": "f3",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "基準点で閉合トラバース。新しい基礎や管路と交差する箇所ごとに試掘で埋設物を確認",
+   "cont": "欠けている基準点は、モデル作成で使う前に復元する",
+   "fmts": {
+    "native": true
+   }
+  },
+  "existinfo": {
+   "tool": "発注者が提供した各記録を書面で確認し、現地で抜き取り確認",
+   "by": "f3",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "各記録に信頼度を付ける。埋設物の記録は探査で確認するまで参考扱い",
+   "cont": "信頼できない記録は、設計で使う前に測量で置き換える",
+   "fmts": {
+    "native": true
+   }
+  },
+  "site": {
+   "tool": "敷地モデルを測量サーフェスと発注者のGISレイヤーにリンク",
+   "by": "f1",
+   "chk": "owner",
+   "due": "concept",
+   "qa": "敷地モデルを測量と照合し、誤差25 mm以内",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "authoring": {
+   "tool": "制御棟、基礎、鉄骨はRevit。構内は発注者が認めた変電所設計ツール。各マイルストーンでネイティブファイルを提出",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "各社は提出のたびに要素ごとの要件チェックを実行する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "doc2d": {
+   "tool": "図面シートはモデルから作成。単線結線図と保護図は専用ツールに残し、機器名はモデルと完全に一致させる",
+   "by": "lead",
+   "chk": "owner",
+   "due": "final100",
+   "qa": "発行のたびにモデルと図面の整合を確認。単線結線図とモデルで機器の名称を照合",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "review": {
+   "tool": "共通データ環境上の発注者閲覧アカウント。コメントはBCF形式",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "各コメントに担当者と期限を設定し、解決したコメントは次のモデルで確認する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "qto": {
+   "tool": "モデルから算出した主要要素の数量：機器、鉄骨、基礎、管路、ケーブル、接地導体",
+   "by": "f1",
+   "chk": "owner",
+   "due": "prelim100",
+   "qa": "数量を概算と照合、差3%以内",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "coord": {
+   "tool": "2週間ごとの共有サイクルで干渉チェック。構造物、車両、保守動線に対する電気的離隔を含む",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "マイルストーン時点で重大な干渉や離隔の侵害がないこと",
+   "cont": "ある分野がサイクルに間に合わない場合、その干渉は次のサイクルに持ち越し、発注者に報告する",
+   "fmts": {
+    "native": true
+   }
+  },
+  "interfaces": {
+   "tool": "インターフェース台帳：315 kV送電線、25 kV配電線、通信、市の上下水道、道路アクセス。各サイクルでモデル上で確認",
+   "by": "lead",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "各インターフェースに担当者、期日、関係するモデル要素を設定する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "sched": {
+   "tool": "モデルから作成した段階図：土木工事、機器搬入、通電の段階",
+   "by": "lead",
+   "chk": "owner",
+   "due": "final90",
+   "qa": "各通電段階で、充電部と適用される離隔範囲を示す",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "commission": {
+   "tool": "共通データ環境上で機器に紐づけた試験報告書",
+   "by": "f0",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "合格基準を固定し、変更は明示する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "change": {
+   "tool": "変更指示はモデルのバージョンと要素を参照する",
+   "by": "lead",
+   "chk": "owner",
+   "due": "cstart",
+   "qa": "各変更を要素とコストに紐づける",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "asbuilt": {
+   "tool": "施工者の変更から作成した竣工モデル。接地網、管路、埋設物を埋戻し前に測量",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "subst",
+   "qa": "発注者が竣工測量と照らして抜き取り確認。測量の受領前に埋め戻さない",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "handover": {
+   "tool": "発注者の資産データテンプレートを保全システムに取り込む。各資産にGISの識別子を付ける",
+   "by": "contractor",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "受領前に資産情報要件に照らしてデータを確認。工事50%時点で試行取込み",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "maint": {
+   "tool": "機器種別ごとの保守作業。保守と搬出の動線をモデルで確認",
+   "by": "f0",
+   "chk": "owner",
+   "due": "handover",
+   "qa": "実施設計90%の前に、保守担当者がモデル上で変圧器の搬入経路、クレーン位置、保守動線を確認する",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  },
+  "security": {
+   "tool": "ISO 19650-5に沿った安全な共有：保護・制御の詳細、通信、セキュリティ設備はアクセス制限付きモデルで管理",
+   "by": "f4",
+   "chk": "owner",
+   "due": "prelim50",
+   "qa": "アクセス一覧を毎月見直す。アクセス制限付きモデルは、発注者が承認したカナダ国内のホスティングから出さない",
+   "cont": "",
+   "fmts": {
+    "native": true
+   }
+  }
+ },
+ "discOff": {
+  "process": true
+ },
+ "kpiA": {
+  "base": "past",
+  "rev": 6,
+  "ind": {
+   "co": true,
+   "rfi": true,
+   "slip": true,
+   "field": true,
+   "asset": true,
+   "fill": true,
+   "owner": true
+  }
+ },
+ "tender": {
+  "formula": "pts",
+  "model": "info",
+  "prequal": true
+ },
+ "coreEl": false,
+ "elUse": {
+  "light_fixture": true,
+  "door": true,
+  "wall_interior": true,
+  "wall_exterior": true,
+  "air_terminal": false,
+  "ahu": true,
+  "structural_column": true,
+  "plumbing_fixture": false,
+  "footing": true,
+  "pile": true,
+  "retaining_wall": true,
+  "slab": true,
+  "roof": true,
+  "beam": true,
+  "structural_member": true,
+  "rebar": false,
+  "curtain_wall": false,
+  "window": false,
+  "ceiling": false,
+  "stair": true,
+  "ramp": false,
+  "railing": true,
+  "furniture_casework": false,
+  "specialty_equipment": false,
+  "elevator": false,
+  "duct": true,
+  "damper": false,
+  "pipe": true,
+  "valve": true,
+  "pump": true,
+  "boiler": false,
+  "chiller": false,
+  "cooling_tower": false,
+  "fan": true,
+  "vav_box": false,
+  "heat_exchanger": false,
+  "water_heater": false,
+  "sprinkler": true,
+  "fire_alarm_device": true,
+  "distribution_board": true,
+  "transformer": true,
+  "generator": true,
+  "cable_carrier": true,
+  "wiring_device": true,
+  "comm_security_device": true,
+  "space": true,
+  "zone": true,
+  "site_terrain": true,
+  "paving_parking": true,
+  "utility_pipe": true,
+  "utility_structure": true,
+  "road_pavement": false,
+  "road_barrier": false,
+  "signage": false,
+  "rail_track": false,
+  "rail_turnout": false,
+  "rail_signal": false,
+  "ocs_support": false,
+  "rail_platform": false,
+  "bridge_superstructure": false,
+  "bridge_substructure": false,
+  "bridge_bearing": false,
+  "tunnel_lining": false,
+  "baggage_handling": false,
+  "boarding_bridge": false,
+  "hv_transformer": true,
+  "hv_breaker": true,
+  "hv_gis": true,
+  "hv_instrument": true,
+  "hv_bus": true,
+  "hv_protection_panel": true,
+  "hv_grounding": true,
+  "hv_duct_bank": true,
+  "hv_cable": true,
+  "tline_structure": false,
+  "tline_conductor": false,
+  "row_corridor": false
+ },
+ "mrule": {
+  "unique-value": {
+   "on": true
+  },
+  "warnings-max": {
+   "on": true,
+   "p": {
+    "total": 250
+   }
+  },
+  "no-identical-instances": {
+   "on": true
+  },
+  "one-grid-set": {
+   "on": true
+  },
+  "one-level-set": {
+   "on": true
+  },
+  "elements-on-level": {
+   "on": true
+  },
+  "export-view-present": {
+   "on": true,
+   "p": {
+    "viewName": "OB-EXPORT-3D"
+   }
+  },
+  "no-imported-cad": {
+   "on": true
+  },
+  "real-material": {
+   "on": true
+  }
+ },
+ "sw": {
+  "app": "both",
+  "req": {
+   "collab": true,
+   "native": true,
+   "d2": true,
+   "params": true,
+   "viewer": true,
+   "ca": true,
+   "lic": true,
+   "gis": true,
+   "pts": true
+  }
+ },
+ "cls": {
+  "est": {
+   "sys": "uf",
+   "par": "asm"
+  },
+  "spec": {
+   "sys": "mf",
+   "par": "key"
+  },
+  "asset": {
+   "sys": "owner",
+   "par": "other",
+   "pn": "発注者の資産分類フィールド（名称を記入）"
+  }
+ },
+ "msName": {
+  "subst": "仮受領"
+ },
+ "lang": "ja",
+ "country": "ca"
+}
