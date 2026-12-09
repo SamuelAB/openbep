@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le BIM dans les projets publics : une règle commune et vérifiable | PGB ouvert</title>
+<meta name="description" content="Pour le Conseil du trésor, les ministères et les donneurs d’ouvrage publics : ce que demande la lettre sur le BIM, des exemples concrets de plans, ce qu’il en coûte à l’État et qui en est l’auteur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PGB ouvert">
+<meta property="og:title" content="Le BIM dans les projets publics : une règle commune et vérifiable">
+<meta property="og:description" content="Une directive du Conseil du trésor et des conditions de financement, annoncées d’avance et resserrées chaque année. Exemples de plans et outil libre et gratuit.">
+<meta property="og:url" content="https://openbep.com/fr/gouvernement/">
+<meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://openbep.com/fr/gouvernement/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css?v=a6230e49">
+<style>
+  .gov-ill{margin:20px auto 24px;max-width:680px}
+  .gov-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .gov-ask{list-style:none;padding:0;margin:18px 0 6px;counter-reset:ask}
+  .gov-ask li{counter-increment:ask;position:relative;padding:14px 16px 14px 56px;margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+  .gov-ask li::before{content:counter(ask);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:600 15px/28px var(--f-body);text-align:center}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gov-ask li::before{color:#0B1020}}
+  .gov-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+  .gov-cards a{display:block;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+  .gov-cards a:hover,.gov-cards a:focus-visible{border-color:var(--accent)}
+  .gov-cards b{display:block;color:var(--accent);margin-bottom:4px}
+  .gov-cards span{color:var(--muted);font-size:.92rem}
+  .gov-years{padding-left:1.4em}
+  .gov-years li{margin:8px 0}
+  .gov-disc{background:var(--sunk);border-radius:10px;padding:14px 18px;margin:14px 0}
+  .gov-disc p{margin:6px 0}
+  .gov-facts{padding-left:1.2em}
+  .gov-facts li{margin:8px 0}
+  .gov-cap{text-align:center;max-width:620px;margin:-14px auto 22px}
+</style>
+<link rel="stylesheet" href="../../assets/icons.css?v=a8208fb5">
+<style>
+  .gov-ill-regle .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .gov-ill-regle .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .gov-ill-regle .sunk{fill:var(--sunk);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .gov-ill-regle .ground{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .gov-ill-regle .under{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 4}
+  .gov-ill-regle .water{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+  .gov-ill-regle .doc{fill:var(--surface);stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
+  .gov-ill-regle .docl{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+  .gov-ill-regle .art{fill:var(--ink);font:600 14px var(--f-body);text-anchor:middle}
+  .gov-ill-regle .seal{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+  .gov-ill-regle .seald{fill:var(--accent)}
+  .gov-ill-regle .wire{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 4}
+  .gov-ill-regle .gh{fill:var(--surface);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 3;stroke-linejoin:round}
+  .gov-ill-regle .tok rect{fill:var(--accent)}
+  .gov-ill-regle .tok text{fill:#fff;font:600 14px var(--f-body);text-anchor:middle}
+  .gov-ill-regle .chk circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+  .gov-ill-regle .chk path{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-regle .gh,.gov-ill-regle .tok,.gov-ill-regle .chk{transform-box:fill-box;transform-origin:center}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gov-ill .tok text{fill:#0B1020}}
+  :root[data-theme="dark"] .gov-ill .tok text{fill:#0B1020}
+  /* final frame */
+  .gov-ill-regle .wire{opacity:1}
+  .gov-ill-regle .gh{opacity:0}
+  .gov-ill-regle .tok{opacity:1}
+  .gov-ill-regle .chk{opacity:1}
+  @media (prefers-reduced-motion: no-preference){
+    .gov-ill-regle .wire{animation:gov-regle-wire 14s ease-in-out infinite both}
+    .gov-ill-regle .seal{animation:gov-regle-seal 14s ease-in-out infinite both;transform-box:fill-box;transform-origin:center}
+    .gov-ill-regle .gh{animation:gov-regle-gh 14s ease-in-out infinite both;animation-delay:calc(var(--i)*.4s)}
+    .gov-ill-regle .tok{animation:gov-regle-tok 14s ease-in-out infinite both;animation-delay:calc(var(--i)*.4s)}
+    .gov-ill-regle .chk{animation:gov-regle-chk 14s ease-in-out infinite both;animation-delay:calc(var(--i)*.4s)}
+  }
+  @keyframes gov-regle-wire{0%,8%{opacity:0;stroke-dashoffset:0}20%{opacity:1;stroke-dashoffset:-16}84%{opacity:1;stroke-dashoffset:-80}94%,100%{opacity:0;stroke-dashoffset:-96}}
+  @keyframes gov-regle-seal{0%,4%{transform:scale(1)}9%{transform:scale(1.25)}14%,100%{transform:scale(1)}}
+  @keyframes gov-regle-gh{0%,24%{opacity:1;transform:scale(1)}32%,80%{opacity:0;transform:scale(.6)}88%,100%{opacity:1;transform:scale(1)}}
+  @keyframes gov-regle-tok{0%,26%{opacity:0;transform:scale(.6)}34%,76%{opacity:1;transform:scale(1)}83%,100%{opacity:0;transform:scale(.6)}}
+  @keyframes gov-regle-chk{0%,44%{opacity:0;transform:scale(.4)}49%{opacity:1;transform:scale(1.2)}53%,74%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(.4)}}
+</style>
+<style>
+  .gov-ill-donnees .ground{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .gov-ill-donnees .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .gov-ill-donnees .dash{fill:var(--surface);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4;stroke-linejoin:round}
+  .gov-ill-donnees .lab{fill:var(--muted)}
+  .gov-ill-donnees .bar{fill:var(--muted);opacity:.45}
+  .gov-ill-donnees .lito{fill:none;stroke:var(--good);stroke-width:2;stroke-linejoin:round}
+  .gov-ill-donnees .band{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+  .gov-ill-donnees .glab,.gov-ill-donnees .gbar{fill:var(--good)}
+  .gov-ill-donnees .ckc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+  .gov-ill-donnees .ck{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-donnees .link{fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:3 4}
+  .gov-ill-donnees .scan{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 4}
+  .gov-ill-donnees .lens{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+  .gov-ill-donnees .hand{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+  .gov-ill-donnees .q{fill:var(--ink);font:600 14px var(--f-body);text-anchor:middle}
+  .gov-ill-donnees .mv{transform-box:fill-box;transform-origin:left center}
+  /* final frame */
+  .gov-ill-donnees .mag{transform:translateX(654px);opacity:1}
+  .gov-ill-donnees .mv{transform:none}
+  .gov-ill-donnees .dash{opacity:0}
+  .gov-ill-donnees .fix{opacity:1}
+  .gov-ill-donnees .lit{opacity:1}
+  .gov-ill-donnees .link{opacity:1}
+  @media (prefers-reduced-motion: no-preference){
+    .gov-ill-donnees .mag{animation:gov-donnees-mag 16s ease-in-out infinite both}
+    .gov-ill-donnees .lab.mv{animation:gov-donnees-lab 16s ease-in-out infinite both}
+    .gov-ill-donnees .bar.mv{animation:gov-donnees-bar 16s ease-in-out infinite both}
+    .gov-ill-donnees .dash{animation:gov-donnees-dash 16s ease-in-out infinite both}
+    .gov-ill-donnees .fix{animation:gov-donnees-fix 16s ease-in-out infinite both}
+    .gov-ill-donnees .link{animation:gov-donnees-link 16s ease-in-out infinite both}
+    .gov-ill-donnees .lit1{animation:gov-donnees-lit1 16s ease-in-out infinite both}
+    .gov-ill-donnees .lit2{animation:gov-donnees-lit2 16s ease-in-out infinite both}
+    .gov-ill-donnees .lit3{animation:gov-donnees-lit3 16s ease-in-out infinite both}
+    .gov-ill-donnees .lit4{animation:gov-donnees-lit4 16s ease-in-out infinite both}
+    .gov-ill-donnees .lit5{animation:gov-donnees-lit5 16s ease-in-out infinite both}
+    .gov-ill-donnees .lit6{animation:gov-donnees-lit6 16s ease-in-out infinite both}
+  }
+  @keyframes gov-donnees-mag{0%,4%{transform:translateX(22px);opacity:1}30%{transform:translateX(654px);opacity:1}33%{transform:translateX(654px);opacity:0}36%{transform:translateX(22px);opacity:0}39%,52%{transform:translateX(22px);opacity:1}78%,91%{transform:translateX(654px);opacity:1}94%{transform:translateX(654px);opacity:0}97%{transform:translateX(22px);opacity:0}100%{transform:translateX(22px);opacity:1}}
+  @keyframes gov-donnees-lab{0%,38%{transform:translateX(var(--lx))}49%,89%{transform:translateX(0)}98%,100%{transform:translateX(var(--lx))}}
+  @keyframes gov-donnees-bar{0%,38%{transform:translateX(var(--bx)) scaleX(var(--bs))}49%,89%{transform:translateX(0) scaleX(1)}98%,100%{transform:translateX(var(--bx)) scaleX(var(--bs))}}
+  @keyframes gov-donnees-dash{0%,40%{opacity:1}49%,89%{opacity:0}97%,100%{opacity:1}}
+  @keyframes gov-donnees-fix{0%,40%{opacity:0}49%,89%{opacity:1}97%,100%{opacity:0}}
+  @keyframes gov-donnees-link{0%,76%{opacity:0}83%,90%{opacity:1}95%,100%{opacity:0}}
+  @keyframes gov-donnees-lit1{0%,56.2%{opacity:0}59.7%,90%{opacity:1}96%,100%{opacity:0}}
+  @keyframes gov-donnees-lit2{0%,12.4%{opacity:0}15.9%,90%{opacity:1}96%,100%{opacity:0}}
+  @keyframes gov-donnees-lit3{0%,62.8%{opacity:0}66.3%,90%{opacity:1}96%,100%{opacity:0}}
+  @keyframes gov-donnees-lit4{0%,65.2%{opacity:0}68.7%,90%{opacity:1}96%,100%{opacity:0}}
+  @keyframes gov-donnees-lit5{0%,19.6%{opacity:0}23.1%,90%{opacity:1}96%,100%{opacity:0}}
+  @keyframes gov-donnees-lit6{0%,71.8%{opacity:0}75.3%,90%{opacity:1}96%,100%{opacity:0}}
+</style>
+<style>
+.gov-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .mut{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .acc{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .ground{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.gov-ill .ok{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gov-ill .okc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+.gov-ill .tok rect{fill:var(--accent)}
+.gov-ill .tok text{fill:#fff;font:600 14px var(--f-body);text-anchor:middle}
+.gov-ill .ghost rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3}
+.gov-ill .ghost text{fill:var(--muted);font:600 14px var(--f-body);text-anchor:middle}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gov-ill .tok text{fill:#0B1020}}
+:root[data-theme="dark"] .gov-ill .tok text{fill:#0B1020}
+.gov-ill-calendrier .stairs{fill:var(--sunk);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.gov-ill-calendrier .yr{fill:var(--ink);font:700 15px var(--f-body);text-anchor:middle}
+.gov-ill-calendrier .ghostdoc{fill:var(--surface);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3;stroke-linejoin:round}
+.gov-ill-calendrier .bar{fill:var(--surface);stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round}
+.gov-ill-calendrier .baron{fill:var(--accent);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.gov-ill-calendrier .thr{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4;stroke-linecap:round}
+.gov-ill-calendrier .thrv{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:2 4;stroke-linecap:round;opacity:.7}
+.gov-ill-calendrier .g3{opacity:0}
+.gov-ill-calendrier .seal{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: no-preference){
+  .gov-ill-calendrier .o1{animation:gov-calendrier-o1 16s ease-in-out infinite}
+  .gov-ill-calendrier .l1{animation:gov-calendrier-l1 16s ease-in-out infinite}
+  .gov-ill-calendrier .b1{animation:gov-calendrier-b1 16s ease-in-out infinite}
+  .gov-ill-calendrier .o2{animation:gov-calendrier-o2 16s ease-in-out infinite}
+  .gov-ill-calendrier .l2{animation:gov-calendrier-l2 16s ease-in-out infinite}
+  .gov-ill-calendrier .b2{animation:gov-calendrier-b2 16s ease-in-out infinite}
+  .gov-ill-calendrier .o3{animation:gov-calendrier-o3 16s ease-in-out infinite}
+  .gov-ill-calendrier .l3{animation:gov-calendrier-l3 16s ease-in-out infinite}
+  .gov-ill-calendrier .b3{animation:gov-calendrier-b3 16s ease-in-out infinite}
+  .gov-ill-calendrier .o4{animation:gov-calendrier-o4 16s ease-in-out infinite}
+  .gov-ill-calendrier .l4{animation:gov-calendrier-l4 16s ease-in-out infinite}
+  .gov-ill-calendrier .b4{animation:gov-calendrier-b4 16s ease-in-out infinite}
+  .gov-ill-calendrier .o5{animation:gov-calendrier-o5 16s ease-in-out infinite}
+  .gov-ill-calendrier .l5{animation:gov-calendrier-l5 16s ease-in-out infinite}
+  .gov-ill-calendrier .b5{animation:gov-calendrier-b5 16s ease-in-out infinite}
+  .gov-ill-calendrier .chk{animation:gov-calendrier-chk 16s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+  .gov-ill-calendrier .lod{animation:gov-calendrier-lod 16s ease-in-out infinite}
+  .gov-ill-calendrier .d3{animation:gov-calendrier-d3 16s ease-in-out infinite}
+  .gov-ill-calendrier .g3{animation:gov-calendrier-g3 16s ease-in-out infinite}
+  .gov-ill-calendrier .t3{animation:gov-calendrier-t3 16s ease-in-out infinite}
+  .gov-ill-calendrier .c3{animation:gov-calendrier-c3 16s ease-in-out infinite}
+  .gov-ill-calendrier .key{animation:gov-calendrier-key 16s ease-in-out infinite}
+  .gov-ill-calendrier .seal{animation:gov-calendrier-seal 16s ease-in-out infinite}
+}
+@keyframes gov-calendrier-o1{0%,3%{opacity:1;transform:none}6%,9%{opacity:0;transform:translateY(8px)}13%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-l1{0%,3%{opacity:1;transform:none}6%,13%{opacity:0;transform:translateY(-10px)}16%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-b1{0%,3%{opacity:1}6%,16%{opacity:0}19%,100%{opacity:1}}
+@keyframes gov-calendrier-o2{0%,3%{opacity:1;transform:none}6%,23%{opacity:0;transform:translateY(8px)}27%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-l2{0%,3%{opacity:1;transform:none}6%,27%{opacity:0;transform:translateY(-10px)}30%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-b2{0%,3%{opacity:1}6%,30%{opacity:0}33%,100%{opacity:1}}
+@keyframes gov-calendrier-o3{0%,3%{opacity:1;transform:none}6%,37%{opacity:0;transform:translateY(8px)}41%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-l3{0%,3%{opacity:1;transform:none}6%,41%{opacity:0;transform:translateY(-10px)}44%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-b3{0%,3%{opacity:1}6%,44%{opacity:0}47%,100%{opacity:1}}
+@keyframes gov-calendrier-o4{0%,3%{opacity:1;transform:none}6%,51%{opacity:0;transform:translateY(8px)}55%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-l4{0%,3%{opacity:1;transform:none}6%,55%{opacity:0;transform:translateY(-10px)}58%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-b4{0%,3%{opacity:1}6%,58%{opacity:0}61%,100%{opacity:1}}
+@keyframes gov-calendrier-o5{0%,3%{opacity:1;transform:none}6%,65%{opacity:0;transform:translateY(8px)}69%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-l5{0%,3%{opacity:1;transform:none}6%,69%{opacity:0;transform:translateY(-10px)}72%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-b5{0%,3%{opacity:1}6%,72%{opacity:0}75%,100%{opacity:1}}
+@keyframes gov-calendrier-chk{0%,3%{opacity:1}6%,13%{opacity:0}16%,100%{opacity:1}}
+@keyframes gov-calendrier-lod{0%,3%{opacity:1}6%,28%{opacity:0}31%,100%{opacity:1}}
+@keyframes gov-calendrier-d3{0%,3%{transform:none}6%,45%{transform:translate(8px,-7px)}48%,100%{transform:none}}
+@keyframes gov-calendrier-g3{0%,3%{opacity:0}6%,46%{opacity:1}48%,100%{opacity:0}}
+@keyframes gov-calendrier-t3{0%,3%{opacity:1}6%,46%{opacity:0}48%,100%{opacity:1}}
+@keyframes gov-calendrier-c3{0%,3%{opacity:1}6%,48%{opacity:0}51%,100%{opacity:1}}
+@keyframes gov-calendrier-key{0%,3%{opacity:1;transform:none}6%,56%{opacity:0;transform:translateX(14px)}60%,100%{opacity:1;transform:none}}
+@keyframes gov-calendrier-seal{0%,3%{opacity:1;transform:none}6%,72%{opacity:0;transform:scale(1.6)}76%,100%{opacity:1;transform:none}}
+</style>
+<style>
+.gov-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .mut{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .acc{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.gov-ill .ground{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.gov-ill .tok rect{fill:var(--accent)}
+.gov-ill .tok text{fill:#fff;font:600 14px var(--f-body);text-anchor:middle}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gov-ill .tok text{fill:#0B1020}}
+:root[data-theme="dark"] .gov-ill .tok text{fill:#0B1020}
+.gov-ill-cout .win{fill:var(--sunk);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.gov-ill-cout .path{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 5;stroke-linecap:round;opacity:.75}
+.gov-ill-cout .tag path{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6;stroke-linejoin:round}
+.gov-ill-cout .tag .str{fill:none;stroke:var(--ink)}
+.gov-ill-cout .tag circle{fill:var(--surface);stroke:var(--good);stroke-width:1.6}
+.gov-ill-cout .tag text{fill:var(--ink);font:700 15px var(--f-body);text-anchor:middle}
+.gov-ill-cout .pin{fill:var(--ink)}
+@media (prefers-reduced-motion: no-preference){
+  .gov-ill-cout .swing{animation:gov-cout-swing 16s ease-in-out infinite}
+  .gov-ill-cout .p1{animation:gov-cout-p1 16s ease-in-out infinite}
+  .gov-ill-cout .p2{animation:gov-cout-p2 16s ease-in-out infinite}
+  .gov-ill-cout .p3{animation:gov-cout-p3 16s ease-in-out infinite}
+  .gov-ill-cout .p4{animation:gov-cout-p4 16s ease-in-out infinite}
+  .gov-ill-cout .c1{animation:gov-cout-c1 16s ease-in-out infinite}
+  .gov-ill-cout .c2{animation:gov-cout-c2 16s ease-in-out infinite}
+  .gov-ill-cout .c3{animation:gov-cout-c3 16s ease-in-out infinite}
+  .gov-ill-cout .c4{animation:gov-cout-c4 16s ease-in-out infinite}
+}
+@keyframes gov-cout-swing{0%,100%{transform:rotate(0deg)}12.5%{transform:rotate(7deg)}37.5%{transform:rotate(-7deg)}62.5%{transform:rotate(6deg)}87.5%{transform:rotate(-5deg)}}
+@keyframes gov-cout-p1{0%,3%{opacity:1;transform:none}6%,10%{opacity:0;transform:translate(-34px,-16px)}16%,100%{opacity:1;transform:none}}
+@keyframes gov-cout-p2{0%,3%{opacity:1;transform:none}6%,16%{opacity:0;transform:translate(-34px,-16px)}22%,100%{opacity:1;transform:none}}
+@keyframes gov-cout-p3{0%,3%{opacity:1;transform:none}6%,22%{opacity:0;transform:translate(-34px,-16px)}28%,100%{opacity:1;transform:none}}
+@keyframes gov-cout-p4{0%,3%{opacity:1;transform:none}6%,28%{opacity:0;transform:translate(-34px,-16px)}34%,100%{opacity:1;transform:none}}
+@keyframes gov-cout-c1{0%,3%{opacity:1;transform:none}6%,38%{opacity:0;transform:translate(-114px,-58px)}40%{opacity:1;transform:translate(-114px,-58px)}45%{opacity:1;transform:translate(0,-58px)}50%,100%{opacity:1;transform:none}}
+@keyframes gov-cout-c2{0%,3%{opacity:1;transform:none}6%,46%{opacity:0;transform:translate(-214px,-58px)}48%{opacity:1;transform:translate(-214px,-58px)}53%{opacity:1;transform:translate(0,-58px)}58%,100%{opacity:1;transform:none}}
+@keyframes gov-cout-c3{0%,3%{opacity:1;transform:none}6%,54%{opacity:0;transform:translate(-319px,-58px)}56%{opacity:1;transform:translate(-319px,-58px)}61%{opacity:1;transform:translate(0,-58px)}66%,100%{opacity:1;transform:none}}
+@keyframes gov-cout-c4{0%,3%{opacity:1;transform:none}6%,62%{opacity:0;transform:translate(-424px,-58px)}64%{opacity:1;transform:translate(-424px,-58px)}69%{opacity:1;transform:translate(0,-58px)}74%,100%{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">PGB ouvert</a>
+    <nav class="top-links" aria-label="Pages de PGB ouvert">
+      <a href="../../examples/fr/">Exemples</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Le BIM dans les projets publics : une règle commune et vérifiable</h1>
+  <p class="lede"><strong>Le Québec vise depuis 2021 à faire du BIM une exigence dans ses projets d’infrastructure. Aucune règle commune ne l’exige encore.</strong> Cette page résume la proposition transmise aux ministères concernés : ce qui est demandé, à quoi cela ressemble dans un projet et ce que cela demande à l’État.</p>
+  <p class="note">Par Samuel Arsenault-Brassard, fondateur d’OpenBEP. <a href="#auteur">Déclaration d’intérêts</a> au bas de la page.</p>
+
+  <h2 class="hi hi-steps">La demande, en trois lignes</h2>
+  <ol class="gov-ask">
+    <li><strong>Une modification à la Directive sur la gestion des projets majeurs d’infrastructure publique</strong> (Loi sur les infrastructures publiques, art.&nbsp;14 et 18), pour ajouter la gestion de l’information (BIM) au contenu du dossier d’affaires.</li>
+    <li><strong>Les mêmes exigences pour les projets municipaux et de transport collectif</strong>, par les conditions des programmes québécois qui les financent ou par une décision du Conseil du trésor (art.&nbsp;15). Les villes et les sociétés de transport ne sont pas des organismes publics au sens de cette loi.</li>
+    <li><strong>Un calendrier publié d’avance</strong>, qui commence par les grands projets et se resserre chaque année.</li>
+  </ol>
+  <p>Aucune modification législative n’est nécessaire : la loi permet déjà au Conseil du trésor de prendre une telle directive, qui lie les organismes publics une fois approuvée par le gouvernement. L’article&nbsp;18 lui permet aussi de confier le contenu technique à la SQI, qui dispose déjà d’exigences BIM complètes et publiques.</p>
+  <figure class="gov-ill gov-ill-regle" aria-hidden="true">
+  <svg viewBox="0 0 680 248" role="presentation">
+    <!-- directive -->
+    <path class="doc" d="M304 10 H362 L376 24 V76 H304 Z"/>
+    <path class="doc" d="M362 10 V24 H376"/>
+    <path class="docl" d="M314 54 H350 M314 64 H342"/>
+    <circle class="seal" cx="362" cy="62" r="7"/>
+    <circle class="seald" cx="362" cy="62" r="2.4"/>
+    <!-- lines from the directive to each owner -->
+    <path class="wire" d="M340 77 V88"/>
+    <path class="wire" d="M340 88 H76 V99"/>
+    <path class="wire" d="M340 88 H604 V99"/>
+    <path class="wire" d="M208 89 V99"/>
+    <path class="wire" d="M340 90 V99"/>
+    <path class="wire" d="M472 89 V99"/>
+    <!-- hospital pavilion -->
+    <rect class="solid" x="38" y="148" width="60" height="64"/>
+    <rect class="solid" x="98" y="180" width="24" height="32"/>
+    <path class="ln" d="M46 158 h9 v8 h-9 z M63.5 158 h9 v8 h-9 z M81 158 h9 v8 h-9 z M46 174 h9 v8 h-9 z M63.5 174 h9 v8 h-9 z M81 174 h9 v8 h-9 z M105 190 h10 v8 h-10 z"/>
+    <path class="ln" d="M61 212 V196 H75 V212 M56 192 H80"/>
+    <!-- school -->
+    <rect class="solid" x="164" y="178" width="88" height="34"/>
+    <path class="solid" d="M188 178 L208 158 L228 178 Z"/>
+    <circle class="ln" cx="208" cy="171" r="3.6"/>
+    <path class="ln" d="M202 212 V194 H214 V212 M172 188 h12 v9 h-12 z M232 188 h12 v9 h-12 z"/>
+    <path class="ln" d="M208 158 V140 l11 4 l-11 4"/>
+    <!-- bridge -->
+    <path class="water" d="M318 205 q5 -4 10 0 t10 0 M342 205 q5 -4 10 0 t10 0"/>
+    <path class="ln" d="M300 212 Q340 168 380 212"/>
+    <path class="ln" d="M306 177 V205 M320 177 V195 M360 177 V195 M374 177 V205"/>
+    <rect class="solid" x="286" y="170" width="108" height="7"/>
+    <path class="ln" d="M288 161 H392 M294 161 V170 M317 161 V170 M340 161 V170 M363 161 V170 M386 161 V170"/>
+    <!-- substation -->
+    <path class="ln" d="M447 212 L455 142 H461 L469 212 M442 153 H474 M438 168 H478 M452.5 168 L467 190 M463.5 168 L449 190 M449 190 H467 M455 153 L462 168 M461 153 L454 168"/>
+    <path class="ln" d="M478 168 Q486 180 490 177"/>
+    <rect class="sunk" x="484" y="188" width="28" height="24" rx="2"/>
+    <path class="ln" d="M490 188 V178 M498 188 V178 M506 188 V178 M490 196 H506 M490 203 H506"/>
+    <!-- street -->
+    <rect class="solid" x="614" y="178" width="20" height="34"/>
+    <rect class="solid" x="634" y="162" width="22" height="50"/>
+    <path class="ln" d="M620 186 h8 v7 h-8 z M641 170 h8 v7 h-8 z M641 185 h8 v7 h-8 z M621 212 V201 H627 V212"/>
+    <path class="ln" d="M560 212 V152 Q560 144 569 144 H574"/>
+    <path class="ln" d="M571 144 h8 v4 h-8 z"/>
+    <path class="under" d="M548 230 H579 M603 230 H656 M548 239 H656"/>
+    <path class="ln" d="M581 213 V231 M601 213 V231"/>
+    <path class="ground" d="M20 212 H660"/>
+    <path class="ln" style="stroke-width:3.6" d="M577 212 H605"/>
+    <!-- each owner's data requirement -->
+    <g class="gh" style="--i:0"><rect x="64" y="102" width="24" height="24" rx="2"/></g>
+    <g class="tok" style="--i:0"><rect x="47" y="102" width="58" height="24" rx="12"/><text x="76" y="119">BIM</text></g>
+    <g class="chk" style="--i:0"><circle cx="105" cy="101" r="8.5"/><path d="M101 101.5 l3 3 l5.5 -6.5"/></g>
+    <g class="gh" style="--i:1"><circle cx="208" cy="114" r="12.5"/></g>
+    <g class="tok" style="--i:1"><rect x="179" y="102" width="58" height="24" rx="12"/><text x="208" y="119">BIM</text></g>
+    <g class="chk" style="--i:1"><circle cx="237" cy="101" r="8.5"/><path d="M233 101.5 l3 3 l5.5 -6.5"/></g>
+    <g class="gh" style="--i:2"><path d="M340 100 L355 126 H325 Z"/></g>
+    <g class="tok" style="--i:2"><rect x="311" y="102" width="58" height="24" rx="12"/><text x="340" y="119">BIM</text></g>
+    <g class="chk" style="--i:2"><circle cx="369" cy="101" r="8.5"/><path d="M365 101.5 l3 3 l5.5 -6.5"/></g>
+    <g class="gh" style="--i:3"><path d="M465 102 H479 L486 114 L479 126 H465 L458 114 Z"/></g>
+    <g class="tok" style="--i:3"><rect x="443" y="102" width="58" height="24" rx="12"/><text x="472" y="119">BIM</text></g>
+    <g class="chk" style="--i:3"><circle cx="501" cy="101" r="8.5"/><path d="M497 101.5 l3 3 l5.5 -6.5"/></g>
+    <g class="gh" style="--i:4"><path d="M604 99 L620 114 L604 129 L588 114 Z"/></g>
+    <g class="tok" style="--i:4"><rect x="575" y="102" width="58" height="24" rx="12"/><text x="604" y="119">BIM</text></g>
+    <g class="chk" style="--i:4"><circle cx="633" cy="101" r="8.5"/><path d="M629 101.5 l3 3 l5.5 -6.5"/></g>
+  </svg>
+</figure>
+  <p class="note gov-cap">Une même exigence pour tous les ouvrages : par la directive pour les organismes publics, par les conditions de financement pour les villes et le transport collectif.</p>
+
+  <h2 class="hi hi-info">Pourquoi une règle, et pourquoi maintenant</h2>
+  <ul class="gov-facts">
+    <li><strong>Le travail de fond existe.</strong> La feuille de route 2021-2026 a produit un glossaire, des fiches d’usages, un gabarit de cahier d’exigences et des libellés contractuels harmonisés. Il reste à les faire passer dans les projets.</li>
+    <li><strong>La démarche repose sur l’adhésion volontaire.</strong> Chaque donneur d’ouvrage fixe ses propres exigences. La Directive sur la gestion des projets majeurs, en vigueur depuis le 1<sup>er</sup>&nbsp;mai 2025, ne mentionne ni le BIM ni les maquettes numériques.</li>
+    <li><strong>La maquette n’a pas de statut clair.</strong> Les concepteurs répondent de leurs plans 2D signés. La maquette peut indiquer un mur sans résistance au feu là où le plan prévoit 2&nbsp;heures, sans que personne soit tenu de corriger l’écart.</li>
+    <li><strong>Les données ne sont pas comparables.</strong> Des maquettes commandées selon des exigences différentes ne s’interrogent pas ensemble. Or le Plan québécois des infrastructures 2026-2036 réserve 105,8&nbsp;milliards de dollars au maintien du parc existant, soit 71&nbsp;% des investissements selon le Plan : c’est là que des données fiables ont le plus de valeur.</li>
+  </ul>
+  <p>Il s’agit d’un retard structurel, et la bonne volonté des équipes n’est pas en cause. Les organisations qui ont pris de l’avance et celles qui n’ont pas encore amorcé le virage sont soumises aux mêmes règles. La nouvelle feuille de route de CO-BÂTIR, attendue prochainement, sera utile. Si elle reprend le modèle de la précédente, elle restera toutefois volontaire, d’où l’intérêt d’un instrument contraignant pour l’accompagner.</p>
+  <figure class="gov-ill gov-ill-donnees" aria-hidden="true">
+  <svg viewBox="0 0 680 226" role="presentation">
+    <path class="ground" d="M16 206 H664"/>
+    <!-- building models as stacks of data rows -->
+    <g class="b b1">
+      <rect class="dash" x="27" y="98" width="84" height="108"/>
+      <rect class="solid fix" x="27" y="98" width="84" height="108"/>
+      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.7" x="36" y="182" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.7" x="51" y="183" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:0px;--bx:6px;--bs:0.55" x="36" y="162" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:6px;--bs:0.55" x="51" y="163" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:1" x="36" y="142" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:1" x="51" y="143" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:0px;--bx:-4px;--bs:0.8" x="36" y="122" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:-4px;--bs:0.8" x="51" y="123" width="50" height="6" rx="3"/>
+      <g class="lit lit1">
+        <rect class="lito" x="27" y="98" width="84" height="108"/>
+        <rect class="band" x="32" y="157" width="74" height="18" rx="5"/>
+        <rect class="glab" x="36" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="51" y="163" width="50" height="6" rx="3"/>
+        <circle class="ckc" cx="111" cy="98" r="8.5"/><path class="ck" d="M107 98.5 l3 3 l5.5 -6.5"/>
+      </g>
+    </g>
+    <g class="b b2">
+      <rect class="solid" x="133" y="118" width="84" height="88"/>
+      <rect class="lab" x="142" y="182" width="8" height="8" rx="1.5"/><rect class="bar" x="157" y="183" width="50" height="6" rx="3"/>
+      <rect class="lab" x="142" y="162" width="8" height="8" rx="1.5"/><rect class="bar" x="157" y="163" width="50" height="6" rx="3"/>
+      <rect class="lab" x="142" y="142" width="8" height="8" rx="1.5"/><rect class="bar" x="157" y="143" width="50" height="6" rx="3"/>
+      <g class="lit lit2">
+        <rect class="lito" x="133" y="118" width="84" height="88"/>
+        <rect class="band" x="138" y="157" width="74" height="18" rx="5"/>
+        <rect class="glab" x="142" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="157" y="163" width="50" height="6" rx="3"/>
+        <circle class="ckc" cx="217" cy="118" r="8.5"/><path class="ck" d="M213 118.5 l3 3 l5.5 -6.5"/>
+      </g>
+    </g>
+    <g class="b b3">
+      <rect class="dash" x="239" y="80" width="84" height="126"/>
+      <rect class="solid fix" x="239" y="80" width="84" height="126"/>
+      <rect class="lab mv" style="--lx:0px;--bx:8px;--bs:0.6" x="248" y="182" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:8px;--bs:0.6" x="263" y="183" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.85" x="248" y="162" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.85" x="263" y="163" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:29px;--bx:-15px;--bs:0.4" x="248" y="142" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:29px;--bx:-15px;--bs:0.4" x="263" y="143" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.6" x="248" y="122" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.6" x="263" y="123" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:0px;--bx:2px;--bs:0.9" x="248" y="102" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:2px;--bs:0.9" x="263" y="103" width="50" height="6" rx="3"/>
+      <g class="lit lit3">
+        <rect class="lito" x="239" y="80" width="84" height="126"/>
+        <rect class="band" x="244" y="157" width="74" height="18" rx="5"/>
+        <rect class="glab" x="248" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="263" y="163" width="50" height="6" rx="3"/>
+        <circle class="ckc" cx="323" cy="80" r="8.5"/><path class="ck" d="M319 80.5 l3 3 l5.5 -6.5"/>
+      </g>
+    </g>
+    <g class="b b4">
+      <rect class="dash" x="345" y="108" width="84" height="98"/>
+      <rect class="solid fix" x="345" y="108" width="84" height="98"/>
+      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.9" x="354" y="182" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.9" x="369" y="183" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.5" x="354" y="162" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.5" x="369" y="163" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:0px;--bx:10px;--bs:0.7" x="354" y="142" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:10px;--bs:0.7" x="369" y="143" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:29px;--bx:-15px;--bs:0.4" x="354" y="122" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:29px;--bx:-15px;--bs:0.4" x="369" y="123" width="50" height="6" rx="3"/>
+      <g class="lit lit4">
+        <rect class="lito" x="345" y="108" width="84" height="98"/>
+        <rect class="band" x="350" y="157" width="74" height="18" rx="5"/>
+        <rect class="glab" x="354" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="369" y="163" width="50" height="6" rx="3"/>
+        <circle class="ckc" cx="429" cy="108" r="8.5"/><path class="ck" d="M425 108.5 l3 3 l5.5 -6.5"/>
+      </g>
+    </g>
+    <g class="b b5">
+      <rect class="solid" x="451" y="90" width="84" height="116"/>
+      <rect class="lab" x="460" y="182" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="183" width="50" height="6" rx="3"/>
+      <rect class="lab" x="460" y="162" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="163" width="50" height="6" rx="3"/>
+      <rect class="lab" x="460" y="142" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="143" width="50" height="6" rx="3"/>
+      <rect class="lab" x="460" y="122" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="123" width="50" height="6" rx="3"/>
+      <rect class="lab" x="460" y="102" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="103" width="50" height="6" rx="3"/>
+      <g class="lit lit5">
+        <rect class="lito" x="451" y="90" width="84" height="116"/>
+        <rect class="band" x="456" y="157" width="74" height="18" rx="5"/>
+        <rect class="glab" x="460" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="475" y="163" width="50" height="6" rx="3"/>
+        <circle class="ckc" cx="535" cy="90" r="8.5"/><path class="ck" d="M531 90.5 l3 3 l5.5 -6.5"/>
+      </g>
+    </g>
+    <g class="b b6">
+      <rect class="dash" x="557" y="128" width="84" height="78"/>
+      <rect class="solid fix" x="557" y="128" width="84" height="78"/>
+      <rect class="lab mv" style="--lx:0px;--bx:9px;--bs:0.5" x="566" y="182" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:9px;--bs:0.5" x="581" y="183" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.75" x="566" y="162" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.75" x="581" y="163" width="50" height="6" rx="3"/>
+      <rect class="lab mv" style="--lx:0px;--bx:-3px;--bs:0.6" x="566" y="142" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:-3px;--bs:0.6" x="581" y="143" width="50" height="6" rx="3"/>
+      <g class="lit lit6">
+        <rect class="lito" x="557" y="128" width="84" height="78"/>
+        <rect class="band" x="562" y="157" width="74" height="18" rx="5"/>
+        <rect class="glab" x="566" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="581" y="163" width="50" height="6" rx="3"/>
+        <circle class="ckc" cx="641" cy="128" r="8.5"/><path class="ck" d="M637 128.5 l3 3 l5.5 -6.5"/>
+      </g>
+    </g>
+    <path class="link" d="M114 166 H130 M220 166 H236 M326 166 H342 M432 166 H448 M538 166 H554"/>
+    <!-- the query -->
+    <g class="mag">
+      <path class="scan" d="M0 62 V204"/>
+      <path class="hand" d="M14 53 L21 61"/>
+      <circle class="lens" cx="0" cy="40" r="19"/>
+      <text class="q" x="0" y="45">2 h</text>
+    </g>
+  </svg>
+</figure>
+  <p class="note gov-cap">Sans règle commune, la même question (ici, la résistance au feu) ne trouve pas la même donnée d’une maquette à l’autre.</p>
+
+  <h2 class="hi hi-milestone">Un calendrier qui se resserre chaque année</h2>
+  <ol class="gov-years">
+    <li><strong>An 1 : exiger et mesurer.</strong> Cahier des exigences BIM au dossier d’affaires, responsable désigné, maquettes authentifiées aux jalons. Les plans 2D gardent préséance, mais les écarts sont consignés et les premières données de référence sont établies.</li>
+    <li><strong>An 2 : portée fixée à l’appel d’offres.</strong> Niveaux de développement et relevé de l’existant définis dans les documents d’appel d’offres et pris en compte dans les honoraires.</li>
+    <li><strong>An 3 : cohérence contractuelle.</strong> Un écart entre la maquette et les plans sur une propriété listée, comme la résistance au feu, est une déficience à corriger. Le paiement du jalon est retenu jusqu’à la correction.</li>
+    <li><strong>An 4 : capacité BIM pour soumissionner.</strong> Au-delà du seuil, elle devient une condition d’admissibilité ou un critère de qualité, après trois ans d’exigences connues de tous.</li>
+    <li><strong>An 5 et suivants : la maquette fait foi</strong> pour les propriétés listées. Le seuil baisse et la liste s’allonge chaque année.</li>
+  </ol>
+  <p>Les conséquences restent celles de tout contrat : correction de la déficience, retenue, évaluation du rendement.</p>
+  <p class="note">Un précédent : le Danemark encadre le numérique dans la construction publique par décret depuis 2007. Le décret actuel (2013) fixe des seuils pour l’État, pour les régions et les municipalités, et pour les projets qu’ils financent à 50 % ou plus.</p>
+  <figure class="gov-ill gov-ill-calendrier" aria-hidden="true"><svg viewBox="0 0 680 260" role="presentation">
+<path class="stairs" d="M20 180 V156 H148 V144 H276 V132 H404 V120 H532 V108 H660 V180 Z"/>
+<path class="ground" d="M10 180 H670"/>
+<text class="yr" x="84" y="174">1</text><text class="yr" x="212" y="162">2</text><text class="yr" x="340" y="150">3</text><text class="yr" x="468" y="138">4</text><text class="yr" x="596" y="126">5</text>
+<g transform="translate(84 156)"><g class="o1"><path class="solid" d="M-48 -54 H-16 L-8 -46 V-2 H-48 Z"/><path class="ln" d="M-16 -54 V-46 H-8"/><rect class="ln" x="-42" y="-42" width="8" height="8" rx="1.5"/><path class="mut" d="M-29 -38 H-15"/><path class="ok chk" style="--i:0" d="M-41 -38 l3 3 l6 -8"/><rect class="ln" x="-42" y="-28" width="8" height="8" rx="1.5"/><path class="mut" d="M-29 -24 H-15"/><path class="ok chk" style="--i:1" d="M-41 -24 l3 3 l6 -8"/><rect class="ln" x="-42" y="-14" width="8" height="8" rx="1.5"/><path class="mut" d="M-29 -10 H-15"/><path class="ok chk" style="--i:2" d="M-41 -10 l3 3 l6 -8"/><rect class="soft" x="4" y="-16" width="48" height="14" rx="2"/><path class="acc" d="M10 -16 v6 M16 -16 v4 M22 -16 v6 M28 -16 v4 M34 -16 v6 M40 -16 v4 M46 -16 v6"/></g></g>
+<g transform="translate(212 144)"><g class="o2"><path class="solid" d="M-44 -62 H34 L44 -52 V-2 H-44 Z"/><path class="ln" d="M34 -62 V-52 H44"/><path class="ln" d="M-36 -51 H-6"/><path class="mut" d="M-36 -42 H36 M-36 -9 H36 M-12 -42 V-36 M-12 -15 V-9"/><g class="lod"><g class="tok"><rect x="-36" y="-35" width="72" height="20" rx="10"/><text x="0" y="-20">LOD 300</text></g></g></g></g>
+<g transform="translate(340 132)"><g class="o3"><path class="soft" d="M-30 -60 L-12 -52 L-30 -44 L-48 -52 Z"/><path class="soft" d="M-48 -52 V-34 L-30 -26 V-44 Z"/><path class="soft" d="M-12 -52 V-34 L-30 -26 V-44 Z"/><g class="tok"><rect x="-48" y="-22" width="36" height="20" rx="10"/><text x="-30" y="-7">2 h</text></g><g class="d3"><path class="solid" d="M12 -62 H40 L48 -54 V-26 H12 Z"/><path class="ln" d="M40 -62 V-54 H48"/><path class="mut" d="M18 -48 H36 V-32 H18 Z M27 -48 V-40 M18 -40 H31"/><g class="g3"><g class="ghost"><rect x="12" y="-22" width="36" height="20" rx="10"/><text x="30" y="-7">2 h</text></g></g><g class="t3"><g class="tok"><rect x="12" y="-22" width="36" height="20" rx="10"/><text x="30" y="-7">2 h</text></g></g></g><g class="c3"><circle class="okc" cx="0" cy="-12" r="9"/><path class="ok" d="M-4.500 -12 l3 3.500 l6 -7"/></g></g></g>
+<g transform="translate(468 120)"><g class="o4"><rect class="solid" x="-46" y="-60" width="52" height="58" rx="6"/><path class="ln" d="M-26 -53 H-14"/><circle class="ln" cx="-20" cy="-40" r="5"/><path class="ln" d="M-30 -27 a10 8 0 0 1 20 0"/><g class="tok"><rect x="-42" y="-24" width="44" height="18" rx="9"/><text x="-20" y="-10">BIM</text></g><g class="key"><circle class="acc" cx="30" cy="-44" r="9"/><circle class="acc" cx="30" cy="-46" r="2"/><path class="acc" d="M30 -35 V-4 M30 -8 H38 M30 -17 H36"/></g></g></g>
+<g transform="translate(596 108)"><g class="o5"><path class="ghostdoc" d="M-2 -66 H32 L42 -56 V-14 H-2 Z"/><path class="mut" d="M32 -66 V-56 H42 M8 -54 H26"/><path class="soft" d="M-16 -52 L12 -40 L-16 -28 L-44 -40 Z"/><path class="soft" d="M-44 -40 V-15 L-16 -3 V-28 Z"/><path class="soft" d="M12 -40 V-15 L-16 -3 V-28 Z"/><g class="seal"><circle class="okc" cx="30" cy="-18" r="14"/><circle class="ok" style="stroke-width:1.6" cx="30" cy="-18" r="9.500"/><path class="ok" d="M25 -18 l3.500 4 l6.500 -8"/></g></g></g>
+<path class="ground" d="M10 250 H670"/>
+<rect class="bar" x="42" y="238" width="12" height="12" rx="1.5"/><rect class="bar" x="60" y="228" width="12" height="22" rx="1.5"/><rect class="bar" x="78" y="218" width="12" height="32" rx="1.5"/><rect class="bar" x="96" y="208" width="12" height="42" rx="1.5"/><rect class="bar" x="114" y="198" width="12" height="52" rx="1.5"/><g class="b1"><rect class="baron" x="114" y="198" width="12" height="52" rx="1.5"/></g><g class="l1"><path class="thr" d="M23 203 H145"/></g>
+<rect class="bar" x="170" y="238" width="12" height="12" rx="1.5"/><rect class="bar" x="188" y="228" width="12" height="22" rx="1.5"/><rect class="bar" x="206" y="218" width="12" height="32" rx="1.5"/><rect class="bar" x="224" y="208" width="12" height="42" rx="1.5"/><rect class="bar" x="242" y="198" width="12" height="52" rx="1.5"/><g class="b2"><rect class="baron" x="224" y="208" width="12" height="42" rx="1.5"/><rect class="baron" x="242" y="198" width="12" height="52" rx="1.5"/></g><g class="l2"><path class="thrv" d="M148 203 V213"/><path class="thr" d="M151 213 H273"/></g>
+<rect class="bar" x="298" y="238" width="12" height="12" rx="1.5"/><rect class="bar" x="316" y="228" width="12" height="22" rx="1.5"/><rect class="bar" x="334" y="218" width="12" height="32" rx="1.5"/><rect class="bar" x="352" y="208" width="12" height="42" rx="1.5"/><rect class="bar" x="370" y="198" width="12" height="52" rx="1.5"/><g class="b3"><rect class="baron" x="334" y="218" width="12" height="32" rx="1.5"/><rect class="baron" x="352" y="208" width="12" height="42" rx="1.5"/><rect class="baron" x="370" y="198" width="12" height="52" rx="1.5"/></g><g class="l3"><path class="thrv" d="M276 213 V223"/><path class="thr" d="M279 223 H401"/></g>
+<rect class="bar" x="426" y="238" width="12" height="12" rx="1.5"/><rect class="bar" x="444" y="228" width="12" height="22" rx="1.5"/><rect class="bar" x="462" y="218" width="12" height="32" rx="1.5"/><rect class="bar" x="480" y="208" width="12" height="42" rx="1.5"/><rect class="bar" x="498" y="198" width="12" height="52" rx="1.5"/><g class="b4"><rect class="baron" x="444" y="228" width="12" height="22" rx="1.5"/><rect class="baron" x="462" y="218" width="12" height="32" rx="1.5"/><rect class="baron" x="480" y="208" width="12" height="42" rx="1.5"/><rect class="baron" x="498" y="198" width="12" height="52" rx="1.5"/></g><g class="l4"><path class="thrv" d="M404 223 V233"/><path class="thr" d="M407 233 H529"/></g>
+<rect class="bar" x="554" y="238" width="12" height="12" rx="1.5"/><rect class="bar" x="572" y="228" width="12" height="22" rx="1.5"/><rect class="bar" x="590" y="218" width="12" height="32" rx="1.5"/><rect class="bar" x="608" y="208" width="12" height="42" rx="1.5"/><rect class="bar" x="626" y="198" width="12" height="52" rx="1.5"/><g class="b5"><rect class="baron" x="554" y="238" width="12" height="12" rx="1.5"/><rect class="baron" x="572" y="228" width="12" height="22" rx="1.5"/><rect class="baron" x="590" y="218" width="12" height="32" rx="1.5"/><rect class="baron" x="608" y="208" width="12" height="42" rx="1.5"/><rect class="baron" x="626" y="198" width="12" height="52" rx="1.5"/></g><g class="l5"><path class="thrv" d="M532 233 V243"/><path class="thr" d="M535 243 H657"/></g>
+</svg></figure>
+  <p class="note gov-cap">Chaque année, une exigence de plus ; avec le temps, le seuil de coût des projets visés baisse.</p>
+
+  <h2 class="hi hi-plan">À quoi cela ressemble dans un projet</h2>
+  <p>Ces exemples de plans de gestion BIM (PGB) sont fictifs. Ils montrent ce qu’un donneur d’ouvrage remettrait aux firmes : usages BIM retenus, jalons datés, niveau de développement par élément, qui modélise quoi, et ce qui est vérifié à chaque remise. Chacun se consulte dans le navigateur. Ils ont été produits avec OpenBEP, l’outil libre de l’auteur ; tout autre outil convient.</p>
+  <div class="gov-cards">
+    <a href="../../examples/infrastructures-pavillon/fr/"><b>Nouveau pavillon hospitalier</b><span>Organisme public de grands projets</span></a>
+    <a href="../../examples/electricite-poste/fr/"><b>Poste électrique à 315-25&nbsp;kV</b><span>Société d’État d’électricité</span></a>
+    <a href="../../examples/transports-pont/fr/"><b>Pont et échangeur</b><span>Ministère des transports</span></a>
+    <a href="../../examples/ville-rue/fr/"><b>Réfection d’une rue et de ses conduites</b><span>Municipalité</span></a>
+  </div>
+  <p><a href="../../examples/fr/">Voir tous les exemples</a> (écoles, hôpitaux, transport collectif, eau potable et autres).</p>
+
+  <h2 class="hi hi-payment">Ce que cela demande à l’État</h2>
+  <ul class="gov-facts">
+    <li><strong>Aucun logiciel n’est imposé ni à construire.</strong> Les exigences reposent sur des normes ouvertes : ISO&nbsp;19650 pour la gestion de l’information, IFC pour l’échange, IDS pour la vérification des exigences, BCF pour le suivi des problèmes. La vérification automatisée se fait avec des outils offerts par plusieurs fournisseurs, dont certains gratuits.</li>
+    <li><strong>Des documents déjà produits.</strong> Les exigences reprennent les travaux de la feuille de route et les exigences BIM publiées par la SQI.</li>
+    <li><strong>Le principal coût est du temps de personnel</strong> : rédiger les exigences, le seuil et le calendrier, puis accompagner les organismes et les firmes. La SQI a déjà pour mission de soutenir les organismes publics et pourrait offrir gabarits et vérification en service partagé.</li>
+  </ul>
+  <figure class="gov-ill gov-ill-cout" aria-hidden="true"><svg viewBox="0 0 680 240" role="presentation">
+<path class="path" d="M182 40 H302 q8 0 8 8 V78"/><path class="path" d="M182 40 H402 q8 0 8 8 V78"/><path class="path" d="M182 40 H507 q8 0 8 8 V78"/><path class="path" d="M182 40 H612 q8 0 8 8 V78"/>
+<path class="ground" d="M258 212 H670"/>
+<rect class="solid" x="282" y="134" width="56" height="78"/><rect class="solid" x="338" y="174" width="26" height="38"/><rect class="win" x="291" y="146" width="8" height="9"/><rect class="win" x="306" y="146" width="8" height="9"/><rect class="win" x="321" y="146" width="8" height="9"/><rect class="win" x="291" y="164" width="8" height="9"/><rect class="win" x="306" y="164" width="8" height="9"/><rect class="win" x="321" y="164" width="8" height="9"/><rect class="win" x="291" y="182" width="8" height="9"/><rect class="win" x="306" y="182" width="8" height="9"/><rect class="win" x="321" y="182" width="8" height="9"/><path class="ln" d="M304 212 V199 H316 V212 M345 186 H357 M345 196 H357"/>
+<rect class="solid" x="378" y="172" width="64" height="40"/><path class="solid" d="M372 172 L410 148 L448 172 Z"/><path class="ln" d="M410 148 V130"/><path class="soft" d="M410 130 H424 L420 135 L424 140 H410 Z"/><rect class="win" x="386" y="182" width="11" height="11"/><rect class="win" x="423" y="182" width="11" height="11"/><path class="ln" d="M404 212 V190 H416 V212"/>
+<path class="ln" d="M494 212 V136 M536 212 V136 M466 184 H564 M466 190 H564"/><path class="ln" d="M466 178 Q482 172 494 138 Q515 196 536 138 Q548 172 564 178"/><path class="mut" d="M480 170 V184 M505 164 V184 M515 168 V184 M525 164 V184 M550 170 V184"/>
+<path class="ln" d="M606 212 L617 142 L620 128 L623 142 L634 212 M600 150 H640 M604 168 H636 M600 150 L617 142 M640 150 L623 142 M611 180 L631 196 M629 180 L609 196 M614 160 L626 168 M626 160 L614 168"/><path class="mut" d="M600 150 V156 M640 150 V156 M604 168 V174 M636 168 V174"/>
+<g transform="translate(310 98)"><g class="c1"><path class="soft" d="M-13 -16 H6 L13 -9 V16 H-13 Z"/><path class="acc" d="M6 -16 V-9 H13 M-7 -3 H7 M-7 3 H7 M-7 9 H3"/></g></g><g transform="translate(410 98)"><g class="c2"><path class="soft" d="M-13 -16 H6 L13 -9 V16 H-13 Z"/><path class="acc" d="M6 -16 V-9 H13 M-7 -3 H7 M-7 3 H7 M-7 9 H3"/></g></g><g transform="translate(515 98)"><g class="c3"><path class="soft" d="M-13 -16 H6 L13 -9 V16 H-13 Z"/><path class="acc" d="M6 -16 V-9 H13 M-7 -3 H7 M-7 3 H7 M-7 9 H3"/></g></g><g transform="translate(620 98)"><g class="c4"><path class="soft" d="M-13 -16 H6 L13 -9 V16 H-13 Z"/><path class="acc" d="M6 -16 V-9 H13 M-7 -3 H7 M-7 3 H7 M-7 9 H3"/></g></g>
+<path class="solid" d="M28 22 H164 L182 40 V218 H28 Z"/><path class="ln" d="M164 22 V40 H182"/><path class="ln" d="M44 44 H104"/><path class="mut" d="M44 92 H164 M100 113 H164 M44 168 H150 M44 182 H150 M44 196 H120"/>
+<g class="p1"><g class="tok"><rect x="44" y="58" width="46" height="22" rx="11"/><text x="67" y="74">IFC</text></g></g><g class="p2"><g class="tok"><rect x="98" y="58" width="46" height="22" rx="11"/><text x="121" y="74">IDS</text></g></g><g class="p3"><g class="tok"><rect x="44" y="102" width="48" height="22" rx="11"/><text x="68" y="118">BCF</text></g></g><g class="p4"><g class="tok"><rect x="44" y="132" width="96" height="22" rx="11"/><text x="92" y="148">ISO 19650</text></g></g>
+</svg></figure>
+  <p class="note gov-cap">Les mêmes normes ouvertes et le même plan, pour tous les types d’ouvrages.</p>
+
+  <h2 class="hi hi-owner" id="auteur">Déclaration d’intérêts</h2>
+  <div class="gov-disc">
+    <p>Samuel Arsenault-Brassard est le fondateur d’OpenBEP, un outil libre et gratuit de plans de gestion BIM. Il travaille par ailleurs chez VIMBuild LLC, une entreprise américaine de logiciels pour la construction. OpenBEP est un projet personnel, ni détenu ni financé par VIMBuild ; son générateur de plan suggère des logiciels de plusieurs fournisseurs, dont ceux de VIMBuild.</p>
+    <p>Il fait cette démarche de sa propre initiative et n’est rémunéré par personne pour la faire. Il est inscrit au <a href="https://www.carrefourlobby.quebec/">registre des lobbyistes du Québec</a> au nom d’OpenBEP ; son mandat y est publié depuis le 9&nbsp;décembre 2026, et VIMBuild LLC y figure comme personne liée. Une exigence BIM pourrait profiter indirectement aux éditeurs de logiciels du secteur, dont son employeur.</p>
+    <p>La demande ne recommande aucun produit. Elle ne vise que des normes ouvertes et des exigences publiques.</p>
+  </div>
+
+  <h2 class="hi hi-book" id="sources">Sources</h2>
+  <ol class="sources">
+    <li><a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/I-8.3">Loi sur les infrastructures publiques, RLRQ, c. I-8.3</a>, art. 3, 14, 15, 18 et 25.</li>
+    <li><a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/org/sous-secretariat-infrastructures-publiques/publications/directives/directive_gestion_projets_majeurs.pdf">Directive sur la gestion des projets majeurs d’infrastructure publique</a>, en vigueur le 1<sup>er</sup> mai 2025.</li>
+    <li><a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/secretariat-du-conseil-du-tresor/publications-adm/budgets/2026-2027/6_plan_quebecois_infrastructures.pdf">Plan québécois des infrastructures 2026-2036</a>, Budget de dépenses 2026-2027, vol. 6.</li>
+    <li><a href="https://www.sqi.gouv.qc.ca/co-batir">SQI, CO-BÂTIR</a>, et Feuille de route gouvernementale pour la modélisation des données des infrastructures 2021-2026.</li>
+    <li><a href="https://retsinformation.dk/api/pdf/145421">Danemark, décret BEK n°&nbsp;118 du 6&nbsp;février 2013</a> (en danois).</li>
+  </ol>
+</main>
+<footer>
+  <div class="wrap">
+    <p>PGB ouvert est un projet libre. Textes sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, code sous licence Apache 2.0. Code source sur <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
+  </div>
+</footer>
+<script src="../../assets/langlinks.js" defer></script>
+</body>
+</html>

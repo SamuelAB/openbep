@@ -36,7 +36,9 @@ function sitePages() {
   const walk = rel => {
     const dir = path.join(root, rel);
     const idx = path.join(dir, 'index.html');
-    if (fs.existsSync(idx) && isExample(rel)) EXAMPLES.push(rel);
+    const only = /^(fr|ja)\/[^/]+\/$/.exec(rel); // a page written in one language only, inside that language's folder
+    if (fs.existsSync(idx) && only) pages[rel] = { o: [only[1]] };
+    else if (fs.existsSync(idx) && isExample(rel)) EXAMPLES.push(rel);
     else if (fs.existsSync(idx) && !/(^|\/)(fr|ja)\/$/.test(rel)) {
       if (selfTranslating(idx)) pages[rel] = { q: LANGS.slice() };
       else pages[rel] = { f: ['en', ...['fr', 'ja'].filter(l => fs.existsSync(path.join(dir, l, 'index.html')))] };
@@ -64,7 +66,7 @@ function opens(href) {
   else if (/^(www\.)?openbep\.com$/.test(u.hostname)) rel = u.pathname.slice(1);
   if (rel === null) return null;
   rel = rel.replace(/(^|\/)index\.html$/, '$1');
-  if (PAGES[rel]) return [rel, PAGES[rel].q ? (u.searchParams.get('lang') || '') : 'en'];
+  if (PAGES[rel]) return [rel, PAGES[rel].q ? (u.searchParams.get('lang') || '') : PAGES[rel].o ? PAGES[rel].o[0] : 'en'];
   const m = /^(.*?)(fr|ja|en)\/$/.exec(rel);
   if (m && PAGES[m[1]] && PAGES[m[1]].f) return [m[1], m[2]];
   const e = /^(examples\/(?!fr\/|ja\/)[a-z0-9-]+\/)(?:(fr|ja|en)\/)?$/.exec(rel);
@@ -85,6 +87,7 @@ function check(where, lang, links, asWritten) {
     }
     // An English page as written may leave the language unset: assets/langlinks.js adds it in the browser.
     if (asWritten && lang === 'en' && o[1] === '') continue;
+    if (PAGES[o[0]].o) continue; // a page in one language only opens in that language, from anywhere
     const [p, got] = o, have = PAGES[p].f || PAGES[p].q;
     const want = have.includes(lang) ? lang : 'en';
     const gap = () => gaps.set(`/${p} has no ${lang} version`, (gaps.get(`/${p} has no ${lang} version`) || new Set()).add(where));
@@ -121,9 +124,9 @@ const collect = page => page.evaluate(() => [...document.querySelectorAll('a[hre
   page.on('pageerror', e => errors.push(String(e)));
   let listed = null;
   for (const [p0, P] of Object.entries(PAGES)) for (const p of p0 === 'examples/*/' ? EXAMPLES : [p0]) {
-    for (const l of (P.f || P.q)) {
+    for (const l of (P.f || P.q || P.o)) {
       if (P.f && !fs.existsSync(path.join(root, p + (l === 'en' ? '' : l + '/'), 'index.html'))) continue;
-      const url = P.f ? fileUrl(p + (l === 'en' ? '' : l + '/')) : fileUrl(p) + '?lang=' + l;
+      const url = P.o ? fileUrl(p) : P.f ? fileUrl(p + (l === 'en' ? '' : l + '/')) : fileUrl(p) + '?lang=' + l;
       await page.goto(url);
       await page.waitForTimeout(p.startsWith('app/') ? 600 : 250);
       const has = await page.evaluate(() => !!window.openbepLangLinks);
@@ -131,7 +134,7 @@ const collect = page => page.evaluate(() => [...document.querySelectorAll('a[hre
       else listed = listed || await page.evaluate(() => window.openbepLangLinks.pages);
       const real = await page.evaluate(() => (document.documentElement.lang || 'en').slice(0, 2));
       if (real !== l) problems.push(`/${p}?lang=${l}: page shows in ${real}`);
-      check(P.f ? `/${p}${l === 'en' ? '' : l + '/'}` : `/${p} (${l})`, l, await collect(page));
+      check(P.o ? `/${p}` : P.f ? `/${p}${l === 'en' ? '' : l + '/'}` : `/${p} (${l})`, l, await collect(page));
       if (p === 'app/bep-builder.html') {
         // Every step of the school example, all sections open: links the Builder writes as it goes.
         await page.evaluate(() => localStorage.clear());
@@ -151,7 +154,7 @@ const collect = page => page.evaluate(() => [...document.querySelectorAll('a[hre
   }
   await browser.close();
   // assets/langlinks.js must know the same pages and languages as the files.
-  const norm = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k].f ? 'f' : 'q', (o[k].f || o[k].q).slice().sort()]));
+  const norm = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k].f ? 'f' : o[k].o ? 'o' : 'q', (o[k].f || o[k].q || o[k].o).slice().sort()]));
   if (listed && norm(listed) !== norm(PAGES)) {
     const a = new Set(Object.keys(PAGES)), b = new Set(Object.keys(listed));
     problems.push('assets/langlinks.js PAGES does not match the site. Pages in the repository: ' + norm(PAGES) + '\n  In langlinks.js: ' + norm(listed) +
