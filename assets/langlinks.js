@@ -13,7 +13,7 @@
    files in the repository: node translations/tools/lang_links.js */
 (function(){
   if(typeof document==='undefined') return;
-  // f: one folder per language (English at the base). q: one page, language in ?lang=. Languages each page exists in.
+  // f: one folder per language (English at the base). q: one page, language in ?lang=. o: a page written in one language only, inside that language's folder (fr/gouvernement/). Languages each page exists in.
   var PAGES={
     '':{f:['en','fr','ja']},
     'why/':{f:['en','fr','ja']},
@@ -30,7 +30,8 @@
     'compliance/model/':{q:['en','fr','ja']},
     'training/':{f:['en','fr','ja']},
     'one-model/':{f:['en']},
-    'model-ownership/':{f:['en','fr','ja']}
+    'model-ownership/':{f:['en','fr','ja']},
+    'fr/gouvernement/':{o:['fr']}
   };
   var NOTE={fr:' (en anglais)',ja:'（英語）'};
   var me=document.currentScript&&document.currentScript.src;
@@ -43,7 +44,7 @@
     else if(/^(www\.)?openbep\.com$/.test(u.hostname)) rel=u.pathname.slice(1);
     if(rel===null) return null;
     rel=rel.replace(/(^|\/)index\.html$/,'$1');
-    if(PAGES[rel]) return [rel,PAGES[rel].q?(u.searchParams.get('lang')||''):'en'];
+    if(PAGES[rel]) return [rel,PAGES[rel].q?(u.searchParams.get('lang')||''):PAGES[rel].o?PAGES[rel].o[0]:'en'];
     var m=/^(.*?)(fr|ja|en)\/$/.exec(rel);
     if(m&&PAGES[m[1]]&&PAGES[m[1]].f) return [m[1],m[2]];
     return null}
@@ -52,7 +53,8 @@
     var p=page(u); if(!p) return null;
     // A link that opens a plan file in its own language (?plan=...&lang=fr) keeps it: the plan is written in that language.
     if(u.searchParams.get('plan')&&u.searchParams.get('lang')) return null;
-    var P=PAGES[p[0]], have=P.f||P.q, t=have.indexOf(l)>=0?l:'en';
+    var P=PAGES[p[0]]; if(P.o) return null;
+    var have=P.f||P.q, t=have.indexOf(l)>=0?l:'en';
     var base=/^(www\.)?openbep\.com$/.test(u.hostname)&&!(u.origin===ROOT.origin)?new URL('https://openbep.com/'):ROOT;
     var n=new URL(p[0]+(P.f&&t!=='en'?t+'/':''),base);
     u.searchParams.forEach(function(v,k){if(k!=='lang') n.searchParams.append(k,v)});
