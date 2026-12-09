@@ -145,6 +145,48 @@ def generic_fr(P):
     return P
 
 
+# ---------------------------------------------------------------- Public owners: adoption-ready details (audit 2026-12-09)
+def public_fr(P, award='qbs', fund='capital', fundNote='Plan québécois des infrastructures (PQI)', current='plan'):
+    """What a Quebec public owner's plan must say: designers chosen on quality only under the Loi sur les contrats des
+    organismes publics (fees per the government tariff), funding from the PQI, the plan written before design starts."""
+    import re
+    P['award'] = award
+    if award == 'qbs':
+        P.setdefault('tender', {}).pop('formula', None)
+    P['contract']['fund'] = fund
+    if fundNote:
+        P['contract']['fundNote'] = fundNote
+    P['project']['current'] = current
+    # Design fees: most of the fee is earned by the end of design, a share during construction, a little at hand-over.
+    P['contract']['pay'] = {'concept': 10, 'prelim100': 20, 'final100': 40, 'subst': 25, 'handover': 5}
+    for x in P['people']:
+        x['name'] = re.sub(r' \d+ \(nom à inscrire\)$', ' (nom à inscrire)', x['name'])
+    return P
+
+
+def civil_fr(P):
+    """A bridge or a street, not a building: no functional program, no Revit rules, civil tools, owner's own cost codes."""
+    P['owner']['provides']['program'] = False
+    P['owner']['goals'].pop('carbon', None)
+    for k in ('warnings-max', 'one-level-set', 'elements-on-level', 'worksets-named', 'no-in-place-families', 'real-material', 'one-grid-set'):
+        P['mrule'].pop(k, None)
+    uses(P, drop=['coord.trades', 'qto.uniformat'])
+    P['cls']['est'] = {'sys': 'owner', 'par': 'other', 'pn': 'Code d’ouvrage du bordereau du donneur d’ouvrage (à nommer)'}
+    P['cls']['spec'] = {'sys': 'owner', 'par': 'other', 'pn': 'Article du devis du donneur d’ouvrage (à nommer)'}
+    ud(P, 'site', tool='Surface du terrain et corridor dans Civil 3D, rattachés au relevé', by='f1')
+    ud(P, 'authoring', tool='OpenRoads pour l’ouvrage d’art, Civil 3D pour les chaussées et les réseaux; fichiers natifs remis à chaque jalon')
+    ud(P, 'doc2d', tool='Feuillets tirés des maquettes')
+    ud(P, 'qto', tool='Quantités tirées des maquettes et classées selon le bordereau du donneur d’ouvrage')
+    ud(P, 'interfaces', by='f1', tool='Registre des interfaces avec la municipalité, le distributeur d’électricité, les réseaux de télécommunications et le maintien de la circulation, vérifié dans la maquette à chaque cycle')
+    P['info']['datum'] = P['info']['datum'].replace('altitudes selon le CGVD2013', 'altitudes selon le système altimétrique exigé par le donneur d’ouvrage (CGVD28 ou CGVD2013)')
+    # Contacts and people named for this kind of work, not the hospital's.
+    P['people'] = [x for x in P['people'] if x['role'] != 'sec']
+    for x in P['people']:
+        if x['role'] == 'energy':
+            x['name'] = 'Analyste des risques climatiques' + PH   # the site options keep a climate risk screening
+    return P
+
+
 PH = ' (nom à inscrire)'
 
 
@@ -198,6 +240,8 @@ def electricite():
         if f.get('role', '').startswith('Ingénieur de postes'):
             f['code'] = 'POSTE'
     P['owner']['lead'].update(name='Représentant BIM du donneur d’ouvrage (nom à inscrire)', org='Ingénierie de projets du donneur d’ouvrage (unité à inscrire)')
+    public_fr(P, fund='capital', fundNote='')
+    P['msName'] = {**P.get('msName', {}), 'freeze': 'Portée et critères de conception figés'}
     return P
 
 
@@ -212,6 +256,12 @@ def infrastructures():
     coord_fr(P, 1, proof='Coordination BIM en structure, 2 projets hospitaliers')
     coord_fr(P, 3, proof='Coordination BIM en génie civil et travaux de site')
     P['project'].update(name='Exemple : nouveau pavillon hospitalier (organisme public de grands projets)', owner='Organisme public de grands projets, pour un établissement de santé (exemple)', size='major')
+    public_fr(P)
+    P['msName'] = {**P.get('msName', {}), 'award': 'Adjudication des premiers lots'}
+    # A major hospital pavilion: about two and a half years of design, three years of construction.
+    P['ms'] = {'start': '2027-01-11', 'exist': '2027-03-26', 'concept': '2027-06-25', 'freeze': '2027-07-16', 'prelim50': '2027-11-19', 'prelim100': '2028-03-17',
+               'final50': '2028-08-25', 'ops60': '2028-09-22', 'final90': '2029-01-26', 'final100': '2029-04-27', 'award': '2029-07-27', 'cstart': '2029-09-04',
+               'subst': '2032-09-24', 'handover': '2032-11-19', 'ops12': '2033-11-18'}
     return P
 
 
@@ -248,7 +298,7 @@ def transports():
     P['comm']['cdeName'] = 'Plateforme de collaboration du Ministère; les quatre états de la norme ISO 19650 y sont tenus sous forme de dossiers et de statuts'
     P['contract']['form'] = 'Contrat de services professionnels du Ministère pour la conception; contrat de construction au plus bas soumissionnaire conforme, avec le cahier des charges et devis généraux (CCDG) et les clauses BIM du présent plan'
     P['records'][1]['parts'] = 'Plans d’origine du pont (1968) numérisés; rapports d’inspection des dix dernières années'
-    P['abp'] = {k: v for k, v in P['abp'].items() if k in ('civil', 'str')}
+    P['abp'] = {k: v for k, v in P['abp'].items() if k in ('civil', 'str', '_')}
     P['abp']['str'] = {'scope': 'all', 'meth': 'scan', 'by': 'surveyor', 'chk': 10, 'info': 'Appareils d’appui, joints de tablier, armatures vues avant bétonnage'}
     P['abp']['civil'].update(info='Chaussées, drainage et réseaux relevés avant remblayage')
     P['msName'] = {'subst': 'Réception provisoire des travaux', 'award': 'Adjudication du contrat de construction'}
@@ -258,6 +308,20 @@ def transports():
     P['discOff'] = {'mech': True}
     P['records'] += [rec('scan', 'str', 'all', '1968', rel='unknown', legib='fair', parts='Plans d’origine du pont'), rec('pdf', 'geo', 'part', '1966', rel='partial', parts='Forages d’origine aux culées seulement'),
                      rec('pdf', 'elec', 'all', '2012', rel='partial', parts='Plans de l’éclairage routier refait en 2012')]
+    public_fr(P)
+    civil_fr(P)
+    P['project']['sensitivity'] = 'public'
+    P['records'][1].update(type='pdf', disc='str', cover='all', parts='Rapports d’inspection des dix dernières années', made='2025', madeBy='owner', rel='good')
+    for i, c in enumerate(['Ingénieur en structures responsable', 'Ingénieur routier responsable', 'Ingénieur électricien responsable', 'Géotechnicien responsable', 'Estimateur responsable', 'Surveillant responsable']):
+        P['firms'][i]['contact'] = c + PH
+    firm(P, 4, name='Firme d’estimation (à inscrire)', role='Estimateur')
+    names = {'Équipe de modélisation en architecture (4)': 'Équipe de modélisation, ouvrages d’art (4)', 'Modélisateur en structure (nom à inscrire)': 'Modélisateur, génie routier (nom à inscrire)',
+             'Équipe de modélisation en mécanique et électricité (3)': 'Équipe de modélisation, éclairage et systèmes de transport intelligents (3)', 'Responsable de la mise en service (nom à inscrire)': 'Surveillant des travaux (nom à inscrire)'}
+    for x in P['people']:
+        x['name'] = names.get(x['name'], x['name'])
+    P['people'] = [x for x in P['people'] if not (x['firm'] == 3 and x['role'] in ('mod', 'coord'))]   # geotechnics: reports, not models
+    ud(P, 'existinfo', tool='Revue des plans de 1968 et des rapports d’inspection, avec vérifications sur place', by='f0', chk='owner', due='exist')
+    ud(P, 'exist', tool='Balayage laser du pont existant et modélisation des éléments conservés', by='surveyor', chk='owner', due='exist')
     return P
 
 
@@ -291,7 +355,7 @@ def rue():
     P['info']['datum'] = 'NAD83(SCRS) / MTM, fuseau du site; altitudes selon le CGVD2013; chaînage rattaché à l’axe de la rue'
     P['comm']['cdeName'] = 'Dossier partagé de la Ville, avec les quatre états (en cours, partagé, publié, archivé) tenus par dossiers'
     P['contract']['form'] = 'Contrat de services professionnels de la Ville pour la conception; contrat de construction au plus bas soumissionnaire conforme, avec le devis de la Ville et les clauses BIM du présent plan'
-    P['abp'] = {k: v for k, v in P['abp'].items() if k == 'civil'}
+    P['abp'] = {k: v for k, v in P['abp'].items() if k in ('civil', '_')}
     P['abp']['civil'].update(info='Conduites, regards, vannes et branchements relevés avant le remblayage')
     P['records'] = [rec('survey', 'civil', 'all', '2025', rel='good', parts='Relevé topographique de la rue, des bordures et des regards visibles', madeBy='surveyor'),
                     rec('scan', 'civil', 'part', '1958', rel='unknown', legib='fair', parts='Plans d’origine de l’aqueduc et des égouts; branchements non montrés'),
@@ -299,6 +363,40 @@ def rue():
                     rec('pdf', 'geo', 'all', '2025', rel='good', parts='Étude géotechnique et caractérisation des sols, forages aux 50 m'),
                     rec('pdf', 'elec', 'all', '2012', rel='partial', parts='Plans de l’éclairage de rue refait en 2012')]
     proofs(P, {0: 'Gestionnaire BIM de 2 réfections de rues', 1: 'Coordination de projets d’aménagement urbain', 2: 'Coordination de projets d’éclairage de rue'})
+    # A city: municipal law, its own two-envelope formula, its own capital program.
+    public_fr(P, award='qp', fund='mixed', fundNote='Programme d’immobilisations de la Ville, avec une aide gouvernementale pour les infrastructures d’eau (programme à préciser)', current='plan')
+    P.setdefault('tender', {})['formula'] = 'pts'
+    P['project']['sensitivity'] = 'public'
+    P['contract']['form'] = ('Contrat de services professionnels de la Ville pour la conception; contrat de construction au plus bas soumissionnaire conforme, avec le devis de la Ville '
+                             'et les clauses BIM du présent plan, adjugés selon la Loi sur les cités et villes et le règlement de gestion contractuelle de la Ville')
+    P['resp'].pop('sys', None)
+    P['discOff']['sys'] = True
+    P['records'][2]['disc'] = 'civil'
+    els(P, off=['road_barrier'])
+    ud(P, 'exist', tool='Relevé des regards, vannes, bornes d’incendie et radiers; inspection télévisée des égouts', by='surveyor', chk='owner', due='exist')
+    ud(P, 'existinfo', tool='Revue des plans de 1958 et de 1994, comparés au relevé des regards', by='f0', chk='owner', due='exist')
+    P['cls']['est']['pn'] = 'Code d’ouvrage du bordereau de la Ville (à nommer)'
+    P['cls']['spec']['pn'] = 'Article du devis de la Ville (à nommer)'
+    # One street: about a year of design, one construction season.
+    P['ms'] = {'start': '2027-01-11', 'exist': '2027-03-05', 'concept': '2027-04-16', 'freeze': '2027-04-30', 'prelim50': '2027-06-04', 'prelim100': '2027-07-09',
+               'final50': '2027-09-17', 'ops60': '2027-10-01', 'final90': '2027-11-12', 'final100': '2027-12-17', 'award': '2028-03-17', 'cstart': '2028-05-08',
+               'subst': '2028-11-10', 'handover': '2028-12-15', 'ops12': '2029-11-09'}
+    # A medium street job: a small team.
+    keep = {'bimm': 1, 'coord': 2}
+    team = []
+    for x in P['people']:
+        if x['role'] in keep:
+            if keep[x['role']] == 0: continue
+            keep[x['role']] -= 1
+        team.append(x)
+    P['people'] = team
+    for x in P['people']:
+        if x['role'] == 'bimm': x['pct'] = 20
+        if x['name'].startswith('Équipe de modélisation, ouvrages d’art'): x['name'] = 'Équipe de modélisation, génie civil municipal (2)'
+        if x['name'].startswith('Modélisateur, génie routier'): x['name'] = 'Modélisateur, architecture de paysage (nom à inscrire)'
+        if x['name'].startswith('Équipe de modélisation, éclairage'): x['name'] = 'Modélisateur, éclairage et feux (nom à inscrire)'
+    for i, c in enumerate(['Ingénieur civil responsable', 'Architecte paysagiste responsable', 'Ingénieur électricien responsable', 'Géotechnicien responsable']):
+        P['firms'][i]['contact'] = c + PH
     return P
 
 
