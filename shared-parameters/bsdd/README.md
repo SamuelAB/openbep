@@ -25,9 +25,12 @@ Known gaps: 8 parameters have a unit bSDD has no code for (the unit is written i
 
 ## To publish (a person does this; it cannot be undone once a version is activated)
 
-1. Register the organisation at [manage.bsdd.buildingsmart.org](https://manage.bsdd.buildingsmart.org/) and note the organisation code bSDD gives. If it is not `openbep`, change `ORG` in `build_bsdd.py` and run the script again.
-2. Upload `openbep-bsdd-en.json`, then `openbep-bsdd-fr.json`. A new version always arrives with the status Preview: it can be looked at and still be replaced or deleted.
-3. Check it in the bSDD search, fix what the import report says, and upload again if needed.
-4. Activate the version. From then on it is public and its content can no longer be changed; a correction is a new version.
+1. Create a bSDD account and register the organisation at [manage.bsdd.buildingsmart.org](https://manage.bsdd.buildingsmart.org/my-organization) ("Register new organisation"). Note the organisation code bSDD gives. If it is not `openbep`, change `ORG` in `build_bsdd.py` and run the script again. A new organisation starts in quarantine: it can upload, and what it uploads is public, but its dictionaries stay in Preview until the bSDD team has verified the organisation.
+2. In the Dictionaries tab, select `openbep-bsdd-en.json` and press Validate. This checks the file against the bSDD data model and publishes nothing. Fix what it reports.
+3. Press Import (for a trial, tick "Test dictionary": it cannot be activated and is deleted after 60 days). The import report arrives by email within about 15 minutes. Then import `openbep-bsdd-fr.json`. A new version always arrives with the status Preview: it is public, and can still be replaced (same version number) or deleted.
+4. Check it in the bSDD search, fix what the import report says, and upload again if needed.
+5. Activate the version, once the organisation is verified. From then on its address is permanent and its content can no longer be changed or deleted; a correction is a new version.
+
+These steps follow buildingSMART's [import tutorial](https://github.com/buildingSMART/bSDD/blob/master/Documentation/bSDD%20import%20tutorial.md), read 2026-12-09.
 
 The format is described in buildingSMART's [bSDD JSON import model](https://github.com/buildingSMART/bSDD/blob/master/Documentation/bSDD%20JSON%20import%20model.md).
