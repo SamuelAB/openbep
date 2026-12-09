@@ -451,7 +451,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
       <div class="msgrid" id="firms"></div>
       <details class="keep"><summary>How these verdicts are worked out</summary><ul class="rules">
         <li><b>Late or ahead:</b> the values a firm still has to fill for the target, divided by what it fills a week (net of what it breaks) over its last four working weeks, against the working weeks left to the milestone. It is a straight line from four weeks, not a promise.</li>
-        <li><b>Badly behind:</b> four working weeks or more late, or not reaching the target at its pace, or two milestones missed in a row. <b>Behind:</b> late by less, or an item overdue or going to miss the milestone. <b>On track:</b> neither. The card says which rule applied.</li>
+        <li><b>Badly behind:</b> 5 points or more under the target and either four working weeks or more late or not reaching the target at its pace, or two milestones in a row missed by 5 points or more. <b>Behind:</b> any other lateness, a missed milestone, or an item overdue or going to miss the milestone. <b>On track:</b> none of these. The card says which rule applied.</li>
         <li><b>Share of what is missing:</b> the firm's missing values for the target, out of all firms' missing values.</li>
         <li><b>Holds back:</b> the plan lists which roles use each piece of data. A firm holds another back when one of its open items is data the other uses. The page does not measure the delay it causes.</li>
         <li><b>Payment conditions:</b> four conditions per firm, the same for every plan: model uploaded and checked, own compliance at the target, no model rule failing on its elements, nothing overdue from an earlier milestone. The contract decides payment; these count only where the contract makes them part of a valid payment claim.</li>
@@ -533,7 +533,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
       <li><b>Deficiencies:</b> one line for each value check of a firm that is below the target, and one for each failing model rule. It is open since the first version of its current unbroken run. The closing date projects the last four working weeks forward, skipping holidays. Severity says how far off it is; urgency says whether time is running out.</li>
       <li><b>Three levels:</b> the page opens on the project: one card per firm, the firm that needs attention first. Opening a firm shows its summary, its chart and its items. Opening an item shows its whole history. The trail at the top leads back up, and the address keeps the level.</li>
       <li><b>Late or ahead:</b> the values a firm still has to fill for the target, divided by what it fills a week net of what it breaks, against the working weeks left to the milestone.</li>
-      <li><b>On track, behind, badly behind:</b> badly behind when the firm is four working weeks or more late, does not reach the target at its pace, or has missed two milestones in a row. Behind when it is late by less, or has an item that is overdue or will miss the milestone. Otherwise on track.</li>
+      <li><b>On track, behind, badly behind:</b> badly behind when the firm is 5 points or more under the target and is four working weeks or more late or does not reach the target at its pace, or when it missed two milestones in a row by 5 points or more. Behind for any other lateness, a missed milestone, or an item that is overdue or will miss the milestone. Otherwise on track.</li>
       <li><b>Holds back:</b> the plan says which roles use each check's data. A firm holds another back when one of its open items is data that the other uses. With nothing said in the plan, the line is left out.</li>
       <li><b>Payment check:</b> four conditions per firm, the same for every plan: its model was uploaded and checked in the latest period, its own compliance is at the target, no model rule fails on its elements, and nothing is overdue from an earlier milestone. The card lists what is missing. A rule the checker does not split by firm holds no single firm.</li>
       <li><b>Step set by the plan:</b> counted in milestones a firm missed in a row on its own elements. The steps are the plan's own wording; this page adds none. With no steps in the plan, the column is left out.</li>
@@ -893,8 +893,11 @@ function firmStats(c,all){
   const hist=[];for(let i=sel;i>=0&&hist.length<12;i--) if(checked(V[i])&&V[i].byRole[c]) hist.unshift(roleP(V[i],c));
   const late=p.gap===0?{k:'met',t:'Overall target met'}:hist.length<2?{k:'new',t:'Too early to measure its pace'}:net<=0?{k:'never',t:'Does not reach the target at this pace'}:tw>p.left?{k:'late',w:tw-p.left,t:`About ${wks(tw-p.left)} late at this pace`}:{k:'ahead',w:p.left-tw,t:p.left-tw?`About ${wks(p.left-tw)} ahead of the milestone`:'Just in time at this pace'};
   const crit=mine.filter(d=>d.sev===0).length,over=mine.filter(d=>d.urg===0).length,miss=mine.filter(d=>d.urg===1).length;
-  const tone=late.k==='new'?'na':late.k==='never'||(late.k==='late'&&late.w>=4)||R.run>=2?'bad':late.k==='late'||mine.some(d=>d.urg<2)?'warn':'good';
-  const why=tone==='bad'?(R.run>=2?`it missed ${R.run} milestones in a row`:late.k==='never'?'it does not reach the target at its pace':`it is ${wks(late.w)} late at its pace`):tone==='warn'?(late.k==='late'?`it is ${wks(late.w)} late at its pace`:over?`${over} item${over===1?' is':'s are'} overdue`:`${miss} item${miss===1?'':'s'} will miss the milestone`):tone==='na'?'it has one version so far':'';
+  // Proportionate: "badly behind" needs a real gap, NEAR points or more under the target. A firm at 94.7 % against 95 % is behind, not badly behind.
+  const curShort=Math.max(0,msOf(v).targetPercent-roleP(v,c)),missShort=R.run?Math.max(...R.rec.slice(-R.run).map(q=>q.x.targetPercent-q.p)):0;
+  const slow=late.k==='never'||(late.k==='late'&&late.w>=4),bigSlow=slow&&curShort>=NEAR,bigMiss=R.run>=2&&missShort>=NEAR;
+  const tone=late.k==='new'?'na':bigMiss||bigSlow?'bad':slow||R.run||late.k==='late'||mine.some(d=>d.urg<2)?'warn':'good';
+  const why=tone==='bad'?(bigMiss?`it missed ${R.run} milestones in a row`:late.k==='never'?'it does not reach the target at its pace':`it is ${wks(late.w)} late at its pace`):tone==='warn'?(late.k==='never'?'it does not reach the target at its pace, but is within 5 points of it':late.k==='late'?`it is ${wks(late.w)} late at its pace`:R.run?(R.run===1?'it missed the last milestone':`it missed ${R.run} milestones in a row, each by less than 5 points`):over?`${over} item${over===1?' is':'s are'} overdue`:`${miss} item${miss===1?'':'s'} will miss the milestone`):tone==='na'?'it has one version so far':'';
   const holds={},heldBy={};
   mine.forEach(d=>d.usedBy.forEach(r=>{if(r!==c&&v.byRole[r])(holds[r]=holds[r]||[]).push(d.label)}));
   all.forEach(d=>{if(d.usedBy.includes(c)) d.owners.forEach(o=>{if(o!==c)(heldBy[o]=heldBy[o]||[]).push(d.label)})});
@@ -909,6 +912,7 @@ const closeTxt=d=>!d.closes?(d.pace==null?'no pace yet':'does not close at this 
 function ask(d){const m=msOf(V[sel]),left=workingWeeks(now(),m.date);
   if(d.kind==='v') return left>0&&d.need!=null?`Fill ${fmt(d.need)} values a week until ${dMed(m.date)}. It fills ${d.pace==null?'–':fmt(Math.max(0,d.pace))} now.`:`Past its date. Ask for a dated recovery plan for the ${fmt(d.n)} missing values.`;
   return left>0?`Bring it to ${esc(d.sub)} by ${dMed(m.date)}.`:`Past its date. Ask for the date it will be ${esc(d.sub)}.`}
+const NEAR=5;
 const TONE={good:'✓ On track',warn:'! Behind',bad:'✕ Badly behind',na:'• Just started'};
 const uniq=a=>[...new Set(a)];
 const dlHtml=dl=>{if(dl==null) return '';const b=better('higherIsBetter',Math.round(dl*10)/10);return `<span class="delta ${b}">${b==='same'?'= no change':`${arrow(dl)} ${Math.abs(dl).toFixed(1)} pt in 4 working weeks`}</span>`};

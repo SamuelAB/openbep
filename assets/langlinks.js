@@ -27,7 +27,7 @@
     'lod/':{q:['en','fr','ja']},
     'maturity/':{q:['en','fr','ja']},
     'compliance/':{q:['en','fr','ja']},
-    'compliance/model/':{f:['en']},
+    'compliance/model/':{q:['en','fr','ja']},
     'training/':{f:['en','fr','ja']},
     'one-model/':{f:['en']},
     'model-ownership/':{f:['en','fr','ja']}
