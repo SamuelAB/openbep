@@ -37,6 +37,50 @@ load = lambda n: json.load(open(os.path.join(HERE, n), encoding='utf-8'))
 BASE = {k: load(f'base-{k}.json') for k in ('fr', 'power-fr', 'ja', 'en')}
 
 
+# Every example exists in English, French and Japanese (Sam, 2026-12-09: an English reader must never land on a French page).
+# Each plan is written once, in its own language, by the code below; the other two languages are made from it with the
+# translation tables in examples/tools/i18n/: plan-<lang>.json maps each sentence of a plan, as written, to that language,
+# and cards.json gives the card and page texts of each example. A sentence missing from a table stops the build (--check in CI).
+LANGS = ('en', 'fr', 'ja')
+I18N = os.path.join(HERE, 'i18n')
+TM = {L: json.load(open(os.path.join(I18N, f'plan-{L}.json'), encoding='utf-8')) if os.path.exists(os.path.join(I18N, f'plan-{L}.json')) else {} for L in LANGS}
+CARDS = json.load(open(os.path.join(I18N, 'cards.json'), encoding='utf-8')) if os.path.exists(os.path.join(I18N, 'cards.json')) else {}
+# Fields that hold codes, identifiers or contact details: never translated.
+KEEP = {'code', 'bldgId', 'email', 'phone', 'lang', 'country', 'f', 't', 'viewName'}
+MISSING = {L: set() for L in LANGS}
+
+
+def words(s):
+    """True for a value a reader reads (a sentence, a name), false for a code, a date, a number or an e-mail."""
+    import re
+    if not s or re.fullmatch(r'[\d\s.,:/+()%-]*', s) or re.fullmatch(r'\S+@\S+', s) or re.fullmatch(r'\d{4}-\d\d-\d\d', s):
+        return False
+    if re.fullmatch(r'[A-ZÉÈ]\. \S+', s):   # an initial and a surname reads the same in every language
+        return False
+    return bool(re.search(r'[^\x00-\x7f]|\s|[A-Z]', s))
+
+
+def translate(o, L, key=None):
+    if isinstance(o, dict):
+        return {k: translate(v, L, k) for k, v in o.items()}
+    if isinstance(o, list):
+        return [translate(v, L, key) for v in o]
+    if isinstance(o, str) and key not in KEEP and words(o):
+        if o in TM[L]:
+            return TM[L][o]
+        MISSING[L].add(o)
+    return o
+
+
+def plan_path(ex, L):
+    """The plan file of an example in one language: the plan as written, or its translation."""
+    return ex['plan'] if L == ex['lang'] else f"/examples/plans/{ex['id']}.{L}.openbep.json"
+
+
+def page_path(ex, L):
+    return 'examples/' + ex['id'] + '/' + ('' if L == 'en' else L + '/')
+
+
 def base(k):
     P = copy.deepcopy(BASE[k])
     P['example'] = False   # an opened plan, not one of the Builder's two built-in examples
@@ -1081,8 +1125,8 @@ def tags(ex, P):
     return {'asset': KIND.get(pr.get('asset'), 'building'), 'sector': SECTOR.get(pr.get('asset'), 'civic'), 'work': 'reno' if pr.get('renovation') else 'new', 'mode': MODE.get(pr.get('deliv') or 'dbb', 'dbb')}
 
 
-def sheet_of(ex):
-    f = os.path.join(ROOT, 'examples', 'sheets', ex['id'] + '.json')
+def sheet_of(ex, L):
+    f = os.path.join(ROOT, 'examples', 'sheets', L, ex['id'] + '.json')
     return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
 
 
@@ -1101,14 +1145,22 @@ def build():
                     d['due'] = 'concept' if (P['project'].get('stages') or {}).get('concept', True) else 'start'
         files[f"examples/plans/{ex['id']}.openbep.json"] = json.dumps(P, ensure_ascii=False, indent=1) + '\n'
     for ex in EXAMPLES:
-        ex['tags'] = tags(ex, plan_of(ex, files))
+        P = plan_of(ex, files)
+        ex['tags'] = tags(ex, P)
+        ex['plans'] = {L: plan_path(ex, L) for L in LANGS}
+        for L in LANGS:
+            if L != ex['lang']:
+                T = translate(P, L)
+                T['lang'] = L
+                files[plan_path(ex, L).lstrip('/')] = json.dumps(T, ensure_ascii=False, indent=1) + '\n'
     files['examples/index.html'] = page('en')
     files['examples/fr/index.html'] = page('fr')
     files['examples/ja/index.html'] = page('ja')
     for ex in EXAMPLES:
-        sh = sheet_of(ex)
-        if sh:
-            files[f"examples/{ex['id']}/index.html"] = sheet_page(ex, sh)
+        for L in LANGS:
+            sh = sheet_of(ex, L)
+            if sh:
+                files[page_path(ex, L) + 'index.html'] = sheet_page(ex, sh, L)
     files['examples/examples.css'] = EX_CSS + art.CSS
     files['examples/examples.json'] = json.dumps([{k: v for k, v in ex.items() if k != 'make'} for ex in EXAMPLES], ensure_ascii=False, indent=1) + '\n'
     return files
@@ -1203,7 +1255,7 @@ PAGE = {
    builder='Ouvrir le générateur de plan', other=[('../', 'en', 'English'), ('../ja/', 'ja', '日本語')], f_asset='Type d’actif', f_sector='Secteur', f_work='Neuf ou existant', f_mode='Mode de réalisation', f_all='Tous', f_n='exemples', f_n1='exemple', f_none='Aucun exemple ne correspond encore à ces choix. Changez-en un.'),
  'ja': dict(htmllang='ja', up='../../', title='自分のプロジェクトに近い計画例', css='../examples.css',
    desc='公共・民間の発注者向けのBIM実行計画書の作成例：病院、学校、交通、橋梁、工場、住宅。それぞれ、発注者に合わせた調整と、計画から作られるものを示します。',
-   lede='自分のプロジェクトに近い例を探してください。各例は、ある種類の発注者に合わせた完全なBIM実行計画書で、それぞれの基準と発注方式を持っています。例のページでは、計画から作られるもの（工程、詳細度表、各社の詳細度表）を確認できます。日本語の例は1件で、それ以外は英語またはフランス語の計画です。',
+   lede='自分のプロジェクトに近い例を探してください。各例は、ある種類の発注者に合わせた完全なBIM実行計画書で、それぞれの基準と発注方式を持っています。例のページでは、計画から作られるもの（工程、詳細度表、各社の詳細度表）を確認できます。',
    sim='これらの発注者とプロジェクトは、発注者の種類ごとに計画がどうなるかを示すための架空のものです。ダッシュボードのモデル、会社、数値は計画からシミュレーションしたものです。実際のプロジェクトは測定しておらず、発注者による確認も受けていません。',
    groups={'other': 'カナダ以外の国', 'canada': 'カナダ（ケベック州以外）', 'public': 'ケベック州の公共発注者', 'private': 'ケベック州の民間発注者'},
    see='この例を見る', open='Builderで開く', dash='ダッシュボードを見る', lang_note={'fr': 'フランス語', 'en': '英語', 'ja': ''}, grp_note={'fr': 'フランス語の計画', 'en': '英語の計画'}, v_cards='カード', v_list='一覧', v_lab='表示', cnt=('マイルストーン', 'BIM活用', '要素の種類'),
@@ -1286,13 +1338,25 @@ def head(lang, title, desc, up, canonical):
 
 
 def texts(ex, L):
-    if L == 'en':
-        return ex.get('en_title', ex['title']), ex.get('en_who', ex['who']), ex.get('en_story', ex['story'])
     if ex['lang'] == L:
         return ex['title'], ex['who'], ex['story']
-    if L + '_title' not in ex:  # no Japanese text for this example yet: its English text, marked as English on the card
-        return texts(ex, 'en')
-    return ex[L + '_title'], ex[L + '_who'], ex[L + '_story']
+    if L == 'en' and 'en_title' in ex:
+        return ex['en_title'], ex['en_who'], ex['en_story']
+    c = CARDS.get(ex['id'], {}).get(L)
+    if not c:
+        MISSING[L].add('card text of ' + ex['id'])
+        return ex['title'], ex['who'], ex['story']
+    return c['title'], c['who'], c['story']
+
+
+def custom(ex, L):
+    if ex['lang'] == L:
+        return ex.get('custom', [])
+    c = CARDS.get(ex['id'], {}).get(L, {}).get('custom')
+    if c is None or len(c) != len(ex.get('custom', [])):
+        MISSING[L].add('custom list of ' + ex['id'])
+        return ex.get('custom', [])
+    return c
 
 
 def tag_list(ex, L, note=''):
@@ -1307,30 +1371,27 @@ def page(L):
     cards = []
     for g, gname in P['groups'].items():
         items = []
-        langs = {ex['lang'] for ex in EXAMPLES if ex['group'] == g}
-        one = langs.pop() if len(langs) == 1 else None      # the whole group is in one language: say it once, in the heading
-        gnote = f' <small class="gl">{P["grp_note"][one]}</small>' if one and one != L else ''
         for ex in EXAMPLES:
             if ex['group'] != g:
                 continue
             t, w, st = texts(ex, L)
-            sh = sheet_of(ex) or {}
+            sh = sheet_of(ex, L) or {}
             cnt = ' · '.join(f'{n} {lab}' for n, lab in zip((len(sh.get('ms', [])), len(sh.get('uses', [])), sh.get('ntypes', 0)), P['cnt']) if n)
-            b = P['up'] + 'app/bep-builder.html?plan=' + ex['plan'] + '&lang=' + ex['lang']
-            own = P['up'] + 'examples/' + ex['id'] + '/'
+            b = P['up'] + 'app/bep-builder.html?plan=' + plan_path(ex, L) + '&lang=' + L
+            own = P['up'] + page_path(ex, L)
             tg = ex['tags']
             items.append(f"""    <article class="ex" id="{ex['id']}" data-asset="{tg['asset']}" data-sector="{tg['sector']}" data-work="{tg['work']}" data-mode="{tg['mode']}">
       <a class="pic" href="{own}" tabindex="-1" aria-hidden="true">{art.svg(ex.get('art'))}</a>
       <div class="in">
       <h3><a href="{own}">{esc(t)}</a></h3>
-      {tag_list(ex, L, '' if one else P['lang_note'][ex['lang']])}
+      {tag_list(ex, L)}
       <p class="who">{esc(w)}</p>
       <p class="cnt">{cnt}</p>
       <p class="acts"><a class="btn pri" href="{own}">{P['see']}</a> <a class="btn" href="{esc(b)}">{P['open']}</a></p>
       </div>
     </article>""")
         if items:
-            cards.append(f'  <section class="grp"><h2>{gname}{gnote}</h2>\n  <div class="exs">\n' + '\n'.join(items) + '\n  </div></section>')
+            cards.append(f'  <section class="grp"><h2>{gname}</h2>\n  <div class="exs">\n' + '\n'.join(items) + '\n  </div></section>')
     o = P['other']
     used = {k: [v for v in LABEL[L][k] if any(ex['tags'][k] == v for ex in EXAMPLES)] for k in ('asset', 'sector', 'work', 'mode')}
     opt = lambda k: f'<option value="">{P["f_all"]}</option>' + ''.join(f'<option value="{v}">{esc(LABEL[L][k][v])}</option>' for v in used[k])
@@ -1409,13 +1470,13 @@ addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)re
 })();"""
 
 
-def sheet_page(ex, sh):
-    L = ex['lang']
+def sheet_page(ex, sh, L):
     T = SHEET[L]
-    G = PAGE['fr' if L == 'fr' else 'en']
-    up = '../../'
-    t, w, st = ex['title'], ex['who'], ex['story']
-    b = up + 'app/bep-builder.html?plan=' + ex['plan'] + '&lang=' + L
+    up = '../../' if L == 'en' else '../../../'
+    t, w, st = texts(ex, L)
+    b = up + 'app/bep-builder.html?plan=' + plan_path(ex, L) + '&lang=' + L
+    NAMES = {'en': 'English', 'fr': 'Français', 'ja': '日本語'}
+    switch = ' '.join(f'<a href="{up}{page_path(ex, o)}" hreflang="{o}" lang="{o}">{NAMES[o]}</a>' for o in LANGS if o != L)
     gal = up + 'examples/' + ('' if L == 'en' else L + '/')
     lc = sh['lodcol']
     fcol = {f['v']: f for f in sh['firms']}
@@ -1457,8 +1518,8 @@ def sheet_page(ex, sh):
             last = stg
         msl += f'<li><b>{esc(d) if d else "–"}</b><span>{esc(n)}</span></li>'
     dvl = ''.join(f'<li><span>{esc(n)}</span>' + (f'<small>{esc(m)}</small>' if m else '') + '</li>' for n, m in sh.get('deliv', []))
-    cust = ''.join(f'<li>{esc(c)}</li>' for c in ex.get('custom', []))
-    return head(T['htmllang'], t, w, up, 'examples/' + ex['id'] + '/') + f"""
+    cust = ''.join(f'<li>{esc(c)}</li>' for c in custom(ex, L))
+    return head(T['htmllang'], t, w, up, page_path(ex, L)) + f"""
 <body>
 <header class="top">
   <div class="wrap">
@@ -1466,6 +1527,7 @@ def sheet_page(ex, sh):
     <nav class="top-links">
       <a href="{gal}">{T['back']}</a>
       <a href="{up}app/bep-builder.html?lang={L}">{T['builder']}</a>
+      {switch}
     </nav>
   </div>
 </header>
@@ -1474,7 +1536,7 @@ def sheet_page(ex, sh):
   <div class="hero">
     <div>
       <h1>{esc(t)}</h1>
-      {tag_list(ex, L if L in LABEL else 'en')}
+      {tag_list(ex, L)}
       <p class="lede">{esc(w)}</p>
       <p>{esc(st)}</p>
       <p class="acts"><a class="btn pri" href="{esc(b)}">{T['open']}</a> <a class="btn" href="{esc(b + '&view=dashboard')}">{T['dash']}</a></p>
@@ -1524,9 +1586,15 @@ def sheet_page(ex, sh):
 
 if __name__ == '__main__':
     files = build()
+    if any(MISSING.values()):
+        os.makedirs('/tmp/openbep-missing', exist_ok=True)
+        for L, m in MISSING.items():
+            json.dump(sorted(m), open(f'/tmp/openbep-missing/{L}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        sys.exit('missing translations: ' + ', '.join(f'{L} {len(m)}' for L, m in MISSING.items() if m)
+                 + ' (listed in /tmp/openbep-missing/<lang>.json; add them to examples/tools/i18n/)')
     if '--check' in sys.argv:
         stale = [n for n, t in files.items() if not os.path.exists(os.path.join(ROOT, n)) or open(os.path.join(ROOT, n), encoding='utf-8').read() != t]
-        missing = [ex['id'] for ex in EXAMPLES if not sheet_of(ex)]
+        missing = [f"{ex['id']} ({L})" for ex in EXAMPLES for L in LANGS if not sheet_of(ex, L)]
         if missing:
             sys.exit('no sheet for ' + ', '.join(missing) + ': run node examples/tools/render_sheets.js, then python3 examples/tools/make_examples.py')
         if stale:

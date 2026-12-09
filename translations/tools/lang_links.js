@@ -5,8 +5,11 @@
 // linking to the English Why page, a Japanese page opening the Builder in English).
 // A link to a page that has no version in that language may open the English page;
 // those are listed as gaps, with the page and the link text. Links with hreflang
-// (the language switch) and links that open a plan file in its own language
-// (?plan=...&lang=) are deliberate and not checked.
+// (the language switch) are deliberate and not checked.
+// A link that opens a plan file (?plan=...&lang=) must open it in the page's language:
+// every example plan exists in English, French and Japanese (examples/plans/<id>.<lang>...).
+// Each example has a page per language (examples/<id>/, fr/, ja/), counted as one page,
+// 'examples/*/', which must exist in every language.
 // Two passes:
 //  - with JavaScript off, for pages with one folder per language: what is written in
 //    the file must already be right (search engines, slow phones, no-script readers);
@@ -25,17 +28,15 @@ const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'test', 'build', 'as
 
 // The site, from the files: a folder with index.html is a page; its fr/ and ja/ subfolders are its
 // translations. A page that loads translations/i18n.js (or the Builder) translates itself and reads ?lang=.
-// Example plan sheets (examples/<plan>/) are each written in their plan's own language, like the plan file:
-// links to them are left as they are, and their own links are checked in that language.
-const SHEETS = [];
-const isSheet = rel => /^examples\/(?!fr\/|ja\/)[^/]+\/$/.test(rel);
+const EXAMPLES = [];
+const isExample = rel => /^examples\/(?!fr\/|ja\/)[^/]+\/$/.test(rel);
 function sitePages() {
   const pages = {};
   const selfTranslating = f => /translations\/i18n\.js/.test(fs.readFileSync(f, 'utf8'));
   const walk = rel => {
     const dir = path.join(root, rel);
     const idx = path.join(dir, 'index.html');
-    if (fs.existsSync(idx) && isSheet(rel)) SHEETS.push(rel);
+    if (fs.existsSync(idx) && isExample(rel)) EXAMPLES.push(rel);
     else if (fs.existsSync(idx) && !/(^|\/)(fr|ja)\/$/.test(rel)) {
       if (selfTranslating(idx)) pages[rel] = { q: LANGS.slice() };
       else pages[rel] = { f: ['en', ...['fr', 'ja'].filter(l => fs.existsSync(path.join(dir, l, 'index.html')))] };
@@ -48,6 +49,7 @@ function sitePages() {
   };
   walk('');
   for (const f of fs.readdirSync(path.join(root, 'app'))) if (f.endsWith('.html')) pages['app/' + f] = { q: LANGS.slice() };
+  if (EXAMPLES.length) pages['examples/*/'] = { f: LANGS.slice() };
   return pages;
 }
 const PAGES = sitePages();
@@ -65,6 +67,8 @@ function opens(href) {
   if (PAGES[rel]) return [rel, PAGES[rel].q ? (u.searchParams.get('lang') || '') : 'en'];
   const m = /^(.*?)(fr|ja|en)\/$/.exec(rel);
   if (m && PAGES[m[1]] && PAGES[m[1]].f) return [m[1], m[2]];
+  const e = /^(examples\/(?!fr\/|ja\/)[a-z0-9-]+\/)(?:(fr|ja|en)\/)?$/.exec(rel);
+  if (e && EXAMPLES.includes(e[1])) return ['examples/*/', e[2] || 'en'];
   return null;
 }
 
@@ -74,7 +78,11 @@ function check(where, lang, links, asWritten) {
     if (/^#/.test(a.raw)) continue; // a place on the same page
     const o = opens(a.href); if (!o) continue;
     const u = new URL(a.href);
-    if (u.searchParams.get('plan') && u.searchParams.get('lang')) continue; // opens a plan file in the plan's own language
+    const text0 = a.text.replace(/\s+/g, ' ').trim().slice(0, 70) || a.raw;
+    if (u.searchParams.get('plan') && u.searchParams.get('lang')) { // opens a plan file: in the page's language, unless it says otherwise (hreflang)
+      if (u.searchParams.get('lang') !== lang && a.hreflang !== u.searchParams.get('lang')) problems.push(`${where}: "${text0}" opens plan ${u.searchParams.get('plan')} in ${u.searchParams.get('lang')}, should be ${lang} (href ${a.raw})`);
+      continue;
+    }
     // An English page as written may leave the language unset: assets/langlinks.js adds it in the browser.
     if (asWritten && lang === 'en' && o[1] === '') continue;
     const [p, got] = o, have = PAGES[p].f || PAGES[p].q;
@@ -95,9 +103,12 @@ const collect = page => page.evaluate(() => [...document.querySelectorAll('a[hre
   const p1 = await off.newPage();
   for (const [p, P] of Object.entries(PAGES)) {
     if (!P.f) continue;
-    for (const l of P.f) {
-      const rel = p + (l === 'en' ? '' : l + '/');
+    for (const l of P.f) for (const pp of p === 'examples/*/' ? EXAMPLES : [p]) {
+      const rel = pp + (l === 'en' ? '' : l + '/');
+      if (!fs.existsSync(path.join(root, rel, 'index.html'))) { problems.push(`/${rel} is missing: every example needs a page in ${LANGS.join(', ')}`); continue; }
       await p1.goto(fileUrl(rel));
+      const real = await p1.evaluate(() => (document.documentElement.lang || 'en').slice(0, 2));
+      if (real !== l) problems.push(`/${rel}: page is written in ${real}, should be ${l}`);
       check(`/${rel} (as written)`, l, await collect(p1), true);
     }
   }
@@ -109,8 +120,9 @@ const collect = page => page.evaluate(() => [...document.querySelectorAll('a[hre
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   let listed = null;
-  for (const [p, P] of Object.entries(PAGES)) {
+  for (const [p0, P] of Object.entries(PAGES)) for (const p of p0 === 'examples/*/' ? EXAMPLES : [p0]) {
     for (const l of (P.f || P.q)) {
+      if (P.f && !fs.existsSync(path.join(root, p + (l === 'en' ? '' : l + '/'), 'index.html'))) continue;
       const url = P.f ? fileUrl(p + (l === 'en' ? '' : l + '/')) : fileUrl(p) + '?lang=' + l;
       await page.goto(url);
       await page.waitForTimeout(p.startsWith('app/') ? 600 : 250);
@@ -136,12 +148,6 @@ const collect = page => page.evaluate(() => [...document.querySelectorAll('a[hre
         }
       }
     }
-  }
-  for (const rel of SHEETS) {
-    await page.goto(fileUrl(rel)); await page.waitForTimeout(150);
-    const l = await page.evaluate(() => (document.documentElement.lang || 'en').slice(0, 2));
-    if (!await page.evaluate(() => !!window.openbepLangLinks)) problems.push(`/${rel}: does not load assets/langlinks.js`);
-    check(`/${rel} (${l})`, l, await collect(page));
   }
   await browser.close();
   // assets/langlinks.js must know the same pages and languages as the files.

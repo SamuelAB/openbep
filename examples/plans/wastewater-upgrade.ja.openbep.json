@@ -1,0 +1,800 @@
+{
+ "example": false,
+ "pub": {
+  "lvl": "skin"
+ },
+ "weights": {
+  "method": 25,
+  "team": 25,
+  "capacity": 20,
+  "handover": 10,
+  "interfaces": 10,
+  "ai": 10
+ },
+ "need": {},
+ "lod": {},
+ "project": {
+  "name": "例：下水処理場の二次処理の更新",
+  "owner": "広域水道事業者、設備投資部門（例）",
+  "juris": "other",
+  "asset": "wastewater",
+  "renovation": true,
+  "stages": {
+   "plan": true,
+   "concept": true,
+   "prelim": true,
+   "final": true,
+   "constr": true,
+   "ops": true
+  },
+  "current": "prelim",
+  "sensitivity": "public",
+  "interfaces": true,
+  "deliv": "db",
+  "size": "large"
+ },
+ "owner": {
+  "maturity": 1,
+  "goals": {
+   "cost": true,
+   "change": true,
+   "handover": true
+  },
+  "review": 10,
+  "decide": 15,
+  "records": 30,
+  "rfi": 10,
+  "provides": {
+   "drawings": true,
+   "program": true
+  },
+  "lead": {
+   "name": "プロジェクトエンジニア、設備投資部門（氏名を記入）",
+   "org": "広域水道事業者、設備投資部門（例）",
+   "email": "",
+   "phone": ""
+  },
+  "quality": "assess",
+  "tolerance": "",
+  "conseq": {},
+  "air": {
+   "classes": {
+    "mech": true,
+    "elec": true
+   },
+   "system": "水道事業者のCMMS。機器タグはP&IDのタグ基準に従う",
+   "set": "owner",
+   "who": "contractor"
+  },
+  "ops": {
+   "name": "処理場の監督者（氏名を記入）",
+   "org": "広域水道事業者、処理場運用部門（例）",
+   "email": ""
+  },
+  "design": {
+   "options": 2,
+   "hours": "",
+   "rate": "",
+   "show": "milestones"
+  },
+  "cap": {
+   "have": 3,
+   "advName": "G. Lefebvre",
+   "advOrg": "BIMコンサルティング会社（例）",
+   "advH": 4
+  }
+ },
+ "records": [
+  {
+   "type": "survey",
+   "disc": "civil",
+   "cover": "all",
+   "parts": "埋設物の位置を含む敷地測量",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": "2"
+  },
+  {
+   "type": "cad",
+   "disc": "process",
+   "cover": "most",
+   "parts": "2008年改修時のプロセス図（P&ID）と配管図",
+   "madeBy": "owner",
+   "made": "2008",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": "10"
+  },
+  {
+   "type": "scan",
+   "disc": "str",
+   "cover": "most",
+   "parts": "水槽とギャラリーの当初図面",
+   "madeBy": "designer",
+   "made": "1979",
+   "updated": "",
+   "legib": "fair",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "cad",
+   "disc": "elec",
+   "cover": "most",
+   "parts": "配電とモーターコントロールセンター",
+   "madeBy": "designer",
+   "made": "2008",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "pdf",
+   "disc": "arch",
+   "cover": "most",
+   "parts": "建物の当初図面",
+   "madeBy": "designer",
+   "made": "1979",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "pdf",
+   "disc": "mech",
+   "cover": "part",
+   "parts": "建物の換気",
+   "madeBy": "designer",
+   "made": "2008",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "partial",
+   "err": ""
+  },
+  {
+   "type": "cloud",
+   "disc": "all",
+   "cover": "most",
+   "parts": "ギャラリー、送風機棟、水槽（2026年にスキャン済み）",
+   "madeBy": "surveyor",
+   "made": "2026",
+   "updated": "",
+   "legib": "clear",
+   "avail": "now",
+   "rel": "good",
+   "err": ""
+  }
+ ],
+ "opts": {
+  "survey.cad": true,
+  "survey.topo": true,
+  "existinfo.desk": true,
+  "exist.drawings": true,
+  "site.context": true,
+  "site.geo": true,
+  "program.rooms": true,
+  "authoring.native": true,
+  "authoring.share": true,
+  "doc2d.all": true,
+  "review.meetings": true,
+  "review.issues": true,
+  "vr.sessions": true,
+  "viz.artistic": true,
+  "qto.main": true,
+  "coord.cycle": true,
+  "asbuilt.redlines": true,
+  "handover.list": true,
+  "handover.checked": true
+ },
+ "people": [
+  {
+   "name": "A. Tremblay",
+   "role": "bimm",
+   "firm": 0,
+   "skill": "senior",
+   "pct": 15,
+   "pc": {
+    "type": "laptop",
+    "ghz": 2.6,
+    "cores": 8,
+    "ram": 16,
+    "gpu": "内蔵グラフィックス",
+    "vram": 0,
+    "sw": "Revit、Bluebeam"
+   },
+   "proof": "処理場2件のBIMマネージャー",
+   "email": "a.tremblay@example.com",
+   "phone": "418-555-0101",
+   "yrs": 2,
+   "yrsTool": 4,
+   "test": "",
+   "sample": "",
+   "refs": "sat"
+  },
+  {
+   "name": "J. Roy",
+   "role": "coord",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 60,
+   "pc": {
+    "type": "desktop",
+    "ghz": 3.4,
+    "cores": 12,
+    "ram": 32,
+    "gpu": "ゲーミング用GPU",
+    "vram": 8,
+    "sw": "Revit、Navisworks"
+   },
+   "proof": "工場改修のコーディネーション",
+   "email": "j.roy@example.com",
+   "phone": "418-555-0102",
+   "yrs": 6,
+   "yrsTool": 5,
+   "test": "",
+   "sample": "",
+   "refs": "",
+   "act": ""
+  },
+  {
+   "name": "学生1",
+   "role": "mod",
+   "firm": 0,
+   "skill": "intern",
+   "pct": 100,
+   "proof": "プラントのモデル作成",
+   "email": "",
+   "phone": "",
+   "yrs": 0,
+   "yrsTool": 1,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "学生2",
+   "role": "mod",
+   "firm": 0,
+   "skill": "intern",
+   "pct": 50,
+   "proof": "プラントのモデル作成",
+   "email": "",
+   "phone": "",
+   "yrs": 0,
+   "yrsTool": 0,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "M. Pelletier",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 5,
+   "proof": "プロセス配管のモデル作成",
+   "email": "",
+   "phone": "",
+   "yrs": 6,
+   "yrsTool": 6,
+   "test": "",
+   "sample": "",
+   "refs": ""
+  },
+  {
+   "name": "S. Gagnon",
+   "role": "mod",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 30,
+   "proof": "水処理施設の構造モデル",
+   "email": "s.gagnon@example.com",
+   "phone": "418-555-0201",
+   "yrs": 8,
+   "yrsTool": 7,
+   "test": "",
+   "sample": "given",
+   "refs": ""
+  },
+  {
+   "name": "L. Martin",
+   "role": "mod",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 20,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.8,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit、Navisworks、Enscape"
+   },
+   "proof": "工場の電気・制御モデル",
+   "email": "l.martin@example.com",
+   "phone": "418-555-0301",
+   "yrs": 12,
+   "yrsTool": 10,
+   "test": "",
+   "sample": "good",
+   "refs": "sat"
+  },
+  {
+   "name": "C. Bergeron",
+   "role": "viz",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 12,
+   "proof": "運営者レビュー用の3Dビュー",
+   "email": "c.bergeron@example.com",
+   "phone": "418-555-0103",
+   "yrs": 5,
+   "yrsTool": 4
+  },
+  {
+   "name": "N. Fortin",
+   "role": "fm",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 20,
+   "proof": "水道事業者向けの資産データ",
+   "email": "n.fortin@example.com",
+   "phone": "418-555-0302",
+   "yrs": 7,
+   "yrsTool": 5
+  }
+ ],
+ "firms": [
+  {
+   "role": "プロセス技術者",
+   "name": "プロセス技術者、設計施工チーム（例）",
+   "disc": "処理プロセス、プロセス配管、機器。設計施工チームのBIM責任者",
+   "contact": "A. Tremblay",
+   "email": "a.tremblay@example.com",
+   "phone": "418-555-0101",
+   "stations": 3,
+   "cpu": "8コア、2019",
+   "ram": 16,
+   "gpu": "内蔵グラフィックス",
+   "tested": false,
+   "ai": "chatgpt",
+   "aiUses": {
+    "draft": true
+   },
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "構造技術者",
+   "name": "構造技術者、設計施工チーム（例）",
+   "disc": "水槽、水路、配管ギャラリー、建物",
+   "contact": "S. Gagnon",
+   "email": "s.gagnon@example.com",
+   "phone": "418-555-0201",
+   "stations": 1,
+   "cpu": "12コア、2023",
+   "ram": 32,
+   "gpu": "ワークステーション用GPU、8 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "canada",
+   "checker": "",
+   "auth": "revit"
+  },
+  {
+   "role": "設備技術者",
+   "name": "電気・制御技術者、設計施工チーム（例）",
+   "disc": "建築設備、配電、モーターコントロールセンター、計装・制御",
+   "contact": "L. Martin",
+   "email": "l.martin@example.com",
+   "phone": "418-555-0301",
+   "stations": 2,
+   "cpu": "16コア、2024",
+   "ram": 64,
+   "gpu": "ワークステーション用GPU、16 GB",
+   "tested": true,
+   "ai": "copilot",
+   "aiUses": {
+    "check": true
+   },
+   "access": "suggest",
+   "conn": "Revitアドイン",
+   "host": "canada",
+   "checker": "L. Martin",
+   "auth": "revit"
+  }
+ ],
+ "comm": {
+  "channel": "email",
+  "shared": false,
+  "ownerIn": false,
+  "logged": false,
+  "respH": 72,
+  "cadence": "monthly",
+  "issues": "bcf",
+  "cde": "owner",
+  "cdeName": "水道事業者のプロジェクト基盤。設計施工者は各マイルストーンで公開する（例）"
+ },
+ "practices": {
+  "least": true,
+  "rollback": true
+ },
+ "ms": {
+  "start": "2026-11-02",
+  "exist": "2027-02-26",
+  "concept": "2027-04-30",
+  "prelim50": "2027-06-18",
+  "prelim100": "2027-08-27",
+  "final50": "2027-11-05",
+  "final90": "2028-01-28",
+  "final100": "2028-03-10",
+  "award": "2028-05-12",
+  "cstart": "2028-06-26",
+  "subst": "2029-08-10",
+  "handover": "2029-08-24",
+  "ops12": "2030-08-30",
+  "freeze": "2027-05-14",
+  "ops60": "2027-12-10"
+ },
+ "award": "low",
+ "resp": {
+  "process": {
+   "des": "0",
+   "con": "0"
+  },
+  "arch": {
+   "des": "0",
+   "con": "0"
+  },
+  "str": {
+   "des": "1",
+   "con": "1"
+  },
+  "mech": {
+   "des": "2",
+   "con": "2"
+  },
+  "elec": {
+   "des": "2",
+   "con": "2"
+  },
+  "civil": {
+   "des": "1",
+   "con": "1"
+  }
+ },
+ "raci": {
+  "bep": "lead",
+  "fed": "lead",
+  "qc": "disc"
+ },
+ "info": {
+  "prec": "draw",
+  "crs": "utm",
+  "naming": "iso",
+  "split": "分野ごとに1つ。プロセスはプラント設計ツールで作成した専用のモデルとし、オープン形式でも引き渡す",
+  "bldgId": "WWTP-02",
+  "bldgReg": "水道事業者の施設台帳",
+  "siteId": "処理場の固定資産番号（例）",
+  "terIn": "処理場と周囲100 mの公開地形データ",
+  "terOut": "changed",
+  "terBy": "contractor",
+  "datum": "CGVD2013、NAD83(CSRS) UTM"
+ },
+ "locks": {
+  "coords": true,
+  "units": true,
+  "grids": true,
+  "split": true,
+  "naming": true,
+  "ifc": true,
+  "cdeL": true,
+  "lodL": true
+ },
+ "mea": {},
+ "abp": {
+  "arch": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "str": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "mech": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "plumb": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "fire": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  },
+  "elec": {
+   "scope": "all",
+   "meth": "markup",
+   "by": "contractor",
+   "chk": 10
+  }
+ },
+ "contract": {
+  "fund": "gov",
+  "fee": "incl",
+  "hold": 10,
+  "cont": 5,
+  "contBy": "owner",
+  "priceFmt": "both",
+  "coMk": 10,
+  "coLimit": 25000,
+  "coDays": 10,
+  "co": {
+   "coCause": true,
+   "coItem": true,
+   "coWritten": true
+  },
+  "coErr": "insurer",
+  "pay": {
+   "concept": 15,
+   "prelim100": 20,
+   "final100": 30,
+   "subst": 20,
+   "handover": 15
+  },
+  "lev": {
+   "bepPay": true,
+   "bepAcc": true
+  },
+  "pl": 2000000,
+  "plAgg": 4000000,
+  "insConfirm": true,
+  "insCert": true,
+  "ip": "licence",
+  "retain": 10,
+  "dl": {
+   "bim": 5,
+   "lead": 10,
+   "exec": 15,
+   "med": 30
+  },
+  "final": "arb",
+  "noStop": true,
+  "keepHist": true,
+  "annex": "narrow",
+  "bepSt": "binding",
+  "prec": "contract",
+  "form": "水道事業者の設計施工一括契約（CCDC 14と特記条件）。本計画のBIM条項を添付",
+  "flowDown": true,
+  "authUse": true,
+  "pubOnly": true,
+  "noWarr": true,
+  "titleWarr": true,
+  "moral": true,
+  "teamLic": true,
+  "ownerRead": true,
+  "exitHand": true,
+  "exitDays": 10,
+  "conf": true,
+  "secret": true,
+  "publicity": true,
+  "privacy": true,
+  "cureDays": 10,
+  "brNotice": true,
+  "brWithhold": true,
+  "brRecord": true,
+  "archOwner": true,
+  "destroy": true,
+  "noShift": true,
+  "consist": true,
+  "ownModel": true,
+  "scopeFixed": true
+ },
+ "lang": "ja",
+ "country": "ca",
+ "ud": {
+  "survey": {
+   "tool": "トータルステーション",
+   "chk": "adviser",
+   "fmts": {
+    "cad": true,
+    "pdf": true
+   },
+   "qa": "基準点で閉合トラバースまたはGNSSで確認。許容誤差を明記",
+   "cont": "欠けている基準点は、モデル作成で使う前に復元する",
+   "by": "surveyor",
+   "due": "exist"
+  },
+  "existinfo": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "exist": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "site": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "exist"
+  },
+  "program": {
+   "tool": "スプレッドシートの室データシート",
+   "chk": "adviser",
+   "fmts": {
+    "sheet": true
+   },
+   "qa": "モデルの室面積がプログラムの許容範囲内。各室データシートが完成していること",
+   "cont": "プログラムが遅れた場合は、決定記録に記載した前提条件に基づいて設計を進める",
+   "by": "lead",
+   "due": "exist",
+   "writer": "owner",
+   "pdue": "freeze",
+   "tol": 3
+  },
+  "authoring": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "doc2d": {
+   "tool": "",
+   "chk": "adviser",
+   "fmts": {
+    "native": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "review": {
+   "tool": "Revizto",
+   "chk": "adviser",
+   "fmts": {
+    "fed": true,
+    "bcf": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "vr": {
+   "tool": "Enscape",
+   "chk": "adviser",
+   "fmts": {
+    "img": true,
+    "mesh": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "viz": {
+   "tool": "Enscape",
+   "chk": "adviser",
+   "fmts": {
+    "img": true
+   },
+   "qa": "",
+   "cont": "",
+   "by": "lead",
+   "due": "prelim50"
+  },
+  "qto": {
+   "tool": "Navisworksによる数量算出",
+   "chk": "adviser",
+   "fmts": {
+    "sheet": true
+   },
+   "qa": "数量を概算と照合し、合意した割合の範囲内",
+   "cont": "",
+   "by": "cons",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "coord": {
+   "tool": "Navisworks",
+   "chk": "adviser",
+   "fmts": {
+    "fed": true,
+    "bcf": true,
+    "report": true
+   },
+   "qa": "マイルストーン時点で重大な干渉の未解決なし。干渉レポートはBIMコーディネーターが確認",
+   "cont": "ある分野がサイクルに間に合わない場合、その干渉は次のサイクルに持ち越し、発注者に報告する",
+   "by": "lead",
+   "due": "prelim50",
+   "freq": "ms"
+  },
+  "asbuilt": {
+   "tool": "共通データ環境上での施工者の朱書き",
+   "chk": "adviser",
+   "fmts": {
+    "native": true,
+    "pdf": true
+   },
+   "qa": "発注者が竣工図書と照らして抜き取り確認",
+   "cont": "",
+   "by": "contractor",
+   "due": "handover"
+  },
+  "handover": {
+   "tool": "発注者の資産テンプレート（スプレッドシート）",
+   "chk": "owner",
+   "fmts": {
+    "sheet": true,
+    "native": true
+   },
+   "qa": "受領前に資産情報要件に照らしてデータを確認",
+   "cont": "",
+   "by": "contractor",
+   "due": "handover"
+  },
+  "interfaces": {
+   "tool": "処理場の運用部門とのインターフェース台帳：バイパス、停止、接続はすべて運転員と計画し、モデル上で確認"
+  }
+ },
+ "msName": {
+  "subst": "コミッショニングと性能試験の合格"
+ }
+}
