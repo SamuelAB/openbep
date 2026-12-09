@@ -5,13 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenBEP</title>
 <meta name="description" content="Vague BIM is useless BIM. OpenBEP is a free, open toolkit that builds a BIM Execution Plan from the uses the owner actually needs.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="OpenBEP">
+<meta property="og:description" content="Vague BIM is useless BIM. OpenBEP is a free, open toolkit that builds a BIM Execution Plan from the uses the owner actually needs.">
+<meta property="og:url" content="https://openbep.com/">
+<meta property="og:image" content="https://openbep.com/assets/og/home-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://openbep.com/">
 <link rel="alternate" hreflang="fr" href="https://openbep.com/fr/">
 <link rel="alternate" hreflang="ja" href="https://openbep.com/ja/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="why/why.css">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="why/why.css?v=a6230e49">
+<link rel="stylesheet" href="home.css?v=fc3bd8b1">
+<link rel="stylesheet" href="assets/icons.css?v=a8208fb5">
 </head>
 <body class="home">
 <!-- English home page. The French home is fr/index.html (same layout, home.css shared). The drawings are inline SVG coloured from the theme, so they follow dark mode. -->
@@ -19,12 +30,13 @@
   <div class="wrap">
     <a class="brand" href="./">OpenBEP</a>
     <nav class="top-links" aria-label="OpenBEP pages">
-      <a href="app/bep-builder.html?lang=en"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4M9 17h7"/></svg>BEP Builder</a>
-      <a href="lod/?lang=en"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>LOD specification</a>
-      <a href="names/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="9" r="1.5"/></svg>Naming lists</a>
-      <a href="training/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="12" height="9" rx="1"/><circle cx="5.5" cy="9" r="2.5"/><path d="M2 21c0-5 1.5-8 3.5-8S9 16 9 21M7 13l5-3"/></svg>Owner training</a>
-      <a href="app/scorecard.html?lang=en"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8"/></svg>Project scorecard</a>
-      <a href="fr/" hreflang="fr" lang="fr"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3.5 3.5-3.5 14.5 0 18M12 3c3.5 3.5 3.5 14.5 0 18"/></svg>Français</a>
+      <a href="app/bep-builder.html?lang=en"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-plan"/></svg>BEP Builder</a>
+      <a href="examples/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-layers"/></svg>Examples</a>
+      <a href="lod/?lang=en"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-lod"/></svg>LOD specification</a>
+      <a href="names/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-label"/></svg>Naming lists</a>
+      <a href="training/"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-training"/></svg>Owner training</a>
+      <a href="app/scorecard.html?lang=en"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-dashboard"/></svg>Project scorecard</a>
+      <a href="fr/" hreflang="fr" lang="fr"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#i-globe"/></svg>Français</a>
       <a href="ja/" hreflang="ja" lang="ja">日本語</a>
     </nav>
   </div>
@@ -45,46 +57,52 @@
     <defs>
       <pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20" fill="none"/></pattern>
       <pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern>
+      <clipPath id="cw"><rect x="398" y="291" width="158" height="10"/><rect x="408" y="303" width="140" height="10"/></clipPath>
+      <clipPath id="ct"><rect x="377" y="236" width="195" height="22"/></clipPath>
     </defs>
     <rect width="640" height="340" fill="url(#gp)"/>
     <circle class="globe-fill" cx="485" cy="118" r="96"/>
-    <g class="globe"><circle cx="485" cy="118" r="96"/><ellipse cx="485" cy="118" rx="38" ry="96"/><ellipse cx="485" cy="118" rx="72" ry="96"/><line x1="485" y1="22" x2="485" y2="214"/><line x1="389" y1="118" x2="581" y2="118"/><line x1="402" y1="70" x2="568" y2="70"/><line x1="402" y1="166" x2="568" y2="166"/></g>
-    <g><line class="level" x1="16" y1="250" x2="58" y2="250"/><line class="level" x1="16" y1="210" x2="58" y2="210"/><line class="level" x1="16" y1="170" x2="58" y2="170"/>
-      <text class="lvtxt" x="16" y="286">1ST-FLR</text><text class="lvtxt" x="16" y="246">2ND-FLR</text><text class="lvtxt" x="16" y="206">3RD-FLR</text><text class="lvtxt" x="16" y="166">4-ROOF</text></g>
-    <rect class="solid" x="60" y="170" width="140" height="120"/>
-    <line class="thin" x1="60" y1="250" x2="200" y2="250"/><line class="thin" x1="60" y1="210" x2="200" y2="210"/>
-    <g class="glass"><rect x="72" y="178" width="16" height="22"/><rect x="98" y="178" width="16" height="22"/><rect x="124" y="178" width="16" height="22"/><rect x="150" y="178" width="16" height="22"/><rect x="176" y="178" width="16" height="22"/>
-      <rect x="72" y="218" width="16" height="22"/><rect x="98" y="218" width="16" height="22"/><rect x="124" y="218" width="16" height="22"/><rect x="150" y="218" width="16" height="22"/><rect x="176" y="218" width="16" height="22"/>
-      <rect x="72" y="258" width="16" height="20"/><rect x="98" y="258" width="16" height="20"/><rect x="122" y="261" width="20" height="29"/><rect x="150" y="258" width="16" height="20"/><rect x="176" y="258" width="16" height="20"/></g>
-    <circle class="tree" cx="210" cy="272" r="11"/><line class="ln" x1="210" y1="283" x2="210" y2="290"/>
-    <rect class="solid" x="224" y="238" width="94" height="52"/>
-    <polygon class="solid" points="216,240 271,204 326,240"/>
-    <g class="glass"><rect x="234" y="252" width="18" height="16"/><rect x="290" y="252" width="18" height="16"/><rect x="263" y="264" width="16" height="26"/></g>
-    <line class="ln" x1="355" y1="34" x2="355" y2="52"/>
-    <rect class="glass" x="334" y="52" width="42" height="238"/>
-    <g class="thin"><line x1="344.5" y1="52" x2="344.5" y2="290"/><line x1="355" y1="52" x2="355" y2="290"/><line x1="365.5" y1="52" x2="365.5" y2="290"/>
-      <line x1="334" y1="80" x2="376" y2="80"/><line x1="334" y1="108" x2="376" y2="108"/><line x1="334" y1="136" x2="376" y2="136"/><line x1="334" y1="164" x2="376" y2="164"/><line x1="334" y1="192" x2="376" y2="192"/><line x1="334" y1="220" x2="376" y2="220"/><line x1="334" y1="248" x2="376" y2="248"/></g>
-    <rect class="ln" x="334" y="52" width="42" height="238"/>
-    <rect x="384" y="262" width="14" height="28" fill="url(#hp)" class="thin"/><rect x="554" y="262" width="14" height="28" fill="url(#hp)" class="thin"/>
-    <path class="ln" d="M398 262 Q476 170 554 262"/>
-    <g class="thin"><line x1="420" y1="239.7" x2="420" y2="256"/><line x1="440" y1="225.8" x2="440" y2="256"/><line x1="460" y1="217.9" x2="460" y2="256"/><line x1="476" y1="216" x2="476" y2="256"/><line x1="492" y1="217.9" x2="492" y2="256"/><line x1="512" y1="225.8" x2="512" y2="256"/><line x1="532" y1="239.7" x2="532" y2="256"/></g>
-    <rect class="solid" x="380" y="256" width="192" height="6"/>
-    <rect class="solid" x="420" y="241" width="104" height="15" rx="6"/>
-    <g class="glass"><rect x="429" y="245" width="11" height="6"/><rect x="446" y="245" width="11" height="6"/><rect x="463" y="245" width="11" height="6"/><rect x="480" y="245" width="11" height="6"/><rect x="497" y="245" width="11" height="6"/></g>
-    <g class="ln"><line x1="589" y1="290" x2="597" y2="178"/><line x1="611" y1="290" x2="603" y2="178"/><line x1="582" y1="190" x2="618" y2="190"/><line x1="586" y1="208" x2="614" y2="208"/>
-      <path class="thin" d="M590 290 L609 260 L593 236 L607 214 L596 196 M610 290 L591 260 L607 236 L593 214 L604 196"/><path class="thin" d="M582 190 Q560 204 540 198 M618 190 Q630 198 640 196"/></g>
+    <g class="globe"><circle cx="485" cy="118" r="96"/><ellipse class="mer m1" cx="485" cy="118" rx="96" ry="96"/><ellipse class="mer m2" cx="485" cy="118" rx="96" ry="96"/><ellipse class="mer m3" cx="485" cy="118" rx="96" ry="96"/><ellipse class="mer m4" cx="485" cy="118" rx="96" ry="96"/><line x1="389" y1="118" x2="581" y2="118"/><line x1="402" y1="70" x2="568" y2="70"/><line x1="402" y1="166" x2="568" y2="166"/></g>
+    <g class="b lv1"><text class="lvtxt" x="16" y="286">1ST-FLR</text></g>
+    <g class="b lv2"><line class="level" x1="16" y1="250" x2="58" y2="250"/><text class="lvtxt" x="16" y="246">2ND-FLR</text></g>
+    <g class="b lv3"><line class="level" x1="16" y1="210" x2="58" y2="210"/><text class="lvtxt" x="16" y="206">3RD-FLR</text></g>
+    <g class="b lv4"><line class="level" x1="16" y1="170" x2="58" y2="170"/><text class="lvtxt" x="16" y="166">4-ROOF</text></g>
+    <g class="b drop f1"><rect class="fill" x="60" y="250" width="140" height="40"/><path class="ln" d="M60 290V250M200 290V250"/>
+      <g class="glass"><rect x="72" y="258" width="16" height="20"/><rect x="98" y="258" width="16" height="20"/><rect x="122" y="261" width="20" height="29"/><rect x="150" y="258" width="16" height="20"/><rect x="176" y="258" width="16" height="20"/></g></g>
+    <g class="b drop f2"><rect class="fill" x="60" y="210" width="140" height="40"/><path class="ln" d="M60 250V210M200 250V210"/><line class="thin" x1="60" y1="250" x2="200" y2="250"/>
+      <g class="glass"><rect x="72" y="218" width="16" height="22"/><rect x="98" y="218" width="16" height="22"/><rect x="124" y="218" width="16" height="22"/><rect x="150" y="218" width="16" height="22"/><rect x="176" y="218" width="16" height="22"/></g></g>
+    <g class="b drop f3"><rect class="fill" x="60" y="170" width="140" height="40"/><path class="ln" d="M60 210V170H200V210"/><line class="thin" x1="60" y1="210" x2="200" y2="210"/>
+      <g class="glass"><rect x="72" y="178" width="16" height="22"/><rect x="98" y="178" width="16" height="22"/><rect x="124" y="178" width="16" height="22"/><rect x="150" y="178" width="16" height="22"/><rect x="176" y="178" width="16" height="22"/></g></g>
+    <g class="b tree-g"><circle class="tree" cx="210" cy="272" r="11"/><line class="ln" x1="210" y1="283" x2="210" y2="290"/></g>
+    <g class="b drop sch"><rect class="solid" x="224" y="238" width="94" height="52"/>
+      <g class="glass"><rect x="234" y="252" width="18" height="16"/><rect x="290" y="252" width="18" height="16"/><rect x="263" y="264" width="16" height="26"/></g></g>
+    <polygon class="solid b drop roof" points="216,240 271,204 326,240"/>
+    <line class="ln b grow mast" x1="355" y1="34" x2="355" y2="52"/>
+    <g class="b grow twr"><rect class="glass" x="334" y="52" width="42" height="238"/>
+      <g class="thin"><line x1="344.5" y1="52" x2="344.5" y2="290"/><line x1="355" y1="52" x2="355" y2="290"/><line x1="365.5" y1="52" x2="365.5" y2="290"/></g>
+      <rect class="ln" x="334" y="52" width="42" height="238"/></g>
+    <g class="thin twf"><line class="b" x1="334" y1="248" x2="376" y2="248"/><line class="b" x1="334" y1="220" x2="376" y2="220"/><line class="b" x1="334" y1="192" x2="376" y2="192"/><line class="b" x1="334" y1="164" x2="376" y2="164"/><line class="b" x1="334" y1="136" x2="376" y2="136"/><line class="b" x1="334" y1="108" x2="376" y2="108"/><line class="b" x1="334" y1="80" x2="376" y2="80"/></g>
+    <g class="b grow piers"><rect x="384" y="262" width="14" height="28" fill="url(#hp)" class="thin"/><rect x="554" y="262" width="14" height="28" fill="url(#hp)" class="thin"/></g>
+    <path class="ln b draw arch" pathLength="1" d="M398 262 Q476 170 554 262"/>
+    <g class="thin b grow hang"><line x1="420" y1="239.7" x2="420" y2="256"/><line x1="440" y1="225.8" x2="440" y2="256"/><line x1="460" y1="217.9" x2="460" y2="256"/><line x1="476" y1="216" x2="476" y2="256"/><line x1="492" y1="217.9" x2="492" y2="256"/><line x1="512" y1="225.8" x2="512" y2="256"/><line x1="532" y1="239.7" x2="532" y2="256"/></g>
+    <rect class="solid b deck" x="380" y="256" width="192" height="6"/>
+    <g clip-path="url(#ct)"><g class="train"><rect class="solid" x="420" y="241" width="104" height="15" rx="6"/>
+      <g class="glass"><rect x="429" y="245" width="11" height="6"/><rect x="446" y="245" width="11" height="6"/><rect x="463" y="245" width="11" height="6"/><rect x="480" y="245" width="11" height="6"/><rect x="497" y="245" width="11" height="6"/></g></g></g>
+    <g class="ln b grow pyl"><line x1="589" y1="290" x2="597" y2="178"/><line x1="611" y1="290" x2="603" y2="178"/><line x1="582" y1="190" x2="618" y2="190"/><line x1="586" y1="208" x2="614" y2="208"/>
+      <path class="thin" d="M590 290 L609 260 L593 236 L607 214 L596 196 M610 290 L591 260 L607 236 L593 214 L604 196"/></g>
+    <path class="thin b draw wire w1" pathLength="1" d="M582 190 Q560 204 540 198"/><path class="thin b draw wire w2" pathLength="1" d="M618 190 Q630 198 640 196"/>
     <line class="ground" x1="0" y1="290" x2="398" y2="290"/><line class="ground" x1="554" y1="290" x2="640" y2="290"/>
     <rect x="0" y="291" width="398" height="9" fill="url(#hp)"/><rect x="554" y="291" width="86" height="9" fill="url(#hp)"/>
-    <path class="globe" style="opacity:.8" d="M398 298 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t18 0 M408 310 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
-    <g class="tag"><line x1="178" y1="190" x2="168" y2="146"/><circle cx="178" cy="190" r="3"/><rect x="120" y="128" width="96" height="19"/><text x="128" y="141">Wall · LOD 300</text></g>
-    <g class="tag"><line x1="476" y1="262" x2="476" y2="314"/><circle cx="476" cy="259" r="3"/><rect x="422" y="314" width="107" height="19"/><text x="430" y="327">Bridge · LOD 300</text></g>
-    <g class="tag"><line x1="600" y1="200" x2="600" y2="166"/><circle cx="600" cy="200" r="3"/><rect x="534" y="148" width="102" height="19"/><text x="542" y="161">Pylon · LOD 200</text></g>
+    <g clip-path="url(#cw)"><path class="globe water" style="opacity:.8" d="M358 298 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M368 310 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+    <g class="tag b t1"><line x1="178" y1="190" x2="168" y2="146"/><circle class="ping" cx="178" cy="190" r="3"/><circle cx="178" cy="190" r="3"/><rect x="120" y="128" width="96" height="19"/><text x="128" y="141">Wall · LOD 300</text></g>
+    <g class="tag b t2"><line x1="476" y1="262" x2="476" y2="314"/><circle class="ping" cx="476" cy="259" r="3"/><circle cx="476" cy="259" r="3"/><rect x="422" y="314" width="107" height="19"/><text x="430" y="327">Bridge · LOD 300</text></g>
+    <g class="tag b t3"><line x1="600" y1="200" x2="600" y2="166"/><circle class="ping" cx="600" cy="200" r="3"/><circle cx="600" cy="200" r="3"/><rect x="534" y="148" width="102" height="19"/><text x="542" y="161">Pylon · LOD 200</text></g>
   </svg>
 
   </section>
 
   <nav class="where" aria-label="Start a plan for a country">
-    <b><svg class="ico" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="19"/><path class="s" d="M5 24h38M24 5c-7 7-7 31 0 38M24 5c7 7 7 31 0 38"/></svg>Where is the project?</b>
+    <b><svg class="ico" width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-globe-duo"/></svg>Where is the project?</b>
     <a href="app/bep-builder.html?lang=en&amp;country=ca"><span class="cc">CA</span>Canada</a>
     <a href="app/bep-builder.html?lang=en&amp;country=ca&amp;juris=qc"><span class="cc">QC</span>Quebec</a>
     <a href="app/bep-builder.html?lang=en&amp;country=us"><span class="cc">US</span>United States</a>
@@ -106,10 +124,10 @@
   <h2>How a plan comes together</h2>
   <p class="sec-lede">Four steps, in this order. The owner stays in control of the first and the last.</p>
   <ol class="flow">
-    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="18"/><circle class="s" cx="24" cy="24" r="10"/><circle class="k" cx="24" cy="24" r="4"/><path class="s" d="M24 24l16-16M34 8h6v6"/></svg><b>The owner says what the BIM is for</b><span>Cost estimates, coordination, facility management: pick the uses. Nothing is modelled without one.</span><br><span class="who">Owner</span></li>
-    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="4" y="6" width="40" height="36" rx="3"/><path class="s" d="M4 16h40M4 26h40M17 6v36M30 6v36"/><rect class="k" x="19" y="18" width="9" height="6" rx="1"/><rect class="k" x="32" y="28" width="9" height="6" rx="1"/></svg><b>The team plans who models what</b><span>Each element type gets a level of development per stage, the firm that models it, and a date.</span><br><span class="who">Design and construction team</span></li>
-    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M8 4h22l10 10v30H8z"/><path class="s" d="M30 4v10h10M14 20h18M14 26h18M14 32h8"/><circle class="k" cx="33" cy="36" r="6"/></svg><b>The contract makes it binding</b><span>Deliverables, precedence, data rights, and the payment held back when a party does not deliver.</span><br><span class="who">Owner and firms</span></li>
-    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="4" y="8" width="40" height="30" rx="3"/><path class="s" d="M10 30l8-8 6 5 12-12M14 44h20"/><circle class="k" cx="36" cy="15" r="3"/></svg><b>Others check it, month by month</b><span>The plan exports a requirement file (IDS) that model-checking tools read, and the scorecard shows who keeps their word.</span><br><span class="who">Everyone</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-uses-duo"/></svg><b>The owner says what the BIM is for</b><span>Cost estimates, coordination, facility management: pick the uses. Nothing is modelled without one.</span><br><span class="who">Owner</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-matrix-duo"/></svg><b>The team plans who models what</b><span>Each element type gets a level of development per stage, the firm that models it, and a date.</span><br><span class="who">Design and construction team</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-contract-duo"/></svg><b>The contract makes it binding</b><span>Deliverables, precedence, data rights, and the payment held back when a party does not deliver.</span><br><span class="who">Owner and firms</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-dashboard-duo"/></svg><b>Others check it, month by month</b><span>The plan exports a requirement file (IDS) that model-checking tools read, and the scorecard shows who keeps their word.</span><br><span class="who">Everyone</span></li>
   </ol>
 
   <h2>What the owner gets to see</h2>
@@ -119,7 +137,7 @@
       <h3>Level of development, element by element</h3>
       <p class="note">Each cell gives the level and the firm that models it at that stage. The outlined cell is the handover.</p>
       <table class="mx">
-        <thead><tr><th scope="col">Element</th><th scope="col">Concept</th><th scope="col">Design</th><th scope="col">Construction</th><th scope="col">Handover</th></tr></thead>
+        <thead><tr><th scope="col">Element</th><th scope="col">Concept</th><th scope="col">Design</th><th scope="col">Construc&shy;tion</th><th scope="col">Handover</th></tr></thead>
         <tbody>
           <tr><td class="e">Walls</td><td class="a">100<small>ARCH</small></td><td class="a">200<small>ARCH</small></td><td class="a">300<small>ARCH</small></td><td class="c ho">300<small>CON</small></td></tr>
           <tr><td class="e">Doors</td><td class="a">100<small>ARCH</small></td><td class="a">200<small>ARCH</small></td><td class="a">300<small>ARCH</small></td><td class="c ho">400<small>CON</small></td></tr>
@@ -145,30 +163,32 @@
 
   <h2>Tools</h2>
   <div class="tools">
-    <a class="main" href="app/bep-builder.html?lang=en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect class="f" x="10" y="6" width="32" height="42" rx="4"/><path class="s" d="M17 17l3 3 5-6M17 28l3 3 5-6M17 39l3 3 5-6M29 18h7M29 29h7M29 40h7"/><path class="k" d="M41 30l9-9 4 4-9 9-5 1z"/></svg><b>BEP Builder</b><span>Write your BIM Execution Plan step by step, or look at a finished example first (a school or a light rail line).</span></a>
-    <a href="app/bep-builder.html?lang=en&amp;open=1"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path class="f" d="M6 16a4 4 0 0 1 4-4h11l5 5h20a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path class="s" d="M28 39V25M22 31l6-6 6 6"/></svg><b>Open a saved project file</b><span>Continue a plan you saved from the BEP Builder as a project file (.json).</span></a>
-    <a href="lod/?lang=en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path class="s" d="M4 40l7-4 7 4-7 4zM4 40v-8l7-4 7 4v8M11 36v-8"/><path class="f" d="M20 38l9-5 9 5-9 5zM20 38v-10l9-5 9 5v10l-9 5zM29 33v10"/><path class="s" d="M38 22l7-4 7 4M38 22v14l7 4 7-4V22l-7 4zM45 26v14M41 28l8 4M41 33l8 4"/><path class="k" d="M38 22l7-4 7 4-7 4z"/></svg><b>LOD specification</b><span>What each level of development means for each element type: the geometry and the parameters it must carry.</span></a>
-    <a href="names/"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path class="f" d="M8 10h22l18 18-20 20L8 30z"/><circle class="k" cx="17" cy="19" r="3"/><path class="s" d="M22 30h12M25 36h8"/></svg><b>Naming lists</b><span>Every OpenBEP name in one place: shared parameters, materials, line styles, text styles and families, in English and in French.</span></a>
-    <a href="training/"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect class="f" x="18" y="8" width="32" height="24" rx="3"/><path class="s" d="M23 16h14M23 22h20M34 32v8"/><circle class="k" cx="11" cy="22" r="5"/><path class="s" d="M3 48c0-9 4-14 8-14s8 5 8 14M15 34l9-6"/></svg><b>Owner training</b><span>For the owner's project manager and BIM representative: what to require, in 20 short sections, before the owner readiness test.</span></a>
-    <a href="app/scorecard.html?lang=en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path class="s" d="M6 48h44"/><rect class="g" x="10" y="26" width="7" height="18" rx="1.5"/><rect class="g" x="22" y="16" width="7" height="28" rx="1.5"/><rect class="b" x="34" y="32" width="7" height="12" rx="1.5"/><path class="s" d="M12 12l6 4 8-6 8 4 10-6"/></svg><b>Project scorecard</b><span>Track each party's commitments month by month, the owner's included, and see who is slipping.</span></a>
+    <a class="main" href="app/bep-builder.html?lang=en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-plan-duo"/></svg><b>BEP Builder</b><span>Write your BIM Execution Plan step by step, or look at a finished example first (a school or a light rail line).</span></a>
+    <a href="examples/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-matrix-duo"/></svg><b>Example plans</b><span>27 finished plans to open and edit: find a project like yours, see its timeline, its LOD matrix and the LOD pack each team receives.</span></a>
+    <a href="app/bep-builder.html?lang=en&amp;open=1"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-open-duo"/></svg><b>Open a saved project file</b><span>Continue a plan you saved from the BEP Builder as a project file (.json).</span></a>
+    <a href="lod/?lang=en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-lod-duo"/></svg><b>LOD specification</b><span>What each level of development means for each element type: the geometry and the parameters it must carry.</span></a>
+    <a href="names/"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-label-duo"/></svg><b>Naming lists</b><span>Every OpenBEP name in one place: shared parameters, materials, line styles, text styles and families, in English and in French.</span></a>
+    <a href="training/"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-training-duo"/></svg><b>Owner training</b><span>For the owner's project manager and BIM representative: what to require, in 20 short sections, before the owner readiness test.</span></a>
+    <a href="app/scorecard.html?lang=en"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><use href="/assets/icons.svg#i-scorecard-duo"/></svg><b>Project scorecard</b><span>Track each party's commitments month by month, the owner's included, and see who is slipping.</span></a>
   </div>
 
   <h2>Buildings, and everything between them</h2>
-  <p class="sec-lede">The same plan works for a school, a bridge or a substation. The element types and their parameters cover all of these.</p>
+  <p class="sec-lede">The same plan works for a school, a bridge or a substation. The element types and their parameters cover all of these. Pick one to see example plans of that kind.</p>
   <ul class="assets">
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><rect class="f" x="8" y="6" width="20" height="32"/><rect class="f" x="28" y="18" width="14" height="20"/><path class="s" d="M13 12h4M21 12h2M13 19h4M21 19h2M13 26h4M21 26h2M32 24h6M32 30h6M2 38h44"/></svg>Buildings</li>
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path class="f" d="M18 4h12l12 34H6z"/><path class="s" d="M24 8v5M24 18v6M24 29v7"/></svg>Roads and site works</li>
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path class="s" d="M2 24h44M6 24v12M42 24v12M6 34q18-26 36 0"/><path class="s" d="M14 24v-1M24 24v-9M34 24v-1"/><path class="f" d="M2 22h44v4H2z"/></svg>Bridges and tunnels</li>
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><rect class="f" x="8" y="6" width="32" height="24" rx="6"/><rect class="k" x="13" y="11" width="9" height="7" rx="1"/><rect class="k" x="26" y="11" width="9" height="7" rx="1"/><path class="s" d="M14 30l-6 8M34 30l6 8M10 35h28"/></svg>Rail lines and stations</li>
-    <li><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><path class="s" d="M18 38l5-34h2l5 34M12 10h24M15 18h18M19 38l10-14M29 38L19 24M2 12q10 6 10-2M36 10q6 8 10 2"/></svg>Power lines and substations</li>
+    <li><a href="examples/?asset=building"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-building-duo"/></svg>Buildings</a></li>
+    <li><a href="examples/?asset=road"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-road-duo"/></svg>Roads and site works</a></li>
+    <li><a href="examples/?asset=bridge"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-infra-duo"/></svg>Bridges and tunnels</a></li>
+    <li><a href="examples/?asset=rail"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-rail-duo"/></svg>Rail lines and stations</a></li>
+    <li><a href="examples/?asset=power"><svg class="ico" viewBox="0 0 48 40" aria-hidden="true"><use href="/assets/icons.svg#i-power-duo"/></svg>Power lines and substations</a></li>
   </ul>
 
   <h2>Also here</h2>
   <div class="also">
-    <a href="why/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M24 5a13 13 0 0 0-8 23v6h16v-6a13 13 0 0 0-8-23z"/><path class="s" d="M18 40h12M20 45h8M24 16v8M24 28v1"/></svg><b>Why OpenBEP</b><span>The evidence behind it, with every source linked.</span></a>
-    <a href="formats/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="6" y="12" width="22" height="28" rx="2"/><rect class="f" x="14" y="6" width="22" height="28" rx="2"/><path class="s" d="M19 14h12M19 20h12M19 26h7"/><circle class="b" cx="36" cy="36" r="8"/><path class="s" d="M33 33l6 6M39 33l-6 6" style="stroke:var(--bad)"/></svg><b>Why a file format won't fix it</b><span>What an exchange format can and cannot do for vague BIM.</span></a>
-    <a href="one-model/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle class="f" cx="24" cy="24" r="20"/><path class="s" d="M8 34h32M12 34V24h6v10M20 34V14h8v20M30 34v-8h6v8M23 18h2M23 23h2M23 28h2"/></svg><b>One shared model of the city</b><span>The long-term goal, reached one building at a time.</span></a>
-    <a href="https://github.com/SamuelAB/openbep"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect class="f" x="4" y="8" width="40" height="32" rx="4"/><path class="s" d="M17 18l-6 6 6 6M31 18l6 6-6 6M27 15l-6 18"/></svg><b>Source on GitHub</b><span>All the code and text, free to reuse and run yourself.</span></a>
+    <a href="why/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-bulb-duo"/></svg><b>Why OpenBEP</b><span>The evidence behind it, with every source linked.</span></a>
+    <a href="formats/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-formats-duo"/></svg><b>Why a file format won't fix it</b><span>What an exchange format can and cannot do for vague BIM.</span></a>
+    <a href="one-model/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-world-duo"/></svg><b>One shared model of the world</b><span>The long-term goal, reached one building at a time.</span></a>
+    <a href="model-ownership/"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-contract-duo"/></svg><b>Whoever pays gets the model</b><span>Why owners should receive the whole native model, and how firms stay protected.</span></a>
+    <a class="wide" href="https://github.com/SamuelAB/openbep"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="/assets/icons.svg#i-code-duo"/></svg><b>Source on GitHub</b><span>All the code and text, free to reuse and run yourself.</span></a>
   </div>
 </main>
 <footer>
@@ -177,5 +197,6 @@
     <p>OpenBEP is an independent open project. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under Apache 2.0.</p>
   </div>
 </footer>
+<script src="assets/langlinks.js" defer></script>
 </body>
 </html>

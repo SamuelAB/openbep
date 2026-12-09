@@ -1,5 +1,5 @@
 /* Extra styles for the Montréal case study pages, on top of ../why/why.css. */
-.wrap{max-width:52rem}
+.wrap{max-width:64rem}
 .draft{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r);padding:10px 14px;font-size:.95rem;margin:0 0 20px}
 table{border-collapse:collapse;width:100%;font-size:.93rem;margin:12px 0}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
@@ -15,3 +15,161 @@ code{font-size:.9em;background:var(--sunk);padding:1px 4px;border-radius:4px;ove
 .clause .why{color:var(--muted);font-size:.92rem;margin:6px 0 0}
 .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--sunk);color:var(--muted);margin-left:6px;vertical-align:middle}
 ol.steps li{margin:8px 0}
+
+/* ===== Animated illustration on the Montréal case study (EN and FR pages).
+   Everything is scoped under .mtl-ill. The base rules draw the final frame;
+   the keyframes hold the earlier ones, so prefers-reduced-motion (animation
+   off) shows the finished picture: requirements, one plan per project,
+   buildings delivered, monthly checks, records. ===== */
+.mtl-ill{margin:18px 0 22px;padding:0;max-width:46rem}
+.mtl-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.mtl-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.mtl-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.mtl-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.mtl-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+.mtl-ill .hd{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.mtl-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.mtl-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round}
+.mtl-ill .hill{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+.mtl-ill .ctx rect{fill:var(--surface);stroke:var(--muted);stroke-width:1;stroke-linejoin:round}
+.mtl-ill .ghost .g{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;stroke-linejoin:round}
+.mtl-ill .river path{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:26 14;opacity:.6}
+.mtl-ill .sm{fill:var(--ink);font:700 9.5px var(--f-display);letter-spacing:.03em}
+.mtl-ill .row rect{fill:var(--accent);stroke:var(--accent);stroke-width:1}
+.mtl-ill .row path{fill:none;stroke:var(--surface);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mtl-ill .row .tx{stroke:var(--ink);stroke-width:1.2;opacity:.7}
+.mtl-ill .rail path,.mtl-ill .up .shaft,.mtl-ill .up .head{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mtl-ill .rail path[pathLength],.mtl-ill .up .shaft{stroke-dasharray:1;stroke-dashoffset:0}
+.mtl-ill .up .halo{fill:none;stroke:var(--surface);stroke-width:7}
+.mtl-ill .mo circle{fill:var(--good)}
+.mtl-ill .mo .late{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.mtl-ill .ok circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+.mtl-ill .ok path{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mtl-ill .sh,.mtl-ill .bd,.mtl-ill .pop{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: no-preference){
+  .mtl-ill .mi-stage,.mtl-ill .mi-stage *{animation-duration:14s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .mtl-ill .river path{animation:mtl-river 8s linear infinite}
+  .mtl-ill .mi-stage{animation-name:mtl-stage}
+  .mtl-ill .r1{animation-name:mtl-r1}.mtl-ill .r2{animation-name:mtl-r2}.mtl-ill .r3{animation-name:mtl-r3}
+  .mtl-ill .ra{animation-name:mtl-ra}.mtl-ill .rb{animation-name:mtl-rb}.mtl-ill .rc{animation-name:mtl-rc}.mtl-ill .rd{animation-name:mtl-rd}.mtl-ill .rdh{animation-name:mtl-rdh}.mtl-ill .re{animation-name:mtl-re}
+  .mtl-ill .s1{animation-name:mtl-s1}.mtl-ill .s2{animation-name:mtl-s2}.mtl-ill .s3{animation-name:mtl-s3}
+  .mtl-ill .u1 .halo,.mtl-ill .u1 .head{animation-name:mtl-h1}.mtl-ill .u2 .halo,.mtl-ill .u2 .head{animation-name:mtl-h2}.mtl-ill .u3 .halo,.mtl-ill .u3 .head{animation-name:mtl-h3}
+  .mtl-ill .u1 .shaft{animation-name:mtl-u1}.mtl-ill .u2 .shaft{animation-name:mtl-u2}.mtl-ill .u3 .shaft{animation-name:mtl-u3}
+  .mtl-ill .b1{animation-name:mtl-b1}.mtl-ill .b2{animation-name:mtl-b2}.mtl-ill .b3{animation-name:mtl-b3}
+  .mtl-ill .m1{animation-name:mtl-m1}.mtl-ill .m2{animation-name:mtl-m2}.mtl-ill .m3{animation-name:mtl-m3}.mtl-ill .m4{animation-name:mtl-m4}
+  .mtl-ill .kb .pop{animation-name:mtl-kb}.mtl-ill .kd .pop{animation-name:mtl-kd}
+}
+@keyframes mtl-river{to{stroke-dashoffset:-40}}
+@keyframes mtl-stage{0%{opacity:0}4%,95%{opacity:1}100%{opacity:0}}
+@keyframes mtl-r1{0%,5%{opacity:0}12%,100%{opacity:1}}
+@keyframes mtl-r2{0%,8%{opacity:0}15%,100%{opacity:1}}
+@keyframes mtl-r3{0%,11%{opacity:0}18%,100%{opacity:1}}
+@keyframes mtl-ra{0%,16%{stroke-dashoffset:1}26%,100%{stroke-dashoffset:0}}
+@keyframes mtl-rb{0%,27%{stroke-dashoffset:1}33%,100%{stroke-dashoffset:0}}
+@keyframes mtl-rc{0%,35%{stroke-dashoffset:1}41%,100%{stroke-dashoffset:0}}
+@keyframes mtl-rd{0%,64%{stroke-dashoffset:1}71%,100%{stroke-dashoffset:0}}
+@keyframes mtl-re{0%,82%{stroke-dashoffset:1}88%,100%{stroke-dashoffset:0}}
+@keyframes mtl-rdh{0%,67%{opacity:0}73%,100%{opacity:1}}
+@keyframes mtl-s1{0%,22%{opacity:0;transform:translateY(5px)}29%,100%{opacity:1;transform:none}}
+@keyframes mtl-s2{0%,30%{opacity:0;transform:translateY(5px)}37%,100%{opacity:1;transform:none}}
+@keyframes mtl-s3{0%,38%{opacity:0;transform:translateY(5px)}45%,100%{opacity:1;transform:none}}
+@keyframes mtl-u1{0%,44%{stroke-dashoffset:1}52%,100%{stroke-dashoffset:0}}
+@keyframes mtl-h1{0%,48%{opacity:0}54%,100%{opacity:1}}
+@keyframes mtl-u2{0%,46%{stroke-dashoffset:1}54%,100%{stroke-dashoffset:0}}
+@keyframes mtl-h2{0%,50%{opacity:0}56%,100%{opacity:1}}
+@keyframes mtl-u3{0%,48%{stroke-dashoffset:1}56%,100%{stroke-dashoffset:0}}
+@keyframes mtl-h3{0%,52%{opacity:0}58%,100%{opacity:1}}
+@keyframes mtl-b1{0%,52%{opacity:0;transform:translateY(5px)}60%,100%{opacity:1;transform:none}}
+@keyframes mtl-b2{0%,55%{opacity:0;transform:translateY(5px)}63%,100%{opacity:1;transform:none}}
+@keyframes mtl-b3{0%,58%{opacity:0;transform:translateY(5px)}66%,100%{opacity:1;transform:none}}
+@keyframes mtl-m1{0%,70%{opacity:0}77%,100%{opacity:1}}
+@keyframes mtl-m2{0%,73%{opacity:0}80%,100%{opacity:1}}
+@keyframes mtl-m3{0%,76%{opacity:0}83%,100%{opacity:1}}
+@keyframes mtl-m4{0%,79%{opacity:0}86%,100%{opacity:1}}
+@keyframes mtl-kd{0%,84%{opacity:0;transform:scale(.7)}90%,100%{opacity:1;transform:none}}
+@keyframes mtl-kb{0%,86%{opacity:0;transform:scale(.7)}92%,100%{opacity:1;transform:none}}
+
+/* ===== Illustrations on the draft City requirements page (EN and FR).
+   Everything is scoped under .mtlr-ill. The base rules draw the final frame
+   (every gate passed, every edition shown); the keyframes hold the earlier
+   ones, so prefers-reduced-motion (animation off) shows the finished picture.
+   Labels are HTML in the figcaption, numbered like the badges in the drawing. ===== */
+.mtlr-ill{margin:18px 0 22px;padding:0;max-width:46rem}
+.mtlr-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.mtlr-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.mtlr-ill .ground{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.mtlr-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.mtlr-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75;stroke-linejoin:round}
+.mtlr-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.mtlr-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8;stroke-linejoin:round}
+.mtlr-ill .acc{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mtlr-ill .tagc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.mtlr-ill .gh{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-dasharray:3 3;stroke-linejoin:round}
+.mtlr-ill text{font-family:var(--f-display);font-weight:700;text-anchor:middle;fill:var(--ink)}
+.mtlr-ill .t{font-size:13px}
+.mtlr-ill .n{font-size:11px}
+.mtlr-ill .yr{font-size:14px;letter-spacing:.03em}
+.mtlr-ill .cn{font-size:11px;fill:var(--surface)}
+.mtlr-ill .bg{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.mtlr-ill .cp{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.mtlr-ill .rail{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.55}
+.mtlr-ill .conn{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;opacity:.7}
+.mtlr-ill .tick{fill:none;stroke:var(--ink);stroke-width:9;opacity:.6}
+.mtlr-ill .prog{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.mtlr-ill .pc{stroke-width:1.6}
+.mtlr-ill .ah{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mtlr-ill .mt{fill:var(--sunk);stroke:var(--muted);stroke-width:.8}
+.mtlr-ill .mf{fill:var(--accent)}
+.mtlr-ill .gt{fill:var(--surface);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.mtlr-ill .gk{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5;stroke-linejoin:round}
+.mtlr-ill .ck{fill:none;stroke:var(--good);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mtlr-ill .fl{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 5}
+.mtlr-ill .fh{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mtlr-ill .stair{fill:var(--sunk);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.mtlr-ill .climb{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.mtlr-ill .eq{fill:none;stroke:var(--good);stroke-width:2.4;stroke-linecap:round}
+.mtlr-ill .pod{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.mtlr-ill .views{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3}
+.mtlr-ill .ok,.mtlr-ill .e1,.mtlr-ill .e2,.mtlr-ill .e3,.mtlr-ill .e4{transform-box:fill-box;transform-origin:center}
+.mtlr-ill figcaption{margin-top:10px;font-size:.86rem;line-height:1.45;color:var(--muted)}
+.mtlr-ill figcaption p{margin:8px 0 0}
+.mtlr-ill figcaption b{color:var(--ink)}
+.mtlr-ill .mtlr-key,.mtlr-ill .mtlr-cols{list-style:none;margin:0;padding:0}
+.mtlr-ill .mtlr-key{counter-reset:mtlr;columns:2 17rem;column-gap:24px}
+.mtlr-ill .mtlr-key+.mtlr-key{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.mtlr-ill .mtlr-key li{counter-increment:mtlr;position:relative;margin:0;padding:3px 0 3px 1.9rem;break-inside:avoid}
+.mtlr-ill .mtlr-key li::before{content:counter(mtlr);position:absolute;left:0;top:3px;box-sizing:border-box;width:1.3rem;height:1.3rem;border-radius:50%;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);font:700 .72rem/1.12rem var(--f-display);text-align:center}
+.mtlr-ill .mtlr-abc li::before{content:counter(mtlr,upper-alpha);border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.mtlr-ill .mtlr-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px;padding:0 3.75%}
+.mtlr-ill .mtlr-cols li{margin:0}
+.mtlr-ill .mtlr-cols b{display:block;font-family:var(--f-display)}
+@media (max-width:560px){.mtlr-ill .mtlr-cols{grid-template-columns:repeat(2,1fr);padding:0}}
+@media (prefers-reduced-motion: no-preference){
+  .mtlr-ill .st,.mtlr-ill .st .prog,.mtlr-ill .st .ok{animation-duration:13s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .mtlr-ill .st{animation-name:mtlr-st}
+  .mtlr-ill .p1{animation-name:mtlr-p1}.mtlr-ill .pc{animation-name:mtlr-pc}.mtlr-ill .p2{animation-name:mtlr-p2}
+  .mtlr-ill .g1{animation-name:mtlr-g1}.mtlr-ill .g2{animation-name:mtlr-g2}.mtlr-ill .g3{animation-name:mtlr-g3}.mtlr-ill .g4{animation-name:mtlr-g4}.mtlr-ill .g5{animation-name:mtlr-g5}.mtlr-ill .g6{animation-name:mtlr-g6}.mtlr-ill .g7{animation-name:mtlr-g7}.mtlr-ill .g8{animation-name:mtlr-g8}.mtlr-ill .g9{animation-name:mtlr-g9}.mtlr-ill .g10{animation-name:mtlr-g10}
+  .mtlr-ill .fl{animation:mtlr-flow 2.4s linear infinite}
+  .mtlr-ill .climb,.mtlr-ill .e1,.mtlr-ill .e2,.mtlr-ill .e3,.mtlr-ill .e4{animation-duration:11s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .mtlr-ill .climb{animation-name:mtlr-climb}.mtlr-ill .e1{animation-name:mtlr-e1}.mtlr-ill .e2{animation-name:mtlr-e2}.mtlr-ill .e3{animation-name:mtlr-e3}.mtlr-ill .e4{animation-name:mtlr-e4}
+}
+@keyframes mtlr-st{0%{opacity:0}3%,95%{opacity:1}100%{opacity:0}}
+@keyframes mtlr-p1{0%,4%{stroke-dashoffset:1;animation-timing-function:linear}38%,100%{stroke-dashoffset:0}}
+@keyframes mtlr-pc{0%,38%{stroke-dashoffset:1;animation-timing-function:linear}46%,100%{stroke-dashoffset:0}}
+@keyframes mtlr-p2{0%,46%{stroke-dashoffset:1;animation-timing-function:linear}82%,100%{stroke-dashoffset:0}}
+@keyframes mtlr-g1{0%,19.1%{opacity:0;transform:scale(.6)}22.1%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g2{0%,24.8%{opacity:0;transform:scale(.6)}27.8%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g3{0%,30.6%{opacity:0;transform:scale(.6)}33.6%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g4{0%,36%{opacity:0;transform:scale(.6)}39%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g5{0%,55%{opacity:0;transform:scale(.6)}58%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g6{0%,60.1%{opacity:0;transform:scale(.6)}63.1%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g7{0%,65.2%{opacity:0;transform:scale(.6)}68.2%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g8{0%,69.9%{opacity:0;transform:scale(.6)}72.9%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g9{0%,76.5%{opacity:0;transform:scale(.6)}79.5%,100%{opacity:1;transform:none}}
+@keyframes mtlr-g10{0%,80%{opacity:0;transform:scale(.6)}83%,100%{opacity:1;transform:none}}
+@keyframes mtlr-flow{to{stroke-dashoffset:-10}}
+@keyframes mtlr-climb{0%,4%{stroke-dashoffset:1;opacity:1}60%,95%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes mtlr-e1{0%,5%{opacity:0;transform:translateY(5px)}13%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes mtlr-e2{0%,19%{opacity:0;transform:translateY(5px)}27%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes mtlr-e3{0%,33%{opacity:0;transform:translateY(5px)}41%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes mtlr-e4{0%,47%{opacity:0;transform:translateY(5px)}55%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}

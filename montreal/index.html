@@ -5,11 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Montréal: BIM requirements, contracts and a full OpenBEP simulation</title>
 <meta name="description" content="What the City of Montréal has and does not have for BIM, how it buys design and construction, and a full simulation of a City project run with OpenBEP, from the first model to handover.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="Montréal: BIM requirements, contracts and a full OpenBEP simulation">
+<meta property="og:description" content="What the City of Montréal has and does not have for BIM, how it buys design and construction, and a full simulation of a City project run with OpenBEP, from the first model to handover.">
+<meta property="og:url" content="https://openbep.com/montreal/">
+<meta property="og:image" content="https://openbep.com/assets/og/montreal-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../why/why.css">
-<link rel="stylesheet" href="montreal.css">
+<link rel="stylesheet" href="../why/why.css?v=a6230e49">
+<link rel="stylesheet" href="montreal.css?v=ac4f8862">
+<link rel="stylesheet" href="../assets/icons.css?v=a8208fb5">
 </head>
 <body>
 <header class="top">
@@ -30,6 +41,40 @@
   <h1>Montréal: BIM requirements, contracts and a full OpenBEP simulation</h1>
   <p class="lede">The City of Montréal has started BIM, but it has no published BIM standard and its construction contract says nothing about models. Here is what exists, how the City buys, what is missing, and what a City project would look like if it were run with OpenBEP from the first model to handover.</p>
 
+  <figure class="mtl-ill">
+    <svg viewBox="0 18 640 246" aria-hidden="true" focusable="false">
+      <defs><pattern id="mtl-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs>
+      <rect y="18" width="640" height="246" fill="url(#mtl-gp)"/>
+      <path class="hill" d="M388 150c22-30 46-58 78-68c20-6 34 2 46 10c10-12 30-16 46-6c24 14 40 40 58 64z"/>
+      <g class="ctx"><rect x="150" y="110" width="22" height="40"/><rect x="176" y="92" width="16" height="58"/><rect x="262" y="116" width="20" height="34"/><rect x="286" y="100" width="14" height="50"/><rect x="372" y="106" width="18" height="44"/><rect x="394" y="120" width="20" height="30"/><rect x="478" y="98" width="16" height="52"/><rect x="498" y="114" width="24" height="36"/><rect x="530" y="88" width="14" height="62"/><rect x="548" y="110" width="22" height="40"/><rect x="574" y="122" width="18" height="28"/><rect x="596" y="106" width="16" height="44"/></g>
+      <g class="ghost"><rect class="g" x="202" y="96" width="36" height="54"/><path class="g" d="M308 150v-30l44-12v42z"/><path class="g" d="M416 150v-24h8v-46h32v46h8v24z"/></g>
+      <line class="ground" x1="136" y1="150" x2="620" y2="150"/>
+      <g class="river"><path d="M136 161q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><path d="M146 169q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/></g>
+      <path class="solid" d="M30 40h60l16 16v96h-76z"/><path class="ln" d="M90 40v16h16"/>
+      <path class="hd" d="M42 58h30"/><path class="thin" d="M42 66h52"/>
+      <g class="card"><rect class="solid" x="504" y="190" width="72" height="60" rx="5"/><path class="hd" d="M513 200h22"/><path class="thin" d="M504 205.5h72"/></g>
+      <g class="db"><path class="solid" d="M592 208v30a14 5 0 0 0 28 0v-30"/><ellipse class="solid" cx="606" cy="208" rx="14" ry="5"/><path class="ln" d="M592 223a14 5 0 0 0 28 0"/></g>
+      <g class="mi-stage">
+        <g class="row r1"><rect x="42" y="76" width="12" height="12" rx="2"/><path d="M45 82l2.5 2.5l4-5"/><path class="tx" d="M62 79h32M62 86h22"/></g>
+        <g class="row r2"><rect x="42" y="98" width="12" height="12" rx="2"/><path d="M45 104l2.5 2.5l4-5"/><path class="tx" d="M62 101h32M62 108h28"/></g>
+        <g class="row r3"><rect x="42" y="120" width="12" height="12" rx="2"/><path d="M45 126l2.5 2.5l4-5"/><path class="tx" d="M62 123h32M62 130h16"/></g>
+        <g class="rail"><path class="ra" pathLength="1" d="M68 152v62q0 6 6 6h128"/><path class="rb" pathLength="1" d="M238 220h74"/><path class="rc" pathLength="1" d="M348 220h74"/><path class="rd" pathLength="1" d="M458 220h44"/><path class="rdh" d="M496 214.5l6 5.5l-6 5.5"/></g>
+        <g class="sh s1"><path class="solid" d="M202 196h27l9 9v39h-36z"/><path class="ln" d="M229 196v9h9"/><text class="sm" x="218" y="219" text-anchor="middle">BEP</text><path class="thin" d="M208 227h24M208 234h16"/></g>
+        <g class="sh s2"><path class="solid" d="M312 196h27l9 9v39h-36z"/><path class="ln" d="M339 196v9h9"/><text class="sm" x="328" y="219" text-anchor="middle">BEP</text><path class="thin" d="M318 227h24M318 234h16"/></g>
+        <g class="sh s3"><path class="solid" d="M422 196h27l9 9v39h-36z"/><path class="ln" d="M449 196v9h9"/><text class="sm" x="438" y="219" text-anchor="middle">BEP</text><path class="thin" d="M428 227h24M428 234h16"/></g>
+        <g class="up u1"><path class="halo" d="M220 194V155"/><path class="shaft" pathLength="1" d="M220 194V156"/><path class="head" d="M215 162l5-6l5 6"/></g>
+        <g class="up u2"><path class="halo" d="M330 194V155"/><path class="shaft" pathLength="1" d="M330 194V156"/><path class="head" d="M325 162l5-6l5 6"/></g>
+        <g class="up u3"><path class="halo" d="M440 194V155"/><path class="shaft" pathLength="1" d="M440 194V156"/><path class="head" d="M435 162l5-6l5 6"/></g>
+        <g class="bd b1"><rect class="solid" x="202" y="96" width="36" height="54"/><g class="glass"><rect x="208" y="103" width="9" height="11"/><rect x="223" y="103" width="9" height="11"/><rect x="208" y="120" width="9" height="11"/><rect x="223" y="120" width="9" height="11"/><rect x="215" y="137" width="10" height="13"/></g></g>
+        <g class="bd b2"><path class="solid" d="M308 150v-30l44-12v42z"/><path class="glass" d="M314 143v-17l32-8.7v25.7z"/><path class="thin" d="M324.7 143v-19.900M335.300 143v-22.800"/></g>
+        <g class="bd b3"><path class="solid" d="M416 150v-24h8v-46h32v46h8v24z"/><g class="glass"><rect x="430" y="87" width="20" height="7"/><rect x="430" y="99" width="20" height="7"/><rect x="430" y="111" width="20" height="7"/><rect x="422" y="132" width="36" height="9"/></g></g>
+        <g class="mo m1"><circle cx="519" cy="213" r="3.6"/><circle cx="519" cy="226" r="3.6"/><circle cx="519" cy="239" r="3.6"/></g><g class="mo m2"><circle cx="533" cy="213" r="3.6"/><circle class="late" cx="533" cy="226" r="3.6"/><circle cx="533" cy="239" r="3.6"/></g><g class="mo m3"><circle cx="547" cy="213" r="3.6"/><circle cx="547" cy="226" r="3.6"/><circle cx="547" cy="239" r="3.6"/></g><g class="mo m4"><circle cx="561" cy="213" r="3.6"/><circle cx="561" cy="226" r="3.6"/><circle cx="561" cy="239" r="3.6"/></g>
+        <g class="rail"><path class="re" pathLength="1" d="M576 220h14"/></g>
+        <g class="ok kb" transform="translate(238 96)"><g class="pop"><circle r="7.5"/><path d="M-3.6 .4l2.6 2.6l4.6-5.6"/></g></g><g class="ok kb" transform="translate(352 110)"><g class="pop"><circle r="7.5"/><path d="M-3.6 .4l2.6 2.6l4.6-5.6"/></g></g><g class="ok kb" transform="translate(456 80)"><g class="pop"><circle r="7.5"/><path d="M-3.6 .4l2.6 2.6l4.6-5.6"/></g></g><g class="ok kd" transform="translate(620 240)"><g class="pop"><circle r="7.5"/><path d="M-3.6 .4l2.6 2.6l4.6-5.6"/></g></g>
+      </g>
+    </svg>
+  </figure>
+
   <div class="links">
     <a class="card" href="requirements/"><b>Draft City BIM requirements</b><span>What we would publish if we were the City: methodology, deliverables and contract clauses tied to its own rules.</span></a>
     <a class="card" href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json"><b>The example plan in the Builder</b><span>A borough aquatic centre, design-bid-build, with the City as owner. Opens with no blocking issue.</span></a>
@@ -37,7 +82,7 @@
     <a class="card" href="../compliance/?data=/montreal/data/montreal-construction-series.json"><b>Dashboard: construction and handover</b><span>The contractor and two trades, an export before each monthly payment, to handover.</span></a>
   </div>
 
-  <h2>The short answer</h2>
+  <h2 class="hi hi-info">The short answer</h2>
   <ul>
     <li><b>No published City BIM standard.</b> We found no City BIM requirements document, BEP template or BIM contract clause on montreal.ca, on the City's public works tender site, or in the general administrative clauses for construction (CCAG, April 2026 edition with its September 2026 amendments). The words BIM, maquette, modélisation, Revit and IFC do not appear in the CCAG. As-built records are still red-marked PDF plans.<sup><a href="#s4">4</a></sup></li>
     <li><b>But the City is not at zero.</b> It is one of the public owners in the Quebec government BIM roadmap. By 31 March 2025 it reported 19 building projects under way with a BIM and integrated design approach, two pilot buildings over 5 M$ run with BIM requirements (a BIM execution plan, PGB in French) and dedicated support, four road, structure and civil projects, and a BIM business plan being finalised. Its target for 2026 is five building projects over 10 M$ started or carried out with the City's own BIM requirements.<sup><a href="#s1">1</a></sup></li>
@@ -48,7 +93,7 @@
   </ul>
   <p class="note">These are structural gaps, not anyone's fault. Much of what is above was published by the City itself, which is what makes it possible to help.</p>
 
-  <h2>What exists today</h2>
+  <h2 class="hi hi-building">What exists today</h2>
   <div class="tbl"><table>
     <thead><tr><th>Item</th><th>Status</th></tr></thead>
     <tbody>
@@ -62,7 +107,7 @@
     </tbody>
   </table></div>
 
-  <h2>How the City buys design and construction</h2>
+  <h2 class="hi hi-payment">How the City buys design and construction</h2>
   <h3>The law changed on 1 April 2026</h3>
   <ul>
     <li>The <span lang="fr">Loi sur les contrats des organismes municipaux</span> (LCOM, CQLR c. C-65.01) replaced the contract rules spread over the Cities and Towns Act and the Montréal charter. The City's CCAG now cites it.<sup><a href="#s6">6</a></sup><sup><a href="#s4">4</a></sup></li>
@@ -82,7 +127,7 @@
   </ul>
   <p>The good news: every lever a BIM framework needs already exists in the City's own rules. Payment can wait for a deliverable (5.1.5, 5.1.6). A small share of a payment can be held while a living document is out of date (5.1.14.1). Evaluation grids can carry project criteria. Notices are documented. The <a href="requirements/">draft requirements</a> hook into exactly these.</p>
 
-  <h2>Seven gaps to close</h2>
+  <h2 class="hi hi-issue">Seven gaps to close</h2>
   <ol>
     <li>No published requirement, so every firm models its own way. Two pilots cannot grow to five buildings a year without a standard package.</li>
     <li>The construction contract and the professional services agreements say nothing about models: no status, no precedence, no delivery date, no licence, no link to payment. So nothing stops a model from contradicting the signed sheets (no fire rating in the model, a 2-hour rating on the sheet), a firm from handing over CAD for another firm to model, or a firm from narrowing its modelling scope after award. The <a href="requirements/">draft</a> makes each of these a contract obligation (clauses B-12 to B-14) and tightens the requirements every year.</li>
@@ -93,7 +138,7 @@
     <li>Interfaces with networks owned by others (underground conduits, water, transit, the electricity utility) have no shared model process.</li>
   </ol>
 
-  <h2>If OpenBEP ran a City project</h2>
+  <h2 class="hi hi-plan">If OpenBEP ran a City project</h2>
   <p>We wrote the plan a City project manager would write in the <a href="../app/bep-builder.html?plan=/montreal/plan/montreal-aquatic-centre.openbep.json">BEP Builder</a>, for an invented borough aquatic centre: design-bid-build, City professional services agreements for the designers, the CCAG for the contractor with BIM special clauses. Four design firms, a construction economist, a commissioning agent and the City's own BIM, asset and security people. 21 BIM uses, 45 element types, 11 model rules, dates from January 2027 to handover in April 2030, Quebec construction holidays, the City's coordinate system and its future maintenance system. The plan opens with no blocking issue.</p>
   <p>Then we invented the Revit models and exported them the way a firm would with the OpenBepSync add-in: one file per firm per export, every element with the values the plan asks for. A script checks each export against the plan's own requirement file, element by element, and fills the existing compliance dashboards. Nothing is hand-written in the results; every percentage is counted from the invented values.</p>
 
@@ -119,7 +164,7 @@
     <a class="card" href="../compliance/model/?file=/montreal/data/montreal-construction-elements.json"><b>Handover, element by element</b><span>The 307 values still missing, and where.</span></a>
   </div>
 
-  <h2>From Revit to the dashboard</h2>
+  <h2 class="hi hi-dashboard">From Revit to the dashboard</h2>
   <ol class="steps">
     <li>The City writes the plan in the BEP Builder and exports its requirement file: which value each element type must carry at each milestone, and the model rules.</li>
     <li>Each firm exports its model with the OpenBepSync add-in, by hand, on save, on sync, or every Friday. The add-in writes one snapshot file per model: every element and the values the plan names. It decides nothing.</li>
@@ -127,14 +172,14 @@
   </ol>
   <p>The formats and the add-in work are written down so they can be built and tested: <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/SNAPSHOT.md">snapshot format and counting rules</a>, <a href="https://github.com/SamuelAB/openbep/blob/main/revit-addin/docs/continuous-check.md">add-in specification</a>, and the <a href="https://github.com/SamuelAB/openbep/tree/main/montreal/tools">simulation</a> that produced everything above.</p>
 
-  <h2>What this taught us about OpenBEP</h2>
+  <h2 class="hi hi-bulb">What this taught us about OpenBEP</h2>
   <ul>
     <li>The Builder's own model table check did not read columns named with the plan's own shared parameter names (OB_...) for 284 of 368 named requirements. Fixed with this case study.</li>
     <li>Several element types share a Revit category (pumps, boilers and fans are all Mechanical Equipment). The plan cannot tell them apart yet, so the simulation models only air handling units in that category, and civil pipes are checked as building pipes. The Builder already flags this; it needs a rule per element type.</li>
     <li>Payment-linked checkpoints during construction are not fields in the Builder yet. Here they come from a small header file next to the plan.</li>
   </ul>
 
-  <h2>Sources</h2>
+  <h2 class="hi hi-book">Sources</h2>
   <ol class="sources">
     <li id="s1">Gouvernement du Québec, <span lang="fr">Feuille de route gouvernementale pour la mise en œuvre de la modélisation des données du bâtiment, actualisée au 31 mars 2025</span>, section on the Ville de Montréal, p. 23. <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2025.pdf">sqi.gouv.qc.ca</a></li>
     <li id="s2">CDP Génie 2024, <span lang="fr">« Avancées BIM à la Ville de Montréal »</span>, 15 November 2024, recorded talk. <a href="https://www.youtube.com/watch?v=p-DBAypFqEs">youtube.com</a></li>
@@ -149,5 +194,6 @@
   </ol>
 </main>
 <footer><div class="wrap">OpenBEP. Text CC BY 4.0, code Apache-2.0. Simulated data: no real model, firm or City project was measured.</div></footer>
+<script src="../assets/langlinks.js" defer></script>
 </body>
 </html>

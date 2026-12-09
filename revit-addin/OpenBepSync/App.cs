@@ -3,7 +3,7 @@ using Autodesk.Revit.UI;
 
 namespace OpenBepSync
 {
-    /// <summary>Adds an OpenBEP tab with five buttons: Sync parameters, Build family library, Replace materials, Create views and Set up project.</summary>
+    /// <summary>Adds an OpenBEP tab with seven buttons: Sync parameters, Build family library, Clean up families, Replace materials, Create views, Set up project and Export snapshot.</summary>
     public class App : IExternalApplication
     {
         public Result OnStartup(UIControlledApplication app)
@@ -22,6 +22,10 @@ namespace OpenBepSync
                 ToolTip = "Build the OpenBEP families listed in library/families.csv from Revit's metric templates, with their types and OpenBEP shared parameters. Works with no project open.",
                 AvailabilityClassName = typeof(AlwaysAvailable).FullName
             });
+            lib.AddItem(new PushButtonData("OpenBepCleanup", "Clean up\nfamilies", Assembly.GetExecutingAssembly().Location, typeof(CleanupCommand).FullName)
+            {
+                ToolTip = "Keep in each family only the parameters the plan's approved BIM uses need, delete the types nobody placed and freeze sizes that no longer change. Shows every change first; saves each original family before changing it."
+            });
             var mats = app.CreateRibbonPanel(tab, "Materials");
             mats.AddItem(new PushButtonData("OpenBepMaterials", "Replace\nmaterials", Assembly.GetExecutingAssembly().Location, typeof(MaterialsCommand).FullName)
             {
@@ -36,6 +40,12 @@ namespace OpenBepSync
             {
                 ToolTip = "Check this model's names (levels, views, view templates, phase filters, materials) against the OpenBEP rules and get a plan of renames to review. Nothing changes until you run it; one Undo reverses the run."
             });
+            var check = app.CreateRibbonPanel(tab, "Check");
+            check.AddItem(new PushButtonData("OpenBepSnapshot", "Export\nsnapshot", Assembly.GetExecutingAssembly().Location, typeof(SnapshotCommand).FullName)
+            {
+                ToolTip = "Write what this model holds for each value the plan asks (a small JSON file) for the owner's compliance dashboard, by hand or after each save or sync. Reads the model only."
+            });
+            SnapshotAuto.Hook(app.ControlledApplication);
             AutoTest.Hook(app);   // developer test; does nothing unless %AppData%\OpenBEP\autotest.json exists
             return Result.Succeeded;
         }

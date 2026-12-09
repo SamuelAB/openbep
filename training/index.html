@@ -3,271 +3,450 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Owner training</title>
-<meta name="description" content="What an owner needs to know before writing BIM requirements: twenty short sections that prepare for the OpenBEP owner readiness test.">
+<title data-i18n>Owner training</title>
+<meta name="description" data-i18n-attr content="What an owner needs to know before writing BIM requirements: twenty short sections that prepare for the OpenBEP owner readiness test.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="Owner training">
+<meta property="og:description" data-i18n-attr content="What an owner needs to know before writing BIM requirements: twenty short sections that prepare for the OpenBEP owner readiness test.">
+<meta property="og:url" content="https://openbep.com/training/">
+<meta property="og:image" content="https://openbep.com/assets/og/training-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://openbep.com/training/">
+<link rel="alternate" hreflang="fr" href="https://openbep.com/training/fr/">
+<link rel="alternate" hreflang="ja" href="https://openbep.com/training/ja/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash)})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../why/why.css">
+<link rel="stylesheet" href="../why/why.css?v=a6230e49">
+<style id="trn-ill-css">
+/* Animated illustrations (owner training). Everything is scoped under .trn-ill. */
+.trn-ill{margin:20px 0 24px;padding:0;max-width:40rem;--trn-on:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .trn-ill{--trn-on:#0B1020}}
+:root[data-theme="dark"] .trn-ill{--trn-on:#0B1020}
+.trn-ill svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.trn-ill .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.trn-ill .hatch{stroke:var(--muted);stroke-width:.8;opacity:.55}
+.trn-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.trn-ill .thin{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.trn-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.trn-ill .big{fill:var(--ink);font:700 15px var(--f-display);letter-spacing:.02em}
+.trn-ill .wr{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:0;opacity:.8}
+.trn-ill .sep{stroke:var(--line);stroke-width:1}
+.trn-ill .bar{fill:var(--accent);transform-box:fill-box;transform-origin:center}
+.trn-ill .arr{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trn-ill .ta-shaft{stroke-dasharray:1 2;stroke-dashoffset:0}
+.trn-ill .ta-cover{opacity:0}
+.trn-ill .ta-cover .pane{fill:var(--surface)}
+.trn-ill .box{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.trn-ill .crit{stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;opacity:.7}
+.trn-ill .yes rect{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+.trn-ill .yes path{fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trn-ill .no rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.trn-ill .no path{fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round}
+.trn-ill .yes,.trn-ill .no,.trn-ill .ta-score,.trn-ill .tb-ok{transform-box:fill-box;transform-origin:center}
+.trn-ill .ta-score rect{fill:var(--accent)}
+.trn-ill .ta-score text{fill:var(--trn-on);font:600 11px var(--f-body);letter-spacing:.04em}
+.trn-ill .bub circle{fill:var(--surface);stroke:var(--muted);stroke-width:1.2}
+.trn-ill .gl{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.trn-ill .lit circle,.trn-ill .chip circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.trn-ill .lit .gl,.trn-ill .chip .gl{stroke:var(--accent);stroke-width:1.4}
+.trn-ill .slot{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:0}
+.trn-ill .tb-rest{opacity:.45}
+.trn-ill .tb-ok circle{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+.trn-ill .tb-ok path{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion: no-preference){
+  .trn-ill .ta-stage{animation:ta-stage 13s ease-in-out infinite}
+  .trn-ill .ta-w0{animation:ta-w0 13s ease-in-out infinite}
+  .trn-ill .ta-w1{animation:ta-w1 13s ease-in-out infinite}
+  .trn-ill .ta-w2{animation:ta-w2 13s ease-in-out infinite}
+  .trn-ill .ta-w3{animation:ta-w3 13s ease-in-out infinite}
+  .trn-ill .ta-mic{animation:ta-mic 13s ease-in-out infinite}
+  .trn-ill .ta-b0{animation:ta-b0 13s ease-in-out infinite}
+  .trn-ill .ta-b1{animation:ta-b1 13s ease-in-out infinite}
+  .trn-ill .ta-b2{animation:ta-b2 13s ease-in-out infinite}
+  .trn-ill .ta-b3{animation:ta-b3 13s ease-in-out infinite}
+  .trn-ill .ta-b4{animation:ta-b4 13s ease-in-out infinite}
+  .trn-ill .ta-b5{animation:ta-b5 13s ease-in-out infinite}
+  .trn-ill .ta-b6{animation:ta-b6 13s ease-in-out infinite}
+  .trn-ill .ta-b7{animation:ta-b7 13s ease-in-out infinite}
+  .trn-ill .ta-b8{animation:ta-b8 13s ease-in-out infinite}
+  .trn-ill .ta-shaft{animation:ta-shaft 13s ease-in-out infinite}
+  .trn-ill .ta-head{animation:ta-head 13s ease-in-out infinite}
+  .trn-ill .ta-cover{animation:ta-cover 13s ease-in-out infinite}
+  .trn-ill .ta-rows{animation:ta-rows 13s ease-in-out infinite}
+  .trn-ill .ta-k0{animation:ta-k0 13s ease-in-out infinite}
+  .trn-ill .ta-k1{animation:ta-k1 13s ease-in-out infinite}
+  .trn-ill .ta-k2{animation:ta-k2 13s ease-in-out infinite}
+  .trn-ill .ta-k3{animation:ta-k3 13s ease-in-out infinite}
+  .trn-ill .ta-score{animation:ta-score 13s ease-in-out infinite}
+  .trn-ill .tb-stage{animation:tb-stage 13s ease-in-out infinite}
+  .trn-ill .tb-l0{animation:tb-l0 13s ease-in-out infinite}
+  .trn-ill .tb-c0{animation:tb-c0 13s ease-in-out infinite}
+  .trn-ill .tb-s0{animation:tb-s0 13s ease-in-out infinite}
+  .trn-ill .tb-r0 .a{animation:tb-r0a 13s ease-in-out infinite}
+  .trn-ill .tb-r0 .b{animation:tb-r0b 13s ease-in-out infinite}
+  .trn-ill .tb-l1{animation:tb-l1 13s ease-in-out infinite}
+  .trn-ill .tb-c1{animation:tb-c1 13s ease-in-out infinite}
+  .trn-ill .tb-s1{animation:tb-s1 13s ease-in-out infinite}
+  .trn-ill .tb-r1 .a{animation:tb-r1a 13s ease-in-out infinite}
+  .trn-ill .tb-r1 .b{animation:tb-r1b 13s ease-in-out infinite}
+  .trn-ill .tb-l2{animation:tb-l2 13s ease-in-out infinite}
+  .trn-ill .tb-c2{animation:tb-c2 13s ease-in-out infinite}
+  .trn-ill .tb-s2{animation:tb-s2 13s ease-in-out infinite}
+  .trn-ill .tb-r2 .a{animation:tb-r2a 13s ease-in-out infinite}
+  .trn-ill .tb-r2 .b{animation:tb-r2b 13s ease-in-out infinite}
+  .trn-ill .tb-rest{animation:tb-rest 13s ease-in-out infinite}
+  .trn-ill .tb-ok{animation:tb-ok 13s ease-in-out infinite}
+  @keyframes ta-stage{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+  @keyframes ta-w0{0%,5%{stroke-dashoffset:1.03;opacity:0}5.5%{stroke-dashoffset:1.03;opacity:1}11%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-w1{0%,11%{stroke-dashoffset:1.03;opacity:0}11.5%{stroke-dashoffset:1.03;opacity:1}17%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-w2{0%,17%{stroke-dashoffset:1.03;opacity:0}17.5%{stroke-dashoffset:1.03;opacity:1}23%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-w3{0%,23%{stroke-dashoffset:1.03;opacity:0}23.5%{stroke-dashoffset:1.03;opacity:1}28%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-mic{0%,29%{opacity:0;}33%,100%{opacity:1;}}
+  @keyframes ta-b0{0%,31.0%{opacity:0;transform:scaleY(.15)}34.0%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b1{0%,32.2%{opacity:0;transform:scaleY(.15)}35.2%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b2{0%,33.4%{opacity:0;transform:scaleY(.15)}36.4%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b3{0%,34.6%{opacity:0;transform:scaleY(.15)}37.6%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b4{0%,35.8%{opacity:0;transform:scaleY(.15)}38.8%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b5{0%,37.0%{opacity:0;transform:scaleY(.15)}40.0%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b6{0%,38.2%{opacity:0;transform:scaleY(.15)}41.2%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b7{0%,39.4%{opacity:0;transform:scaleY(.15)}42.4%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-b8{0%,40.6%{opacity:0;transform:scaleY(.15)}43.6%,100%{opacity:1;transform:scaleY(1)}}
+  @keyframes ta-shaft{0%,46%{stroke-dashoffset:1.03;opacity:0}46.5%{stroke-dashoffset:1.03;opacity:1}53%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes ta-head{0%,51%{opacity:0;}54%,100%{opacity:1;}}
+  @keyframes ta-cover{0%,54%{opacity:1}61%,100%{opacity:0}}
+  @keyframes ta-rows{0%,55%{opacity:0;}62%,100%{opacity:1;}}
+  @keyframes ta-k0{0%,64%{opacity:0;transform:scale(.6)}68%,100%{opacity:1;transform:scale(1)}}
+  @keyframes ta-k1{0%,70%{opacity:0;transform:scale(.6)}74%,100%{opacity:1;transform:scale(1)}}
+  @keyframes ta-k2{0%,76%{opacity:0;transform:scale(.6)}80%,100%{opacity:1;transform:scale(1)}}
+  @keyframes ta-k3{0%,82%{opacity:0;transform:scale(.6)}86%,100%{opacity:1;transform:scale(1)}}
+  @keyframes ta-score{0%,86%{opacity:0;transform:scale(.8)}90%,100%{opacity:1;transform:scale(1)}}
+  @keyframes tb-stage{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+  @keyframes tb-l0{0%,7%{opacity:0;}12%,100%{opacity:1;}}
+  @keyframes tb-c0{0%,12%{opacity:0;transform:translate(-230px,-28px)}14%{opacity:1;transform:translate(-230px,-28px)}26%,100%{opacity:1;transform:translate(0,0)}}
+  @keyframes tb-s0{0%,24%{opacity:1}27%,100%{opacity:0}}
+  @keyframes tb-r0a{0%,25%{stroke-dashoffset:1.03;opacity:0}25.5%{stroke-dashoffset:1.03;opacity:1}29%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-r0b{0%,27%{stroke-dashoffset:1.03;opacity:0}27.5%{stroke-dashoffset:1.03;opacity:1}31%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-l1{0%,31%{opacity:0;}36%,100%{opacity:1;}}
+  @keyframes tb-c1{0%,36%{opacity:0;transform:translate(-146px,-18px)}38%{opacity:1;transform:translate(-146px,-18px)}50%,100%{opacity:1;transform:translate(0,0)}}
+  @keyframes tb-s1{0%,48%{opacity:1}51%,100%{opacity:0}}
+  @keyframes tb-r1a{0%,49%{stroke-dashoffset:1.03;opacity:0}49.5%{stroke-dashoffset:1.03;opacity:1}53%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-r1b{0%,51%{stroke-dashoffset:1.03;opacity:0}51.5%{stroke-dashoffset:1.03;opacity:1}55%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-l2{0%,55%{opacity:0;}60%,100%{opacity:1;}}
+  @keyframes tb-c2{0%,60%{opacity:0;transform:translate(-272px,-8px)}62%{opacity:1;transform:translate(-272px,-8px)}74%,100%{opacity:1;transform:translate(0,0)}}
+  @keyframes tb-s2{0%,72%{opacity:1}75%,100%{opacity:0}}
+  @keyframes tb-r2a{0%,73%{stroke-dashoffset:1.03;opacity:0}73.5%{stroke-dashoffset:1.03;opacity:1}77%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-r2b{0%,75%{stroke-dashoffset:1.03;opacity:0}75.5%{stroke-dashoffset:1.03;opacity:1}79%,100%{stroke-dashoffset:0;opacity:1}}
+  @keyframes tb-rest{0%,74%{opacity:1}82%,100%{opacity:.45}}
+  @keyframes tb-ok{0%,82%{opacity:0;transform:scale(.7)}87%,100%{opacity:1;transform:scale(1)}}
+}
+</style>
+<link rel="stylesheet" href="../assets/icons.css?v=a8208fb5">
 </head>
 <body>
-<!-- English only for now: translated after Sam's review. Generated once from the owner training notes; edit this file directly. -->
+<!-- English is the master. fr/ and ja/ are generated from the dictionary, translations/canbim_strings.csv,
+     by translations/build_pages.py: edit this file and the dictionary, never the generated pages. -->
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../">OpenBEP</a>
     <nav class="top-links" aria-label="OpenBEP pages">
-      <a href="../app/bep-builder.html?lang=en">BEP Builder</a>
-      <a href="../lod/">LOD specification</a>
-      <a href="../names/">Naming lists</a>
-      <a href="./" aria-current="page"><strong>Owner training</strong></a>
-      <a href="../app/scorecard.html">Project scorecard</a>
+      <a href="../app/bep-builder.html?lang=en" data-i18n>BEP Builder</a>
+      <a href="../lod/" data-i18n>LOD specification</a>
+      <a href="../names/" data-i18n>Naming lists</a>
+      <a href="./" aria-current="page" data-i18n><strong>Owner training</strong></a>
+      <a href="../maturity/" data-i18n>Owner BIM maturity</a>
+      <a href="../app/scorecard.html" data-i18n>Project scorecard</a>
+      <ul class="lang">
+        <li><a href="./" hreflang="en" lang="en">English</a></li>
+        <li><a href="./fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="./ja/" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
     </nav>
   </div>
 </header>
 <main class="wrap">
-  <h1>Owner training</h1>
-  <p>This page prepares the owner's project manager and the owner's BIM representative for the readiness test in the BEP Builder. Each section covers one topic: what it is, why it matters to an owner, what to require, and a common mistake. Each section lists the test questions it prepares for. The examples are Canadian and general; Quebec is used where language or local practice changes the answer.</p>
-<p>Questions marked <em>(BIM representative only)</em> are asked only of the BIM representative.</p>
-  <p>When you are ready, <a href="../app/bep-builder.html?lang=en#owner-readiness">take the owner readiness test</a> (BEP Builder, step 2 <em>Owner</em>, section <em>Owner readiness</em>). Answers are written in your own words. The answer key only shows after you commit your answers.</p>
+  <h1 data-i18n>Owner training</h1>
+  <p data-i18n>This page prepares the owner's project manager and the owner's BIM representative for the readiness test in the BEP Builder. Each section covers one topic: what it is, why it matters to an owner, what to require, and a common mistake. Each section lists the test questions it prepares for. The examples are Canadian and general; Quebec is used where language or local practice changes the answer.</p>
+<p data-i18n>Questions marked <em>(BIM representative only)</em> are asked only of the BIM representative.</p>
+  <p data-i18n>When you are ready, <a href="../app/bep-builder.html?lang=en#owner-readiness">take the owner readiness test</a> (BEP Builder, step 2 <em>Owner</em>, section <em>Owner readiness</em>). Answers are written in your own words. The answer key only shows after you commit your answers.</p>
+  <figure class="trn-ill">
+    <svg viewBox="0 0 500 210" aria-hidden="true" focusable="false">
+      <defs><pattern id="trn-ga" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern><pattern id="trn-ha" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern></defs><rect width="500" height="210" fill="url(#trn-ga)"/>
+      <g class="ta-stage">
+        <rect class="solid" x="36" y="30" width="162" height="150" rx="8"/>
+        <path class="wr ta-w0" pathLength="1" d="M54 62H180"/><path class="wr ta-w1" pathLength="1" d="M54 76H172"/><path class="wr ta-w2" pathLength="1" d="M54 90H180"/><path class="wr ta-w3" pathLength="1" d="M54 104H140"/>
+        <line class="sep" x1="48" y1="124" x2="186" y2="124"/>
+        <g class="ta-mic"><rect class="thin" x="60" y="140" width="10" height="17" rx="5"/><path class="thin" d="M55 150a10 10 0 0 0 20 0M65 160v6M60 166h10"/></g>
+        <rect class="bar ta-b0" x="92" y="149.0" width="4" height="6" rx="2"/><rect class="bar ta-b1" x="102" y="145.0" width="4" height="14" rx="2"/><rect class="bar ta-b2" x="112" y="141.0" width="4" height="22" rx="2"/><rect class="bar ta-b3" x="122" y="146.0" width="4" height="12" rx="2"/><rect class="bar ta-b4" x="132" y="139.0" width="4" height="26" rx="2"/><rect class="bar ta-b5" x="142" y="144.0" width="4" height="16" rx="2"/><rect class="bar ta-b6" x="152" y="140.0" width="4" height="24" rx="2"/><rect class="bar ta-b7" x="162" y="147.0" width="4" height="10" rx="2"/><rect class="bar ta-b8" x="172" y="149.0" width="4" height="6" rx="2"/>
+        <path class="arr ta-shaft" pathLength="1" d="M208 105H258"/><path class="arr ta-head" d="M251 99l8 6l-8 6"/>
+        <rect class="solid" x="272" y="30" width="192" height="150" rx="8"/>
+        <g class="ta-rows"><rect class="box" x="296" y="59" width="14" height="14" rx="3"/><line class="crit" x1="322" y1="63" x2="440" y2="63"/><line class="crit" x1="322" y1="70" x2="404" y2="70"/><rect class="box" x="296" y="87" width="14" height="14" rx="3"/><line class="crit" x1="322" y1="91" x2="432" y2="91"/><line class="crit" x1="322" y1="98" x2="416" y2="98"/><rect class="box" x="296" y="115" width="14" height="14" rx="3"/><line class="crit" x1="322" y1="119" x2="440" y2="119"/><line class="crit" x1="322" y1="126" x2="392" y2="126"/><rect class="box" x="296" y="143" width="14" height="14" rx="3"/><line class="crit" x1="322" y1="147" x2="428" y2="147"/><line class="crit" x1="322" y1="154" x2="410" y2="154"/></g>
+        <g class="yes ta-k0"><rect x="296" y="59" width="14" height="14" rx="3"/><path d="M299.5 66.3l2.6 2.8l4.6-5.8"/></g><g class="yes ta-k1"><rect x="296" y="87" width="14" height="14" rx="3"/><path d="M299.5 94.3l2.6 2.8l4.6-5.8"/></g><g class="no ta-k2"><rect x="296" y="115" width="14" height="14" rx="3"/><path d="M300 122h6"/></g><g class="yes ta-k3"><rect x="296" y="143" width="14" height="14" rx="3"/><path d="M299.5 150.3l2.6 2.8l4.6-5.8"/></g>
+        <g class="ta-cover"><rect class="pane" x="280" y="38" width="176" height="134" rx="4"/><rect x="280" y="38" width="176" height="134" rx="4" fill="url(#trn-ha)"/>
+          <rect class="solid" x="353" y="100" width="30" height="24" rx="4"/><path class="ln" d="M359 100v-7a9 9 0 0 1 18 0v7M368 109v6"/></g>
+        <g class="ta-score"><rect x="418" y="20" width="56" height="21" rx="10.5"/><text x="446" y="34.5" text-anchor="middle">3 / 4</text></g>
+      </g>
+    </svg>
+  </figure>
   <div class="box key">
-    <h2>Contents</h2>
-    <ol><li><a href="#t1">The purpose of BIM and BIM uses</a></li><li><a href="#t2">EIR and BEP</a></li><li><a href="#t3">Levels of development and information</a></li><li><a href="#t4">Deliverables per milestone</a></li><li><a href="#t5">Accepting and checking models</a></li><li><a href="#t6">File formats: native, IFC, COBie, IDS, BCF</a></li><li><a href="#t7">Common data environment and approvals</a></li><li><a href="#t8">Roles: BIM manager and coordinator</a></li><li><a href="#t9">Team capacity and key people</a></li><li><a href="#t10">Existing conditions</a></li><li><a href="#t11">As-built and handover data</a></li><li><a href="#t12">Contract order of precedence</a></li><li><a href="#t13">Payment tied to accepted milestones</a></li><li><a href="#t14">Change orders</a></li><li><a href="#t15">Procurement and abnormally low bids</a></li><li><a href="#t16">Ownership and intellectual property</a></li><li><a href="#t17">AI and security</a></li><li><a href="#t18">Owner time and capacity</a></li><li><a href="#t19">Small projects</a></li><li><a href="#t20">Language</a></li></ol>
+    <h2 class="hi hi-book" data-i18n>Contents</h2>
+    <ol><li data-i18n><a href="#t1">The purpose of BIM and BIM uses</a></li><li data-i18n><a href="#t2">EIR and BEP</a></li><li data-i18n><a href="#t3">Levels of development and information</a></li><li data-i18n><a href="#t4">Deliverables per milestone</a></li><li data-i18n><a href="#t5">Accepting and checking models</a></li><li data-i18n><a href="#t6">File formats: native, IFC, COBie, IDS, BCF</a></li><li data-i18n><a href="#t7">Common data environment and approvals</a></li><li data-i18n><a href="#t8">Roles: BIM manager and coordinator</a></li><li data-i18n><a href="#t9">Team capacity and key people</a></li><li data-i18n><a href="#t10">Existing conditions</a></li><li data-i18n><a href="#t11">As-built and handover data</a></li><li data-i18n><a href="#t12">Contract order of precedence</a></li><li data-i18n><a href="#t13">Payment tied to accepted milestones</a></li><li data-i18n><a href="#t14">Change orders</a></li><li data-i18n><a href="#t15">Procurement and abnormally low bids</a></li><li data-i18n><a href="#t16">Ownership and intellectual property</a></li><li data-i18n><a href="#t17">AI and security</a></li><li data-i18n><a href="#t18">Owner time and capacity</a></li><li data-i18n><a href="#t19">Small projects</a></li><li data-i18n><a href="#t20">Language</a></li></ol>
   </div>
-  <h2 id="t1">1. The purpose of BIM and BIM uses</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A designer proposes 15 BIM uses on a $12 million school. How should the owner decide which to require?</li><li>The owner wants quantity take-offs from the model for cost estimates at the end of schematic design. What must the requirements state for this use to work? <em>(BIM representative only)</em></li></ul></details>
-<p><strong>What it is.</strong> A BIM use is a specific job the model does for the project, such as coordinating trades before construction, producing quantities for an estimate, or giving the maintenance team asset data. The purpose of BIM on a project is the list of results the owner wants from those uses.</p>
-<p><strong>Why it matters to an owner.</strong> Every use costs modelling time, data entry and checking time. A use nobody acts on is paid for and wasted. A use with no stated data requirements gives a model that cannot do the job.</p>
-<p><strong>What to require.</strong></p>
+  <h2 class="hi hi-uses" id="t1" data-i18n>1. The purpose of BIM and BIM uses</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A designer proposes 15 BIM uses on a $12 million school. How should the owner decide which to require?</li><li data-i18n>The owner wants quantity take-offs from the model for cost estimates at the end of schematic design. What must the requirements state for this use to work? <em>(BIM representative only)</em></li></ul></details>
+<p data-i18n><strong>What it is.</strong> A BIM use is a specific job the model does for the project, such as coordinating trades before construction, producing quantities for an estimate, or giving the maintenance team asset data. The purpose of BIM on a project is the list of results the owner wants from those uses.</p>
+  <figure class="trn-ill">
+    <svg viewBox="0 0 500 216" aria-hidden="true" focusable="false">
+      <defs><pattern id="trn-gb" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs><rect width="500" height="216" fill="url(#trn-gb)"/>
+      <g class="tb-stage">
+        <g class="tb-rest"><g class="bub" transform="translate(50 60)"><circle r="15"/><path class="gl" d="M0-7l6 3.5v7l-6 3.5l-6-3.5v-7zM-6-3.5l6 3.5l6-3.5M0 0v7"/></g><g class="bub" transform="translate(134 60)"><circle r="15"/><path class="gl" d="M-5-4.5h10M-5 0h10M-5 4.5h6"/></g><g class="bub" transform="translate(176 60)"><circle r="15"/><path class="gl" d="M-7 3h14v-6h-14zM-4-3v3M0-3v4M4-3v3"/></g><g class="bub" transform="translate(50 108)"><circle r="15"/><path class="gl" d="M6 0a6 6 0 1 1-12 0a6 6 0 1 1 12 0M0-3.5v3.5l2.5 1.5"/></g><g class="bub" transform="translate(92 108)"><circle r="15"/><path class="gl" d="M-6.5 6h13M-4 6v-5M0 6v-11M4 6v-7"/></g><g class="bub" transform="translate(134 108)"><circle r="15"/><path class="gl" d="M-6.5-6h6.5l6.5 6.5l-5.5 5.5l-7.5-7.5zM-3.4-3.1v.2"/></g><g class="bub" transform="translate(92 156)"><circle r="15"/><path class="gl" d="M0 7c-4-4.5-5-7-5-9a5 5 0 0 1 10 0c0 2-1 4.5-5 9zM0-3.4v.2"/></g><g class="bub" transform="translate(134 156)"><circle r="15"/><path class="gl" d="M-7 0q7-7.5 14 0q-7 7.5-14 0zM2 0a2 2 0 1 1-4 0a2 2 0 1 1 4 0"/></g><g class="bub" transform="translate(176 156)"><circle r="15"/><path class="gl" d="M-6-6h5v5h-5zM1-6h5v5h-5zM-6 1h5v5h-5zM1 1h5v5h-5z"/></g></g>
+        <g class="bub" transform="translate(92 60)"><circle r="15"/><path class="gl" d="M-7-2.5h14v5h-14zM-2.5-7h5v14h-5z"/></g><g class="lit tb-l0" transform="translate(92 60)"><circle r="15"/><path class="gl" d="M-7-2.5h14v5h-14zM-2.5-7h5v14h-5z"/></g><g class="bub" transform="translate(176 108)"><circle r="15"/><path class="gl" d="M3 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0M0-7v2M0 5v2M-7 0h2M5 0h2M-5-5l1.4 1.4M3.6 3.6l1.4 1.4M5-5l-1.4 1.4M-3.6 3.6l-1.4 1.4"/></g><g class="lit tb-l1" transform="translate(176 108)"><circle r="15"/><path class="gl" d="M3 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0M0-7v2M0 5v2M-7 0h2M5 0h2M-5-5l1.4 1.4M3.6 3.6l1.4 1.4M5-5l-1.4 1.4M-3.6 3.6l-1.4 1.4"/></g><g class="bub" transform="translate(50 156)"><circle r="15"/><path class="gl" d="M0-6l7 3l-7 3l-7-3zM-7 1.5l7 3l7-3"/></g><g class="lit tb-l2" transform="translate(50 156)"><circle r="15"/><path class="gl" d="M0-6l7 3l-7 3l-7-3zM-7 1.5l7 3l7-3"/></g>
+        <path class="solid" d="M290 22h144l18 18v156h-162z"/><path class="ln" d="M434 22v18h18"/>
+        <text class="big" x="306" y="50" data-i18n>BEP</text><line class="thin" x1="306" y1="60" x2="436" y2="60"/>
+        <circle class="slot tb-s0" cx="322" cy="88" r="13"/><circle class="slot tb-s1" cx="322" cy="126" r="13"/><circle class="slot tb-s2" cx="322" cy="164" r="13"/><g class="tb-r0"><path class="wr a" pathLength="1" d="M346 84H430"/><path class="wr b" pathLength="1" d="M346 92H402"/></g><g class="tb-r1"><path class="wr a" pathLength="1" d="M346 122H424"/><path class="wr b" pathLength="1" d="M346 130H412"/></g><g class="tb-r2"><path class="wr a" pathLength="1" d="M346 160H430"/><path class="wr b" pathLength="1" d="M346 168H394"/></g>
+        <g class="chip tb-c0"><g transform="translate(322 88) scale(.867)"><circle r="15"/><path class="gl" d="M-7-2.5h14v5h-14zM-2.5-7h5v14h-5z"/></g></g><g class="chip tb-c1"><g transform="translate(322 126) scale(.867)"><circle r="15"/><path class="gl" d="M3 0a3 3 0 1 1-6 0a3 3 0 1 1 6 0M0-7v2M0 5v2M-7 0h2M5 0h2M-5-5l1.4 1.4M3.6 3.6l1.4 1.4M5-5l-1.4 1.4M-3.6 3.6l-1.4 1.4"/></g></g><g class="chip tb-c2"><g transform="translate(322 164) scale(.867)"><circle r="15"/><path class="gl" d="M0-6l7 3l-7 3l-7-3zM-7 1.5l7 3l7-3"/></g></g>
+        <g class="tb-ok"><circle cx="452" cy="196" r="12"/><path d="M446.5 196.5l4 4l7-8.5"/></g>
+      </g>
+    </svg>
+  </figure>
+<p data-i18n><strong>Why it matters to an owner.</strong> Every use costs modelling time, data entry and checking time. A use nobody acts on is paid for and wasted. A use with no stated data requirements gives a model that cannot do the job.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>A short statement of the owner's goals: cost certainty, fewer site conflicts, usable handover data, or others.</li>
-<li>Only the uses that serve those goals, each with an owner, a milestone and a deliverable.</li>
-<li>For each use, the elements and parameters it needs. Quantity take-off at the end of schematic design, for example, needs the elements to be measured, the unit for each, the parameters the estimator uses, and the level of development at that milestone.</li>
+<li data-i18n>A short statement of the owner's goals: cost certainty, fewer site conflicts, usable handover data, or others.</li>
+<li data-i18n>Only the uses that serve those goals, each with an owner, a milestone and a deliverable.</li>
+<li data-i18n>For each use, the elements and parameters it needs. Quantity take-off at the end of schematic design, for example, needs the elements to be measured, the unit for each, the parameters the estimator uses, and the level of development at that milestone.</li>
 </ul>
-<p><strong>Common mistake.</strong> Accepting the designer's long list of uses because it looks thorough. Fifteen uses on a $12 million school means fifteen sets of requirements to write and check.</p>
-<h2 id="t2">2. EIR and BEP</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A design firm sends you its BIM execution plan (BEP) two weeks after award. What do you do with it before modelling starts, and why?</li><li>What is the EIR (exchange information requirements), who writes it, and how is it different from the BEP?</li><li>You are issuing a tender for a design team. List what the BIM part of the tender documents must contain so bidders can price the work.</li></ul></details>
-<p><strong>What it is.</strong> The EIR (exchange information requirements) is the owner's statement of what information it needs, when, and in what form. The BEP (BIM execution plan) is written by the firm or team and says how they will deliver it.</p>
-<p><strong>Why it matters to an owner.</strong> The owner sets the rules and the firm answers them. If the owner does not write requirements, the firm's plan becomes the only rulebook, and it will describe what the firm already does.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Accepting the designer's long list of uses because it looks thorough. Fifteen uses on a $12 million school means fifteen sets of requirements to write and check.</p>
+<h2 class="hi hi-plan" id="t2" data-i18n>2. EIR and BEP</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A design firm sends you its BIM execution plan (BEP) two weeks after award. What do you do with it before modelling starts, and why?</li><li data-i18n>What is the EIR (exchange information requirements), who writes it, and how is it different from the BEP?</li><li data-i18n>You are issuing a tender for a design team. List what the BIM part of the tender documents must contain so bidders can price the work.</li></ul></details>
+<p data-i18n><strong>What it is.</strong> The EIR (exchange information requirements) is the owner's statement of what information it needs, when, and in what form. The BEP (BIM execution plan) is written by the firm or team and says how they will deliver it.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> The owner sets the rules and the firm answers them. If the owner does not write requirements, the firm's plan becomes the only rulebook, and it will describe what the firm already does.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>An EIR issued with the tender, containing: the purpose and uses, deliverables per milestone with file formats, the checking and acceptance method, the roles and minimum team, and the owner's own response times.</li>
-<li>A pre-appointment BEP or BIM proposal from each bidder, scored with the bid.</li>
-<li>A post-award BEP checked by the owner against the EIR and accepted or returned in writing before modelling relies on it.</li>
-<li>Updates of the BEP at each stage and when the team or scope changes.</li>
+<li data-i18n>An EIR issued with the tender, containing: the purpose and uses, deliverables per milestone with file formats, the checking and acceptance method, the roles and minimum team, and the owner's own response times.</li>
+<li data-i18n>A pre-appointment BEP or BIM proposal from each bidder, scored with the bid.</li>
+<li data-i18n>A post-award BEP checked by the owner against the EIR and accepted or returned in writing before modelling relies on it.</li>
+<li data-i18n>Updates of the BEP at each stage and when the team or scope changes.</li>
 </ul>
-<p><strong>Common mistake.</strong> Treating the plan as a firm's document that the owner just files. A plan nobody checked is a promise nobody holds.</p>
-<h2 id="t3">3. Levels of development and information</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>Your requirements say only "LOD 300" for the whole model. Name what is missing. <em>(BIM representative only)</em></li><li>Explain what LOD 500 is, and what an owner must settle before asking for it. <em>(BIM representative only)</em></li><li>A milestone model has detailed 3D ductwork but no equipment tags or capacities. Which requirement was missing, and how do LOD and LOI differ? <em>(BIM representative only)</em></li><li>The owner wants to receive door data that the facility team will use for hardware and fire inspections. How do you specify it, element by element? <em>(BIM representative only)</em></li></ul></details>
-<p><strong>What it is.</strong> LOD describes how developed an element is in the model, in geometry and reliability. LOI is the information the element carries: parameters such as fire rating or manufacturer. They are separate. A detailed 3D duct with no tag and no capacity has good geometry and no information.</p>
-<p><strong>Why it matters to an owner.</strong> "LOD 300" alone is not a requirement. It leaves open which elements, which data, by which milestone and who models them. The result is a dispute at acceptance.</p>
-<p><strong>What to require.</strong> For each element or element type that matters:</p>
+<p data-i18n><strong>Common mistake.</strong> Treating the plan as a firm's document that the owner just files. A plan nobody checked is a promise nobody holds.</p>
+<h2 class="hi hi-lod" id="t3" data-i18n>3. Levels of development and information</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>Your requirements say only "LOD 300" for the whole model. Name what is missing. <em>(BIM representative only)</em></li><li data-i18n>Explain what LOD 500 is, and what an owner must settle before asking for it. <em>(BIM representative only)</em></li><li data-i18n>A milestone model has detailed 3D ductwork but no equipment tags or capacities. Which requirement was missing, and how do LOD and LOI differ? <em>(BIM representative only)</em></li><li data-i18n>The owner wants to receive door data that the facility team will use for hardware and fire inspections. How do you specify it, element by element? <em>(BIM representative only)</em></li></ul></details>
+<p data-i18n><strong>What it is.</strong> LOD describes how developed an element is in the model, in geometry and reliability. LOI is the information the element carries: parameters such as fire rating or manufacturer. They are separate. A detailed 3D duct with no tag and no capacity has good geometry and no information.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> "LOD 300" alone is not a requirement. It leaves open which elements, which data, by which milestone and who models them. The result is a dispute at acceptance.</p>
+<p data-i18n><strong>What to require.</strong> For each element or element type that matters:</p>
 <ul>
-<li>the parameters it must carry and their allowed values;</li>
-<li>the milestone from which each parameter is due;</li>
-<li>the use each parameter serves, so no one fills fields nobody needs;</li>
-<li>who models and fills it;</li>
-<li>how the owner checks that it is filled in and correct.</li>
+<li data-i18n>the parameters it must carry and their allowed values;</li>
+<li data-i18n>the milestone from which each parameter is due;</li>
+<li data-i18n>the use each parameter serves, so no one fills fields nobody needs;</li>
+<li data-i18n>who models and fills it;</li>
+<li data-i18n>how the owner checks that it is filled in and correct.</li>
 </ul>
-<p>Door data for a facility team is a worked case: element (door), parameters (fire rating, hardware set, location), allowed values, due at the end of design development, checked by counting filled fields per door type.</p>
-<p>LOD 500 means elements verified in the field after construction. It is not a more detailed model. If the owner wants it, the owner says for which elements, how they are verified and to what tolerance (survey, scan or inspection), who records changes, who updates the model, and who signs the verification. It is extra scope and must be scheduled and paid for.</p>
-<p>The <a href="../lod/">OpenBEP LOD specification</a> does this for 63 element types: for each level, what must be drawn in 3D, which Revit parameters the element must carry, and which BIM uses need them. Start from it instead of a single number.</p>
-<p><strong>Common mistake.</strong> Writing a single LOD number for the whole project and assuming it covers the data.</p>
-<h2 id="t4">4. Deliverables per milestone</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>You are writing what the design team must deliver at the end of schematic design. Name four things the owner should require, besides drawings.</li></ul></details>
-<p><strong>What it is.</strong> A milestone is a point in design or construction (for example the end of schematic design) at which the firm delivers defined information and the owner decides whether to accept it.</p>
-<p><strong>Why it matters to an owner.</strong> Deliverables defined only at the end arrive late and wrong. Per-milestone deliverables let the owner find a gap while it is cheap to fix.</p>
-<p><strong>What to require at each milestone, besides drawings.</strong></p>
+<p data-i18n>Door data for a facility team is a worked case: element (door), parameters (fire rating, hardware set, location), allowed values, due at the end of design development, checked by counting filled fields per door type.</p>
+<p data-i18n>LOD 500 means elements verified in the field after construction. It is not a more detailed model. If the owner wants it, the owner says for which elements, how they are verified and to what tolerance (survey, scan or inspection), who records changes, who updates the model, and who signs the verification. It is extra scope and must be scheduled and paid for.</p>
+<p data-i18n>The <a href="../lod/">OpenBEP LOD specification</a> does this for 63 element types: for each level, what must be drawn in 3D, which Revit parameters the element must carry, and which BIM uses need them. Start from it instead of a single number.</p>
+<p data-i18n><strong>Common mistake.</strong> Writing a single LOD number for the whole project and assuming it covers the data.</p>
+<h2 class="hi hi-milestone" id="t4" data-i18n>4. Deliverables per milestone</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>You are writing what the design team must deliver at the end of schematic design. Name four things the owner should require, besides drawings.</li></ul></details>
+<p data-i18n><strong>What it is.</strong> A milestone is a point in design or construction (for example the end of schematic design) at which the firm delivers defined information and the owner decides whether to accept it.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> Deliverables defined only at the end arrive late and wrong. Per-milestone deliverables let the owner find a gap while it is cheap to fix.</p>
+<p data-i18n><strong>What to require at each milestone, besides drawings.</strong></p>
 <ul>
-<li>Native model files of each discipline.</li>
-<li>The BEP, updated for the stage.</li>
-<li>A parameter report or schedule export for the elements due at that stage.</li>
-<li>The coordination report and the issue log with status.</li>
-<li>A list of open questions and assumptions the owner must decide.</li>
+<li data-i18n>Native model files of each discipline.</li>
+<li data-i18n>The BEP, updated for the stage.</li>
+<li data-i18n>A parameter report or schedule export for the elements due at that stage.</li>
+<li data-i18n>The coordination report and the issue log with status.</li>
+<li data-i18n>A list of open questions and assumptions the owner must decide.</li>
 </ul>
-<p><strong>Common mistake.</strong> Asking for the model "at the end of the stage" without saying what must be in it.</p>
-<h2 id="t5">5. Accepting and checking models</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>How can an owner tell whether a milestone model meets the requirements?</li><li>The design firm writes in its report that "all models comply with the EIR". What does the owner do with that statement?</li></ul></details>
-<p><strong>What it is.</strong> Acceptance is the owner's decision that a delivered model meets the requirements. It rests on a check of the delivered files.</p>
-<p><strong>Why it matters to an owner.</strong> Looking at a model in 3D shows geometry. It does not show whether the data is present. A firm that checks its own work and reports "compliant" has given an opinion, not verification.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Asking for the model "at the end of the stage" without saying what must be in it.</p>
+<h2 class="hi hi-check" id="t5" data-i18n>5. Accepting and checking models</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>How can an owner tell whether a milestone model meets the requirements?</li><li data-i18n>The design firm writes in its report that "all models comply with the EIR". What does the owner do with that statement?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> Acceptance is the owner's decision that a delivered model meets the requirements. It rests on a check of the delivered files.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> Looking at a model in 3D shows geometry. It does not show whether the data is present. A firm that checks its own work and reports "compliant" has given an opinion, not verification.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>A rule-based check that counts, for each element type, whether each required parameter is present and actually filled in.</li>
-<li>The check run at every milestone, against a threshold agreed in advance.</li>
-<li>The check run by the owner or a party independent of the firm being checked.</li>
-<li>Acceptance tied to the result of the check.</li>
+<li data-i18n>A rule-based check that counts, for each element type, whether each required parameter is present and actually filled in.</li>
+<li data-i18n>The check run at every milestone, against a threshold agreed in advance.</li>
+<li data-i18n>The check run by the owner or a party independent of the firm being checked.</li>
+<li data-i18n>Acceptance tied to the result of the check.</li>
 </ul>
-<p>A plan or a plan-writing tool states the requirements. It does not verify models. Other tools do that: schedule exports from the authoring software, scripts, or rule-checking software reading IDS files. The <a href="../lod/">LOD specification</a> lists, for each element type, the parameters such a check counts at each level.</p>
-<p><strong>Common mistake.</strong> Accepting a "compliant" statement from the firm as proof.</p>
-<h2 id="t6">6. File formats: native, IFC, COBie, IDS, BCF</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A firm proposes to deliver only IFC files at handover and keep its Revit files. How should the owner respond?</li><li>Give two cases where an owner has a good reason to require IFC, and one case where it does not. <em>(BIM representative only)</em></li><li>The facility manager asks for COBie at handover. What do you ask before agreeing? <em>(BIM representative only)</em></li><li>Describe what IDS and BCF are and what an owner uses each one for. <em>(BIM representative only)</em></li></ul></details>
-<p><strong>What it is.</strong> Native files are the files of the authoring software (for example Revit). IFC is an open exchange format, a derived copy. COBie is a structured data format for asset information. IDS is a machine-readable file of information requirements that a checking tool tests models against. BCF is an open format for exchanging issues and comments linked to model views.</p>
-<p><strong>Why it matters to an owner.</strong> The native files are what the next project, the renovation and the operator will edit. IFC loses data and cannot be edited well. Requiring it everywhere costs mapping and checking time on every export.</p>
-<p><strong>OpenBEP's position.</strong></p>
+<p data-i18n>A plan or a plan-writing tool states the requirements. It does not verify models. Other tools do that: schedule exports from the authoring software, scripts, or rule-checking software reading IDS files. The <a href="../lod/">LOD specification</a> lists, for each element type, the parameters such a check counts at each level.</p>
+<p data-i18n><strong>Common mistake.</strong> Accepting a "compliant" statement from the firm as proof.</p>
+<h2 class="hi hi-export" id="t6" data-i18n>6. File formats: native, IFC, COBie, IDS, BCF</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A firm proposes to deliver only IFC files at handover and keep its Revit files. How should the owner respond?</li><li data-i18n>Give two cases where an owner has a good reason to require IFC, and one case where it does not. <em>(BIM representative only)</em></li><li data-i18n>The facility manager asks for COBie at handover. What do you ask before agreeing? <em>(BIM representative only)</em></li><li data-i18n>Describe what IDS and BCF are and what an owner uses each one for. <em>(BIM representative only)</em></li></ul></details>
+<p data-i18n><strong>What it is.</strong> Native files are the files of the authoring software (for example Revit). IFC is an open exchange format, a derived copy. COBie is a structured data format for asset information. IDS is a machine-readable file of information requirements that a checking tool tests models against. BCF is an open format for exchanging issues and comments linked to model views.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> The native files are what the next project, the renovation and the operator will edit. IFC loses data and cannot be edited well. Requiring it everywhere costs mapping and checking time on every export.</p>
+<p data-i18n><strong>OpenBEP's position.</strong></p>
 <ul>
-<li>Native files are the contractual master, delivered at every milestone and at handover with their families and templates.</li>
-<li>IFC is required only when a use needs it: a system or partner that cannot open the native files, a long-term archive, or automated checks that read IFC.</li>
-<li>If IFC is required, the owner supplies the export settings and the data to include.</li>
-<li>IDS and BCF are good practice: IDS for acceptance checks, BCF for review and coordination comments. Neither replaces the model.</li>
-<li>Before agreeing to COBie, ask which system loads it, which asset types and fields it needs, and test the file by loading it before final payment.</li>
+<li data-i18n>Native files are the contractual master, delivered at every milestone and at handover with their families and templates.</li>
+<li data-i18n>IFC is required only when a use needs it: a system or partner that cannot open the native files, a long-term archive, or automated checks that read IFC.</li>
+<li data-i18n>If IFC is required, the owner supplies the export settings and the data to include.</li>
+<li data-i18n>IDS and BCF are good practice: IDS for acceptance checks, BCF for review and coordination comments. Neither replaces the model.</li>
+<li data-i18n>Before agreeing to COBie, ask which system loads it, which asset types and fields it needs, and test the file by loading it before final payment.</li>
 </ul>
-<p><strong>Common mistake.</strong> Requiring IFC because it is "the open standard", with no use that needs it, or accepting IFC alone in place of the native files.</p>
-<h2 id="t7">7. Common data environment and approvals</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>Who should own the common data environment (CDE) at the end of the project, and why does it matter?</li><li>A model is shared to the whole team from the CDE and a contractor builds from it. Who approved it for that use, and what should the CDE show? <em>(BIM representative only)</em></li></ul></details>
-<p><strong>What it is.</strong> The CDE is the shared platform where project information is stored, shared and approved. Files move through states, for example work in progress, shared, published and archived.</p>
-<p><strong>Why it matters to an owner.</strong> The CDE holds the approved versions and the history of who approved what. If it belongs to a firm, that record leaves when the firm does.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Requiring IFC because it is "the open standard", with no use that needs it, or accepting IFC alone in place of the native files.</p>
+<h2 class="hi hi-model" id="t7" data-i18n>7. Common data environment and approvals</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>Who should own the common data environment (CDE) at the end of the project, and why does it matter?</li><li data-i18n>A model is shared to the whole team from the CDE and a contractor builds from it. Who approved it for that use, and what should the CDE show? <em>(BIM representative only)</em></li></ul></details>
+<p data-i18n><strong>What it is.</strong> The CDE is the shared platform where project information is stored, shared and approved. Files move through states, for example work in progress, shared, published and archived.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> The CDE holds the approved versions and the history of who approved what. If it belongs to a firm, that record leaves when the firm does.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>The owner owns the CDE, or it is transferred to the owner at handover with its archive.</li>
-<li>Role-based access, document states and an audit trail.</li>
-<li>Approval for use by a named person with authority, not by the author alone.</li>
-<li>Only the published state used for construction or payment.</li>
+<li data-i18n>The owner owns the CDE, or it is transferred to the owner at handover with its archive.</li>
+<li data-i18n>Role-based access, document states and an audit trail.</li>
+<li data-i18n>Approval for use by a named person with authority, not by the author alone.</li>
+<li data-i18n>Only the published state used for construction or payment.</li>
 </ul>
-<p><strong>Common mistake.</strong> Leaving the CDE as a firm's internal tool and finding at handover that the history stays behind.</p>
-<h2 id="t8">8. Roles: BIM manager and coordinator</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>Explain the difference between the BIM manager and the BIM coordinator on a project, and which of them the owner should hold to account.</li></ul></details>
-<p><strong>What it is.</strong> The BIM manager sets up and runs the BIM process of a firm or team: standards, the plan, quality. The BIM coordinator brings the discipline models together, runs clash checks and follows issues until they are closed. The owner's BIM representative speaks for the owner.</p>
-<p><strong>Why it matters to an owner.</strong> When these roles are blurred, nobody answers for the plan and nobody closes issues.</p>
-<p><strong>What to require.</strong> Each role named in writing for the project, with its responsibilities. The lead firm is held to account for its team. The owner checks independently.</p>
-<p><strong>Common mistake.</strong> Assuming the coordinator is the owner's person, or that the BIM manager also checks the owner's acceptance.</p>
-<h2 id="t9">9. Team capacity and key people</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A firm replaces the BIM manager it named in its bid. What should the owner require?</li><li>A bid names three modellers for a 24-month project, but each is also named on two other projects. What do you check and ask?</li></ul></details>
-<p><strong>What it is.</strong> The team a firm names at award is the team the owner evaluated. Capacity is the hours each named person actually gives to this project.</p>
-<p><strong>Why it matters to an owner.</strong> A bid can name strong people who are also named on two other projects. Replacing a key person after award changes what the owner bought.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Leaving the CDE as a firm's internal tool and finding at handover that the history stays behind.</p>
+<h2 class="hi hi-firm" id="t8" data-i18n>8. Roles: BIM manager and coordinator</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>Explain the difference between the BIM manager and the BIM coordinator on a project, and which of them the owner should hold to account.</li></ul></details>
+<p data-i18n><strong>What it is.</strong> The BIM manager sets up and runs the BIM process of a firm or team: standards, the plan, quality. The BIM coordinator brings the discipline models together, runs clash checks and follows issues until they are closed. The owner's BIM representative speaks for the owner.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> When these roles are blurred, nobody answers for the plan and nobody closes issues.</p>
+<p data-i18n><strong>What to require.</strong> Each role named in writing for the project, with its responsibilities. The lead firm is held to account for its team. The owner checks independently.</p>
+<p data-i18n><strong>Common mistake.</strong> Assuming the coordinator is the owner's person, or that the BIM manager also checks the owner's acceptance.</p>
+<h2 class="hi hi-training" id="t9" data-i18n>9. Team capacity and key people</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A firm replaces the BIM manager it named in its bid. What should the owner require?</li><li data-i18n>A bid names three modellers for a 24-month project, but each is also named on two other projects. What do you check and ask?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> The team a firm names at award is the team the owner evaluated. Capacity is the hours each named person actually gives to this project.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> A bid can name strong people who are also named on two other projects. Replacing a key person after award changes what the owner bought.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>The weekly hours of each named key person, compared with the owner's estimate.</li>
-<li>A backup for each key person.</li>
-<li>Notice and owner approval before any replacement.</li>
-<li>A replacement of equal, proven skill (CV, test, references).</li>
-<li>The committed hours written into the contract, with the right to refuse a reduction.</li>
+<li data-i18n>The weekly hours of each named key person, compared with the owner's estimate.</li>
+<li data-i18n>A backup for each key person.</li>
+<li data-i18n>Notice and owner approval before any replacement.</li>
+<li data-i18n>A replacement of equal, proven skill (CV, test, references).</li>
+<li data-i18n>The committed hours written into the contract, with the right to refuse a reduction.</li>
 </ul>
-<p>The <a href="../app/scorecard.html">Project scorecard</a> tracks each party's BEP commitments month by month, the hours delivered included, so a team that is thinning out shows up early.</p>
-<p><strong>Common mistake.</strong> Reading the team list in the bid and never asking for hours.</p>
-<h2 id="t10">10. Existing conditions</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A renovation has no reliable drawings. The owner orders a laser scan and the design firm models from it. Later the site shows the walls are 80 mm off. Who carries the risk, and how should it have been settled?</li></ul></details>
-<p><strong>What it is.</strong> In a renovation or addition, the model of the existing building comes from drawings, a laser scan or a survey. Each has an accuracy and gaps.</p>
-<p><strong>Why it matters to an owner.</strong> When the existing model is wrong, the cost shows up on site. If the contract does not say who relied on what, the question is argued afterwards, and the owner often pays.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n>The <a href="../app/scorecard.html">Project scorecard</a> tracks each party's BEP commitments month by month, the hours delivered included, so a team that is thinning out shows up early.</p>
+<p data-i18n><strong>Common mistake.</strong> Reading the team list in the bid and never asking for hours.</p>
+<h2 class="hi hi-terrain" id="t10" data-i18n>10. Existing conditions</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A renovation has no reliable drawings. The owner orders a laser scan and the design firm models from it. Later the site shows the walls are 80 mm off. Who carries the risk, and how should it have been settled?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> In a renovation or addition, the model of the existing building comes from drawings, a laser scan or a survey. Each has an accuracy and gaps.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> When the existing model is wrong, the cost shows up on site. If the contract does not say who relied on what, the question is argued afterwards, and the owner often pays.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>A statement of the accuracy and coverage of any scan or survey the owner supplies.</li>
-<li>A statement from the firm of what it verified itself.</li>
-<li>A clear allocation of reliance: the owner's scan, the firm's verification, or both.</li>
-<li>Areas not scanned or not visible listed as risks, with an allowance.</li>
+<li data-i18n>A statement of the accuracy and coverage of any scan or survey the owner supplies.</li>
+<li data-i18n>A statement from the firm of what it verified itself.</li>
+<li data-i18n>A clear allocation of reliance: the owner's scan, the firm's verification, or both.</li>
+<li data-i18n>Areas not scanned or not visible listed as risks, with an allowance.</li>
 </ul>
-<p><strong>Common mistake.</strong> Handing bidders a scan with no statement of what it covers and assuming the firm will absorb the difference.</p>
-<h2 id="t11">11. As-built and handover data</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>Under a standard CCDC 2 stipulated-price contract, who keeps the record of as-built changes, and what does that mean for the as-built model?</li><li>List what the owner should receive in the data package at handover, and when each part is checked.</li><li>When and how should the owner decide what equipment data maintenance needs at handover?</li></ul></details>
-<p><strong>What it is.</strong> The as-built model reflects what was actually built. Handover data is the package the owner's operations team needs: asset data, documents, warranties.</p>
-<p><strong>Why it matters to an owner.</strong> Under a standard CCDC 2 stipulated-price contract, the contractor records as-built changes. Updating the model from those records is extra scope unless it is specified. If nobody is named and paid to do it, the as-built model stays as designed.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Handing bidders a scan with no statement of what it covers and assuming the firm will absorb the difference.</p>
+<h2 class="hi hi-params" id="t11" data-i18n>11. As-built and handover data</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>Under a standard CCDC 2 stipulated-price contract, who keeps the record of as-built changes, and what does that mean for the as-built model?</li><li data-i18n>List what the owner should receive in the data package at handover, and when each part is checked.</li><li data-i18n>When and how should the owner decide what equipment data maintenance needs at handover?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> The as-built model reflects what was actually built. Handover data is the package the owner's operations team needs: asset data, documents, warranties.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> Under a standard CCDC 2 stipulated-price contract, the contractor records as-built changes. Updating the model from those records is extra scope unless it is specified. If nobody is named and paid to do it, the as-built model stays as designed.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>A named party, paid, to update the model from the contractor's records, and a named party to check it.</li>
-<li>The as-built model in native files with its verification statement.</li>
-<li>Asset data in the format the maintenance system loads, with asset classes and parameters decided before design starts and checked at each milestone, not only at the end.</li>
-<li>Operation and maintenance documents and warranties linked to the assets.</li>
-<li>The CDE archive and issue history.</li>
-<li>Each part checked before the final payment.</li>
+<li data-i18n>A named party, paid, to update the model from the contractor's records, and a named party to check it.</li>
+<li data-i18n>The as-built model in native files with its verification statement.</li>
+<li data-i18n>Asset data in the format the maintenance system loads, with asset classes and parameters decided before design starts and checked at each milestone, not only at the end.</li>
+<li data-i18n>Operation and maintenance documents and warranties linked to the assets.</li>
+<li data-i18n>The CDE archive and issue history.</li>
+<li data-i18n>Each part checked before the final payment.</li>
 </ul>
-<p><strong>Common mistake.</strong> Deciding what the maintenance team needs at handover, when it is too late to collect it.</p>
-<h2 id="t12">12. Contract order of precedence</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>The model and the issued drawings disagree on site. Who wins, and how should that be settled before the project?</li></ul></details>
-<p><strong>What it is.</strong> The order of precedence says which document governs when two disagree, for example the model and the issued drawings.</p>
-<p><strong>Why it matters to an owner.</strong> If the contract is silent, a disagreement on site becomes a claim.</p>
-<p><strong>What to require.</strong> The contract and the plan state which governs, for which deliverable, before tender. If the drawings govern, say so and say what the model is for.</p>
-<p><strong>Common mistake.</strong> Leaving the question open because "the model and the drawings come from the same source".</p>
-<h2 id="t13">13. Payment tied to accepted milestones</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>How should the owner tie payment to BIM deliverables?</li></ul></details>
-<p><strong>What it is.</strong> A share of each fee instalment is released only when the milestone BIM deliverable is accepted.</p>
-<p><strong>Why it matters to an owner.</strong> Money is the owner's strongest lever. Owners whose BIM programmes held up made acceptance of the BEP and of each milestone a condition of payment.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Deciding what the maintenance team needs at handover, when it is too late to collect it.</p>
+<h2 class="hi hi-layers" id="t12" data-i18n>12. Contract order of precedence</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>The model and the issued drawings disagree on site. Who wins, and how should that be settled before the project?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> The order of precedence says which document governs when two disagree, for example the model and the issued drawings.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> If the contract is silent, a disagreement on site becomes a claim.</p>
+<p data-i18n><strong>What to require.</strong> The contract and the plan state which governs, for which deliverable, before tender. If the drawings govern, say so and say what the model is for.</p>
+<p data-i18n><strong>Common mistake.</strong> Leaving the question open because "the model and the drawings come from the same source".</p>
+<h2 class="hi hi-payment" id="t13" data-i18n>13. Payment tied to accepted milestones</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>How should the owner tie payment to BIM deliverables?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> A share of each fee instalment is released only when the milestone BIM deliverable is accepted.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> Money is the owner's strongest lever. Owners whose BIM programmes held up made acceptance of the BEP and of each milestone a condition of payment.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>A set share of each instalment tied to accepted BIM deliverables.</li>
-<li>Acceptance based on the agreed check, not on a date.</li>
-<li>BEP acceptance as a condition of the first payment.</li>
-<li>The time the owner has to accept, and what happens if it rejects.</li>
+<li data-i18n>A set share of each instalment tied to accepted BIM deliverables.</li>
+<li data-i18n>Acceptance based on the agreed check, not on a date.</li>
+<li data-i18n>BEP acceptance as a condition of the first payment.</li>
+<li data-i18n>The time the owner has to accept, and what happens if it rejects.</li>
 </ul>
-<p><strong>Common mistake.</strong> Paying on time while the BIM deliverables are late, then having no leverage.</p>
-<h2 id="t14">14. Change orders</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>Halfway through design the owner adds a wing to the building. How should the BIM work be handled in the change?</li></ul></details>
-<p><strong>What it is.</strong> A change order adjusts scope, price and schedule after the contract is awarded.</p>
-<p><strong>Why it matters to an owner.</strong> A new wing added halfway through design means more modelling, coordination and checks. If the change order covers only drawings, the BIM work is either unpaid or silently dropped.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Paying on time while the BIM deliverables are late, then having no leverage.</p>
+<h2 class="hi hi-issue" id="t14" data-i18n>14. Change orders</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>Halfway through design the owner adds a wing to the building. How should the BIM work be handled in the change?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> A change order adjusts scope, price and schedule after the contract is awarded.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> A new wing added halfway through design means more modelling, coordination and checks. If the change order covers only drawings, the BIM work is either unpaid or silently dropped.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>The BIM effort priced in the change, from the rates in the firm's bid.</li>
-<li>The BEP, milestones and schedule updated and re-approved.</li>
-<li>No work on the changed model before the change is approved.</li>
+<li data-i18n>The BIM effort priced in the change, from the rates in the firm's bid.</li>
+<li data-i18n>The BEP, milestones and schedule updated and re-approved.</li>
+<li data-i18n>No work on the changed model before the change is approved.</li>
 </ul>
-<p><strong>Common mistake.</strong> Treating BIM as part of the drawings and leaving it out of the change.</p>
-<h2 id="t15">15. Procurement and abnormally low bids</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A bid offers BIM hours far below what the plan needs. What does it signal and what do you do?</li></ul></details>
-<p><strong>What it is.</strong> A bid with BIM hours far below what the plan needs.</p>
-<p><strong>Why it matters to an owner.</strong> It signals thin, late or unpaid BIM work.</p>
-<p><strong>What to require.</strong> The owner's own estimate of BIM hours, prepared before the tender. A low bid is clarified before award or rejected as abnormally low.</p>
-<p><strong>Common mistake.</strong> Awarding on the lowest fee and expecting the plan to be delivered in full.</p>
-<h2 id="t16">16. Ownership and intellectual property</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>Who should own the project model and its data, and what happens to the firm's own families and templates?</li></ul></details>
-<p><strong>What it is.</strong> Who owns, and who may use, the model, the data and the content inside them.</p>
-<p><strong>Why it matters to an owner.</strong> The owner needs to use and modify the delivered model for the life of the facility, including for renovations by another firm.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Treating BIM as part of the drawings and leaving it out of the change.</p>
+<h2 class="hi hi-dashboard" id="t15" data-i18n>15. Procurement and abnormally low bids</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A bid offers BIM hours far below what the plan needs. What does it signal and what do you do?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> A bid with BIM hours far below what the plan needs.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> It signals thin, late or unpaid BIM work.</p>
+<p data-i18n><strong>What to require.</strong> The owner's own estimate of BIM hours, prepared before the tender. A low bid is clarified before award or rejected as abnormally low.</p>
+<p data-i18n><strong>Common mistake.</strong> Awarding on the lowest fee and expecting the plan to be delivered in full.</p>
+<h2 class="hi hi-label" id="t16" data-i18n>16. Ownership and intellectual property</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>Who should own the project model and its data, and what happens to the firm's own families and templates?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> Who owns, and who may use, the model, the data and the content inside them.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> The owner needs to use and modify the delivered model for the life of the facility, including for renovations by another firm.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>A right for the owner to use, copy and modify the delivered model and data.</li>
-<li>The firm may keep its own tools and generic content, but the licence to the owner covers anything embedded in the model.</li>
-<li>All of this in the contract, not only in the plan.</li>
+<li data-i18n>A right for the owner to use, copy and modify the delivered model and data.</li>
+<li data-i18n>The firm may keep its own tools and generic content, but the licence to the owner covers anything embedded in the model.</li>
+<li data-i18n>All of this in the contract, not only in the plan.</li>
 </ul>
-<p><strong>Common mistake.</strong> Leaving ownership to the plan, which is not the contract.</p>
-<h2 id="t17">17. AI and security</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A firm wants to upload your project model to an online AI service to speed up work. What do you require?</li><li>The building is a hospital with sensitive areas. How should model access and sharing be controlled?</li></ul></details>
-<p><strong>What it is.</strong> Project models and data can be sent to outside services, including online AI tools, and can be reached by many users.</p>
-<p><strong>Why it matters to an owner.</strong> The owner has confidentiality and privacy duties. A hospital, a school or a secure facility has sensitive areas.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Leaving ownership to the plan, which is not the contract.</p>
+<h2 class="hi hi-lock" id="t17" data-i18n>17. AI and security</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A firm wants to upload your project model to an online AI service to speed up work. What do you require?</li><li data-i18n>The building is a hospital with sensitive areas. How should model access and sharing be controlled?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> Project models and data can be sent to outside services, including online AI tools, and can be reached by many users.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> The owner has confidentiality and privacy duties. A hospital, a school or a secure facility has sensitive areas.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>Written owner permission before any project data goes to an outside service, including an AI service.</li>
-<li>A statement of which service, where the data is stored and whether it is used to train a model.</li>
-<li>The firm stays responsible for results and a person checks AI output.</li>
-<li>Access by role and need, named users, a log of logins, and access removed when a person leaves.</li>
-<li>Sensitive areas removed or simplified in shared models.</li>
-<li>The plan says what may leave the CDE, and who may take it.</li>
+<li data-i18n>Written owner permission before any project data goes to an outside service, including an AI service.</li>
+<li data-i18n>A statement of which service, where the data is stored and whether it is used to train a model.</li>
+<li data-i18n>The firm stays responsible for results and a person checks AI output.</li>
+<li data-i18n>Access by role and need, named users, a log of logins, and access removed when a person leaves.</li>
+<li data-i18n>Sensitive areas removed or simplified in shared models.</li>
+<li data-i18n>The plan says what may leave the CDE, and who may take it.</li>
 </ul>
-<p><strong>Common mistake.</strong> Learning after the fact that the model was uploaded to a tool for convenience.</p>
-<h2 id="t18">18. Owner time and capacity</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>The owner takes 25 working days to return design comments on a milestone submission. What happens?</li><li>On a $40 million project the owner's project manager has two hours a week for BIM. What do you do?</li></ul></details>
-<p><strong>What it is.</strong> Reviewing models, answering questions and accepting milestones takes owner time every week.</p>
-<p><strong>Why it matters to an owner.</strong> An owner who takes 25 working days to return comments on a submission leaves the team working on assumptions. Rework, delay and extra-cost claims follow.</p>
-<p><strong>What to require of itself.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Learning after the fact that the model was uploaded to a tool for convenience.</p>
+<h2 class="hi hi-owner" id="t18" data-i18n>18. Owner time and capacity</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>The owner takes 25 working days to return design comments on a milestone submission. What happens?</li><li data-i18n>On a $40 million project the owner's project manager has two hours a week for BIM. What do you do?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> Reviewing models, answering questions and accepting milestones takes owner time every week.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> An owner who takes 25 working days to return comments on a submission leaves the team working on assumptions. Rework, delay and extra-cost claims follow.</p>
+<p data-i18n><strong>What to require of itself.</strong></p>
 <ul>
-<li>A weekly hours estimate for owner BIM work, based on project size and uses.</li>
-<li>A named owner's BIM adviser or staff member when the hours do not cover it. On a $40 million project, two hours a week for BIM is not enough.</li>
-<li>Training for owner staff before the start.</li>
-<li>Response times written into the plan and the schedule, matching the time the owner can really give.</li>
+<li data-i18n>A weekly hours estimate for owner BIM work, based on project size and uses.</li>
+<li data-i18n>A named owner's BIM adviser or staff member when the hours do not cover it. On a $40 million project, two hours a week for BIM is not enough.</li>
+<li data-i18n>Training for owner staff before the start.</li>
+<li data-i18n>Response times written into the plan and the schedule, matching the time the owner can really give.</li>
 </ul>
-<p>The <a href="../app/scorecard.html">Project scorecard</a> checks the owner's own commitments too: review times and decisions made by the agreed date.</p>
-<p><strong>Common mistake.</strong> Writing a ten-day response time into the plan with no one assigned to meet it.</p>
-<h2 id="t19">19. Small projects</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A school board plans a $3 million renovation with a small local firm. What BIM requirements are reasonable?</li></ul></details>
-<p><strong>What it is.</strong> A small project is delivered by a small firm with little spare time for BIM. A $3 million school renovation is an example.</p>
-<p><strong>Why it matters to an owner.</strong> Requirements copied from a large project cannot be met and so cannot be enforced.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n>The <a href="../app/scorecard.html">Project scorecard</a> checks the owner's own commitments too: review times and decisions made by the agreed date.</p>
+<p data-i18n><strong>Common mistake.</strong> Writing a ten-day response time into the plan with no one assigned to meet it.</p>
+<h2 class="hi hi-building" id="t19" data-i18n>19. Small projects</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A school board plans a $3 million renovation with a small local firm. What BIM requirements are reasonable?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> A small project is delivered by a small firm with little spare time for BIM. A $3 million school renovation is an example.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> Requirements copied from a large project cannot be met and so cannot be enforced.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>A few uses that pay back, for example coordination, review and handover data.</li>
-<li>Fewer, simpler deliverables and a short plan.</li>
-<li>The basics kept: who owns the files, which format is the master, how deliverables are accepted.</li>
+<li data-i18n>A few uses that pay back, for example coordination, review and handover data.</li>
+<li data-i18n>Fewer, simpler deliverables and a short plan.</li>
+<li data-i18n>The basics kept: who owns the files, which format is the master, how deliverables are accepted.</li>
 </ul>
-<p><strong>Common mistake.</strong> Reusing a large project's requirements unchanged.</p>
-<h2 id="t20">20. Language</h2>
-<details class="note"><summary>Test questions on this topic</summary><ul><li>A Quebec project has a French-speaking operator. What should the owner say about language in the BIM requirements?</li></ul></details>
-<p><strong>What it is.</strong> On a Quebec project, the operator may work in French. Names of parameters, views and documents in the model are part of what the operator uses.</p>
-<p><strong>Why it matters to an owner.</strong> If language is not stated, the firm chooses, often at handover, and the operator receives data it cannot use.</p>
-<p><strong>What to require.</strong></p>
+<p data-i18n><strong>Common mistake.</strong> Reusing a large project's requirements unchanged.</p>
+<h2 class="hi hi-globe" id="t20" data-i18n>20. Language</h2>
+<details class="note"><summary data-i18n>Test questions on this topic</summary><ul><li data-i18n>A Quebec project has a French-speaking operator. What should the owner say about language in the BIM requirements?</li></ul></details>
+<p data-i18n><strong>What it is.</strong> On a Quebec project, the operator may work in French. Names of parameters, views and documents in the model are part of what the operator uses.</p>
+<p data-i18n><strong>Why it matters to an owner.</strong> If language is not stated, the firm chooses, often at handover, and the operator receives data it cannot use.</p>
+<p data-i18n><strong>What to require.</strong></p>
 <ul>
-<li>The language of deliverables, parameter names and model views stated in the EIR.</li>
-<li>Whether the plan and training material are in French.</li>
-<li>A check at a milestone that the names in the model are the ones the operator can use.</li>
+<li data-i18n>The language of deliverables, parameter names and model views stated in the EIR.</li>
+<li data-i18n>Whether the plan and training material are in French.</li>
+<li data-i18n>A check at a milestone that the names in the model are the ones the operator can use.</li>
 </ul>
-<p><strong>Common mistake.</strong> Leaving language to the firm.</p>
+<p data-i18n><strong>Common mistake.</strong> Leaving language to the firm.</p>
 </main>
 <footer>
   <div class="wrap">
-    <p>OpenBEP is an independent open project. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under Apache 2.0. Source on <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
+    <p data-i18n>OpenBEP is an independent open project. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under Apache 2.0. Source on <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
   </div>
 </footer>
+<script src="../assets/langlinks.js" defer></script>
 </body>
 </html>
