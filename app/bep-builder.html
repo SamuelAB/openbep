@@ -3834,10 +3834,10 @@ function timeline(){const ms=msOn(), R=req(), dt=S.ms||{};
     return `<tr><td><b>${esc(u.name)}</b><small>${d.by?esc(whoN(d.by)):'<span class="miss">No one responsible</span>'}${d.chk?' · checked by '+esc(whoN(d.chk)):''}</small></td>${ms.map((m,j)=>{const on=i0>=0&&(j===i0||(rep&&j>i0)); return `<td>${on?`<span class="tl-dot ${col[ph]}" title="${esc(u.name)}: ${esc(fmtTxt(d))}"></span>${j===i0?`<small>${esc(fmtTxt(d)||'format not set')}${d.qa?' ✓':''}</small>`:''}`:''}</td>`}).join('')}${i0<0?'':''}</tr>`}).join('')}).join('')}
   </tbody></table></div><p class="note">A dot marks when the deliverable is due; repeated deliveries continue to the right. ✓ means a quality check is defined. Uses without a due milestone have an empty row.</p>`}
 // French name of the plan: PGB (default, site brand PGB ouvert) or PEB, picked by the owner in step 2 (Sam, 2026-12-08).
-const frTerm=()=>S.owner&&S.owner.planTerm==='PEB'?'PEB':'PGB';
-let I18N_FR0=null, I18N_FRPEB=null;
-const toPEB=t=>typeof t!=='string'?t:t.replace(/\bPGB\b(?! ouvert)/g,'PEB').replace(/([Pp]lans?) de gestion BIM/g,'$1 d’exécution BIM');
-function applyTerm(){if(!I18N.fr) return; if(!I18N_FR0) I18N_FR0=I18N.fr;
+function frTerm(){return typeof S!=='undefined'&&S&&S.owner&&S.owner.planTerm==='PEB'?'PEB':'PGB'}
+var I18N_FR0=null, I18N_FRPEB=null;
+function toPEB(t){return typeof t!=='string'?t:t.replace(/\bPGB\b(?! ouvert)/g,'PEB').replace(/([Pp]lans?) de gestion BIM/g,'$1 d’exécution BIM')}
+function applyTerm(){try{if(!I18N.fr) return}catch(e){return} if(!I18N_FR0) I18N_FR0=I18N.fr;
   if(frTerm()==='PEB'){if(!I18N_FRPEB) I18N_FRPEB=Object.fromEntries(Object.entries(I18N_FR0).map(([k,v])=>[k,toPEB(v)])); I18N.fr=I18N_FRPEB} else I18N.fr=I18N_FR0}
 const tr_=k0=>{const k=typeof k0==='string'?noCa(k0):k0; return (S.lang&&S.lang!=='en'&&trText(k,I18N[S.lang]||{},S.lang))||k};
 // Text written into exported files follows the chosen language; names that software matches on (parameter names, property sets, binding list columns) stay as they are.
