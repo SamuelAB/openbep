@@ -19,6 +19,8 @@ How it works:
 - Links to other site pages point to the same language (English where a page has none); see lang_links().
 """
 import csv, html, os, posixpath, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+import chibi  # Japanese-only chibi scenes (tools/chibi.py)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -253,6 +255,7 @@ def main():
                 out = re.sub(r'(<a class="brand"[^>]*>)OpenBEP(</a>)', r'\1PGB ouvert\2', out)
             if lang == 'ja':  # 計画 mark beside the wordmark (assets/kanji.svg; Sam chose option B, 2026-12-09)
                 out = re.sub(r'(<a class="brand"[^>]*>)OpenBEP(</a>)', lambda m: m.group(1) + KANJI_MARK + 'OpenBEP' + m.group(2), out)
+                out = chibi.inject(out, p)
             dest = os.path.join(ROOT, os.path.dirname(p), lang, os.path.basename(p))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             open(dest, 'w', encoding='utf-8').write(out)
