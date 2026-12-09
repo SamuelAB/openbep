@@ -44,9 +44,13 @@ def build():
         lock = {r['Name']: r for r in csv.DictReader(fh)}
     with open(ROOT / 'translations' / 'canbim_strings.csv', encoding='utf-8-sig', newline='') as fh:
         fr = {r['en']: r['fr'] for r in csv.DictReader(fh) if r.get('fr')}
-    by_rn = {}
+    by_rn, values = {}, {}
     for pid, p in spec['P'].items():
-        if p.get('rk') == 'shared' and p.get('rn'): by_rn.setdefault(p['rn'], p)
+        if p.get('rk') != 'shared' or not p.get('rn'): continue
+        by_rn.setdefault(p['rn'], p)
+        # One name can sit on several element types with a list each (OB_MountingType): the dictionary lists them all.
+        for v in (p.get('vr') or {}).get('allowed') or []:
+            if v not in values.setdefault(p['rn'], []): values[p['rn']].append(v)
     props_en, props_fr = [], []
     for n in sorted(params, key=str.lower):
         p, s = params[n], by_rn.get(n, {})
@@ -62,18 +66,15 @@ def build():
         elif s.get('u'): e['Definition'] += f' Unit: {s["u"]}.'
         if s.get('ex'): e['Example'] = str(s['ex'])
         vr = s.get('vr')
-        if vr and vr.get('allowed'): e['AllowedValues'] = [{'Code': str(v), 'Value': str(v)} for v in vr['allowed']]
+        if vr and vr.get('allowed'):   # IFC's three catch-all values go last
+            last = [v for v in ('OTHER', 'NOTKNOWN', 'UNSET') if v in values[n]]
+            e['AllowedValues'] = [{'Code': str(v), 'Value': str(v)} for v in [v for v in values[n] if v not in last] + last]
         elif vr: e['MinInclusive'], e['MaxInclusive'] = vr['min'], vr['max']
         # The IFC 4.3 property the list maps this parameter to (lod/spec.json, ip), so software can follow the link.
         twin = next((i for i in (s.get('ip') or []) if i in IFC_PROPS), None)
         if twin:
             e['PropertyRelations'] = [{'RelatedPropertyName': twin, 'RelatedPropertyUri': IFC_URI + twin, 'RelationType': 'IsSimilarTo'}]
-            # An enumerated parameter takes IFC's own list of values when our example value is one of them.
-            vals = IFC_VALUES.get(twin)
-            if vals and 'enum' in (s.get('t') or '') and str(s.get('ex')) in vals and 'AllowedValues' not in e:
-                e['AllowedValues'] = [{'Code': v, 'Value': v} for v in vals]
-        if n == 'OB_InfoStatus': e['AllowedValues'] = [{'Code': v, 'Value': v} for v in ('STAMPED', 'CONVERTED', 'UNKNOWN')]
-        if lock[n]['Replaced by']: e['ReplacingObjectCodes'] = [lock[n]['Replaced by']]
+        if lock[n]['Replaced by']: e['ReplacingObjectCodes'] = [x.strip() for x in lock[n]['Replaced by'].split(';')]
         props_en.append(e)
         f = {'Code': n}
         if s.get('lf'): f['Name'] = re.sub(r'\s*\([^)]*\)$', '', s['lf']) if s.get('u') else s['lf']

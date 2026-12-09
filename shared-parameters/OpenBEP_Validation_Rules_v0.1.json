@@ -1608,33 +1608,88 @@
     "rule_fr": "Encastré : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_CarInsideDimensions": {
-    "revit_data_type": "TEXT",
+  "OB_CarClearWidth": {
+    "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
-    "type": "text",
+    "type": "number",
     "unit": "mm",
     "allowed": null,
-    "pattern": "^[0-9]{3,4} x [0-9]{3,4} x [0-9]{3,4}$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
-    "min_exclusive": false,
+    "min_exclusive": true,
     "placeholders_rejected": [
       "TBD",
       "N/A",
+      "0",
       "Default",
-      "<By Category>",
-      "Generic"
+      "<By Category>"
     ],
     "valid_examples": [
-      "1600 x 2400 x 2400",
-      "1100 x 2100 x 2300"
+      "1600"
     ],
     "invalid_examples": [
-      "1600x2400",
-      "63 x 94 x 94 in"
+      "TBD",
+      "1600 mm"
     ],
-    "rule_en": "Car inside dimensions: width x depth x height in whole millimetres, separated by \" x \", e.g. 1600 x 2400 x 2400.",
-    "rule_fr": "Dimensions intérieures de la cabine : largeur x profondeur x hauteur en millimètres entiers, séparées par « x », p. ex. 1600 x 2400 x 2400.",
+    "rule_en": "Car clear width: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Largeur libre de la cabine : un nombre en mm supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_CarClearDepth": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "2400"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "2400 mm"
+    ],
+    "rule_en": "Car clear depth: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Profondeur libre de la cabine : un nombre en mm supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_CarClearHeight": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "2400"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "2400 mm"
+    ],
+    "rule_en": "Car clear height: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Hauteur libre de la cabine : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_CeilingSystem": {
@@ -1756,33 +1811,60 @@
     "rule_fr": "Charge de calcul : un nombre en kN/m supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_DesignTemperatureSetPoints": {
-    "revit_data_type": "TEXT",
+  "OB_HeatingSetPoint": {
+    "revit_data_type": "HVAC_TEMPERATURE",
     "shared_or_builtin": "Shared",
-    "type": "text",
+    "type": "number",
     "unit": "°C",
     "allowed": null,
-    "pattern": "^[0-9]{1,2}(\\.[0-9])? heating / [0-9]{1,2}(\\.[0-9])? cooling$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
-    "min_exclusive": false,
+    "min_exclusive": true,
     "placeholders_rejected": [
       "TBD",
       "N/A",
+      "0",
       "Default",
-      "<By Category>",
-      "Generic"
+      "<By Category>"
     ],
     "valid_examples": [
-      "21 heating / 24 cooling",
-      "20.5 heating / 23.5 cooling"
+      "21"
     ],
     "invalid_examples": [
-      "21/24",
-      "70 F heating / 75 F cooling"
+      "TBD",
+      "21 °C"
     ],
-    "rule_en": "Design set-points: heating value, \" heating / \", cooling value, \" cooling\", in °C without the unit, e.g. 21 heating / 24 cooling.",
-    "rule_fr": "Consignes de température : valeur de chauffage, « heating / », valeur de refroidissement, « cooling », en °C sans l’unité, p. ex. 21 heating / 24 cooling.",
+    "rule_en": "Heating set-point: a number in °C greater than 0, entered without the unit.",
+    "rule_fr": "Consigne de chauffage : un nombre en °C supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_CoolingSetPoint": {
+    "revit_data_type": "HVAC_TEMPERATURE",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "°C",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "24"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "24 °C"
+    ],
+    "rule_en": "Cooling set-point: a number in °C greater than 0, entered without the unit.",
+    "rule_fr": "Consigne de climatisation : un nombre en °C supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_ExtendsToStructure": {
@@ -2901,33 +2983,60 @@
     "rule_fr": "Catégorie de panneau : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. Regulatory.",
     "source": "OpenBEP proposal"
   },
-  "OB_SignSize": {
-    "revit_data_type": "TEXT",
+  "OB_SignWidth": {
+    "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
-    "type": "text",
+    "type": "number",
     "unit": "mm",
     "allowed": null,
-    "pattern": "^[0-9]+ x [0-9]+$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
-    "min_exclusive": false,
+    "min_exclusive": true,
     "placeholders_rejected": [
       "TBD",
       "N/A",
+      "0",
       "Default",
-      "<By Category>",
-      "Generic"
+      "<By Category>"
     ],
     "valid_examples": [
-      "750 x 750",
-      "300 x 150"
-    ],
-    "invalid_examples": [
-      "30 x 30 in",
       "750"
     ],
-    "rule_en": "Sign size: width x height in whole millimetres, e.g. 750 x 750.",
-    "rule_fr": "Dimensions du panneau : largeur x hauteur en millimètres entiers, p. ex. 750 x 750.",
+    "invalid_examples": [
+      "TBD",
+      "750 mm"
+    ],
+    "rule_en": "Sign width: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Largeur du panneau : un nombre en mm supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_SignHeight": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "750"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "750 mm"
+    ],
+    "rule_en": "Sign height: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Hauteur du panneau : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_SmokeStop": {
@@ -3293,14 +3402,14 @@
     "allowed": [
       "CONSTRUCTION",
       "FIRESAFETY",
+      "INTERFERENCE",
       "LIGHTING",
       "OCCUPANCY",
+      "RESERVATION",
       "SECURITY",
       "THERMAL",
       "TRANSPORT",
       "VENTILATION",
-      "RESERVATION",
-      "INTERFERENCE",
       "USERDEFINED",
       "NOTDEFINED"
     ],
@@ -4782,10 +4891,10 @@
     "type": "enum",
     "unit": null,
     "allowed": [
-      "GRAVITY",
-      "SPRING",
       "AUTOMATIC",
       "MANUAL",
+      "GRAVITY",
+      "SPRING",
       "OTHER",
       "NOTKNOWN",
       "UNSET"
@@ -4988,33 +5097,60 @@
     "rule_fr": "Forme de la section : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_DuctSegmentShape), écrite en majuscules comme dans la liste, p. ex. RECTANGULAR.",
     "source": "IFC 4.3 PEnum_DuctSegmentShape"
   },
-  "OB_DesignFlows": {
-    "revit_data_type": "TEXT",
+  "OB_DesignFlowPrimary": {
+    "revit_data_type": "PIPING_FLOW",
     "shared_or_builtin": "Shared",
-    "type": "text",
+    "type": "number",
     "unit": "L/s",
     "allowed": null,
-    "pattern": "^[0-9]+(\\.[0-9]+)? / [0-9]+(\\.[0-9]+)?$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
-    "min_exclusive": false,
+    "min_exclusive": true,
     "placeholders_rejected": [
       "TBD",
       "N/A",
+      "0",
       "Default",
-      "<By Category>",
-      "Generic"
+      "<By Category>"
     ],
     "valid_examples": [
-      "12.0 / 11.5",
-      "8 / 8"
+      "12.0"
     ],
     "invalid_examples": [
-      "190 gpm / 182 gpm",
-      "12"
+      "TBD",
+      "12.0 L/s"
     ],
-    "rule_en": "Design flows: the flow on each side in L/s, without the unit, separated by \" / \", e.g. 12.0 / 11.5.",
-    "rule_fr": "Débits de conception : le débit de chaque côté en L/s, sans l’unité, séparés par « / », p. ex. 12.0 / 11.5.",
+    "rule_en": "Design flow, primary side: a number in L/s greater than 0, entered without the unit.",
+    "rule_fr": "Débit de conception, côté primaire : un nombre en L/s supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_DesignFlowSecondary": {
+    "revit_data_type": "PIPING_FLOW",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "L/s",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "11.5"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "11.5 L/s"
+    ],
+    "rule_en": "Design flow, secondary side: a number in L/s greater than 0, entered without the unit.",
+    "rule_fr": "Débit de conception, côté secondaire : un nombre en L/s supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_DesignSupplyAirflow": {
@@ -5440,7 +5576,6 @@
     "allowed": [
       "COUNTERFLOW",
       "CROSSFLOW",
-      "MULTIPASS",
       "PARALLELFLOW",
       "OTHER",
       "NOTKNOWN",
@@ -6662,13 +6797,20 @@
     "rule_fr": "Appareil sans obstacles : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_BaseDriveArrangement": {
+  "OB_BaseType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
     "unit": null,
-    "allowed": null,
-    "pattern": "^(BASE|FRAME|NONE|OTHER|NOTKNOWN|UNSET) / (BELTDRIVE|COUPLING|DIRECTDRIVE|OTHER|NOTKNOWN|UNSET)$",
+    "allowed": [
+      "BASE",
+      "FRAME",
+      "NONE",
+      "OTHER",
+      "NOTKNOWN",
+      "UNSET"
+    ],
+    "pattern": null,
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -6680,16 +6822,52 @@
       "Generic"
     ],
     "valid_examples": [
-      "FRAME / DIRECTDRIVE",
-      "BASE / COUPLING"
+      "FRAME",
+      "BASE"
     ],
     "invalid_examples": [
-      "FRAME",
-      "Base mounted, close coupled"
+      "TBD",
+      "On a frame"
     ],
-    "rule_en": "Base and drive: an IFC 4.3 PEnum_PumpBaseType value, \" / \", then a PEnum_PumpDriveConnectionType value, e.g. FRAME / DIRECTDRIVE.",
-    "rule_fr": "Base et entraînement : une valeur IFC 4.3 PEnum_PumpBaseType, « / », puis une valeur PEnum_PumpDriveConnectionType, p. ex. FRAME / DIRECTDRIVE.",
-    "source": "IFC 4.3 PEnum_PumpBaseType + PEnum_PumpDriveConnectionType"
+    "rule_en": "Base type: exactly one of the values in the allowed list, e.g. FRAME.",
+    "rule_fr": "Type de socle : exactement une des valeurs de la liste permise, p. ex. FRAME.",
+    "source": "OpenBEP list (lod/spec.json); IFC 4.3 values where IFC has a list"
+  },
+  "OB_DriveConnectionType": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "enum",
+    "unit": null,
+    "allowed": [
+      "BELTDRIVE",
+      "COUPLING",
+      "DIRECTDRIVE",
+      "OTHER",
+      "NOTKNOWN",
+      "UNSET"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>",
+      "Generic"
+    ],
+    "valid_examples": [
+      "DIRECTDRIVE",
+      "BELTDRIVE"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "Direct drive"
+    ],
+    "rule_en": "Drive connection: exactly one of the values in the allowed list, e.g. DIRECTDRIVE.",
+    "rule_fr": "Type d’entraînement : exactement une des valeurs de la liste permise, p. ex. DIRECTDRIVE.",
+    "source": "OpenBEP list (lod/spec.json); IFC 4.3 values where IFC has a list"
   },
   "OB_ConnectionSize": {
     "revit_data_type": "LENGTH",
@@ -6807,33 +6985,58 @@
     "rule_fr": "Coefficient de débit (Kv / Cv) : un nombre supérieur à 0.",
     "source": "OpenBEP proposal"
   },
-  "OB_FlowRateFlushVolume": {
-    "revit_data_type": "TEXT",
+  "OB_FixtureFlowRate": {
+    "revit_data_type": "PIPING_FLOW",
     "shared_or_builtin": "Shared",
-    "type": "text",
-    "unit": null,
+    "type": "number",
+    "unit": "L/min",
     "allowed": null,
-    "pattern": "^[0-9]+(\\.[0-9]+)? (Lpf|L/min)$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
     "min_exclusive": false,
     "placeholders_rejected": [
       "TBD",
       "N/A",
-      "0",
       "Default",
       "<By Category>"
     ],
     "valid_examples": [
-      "4.8 Lpf",
-      "1.9 L/min"
+      "5.7"
     ],
     "invalid_examples": [
-      "1.28 gpf",
+      "TBD",
+      "5.7 L/min"
+    ],
+    "rule_en": "Fixture flow rate: a number in L/min of 0 or more, entered without the unit.",
+    "rule_fr": "Débit de l’appareil : un nombre en L/min égal ou supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_FlushVolume": {
+    "revit_data_type": "VOLUME",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "L",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
       "4.8"
     ],
-    "rule_en": "Flow rate or flush volume: a number then Lpf (litres per flush) or L/min, e.g. 4.8 Lpf.",
-    "rule_fr": "Débit ou volume de chasse : un nombre puis Lpf (litres par chasse) ou L/min, p. ex. 4.8 Lpf.",
+    "invalid_examples": [
+      "TBD",
+      "4.8 L"
+    ],
+    "rule_en": "Flush volume: a number in L of 0 or more, entered without the unit.",
+    "rule_fr": "Volume de chasse : un nombre en L égal ou supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_HazardClassification": {
@@ -8054,33 +8257,32 @@
     "rule_fr": "Indice de protection : IP suivi de deux chiffres caractéristiques (0 à 6, puis 0 à 9, X permis), p. ex. IP65.",
     "source": "OpenBEP proposal"
   },
-  "OB_Impedance": {
-    "revit_data_type": "TEXT",
+  "OB_ShortCircuitImpedance": {
+    "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
-    "type": "text",
+    "type": "number",
     "unit": "%",
     "allowed": null,
-    "pattern": "^[0-9]{1,2}(\\.[0-9]{1,2})? %$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
-    "min_exclusive": false,
+    "min_exclusive": true,
     "placeholders_rejected": [
       "TBD",
       "N/A",
+      "0",
       "Default",
-      "<By Category>",
-      "Generic"
+      "<By Category>"
     ],
     "valid_examples": [
-      "5.75 %",
-      "4.5 %"
-    ],
-    "invalid_examples": [
-      "0.0575",
       "5.75"
     ],
-    "rule_en": "Impedance: a percentage with a space before the % sign, e.g. 5.75 %.",
-    "rule_fr": "Impédance : un pourcentage avec une espace avant le signe %, p. ex. 5.75 %.",
+    "invalid_examples": [
+      "TBD",
+      "5.75 %"
+    ],
+    "rule_en": "Short-circuit impedance: a number in % greater than 0, entered without the unit.",
+    "rule_fr": "Impédance de court-circuit : un nombre en % supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_LampLightSourceType": {
@@ -9210,33 +9412,60 @@
     "rule_fr": "Classe de lit de pose : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_ChamberSize": {
-    "revit_data_type": "TEXT",
+  "OB_ChamberLength": {
+    "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
-    "type": "text",
+    "type": "number",
     "unit": "mm",
     "allowed": null,
-    "pattern": "^([0-9]+ dia\\.|[0-9]+ x [0-9]+)$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
-    "min_exclusive": false,
+    "min_exclusive": true,
     "placeholders_rejected": [
       "TBD",
       "N/A",
+      "0",
       "Default",
-      "<By Category>",
-      "Generic"
+      "<By Category>"
     ],
     "valid_examples": [
-      "1200 dia.",
-      "1500 x 1200"
+      "1200"
     ],
     "invalid_examples": [
-      "1200",
-      "48 in dia."
+      "TBD",
+      "1200 mm"
     ],
-    "rule_en": "Chamber size: the diameter in whole millimetres followed by \"dia.\" (e.g. 1200 dia.), or length x width in millimetres.",
-    "rule_fr": "Dimensions de la chambre : le diamètre en millimètres entiers suivi de « dia. » (p. ex. 1200 dia.), ou longueur x largeur en millimètres.",
+    "rule_en": "Chamber length or diameter: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Longueur ou diamètre de la chambre : un nombre en mm supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_ChamberWidth": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "1200"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "1200 mm"
+    ],
+    "rule_en": "Chamber width: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Largeur de la chambre : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_CoordinateReferenceSystem": {
@@ -9325,33 +9554,60 @@
     "rule_fr": "Pente transversale : un nombre en % de 0 à 100, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CulvertOpening": {
-    "revit_data_type": "TEXT",
+  "OB_CulvertInternalWidth": {
+    "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
-    "type": "text",
+    "type": "number",
     "unit": "mm",
     "allowed": null,
-    "pattern": "^([0-9]+ x [0-9]+|[0-9]+ dia\\.)$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
-    "min_exclusive": false,
+    "min_exclusive": true,
     "placeholders_rejected": [
       "TBD",
       "N/A",
+      "0",
       "Default",
-      "<By Category>",
-      "Generic"
+      "<By Category>"
     ],
     "valid_examples": [
-      "2400 x 1800",
-      "1200 dia."
-    ],
-    "invalid_examples": [
-      "8 x 6 ft",
       "2400"
     ],
-    "rule_en": "Culvert opening: internal width x clear depth in whole millimetres (e.g. 2400 x 1800), or the diameter followed by \"dia.\" for round culverts.",
-    "rule_fr": "Ouverture du ponceau : largeur intérieure x hauteur libre en millimètres entiers (p. ex. 2400 x 1800), ou le diamètre suivi de « dia. » pour un ponceau circulaire.",
+    "invalid_examples": [
+      "TBD",
+      "2400 mm"
+    ],
+    "rule_en": "Culvert internal width: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Largeur intérieure du ponceau : un nombre en mm supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_CulvertClearDepth": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "1800"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "1800 mm"
+    ],
+    "rule_en": "Culvert clear depth: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Hauteur libre du ponceau : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_CurbType": {
@@ -10005,6 +10261,7 @@
     "allowed": [
       "FLEXIBLE",
       "RIGID",
+      "UNITPAVERS",
       "USERDEFINED",
       "NOTDEFINED"
     ],
@@ -10544,33 +10801,60 @@
     "rule_fr": "Code de conception et surcharge routière : CSA S6, deux-points, année d’édition (2 chiffres), virgule, puis le modèle de charge CL, p. ex. CSA S6:19, CL-625.",
     "source": "OpenBEP proposal"
   },
-  "OB_DesignMovementRange": {
-    "revit_data_type": "TEXT",
+  "OB_MovementRangeLongitudinal": {
+    "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
-    "type": "text",
+    "type": "number",
     "unit": "mm",
     "allowed": null,
-    "pattern": "^±[0-9]+ long\\. / ±[0-9]+ trans\\.$",
-    "min": null,
+    "pattern": null,
+    "min": 0,
     "max": null,
-    "min_exclusive": false,
+    "min_exclusive": true,
     "placeholders_rejected": [
       "TBD",
       "N/A",
+      "0",
       "Default",
-      "<By Category>",
-      "Generic"
+      "<By Category>"
     ],
     "valid_examples": [
-      "±75 long. / ±10 trans.",
-      "±50 long. / ±0 trans."
+      "75"
     ],
     "invalid_examples": [
-      "75 mm",
-      "+/-75"
+      "TBD",
+      "75 mm"
     ],
-    "rule_en": "Design movement range: longitudinal and transverse ranges in whole millimetres, e.g. ±75 long. / ±10 trans.",
-    "rule_fr": "Amplitude de déplacement de conception : amplitudes longitudinale et transversale en millimètres entiers, p. ex. ±75 long. / ±10 trans.",
+    "rule_en": "Design movement, longitudinal: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Déplacement de calcul, longitudinal : un nombre en mm supérieur à 0, saisi sans l’unité.",
+    "source": "OpenBEP proposal"
+  },
+  "OB_MovementRangeTransverse": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "10"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "10 mm"
+    ],
+    "rule_en": "Design movement, transverse: a number in mm greater than 0, entered without the unit.",
+    "rule_fr": "Déplacement de calcul, transversal : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_DisplacementAccommodated": {
@@ -10782,12 +11066,12 @@
     "type": "enum",
     "unit": null,
     "allowed": [
-      "LEFTDEVIATION",
       "LEFT_LEFTDEVIATION",
       "LEFT_RIGHTDEVIATION",
-      "RIGHTDEVIATION",
+      "LEFTDEVIATION",
       "RIGHT_LEFTDEVIATION",
       "RIGHT_RIGHTDEVIATION",
+      "RIGHTDEVIATION",
       "SYMETRIC",
       "OTHER",
       "NOTKNOWN",
@@ -11792,5 +12076,36 @@
     "rule_en": "Wearing surface / waterproofing: any non-empty text; placeholders such as TBD, N/A, Default, <By Category> or Generic are rejected.",
     "rule_fr": "Couche de roulement / imperméabilisation : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
+  },
+  "OB_InfoStatus": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "enum",
+    "unit": null,
+    "allowed": [
+      "STAMPED",
+      "CONVERTED",
+      "UNKNOWN"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default"
+    ],
+    "valid_examples": [
+      "STAMPED",
+      "CONVERTED"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "stamped type"
+    ],
+    "rule_en": "Information status (stamped / converted / unknown): exactly one of the values in the allowed list, e.g. STAMPED.",
+    "rule_fr": "Statut de l’information (scellée / convertie / inconnue) : exactement une des valeurs de la liste permise, p. ex. STAMPED.",
+    "source": "OpenBEP list (lod/spec.json); IFC 4.3 values where IFC has a list"
   }
 }

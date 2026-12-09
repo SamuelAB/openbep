@@ -413,9 +413,9 @@
    "Definition": "Système de glissière et niveau d’essai de choc."
   },
   {
-   "Code": "OB_BaseDriveArrangement",
-   "Name": "Socle / entraînement",
-   "Definition": "Type de socle et mode d’accouplement."
+   "Code": "OB_BaseType",
+   "Name": "Type de socle",
+   "Definition": "Appui de la pompe : sur châssis, sur socle, ou ni l’un ni l’autre."
   },
   {
    "Code": "OB_BasicInsulationLevel",
@@ -488,9 +488,19 @@
    "Definition": "Mode de régulation du débit du ventilateur."
   },
   {
-   "Code": "OB_CarInsideDimensions",
-   "Name": "Dimensions intérieures de la cabine",
-   "Definition": "Largeur x profondeur x hauteur libres de la cabine."
+   "Code": "OB_CarClearDepth",
+   "Name": "Profondeur libre de la cabine",
+   "Definition": "Profondeur libre à l’intérieur de la cabine."
+  },
+  {
+   "Code": "OB_CarClearHeight",
+   "Name": "Hauteur libre de la cabine",
+   "Definition": "Hauteur libre à l’intérieur de la cabine."
+  },
+  {
+   "Code": "OB_CarClearWidth",
+   "Name": "Largeur libre de la cabine",
+   "Definition": "Largeur libre à l’intérieur de la cabine."
   },
   {
    "Code": "OB_CatalogueArticleNumber",
@@ -503,9 +513,14 @@
    "Definition": "Système de plafond, type de carreau et de suspension."
   },
   {
-   "Code": "OB_ChamberSize",
-   "Name": "Dimensions de la chambre",
-   "Definition": "Diamètre de la chambre ou longueur x largeur."
+   "Code": "OB_ChamberLength",
+   "Name": "Longueur ou diamètre de la chambre",
+   "Definition": "Longueur intérieure de la chambre, ou son diamètre si elle est ronde."
+  },
+  {
+   "Code": "OB_ChamberWidth",
+   "Name": "Largeur de la chambre",
+   "Definition": "Largeur intérieure de la chambre. Pour une chambre ronde, inscrire de nouveau le diamètre."
   },
   {
    "Code": "OB_CircuitDesignation",
@@ -603,6 +618,11 @@
    "Definition": "Code du mode de refroidissement du transformateur ou de l’inductance."
   },
   {
+   "Code": "OB_CoolingSetPoint",
+   "Name": "Consigne de climatisation",
+   "Definition": "Température de calcul de la pièce en saison de climatisation."
+  },
+  {
    "Code": "OB_CoordinateReferenceSystem",
    "Name": "Système de référence de coordonnées",
    "Definition": "Système de référence horizontal et projection, et système de référence vertical."
@@ -628,9 +648,14 @@
    "Definition": "Configuration de la prise de courant (CSA C22.2 No. 42)."
   },
   {
-   "Code": "OB_CulvertOpening",
-   "Name": "Ouverture du ponceau",
-   "Definition": "Largeur intérieure et hauteur libre d’un ponceau."
+   "Code": "OB_CulvertClearDepth",
+   "Name": "Hauteur libre du ponceau",
+   "Definition": "Hauteur libre d’un ponceau."
+  },
+  {
+   "Code": "OB_CulvertInternalWidth",
+   "Name": "Largeur intérieure du ponceau",
+   "Definition": "Largeur intérieure d’un ponceau."
   },
   {
    "Code": "OB_CurbType",
@@ -678,9 +703,14 @@
    "Definition": "Édition de la norme de calcul et modèle de charge vive."
   },
   {
-   "Code": "OB_DesignFlows",
-   "Name": "Débits de conception",
-   "Definition": "Débits de calcul de chaque côté. Aucune propriété IFC commune."
+   "Code": "OB_DesignFlowPrimary",
+   "Name": "Débit de conception, côté primaire",
+   "Definition": "Débit de calcul du côté primaire. Aucune propriété IFC commune."
+  },
+  {
+   "Code": "OB_DesignFlowSecondary",
+   "Name": "Débit de conception, côté secondaire",
+   "Definition": "Débit de calcul du côté secondaire. Aucune propriété IFC commune."
   },
   {
    "Code": "OB_DesignHead",
@@ -696,11 +726,6 @@
    "Code": "OB_DesignLiveLoad",
    "Name": "Surcharge d'utilisation",
    "Definition": "Surcharge prescrite utilisée pour la conception (CNB, partie 4). Jeu de propriétés du donneur d’ouvrage."
-  },
-  {
-   "Code": "OB_DesignMovementRange",
-   "Name": "Course de déplacement de calcul",
-   "Definition": "Plage de déplacement longitudinal et transversal."
   },
   {
    "Code": "OB_DesignSag",
@@ -721,11 +746,6 @@
    "Code": "OB_DesignSupplyTemperature",
    "Name": "Température d'alimentation de conception",
    "Definition": "Température de l’eau de sortie de calcul."
-  },
-  {
-   "Code": "OB_DesignTemperatureSetPoints",
-   "Name": "Consignes de température de conception",
-   "Definition": "Points de consigne de chauffage et de refroidissement."
   },
   {
    "Code": "OB_DesignTension",
@@ -771,6 +791,11 @@
    "Code": "OB_DrainageProvisions",
    "Name": "Dispositif de drainage",
    "Definition": "Drainage derrière le mur."
+  },
+  {
+   "Code": "OB_DriveConnectionType",
+   "Name": "Type d’entraînement",
+   "Definition": "Mode d’entraînement de la pompe par le moteur : entraînement direct, par courroie ou par accouplement."
   },
   {
    "Code": "OB_DriveType",
@@ -973,6 +998,11 @@
    "Definition": "Combustion à allure fixe, à deux allures ou modulante."
   },
   {
+   "Code": "OB_FixtureFlowRate",
+   "Name": "Débit de l’appareil",
+   "Definition": "Débit d’eau d’un robinet, d’une douche ou d’un autre appareil à écoulement (crédits d’efficacité hydrique et énergétique). Inscrire 0 pour un appareil qui ne fait que chasser."
+  },
+  {
    "Code": "OB_FlowArrangement",
    "Name": "Disposition des écoulements",
    "Definition": "Contre-courant, courant croisé ou courant parallèle."
@@ -983,9 +1013,9 @@
    "Definition": "Coefficient de débit utilisé pour l’équilibrage et le dimensionnement des vannes de régulation."
   },
   {
-   "Code": "OB_FlowRateFlushVolume",
-   "Name": "Débit / volume de chasse",
-   "Definition": "Consommation d’eau par chasse ou par minute (crédits d’efficacité hydrique et énergétique). Aucune propriété IFC standard."
+   "Code": "OB_FlushVolume",
+   "Name": "Volume de chasse",
+   "Definition": "Eau utilisée par chasse (crédits d’efficacité hydrique). Inscrire 0 pour un appareil sans chasse."
   },
   {
    "Code": "OB_FromToStructure",
@@ -1118,6 +1148,11 @@
    "Definition": "Puissance calorifique nominale. Aucune propriété IFC commune."
   },
   {
+   "Code": "OB_HeatingSetPoint",
+   "Name": "Consigne de chauffage",
+   "Definition": "Température de calcul de la pièce en saison de chauffage."
+  },
+  {
    "Code": "OB_HeatRecoveryEffectivenessPercent",
    "Name": "Efficacité de récupération",
    "Definition": "Efficacité sensible de la section de récupération de chaleur."
@@ -1141,11 +1176,6 @@
    "Code": "OB_IIC",
    "Name": "Indice d’isolation aux bruits d’impact (IIC)",
    "Definition": "Indice d’isolation aux bruits d’impact du plancher, un nombre entier de 20 à 80."
-  },
-  {
-   "Code": "OB_Impedance",
-   "Name": "Impédance",
-   "Definition": "Impédance de court-circuit."
   },
   {
    "Code": "OB_InfillType",
@@ -1381,6 +1411,16 @@
    "Code": "OB_MoveableTemporary",
    "Name": "Amovible",
    "Definition": "La glissière est mobile ou temporaire."
+  },
+  {
+   "Code": "OB_MovementRangeLongitudinal",
+   "Name": "Déplacement de calcul, longitudinal",
+   "Definition": "Déplacement de calcul dans l’axe du pont, de chaque côté de la position de réglage (75 signifie plus ou moins 75 mm)."
+  },
+  {
+   "Code": "OB_MovementRangeTransverse",
+   "Name": "Déplacement de calcul, transversal",
+   "Definition": "Déplacement de calcul perpendiculaire à l’axe du pont, de chaque côté de la position de réglage (10 signifie plus ou moins 10 mm)."
   },
   {
    "Code": "OB_NetworkHeadEndReference",
@@ -1833,6 +1873,11 @@
    "Definition": "Courant de défaut que l’appareil peut interrompre."
   },
   {
+   "Code": "OB_ShortCircuitImpedance",
+   "Name": "Impédance de court-circuit",
+   "Definition": "Impédance de court-circuit, en pourcentage."
+  },
+  {
    "Code": "OB_ShortTimeWithstandCurrent",
    "Name": "Courant de courte durée admissible assigné",
    "Definition": "Courant de défaut que l’équipement supporte sans dommage pendant sa durée assignée."
@@ -1848,9 +1893,14 @@
    "Definition": "Réglementation, danger, indication, orientation, identification de local ..."
   },
   {
-   "Code": "OB_SignSize",
-   "Name": "Dimensions du panneau",
-   "Definition": "Largeur x hauteur."
+   "Code": "OB_SignHeight",
+   "Name": "Hauteur du panneau",
+   "Definition": "Hauteur de la face du panneau."
+  },
+  {
+   "Code": "OB_SignWidth",
+   "Name": "Largeur du panneau",
+   "Definition": "Largeur de la face du panneau."
   },
   {
    "Code": "OB_SingleLineDiagramReference",

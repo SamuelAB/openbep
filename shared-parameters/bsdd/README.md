@@ -13,8 +13,8 @@ The bSDD is buildingSMART's free service where organisations publish their data 
 
 The list was compared on 2026-12-06 with the dictionaries published in bSDD (IFC 4.3, ETIM 10.1, CAFM-Connect, the Dutch ILS dictionaries, DM BIM Information Requirements, CCI Construction, NL-SfB, Uniclass 2015 and others). Three things they do were adopted here:
 
-- **A link to IFC instead of a silent copy.** 194 OpenBEP parameters match a property IFC 4.3 already defines. Each now carries a relation (`IsSimilarTo`) to that IFC property, so software can follow it. "Similar", not "equal", because some differ on purpose: IFC's fire rating is free text, OpenBEP's is a number of minutes.
-- **The values an enumerated parameter accepts.** 16 enumerated parameters take IFC's own list of values (the list's example value is one of them), `OB_InfoStatus` lists its three values, and the fire ratings list their minutes. 11 enumerated parameters still have no list of values: writing those lists is open work before version 1.0.
+- **A link to IFC instead of a silent copy.** 201 OpenBEP parameters match a property IFC 4.3 already defines. Each now carries a relation (`IsSimilarTo`) to that IFC property, so software can follow it. "Similar", not "equal", because some differ on purpose: IFC's fire rating is free text, OpenBEP's is a number of minutes.
+- **The values an enumerated parameter accepts.** Every enumerated parameter lists its coded values (32 parameters on the element types, 30 names). The lists live in `lod/spec.json` and are IFC 4.3's own where IFC has one; the fire ratings list their minutes. A name used on several element types with a list each (`OB_MountingType`) carries all of them here.
 - **The physical dimension of a unit** (ISO 80000), as ETIM gives it, where the unit is a simple one.
 
 ## What is checked, and what is not
