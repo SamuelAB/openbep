@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../why/why.css?v=a6230e49">
-<link rel="stylesheet" href="../home.css?v=4555ad2b">
+<link rel="stylesheet" href="../home.css?v=024ed989">
 <link rel="stylesheet" href="../assets/icons.css?v=a8208fb5">
 </head>
 <body class="home">
@@ -62,50 +62,66 @@
       <p class="fine">無料でオープンです。このサイトでは、作業内容はお使いのブラウザの中だけに保存されます。機密情報を含む実際のプロジェクトでは、<a href="https://github.com/SamuelAB/openbep/blob/main/docs/self-hosting.md">自社でコピーを運用してください</a>。</p>
     </div>
     <svg class="scene" viewBox="0 0 640 340" role="img" aria-labelledby="sceneT">
-    <title id="sceneT">図：オフィスビル、学校、高層ビル、列車が走る橋、送電線が同じ地盤の上に並び、背景に地球儀があります。ラベルは各要素が達すべき詳細度（LOD）を示し、階には 2ND-FLR などのOpenBEPの名前が付いています。</title>
+    <title id="sceneT">図：オフィスビル、学校、高層ビル、列車が走る橋、送電線が同じ地盤の上に並び、背景に地球儀があります。ラベルは各要素が達すべき詳細度（LOD）を示し、階には 2ND-FLR などのOpenBEPの名前が付いています。図は詳細度を順にたどります。LOD 100 では単純なボリューム、LOD 300 では詳細な要素になり、オフィスビルの壁はさらに LOD 400、そして検証済みの LOD 500 へ進みます。</title>
     <defs>
       <pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20" fill="none"/></pattern>
       <pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern>
       <clipPath id="cw"><rect x="398" y="291" width="158" height="10"/><rect x="408" y="303" width="140" height="10"/></clipPath>
       <clipPath id="ct"><rect x="377" y="236" width="195" height="22"/></clipPath>
+      <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop class="sg0" offset="0"/><stop class="sg1" offset="1"/></linearGradient>
     </defs>
     <rect width="640" height="340" fill="url(#gp)"/>
     <circle class="globe-fill" cx="485" cy="118" r="96"/>
     <g class="globe"><circle cx="485" cy="118" r="96"/><ellipse class="mer m1" cx="485" cy="118" rx="96" ry="96"/><ellipse class="mer m2" cx="485" cy="118" rx="96" ry="96"/><ellipse class="mer m3" cx="485" cy="118" rx="96" ry="96"/><ellipse class="mer m4" cx="485" cy="118" rx="96" ry="96"/><line x1="389" y1="118" x2="581" y2="118"/><line x1="402" y1="70" x2="568" y2="70"/><line x1="402" y1="166" x2="568" y2="166"/></g>
-    <g class="b lv1"><text class="lvtxt" x="16" y="286">1ST-FLR</text></g>
-    <g class="b lv2"><line class="level" x1="16" y1="250" x2="58" y2="250"/><text class="lvtxt" x="16" y="246">2ND-FLR</text></g>
-    <g class="b lv3"><line class="level" x1="16" y1="210" x2="58" y2="210"/><text class="lvtxt" x="16" y="206">3RD-FLR</text></g>
-    <g class="b lv4"><line class="level" x1="16" y1="170" x2="58" y2="170"/><text class="lvtxt" x="16" y="166">4-ROOF</text></g>
-    <g class="b drop f1"><rect class="fill" x="60" y="250" width="140" height="40"/><path class="ln" d="M60 290V250M200 290V250"/>
-      <g class="glass"><rect x="72" y="258" width="16" height="20"/><rect x="98" y="258" width="16" height="20"/><rect x="122" y="261" width="20" height="29"/><rect x="150" y="258" width="16" height="20"/><rect x="176" y="258" width="16" height="20"/></g></g>
-    <g class="b drop f2"><rect class="fill" x="60" y="210" width="140" height="40"/><path class="ln" d="M60 250V210M200 250V210"/><line class="thin" x1="60" y1="250" x2="200" y2="250"/>
-      <g class="glass"><rect x="72" y="218" width="16" height="22"/><rect x="98" y="218" width="16" height="22"/><rect x="124" y="218" width="16" height="22"/><rect x="150" y="218" width="16" height="22"/><rect x="176" y="218" width="16" height="22"/></g></g>
-    <g class="b drop f3"><rect class="fill" x="60" y="170" width="140" height="40"/><path class="ln" d="M60 210V170H200V210"/><line class="thin" x1="60" y1="210" x2="200" y2="210"/>
-      <g class="glass"><rect x="72" y="178" width="16" height="22"/><rect x="98" y="178" width="16" height="22"/><rect x="124" y="178" width="16" height="22"/><rect x="150" y="178" width="16" height="22"/><rect x="176" y="178" width="16" height="22"/></g></g>
-    <g class="b tree-g"><circle class="tree" cx="210" cy="272" r="11"/><line class="ln" x1="210" y1="283" x2="210" y2="290"/></g>
-    <g class="b drop sch"><rect class="solid" x="224" y="238" width="94" height="52"/>
-      <g class="glass"><rect x="234" y="252" width="18" height="16"/><rect x="290" y="252" width="18" height="16"/><rect x="263" y="264" width="16" height="26"/></g></g>
-    <polygon class="solid b drop roof" points="216,240 271,204 326,240"/>
-    <line class="ln b grow mast" x1="355" y1="34" x2="355" y2="52"/>
-    <g class="b grow twr"><rect class="glass" x="334" y="52" width="42" height="238"/>
-      <g class="thin"><line x1="344.5" y1="52" x2="344.5" y2="290"/><line x1="355" y1="52" x2="355" y2="290"/><line x1="365.5" y1="52" x2="365.5" y2="290"/></g>
+    <!-- LOD 100: plain masses. Hidden in the final frame. -->
+    <rect class="mass e1" x="60" y="170" width="140" height="120"/>
+    <path class="mass e2" d="M224 290V238L271 204L318 238V290Z"/>
+    <rect class="mass e3" x="334" y="52" width="42" height="238"/>
+    <g class="mass e4"><rect x="384" y="262" width="14" height="28"/><rect x="554" y="262" width="14" height="28"/><rect x="380" y="251" width="192" height="11"/></g>
+    <path class="mass e5" d="M585 290L595 178H605L615 290Z"/>
+    <!-- LOD 200 (class l2) and LOD 300 (class l3) -->
+    <g class="l2 lv1"><text class="lvtxt" x="16" y="286">1ST-FLR</text></g>
+    <g class="l2 lv2"><line class="level" x1="16" y1="250" x2="58" y2="250"/><text class="lvtxt" x="16" y="246">2ND-FLR</text></g>
+    <g class="l2 lv3"><line class="level" x1="16" y1="210" x2="58" y2="210"/><text class="lvtxt" x="16" y="206">3RD-FLR</text></g>
+    <g class="l2 lv4"><line class="level" x1="16" y1="170" x2="58" y2="170"/><text class="lvtxt" x="16" y="166">4-ROOF</text></g>
+    <g class="l2 drop f1"><rect class="fill" x="60" y="250" width="140" height="40"/><path class="ln" d="M60 290V250M200 290V250"/>
+      <g class="glass l3"><rect x="72" y="258" width="16" height="20"/><rect x="98" y="258" width="16" height="20"/><rect x="122" y="261" width="20" height="29"/><rect x="150" y="258" width="16" height="20"/><rect x="176" y="258" width="16" height="20"/></g></g>
+    <g class="l2 drop f2"><rect class="fill" x="60" y="210" width="140" height="40"/><path class="ln" d="M60 250V210M200 250V210"/><line class="thin" x1="60" y1="250" x2="200" y2="250"/>
+      <g class="glass l3"><rect x="72" y="218" width="16" height="22"/><rect x="98" y="218" width="16" height="22"/><rect x="124" y="218" width="16" height="22"/><rect x="150" y="218" width="16" height="22"/><rect x="176" y="218" width="16" height="22"/></g></g>
+    <g class="l2 drop f3"><rect class="fill" x="60" y="170" width="140" height="40"/><path class="ln" d="M60 210V170H200V210"/><line class="thin" x1="60" y1="210" x2="200" y2="210"/>
+      <g class="glass l3"><rect x="72" y="178" width="16" height="22"/><rect x="98" y="178" width="16" height="22"/><rect x="124" y="178" width="16" height="22"/><rect x="150" y="178" width="16" height="22"/><rect x="176" y="178" width="16" height="22"/></g></g>
+    <!-- LOD 400: fabrication detail on the office wall (joints, mullions, fixings). Hidden in the final frame. -->
+    <g class="k k3"><path class="kd" pathLength="1" d="M93 170V210M119 170V210M145 170V210M171 170V210"/><path class="kd" pathLength="1" d="M80 178V200 M72 185.5H88 M106 178V200 M98 185.5H114 M132 178V200 M124 185.5H140 M158 178V200 M150 185.5H166 M184 178V200 M176 185.5H192"/><circle cx="93" cy="174" r="1.5"/><circle cx="93" cy="206" r="1.5"/><circle cx="119" cy="174" r="1.5"/><circle cx="119" cy="206" r="1.5"/><circle cx="145" cy="174" r="1.5"/><circle cx="145" cy="206" r="1.5"/><circle cx="171" cy="174" r="1.5"/><circle cx="171" cy="206" r="1.5"/></g>
+    <g class="k k2"><path class="kd" pathLength="1" d="M93 210V250M119 210V250M145 210V250M171 210V250"/><path class="kd" pathLength="1" d="M80 218V240 M72 225.5H88 M106 218V240 M98 225.5H114 M132 218V240 M124 225.5H140 M158 218V240 M150 225.5H166 M184 218V240 M176 225.5H192"/><circle cx="93" cy="214" r="1.5"/><circle cx="93" cy="246" r="1.5"/><circle cx="119" cy="214" r="1.5"/><circle cx="119" cy="246" r="1.5"/><circle cx="145" cy="214" r="1.5"/><circle cx="145" cy="246" r="1.5"/><circle cx="171" cy="214" r="1.5"/><circle cx="171" cy="246" r="1.5"/></g>
+    <g class="k k1"><path class="kd" pathLength="1" d="M93 250V290M119 250V290M145 250V290M171 250V290"/><path class="kd" pathLength="1" d="M80 258V278 M72 265.5H88 M106 258V278 M98 265.5H114 M132 261V290 M158 258V278 M150 265.5H166 M184 258V278 M176 265.5H192"/><circle cx="93" cy="254" r="1.5"/><circle cx="93" cy="286" r="1.5"/><circle cx="119" cy="254" r="1.5"/><circle cx="119" cy="286" r="1.5"/><circle cx="145" cy="254" r="1.5"/><circle cx="145" cy="286" r="1.5"/><circle cx="171" cy="254" r="1.5"/><circle cx="171" cy="286" r="1.5"/></g>
+    <g class="scan"><rect x="54" y="150" width="152" height="20" fill="url(#sg)"/><line x1="54" y1="170" x2="206" y2="170"/></g>
+    <g class="l3 pop tree-g"><circle class="tree" cx="210" cy="272" r="11"/><line class="ln" x1="210" y1="283" x2="210" y2="290"/></g>
+    <g class="l2 drop sch"><rect class="solid" x="224" y="238" width="94" height="52"/>
+      <g class="glass l3"><rect x="234" y="252" width="18" height="16"/><rect x="290" y="252" width="18" height="16"/><rect x="263" y="264" width="16" height="26"/></g></g>
+    <polygon class="solid l2 drop roof" points="216,240 271,204 326,240"/>
+    <line class="ln l3 grow mast" x1="355" y1="34" x2="355" y2="52"/>
+    <g class="l2 grow twr"><rect class="fill" x="334" y="52" width="42" height="238"/>
+      <rect class="glass l3" x="334" y="52" width="42" height="238"/>
+      <g class="thin l3 twm"><line x1="344.5" y1="52" x2="344.5" y2="290"/><line x1="355" y1="52" x2="355" y2="290"/><line x1="365.5" y1="52" x2="365.5" y2="290"/></g>
+      <g class="thin twf"><line class="l3" x1="334" y1="248" x2="376" y2="248"/><line class="l3" x1="334" y1="220" x2="376" y2="220"/><line class="l3" x1="334" y1="192" x2="376" y2="192"/><line class="l3" x1="334" y1="164" x2="376" y2="164"/><line class="l3" x1="334" y1="136" x2="376" y2="136"/><line class="l3" x1="334" y1="108" x2="376" y2="108"/><line class="l3" x1="334" y1="80" x2="376" y2="80"/></g>
       <rect class="ln" x="334" y="52" width="42" height="238"/></g>
-    <g class="thin twf"><line class="b" x1="334" y1="248" x2="376" y2="248"/><line class="b" x1="334" y1="220" x2="376" y2="220"/><line class="b" x1="334" y1="192" x2="376" y2="192"/><line class="b" x1="334" y1="164" x2="376" y2="164"/><line class="b" x1="334" y1="136" x2="376" y2="136"/><line class="b" x1="334" y1="108" x2="376" y2="108"/><line class="b" x1="334" y1="80" x2="376" y2="80"/></g>
-    <g class="b grow piers"><rect x="384" y="262" width="14" height="28" fill="url(#hp)" class="thin"/><rect x="554" y="262" width="14" height="28" fill="url(#hp)" class="thin"/></g>
-    <path class="ln b draw arch" pathLength="1" d="M398 262 Q476 170 554 262"/>
-    <g class="thin b grow hang"><line x1="420" y1="239.7" x2="420" y2="256"/><line x1="440" y1="225.8" x2="440" y2="256"/><line x1="460" y1="217.9" x2="460" y2="256"/><line x1="476" y1="216" x2="476" y2="256"/><line x1="492" y1="217.9" x2="492" y2="256"/><line x1="512" y1="225.8" x2="512" y2="256"/><line x1="532" y1="239.7" x2="532" y2="256"/></g>
-    <rect class="solid b deck" x="380" y="256" width="192" height="6"/>
+    <g class="l2 grow piers"><rect x="384" y="262" width="14" height="28" fill="url(#hp)" class="thin"/><rect x="554" y="262" width="14" height="28" fill="url(#hp)" class="thin"/></g>
+    <path class="ln l3 draw arch" pathLength="1" d="M398 262 Q476 170 554 262"/>
+    <g class="thin l3 grow hang"><line x1="420" y1="239.7" x2="420" y2="256"/><line x1="440" y1="225.8" x2="440" y2="256"/><line x1="460" y1="217.9" x2="460" y2="256"/><line x1="476" y1="216" x2="476" y2="256"/><line x1="492" y1="217.9" x2="492" y2="256"/><line x1="512" y1="225.8" x2="512" y2="256"/><line x1="532" y1="239.7" x2="532" y2="256"/></g>
+    <rect class="solid l2 deck" x="380" y="256" width="192" height="6"/>
     <g clip-path="url(#ct)"><g class="train"><rect class="solid" x="420" y="241" width="104" height="15" rx="6"/>
       <g class="glass"><rect x="429" y="245" width="11" height="6"/><rect x="446" y="245" width="11" height="6"/><rect x="463" y="245" width="11" height="6"/><rect x="480" y="245" width="11" height="6"/><rect x="497" y="245" width="11" height="6"/></g></g></g>
-    <g class="ln b grow pyl"><line x1="589" y1="290" x2="597" y2="178"/><line x1="611" y1="290" x2="603" y2="178"/><line x1="582" y1="190" x2="618" y2="190"/><line x1="586" y1="208" x2="614" y2="208"/>
-      <path class="thin" d="M590 290 L609 260 L593 236 L607 214 L596 196 M610 290 L591 260 L607 236 L593 214 L604 196"/></g>
-    <path class="thin b draw wire w1" pathLength="1" d="M582 190 Q560 204 540 198"/><path class="thin b draw wire w2" pathLength="1" d="M618 190 Q630 198 640 196"/>
+    <g class="ln l2 grow pyl"><line x1="589" y1="290" x2="597" y2="178"/><line x1="611" y1="290" x2="603" y2="178"/><line x1="597" y1="178" x2="603" y2="178"/><line x1="582" y1="190" x2="618" y2="190"/><line x1="586" y1="208" x2="614" y2="208"/></g>
+    <path class="thin l2 draw wire w1" pathLength="1" d="M582 190 Q560 204 540 198"/><path class="thin l2 draw wire w2" pathLength="1" d="M618 190 Q630 198 640 196"/>
     <line class="ground" x1="0" y1="290" x2="398" y2="290"/><line class="ground" x1="554" y1="290" x2="640" y2="290"/>
     <rect x="0" y="291" width="398" height="9" fill="url(#hp)"/><rect x="554" y="291" width="86" height="9" fill="url(#hp)"/>
     <g clip-path="url(#cw)"><path class="globe water" style="opacity:.8" d="M358 298 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M368 310 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
-    <g class="tag b t1"><line x1="178" y1="190" x2="168" y2="146"/><circle class="ping" cx="178" cy="190" r="3"/><circle cx="178" cy="190" r="3"/><rect x="126" y="128" width="83" height="19"/><text x="134" y="141">壁 · LOD 300</text></g>
-    <g class="tag b t2"><line x1="476" y1="262" x2="476" y2="314"/><circle class="ping" cx="476" cy="259" r="3"/><circle cx="476" cy="259" r="3"/><rect x="430" y="314" width="92" height="19"/><text x="438" y="327">橋梁 · LOD 300</text></g>
-    <g class="tag b t3"><line x1="600" y1="200" x2="600" y2="166"/><circle class="ping" cx="600" cy="200" r="3"/><circle cx="600" cy="200" r="3"/><rect x="544" y="148" width="92" height="19"/><text x="552" y="161">鉄塔 · LOD 200</text></g>
+    <!-- Tags: translate only the word before "· LOD". The numbers cross-fade; the last one (class nf) is the final frame. -->
+    <g class="tag t1"><line x1="178" y1="190" x2="168" y2="146"/><circle class="ping" cx="178" cy="190" r="3"/><circle cx="178" cy="190" r="3"/><rect x="142" y="128" width="74" height="19"/><g class="v"><line x1="178" y1="190" x2="168" y2="146"/><rect x="142" y="128" width="89" height="19"/></g><text text-anchor="end" x="187.5" y="141">壁 · LOD</text><text class="n n100" x="190.5" y="141">100</text><text class="n n200" x="190.5" y="141">200</text><text class="n n300" x="190.5" y="141">300</text><text class="n n400" x="190.5" y="141">400</text><text class="n n500 nf" x="190.5" y="141">500</text><g class="v"><path class="ck" d="M213.5 137.8l2.6 2.6 4.8-5.4"/><g class="badge"><circle cx="178" cy="190" r="7.5"/><path class="ck" d="M174.1 190.3l2.7 2.7 5-5.6"/></g></g></g>
+    <g class="tag t2"><line x1="476" y1="262" x2="476" y2="314"/><circle class="ping" cx="476" cy="259" r="3"/><circle cx="476" cy="259" r="3"/><rect x="449" y="314" width="80" height="19"/><text text-anchor="end" x="500.5" y="327">橋梁 · LOD</text><text class="n n100" x="503.5" y="327">100</text><text class="n n200" x="503.5" y="327">200</text><text class="n n300h nf" x="503.5" y="327">300</text></g>
+    <g class="tag t3"><line x1="600" y1="200" x2="600" y2="166"/><circle class="ping" cx="600" cy="200" r="3"/><circle cx="600" cy="200" r="3"/><rect x="556" y="148" width="80" height="19"/><text text-anchor="end" x="607.5" y="161">鉄塔 · LOD</text><text class="n n100" x="610.5" y="161">100</text><text class="n n200h nf" x="610.5" y="161">200</text></g>
+    <!-- Stage indicator: tokens only, nothing to translate. -->
+    <g class="stage"><text class="lvtxt" x="16" y="27">LOD</text><g class="st-off"><text x="58" y="27">100</text><text x="84" y="27">200</text><text x="110" y="27">300</text><text x="136" y="27">400</text><text x="162" y="27">500</text></g><rect class="pill" x="149" y="16.5" width="26" height="15" rx="7.5"/><rect class="pill v" x="149" y="16.5" width="26" height="15" rx="7.5"/><text class="n n100" x="58" y="27">100</text><text class="n n200" x="84" y="27">200</text><text class="n n300" x="110" y="27">300</text><text class="n n400" x="136" y="27">400</text><text class="n n500 nf" x="162" y="27">500</text></g>
   </svg>
 
   </section>
