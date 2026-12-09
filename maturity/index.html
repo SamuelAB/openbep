@@ -954,7 +954,7 @@ function example(){const L=document.documentElement.lang||'en';
     tech:{what:{en:'Two review computers with a free viewer for project managers and maintenance.',fr:'Deux postes de revue avec une visionneuse gratuite pour les chargés de projet et l’entretien.',ja:'プロジェクトマネージャーと保守担当用に、無料ビューアを入れたレビュー用PCを2台。'}[L]||'',who:N[1],when:'',cost:{en:'$6,000',fr:'6 000 $',ja:'90万円'}[L]||'$6,000'}};
   return x}
 
-firstOpen(); render();
+firstOpen(); {const h=/^#a-([a-z]+)$/.exec(location.hash||''); if(h&&AREAS.some(a=>a[0]===h[1])) OPEN=h[1];} render(); if(OPEN&&location.hash==='#a-'+OPEN){const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView({block:'start'}),50)}
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')) setTimeout(render,0)});
 })();
 </script>

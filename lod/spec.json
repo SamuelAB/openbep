@@ -805,7 +805,22 @@
    "rk": "shared",
    "rn": "OB_MountingType",
    "guid": "d39a36f7-38c6-5545-ae7a-0cb680643510",
-   "exl": "Recessed"
+   "exl": "Recessed",
+   "vr": {
+    "allowed": [
+     "CABLESPANNED",
+     "FREESTANDING",
+     "POLE_SIDE",
+     "POLE_TOP",
+     "RECESSED",
+     "SURFACE",
+     "SUSPENDED",
+     "TRACKMOUNTED",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "lf_placing_type": {
    "l": "Placing (ceiling / wall / floor ...)",
@@ -835,7 +850,19 @@
    "rk": "shared",
    "rn": "OB_Placing",
    "guid": "fe104e4d-70e4-554e-b596-afeea8ebfd04",
-   "exl": "Ceiling"
+   "exl": "Ceiling",
+   "vr": {
+    "allowed": [
+     "CEILING",
+     "FLOOR",
+     "FURNITURE",
+     "POLE",
+     "WALL",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "lf_total_wattage": {
    "l": "Total wattage",
@@ -1070,7 +1097,22 @@
    ],
    "rk": "shared",
    "rn": "OB_LampLightSourceType",
-   "guid": "6de83961-5206-5b1d-8324-cec7f103b281"
+   "guid": "6de83961-5206-5b1d-8324-cec7f103b281",
+   "vr": {
+    "allowed": [
+     "COMPACTFLUORESCENT",
+     "FLUORESCENT",
+     "HALOGEN",
+     "HIGHPRESSUREMERCURY",
+     "HIGHPRESSURESODIUM",
+     "LED",
+     "METALHALIDE",
+     "OLED",
+     "TUNGSTENFILAMENT",
+     "USERDEFINED",
+     "NOTDEFINED"
+    ]
+   }
   },
   "lf_rated_voltage": {
    "l": "Rated voltage",
@@ -1136,7 +1178,7 @@
    "lf": "Éclairage de sécurité",
    "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "EMERGENCYLIGHT",
+   "ex": "EMERGENCYEXITLIGHT",
    "d": "Whether and how the fixture serves emergency lighting.",
    "ifc": null,
    "rv": [
@@ -1159,7 +1201,18 @@
    "rk": "shared",
    "rn": "OB_EmergencySecurityLightingType",
    "guid": "0ab15a8a-01e8-5a9f-8f14-5a858cc7ac32",
-   "exl": "Emergency light"
+   "exl": "Emergency exit light",
+   "vr": {
+    "allowed": [
+     "BLUEILLUMINATION",
+     "EMERGENCYEXITLIGHT",
+     "SAFETYLIGHT",
+     "WARNINGLIGHT",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "lf_space_sensible_load": {
    "l": "Heat gain to space",
@@ -1938,7 +1991,18 @@
    "rk": "shared",
    "rn": "OB_Shape",
    "guid": "dd95fb12-f6f3-5dba-a1f1-f0d0efecb7ac",
-   "exl": "Square"
+   "exl": "Square",
+   "vr": {
+    "allowed": [
+     "RECTANGULAR",
+     "ROUND",
+     "SLOT",
+     "SQUARE",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "at_face_type": {
    "l": "Face type",
@@ -1968,7 +2032,21 @@
    "rk": "shared",
    "rn": "OB_FaceType",
    "guid": "9a49326b-fb8c-5413-95d7-5099316e4de0",
-   "exl": "Four-way pattern"
+   "exl": "Four-way pattern",
+   "vr": {
+    "allowed": [
+     "DOUBLEDEFLECTION",
+     "EGGCRATE",
+     "FOURWAYPATTERN",
+     "LOUVERED",
+     "PERFORATED",
+     "SIGHTPROOF",
+     "SINGLEDEFLECTION",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "at_mounting_type": {
    "l": "Mounting type",
@@ -1999,7 +2077,17 @@
    "rk": "shared",
    "rn": "OB_MountingType",
    "guid": "d39a36f7-38c6-5545-ae7a-0cb680643510",
-   "exl": "Flat, flush"
+   "exl": "Flat, flush",
+   "vr": {
+    "allowed": [
+     "FLATFLUSH",
+     "LAYIN",
+     "SURFACE",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "at_neck_size": {
    "l": "Neck / connection size",
@@ -2175,7 +2263,16 @@
    "rk": "shared",
    "rn": "OB_Construction",
    "guid": "e406de54-15d6-505b-a214-3421c8583550",
-   "exl": "Factory-built unit"
+   "exl": "Factory-built unit",
+   "vr": {
+    "allowed": [
+     "CONSTRUCTEDONSITE",
+     "MANUFACTUREDITEM",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "ahu_fan_arrangement": {
    "l": "Fan arrangement",
@@ -2205,7 +2302,16 @@
    "rk": "shared",
    "rn": "OB_FanArrangement",
    "guid": "45b04f3d-fd46-5113-b75a-25b3ec629455",
-   "exl": "Draw-through"
+   "exl": "Draw-through",
+   "vr": {
+    "allowed": [
+     "BLOWTHROUGH",
+     "DRAWTHROUGH",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "ahu_supply_airflow": {
    "l": "Design supply airflow",
@@ -2815,7 +2921,18 @@
    "rk": "shared",
    "rn": "OB_MountingType",
    "guid": "d39a36f7-38c6-5545-ae7a-0cb680643510",
-   "exl": "Wall-hung"
+   "exl": "Wall-hung",
+   "vr": {
+    "allowed": [
+     "BACKTOWALL",
+     "COUNTERTOP",
+     "PEDESTAL",
+     "WALLHUNG",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "pf_color": {
    "l": "Colour",
@@ -2875,13 +2992,13 @@
    "rn": "Connector diameter",
    "rk": "builtin"
   },
-  "pf_flow_rate": {
-   "l": "Flow rate / flush volume",
-   "lf": "Débit / volume de chasse",
-   "t": "IfcLabel",
-   "u": "L/min or Lpf",
-   "ex": "4.8 Lpf",
-   "d": "Water use per flush or per minute (water-efficiency and energy credits). No IFC standard property.",
+  "pf_fixture_flow": {
+   "l": "Fixture flow rate",
+   "lf": "Débit de l’appareil",
+   "t": "IfcVolumetricFlowRateMeasure",
+   "u": "L/min",
+   "ex": "5.7",
+   "d": "Water flow of a faucet, shower or other flowing fixture (water-efficiency and energy credits). Write 0 for a fixture that only flushes.",
    "ifc": null,
    "rv": [
     "shared",
@@ -2893,14 +3010,39 @@
     "",
     "TBD",
     "N/A",
-    "0",
     "Default",
     "<By Category>"
    ],
    "ip": [],
    "rk": "shared",
-   "rn": "OB_FlowRateFlushVolume",
-   "guid": "9ead8926-4de9-503d-a6e1-040e95fff1fa"
+   "rn": "OB_FixtureFlowRate",
+   "guid": "11c3bd60-9616-5dd9-87b5-0a2cae504a25"
+  },
+  "pf_flush_volume": {
+   "l": "Flush volume",
+   "lf": "Volume de chasse",
+   "t": "IfcVolumeMeasure",
+   "u": "L",
+   "ex": "4.8",
+   "d": "Water used per flush (water-efficiency credits). Write 0 for a fixture that does not flush.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_FlushVolume",
+   "guid": "379e661e-cef9-5529-a002-c556748b9168"
   },
   "pf_fixture_units": {
    "l": "Fixture units (DFU / WSFU)",
@@ -3051,7 +3193,7 @@
    "lf": "Source d'énergie",
    "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "NATURALGAS",
+   "ex": "GAS",
    "d": "Fuel or energy source used by the equipment.",
    "ifc": "Pset_BoilerTypeCommon.EnergySource / Pset_EngineTypeCommon.EnergySource / Pset_EnergyRequirements.EnergySourceLabel",
    "rv": [
@@ -3075,7 +3217,24 @@
    "rk": "shared",
    "rn": "OB_EnergySourceFuel",
    "guid": "93a71903-5b8d-5f70-9e56-11483977b131",
-   "exl": "Natural gas"
+   "exl": "Natural gas",
+   "vr": {
+    "allowed": [
+     "COAL",
+     "COAL_PULVERIZED",
+     "ELECTRICITY",
+     "GAS",
+     "OIL",
+     "PROPANE",
+     "WOOD",
+     "WOOD_CHIP",
+     "WOOD_PELLET",
+     "WOOD_PULVERIZED",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "bas_ref": {
    "l": "Building automation (BAS) reference",
@@ -3444,7 +3603,15 @@
    "ip": [],
    "rk": "shared",
    "rn": "OB_SupplyInstallResponsibility",
-   "guid": "50832367-e4e9-5f59-a50e-9ce7dbe8dc95"
+   "guid": "50832367-e4e9-5f59-a50e-9ce7dbe8dc95",
+   "vr": {
+    "allowed": [
+     "OFOI",
+     "OFCI",
+     "CFCI",
+     "CFOI"
+    ]
+   }
   },
   "loa_tolerance": {
    "l": "Positional accuracy (as-built)",
@@ -5809,7 +5976,16 @@
    "rk": "shared",
    "rn": "OB_DynamicStaticRating",
    "guid": "63359bc0-18be-5351-a176-1dad46ef0fbc",
-   "exl": "Dynamic"
+   "exl": "Dynamic",
+   "vr": {
+    "allowed": [
+     "DYNAMIC",
+     "STATIC",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "dmp_release_temp": {
    "l": "Release temperature",
@@ -5869,7 +6045,18 @@
    "rk": "shared",
    "rn": "OB_ActuationOperation",
    "guid": "0260cd90-ef56-59c2-a1dd-ad5f936da798",
-   "exl": "Automatic"
+   "exl": "Automatic",
+   "vr": {
+    "allowed": [
+     "AUTOMATIC",
+     "MANUAL",
+     "GRAVITY",
+     "SPRING",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "dmp_leakage": {
    "l": "Leakage when closed",
@@ -6213,7 +6400,25 @@
    "rk": "shared",
    "rn": "OB_Operation",
    "guid": "3dee3c89-ebfc-555a-9116-6d9519a0d58c",
-   "exl": "Lever"
+   "exl": "Lever",
+   "vr": {
+    "allowed": [
+     "DROPWEIGHT",
+     "FLOAT",
+     "HYDRAULIC",
+     "LEVER",
+     "LOCKSHIELD",
+     "MOTORIZED",
+     "PNEUMATIC",
+     "SOLENOID",
+     "SPRING",
+     "THERMOSTATIC",
+     "WHEEL",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "vlv_pressure": {
    "l": "Working / test pressure",
@@ -6414,14 +6619,14 @@
    "rn": "OB_ConnectionSize",
    "guid": "8c9070ea-a722-59a3-be4b-6537d81698c4"
   },
-  "pmp_base": {
-   "l": "Base / drive arrangement",
-   "lf": "Socle / entraînement",
+  "pmp_base_type": {
+   "l": "Base type",
+   "lf": "Type de socle",
    "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "FRAME / DIRECTDRIVE",
-   "d": "Base type and drive connection.",
-   "ifc": "Pset_PumpOccurrence.BaseType / Pset_PumpOccurrence.DriveConnectionType",
+   "ex": "FRAME",
+   "d": "How the pump is supported: on a frame, on a base, or neither.",
+   "ifc": "Pset_PumpOccurrence.BaseType",
    "rv": [
     "shared",
     null
@@ -6437,13 +6642,62 @@
     "Generic"
    ],
    "ip": [
-    "BaseType",
+    "BaseType"
+   ],
+   "rk": "shared",
+   "rn": "OB_BaseType",
+   "guid": "72a62319-4a85-5e1f-80b8-dab58c2d9587",
+   "vr": {
+    "allowed": [
+     "BASE",
+     "FRAME",
+     "NONE",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   },
+   "exl": "On a frame"
+  },
+  "pmp_drive": {
+   "l": "Drive connection",
+   "lf": "Type d’entraînement",
+   "t": "IfcLabel (enum)",
+   "u": null,
+   "ex": "DIRECTDRIVE",
+   "d": "How the motor drives the pump: direct drive, belt drive or coupling.",
+   "ifc": "Pset_PumpOccurrence.DriveConnectionType",
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [
     "DriveConnectionType"
    ],
    "rk": "shared",
-   "rn": "OB_BaseDriveArrangement",
-   "guid": "98f1b834-21bf-57bf-a0c7-7186d596a887",
-   "exl": "On a frame, direct drive"
+   "rn": "OB_DriveConnectionType",
+   "guid": "41afb5f2-9c28-5d03-a57d-f26580395a5a",
+   "vr": {
+    "allowed": [
+     "BELTDRIVE",
+     "COUPLING",
+     "DIRECTDRIVE",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   },
+   "exl": "Direct drive"
   },
   "eq_vfd": {
    "l": "Variable-frequency drive",
@@ -6638,7 +6892,17 @@
    "rk": "shared",
    "rn": "OB_FiringOperatingMode",
    "guid": "dc51359e-0d09-54b2-b2b2-d48bb4f71184",
-   "exl": "Modulating"
+   "exl": "Modulating",
+   "vr": {
+    "allowed": [
+     "FIXED",
+     "MODULATING",
+     "TWOSTEP",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "chl_capacity": {
    "l": "Cooling capacity",
@@ -6955,7 +7219,18 @@
    "rk": "shared",
    "rn": "OB_CircuitType",
    "guid": "28e22e34-d9ec-5e8f-8af8-06bf248c5793",
-   "exl": "Open circuit"
+   "exl": "Open circuit",
+   "vr": {
+    "allowed": [
+     "CLOSEDCIRCUITDRY",
+     "CLOSEDCIRCUITDRYWET",
+     "CLOSEDCIRCUITWET",
+     "OPENCIRCUIT",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "fan_airflow": {
    "l": "Design airflow",
@@ -7073,7 +7348,17 @@
    "rk": "shared",
    "rn": "OB_DriveType",
    "guid": "9ebff48b-2f44-596d-a66d-49a1a4fa380e",
-   "exl": "Direct drive"
+   "exl": "Direct drive",
+   "vr": {
+    "allowed": [
+     "BELTDRIVE",
+     "COUPLING",
+     "DIRECTDRIVE",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "fan_capacity_control": {
    "l": "Capacity control",
@@ -7103,14 +7388,26 @@
    "rk": "shared",
    "rn": "OB_CapacityControl",
    "guid": "630c57ff-6a23-509a-8f67-0a2e00767e60",
-   "exl": "Variable speed drive"
+   "exl": "Variable speed drive",
+   "vr": {
+    "allowed": [
+     "BLADEPITCHANGLE",
+     "DISCHARGEDAMPER",
+     "INLETVANE",
+     "TWOSPEED",
+     "VARIABLESPEEDDRIVE",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "fan_mounting": {
    "l": "Mounting",
    "lf": "Montage",
    "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "ROOF",
+   "ex": "MANUFACTUREDCURB",
    "d": "Roof, inline, wall, suspended ...",
    "ifc": "Pset_FanOccurrence.FanMountingType",
    "rv": [
@@ -7132,7 +7429,20 @@
    ],
    "rk": "shared",
    "rn": "OB_MountingType",
-   "guid": "d39a36f7-38c6-5545-ae7a-0cb680643510"
+   "guid": "d39a36f7-38c6-5545-ae7a-0cb680643510",
+   "vr": {
+    "allowed": [
+     "CONCRETEPAD",
+     "DUCTMOUNTED",
+     "FIELDERECTEDCURB",
+     "MANUFACTUREDCURB",
+     "SUSPENDED",
+     "WALLMOUNTED",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "vav_max_flow": {
    "l": "Maximum airflow",
@@ -7197,7 +7507,7 @@
    "lf": "Type de réchauffage",
    "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "WATERCOIL",
+   "ex": "WATERCOILREHEAT",
    "d": "Electric, hydronic or none.",
    "ifc": "Pset_AirTerminalBoxTypeCommon.ReheatType",
    "rv": [
@@ -7220,7 +7530,19 @@
    "rk": "shared",
    "rn": "OB_ReheatType",
    "guid": "ba921ff9-3632-5d57-885b-0dd30e2bd762",
-   "exl": "Hot water coil"
+   "exl": "Hot water coil",
+   "vr": {
+    "allowed": [
+     "ELECTRICALREHEAT",
+     "GASREHEAT",
+     "NONE",
+     "STEAMCOILREHEAT",
+     "WATERCOILREHEAT",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "vav_inlet_size": {
    "l": "Inlet size",
@@ -7333,7 +7655,17 @@
    "rk": "shared",
    "rn": "OB_FlowArrangement",
    "guid": "b799de3d-cedf-5759-bad3-3e8da60fe0be",
-   "exl": "Counterflow"
+   "exl": "Counterflow",
+   "vr": {
+    "allowed": [
+     "COUNTERFLOW",
+     "CROSSFLOW",
+     "PARALLELFLOW",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "hx_plates": {
    "l": "Number of plates",
@@ -7364,13 +7696,13 @@
    "rn": "OB_NumberOfPlates",
    "guid": "21202cce-f046-51dd-b2cd-f095354d6e2b"
   },
-  "hx_design_flows": {
-   "l": "Design flows (primary / secondary)",
-   "lf": "Débits de conception (primaire / secondaire)",
-   "t": "IfcLabel",
+  "hx_flow_primary": {
+   "l": "Design flow, primary side",
+   "lf": "Débit de conception, côté primaire",
+   "t": "IfcVolumetricFlowRateMeasure",
    "u": "L/s",
-   "ex": "12.0 / 11.5",
-   "d": "Design flows on each side. No common IFC property.",
+   "ex": "12.0",
+   "d": "Design flow on the primary side. No common IFC property.",
    "ifc": null,
    "rv": [
     "shared",
@@ -7382,14 +7714,41 @@
     "",
     "TBD",
     "N/A",
+    "0",
     "Default",
-    "<By Category>",
-    "Generic"
+    "<By Category>"
    ],
    "ip": [],
    "rk": "shared",
-   "rn": "OB_DesignFlows",
-   "guid": "b25b2918-a222-5ba5-a9e5-9b8a300231fb"
+   "rn": "OB_DesignFlowPrimary",
+   "guid": "81fb10cd-9faf-5881-b90c-4a438ca755d2"
+  },
+  "hx_flow_secondary": {
+   "l": "Design flow, secondary side",
+   "lf": "Débit de conception, côté secondaire",
+   "t": "IfcVolumetricFlowRateMeasure",
+   "u": "L/s",
+   "ex": "11.5",
+   "d": "Design flow on the secondary side. No common IFC property.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_DesignFlowSecondary",
+   "guid": "b8ffefc0-d72b-5c31-99bb-31f1c39339fd"
   },
   "dhw_storage": {
    "l": "Storage capacity",
@@ -7503,7 +7862,21 @@
    "rk": "shared",
    "rn": "OB_SprinklerType",
    "guid": "af9b1f8c-d4ea-562b-8101-4e1c5f333e21",
-   "exl": "Pendant"
+   "exl": "Pendant",
+   "vr": {
+    "allowed": [
+     "CEILING",
+     "CONCEALED",
+     "CUTOFF",
+     "PENDANT",
+     "RECESSEDPENDANT",
+     "SIDEWALL",
+     "UPRIGHT",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "spk_response": {
    "l": "Response",
@@ -7533,7 +7906,15 @@
    "rk": "shared",
    "rn": "OB_Response",
    "guid": "f1a22acd-b545-56f2-8824-f2ee1b79d17a",
-   "exl": "Quick response"
+   "exl": "Quick response",
+   "vr": {
+    "allowed": [
+     "QUICK",
+     "STANDARD",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "spk_temp": {
    "l": "Temperature rating",
@@ -8020,13 +8401,13 @@
    "rn": "OB_VectorGroup",
    "guid": "235cc176-c2e5-52f2-8df2-e63e890ffffd"
   },
-  "tx_impedance": {
-   "l": "Impedance",
-   "lf": "Impédance",
-   "t": "IfcLabel",
+  "tx_impedance_pct": {
+   "l": "Short-circuit impedance",
+   "lf": "Impédance de court-circuit",
+   "t": "IfcPositiveRatioMeasure",
    "u": "%",
-   "ex": "5.75 %",
-   "d": "Short-circuit impedance.",
+   "ex": "5.75",
+   "d": "Short-circuit impedance, in percent.",
    "ifc": "Pset_TransformerTypeCommon.ShortCircuitVoltage / Pset_TransformerTypeCommon.RealImpedanceRatio",
    "rv": [
     "shared",
@@ -8038,17 +8419,17 @@
     "",
     "TBD",
     "N/A",
+    "0",
     "Default",
-    "<By Category>",
-    "Generic"
+    "<By Category>"
    ],
    "ip": [
     "ShortCircuitVoltage",
     "RealImpedanceRatio"
    ],
    "rk": "shared",
-   "rn": "OB_Impedance",
-   "guid": "b48ae904-c9d7-5e5e-a81e-2a86c2aa898f"
+   "rn": "OB_ShortCircuitImpedance",
+   "guid": "afdaa1db-cb6d-5051-849e-9ebe348ed99d"
   },
   "tx_insulation": {
    "l": "Type (dry / liquid-filled)",
@@ -8499,7 +8880,17 @@
    "rk": "shared",
    "rn": "OB_SwitchFunction",
    "guid": "51ba43d1-70c1-52df-93e9-9f102a6048d8",
-   "exl": "On/off switch"
+   "exl": "On/off switch",
+   "vr": {
+    "allowed": [
+     "DOUBLETHROWSWITCH",
+     "INTERMEDIATESWITCH",
+     "ONOFFSWITCH",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "cs_network_address": {
    "l": "Network / head-end reference",
@@ -8699,14 +9090,14 @@
    "rn": "OB_RatedSpeed",
    "guid": "7d0a0c0b-bc52-5e70-91a2-cb9dd2f5960c"
   },
-  "elv_car_size": {
-   "l": "Car inside dimensions",
-   "lf": "Dimensions intérieures de la cabine",
-   "t": "IfcLabel",
+  "elv_car_width": {
+   "l": "Car clear width",
+   "lf": "Largeur libre de la cabine",
+   "t": "IfcPositiveLengthMeasure",
    "u": "mm",
-   "ex": "1600 x 2400 x 2400",
-   "d": "Clear width x depth x height of the car.",
-   "ifc": "Pset_TransportElementElevator.ClearWidth / Pset_TransportElementElevator.ClearDepth / Pset_TransportElementElevator.ClearHeight",
+   "ex": "1600",
+   "d": "Clear width inside the car.",
+   "ifc": "Pset_TransportElementElevator.ClearWidth",
    "rv": [
     "shared",
     null
@@ -8717,18 +9108,74 @@
     "",
     "TBD",
     "N/A",
+    "0",
     "Default",
-    "<By Category>",
-    "Generic"
+    "<By Category>"
    ],
    "ip": [
-    "ClearWidth",
-    "ClearDepth",
+    "ClearWidth"
+   ],
+   "rk": "shared",
+   "rn": "OB_CarClearWidth",
+   "guid": "acc61791-ae38-558b-a572-6b789cdd6fae"
+  },
+  "elv_car_depth": {
+   "l": "Car clear depth",
+   "lf": "Profondeur libre de la cabine",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "2400",
+   "d": "Clear depth inside the car.",
+   "ifc": "Pset_TransportElementElevator.ClearDepth",
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [
+    "ClearDepth"
+   ],
+   "rk": "shared",
+   "rn": "OB_CarClearDepth",
+   "guid": "2deaffd5-4106-56e3-9d7c-39f858cf0e84"
+  },
+  "elv_car_height": {
+   "l": "Car clear height",
+   "lf": "Hauteur libre de la cabine",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "2400",
+   "d": "Clear height inside the car.",
+   "ifc": "Pset_TransportElementElevator.ClearHeight",
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [
     "ClearHeight"
    ],
    "rk": "shared",
-   "rn": "OB_CarInsideDimensions",
-   "guid": "3ca1e9af-c985-51f3-a09d-816c7e0aef41"
+   "rn": "OB_CarClearHeight",
+   "guid": "2b9dd5e0-10b0-52a5-87ed-5ec4d077543d"
   },
   "elv_firefighter": {
    "l": "Firefighters' elevator",
@@ -8786,9 +9233,9 @@
   "elv_drive": {
    "l": "Drive type",
    "lf": "Type d'entraînement",
-   "t": "IfcLabel",
+   "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "Traction, machine-room-less",
+   "ex": "TRACTION_MRL",
    "d": "Traction, MRL, hydraulic ...",
    "ifc": null,
    "rv": [
@@ -8808,7 +9255,20 @@
    "ip": [],
    "rk": "shared",
    "rn": "OB_DriveType",
-   "guid": "9ebff48b-2f44-596d-a66d-49a1a4fa380e"
+   "guid": "9ebff48b-2f44-596d-a66d-49a1a4fa380e",
+   "exl": "Traction, machine-room-less",
+   "vr": {
+    "allowed": [
+     "TRACTION_GEARED",
+     "TRACTION_GEARLESS",
+     "TRACTION_MRL",
+     "HYDRAULIC",
+     "HYDRAULIC_ROPED",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "elv_licence": {
    "l": "Regulator device number",
@@ -9306,14 +9766,14 @@
    "rn": "Floor Finish / Wall Finish / Ceiling Finish / Base Finish",
    "rk": "builtin"
   },
-  "spc_setpoints": {
-   "l": "Design temperature set-points",
-   "lf": "Consignes de température de conception",
-   "t": "IfcLabel",
+  "spc_setpoint_heat": {
+   "l": "Heating set-point",
+   "lf": "Consigne de chauffage",
+   "t": "IfcThermodynamicTemperatureMeasure",
    "u": "°C",
-   "ex": "21 heating / 24 cooling",
-   "d": "Heating and cooling set-points.",
-   "ifc": "Pset_SpaceHVACDesign.TemperatureSetPoint / Pset_SpaceHVACDesign.TemperatureWinterMin / Pset_SpaceHVACDesign.TemperatureSummerMax",
+   "ex": "21",
+   "d": "Design room temperature in heating season.",
+   "ifc": "Pset_SpaceHVACDesign.TemperatureWinterMin",
    "rv": [
     "shared",
     null
@@ -9324,18 +9784,45 @@
     "",
     "TBD",
     "N/A",
+    "0",
     "Default",
-    "<By Category>",
-    "Generic"
+    "<By Category>"
    ],
    "ip": [
-    "TemperatureSetPoint",
-    "TemperatureWinterMin",
+    "TemperatureWinterMin"
+   ],
+   "rk": "shared",
+   "rn": "OB_HeatingSetPoint",
+   "guid": "c79ce14b-e7e6-5025-965b-6f52f794716b"
+  },
+  "spc_setpoint_cool": {
+   "l": "Cooling set-point",
+   "lf": "Consigne de climatisation",
+   "t": "IfcThermodynamicTemperatureMeasure",
+   "u": "°C",
+   "ex": "24",
+   "d": "Design room temperature in cooling season.",
+   "ifc": "Pset_SpaceHVACDesign.TemperatureSummerMax",
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [
     "TemperatureSummerMax"
    ],
    "rk": "shared",
-   "rn": "OB_DesignTemperatureSetPoints",
-   "guid": "a4448e7a-9361-5673-9bbd-333eed943e7b"
+   "rn": "OB_CoolingSetPoint",
+   "guid": "1e976238-58ba-54b6-9254-119aba553788"
   },
   "spc_ventilation": {
    "l": "Outdoor-air ventilation",
@@ -9480,7 +9967,23 @@
    "rk": "shared",
    "rn": "OB_ZoneType",
    "guid": "5cdc5a6e-898c-54d2-8171-15c962d4d2f7",
-   "exl": "Fire safety"
+   "exl": "Fire safety",
+   "vr": {
+    "allowed": [
+     "CONSTRUCTION",
+     "FIRESAFETY",
+     "INTERFERENCE",
+     "LIGHTING",
+     "OCCUPANCY",
+     "RESERVATION",
+     "SECURITY",
+     "THERMAL",
+     "TRANSPORT",
+     "VENTILATION",
+     "USERDEFINED",
+     "NOTDEFINED"
+    ]
+   }
   },
   "zn_members": {
    "l": "Member spaces",
@@ -9774,7 +10277,16 @@
    "rk": "shared",
    "rn": "OB_PavementType",
    "guid": "4f1185af-24b4-56d2-87f2-7669e59dbbd5",
-   "exl": "Flexible"
+   "exl": "Flexible",
+   "vr": {
+    "allowed": [
+     "FLEXIBLE",
+     "RIGID",
+     "UNITPAVERS",
+     "USERDEFINED",
+     "NOTDEFINED"
+    ]
+   }
   },
   "pav_slope": {
    "l": "Cross slope",
@@ -10061,14 +10573,14 @@
    "rn": "OB_FromToStructure",
    "guid": "77dade24-dfc8-5159-877f-51f4a828386a"
   },
-  "ut_culvert_opening": {
-   "l": "Culvert opening",
-   "lf": "Ouverture du ponceau",
-   "t": "IfcLabel",
+  "ut_culvert_width": {
+   "l": "Culvert internal width",
+   "lf": "Largeur intérieure du ponceau",
+   "t": "IfcPositiveLengthMeasure",
    "u": "mm",
-   "ex": "2400 x 1800",
-   "d": "Internal width and clear depth of a culvert.",
-   "ifc": "Pset_PipeSegmentTypeCulvert.InternalWidth / Pset_PipeSegmentTypeCulvert.ClearDepth",
+   "ex": "2400",
+   "d": "Internal width of a culvert.",
+   "ifc": "Pset_PipeSegmentTypeCulvert.InternalWidth",
    "rv": [
     "shared",
     null
@@ -10079,17 +10591,45 @@
     "",
     "TBD",
     "N/A",
+    "0",
     "Default",
-    "<By Category>",
-    "Generic"
+    "<By Category>"
    ],
    "ip": [
-    "InternalWidth",
+    "InternalWidth"
+   ],
+   "rk": "shared",
+   "rn": "OB_CulvertInternalWidth",
+   "guid": "42141141-944e-5a47-bae3-f9a1b2863042"
+  },
+  "ut_culvert_depth": {
+   "l": "Culvert clear depth",
+   "lf": "Hauteur libre du ponceau",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "1800",
+   "d": "Clear depth of a culvert.",
+   "ifc": "Pset_PipeSegmentTypeCulvert.ClearDepth",
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [
     "ClearDepth"
    ],
    "rk": "shared",
-   "rn": "OB_CulvertOpening",
-   "guid": "4265a600-5010-558a-bac6-66508dc24e18"
+   "rn": "OB_CulvertClearDepth",
+   "guid": "9de9ec83-90f4-5c09-b884-68fd2c2e0116"
   },
   "mh_rim_elev": {
    "l": "Rim / cover elevation",
@@ -10148,14 +10688,14 @@
    "rn": "OB_InvertElevation",
    "guid": "00b8a3c6-59a1-5ceb-89d3-a36d2f78f4bd"
   },
-  "mh_size": {
-   "l": "Chamber size",
-   "lf": "Dimensions de la chambre",
-   "t": "IfcLabel",
+  "mh_length": {
+   "l": "Chamber length or diameter",
+   "lf": "Longueur ou diamètre de la chambre",
+   "t": "IfcPositiveLengthMeasure",
    "u": "mm",
-   "ex": "1200 dia.",
-   "d": "Chamber diameter or length x width.",
-   "ifc": "Pset_DistributionChamberElementTypeInspectionChamber.ChamberLengthOrRadius / Pset_DistributionChamberElementTypeInspectionChamber.ChamberWidth / Pset_DistributionChamberElementTypeValveChamber.ChamberLengthOrRadius",
+   "ex": "1200",
+   "d": "Inside length of the chamber, or its diameter when it is round.",
+   "ifc": "Pset_DistributionChamberElementTypeInspectionChamber.ChamberLengthOrRadius / Pset_DistributionChamberElementTypeValveChamber.ChamberLengthOrRadius",
    "rv": [
     "shared",
     null
@@ -10166,17 +10706,45 @@
     "",
     "TBD",
     "N/A",
+    "0",
     "Default",
-    "<By Category>",
-    "Generic"
+    "<By Category>"
    ],
    "ip": [
-    "ChamberLengthOrRadius",
+    "ChamberLengthOrRadius"
+   ],
+   "rk": "shared",
+   "rn": "OB_ChamberLength",
+   "guid": "a1b1ad4a-cae6-5fa6-b200-d80074ebc127"
+  },
+  "mh_width": {
+   "l": "Chamber width",
+   "lf": "Largeur de la chambre",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "1200",
+   "d": "Inside width of the chamber. For a round chamber, the diameter again.",
+   "ifc": "Pset_DistributionChamberElementTypeInspectionChamber.ChamberWidth",
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [
     "ChamberWidth"
    ],
    "rk": "shared",
-   "rn": "OB_ChamberSize",
-   "guid": "91db36d0-40e1-51c8-93f7-9877216a1a27"
+   "rn": "OB_ChamberWidth",
+   "guid": "a26eac71-b0f0-553a-8368-aaab6b138637"
   },
   "mh_depth": {
    "l": "Depth",
@@ -10295,7 +10863,7 @@
    "lf": "Fonction de la couche",
    "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "PAVEMENT (surface course)",
+   "ex": "SURFACE_COURSE",
    "d": "Surface, binder, base, subbase or subgrade layer.",
    "ifc": "IfcCourse.PredefinedType / IfcEarthworksFill.PredefinedType",
    "rv": [
@@ -10317,7 +10885,16 @@
    ],
    "rk": "shared",
    "rn": "OB_LayerFunction",
-   "guid": "a31f1055-bacf-5f05-9479-c4cfe6264478"
+   "guid": "a31f1055-bacf-5f05-9479-c4cfe6264478",
+   "vr": {
+    "allowed": [
+     "SURFACE_COURSE",
+     "BINDER_COURSE",
+     "BASE",
+     "SUBBASE",
+     "SUBGRADE"
+    ]
+   }
   },
   "crs_thickness": {
    "l": "Layer thickness",
@@ -10745,14 +11322,14 @@
    "rn": "OB_LegendMessage",
    "guid": "749d0685-e51b-56a5-ac0b-838518aac98e"
   },
-  "sgn_size": {
-   "l": "Sign size",
-   "lf": "Dimensions du panneau",
-   "t": "IfcLabel",
+  "sgn_width": {
+   "l": "Sign width",
+   "lf": "Largeur du panneau",
+   "t": "IfcPositiveLengthMeasure",
    "u": "mm",
-   "ex": "750 x 750",
-   "d": "Width x height.",
-   "ifc": "Qto_SignBaseQuantities.Width / Qto_SignBaseQuantities.Height / Qto_PictorialSignQuantities.SignArea",
+   "ex": "750",
+   "d": "Width of the sign face.",
+   "ifc": "Qto_SignBaseQuantities.Width",
    "rv": [
     "shared",
     null
@@ -10763,18 +11340,45 @@
     "",
     "TBD",
     "N/A",
+    "0",
     "Default",
-    "<By Category>",
-    "Generic"
+    "<By Category>"
    ],
    "ip": [
-    "Width",
-    "Height",
-    "SignArea"
+    "Width"
    ],
    "rk": "shared",
-   "rn": "OB_SignSize",
-   "guid": "9fc825e9-de46-59ad-a08f-583eab5a7803"
+   "rn": "OB_SignWidth",
+   "guid": "32a548b9-c175-5bfc-b3c7-d88c266ed949"
+  },
+  "sgn_height": {
+   "l": "Sign height",
+   "lf": "Hauteur du panneau",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "750",
+   "d": "Height of the sign face.",
+   "ifc": "Qto_SignBaseQuantities.Height",
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [
+    "Height"
+   ],
+   "rk": "shared",
+   "rn": "OB_SignHeight",
+   "guid": "259e740e-a003-599d-a9f8-ebd20930d1c0"
   },
   "sgn_tactile": {
    "l": "Tactile / braille",
@@ -11234,7 +11838,7 @@
    "lf": "Sens de déviation",
    "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "LEFT",
+   "ex": "LEFTDEVIATION",
    "d": "Left or right hand.",
    "ifc": "Pset_ElementAssemblyTypeTurnoutPanel.BranchLineDirection",
    "rv": [
@@ -11256,7 +11860,21 @@
    ],
    "rk": "shared",
    "rn": "OB_Hand",
-   "guid": "1ee76d2c-1088-5547-9445-3d1eca27451a"
+   "guid": "1ee76d2c-1088-5547-9445-3d1eca27451a",
+   "vr": {
+    "allowed": [
+     "LEFT_LEFTDEVIATION",
+     "LEFT_RIGHTDEVIATION",
+     "LEFTDEVIATION",
+     "RIGHT_LEFTDEVIATION",
+     "RIGHT_RIGHTDEVIATION",
+     "RIGHTDEVIATION",
+     "SYMETRIC",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "to_point_machines": {
    "l": "Point machines",
@@ -11409,9 +12027,9 @@
   "sig_mounting": {
    "l": "Mounting",
    "lf": "Montage",
-   "t": "IfcLabel",
+   "t": "IfcLabel (enum)",
    "u": null,
-   "ex": "Post",
+   "ex": "POST",
    "d": "Post, gantry, cantilever, ground or wall.",
    "ifc": "Pset_SignalFrame.SignalFrameType / Pset_SignalFrame.BackboardType",
    "rv": [
@@ -11434,7 +12052,20 @@
    ],
    "rk": "shared",
    "rn": "OB_MountingType",
-   "guid": "d39a36f7-38c6-5545-ae7a-0cb680643510"
+   "guid": "d39a36f7-38c6-5545-ae7a-0cb680643510",
+   "exl": "Post",
+   "vr": {
+    "allowed": [
+     "POST",
+     "GANTRY",
+     "CANTILEVER",
+     "WALL",
+     "DWARF",
+     "OTHER",
+     "NOTKNOWN",
+     "UNSET"
+    ]
+   }
   },
   "sig_approach_speed": {
    "l": "Approach speed",
@@ -12053,13 +12684,13 @@
    "rn": "OB_RotationAccommodated",
    "guid": "9149a6a4-04ae-5402-91de-19afba4936ba"
   },
-  "brgb_movement": {
-   "l": "Design movement range",
-   "lf": "Course de déplacement de calcul",
-   "t": "IfcLabel",
+  "brgb_move_long": {
+   "l": "Design movement, longitudinal",
+   "lf": "Déplacement de calcul, longitudinal",
+   "t": "IfcLengthMeasure",
    "u": "mm",
-   "ex": "±75 long. / ±10 trans.",
-   "d": "Longitudinal and transverse movement range.",
+   "ex": "75",
+   "d": "Design movement along the bridge, each way from the set position (75 means plus or minus 75 mm).",
    "ifc": null,
    "rv": [
     "shared",
@@ -12071,14 +12702,41 @@
     "",
     "TBD",
     "N/A",
+    "0",
     "Default",
-    "<By Category>",
-    "Generic"
+    "<By Category>"
    ],
    "ip": [],
    "rk": "shared",
-   "rn": "OB_DesignMovementRange",
-   "guid": "ddcfe105-f96d-5a54-8df1-33acf7027dbe"
+   "rn": "OB_MovementRangeLongitudinal",
+   "guid": "bdd36e34-508a-5c40-8401-74d372b6a3c0"
+  },
+  "brgb_move_trans": {
+   "l": "Design movement, transverse",
+   "lf": "Déplacement de calcul, transversal",
+   "t": "IfcLengthMeasure",
+   "u": "mm",
+   "ex": "10",
+   "d": "Design movement across the bridge, each way from the set position (10 means plus or minus 10 mm).",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_MovementRangeTransverse",
+   "guid": "84a331ae-2f9c-53ea-a944-300f20d199e5"
   },
   "brgb_setting_temp": {
    "l": "Setting temperature / preset",
@@ -14535,7 +15193,14 @@
    "ip": [],
    "rk": "shared",
    "rn": "OB_InfoStatus",
-   "guid": "13f04a2a-24fc-51e4-8bed-716e210f4955"
+   "guid": "13f04a2a-24fc-51e4-8bed-716e210f4955",
+   "vr": {
+    "allowed": [
+     "STAMPED",
+     "CONVERTED",
+     "UNKNOWN"
+    ]
+   }
   },
   "info_source": {
    "l": "Information source",
@@ -18225,7 +18890,16 @@
      ""
     ],
     [
-     "pf_flow_rate",
+     "pf_fixture_flow",
+     "300",
+     [
+      "energy",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "pf_flush_volume",
      "300",
      [
       "energy",
@@ -25750,7 +26424,25 @@
      ""
     ],
     [
-     "elv_car_size",
+     "elv_car_width",
+     "300",
+     [
+      "code_check",
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "elv_car_depth",
+     "300",
+     [
+      "code_check",
+      "design_review"
+     ],
+     ""
+    ],
+    [
+     "elv_car_height",
      "300",
      [
       "code_check",
@@ -28049,7 +28741,16 @@
      ""
     ],
     [
-     "pmp_base",
+     "pmp_base_type",
+     "300",
+     [
+      "coordination",
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "pmp_drive",
      "300",
      [
       "coordination",
@@ -31077,7 +31778,16 @@
      ""
     ],
     [
-     "hx_design_flows",
+     "hx_flow_primary",
+     "300",
+     [
+      "commissioning",
+      "energy"
+     ],
+     ""
+    ],
+    [
+     "hx_flow_secondary",
      "300",
      [
       "commissioning",
@@ -33338,7 +34048,7 @@
      ""
     ],
     [
-     "tx_impedance",
+     "tx_impedance_pct",
      "300",
      [
       "design_review",
@@ -35571,7 +36281,16 @@
      ""
     ],
     [
-     "spc_setpoints",
+     "spc_setpoint_heat",
+     "300",
+     [
+      "energy",
+      "commissioning"
+     ],
+     ""
+    ],
+    [
+     "spc_setpoint_cool",
      "300",
      [
       "energy",
@@ -36908,7 +37627,15 @@
      ""
     ],
     [
-     "ut_culvert_opening",
+     "ut_culvert_width",
+     "300",
+     [
+      "design_review"
+     ],
+     "Culverts only"
+    ],
+    [
+     "ut_culvert_depth",
      "300",
      [
       "design_review"
@@ -37258,7 +37985,15 @@
      ""
     ],
     [
-     "mh_size",
+     "mh_length",
+     "200",
+     [
+      "cost"
+     ],
+     ""
+    ],
+    [
+     "mh_width",
      "200",
      [
       "cost"
@@ -38525,7 +39260,16 @@
      ""
     ],
     [
-     "sgn_size",
+     "sgn_width",
+     "300",
+     [
+      "cost",
+      "code_check"
+     ],
+     ""
+    ],
+    [
+     "sgn_height",
      "300",
      [
       "cost",
@@ -42199,7 +42943,16 @@
      ""
     ],
     [
-     "brgb_movement",
+     "brgb_move_long",
+     "300",
+     [
+      "design_review",
+      "fm"
+     ],
+     ""
+    ],
+    [
+     "brgb_move_trans",
      "300",
      [
       "design_review",
@@ -44082,7 +44835,7 @@
      ""
     ],
     [
-     "tx_impedance",
+     "tx_impedance_pct",
      "300",
      [
       "design_review"
@@ -47110,7 +47863,16 @@
      ""
     ],
     [
-     "mh_size",
+     "mh_length",
+     "300",
+     [
+      "design_review",
+      "quantities"
+     ],
+     "Vaults only"
+    ],
+    [
+     "mh_width",
      "300",
      [
       "design_review",

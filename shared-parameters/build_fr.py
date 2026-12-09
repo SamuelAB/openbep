@@ -45,7 +45,7 @@ OVERRIDES = {
     'OB_ExtendsToStructure': 'OB_JusquaStructure', 'OB_StampedBy': 'OB_ScellePar',
     'OB_Response': 'OB_TypeReponse', 'OB_UtilityService': 'OB_TypeReseau', 'OB_LegendMessage': 'OB_MessagePanneau',
     'OB_DropStructure': 'OB_RegardChute', 'OB_EndTerminal': 'OB_TypeExtremite',
-    'OB_SupplyInstallResponsibility': 'OB_FourniInstallePar',
+    'OB_SupplyInstallResponsibility': 'OB_FourniInstallePar', 'OB_DriveConnectionType': 'OB_TypeRaccordementEntrainement',
     'OB_IIC': 'OB_IIC', 'OB_Construction': 'OB_Construction', 'OB_Impedance': 'OB_Impedance',
     'OB_TactileBraille': 'OB_TactileBraille', 'OB_Type': 'OB_Type',
 }
@@ -99,6 +99,15 @@ def plan():
         if f == n: continue  # same name in both languages: the French list uses the English parameter
         rows.append({'Nom': f, 'GUID': freeze.guid_for(f), 'Type de donnees': e['type'], 'Depuis la version de liste': VERSION,
                      'Statut': 'active', 'Remplace par': '', 'Equivalent anglais': n})
+    # An English parameter that was retired takes its French name with it: retired too, pointing to the French
+    # names of the parameters that replace it. Never deleted, like the English one.
+    en_lock = {r['Name']: r for r in freeze.read_lock()}
+    fr_of = {r['Equivalent anglais']: r['Nom'] for r in rows}
+    for r in rows:
+        e = en_lock.get(r['Equivalent anglais'])
+        if r['Statut'] == 'active' and e and e['Status'] == 'retired':
+            r['Statut'] = 'retired'
+            r['Remplace par'] = '; '.join(fr_of.get(x.strip(), x.strip()) for x in e['Replaced by'].split(';') if x.strip())
     seen_n, seen_g = {}, {r['GUID']: r['Name'] for r in freeze.read_lock()}
     for r in rows:
         f = r['Nom']

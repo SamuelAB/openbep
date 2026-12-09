@@ -44,7 +44,8 @@ OB_ConceptionSansObstacles,fb357049-5c90-5d03-8a80-2c8b40aa0fd0,YESNO,0.1,active
 OB_ConducteursParPhase,46054c46-46ea-549d-9124-85ec73348db0,INTEGER,0.1,active,,OB_ConductorsPerPhase
 OB_ConduitsReserve,230db489-0fff-5a32-ac93-c2fafaa4499c,INTEGER,0.1,active,,OB_SpareDucts
 OB_ConfigurationCSA,0009b37a-1eb7-5397-8548-cf5df6d9cb27,TEXT,0.1,active,,OB_CSAConfiguration
-OB_ConsignesTemperatureConception,44743b1d-1b60-537a-a7b3-3be72020f7f7,TEXT,0.1,active,,OB_DesignTemperatureSetPoints
+OB_ConsigneChauffage,ad5a4128-b139-5165-bd6f-2dff26d2118c,HVAC_TEMPERATURE,0.1,active,,OB_HeatingSetPoint
+OB_ConsigneClimatisation,e4ad029f-cc30-5791-97b6-7a662fd583e4,HVAC_TEMPERATURE,0.1,active,,OB_CoolingSetPoint
 OB_ConstructionCombustible,3befd72e-9da8-5a2c-b262-233bfd8ed7df,YESNO,0.1,active,,OB_CombustibleConstruction
 OB_ContenuRecycle,77f268b9-85cc-53c7-aac4-1dbd6fa02be7,NUMBER,0.1,active,,OB_RecycledContent
 OB_CoteFiltre,cb589da7-a74e-5717-9c54-0697976f7610,TEXT,0.1,active,,OB_FilterRating
@@ -56,7 +57,6 @@ OB_Couplage,1e5257da-27fd-5d3e-bad0-a1537dd9f56d,TEXT,0.1,active,,OB_VectorGroup
 OB_CourantAdmissible,98ddeec1-4e1f-5cae-bea6-6a3a2c8c47dc,ELECTRICAL_CURRENT,0.1,active,,OB_Ampacity
 OB_CourantAssigneServiceContinu,b1bb383a-f328-5297-b37d-c2304474ef50,ELECTRICAL_CURRENT,0.1,active,,OB_RatedContinuousCurrent
 OB_CourantCourteDureeAdmissibleAssigne,c20dc0ab-9f92-5def-a341-7166c932e2b1,ELECTRICAL_CURRENT,0.1,active,,OB_ShortTimeWithstandCurrent
-OB_CourseDeplacementCalcul,463dd09a-a731-5eb1-afe6-6a4d222c1210,TEXT,0.1,active,,OB_DesignMovementRange
 OB_CouvercleCadre,70cece03-9fd6-51f1-9e19-a59203fe3ce6,TEXT,0.1,active,,OB_CoverFrame
 OB_CritereBruit,fe3d3a22-9fd2-5376-83f5-4f9678ea9af9,TEXT,0.1,active,,OB_NoiseCriterionAtDesignFlow
 OB_DateInstallation,0e0c92dd-4996-5cfa-a1e1-147f9da12009,TEXT,0.1,active,,OB_InstallationDate
@@ -66,9 +66,10 @@ OB_DebitAirNeuf,fcff72c4-f235-5513-9fdc-3a9d654733a7,HVAC_AIR_FLOW,0.1,active,,O
 OB_DebitAirNeufMinimal,5b0639fa-2fc2-55ab-836d-7ad2df81b44a,HVAC_AIR_FLOW,0.1,active,,OB_MinimumOutdoorAirflow
 OB_DebitAirNominal,e53dea3b-f053-5a79-83d4-0560ae22a928,HVAC_AIR_FLOW,0.1,active,,OB_NominalAirflow
 OB_DebitAirSouffle,b107fe79-f689-5026-a899-4db0800db940,HVAC_AIR_FLOW,0.1,active,,OB_DesignSupplyAirflow
+OB_DebitAppareil,e8b3f70a-4501-5279-b4bd-455d90727f66,PIPING_FLOW,0.1,active,,OB_FixtureFlowRate
 OB_DebitConception,3da0d149-2aad-53d9-870e-386f7fca1851,NUMBER,0.1,active,,OB_DesignThroughput
-OB_DebitVolumeChasse,a736a195-c9fa-5c7f-bb1b-de4c60055556,TEXT,0.1,active,,OB_FlowRateFlushVolume
-OB_DebitsConception,0f310f46-8bd5-5818-8ad9-d65e4b425f9b,TEXT,0.1,active,,OB_DesignFlows
+OB_DebitConceptionCotePrimaire,598325fd-fae9-5b10-8f8f-4340b70a9fd6,PIPING_FLOW,0.1,active,,OB_DesignFlowPrimary
+OB_DebitConceptionCoteSecondaire,34d7b17a-01c9-5875-8732-8e1fea69a56d,PIPING_FLOW,0.1,active,,OB_DesignFlowSecondary
 OB_DebutGarantie,ac53a1e8-b170-531c-9eca-9007482e83a3,TEXT,0.1,active,,OB_WarrantyStartDate
 OB_DeclarationEnvironnementaleProduit,9fb40d96-284d-5569-9849-4b93e863b99a,TEXT,0.1,active,,OB_EPDReference
 OB_DegagementMinimalSol,e4046fbf-f4a7-51fc-82d9-665971a9b2b5,LENGTH,0.1,active,,OB_MinimumClearanceToGround
@@ -81,6 +82,8 @@ OB_DegreResistanceFeuInterieur_min,7c4f6fea-fa27-5df7-9643-f00b2e604070,INTEGER,
 OB_DegreResistanceFeuJointPied_min,69f87025-68ee-5f7e-8133-9d0c49cd9574,INTEGER,0.1,active,,OB_FireRatingBaseJoint_min
 OB_DegreResistanceFeuJointTete_min,5394bab6-c159-53f9-b157-71ca05650748,INTEGER,0.1,active,,OB_FireRatingHeadJoint_min
 OB_DegreResistanceFeu_min,40a7c960-afa9-56ea-bfe8-8fb2c2585772,INTEGER,0.1,active,,OB_FireResistanceRating_min
+OB_DeplacementCalculLongitudinal,e751af53-e32d-513c-912a-03b3273551b8,LENGTH,0.1,active,,OB_MovementRangeLongitudinal
+OB_DeplacementCalculTransversal,10eadedd-dacb-5d8c-8db8-6da0ee93687e,LENGTH,0.1,active,,OB_MovementRangeTransverse
 OB_DeplacementPermis,f23477f0-493e-52c5-a039-3543186349af,YESNO,0.1,active,,OB_DisplacementAccommodated
 OB_Desaxement,0212f03d-f2ba-5efd-aadf-528833acb780,LENGTH,0.1,active,,OB_Stagger
 OB_DesignationCircuit,f98daf23-b993-5a51-825a-21c7a0f12bde,TEXT,0.1,active,,OB_CircuitDesignation
@@ -91,10 +94,7 @@ OB_DiametreInterieur,c546018b-4dbd-5b8a-bfcc-285a4e633cc1,LENGTH,0.1,active,,OB_
 OB_DiametreMainCourante,88466225-a208-54e0-aecb-9fa678d9ada3,LENGTH,0.1,active,,OB_HandrailDiameter
 OB_DiametreRaccordement,356ec666-2b4c-5fac-88a8-290743ec5a21,LENGTH,0.1,active,,OB_ConnectionSize
 OB_DiametreSection,c2affa7f-0f7e-5e46-b204-e0eaefd2c1bd,TEXT,0.1,active,,OB_DiameterSection
-OB_DimensionsChambre,5bcc9fe7-1f63-566b-89d0-d66ace706109,TEXT,0.1,active,,OB_ChamberSize
-OB_DimensionsInterieuresCabine,f6163eb2-0c63-5e8e-802b-9d5790ff0958,TEXT,0.1,active,,OB_CarInsideDimensions
 OB_DimensionsNominales,32db1af7-9561-5740-9a43-3b268a122b22,TEXT,0.1,active,,OB_NominalDimensions
-OB_DimensionsPanneau,f936ea77-fb70-5b21-aa40-5b5d43f01e3c,TEXT,0.1,active,,OB_SignSize
 OB_DispositifDrainage,dde88e43-3d10-5d6b-86e4-61431190b2ef,MULTILINETEXT,0.1,active,,OB_DrainageProvisions
 OB_DispositionConduits,1c585bf3-0da1-5bd5-92dd-36ed497b7599,TEXT,0.1,active,,OB_DuctArrangement
 OB_DispositionEcoulements,4da9f8a7-6da7-5e91-afa6-077213954eb1,TEXT,0.1,active,,OB_FlowArrangement
@@ -149,7 +149,10 @@ OB_GroupePuissanceSol400Hz,b1bba51e-2178-5993-adb2-968347e300c1,YESNO,0.1,active
 OB_GroupeQuincaillerie,e1d6def7-ea08-5437-bd73-c9d78ee29cfb,TEXT,0.1,active,,OB_HardwareSet
 OB_HauteurDessusCourroie,6d73fe7c-4ee4-5a71-88df-39ae7ed00df5,LENGTH,0.1,active,,OB_TopOfBeltHeight
 OB_HauteurFilContact,f4bc9f46-f641-5b87-81a3-cd8bb4b52b2b,LENGTH,0.1,active,,OB_ContactWireHeight
+OB_HauteurLibreCabine,a4983bef-258c-5669-8cc8-1fab4529bd7d,LENGTH,0.1,active,,OB_CarClearHeight
+OB_HauteurLibrePonceau,6465ca80-6a4e-5676-939c-d821c8757c1b,LENGTH,0.1,active,,OB_CulvertClearDepth
 OB_HauteurManometrique,80417b0a-1883-5ec6-b020-27046d525a95,PIPING_PRESSURE,0.1,active,,OB_DesignHead
+OB_HauteurPanneau,ec79ae70-ea15-5f5b-b2ff-a0a12232e47e,LENGTH,0.1,active,,OB_SignHeight
 OB_HauteurPoteau,93db3f82-16ee-51c9-b860-3f727901e2f6,LENGTH,0.1,active,,OB_PoleHeight
 OB_HauteurQuaiDessusRail,759b9309-934a-5895-b8b1-e51ab56a3bdd,LENGTH,0.1,active,,OB_PlatformHeightAboveRail
 OB_HauteurSupport,d18c0d96-9389-51f2-8f0a-38137631ffe8,LENGTH,0.1,active,,OB_StructureHeight
@@ -164,6 +167,7 @@ OB_IdentifiantEntiteGeographique,b65d817d-1c8d-5df5-b765-06d64bdc36a6,TEXT,0.1,a
 OB_IdentifiantSectionConvoyeur,0ff2ae68-08c4-5c63-bfe1-fe869f4060f7,TEXT,0.1,active,,OB_ConveyorSectionID
 OB_IdentifiantSite,263426fe-e9e9-5b62-b93b-de9133429ced,TEXT,0.1,active,,OB_SiteIdentifier
 OB_IdentifiantVoie,7e8950aa-6a3d-5344-a8c9-30dc7a585ad0,TEXT,0.1,active,,OB_TrackIdentifier
+OB_ImpedanceCourtCircuit,40e0d506-afce-5283-86ae-af7f353e860e,NUMBER,0.1,active,,OB_ShortCircuitImpedance
 OB_IndiceAcoustique,20672c7c-03dd-576b-a0d1-c04374e8b91b,TEXT,0.1,active,,OB_AcousticRating
 OB_IndiceIP,24d98736-c82f-562f-a123-1d96836e8a57,TEXT,0.1,active,,OB_IPRating
 OB_IndicePropagationFlamme,94e32c65-bf66-59f7-93d6-e307122042e4,TEXT,0.1,active,,OB_SurfaceFlameSpreadRating
@@ -174,13 +178,18 @@ OB_IsolationCable,2b6877c3-8896-5166-89e6-bc3345963e54,TEXT,0.1,active,,OB_Cable
 OB_Issue,c8bc3bee-1459-54dc-b8de-1d2977047019,YESNO,0.1,active,,OB_FireExit
 OB_JointEtancheite,cd0eb7be-0aaa-5192-9025-498a461bb0d6,TEXT,0.1,active,,OB_GasketWaterproofing
 OB_JusquaStructure,02f04543-bc36-5250-8d05-4926573a37e7,YESNO,0.1,active,,OB_ExtendsToStructure
+OB_LargeurChambre,e738b31a-acbf-5010-8b8d-ab76d6cce48a,LENGTH,0.1,active,,OB_ChamberWidth
 OB_LargeurCourroie,85124541-217b-59fa-8bcc-ca829bf394b6,LENGTH,0.1,active,,OB_BeltWidth
 OB_LargeurEmprise,5293506e-dad5-5c11-875d-3a5a1892a7df,LENGTH,0.1,active,,OB_RightOfWayWidth
+OB_LargeurInterieurePonceau,f5c8dd45-7872-5fe6-961b-94f0dd265c7a,LENGTH,0.1,active,,OB_CulvertInternalWidth
+OB_LargeurLibreCabine,a108b80b-e34d-5982-86a2-cc8a5d8f6a94,LENGTH,0.1,active,,OB_CarClearWidth
 OB_LargeurNominale,5cafead0-b9c3-59ac-a242-cf70ba745237,LENGTH,0.1,active,,OB_NominalWidth
+OB_LargeurPanneau,1bfd0238-1ea6-5d4b-8bed-75011b2788e1,LENGTH,0.1,active,,OB_SignWidth
 OB_LargeurVoie,91d7f5f3-f05c-5ec4-9b5f-4b29849eec1c,LENGTH,0.1,active,,OB_LaneWidth
 OB_LocauxMembres,9a12007d-f6de-5ae1-9e35-1b13db373921,TEXT,0.1,active,,OB_MemberSpaces
 OB_LongsRailsSoudes,32cc3a56-5e14-5e5e-becf-830b0a5d1cc5,YESNO,0.1,active,,OB_ContinuousWeldedRail
 OB_LongueurDeployee,aa70a518-855e-518a-bb64-cc91b0c02e73,LENGTH,0.1,active,,OB_ExtendedLength
+OB_LongueurDiametreChambre,71828d06-37b0-570d-bd4d-787e4de6b729,LENGTH,0.1,active,,OB_ChamberLength
 OB_LongueurNominale,cc032db2-0395-5d1a-bbc3-0ee84d0342ec,LENGTH,0.1,active,,OB_NominalLength
 OB_LongueurPortee,c18dbafd-2c21-5cb4-afe7-a16e2c483b4d,LENGTH,0.1,active,,OB_SpanLength
 OB_LongueurQuai,279455fb-987e-5fa8-976a-26d63e08113c,LENGTH,0.1,active,,OB_PlatformLength
@@ -221,7 +230,6 @@ OB_NumeroLot,e1bdbf57-2042-51ae-9619-ab85d883cac3,TEXT,0.1,active,,OB_LotNumber
 OB_NumeroPorte,eb922589-999c-510c-9422-16ba2453477e,TEXT,0.1,active,,OB_GateNumber
 OB_NumeroSerie,64ffd6b9-bb62-5c76-88be-ef4240ac4f28,TEXT,0.1,active,,OB_SerialNumber
 OB_NumeroStructure,d933d438-1d11-5e18-b2c3-87b3e57ce58e,TEXT,0.1,active,,OB_StructureNumber
-OB_OuverturePonceau,8038543c-eb74-532f-a008-64c3eb2303e9,TEXT,0.1,active,,OB_CulvertOpening
 OB_PelliculeRetroreflechissante,f221c701-3c10-5d36-b54c-e0b9783956b1,TEXT,0.1,active,,OB_RetroreflectiveSheeting
 OB_PenteTransversale,840217f9-36cb-5944-a6d9-91b1353c30fb,NUMBER,0.1,active,,OB_CrossSlopePercent
 OB_PhaseElectrique,f2048413-d4ff-54dc-a9dd-31637b1b3b54,TEXT,0.1,active,,OB_ElectricalPhase
@@ -242,6 +250,7 @@ OB_PressionStatiqueExterne,676fa216-1686-5feb-b2da-5e611b463b5b,HVAC_PRESSURE,0.
 OB_ProfilRail,46029747-ba2c-5f07-a4d7-0eaf6e3c2fc6,TEXT,0.1,active,,OB_RailSection
 OB_Profondeur,93ebfd76-514c-5cc0-95f1-7da112ccca6b,LENGTH,0.1,active,,OB_Depth
 OB_ProfondeurEnfouissement,b40919e1-b6c1-530d-b326-5a09c4e50b8f,LENGTH,0.1,active,,OB_BurialDepth
+OB_ProfondeurLibreCabine,7cdaef51-b538-5100-9d8f-81cfaf45ba1e,LENGTH,0.1,active,,OB_CarClearDepth
 OB_ProfondeurProtectionContreGel,8a2fd2c9-e4b5-5961-bdab-e81a96ca9284,LENGTH,0.1,active,,OB_FrostProtectionDepth
 OB_ProfondeurRecouvrement,bc6598b9-790a-5b52-b7be-52d02af1b292,LENGTH,0.1,active,,OB_DepthOfCover
 OB_ProtectionContreAffouillement,ae35312b-b539-559d-82fe-0f548f06b07e,TEXT,0.1,active,,OB_ScourProtection
@@ -292,7 +301,6 @@ OB_SectionTransition,f239811f-0bb3-5ea0-a98e-52dad39f3e9d,YESNO,0.1,active,,OB_T
 OB_SensDeviation,8c47ea28-1c06-5f19-b0e5-75871cbc8ca2,TEXT,0.1,active,,OB_Hand
 OB_SeparationCoupeFeu,86acbbb8-e9c0-5b66-ba19-f35dcd79abcf,YESNO,0.1,active,,OB_FireCompartmentBoundary
 OB_SeuilDetection,bb6af497-932b-5728-b12f-e4b6869ecfc8,TEXT,0.1,active,,OB_DetectionSetPoint
-OB_SocleEntrainement,d4913919-87d9-51df-9293-0f3a5f282857,TEXT,0.1,active,,OB_BaseDriveArrangement
 OB_SourceAlimentation,3ec753a8-93f2-55cc-a112-866c5098bb8e,TEXT,0.1,active,,OB_PowerSource
 OB_SourceDateReleve,81f2a801-e3e9-582d-97ac-d981de655570,TEXT,0.1,active,,OB_SurveySourceAndDate
 OB_SourceEnergie,e9ad2fa4-16db-5ee2-824c-463153c681f2,TEXT,0.1,active,,OB_EnergySourceFuel
@@ -350,12 +358,14 @@ OB_TypeLampe,12f9532d-841b-5c68-8f40-1792e9738d6e,TEXT,0.1,active,,OB_LampLightS
 OB_TypeMontage,d520dcf2-e80b-5f92-9cf7-be7964a5e3c8,TEXT,0.1,active,,OB_MountingType
 OB_TypeMurSoutenement,86b91ec8-635c-514d-8605-d7577065e796,TEXT,0.1,active,,OB_WallSystem
 OB_TypePasserelle,d7c63afb-45d1-5f21-b9d6-4a7d2f418ebb,TEXT,0.1,active,,OB_BoardingBridgeType
+OB_TypeRaccordementEntrainement,7c40015b-1aff-5601-9128-f9e415a19f9c,TEXT,0.1,active,,OB_DriveConnectionType
 OB_TypeRechauffage,9a1679f9-4670-5699-803e-e06c8692c5da,TEXT,0.1,active,,OB_ReheatType
 OB_TypeRemplissage,28ec85f0-6e35-57a3-97cb-735b05bd9b9c,TEXT,0.1,active,,OB_InfillType
 OB_TypeReponse,9423b2fe-d71b-5605-a2c0-59f9c36662fa,TEXT,0.1,active,,OB_Response
 OB_TypeReseau,270819ca-dd6e-560b-90a7-729674d5a099,TEXT,0.1,active,,OB_UtilityService
 OB_TypeRevetement,578a2dce-dfd7-54c7-a97f-d94a257a3cbb,TEXT,0.1,active,,OB_PavementType
 OB_TypeSignal,7a073a3d-0c01-5a88-9ca9-b266e3dfb65f,TEXT,0.1,active,,OB_SignalType
+OB_TypeSocle,d43cbf0e-070f-5763-b144-d48a0cb3cc27,TEXT,0.1,active,,OB_BaseType
 OB_TypeSupport,5820e903-3688-57b9-8176-52106bde0415,TEXT,0.1,active,,OB_SupportType
 OB_TypeSupportLigne,1973d8a3-23e2-5d2d-a59c-48d18e3140c5,TEXT,0.1,active,,OB_LineStructureType
 OB_TypeTraverse,ccf139e5-770e-584d-9569-f26ea2312b44,TEXT,0.1,active,,OB_TieSleeperType
@@ -375,6 +385,7 @@ OB_VitesseRotation,ab5ac7a8-60ea-50fd-972e-f7e6a0a6e50c,NUMBER,0.1,active,,OB_No
 OB_VitesseVoieDeviee,37e8ca36-b5ba-512a-a919-215c63d896c2,NUMBER,0.1,active,,OB_DivergingSpeed
 OB_VitrageSecuritairePourOiseaux,dd32149a-ae13-59b1-81ad-e28340b5b6b0,YESNO,0.1,active,,OB_BirdFriendlyGlazing
 OB_VoieBallastee,68613033-40eb-5563-8d1e-c878ce3e60f3,YESNO,0.1,active,,OB_BallastedTrack
+OB_VolumeChasse,bca60f3c-797c-5f66-b068-1a76a4de74f7,VOLUME,0.1,active,,OB_FlushVolume
 OB_VolumeCouche,7cc78192-74ef-53f8-b9b6-8c13406c64c7,VOLUME,0.1,active,,OB_LayerVolume
 OB_VolumeLiquideIsolant,3af291c8-8652-59f4-a4df-98428e2ec2ba,VOLUME,0.1,active,,OB_InsulatingLiquidVolume
 OB_VolumeStockage,2d4694de-6599-5814-94d8-ed7dc1f76556,VOLUME,0.1,active,,OB_StorageCapacity

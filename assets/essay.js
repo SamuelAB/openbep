@@ -22,13 +22,13 @@
     heads.forEach(function(h,i){if(!h.id) h.id=slug(h.textContent,i)});
     // Sections: an h2 and the blocks after it, up to the next h2.
     heads.forEach(function(h){
-      if(h.id==='sources') return;
+      if(h.id==='sources'||h.hasAttribute('data-nofold')) return;
       var blocks=[],n=h.nextElementSibling;
       while(n&&n.tagName!=='H2'&&!(n.querySelector&&n.querySelector(':scope > h2'))){blocks.push(n);n=n.nextElementSibling}
       var chars=blocks.reduce(function(s,b){return s+b.textContent.length},0);
       if(blocks.length<MIN_BLOCKS||chars<MIN_CHARS) return;
       // Keep the first blocks, plus a picture right after them; fold the rest.
-      var k=KEEP; while(k<blocks.length&&blocks[k-1]&&/^(FIGURE)$/.test(blocks[k-1].tagName)) k++;
+      var k=KEEP; while(k<blocks.length&&blocks[k-1]&&/^(FIGURE|H3|H4)$/.test(blocks[k-1].tagName)) k++;
       var rest=blocks.slice(k); if(rest.length<2) return;
       var d=document.createElement('details'); d.className='more';
       var s=document.createElement('summary'); s.textContent=T.more; d.appendChild(s);
