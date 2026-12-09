@@ -21,7 +21,8 @@ OB_BarrierFree,86719345-13d1-5528-b048-2fa72ac7aa2c,YESNO,0.1,active,
 OB_BarrierFreeFeatures,4e542bbf-e07e-5371-a871-b9e235bfe630,YESNO,0.1,active,
 OB_BarrierFreeFixture,8023ebe8-9213-5327-aae6-c8fe375d0609,YESNO,0.1,active,
 OB_BarrierSystemTestLevel,af65a49a-afde-5b20-9fd2-cbd991fb448c,TEXT,0.1,active,
-OB_BaseDriveArrangement,98f1b834-21bf-57bf-a0c7-7186d596a887,TEXT,0.1,active,
+OB_BaseDriveArrangement,98f1b834-21bf-57bf-a0c7-7186d596a887,TEXT,0.1,retired,OB_BaseType; OB_DriveConnectionType
+OB_BaseType,72a62319-4a85-5e1f-80b8-dab58c2d9587,TEXT,0.1,active,
 OB_BasicInsulationLevel,1a512bf6-75cd-5208-ac40-0d0e22874b6f,ELECTRICAL_POTENTIAL,0.1,active,
 OB_BasicInsulationLevel_kV,8abf3abb-955f-5dfb-91a3-691059e2f2e8,NUMBER,0.1,retired,OB_BasicInsulationLevel
 OB_BatteryCapacity,56e91c92-906e-57c7-9422-4ac010b8175c,NUMBER,0.1,active,
@@ -40,10 +41,15 @@ OB_CabFloorHeightRange,fda9ff10-ea98-540e-9827-dc5cdf571ae3,TEXT,0.1,active,
 OB_CableInsulation,8d534f37-a707-5d6a-ab2c-60e80462c579,TEXT,0.1,active,
 OB_Cant,49097711-ebf9-57f8-b2a3-e57f73b9a8db,LENGTH,0.1,active,
 OB_CapacityControl,630c57ff-6a23-509a-8f67-0a2e00767e60,TEXT,0.1,active,
-OB_CarInsideDimensions,3ca1e9af-c985-51f3-a09d-816c7e0aef41,TEXT,0.1,active,
+OB_CarClearDepth,2deaffd5-4106-56e3-9d7c-39f858cf0e84,LENGTH,0.1,active,
+OB_CarClearHeight,2b9dd5e0-10b0-52a5-87ed-5ec4d077543d,LENGTH,0.1,active,
+OB_CarClearWidth,acc61791-ae38-558b-a572-6b789cdd6fae,LENGTH,0.1,active,
+OB_CarInsideDimensions,3ca1e9af-c985-51f3-a09d-816c7e0aef41,TEXT,0.1,retired,OB_CarClearWidth; OB_CarClearDepth; OB_CarClearHeight
 OB_CatalogueArticleNumber,b33a8479-fe6b-5ba7-b45a-f52c3511e66f,TEXT,0.1,active,
 OB_CeilingSystem,9ac0e317-e51c-5a35-888e-0efa17d7d0c6,TEXT,0.1,active,
-OB_ChamberSize,91db36d0-40e1-51c8-93f7-9877216a1a27,TEXT,0.1,active,
+OB_ChamberLength,a1b1ad4a-cae6-5fa6-b200-d80074ebc127,LENGTH,0.1,active,
+OB_ChamberSize,91db36d0-40e1-51c8-93f7-9877216a1a27,TEXT,0.1,retired,OB_ChamberLength; OB_ChamberWidth
+OB_ChamberWidth,a26eac71-b0f0-553a-8368-aaab6b138637,LENGTH,0.1,active,
 OB_CircuitDesignation,149332d9-cc66-5853-89b4-407a4f19aca1,TEXT,0.1,active,
 OB_CircuitType,28e22e34-d9ec-5e8f-8af8-06bf248c5793,TEXT,0.1,active,
 OB_CoatingCorrosionProtection,3e9e7f2b-992a-5f0e-822f-a121424eb597,TEXT,0.1,active,
@@ -66,13 +72,16 @@ OB_ConveyorSpeed_ms,e7e48ad2-adc8-5ace-8e51-fde75857e572,NUMBER,0.1,retired,OB_C
 OB_CoolingCapacity,91c57bb0-24c0-53d5-9b08-fe7ba180b38f,HVAC_COOLING_LOAD,0.1,active,
 OB_CoolingCapacity_kW,44201596-9941-5298-9935-137558b0c7e4,NUMBER,0.1,retired,OB_CoolingCapacity
 OB_CoolingClass,78d2a96e-b825-5db4-8b58-a17ff966f490,TEXT,0.1,active,
+OB_CoolingSetPoint,1e976238-58ba-54b6-9254-119aba553788,HVAC_TEMPERATURE,0.1,active,
 OB_CoordinateReferenceSystem,cc961b22-6179-5a1c-a992-702eb48240cb,TEXT,0.1,active,
 OB_CoverFrame,03bc3ca7-001f-56e0-884e-ee9ce64f84ac,TEXT,0.1,active,
 OB_CoverageArea,f500b071-894a-5cfe-a994-76483d8206d0,AREA,0.1,active,
 OB_CrossSectionShape,5fe0cccc-7554-5302-8bf2-2e450847463c,TEXT,0.1,active,
 OB_CrossSlopePercent,397a1ed4-cb74-5afd-978f-033eae7ed73a,NUMBER,0.1,active,
 OB_CrossSlope_pct,0854613c-e882-573b-952a-76ae311bf893,NUMBER,0.1,retired,OB_CrossSlopePercent
-OB_CulvertOpening,4265a600-5010-558a-bac6-66508dc24e18,TEXT,0.1,active,
+OB_CulvertClearDepth,9de9ec83-90f4-5c09-b884-68fd2c2e0116,LENGTH,0.1,active,
+OB_CulvertInternalWidth,42141141-944e-5a47-bae3-f9a1b2863042,LENGTH,0.1,active,
+OB_CulvertOpening,4265a600-5010-558a-bac6-66508dc24e18,TEXT,0.1,retired,OB_CulvertInternalWidth; OB_CulvertClearDepth
 OB_CurbType,3603e3f5-adca-57bc-9f19-748f3b17a6f7,TEXT,0.1,active,
 OB_CurtainWallSystem,9ebf5765-6427-5136-87ea-ea412dc34fb3,TEXT,0.1,active,
 OB_CutFillVolumes,8db7bbb6-3076-5b03-9d3d-df5ba1e64e51,VOLUME,0.1,active,
@@ -84,14 +93,16 @@ OB_DesignAxialResistance_kN,d7c0cd8c-315b-5f11-84f7-4955272d0471,NUMBER,0.1,reti
 OB_DesignBearingResistance,40b48da4-5e7d-5e9c-9be6-a9fa5eb9ed9d,NUMBER,0.1,active,
 OB_DesignBearingResistance_kPa,1ab8b906-9922-5e61-89be-f4a84f587a01,NUMBER,0.1,retired,OB_DesignBearingResistance
 OB_DesignCodeAndLiveLoad,88df1f47-eb32-5364-8a98-edf4a963eb15,TEXT,0.1,active,
-OB_DesignFlows,b25b2918-a222-5ba5-a9e5-9b8a300231fb,TEXT,0.1,active,
+OB_DesignFlowPrimary,81fb10cd-9faf-5881-b90c-4a438ca755d2,PIPING_FLOW,0.1,active,
+OB_DesignFlowSecondary,b8ffefc0-d72b-5c31-99bb-31f1c39339fd,PIPING_FLOW,0.1,active,
+OB_DesignFlows,b25b2918-a222-5ba5-a9e5-9b8a300231fb,TEXT,0.1,retired,OB_DesignFlowPrimary; OB_DesignFlowSecondary
 OB_DesignHead,51e5804d-eb64-5478-8711-2d5aa2d022a3,PIPING_PRESSURE,0.1,active,
 OB_DesignHead_kPa,4ae2c484-1ae6-50d1-b21b-ebb35d2716c4,NUMBER,0.1,retired,OB_DesignHead
 OB_DesignLineLoad,4383848e-72c8-5d6f-927b-b89302efa7ba,NUMBER,0.1,active,
 OB_DesignLiveLoad,426745f1-bff5-5ab5-b815-200055347310,NUMBER,0.1,active,
 OB_DesignLiveLoad_kPa,03b6f9a2-176f-5ec2-ae58-dfc9f9144a4e,NUMBER,0.1,retired,OB_DesignLiveLoad
 OB_DesignLoad_kNm,f90e8ef0-cc3e-55df-9e74-b79609d62fa6,NUMBER,0.1,retired,OB_DesignLineLoad
-OB_DesignMovementRange,ddcfe105-f96d-5a54-8df1-33acf7027dbe,TEXT,0.1,active,
+OB_DesignMovementRange,ddcfe105-f96d-5a54-8df1-33acf7027dbe,TEXT,0.1,retired,OB_MovementRangeLongitudinal; OB_MovementRangeTransverse
 OB_DesignSag,2fa83447-ebe8-5cc9-b97e-0c3c505a3781,LENGTH,0.1,active,
 OB_DesignSpeed,167c6fe0-4f4a-5de9-902b-33b3ed7bcaa4,NUMBER,0.1,active,
 OB_DesignSpeed_kmh,c229d5fa-5fe9-584f-ab9a-10092d5b3810,NUMBER,0.1,retired,OB_DesignSpeed
@@ -99,7 +110,7 @@ OB_DesignSupplyAirflow,9b0f2be8-c0e4-5424-ae97-05b4160e2cdd,HVAC_AIR_FLOW,0.1,ac
 OB_DesignSupplyAirflow_Ls,3eb5d3fe-0a32-56e6-ac33-1ebb8fe4f687,NUMBER,0.1,retired,OB_DesignSupplyAirflow
 OB_DesignSupplyTemperature,b5bf8732-38ca-5ffe-8d77-e16a270cba36,PIPING_TEMPERATURE,0.1,active,
 OB_DesignSupplyTemperature_C,18a091bb-64c7-5f48-8cba-753fc09ade66,NUMBER,0.1,retired,OB_DesignSupplyTemperature
-OB_DesignTemperatureSetPoints,a4448e7a-9361-5673-9bbd-333eed943e7b,TEXT,0.1,active,
+OB_DesignTemperatureSetPoints,a4448e7a-9361-5673-9bbd-333eed943e7b,TEXT,0.1,retired,OB_HeatingSetPoint; OB_CoolingSetPoint
 OB_DesignTension,fc958e2c-0482-5844-b26c-18435e7b9a67,FORCE,0.1,active,
 OB_DesignTension_kN,54fbd66a-a61d-5806-b743-7efb3a3c6a38,NUMBER,0.1,retired,OB_DesignTension
 OB_DesignThroughput,2e0d728f-2487-51b9-9598-7348eda45c61,NUMBER,0.1,active,
@@ -113,6 +124,7 @@ OB_DivergingRadius,572fafe0-1704-56f9-9dcf-16fa998abaf3,LENGTH,0.1,active,
 OB_DivergingSpeed,9b5dc134-9e50-5aac-8ab4-3ff896b61076,NUMBER,0.1,active,
 OB_DivergingSpeed_kmh,d0873dc4-df06-5ab9-8be5-07f8dcc8f2b9,NUMBER,0.1,retired,OB_DivergingSpeed
 OB_DrainageProvisions,97d9e3d4-3cec-548a-9032-afcd28c95300,MULTILINETEXT,0.1,active,
+OB_DriveConnectionType,41afb5f2-9c28-5d03-a57d-f26580395a5a,TEXT,0.1,active,
 OB_DriveType,9ebff48b-2f44-596d-a66d-49a1a4fa380e,TEXT,0.1,active,
 OB_DropStructure,5a52b401-ac2a-528d-b25c-c14c62950f96,YESNO,0.1,active,
 OB_DuctArrangement,b468acd1-ed85-56bd-9a29-e592610e056a,TEXT,0.1,active,
@@ -157,9 +169,11 @@ OB_FireResistanceRating,662ec1de-6557-5ffa-bade-097aa5819ed3,TEXT,0.1,active,
 OB_FireResistanceRating_min,bfeb7680-37fc-51c0-b00b-f85a3f61cde4,INTEGER,0.1,active,
 OB_FirefightersElevator,3cb29c9e-e276-5ea7-a404-b803a59f7b46,YESNO,0.1,active,
 OB_FiringOperatingMode,dc51359e-0d09-54b2-b2b2-d48bb4f71184,TEXT,0.1,active,
+OB_FixtureFlowRate,11c3bd60-9616-5dd9-87b5-0a2cae504a25,PIPING_FLOW,0.1,active,
 OB_FlowArrangement,b799de3d-cedf-5759-bad3-3e8da60fe0be,TEXT,0.1,active,
 OB_FlowCoefficient,6aa62046-4825-57ac-a098-aa0781f566ab,NUMBER,0.1,active,
-OB_FlowRateFlushVolume,9ead8926-4de9-503d-a6e1-040e95fff1fa,TEXT,0.1,active,
+OB_FlowRateFlushVolume,9ead8926-4de9-503d-a6e1-040e95fff1fa,TEXT,0.1,retired,OB_FixtureFlowRate; OB_FlushVolume
+OB_FlushVolume,379e661e-cef9-5529-a002-c556748b9168,VOLUME,0.1,active,
 OB_FrameMaterial,fcedcd18-9d58-5920-a5bd-c2612a8e7ef9,TEXT,0.1,active,
 OB_FromToStructure,77dade24-dfc8-5159-877f-51f4a828386a,TEXT,0.1,active,
 OB_FrostProtectionDepth,5d9fd607-f83c-528a-836c-66c4ab77a011,LENGTH,0.1,active,
@@ -202,9 +216,10 @@ OB_HeatingCapacity,162023f2-bc6a-52b7-9f1a-873688651426,HVAC_HEATING_LOAD,0.1,ac
 OB_HeatingCapacity_kW,2b74e1a2-9ebb-5bd7-a772-675c537ec259,NUMBER,0.1,retired,OB_HeatingCapacity
 OB_HeatingOutput,0d1cce62-8656-5ade-80c1-40bbe1e4a272,HVAC_HEATING_LOAD,0.1,active,
 OB_HeatingOutput_kW,a7395f72-f06a-53d5-a053-525616b7b056,NUMBER,0.1,retired,OB_HeatingOutput
+OB_HeatingSetPoint,c79ce14b-e7e6-5025-965b-6f52f794716b,HVAC_TEMPERATURE,0.1,active,
 OB_IIC,a0e15cf3-6a6b-5534-a353-137b3ec58afc,INTEGER,0.1,active,
 OB_IPRating,840d722d-5d6e-5a55-9351-3d003d034de5,TEXT,0.1,active,
-OB_Impedance,b48ae904-c9d7-5e5e-a81e-2a86c2aa898f,TEXT,0.1,active,
+OB_Impedance,b48ae904-c9d7-5e5e-a81e-2a86c2aa898f,TEXT,0.1,retired,OB_ShortCircuitImpedance
 OB_InfillType,0f5e80d1-99d2-573e-b5cd-5558f1580c97,TEXT,0.1,active,
 OB_InfoSource,8f4804fd-a424-5a04-8cfb-f12df926641c,TEXT,0.1,active,
 OB_InfoStatus,13f04a2a-24fc-51e4-8bed-716e210f4955,TEXT,0.1,active,
@@ -266,6 +281,8 @@ OB_MotorNameplatePower,b8e578cd-156a-5f7e-9794-53f4370829fe,ELECTRICAL_POWER,0.1
 OB_MotorNameplatePower_kW,669db385-9557-5c09-8b2c-f968e908caa2,NUMBER,0.1,retired,OB_MotorNameplatePower
 OB_MountingType,d39a36f7-38c6-5545-ae7a-0cb680643510,TEXT,0.1,active,
 OB_MoveableTemporary,ced68b47-e1df-5601-9ca7-edc930987af0,YESNO,0.1,active,
+OB_MovementRangeLongitudinal,bdd36e34-508a-5c40-8401-74d372b6a3c0,LENGTH,0.1,active,
+OB_MovementRangeTransverse,84a331ae-2f9c-53ea-a944-300f20d199e5,LENGTH,0.1,active,
 OB_NetworkHeadEndReference,e3f07f29-2bab-5e20-8bbc-57b97e168088,TEXT,0.1,active,
 OB_NoiseCriterionAtDesignFlow,c522b3fc-16fc-5796-9e01-90383cc4e2c0,TEXT,0.1,active,
 OB_NominalAirflow,b59a6bd3-ee67-5775-8938-b54c5580284a,HVAC_AIR_FLOW,0.1,active,
@@ -380,10 +397,13 @@ OB_SettingTemperaturePreset,ffa522ff-bd07-5316-b078-a79086b7a1ae,TEXT,0.1,active
 OB_Shape,dd95fb12-f6f3-5dba-a1f1-f0d0efecb7ac,TEXT,0.1,active,
 OB_ShortCircuitBreakingCurrent,98fa4025-3236-5b1a-9684-214f99ead477,ELECTRICAL_CURRENT,0.1,active,
 OB_ShortCircuitBreakingCurrent_kA,8ceebf3c-0649-5f48-a8db-6d58746e3d5b,NUMBER,0.1,retired,OB_ShortCircuitBreakingCurrent
+OB_ShortCircuitImpedance,afdaa1db-cb6d-5051-849e-9ebe348ed99d,NUMBER,0.1,active,
 OB_ShortTimeWithstandCurrent,8b6b0855-1f23-5513-9a40-3e442c3f6c57,ELECTRICAL_CURRENT,0.1,active,
 OB_ShortTimeWithstandCurrent_kA,a37fbdfb-aaef-55f1-b272-dfe3993afb8f,NUMBER,0.1,retired,OB_ShortTimeWithstandCurrent
 OB_SignCategory,656134f0-d579-54e1-9d5c-fa46d156c190,TEXT,0.1,active,
-OB_SignSize,9fc825e9-de46-59ad-a08f-583eab5a7803,TEXT,0.1,active,
+OB_SignHeight,259e740e-a003-599d-a9f8-ebd20930d1c0,LENGTH,0.1,active,
+OB_SignSize,9fc825e9-de46-59ad-a08f-583eab5a7803,TEXT,0.1,retired,OB_SignWidth; OB_SignHeight
+OB_SignWidth,32a548b9-c175-5bfc-b3c7-d88c266ed949,LENGTH,0.1,active,
 OB_SignalType,0636bdcf-3858-50a1-96a3-e60b3e7242e9,TEXT,0.1,active,
 OB_SingleLineDiagramReference,23a6aa03-8497-5a02-9751-d8aa74036832,TEXT,0.1,active,
 OB_SiteArea,e69631c3-fe17-57cd-9da0-d4eea7b88a83,AREA,0.1,active,

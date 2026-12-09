@@ -1,0 +1,183 @@
+/* AI guide page (/ai/). Page styles first, then the animated illustrations (all scoped under .ai-ill). */
+.tbl-wrap{margin:16px 0}
+table.ai-tasks{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+table.ai-tasks th,table.ai-tasks td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.ai-tasks th{font:600 .9rem var(--f-display);background:var(--sunk)}
+table.ai-tasks tr:last-child td{border-bottom:0}
+table.ai-tasks td:first-child{width:22%}
+@media (max-width:640px){
+  table.ai-tasks,table.ai-tasks tbody,table.ai-tasks tr,table.ai-tasks td{display:block;width:auto}
+  table.ai-tasks thead{display:none}
+  table.ai-tasks tr{border-bottom:1px solid var(--line);padding:6px 0}
+  table.ai-tasks tr:last-child{border-bottom:0}
+  table.ai-tasks td{border:0;padding:4px 12px}
+  table.ai-tasks td:first-child{width:auto;padding-top:8px}
+  table.ai-tasks td:nth-child(2)::before{content:"AI: ";font-weight:600;color:var(--muted)}
+  table.ai-tasks td:nth-child(3)::before{content:"Person: ";font-weight:600;color:var(--muted)}
+}
+ol.steps li{margin:10px 0}
+
+/* ==========================================================================
+   Animated illustrations on /ai/. Every selector is scoped under .ai-ill.
+   The plain rules draw the final frame; the keyframes hold the earlier ones,
+   so prefers-reduced-motion (animation off) shows the finished picture.
+   Motion uses transform, opacity and stroke-dashoffset only.
+   ========================================================================== */
+.ai-ill{margin:20px auto 24px;max-width:680px}
+.ai-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.ai-ill text{font:600 15px var(--f-body);text-anchor:middle;fill:var(--ink)}
+.ai-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.ai-ill .ln.acc{stroke:var(--accent);stroke-width:1.8}
+.ai-ill .thin{fill:none;stroke:var(--muted);stroke-width:1;stroke-linecap:round}
+.ai-ill .thin.dash{stroke-dasharray:4 4}
+.ai-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.ai-ill .soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
+.ai-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.ai-ill .path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 5}
+.ai-ill .wire{fill:none;stroke:var(--line);stroke-width:1.6}
+.ai-ill .grid{fill:none;stroke:var(--line);stroke-width:1}
+.ai-ill .bars{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round}
+.ai-ill .spark{fill:var(--accent)}
+.ai-ill .dot{fill:var(--accent)}
+.ai-ill .eyep{fill:var(--ink)}
+.ai-ill .xmark{fill:none;stroke:var(--bad);stroke-width:2.2;stroke-linecap:round}
+.ai-ill .ok{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ai-ill .okc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+.ai-ill .pl rect{stroke-width:1.4}
+.ai-ill .pl.tok rect{fill:var(--accent);stroke:var(--accent)}
+.ai-ill .pl.tok text{fill:var(--surface)}
+.ai-ill .pl.sug rect{fill:var(--sunk);stroke:var(--muted)}
+.ai-ill .pl.bad rect{fill:var(--bad-soft);stroke:var(--bad)}
+.ai-ill .pl.bad text{fill:var(--bad)}
+.ai-ill .pl.ghost rect{fill:var(--surface);stroke:var(--muted);stroke-dasharray:4 3}
+.ai-ill .pl.ghost text{fill:var(--muted);font-size:17px}
+.ai-ill .num{font-weight:700}
+.ai-ill .pl.ver rect{fill:var(--surface);stroke:var(--ink)}
+.ai-ill .pl.ver.ai rect{fill:var(--accent-soft);stroke:var(--accent)}
+.ai-ill .ghostc{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+.ai-ill .bar{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.ai-ill .strip{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+.ai-ill .harness{fill:var(--sunk);stroke:var(--ink);stroke-width:2.2}
+.ai-ill .wallhit{fill:none;stroke:var(--bad);stroke-width:5;stroke-linecap:round}
+.ai-ill .route{fill:none;stroke-width:1.8;stroke-linecap:round}
+.ai-ill .route.good{stroke:var(--good);stroke-width:2.2}
+.ai-ill .route.badr{stroke:var(--bad);stroke-width:2.2}
+.ai-ill .route.acc{stroke:var(--accent)}
+.ai-ill .sc2{stroke-width:.85}
+.ai-ill.ai-hero{max-width:560px}
+.ai-ill.ai-hero text{font-size:16px}
+.ai-ill .mutl{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.ai-ill .ring{fill:none;stroke:var(--accent);stroke-width:2}
+.ai-ill .border{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:7 6}
+.ai-ill .room{fill:var(--sunk);stroke:none}
+.ai-ill .roof{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.ai-ill .wall{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ai-ill .cloud{fill:var(--surface);stroke:var(--muted);stroke-width:1.6;stroke-linejoin:round}
+.ai-ill .cloud.lit{stroke:var(--ink)}
+.ai-ill .lockc{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.ai-ill .lockb{fill:var(--bad)}
+.ai-ill .locks{fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round}
+.ai-ill .pulse{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-dasharray:1 300}
+.ai-ill .loopbg{fill:none;stroke:var(--line);stroke-width:1.6}
+.ai-ill .loop{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 12.9}
+
+/* final frames */
+.ai-ill .h-tok{transform:translateX(278px)}
+.ai-ill .h-a,.ai-ill .h-b,.ai-ill .h-drop,.ai-ill .h-x{opacity:0}
+.ai-ill .h-bar{transform:translateY(-38px)}
+.ai-ill .h-chk,.ai-ill .i-x,.ai-ill .i-ok,.ai-ill .r-lock,.ai-ill .c-chk,.ai-ill .m-tc{transform-box:fill-box;transform-origin:center}
+.ai-ill .m-dot{opacity:0}
+.ai-ill .m-tick{stroke-dasharray:20;stroke-dashoffset:0}
+.ai-ill .i-good,.ai-ill .i-bad,.ai-ill .l-undo{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .i-env{opacity:.55}
+.ai-ill .l-n3{opacity:.4}
+.ai-ill .l-ring{transform:translateX(360px)}
+.ai-ill .r-lock{opacity:0}
+.ai-ill .r-p{stroke-dashoffset:-97}
+.ai-ill .c-out{opacity:.5}
+.ai-ill .c-p1{transform:translateX(-46px)}
+.ai-ill .c-p2{transform:translateX(28px)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ai-ill .h-tok{animation:ai-h-tok 14s ease-in-out infinite}
+  .ai-ill .h-a{animation:ai-h-a 14s ease-in-out infinite}
+  .ai-ill .h-b{animation:ai-h-b 14s ease-in-out infinite}
+  .ai-ill .h-c{animation:ai-h-c 14s ease-in-out infinite}
+  .ai-ill .h-drop{animation:ai-h-drop 14s ease-in-out infinite}
+  .ai-ill .h-x{animation:ai-h-x 14s ease-in-out infinite}
+  .ai-ill .h-chk{animation:ai-h-chk 14s ease-in-out infinite}
+  .ai-ill .h-bar{animation:ai-h-bar 14s ease-in-out infinite}
+  .ai-ill .m-dot{animation:ai-m-dot 12s ease-in-out infinite both;animation-delay:calc(var(--i)*.45s)}
+  .ai-ill .m-row{animation:ai-m-row 12s ease-in-out infinite both;animation-delay:calc(var(--i)*.45s)}
+  .ai-ill .m-tc{animation:ai-m-tc 12s ease-in-out infinite both;animation-delay:calc(var(--i)*.7s)}
+  .ai-ill .m-tick{animation:ai-m-tick 12s ease-in-out infinite both;animation-delay:calc(var(--i)*.7s)}
+  .ai-ill .i-strip{animation:ai-i-strip 14s ease-in-out infinite}
+  .ai-ill .i-bad{animation:ai-i-bad 14s ease-in-out infinite}
+  .ai-ill .i-wall{animation:ai-i-hit 14s ease-in-out infinite}
+  .ai-ill .i-x{animation:ai-i-x 14s ease-in-out infinite}
+  .ai-ill .i-good{animation:ai-i-good 14s ease-in-out infinite}
+  .ai-ill .i-out{animation:ai-i-out 14s ease-in-out infinite}
+  .ai-ill .i-ok{animation:ai-i-ok 14s ease-in-out infinite}
+  .ai-ill .l-n2{animation:ai-l-n2 16s ease-in-out infinite}
+  .ai-ill .l-n3{animation:ai-l-n3 16s ease-in-out infinite}
+  .ai-ill .l-n4{animation:ai-l-n4 16s ease-in-out infinite}
+  .ai-ill .l-ap{animation:ai-l-ap 16s ease-in-out infinite}
+  .ai-ill .l-ring{animation:ai-l-ring 16s ease-in-out infinite}
+  .ai-ill .l-undo{animation:ai-l-undo 16s ease-in-out infinite}
+  .ai-ill .l-uh{animation:ai-l-uh 16s ease-in-out infinite}
+  .ai-ill .l-r2{animation:ai-l-r2 16s ease-in-out infinite}
+  .ai-ill .l-r3{animation:ai-l-r3 16s ease-in-out infinite}
+  .ai-ill .l-t3{animation:ai-l-t3 16s ease-in-out infinite}
+  .ai-ill .l-r4{animation:ai-l-r4 16s ease-in-out infinite}
+  .ai-ill .l-t4{animation:ai-l-t4 16s ease-in-out infinite}
+  .ai-ill .r-dim{animation:ai-r-dim 14s ease-in-out infinite}
+  .ai-ill .r-pulse{animation:ai-r-on 14s ease-in-out infinite}
+  .ai-ill .r-p{animation:ai-r-pulse 3.5s linear infinite}
+  .ai-ill .r-lock{animation:ai-r-lock 14s ease-in-out infinite}
+  .ai-ill .c-loop{animation:ai-c-loop 6s linear infinite}
+  .ai-ill .c-p1{animation:ai-c-p1 12s ease-in-out infinite}
+  .ai-ill .c-p2{animation:ai-c-p2 12s ease-in-out infinite}
+  .ai-ill .c-chk{animation:ai-c-chk 12s ease-in-out infinite}
+  .ai-ill .c-spark{animation:ai-c-spark 3s ease-in-out infinite}
+}
+@keyframes ai-h-tok{0%{transform:none;opacity:0}4%{transform:none;opacity:1}18%,50%{transform:translateX(76px);opacity:1}70%,94%{transform:translateX(278px);opacity:1}100%{transform:translateX(278px);opacity:0}}
+@keyframes ai-h-a{0%,20%{opacity:1}23%,100%{opacity:0}}
+@keyframes ai-h-b{0%,20%{opacity:0}23%,38%{opacity:1}41%,100%{opacity:0}}
+@keyframes ai-h-c{0%,38%{opacity:0}41%,100%{opacity:1}}
+@keyframes ai-h-drop{0%,26%{opacity:0;transform:none}29%{opacity:1;transform:none}38%{opacity:1;transform:translate(17px,62px)}41%,100%{opacity:0;transform:translate(17px,62px)}}
+@keyframes ai-h-x{0%,21%{opacity:0}24%,38%{opacity:1}41%,100%{opacity:0}}
+@keyframes ai-h-chk{0%,43%{opacity:0;transform:scale(.6)}48%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-h-bar{0%,46%{transform:none}52%,94%{transform:translateY(-38px)}100%{transform:none}}
+@keyframes ai-m-dot{0%{opacity:0;transform:none}3%{opacity:1;transform:none}12%,14%{opacity:1;transform:translate(48px,var(--dy))}23%{opacity:1;transform:translate(92px,0)}26%,100%{opacity:0;transform:translate(92px,0)}}
+@keyframes ai-m-row{0%,22%{opacity:0}27%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ai-m-tc{0%,46%{opacity:0;transform:scale(.6)}50%,90%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+@keyframes ai-m-tick{0%,48%{stroke-dashoffset:20}54%,90%{stroke-dashoffset:0;opacity:1}95%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:20;opacity:0}}
+@keyframes ai-i-strip{0%{transform:translate(-149px,-8px);opacity:0}3%,7%{transform:translate(-149px,-8px);opacity:1}22%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes ai-i-bad{0%,26%{stroke-dashoffset:100}40%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-i-hit{0%,39%{opacity:0}43%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-i-x{0%,40%{opacity:0;transform:scale(.5)}45%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-i-good{0%,52%{stroke-dashoffset:100}68%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-i-out{0%,66%{opacity:.3}71%,94%{opacity:1}100%{opacity:.3}}
+@keyframes ai-i-ok{0%,69%{opacity:0;transform:scale(.6)}74%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-l-n2{0%,6%{opacity:0}12%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-l-n3{0%,24%{opacity:0}31%,66%{opacity:1}72%,94%{opacity:.4}100%{opacity:0}}
+@keyframes ai-l-n4{0%,64%{opacity:0}70%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-l-ap{0%,40%{opacity:0}45%,100%{opacity:1}}
+@keyframes ai-l-ring{0%,8%{transform:none}13%,27%{transform:translateX(120px)}33%,60%{transform:translateX(240px)}71%,95%{transform:translateX(360px)}100%{transform:none}}
+@keyframes ai-l-undo{0%,52%{stroke-dashoffset:100}64%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-l-uh{0%,62%{opacity:0}66%,93%{opacity:1}96%,100%{opacity:0}}
+@keyframes ai-l-r2{0%,11%{opacity:0}16%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-l-r3{0%,31%{opacity:0}36%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-l-t3{0%,44%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-l-r4{0%,71%{opacity:0}76%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-l-t4{0%,79%{opacity:0}83%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-r-dim{0%,42%{opacity:1}50%,82%{opacity:.35}90%,100%{opacity:1}}
+@keyframes ai-r-on{0%,40%{opacity:1}46%,86%{opacity:0}92%,100%{opacity:1}}
+@keyframes ai-r-pulse{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes ai-r-lock{0%,41%{opacity:0;transform:scale(.6)}47%,82%{opacity:1;transform:none}88%,100%{opacity:0;transform:none}}
+@keyframes ai-c-loop{0%{stroke-dashoffset:0}100%{stroke-dashoffset:130}}
+@keyframes ai-c-p1{0%{transform:none;opacity:0}5%{transform:none;opacity:1}42%{transform:translateX(-84px);opacity:1}47%,100%{transform:translateX(-84px);opacity:0}}
+@keyframes ai-c-p2{0%,48%{transform:none;opacity:0}53%{transform:none;opacity:1}88%{transform:translateX(56px);opacity:1}93%,100%{transform:translateX(56px);opacity:0}}
+@keyframes ai-c-chk{0%,48%{opacity:0;transform:scale(.6)}54%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-c-spark{0%,100%{opacity:1}50%{opacity:.45}}
+.ai-ill figcaption{font-size:.9rem;color:var(--muted);margin:8px 4px 0;text-align:center}
