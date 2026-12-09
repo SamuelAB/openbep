@@ -1,0 +1,265 @@
+/* Local AI page (/ai/local/). Animated illustrations, same conventions as ../ai.css:
+   everything is scoped under .ai-ill, the plain rules draw the final frame and the keyframes hold
+   the earlier ones, so prefers-reduced-motion (animation off) shows the finished picture.
+   Motion uses transform, opacity and stroke-dashoffset only. Every class here starts with lo-. */
+.ai-ill .lo-track{fill:var(--sunk);stroke:none}
+.ai-ill .lo-fill{fill:var(--accent);stroke:none}
+.ai-ill .lo-range{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.ai-ill .lo-goodfill{fill:var(--good);stroke:none}
+.ai-ill .lo-hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.ai-ill .lo-new{fill:var(--accent-soft);stroke:none}
+.ai-ill .lo-hint{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4;stroke-linecap:round}
+.ai-ill .lo-cite{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 4;stroke-linecap:round}
+.ai-ill .lo-sq{fill:var(--ink)}
+.ai-ill .lo-sqb{fill:var(--bad)}
+.ai-ill .lo-sw{fill:var(--sunk);stroke:var(--muted);stroke-width:1.6}
+.ai-ill .lo-knob{fill:var(--muted)}
+.ai-ill text.lo-big{font-size:18px}
+.ai-ill text.lo-gtxt{fill:var(--good)}
+.ai-ill text.lo-btxt{fill:var(--bad)}
+.ai-ill text.lo-mtxt{fill:var(--muted)}
+.ai-ill .lo-dim{opacity:.55}
+.ai-ill.ai-lo-short{max-width:600px}
+
+/* final frames */
+.ai-ill .lo-h-out{opacity:0.5}
+.ai-ill .lo-h-x{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-h-chk{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-m-t1{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-m-t2{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-m-t3{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-b-1{transform-box:fill-box;transform-origin:left center}
+.ai-ill .lo-b-2{transform-box:fill-box;transform-origin:left center}
+.ai-ill .lo-b-3{transform-box:fill-box;transform-origin:left center}
+.ai-ill .lo-b-4{transform-box:fill-box;transform-origin:left center}
+.ai-ill .lo-g-model{transform-box:fill-box;transform-origin:left center}
+.ai-ill .lo-g-doc{transform-box:fill-box;transform-origin:left center}
+.ai-ill .lo-r-dot{opacity:0}
+.ai-ill .lo-r-ai{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-r-out{opacity:0.5}
+.ai-ill .lo-r-x{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-q-q{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-q-lock{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-q-ra{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-q-ans{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-q-ref{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-t-a{opacity:0}
+.ai-ill .lo-t-b{opacity:0}
+.ai-ill .lo-t-out{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-t-leak{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-k-1{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-k-2a{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-k-ap{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-k-bar{transform:translateY(-27px)}
+.ai-ill .lo-k-2b{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-k-3{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-k-x{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-a-dl{opacity:0}
+.ai-ill .lo-a-file{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-a-ok{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-c-in{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-c-bar1{transform:translateY(-52px)}
+.ai-ill .lo-c-a{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-c-bar2{transform:translateY(-32px)}
+.ai-ill .lo-c-s{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-c-b{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+.ai-ill .lo-c-x{transform-box:fill-box;transform-origin:center}
+.ai-ill .lo-f-ring{transform:translateX(425px)}
+.ai-ill .lo-f-line{stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:butt}
+
+@media (prefers-reduced-motion: no-preference){
+  .ai-ill .lo-h-plug{animation:lo-h-plug 14s ease-in-out infinite}
+  .ai-ill .lo-h-out{animation:lo-h-out 14s ease-in-out infinite}
+  .ai-ill .lo-h-x{animation:lo-h-x 14s ease-in-out infinite}
+  .ai-ill .lo-h-ifc{animation:lo-h-ifc 14s ease-in-out infinite}
+  .ai-ill .lo-h-spark{animation:lo-h-spark 14s ease-in-out infinite}
+  .ai-ill .lo-h-csv{animation:lo-h-csv 14s ease-in-out infinite}
+  .ai-ill .lo-h-chk{animation:lo-h-chk 14s ease-in-out infinite}
+  .ai-ill .lo-s1{animation:lo-s1 12s ease-in-out infinite}
+  .ai-ill .lo-s2{animation:lo-s2 12s ease-in-out infinite}
+  .ai-ill .lo-s3{animation:lo-s3 12s ease-in-out infinite}
+  .ai-ill .lo-s4{animation:lo-s4 12s ease-in-out infinite}
+  .ai-ill .lo-s5{animation:lo-s5 12s ease-in-out infinite}
+  .ai-ill .lo-m-b1{animation:lo-m-b1 12s ease-in-out infinite}
+  .ai-ill .lo-m-t1{animation:lo-m-t1 12s ease-in-out infinite}
+  .ai-ill .lo-m-b2{animation:lo-m-b2 12s ease-in-out infinite}
+  .ai-ill .lo-m-t2{animation:lo-m-t2 12s ease-in-out infinite}
+  .ai-ill .lo-m-b3{animation:lo-m-b3 12s ease-in-out infinite}
+  .ai-ill .lo-m-t3{animation:lo-m-t3 12s ease-in-out infinite}
+  .ai-ill .lo-m-c1{animation:lo-m-c1 12s ease-in-out infinite}
+  .ai-ill .lo-m-c2{animation:lo-m-c2 12s ease-in-out infinite}
+  .ai-ill .lo-m-c3{animation:lo-m-c3 12s ease-in-out infinite}
+  .ai-ill .lo-m-c4{animation:lo-m-c4 12s ease-in-out infinite}
+  .ai-ill .lo-b-1{animation:lo-b-1 14s ease-in-out infinite}
+  .ai-ill .lo-b-2{animation:lo-b-2 14s ease-in-out infinite}
+  .ai-ill .lo-b-3{animation:lo-b-3 14s ease-in-out infinite}
+  .ai-ill .lo-b-hint{animation:lo-b-hint 14s ease-in-out infinite}
+  .ai-ill .lo-b-tab{animation:lo-b-tab 14s ease-in-out infinite}
+  .ai-ill .lo-b-txt{animation:lo-b-txt 14s ease-in-out infinite}
+  .ai-ill .lo-b-4{animation:lo-b-4 14s ease-in-out infinite}
+  .ai-ill .lo-b-99{animation:lo-b-99 14s ease-in-out infinite}
+  .ai-ill .lo-g-model{animation:lo-g-model 12s ease-in-out infinite}
+  .ai-ill .lo-g-spark{animation:lo-g-spark 12s ease-in-out infinite}
+  .ai-ill .lo-g-doc{animation:lo-g-doc 12s ease-in-out infinite}
+  .ai-ill .lo-r-dot{animation:lo-r-dot 12s ease-in-out infinite}
+  .ai-ill .lo-r-ai{animation:lo-r-ai 12s ease-in-out infinite}
+  .ai-ill .lo-r-loop{animation:lo-r-loop 1.6s linear infinite}
+  .ai-ill .lo-r-knob{animation:lo-r-knob 12s ease-in-out infinite}
+  .ai-ill .lo-r-out{animation:lo-r-out 12s ease-in-out infinite}
+  .ai-ill .lo-r-x{animation:lo-r-x 12s ease-in-out infinite}
+  .ai-ill .lo-q-q{animation:lo-q-q 16s ease-in-out infinite}
+  .ai-ill .lo-q-rb{animation:lo-q-rb 16s ease-in-out infinite}
+  .ai-ill .lo-q-lock{animation:lo-q-lock 16s ease-in-out infinite}
+  .ai-ill .lo-q-ra{animation:lo-q-ra 16s ease-in-out infinite}
+  .ai-ill .lo-q-page{animation:lo-q-page 16s ease-in-out infinite}
+  .ai-ill .lo-q-ans{animation:lo-q-ans 16s ease-in-out infinite}
+  .ai-ill .lo-q-ref{animation:lo-q-ref 16s ease-in-out infinite}
+  .ai-ill .lo-q-cite{animation:lo-q-cite 16s ease-in-out infinite}
+  .ai-ill .lo-t-a{animation:lo-t-a 14s ease-in-out infinite}
+  .ai-ill .lo-t-b{animation:lo-t-b 14s ease-in-out infinite}
+  .ai-ill .lo-t-m1{animation:lo-t-m1 14s ease-in-out infinite}
+  .ai-ill .lo-t-m2{animation:lo-t-m2 14s ease-in-out infinite}
+  .ai-ill .lo-t-m3{animation:lo-t-m3 14s ease-in-out infinite}
+  .ai-ill .lo-t-out{animation:lo-t-out 14s ease-in-out infinite}
+  .ai-ill .lo-t-page{animation:lo-t-page 14s ease-in-out infinite}
+  .ai-ill .lo-t-leak{animation:lo-t-leak 14s ease-in-out infinite}
+  .ai-ill .lo-k-1{animation:lo-k-1 16s ease-in-out infinite}
+  .ai-ill .lo-k-c1{animation:lo-k-c1 16s ease-in-out infinite}
+  .ai-ill .lo-k-r2{animation:lo-k-r2 16s ease-in-out infinite}
+  .ai-ill .lo-k-2a{animation:lo-k-2a 16s ease-in-out infinite}
+  .ai-ill .lo-k-ap{animation:lo-k-ap 16s ease-in-out infinite}
+  .ai-ill .lo-k-bar{animation:lo-k-bar 16s ease-in-out infinite}
+  .ai-ill .lo-k-2b{animation:lo-k-2b 16s ease-in-out infinite}
+  .ai-ill .lo-k-c2{animation:lo-k-c2 16s ease-in-out infinite}
+  .ai-ill .lo-k-r3{animation:lo-k-r3 16s ease-in-out infinite}
+  .ai-ill .lo-k-3{animation:lo-k-3 16s ease-in-out infinite}
+  .ai-ill .lo-k-hit{animation:lo-k-hit 16s ease-in-out infinite}
+  .ai-ill .lo-k-x{animation:lo-k-x 16s ease-in-out infinite}
+  .ai-ill .lo-a-dl{animation:lo-a-dl 14s ease-in-out infinite}
+  .ai-ill .lo-a-file{animation:lo-a-file 14s ease-in-out infinite}
+  .ai-ill .lo-a-h2{animation:lo-a-h2 14s ease-in-out infinite}
+  .ai-ill .lo-a-eq{animation:lo-a-eq 14s ease-in-out infinite}
+  .ai-ill .lo-a-ok{animation:lo-a-ok 14s ease-in-out infinite}
+  .ai-ill .lo-a-usb{animation:lo-a-usb 14s ease-in-out infinite}
+  .ai-ill .lo-a-spark{animation:lo-a-spark 14s ease-in-out infinite}
+  .ai-ill .lo-c-in{animation:lo-c-in 14s ease-in-out infinite}
+  .ai-ill .lo-c-ok{animation:lo-c-ok 14s ease-in-out infinite}
+  .ai-ill .lo-c-bar1{animation:lo-c-bar1 14s ease-in-out infinite}
+  .ai-ill .lo-c-a{animation:lo-c-a 14s ease-in-out infinite}
+  .ai-ill .lo-c-bar2{animation:lo-c-bar2 14s ease-in-out infinite}
+  .ai-ill .lo-c-s{animation:lo-c-s 14s ease-in-out infinite}
+  .ai-ill .lo-c-spark{animation:lo-c-spark 14s ease-in-out infinite}
+  .ai-ill .lo-c-log{animation:lo-c-log 14s ease-in-out infinite}
+  .ai-ill .lo-c-b{animation:lo-c-b 14s ease-in-out infinite}
+  .ai-ill .lo-c-x{animation:lo-c-x 14s ease-in-out infinite}
+  .ai-ill .lo-v-old{animation:lo-v-old 16s ease-in-out infinite}
+  .ai-ill .lo-v-new{animation:lo-v-new 16s ease-in-out infinite}
+  .ai-ill .lo-v-t1{animation:lo-v-t1 16s ease-in-out infinite}
+  .ai-ill .lo-v-t2{animation:lo-v-t2 16s ease-in-out infinite}
+  .ai-ill .lo-v-t3{animation:lo-v-t3 16s ease-in-out infinite}
+  .ai-ill .lo-v-t4{animation:lo-v-t4 16s ease-in-out infinite}
+  .ai-ill .lo-f2{animation:lo-f2 18s ease-in-out infinite}
+  .ai-ill .lo-f3{animation:lo-f3 18s ease-in-out infinite}
+  .ai-ill .lo-f4{animation:lo-f4 18s ease-in-out infinite}
+  .ai-ill .lo-f5{animation:lo-f5 18s ease-in-out infinite}
+  .ai-ill .lo-f6{animation:lo-f6 18s ease-in-out infinite}
+  .ai-ill .lo-f-ring{animation:lo-f-ring 18s ease-in-out infinite}
+  .ai-ill .lo-f-line{animation:lo-f-line 18s ease-in-out infinite}
+}
+@keyframes lo-h-plug{0%,8%{transform:translateX(13px)}14%,94%{transform:none}100%{transform:translateX(13px)}}
+@keyframes lo-h-out{0%,14%{opacity:1}18%,94%{opacity:0.5}100%{opacity:1}}
+@keyframes lo-h-x{0%,14%{opacity:0;transform:scale(.6)}18%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-h-ifc{0%,22%{transform:translateX(-32px);opacity:0}26%{transform:translateX(-32px);opacity:1}44%{transform:translateX(32px);opacity:1}48%,100%{transform:translateX(32px);opacity:0}}
+@keyframes lo-h-spark{0%,44%{opacity:1}50%{opacity:.35}56%,100%{opacity:1}}
+@keyframes lo-h-csv{0%,54%{transform:translateX(32px);opacity:0}58%{transform:translateX(32px);opacity:1}76%,80%{transform:translateX(-32px);opacity:1}84%,100%{transform:translateX(-32px);opacity:0}}
+@keyframes lo-h-chk{0%,78%{opacity:0;transform:scale(.6)}82%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-s1{0%,6%{opacity:0.3}10%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-s2{0%,21%{opacity:0.3}25%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-s3{0%,36%{opacity:0.3}40%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-s4{0%,51%{opacity:0.3}55%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-s5{0%,66%{opacity:0.3}70%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-m-b1{0%,4%{opacity:0;transform:translateY(-8px)}10%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-m-t1{0%,14%{opacity:0;transform:scale(.6)}18%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-m-b2{0%,26%{opacity:0;transform:translateY(-8px)}32%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-m-t2{0%,36%{opacity:0;transform:scale(.6)}40%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-m-b3{0%,48%{opacity:0;transform:translateY(-8px)}54%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-m-t3{0%,58%{opacity:0;transform:scale(.6)}62%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-m-c1{0%,56%{opacity:0.25}60%,94%{opacity:1}100%{opacity:0.25}}
+@keyframes lo-m-c2{0%,61%{opacity:0.25}65%,94%{opacity:1}100%{opacity:0.25}}
+@keyframes lo-m-c3{0%,66%{opacity:0.25}70%,94%{opacity:1}100%{opacity:0.25}}
+@keyframes lo-m-c4{0%,71%{opacity:0.25}75%,94%{opacity:1}100%{opacity:0.25}}
+@keyframes lo-b-1{0%,4%{transform:scaleX(0)}14%,94%{transform:none}100%{transform:scaleX(0)}}
+@keyframes lo-b-2{0%,12%{transform:scaleX(0)}22%,94%{transform:none}100%{transform:scaleX(0)}}
+@keyframes lo-b-3{0%,20%{transform:scaleX(0)}30%,94%{transform:none}100%{transform:scaleX(0)}}
+@keyframes lo-b-hint{0%,36%{opacity:0}40%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-b-tab{0%,42%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-b-txt{0%,52%{opacity:0}56%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-b-4{0%,58%{transform:scaleX(0)}74%,94%{transform:none}100%{transform:scaleX(0)}}
+@keyframes lo-b-99{0%,74%{opacity:0}78%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-g-model{0%,6%{transform:scaleX(0)}28%,94%{transform:none}100%{transform:scaleX(0)}}
+@keyframes lo-g-spark{0%,26%{opacity:0}30%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-g-doc{0%,44%{transform:scaleX(0)}74%,94%{transform:none}100%{transform:scaleX(0)}}
+@keyframes lo-r-dot{0%{transform:translateX(-74px);opacity:0}4%{transform:translateX(-74px);opacity:1}18%{transform:none;opacity:1}22%,100%{transform:none;opacity:0}}
+@keyframes lo-r-ai{0%,18%{opacity:0;transform:scale(.6)}22%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-r-loop{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-26}}
+@keyframes lo-r-knob{0%,52%{transform:translateX(16px)}58%,94%{transform:none}100%{transform:translateX(16px)}}
+@keyframes lo-r-out{0%,56%{opacity:1}60%,94%{opacity:0.5}100%{opacity:1}}
+@keyframes lo-r-x{0%,58%{opacity:0;transform:scale(.6)}62%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-q-q{0%,3%{opacity:0;transform:scale(.6)}7%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-q-rb{0%,12%{opacity:0}16%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-q-lock{0%,18%{opacity:0;transform:scale(.6)}22%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-q-ra{0%,26%{stroke-dashoffset:100}36%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-q-page{0%,32%{transform:translateX(50px);opacity:0}36%{transform:translateX(50px);opacity:1}46%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes lo-q-ans{0%,54%{opacity:0;transform:scale(.6)}58%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-q-ref{0%,62%{opacity:0;transform:scale(.6)}66%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-q-cite{0%,70%{opacity:0}74%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-t-a{0%{transform:translate(-96px,-36px);opacity:0}4%{transform:translate(-96px,-36px);opacity:1}10%{transform:translate(-50px,-22px);opacity:1}18%{transform:none;opacity:1}22%,100%{transform:none;opacity:0}}
+@keyframes lo-t-b{0%,6%{transform:translate(-96px,36px);opacity:0}10%{transform:translate(-96px,36px);opacity:1}16%{transform:translate(-50px,22px);opacity:1}24%{transform:none;opacity:1}28%,100%{transform:none;opacity:0}}
+@keyframes lo-t-m1{0%,20%{opacity:0}24%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-t-m2{0%,28%{opacity:0}32%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-t-m3{0%,36%{opacity:0}40%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-t-out{0%,48%{stroke-dashoffset:100}56%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-t-page{0%,56%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-t-leak{0%,68%{opacity:0;transform:scale(.6)}72%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-k-1{0%,4%{stroke-dashoffset:100}16%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-k-c1{0%,16%{opacity:0}20%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-k-r2{0%,21%{opacity:0}25%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-k-2a{0%,28%{stroke-dashoffset:100}33%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-k-ap{0%,42%{opacity:0;transform:scale(.6)}46%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-k-bar{0%,47%{transform:none}52%,94%{transform:translateY(-27px)}100%{transform:none}}
+@keyframes lo-k-2b{0%,52%{stroke-dashoffset:100}63%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-k-c2{0%,63%{opacity:0}67%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-k-r3{0%,68%{opacity:0}72%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-k-3{0%,76%{stroke-dashoffset:100}80%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-k-hit{0%,79%{opacity:0}83%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-k-x{0%,80%{opacity:0;transform:scale(.6)}84%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-a-dl{0%{transform:translateY(-40px);opacity:0}3%{transform:translateY(-40px);opacity:1}11%{transform:none;opacity:1}14%,100%{transform:none;opacity:0}}
+@keyframes lo-a-file{0%,12%{opacity:0;transform:scale(.6)}16%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-a-h2{0%,18%{opacity:0}22%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-a-eq{0%,24%{opacity:0}28%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-a-ok{0%,28%{opacity:0;transform:scale(.6)}32%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-a-usb{0%,36%{transform:translateX(-206px);opacity:0}40%{transform:translateX(-206px);opacity:1}66%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes lo-a-spark{0%,70%{opacity:0}74%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-c-in{0%,3%{stroke-dashoffset:100}9%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-c-ok{0%,10%{opacity:0}14%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-c-bar1{0%,15%{transform:none}20%,94%{transform:translateY(-52px)}100%{transform:none}}
+@keyframes lo-c-a{0%,22%{stroke-dashoffset:100}36%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-c-bar2{0%,26%{transform:none}31%,94%{transform:translateY(-32px)}100%{transform:none}}
+@keyframes lo-c-s{0%,38%{stroke-dashoffset:100}46%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-c-spark{0%,46%{opacity:1}51%{opacity:.35}56%,100%{opacity:1}}
+@keyframes lo-c-log{0%,56%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-c-b{0%,64%{stroke-dashoffset:100}72%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes lo-c-x{0%,72%{opacity:0;transform:scale(.6)}76%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes lo-v-old{0%{transform:translate(-255px,-182px);opacity:0}3%,50%{transform:translate(-255px,-182px);opacity:1}64%,95%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes lo-v-new{0%,5%{transform:translate(250px,128px);opacity:0}9%,62%{transform:translate(250px,128px);opacity:1}78%,95%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes lo-v-t1{0%,14%{opacity:0}18%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-v-t2{0%,22%{opacity:0}26%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-v-t3{0%,30%{opacity:0}34%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-v-t4{0%,38%{opacity:0}42%,94%{opacity:1}100%{opacity:0}}
+@keyframes lo-f2{0%,18%{opacity:0.3}22%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-f3{0%,32%{opacity:0.3}36%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-f4{0%,46%{opacity:0.3}50%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-f5{0%,60%{opacity:0.3}64%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-f6{0%,74%{opacity:0.3}78%,94%{opacity:1}100%{opacity:0.3}}
+@keyframes lo-f-ring{0%,15%{transform:none}20%,29%{transform:translateX(85px)}34%,43%{transform:translateX(170px)}48%,57%{transform:translateX(255px)}62%,71%{transform:translateX(340px)}76%,95%{transform:translateX(425px)}100%{transform:none}}
+@keyframes lo-f-line{0%,80%{stroke-dashoffset:100}86%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
