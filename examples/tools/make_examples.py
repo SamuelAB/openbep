@@ -1256,7 +1256,7 @@ def head(lang, title, desc, up, canonical):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · OpenBEP</title>
+<title>{esc(title)} · {'PGB ouvert' if lang.startswith('fr') else 'OpenBEP'}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="https://openbep.com/{canonical}">
 <meta property="og:title" content="{esc(title)}">
