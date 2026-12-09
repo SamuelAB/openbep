@@ -59,7 +59,7 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_BarrierFreeFeatures	Boolean
 	OB_BarrierFreeFixture	Boolean
 	OB_BarrierSystemTestLevel	Label
-	OB_BaseDriveArrangement	Label
+	OB_BaseType	Label
 	OB_BeddingClass	Label
 	OB_BirdFriendlyGlazing	Boolean
 	OB_BuildingAutomationReference	Label
@@ -67,10 +67,13 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_CSAConfiguration	Label
 	OB_Cant	Length
 	OB_CapacityControl	Label
-	OB_CarInsideDimensions	Label
+	OB_CarClearDepth	Length
+	OB_CarClearHeight	Length
+	OB_CarClearWidth	Length
 	OB_CatalogueArticleNumber	Label
 	OB_CeilingSystem	Label
-	OB_ChamberSize	Label
+	OB_ChamberLength	Length
+	OB_ChamberWidth	Length
 	OB_CircuitType	Label
 	OB_CoatingCorrosionProtection	Label
 	OB_ColourRenderingIndex	Integer
@@ -82,12 +85,14 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_ContactWireHeight	Length
 	OB_ContinuousWeldedRail	Boolean
 	OB_CoolingCapacity	Power
+	OB_CoolingSetPoint	ThermodynamicTemperature
 	OB_CoordinateReferenceSystem	Label
 	OB_CoverFrame	Label
 	OB_CoverageArea	Area
 	OB_CrossSectionShape	Label
 	OB_CrossSlopePercent	Real
-	OB_CulvertOpening	Label
+	OB_CulvertClearDepth	Length
+	OB_CulvertInternalWidth	Length
 	OB_CurbType	Label
 	OB_CurtainWallSystem	Label
 	OB_CutFillVolumes	Volume
@@ -97,15 +102,14 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_DesignAxialResistance	Force
 	OB_DesignBearingResistance	Real
 	OB_DesignCodeAndLiveLoad	Label
-	OB_DesignFlows	Label
+	OB_DesignFlowPrimary	VolumetricFlowRate
+	OB_DesignFlowSecondary	VolumetricFlowRate
 	OB_DesignHead	Pressure
 	OB_DesignLineLoad	Real
 	OB_DesignLiveLoad	Real
-	OB_DesignMovementRange	Label
 	OB_DesignSpeed	Real
 	OB_DesignSupplyAirflow	VolumetricFlowRate
 	OB_DesignSupplyTemperature	ThermodynamicTemperature
-	OB_DesignTemperatureSetPoints	Label
 	OB_DesignWetBulbTemperature	ThermodynamicTemperature
 	OB_DetectionSetPoint	Label
 	OB_DeviceAddress	Label
@@ -114,6 +118,7 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_DivergingRadius	Length
 	OB_DivergingSpeed	Real
 	OB_DrainageProvisions	Text
+	OB_DriveConnectionType	Label
 	OB_DriveType	Label
 	OB_DropStructure	Boolean
 	OB_DynamicStaticRating	Label
@@ -149,9 +154,10 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_FireResistanceRating_min	Integer
 	OB_FirefightersElevator	Boolean
 	OB_FiringOperatingMode	Label
+	OB_FixtureFlowRate	VolumetricFlowRate
 	OB_FlowArrangement	Label
 	OB_FlowCoefficient	Real
-	OB_FlowRateFlushVolume	Label
+	OB_FlushVolume	Volume
 	OB_FrameMaterial	Label
 	OB_FromToStructure	Label
 	OB_FrostProtectionDepth	Length
@@ -180,9 +186,9 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_HeatTransferCapacity	Power
 	OB_HeatingCapacity	Power
 	OB_HeatingOutput	Power
+	OB_HeatingSetPoint	ThermodynamicTemperature
 	OB_IIC	Integer
 	OB_IPRating	Label
-	OB_Impedance	Label
 	OB_InfillType	Label
 	OB_InletSize	Length
 	OB_InputPower	Power
@@ -216,6 +222,8 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_MotorNameplatePower	Power
 	OB_MountingType	Label
 	OB_MoveableTemporary	Boolean
+	OB_MovementRangeLongitudinal	Length
+	OB_MovementRangeTransverse	Length
 	OB_NetworkHeadEndReference	Label
 	OB_NoiseCriterionAtDesignFlow	Label
 	OB_NominalAirflow	VolumetricFlowRate
@@ -297,8 +305,10 @@ PropertySet:	OpenBEP	I	IfcElement,IfcSpatialElement,IfcZone
 	OB_SerialNumber	Label
 	OB_SettingTemperaturePreset	Label
 	OB_Shape	Label
+	OB_ShortCircuitImpedance	Real
 	OB_SignCategory	Label
-	OB_SignSize	Label
+	OB_SignHeight	Length
+	OB_SignWidth	Length
 	OB_SignalType	Label
 	OB_SiteArea	Area
 	OB_SmokeStop	Boolean
@@ -448,9 +458,9 @@ PropertySet:	Pset_FurnitureTypeCommon	I	IfcFurniture
 	NominalHeight	Label	OB_NominalDimensions
 	NominalLength	Label	OB_NominalDimensions
 PropertySet:	Pset_TransportElementElevator	I	IfcTransportElement
-	ClearDepth	Label	OB_CarInsideDimensions
-	ClearHeight	Label	OB_CarInsideDimensions
-	ClearWidth	Label	OB_CarInsideDimensions
+	ClearDepth	Length	OB_CarClearDepth
+	ClearHeight	Length	OB_CarClearHeight
+	ClearWidth	Length	OB_CarClearWidth
 	FireFightingLift	Boolean	OB_FirefightersElevator
 PropertySet:	Pset_DoorWindowGlazingType	I	IfcDoor,IfcWindow
 	FillGas	Label	OB_GlazingMakeUp
@@ -532,8 +542,8 @@ PropertySet:	Pset_CableCarrierSegmentTypeConduitSegment	I	IfcCableCarrierSegment
 	NominalHeight	Label	Size
 	NominalWidth	Label	Size
 PropertySet:	Pset_PumpOccurrence	I	IfcPump
-	BaseType	Label	OB_BaseDriveArrangement
-	DriveConnectionType	Label	OB_BaseDriveArrangement
+	BaseType	Label	OB_BaseType
+	DriveConnectionType	Label	OB_DriveConnectionType
 PropertySet:	Pset_PumpTypeCommon	I	IfcPump
 	ConnectionSize	Length	OB_ConnectionSize
 PropertySet:	Pset_SensorTypeSmokeSensor	I	IfcSensor
@@ -578,9 +588,9 @@ PropertySet:	Pset_TransformerTypeCommon	I	IfcTransformer
 	MaximumApparentPower	Power	OB_RatedApparentPower
 	PrimaryApparentPower	Power	OB_RatedApparentPower
 	PrimaryVoltage	ElectricVoltage	OB_PrimaryVoltage
-	RealImpedanceRatio	Label	OB_Impedance
+	RealImpedanceRatio	Real	OB_ShortCircuitImpedance
 	SecondaryVoltage	ElectricVoltage	OB_SecondaryVoltage
-	ShortCircuitVoltage	Label	OB_Impedance
+	ShortCircuitVoltage	Real	OB_ShortCircuitImpedance
 	TransformerVectorGroup	Label	OB_VectorGroup
 PropertySet:	Pset_SwitchingDeviceTypeCommon	I	IfcSwitchingDevice
 	NumberOfGangs	Real	OB_NumberOfGangs
@@ -598,10 +608,10 @@ PropertySet:	Pset_ElectricalDeviceCommon	I	IfcDistributionElement
 	RatedCurrent	ElectricCurrent	Mains
 	RatedVoltage	ElectricVoltage	Voltage
 PropertySet:	Pset_DistributionChamberElementTypeInspectionChamber	I	IfcDistributionChamberElement
-	ChamberLengthOrRadius	Label	OB_ChamberSize
-	ChamberWidth	Label	OB_ChamberSize
+	ChamberLengthOrRadius	Length	OB_ChamberLength
+	ChamberWidth	Length	OB_ChamberWidth
 PropertySet:	Pset_DistributionChamberElementTypeValveChamber	I	IfcDistributionChamberElement
-	ChamberLengthOrRadius	Label	OB_ChamberSize
+	ChamberLengthOrRadius	Length	OB_ChamberLength
 PropertySet:	Pset_DistributionChamberElementTypeManhole	I	IfcDistributionChamberElement
 	AccessCoverLoadRating	Label	OB_CoverFrame
 	AccessCoverMaterial	Label	OB_CoverFrame
@@ -610,8 +620,8 @@ PropertySet:	Pset_DistributionChamberElementTypeManhole	I	IfcDistributionChamber
 	InvertLevel	Length	OB_InvertElevation
 	WithBackdrop	Boolean	OB_DropStructure
 PropertySet:	Pset_PipeSegmentTypeCulvert	I	IfcPipeSegment
-	ClearDepth	Label	OB_CulvertOpening
-	InternalWidth	Label	OB_CulvertOpening
+	ClearDepth	Length	OB_CulvertClearDepth
+	InternalWidth	Length	OB_CulvertInternalWidth
 PropertySet:	Pset_SpaceParking	I	IfcSpace
 	ParkingUnits	Real	OB_ParkingStalls
 	ParkingUse	Label	OB_ParkingUse
