@@ -38,8 +38,8 @@
    "constr": true,
    "ops": true
   },
-  "current": "concept",
-  "sensitivity": "normal",
+  "current": "plan",
+  "sensitivity": "public",
   "interfaces": true,
   "deliv": "dbb",
   "size": "medium"
@@ -50,7 +50,6 @@
    "cost": true,
    "change": true,
    "handover": true,
-   "carbon": true,
    "transparency": true,
    "capability": true
   },
@@ -63,7 +62,7 @@
    "surveys": true,
    "standards": true,
    "asset": true,
-   "program": true,
+   "program": false,
    "access": true,
    "decider": true
   },
@@ -137,7 +136,7 @@
   },
   {
    "type": "pdf",
-   "disc": "sys",
+   "disc": "civil",
    "cover": "most",
    "parts": "前回の舗装補修の図面",
    "madeBy": "designer",
@@ -193,11 +192,9 @@
   "review.viewer": true,
   "review.issues": true,
   "qto.main": true,
-  "qto.uniformat": true,
   "qto.5d": true,
   "qto.risk": true,
   "coord.cycle": true,
-  "coord.trades": true,
   "coord.rules": true,
   "interfaces.register": true,
   "interfaces.model": true,
@@ -216,11 +213,11 @@
  },
  "people": [
   {
-   "name": "BIMマネージャー1（氏名を記入）",
+   "name": "BIMマネージャー（氏名を記入）",
    "role": "bimm",
    "firm": 0,
    "skill": "senior",
-   "pct": 40,
+   "pct": 20,
    "proof": "街路再整備2件のBIMマネージャー",
    "email": "person0@example.com",
    "phone": "514-555-0201",
@@ -241,7 +238,7 @@
    }
   },
   {
-   "name": "BIMコーディネーター2（氏名を記入）",
+   "name": "BIMコーディネーター（氏名を記入）",
    "role": "coord",
    "firm": 0,
    "skill": "senior",
@@ -266,7 +263,7 @@
    }
   },
   {
-   "name": "BIMコーディネーター3（氏名を記入）",
+   "name": "BIMコーディネーター（氏名を記入）",
    "role": "coord",
    "firm": 2,
    "skill": "inter",
@@ -291,7 +288,7 @@
    }
   },
   {
-   "name": "建築モデル作成チーム（4名）",
+   "name": "モデリングチーム、市の土木（2名）",
    "role": "mod",
    "firm": 0,
    "skill": "inter",
@@ -307,7 +304,7 @@
    "cv": true
   },
   {
-   "name": "構造モデラー（氏名を記入）",
+   "name": "モデラー、ランドスケープ（氏名記入）",
    "role": "mod",
    "firm": 1,
    "skill": "senior",
@@ -323,7 +320,7 @@
    "cv": true
   },
   {
-   "name": "機械・電気モデル作成チーム（3名）",
+   "name": "モデラー、照明・信号（氏名記入）",
    "role": "mod",
    "firm": 2,
    "skill": "inter",
@@ -339,23 +336,7 @@
    "cv": true
   },
   {
-   "name": "土木モデラー（氏名を記入）",
-   "role": "mod",
-   "firm": 3,
-   "skill": "inter",
-   "pct": 40,
-   "proof": "Civil 3D と Revit の敷地モデル",
-   "email": "person6@example.com",
-   "phone": "514-555-0501",
-   "yrs": 8,
-   "yrsTool": 6,
-   "test": "pass",
-   "sample": "good",
-   "refs": "sat",
-   "cv": true
-  },
-  {
-   "name": "エネルギー解析担当8（氏名を記入）",
+   "name": "気候リスク分析担当（氏名記入）",
    "role": "energy",
    "firm": 2,
    "skill": "senior",
@@ -371,7 +352,7 @@
    "cv": true
   },
   {
-   "name": "積算担当10（氏名を記入）",
+   "name": "積算担当（氏名を記入）",
    "role": "est",
    "firm": 4,
    "skill": "senior",
@@ -387,7 +368,7 @@
    "cv": true
   },
   {
-   "name": "コミッショニング責任者11（氏名を記入）",
+   "name": "工事監理者（氏名記入）",
    "role": "integ",
    "firm": 5,
    "skill": "senior",
@@ -403,7 +384,7 @@
    "cv": true
   },
   {
-   "name": "資産データ担当13（氏名を記入）",
+   "name": "資産データ担当（氏名を記入）",
    "role": "fm",
    "firm": 6,
    "skill": "senior",
@@ -419,7 +400,7 @@
    "cv": true
   },
   {
-   "name": "資産データ担当14（氏名を記入）",
+   "name": "資産データ担当（氏名を記入）",
    "role": "fm",
    "firm": 2,
    "skill": "inter",
@@ -435,23 +416,7 @@
    "cv": true
   },
   {
-   "name": "セキュリティ担当15（氏名を記入）",
-   "role": "sec",
-   "firm": 6,
-   "skill": "senior",
-   "pct": 5,
-   "proof": "公共建築のセキュリティ担当",
-   "email": "person14@example.com",
-   "phone": "514-555-0103",
-   "yrs": 12,
-   "yrsTool": 6,
-   "test": "pass",
-   "sample": "good",
-   "refs": "sat",
-   "cv": true
-  },
-  {
-   "name": "測量士16（氏名を記入）",
+   "name": "測量士（氏名を記入）",
    "role": "scan",
    "firm": "c",
    "skill": "senior",
@@ -465,22 +430,6 @@
    "sample": "good",
    "refs": "sat",
    "cv": true
-  },
-  {
-   "name": "BIMコーディネーター（氏名を記入）",
-   "role": "coord",
-   "firm": 3,
-   "skill": "inter",
-   "pct": 30,
-   "proof": "土木・外構工事のBIMコーディネーション",
-   "email": "coord3@example.com",
-   "phone": "514-555-0900",
-   "yrs": 6,
-   "yrsTool": 6,
-   "test": "pass",
-   "sample": "good",
-   "refs": "sat",
-   "cv": true
   }
  ],
  "firms": [
@@ -488,7 +437,7 @@
    "role": "土木技術者",
    "name": "自治体土木の設計会社（記入）",
    "disc": "道路、排水、上水道、下水道。設計チームのBIM責任者",
-   "contact": "担当建築家（氏名を記入）",
+   "contact": "担当土木技術者（氏名を記入）",
    "email": "contact0@example.com",
    "phone": "514-555-0201",
    "stations": 8,
@@ -511,7 +460,7 @@
    "role": "ランドスケープ設計者",
    "name": "ランドスケープ設計事務所（記入）",
    "disc": "歩道、植栽、ストリートファニチャー",
-   "contact": "担当構造技術者（氏名を記入）",
+   "contact": "担当ランドスケープアーキテクト（氏名記入）",
    "email": "contact1@example.com",
    "phone": "514-555-0301",
    "stations": 3,
@@ -532,7 +481,7 @@
    "role": "電気技術者",
    "name": "電気・照明・信号の設計会社（記入）",
    "disc": "街路照明と交通信号",
-   "contact": "担当設備技術者（氏名を記入）",
+   "contact": "電気技術責任者（氏名記入）",
    "email": "contact2@example.com",
    "phone": "514-555-0401",
    "stations": 6,
@@ -555,7 +504,7 @@
    "role": "地盤技術者",
    "name": "地盤・環境調査会社（記入）",
    "disc": "ボーリング、汚染土壌、舗装構成",
-   "contact": "担当土木技術者（氏名を記入）",
+   "contact": "地盤技術責任者（氏名記入）",
    "email": "contact3@example.com",
    "phone": "514-555-0501",
    "stations": 2,
@@ -574,10 +523,10 @@
    "authOther": "スプレッドシートとボーリング報告書"
   },
   {
-   "role": "積算コンサルタント",
-   "name": "積算コンサルタント（記入）",
+   "role": "積算担当",
+   "name": "積算事務所（名称記入）",
    "disc": "各マイルストーンでの概算、変更の価格査定",
-   "contact": "積算責任者（氏名を記入）",
+   "contact": "積算責任者（氏名記入）",
    "email": "contact4@example.com",
    "phone": "514-555-0601",
    "stations": 2,
@@ -598,7 +547,7 @@
    "role": "工事監理者",
    "name": "工事監理会社（記入）",
    "disc": "工事監理、竣工測量",
-   "contact": "コミッショニング責任者（氏名を記入）",
+   "contact": "監理責任者（氏名記入）",
    "email": "contact5@example.com",
    "phone": "514-555-0701",
    "stations": 2,
@@ -702,20 +651,20 @@
  },
  "ms": {
   "start": "2027-01-11",
-  "exist": "2027-02-26",
-  "concept": "2027-04-30",
-  "freeze": "2027-05-14",
-  "prelim50": "2027-06-18",
-  "prelim100": "2027-09-03",
-  "final50": "2027-11-05",
-  "ops60": "2027-11-26",
-  "final90": "2028-01-28",
-  "final100": "2028-03-10",
-  "award": "2028-05-26",
-  "cstart": "2028-07-03",
-  "subst": "2030-03-29",
-  "handover": "2030-04-26",
-  "ops12": "2031-04-25"
+  "exist": "2027-03-05",
+  "concept": "2027-04-16",
+  "freeze": "2027-04-30",
+  "prelim50": "2027-06-04",
+  "prelim100": "2027-07-09",
+  "final50": "2027-09-17",
+  "ops60": "2027-10-01",
+  "final90": "2027-11-12",
+  "final100": "2027-12-17",
+  "award": "2028-03-17",
+  "cstart": "2028-05-08",
+  "subst": "2028-11-10",
+  "handover": "2028-12-15",
+  "ops12": "2029-11-09"
  },
  "award": "qp",
  "resp": {
@@ -728,10 +677,6 @@
    "con": "c"
   },
   "elec": {
-   "des": "2",
-   "con": "c"
-  },
-  "sys": {
    "des": "2",
    "con": "c"
   }
@@ -777,10 +722,13 @@
    "chk": 10,
    "info": "管、マンホール、弁、引込みを埋戻し前に測量",
    "tol": 25
+  },
+  "_": {
+   "due": 30
   }
  },
  "contract": {
-  "fund": "gov",
+  "fund": "mixed",
   "fee": "incl",
   "hold": 10,
   "cont": 5,
@@ -796,11 +744,11 @@
   },
   "coErr": "insurer",
   "pay": {
-   "concept": 15,
+   "concept": 10,
    "prelim100": 20,
-   "final100": 30,
-   "subst": 20,
-   "handover": 15
+   "final100": 40,
+   "subst": 25,
+   "handover": 5
   },
   "lev": {
    "bepPay": true,
@@ -824,7 +772,7 @@
   "annex": "narrow",
   "bepSt": "binding",
   "prec": "contract",
-  "form": "設計は市の業務委託契約、工事は最低価格の適格入札者との契約。市の仕様書と本計画のBIM条項を添付",
+  "form": "設計は市の専門業務委託契約、施工は最低価格の適合入札者との工事契約（市の仕様書と本計画のBIM条項を含む）。いずれも都市・町法と市の契約管理規則に基づき締結",
   "flowDown": true,
   "authUse": true,
   "pubOnly": true,
@@ -848,7 +796,8 @@
   "noShift": true,
   "consist": true,
   "ownModel": true,
-  "scopeFixed": true
+  "scopeFixed": true,
+  "fundNote": "市の資本計画と、上下水道インフラへの政府補助（制度名は後日記入）"
  },
  "ud": {
   "survey": {
@@ -863,8 +812,8 @@
    }
   },
   "site": {
-   "tool": "Civil 3Dのサーフェスとリンクした Revit の敷地モデル",
-   "by": "f3",
+   "tool": "測量に基づくCivil 3Dの地表面とコリドー",
+   "by": "f1",
    "chk": "owner",
    "due": "exist",
    "qa": "敷地モデルを測量と照合し、誤差25 mm以内",
@@ -888,7 +837,7 @@
    "tol": 3
   },
   "authoring": {
-   "tool": "Revit。各マイルストーンでネイティブファイルを提出",
+   "tool": "橋梁構造はOpenRoads、舗装と埋設管はCivil 3D。各マイルストーンでネイティブファイルを納品",
    "by": "lead",
    "chk": "owner",
    "due": "prelim50",
@@ -900,7 +849,7 @@
    }
   },
   "doc2d": {
-   "tool": "Revitシート",
+   "tool": "モデルから作成した図面",
    "by": "lead",
    "chk": "owner",
    "due": "final100",
@@ -966,7 +915,7 @@
    }
   },
   "qto": {
-   "tool": "モデルから算出したUNIFORMAT IIによる数量",
+   "tool": "モデルから算出し、発注者の数量明細書に沿って分類した数量",
    "by": "f4",
    "chk": "owner",
    "due": "prelim100",
@@ -989,8 +938,8 @@
    }
   },
   "interfaces": {
-   "tool": "自治体、配電事業者、通信事業者とのインターフェース台帳。各サイクルでモデル上で確認",
-   "by": "f3",
+   "tool": "自治体、配電事業者、通信網、交通規制との取り合い台帳。毎サイクルにモデルで確認",
+   "by": "f1",
    "chk": "owner",
    "due": "prelim50",
    "qa": "各インターフェースに担当者、期日、関係するモデル要素を設定する",
@@ -1088,6 +1037,18 @@
    "fmts": {
     "native": true
    }
+  },
+  "existinfo": {
+   "tool": "1958年と1994年の図面をマンホール測量と照合して確認",
+   "by": "f0",
+   "chk": "owner",
+   "due": "exist"
+  },
+  "exist": {
+   "tool": "マンホール、弁、消火栓、管底高の測量と下水管のテレビカメラ調査",
+   "by": "surveyor",
+   "chk": "owner",
+   "due": "exist"
   }
  },
  "kpiA": {
@@ -1104,9 +1065,9 @@
   }
  },
  "tender": {
-  "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "formula": "pts"
  },
  "coreEl": false,
  "elUse": {
@@ -1162,7 +1123,7 @@
   "utility_pipe": true,
   "utility_structure": true,
   "road_pavement": true,
-  "road_barrier": true,
+  "road_barrier": false,
   "signage": true,
   "rail_track": false,
   "rail_turnout": false,
@@ -1180,32 +1141,8 @@
   "unique-value": {
    "on": true
   },
-  "warnings-max": {
-   "on": true,
-   "p": {
-    "total": 250
-   }
-  },
   "no-identical-instances": {
    "on": true
-  },
-  "one-grid-set": {
-   "on": true
-  },
-  "one-level-set": {
-   "on": true
-  },
-  "elements-on-level": {
-   "on": true
-  },
-  "worksets-named": {
-   "on": true,
-   "p": {
-    "names": [
-     "共有レベルと通り芯",
-     "リンク"
-    ]
-   }
   },
   "export-view-present": {
    "on": true,
@@ -1213,16 +1150,7 @@
     "viewName": "OB-EXPORT-3D"
    }
   },
-  "no-in-place-families": {
-   "on": true,
-   "p": {
-    "maxCount": 5
-   }
-  },
   "no-imported-cad": {
-   "on": true
-  },
-  "real-material": {
    "on": true
   }
  },
@@ -1242,12 +1170,14 @@
  },
  "cls": {
   "est": {
-   "sys": "uf",
-   "par": "asm"
+   "sys": "owner",
+   "par": "other",
+   "pn": "市の数量明細書の項目コード（名称記入）"
   },
   "spec": {
-   "sys": "mf",
-   "par": "key"
+   "sys": "owner",
+   "par": "other",
+   "pn": "市の仕様書条項（名称記入）"
   },
   "asset": {
    "sys": "owner",
@@ -1266,7 +1196,8 @@
  },
  "discOff": {
   "mech": true,
-  "str": true
+  "str": true,
+  "sys": true
  },
  "lang": "ja",
  "country": "ca"
