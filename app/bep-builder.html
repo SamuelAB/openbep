@@ -2661,7 +2661,8 @@ const SWREQ=[['collab','Several people work in the same model at the same time',
  ['ca','Cloud services store project data in Canada','For sensitive or security-classified projects.'],
  ['lic','A licence for every named person for the whole project','Including the owner\'s representative where they must open models.']];
 // Design authoring, when not typed, is the authoring software the firms declared in Teams and capacity.
-function swAuto(){return [...new Set(S.firms.map(f=>f.auth==='other'?(f.authOther||''):f.auth?String(AUTH[f.auth]||'').replace(/ \(.*\)$/,''):'').filter(Boolean))].join(', ')}
+// Firms that only view the model (estimator, site inspector) add no modelling software to the list.
+function swAuto(){return [...new Set(S.firms.map(f=>f.auth==='other'?(/viewer|visionneuse|ビューア/i.test(f.authOther||'')?'':(f.authOther||'')):f.auth?String(tr_(AUTH[f.auth]||'')).replace(/ \(.*\)$/,''):'').filter(Boolean))].join(', ')}
 function swOf(k){const r=((S.sw||{}).rows||{})[k]||{}; return r.sw||(k==='auth'?swAuto():'')}
 function vSoftware(){const w=S.sw||{}, rows=w.rows||{}, rq=w.req||{};
   return `<div class="sec" id="swSec"><h3>Software</h3><p class="sub">Say which software the team may use, or what any software must be able to do. Names below are examples only, not recommendations. When a tender names software, add "or equivalent".</p>
@@ -4393,7 +4394,10 @@ const tnd=()=>S.tender=S.tender||{};
 const CAL=[['pub','Notice published'],['q','Questions close'],['bid','Bids close'],['award','Award expected'],['start','Work starts']];
 // Expected dates per appointment. This call's question and bid deadlines are the ones set in the question period.
 function calRow(i){const t=tnd(), r={...((t.cal||[])[i]||{})}; if(i===Math.min(+(t.appt||0),apptList().length-1)){r.q=t.qDue||''; r.bid=t.bidDue||''} return r}
-const apptList=()=>APPTS[S.project.deliv]||APPTS.dbb;
+const apptList=()=>{const L=APPTS[S.project.deliv]||APPTS.dbb, fc=firmCodes(), NOTD=/owner|donneur|estimat|économ|econom|cost|surveil|inspect|mise en service|commission|contractor|entrepreneur|発注|積算|監理|施工/i;
+  // The designers' codes come from the plan's own design firms (a street has CIVIL, PAYS, not ARCH, STRUCT, MEP); the generic codes stay when no firm is listed yet.
+  const d=S.firms.map((f,i)=>NOTD.test((f.role||'')+' '+(f.name||''))?'':fc[i]).filter(Boolean).join(', ');
+  return d?L.map(a=>a[3].startsWith('ARCH, STRUCT, MEP')?[a[0],a[1],a[2],a[3].replace('ARCH, STRUCT, MEP',d)]:a):L};
 const bidFormula=()=>tnd().formula||(S.country==='jp'?'div':'adj');
 // Formulas offered for this owner: Japan's own, Quebec's two (with their names), elsewhere all three without a region name.
 const bidfOpts=()=>{const f=tnd().formula, jp=S.country==='jp', qc=isCA()&&(S.project||{}).juris==='qc', o={}; for(const k in BIDF) if(k===f||(jp?k==='div':qc?k!=='div':true)) o[k]=jp||qc?BIDF[k]:BIDF[k].replace(/ \([^)]*\)$/,''); return o};
@@ -4725,7 +4729,7 @@ function bepMd(){userTxt();
   add('','When a tender names software, it says "or equivalent".','');
   {const aiF=S.firms.filter(f=>f.ai&&f.ai!=='none'), noAi=S.firms.filter(f=>!f.ai||f.ai==='none'); // firms without AI in one line, not a table row each
   add('## 8. AI'+N); if(aiF.length) add('| Firm | Tool | Used for | Access | Connections | Data location | Checker |','|---|---|---|---|---|---|---|');
-  aiF.forEach(f=>add(`| ${fnm(f)} | ${f.ai==='other'?(f.aiOther||'other'):AITOOLS[f.ai]} | ${Object.keys(f.aiUses||{}).filter(k=>f.aiUses[k]).join(', ')||'–'} | ${ACCESS[f.access]} | ${f.conn||'–'} | ${HOST[f.host]} | ${f.checker||'–'} |`)); if(noAi.length) add('',`No AI tools: ${noAi.map(f=>fnm(f)).join(', ')}.`);}
+  aiF.forEach(f=>add(`| ${fnm(f)} | ${f.ai==='other'?(f.aiOther||'other'):AITOOLS[f.ai]} | ${Object.keys(f.aiUses||{}).filter(k=>f.aiUses[k]).join(', ')||'–'} | ${ACCESS[f.access]} | ${f.conn||'–'} | ${HOST[f.host]} | ${f.checker||'–'} |`)); if(noAi.length) add('',`${xt('No AI tools')}${xc()}${noAi.map(f=>fnm(f)).join(', ')}.`);}
   add('','Safety practices in force: '+(PRACTICES.filter(x=>S.practices[x[0]]).map(x=>x[1]).join('; ')||'none declared')+'.','');
   add('## 9. Security',`Sensitivity: ${({public:'not sensitive',sensitive:'sensitive',high:'highly sensitive'})[p.sensitivity]}. ${p.sensitivity==='public'?'Standard access rights, reviewed at each milestone.':'Security triage and a security management plan per ISO 19650-5 before mobilization; access reviewed monthly.'}`,'');
   if(p.sensitivity!=='public'&&S.people.length){add('','| Person | Clearance confirmed |','|---|---|');S.people.forEach(q=>add(`| ${q.name||'–'} | ${q.clr&&q.clrOk?'Yes':'Missing'} |`));add('','Clearance levels and proof are kept by the owner\'s administrator, not in this plan.','');}
