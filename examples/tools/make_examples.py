@@ -31,6 +31,8 @@ KANJI_MARK = '<svg class="km km-sm" viewBox="0 0 54 28" aria-hidden="true" focus
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import art
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'translations', 'tools'))
+import chibi  # Japanese-only chibi scenes
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(ROOT, 'examples', 'plans')
 load = lambda n: json.load(open(os.path.join(HERE, n), encoding='utf-8'))
@@ -1586,6 +1588,10 @@ def sheet_page(ex, sh, L):
 
 if __name__ == '__main__':
     files = build()
+    # Japanese-only chibi scenes (Sam 2026-12-09): gallery and the Tokyo warehouse example
+    for n, key in (('examples/ja/index.html', 'examples/gallery'), ('examples/japon-entrepot/ja/index.html', 'examples/japon-entrepot')):
+        if n in files:
+            files[n] = chibi.inject(files[n], key)
     if any(MISSING.values()):
         os.makedirs('/tmp/openbep-missing', exist_ok=True)
         for L, m in MISSING.items():
