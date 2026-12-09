@@ -75,6 +75,8 @@ def variants(page, lang):
 
 
 LANGS = ('en', 'fr', 'ja')
+# Japanese pages: decorative 計画 mark before "OpenBEP" (styles in assets/icons.css, outlines in assets/kanji.svg).
+KANJI_MARK = '<svg class="km km-sm" viewBox="0 0 54 28" aria-hidden="true" focusable="false"><use class="k" href="/assets/kanji.svg#km-kei" x="0" y="-.9" width="26" height="26"/><use class="k" href="/assets/kanji.svg#km-kaku" x="28" y="-.9" width="26" height="26"/><path class="dim" d="M1.5 26.5H52.5M1.5 24.5v3.5M52.5 24.5v3.5"/></svg>'
 SKIP_DIRS = {'.git', 'node_modules', 'tools', 'test', 'build', 'assets', 'translations', 'docs', 'revit-addin',
              'shared-parameters', 'classifications', 'library', 'app'}
 
@@ -249,6 +251,8 @@ def main():
             out = translate(master, lang, table, missing, p)
             if lang == 'fr':  # French brand (Sam, 2026-12-08): PGB ouvert
                 out = re.sub(r'(<a class="brand"[^>]*>)OpenBEP(</a>)', r'\1PGB ouvert\2', out)
+            if lang == 'ja':  # 計画 mark beside the wordmark (assets/kanji.svg; Sam chose option B, 2026-12-09)
+                out = re.sub(r'(<a class="brand"[^>]*>)OpenBEP(</a>)', lambda m: m.group(1) + KANJI_MARK + 'OpenBEP' + m.group(2), out)
             dest = os.path.join(ROOT, os.path.dirname(p), lang, os.path.basename(p))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             open(dest, 'w', encoding='utf-8').write(out)

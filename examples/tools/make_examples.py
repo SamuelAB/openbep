@@ -25,6 +25,9 @@ Test:  node examples/tools/test_examples.js               every plan opens with 
 """
 import copy, json, os, sys
 
+# Japanese pages: decorative 計画 mark before "OpenBEP" (same as translations/build_pages.py KANJI_MARK).
+KANJI_MARK = '<svg class="km km-sm" viewBox="0 0 54 28" aria-hidden="true" focusable="false"><use class="k" href="/assets/kanji.svg#km-kei" x="0" y="-.9" width="26" height="26"/><use class="k" href="/assets/kanji.svg#km-kaku" x="28" y="-.9" width="26" height="26"/><path class="dim" d="M1.5 26.5H52.5M1.5 24.5v3.5M52.5 24.5v3.5"/></svg>'
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import art
@@ -1335,7 +1338,7 @@ def page(L):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{P['up']}{'' if L == 'en' else L + '/'}">{'PGB ouvert' if L == 'fr' else 'OpenBEP'}</a>
+    <a class="brand" href="{P['up']}{'' if L == 'en' else L + '/'}">{'PGB ouvert' if L == 'fr' else (KANJI_MARK + 'OpenBEP') if L == 'ja' else 'OpenBEP'}</a>
     <nav class="top-links">
       <a href="{P['up']}app/bep-builder.html?lang={L}">{P['builder']}</a>
       {' '.join(f'<a href="{x[0]}" hreflang="{x[1]}" lang="{x[1]}">{x[2]}</a>' for x in o)}
@@ -1459,7 +1462,7 @@ def sheet_page(ex, sh):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{up}{'fr/' if L == 'fr' else 'ja/' if L == 'ja' else ''}">{'PGB ouvert' if L == 'fr' else 'OpenBEP'}</a>
+    <a class="brand" href="{up}{'fr/' if L == 'fr' else 'ja/' if L == 'ja' else ''}">{'PGB ouvert' if L == 'fr' else (KANJI_MARK + 'OpenBEP') if L == 'ja' else 'OpenBEP'}</a>
     <nav class="top-links">
       <a href="{gal}">{T['back']}</a>
       <a href="{up}app/bep-builder.html?lang={L}">{T['builder']}</a>

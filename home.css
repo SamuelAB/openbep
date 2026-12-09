@@ -187,3 +187,21 @@ body.home .top-links a{display:inline-flex;align-items:center;gap:6px}
 /* Percentages never break ("100 %" in French) */
 .bar em{white-space:nowrap;text-align:right}
 @media (max-width:480px){.mx th,.mx td{padding-left:4px;padding-right:4px}.mx{font-size:.8rem}}
+/* Japanese home: large 計画 ("plan") mark above the headline, drawn once on load (option B by Fable, 2026-12-09; symbols in assets/kanji.svg) */
+.km-lg{display:block;width:210px;height:auto;max-width:60%;margin:0 0 6px -4px}
+.km-lg .soft{fill:var(--accent-soft)}
+.km-lg .box{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3;opacity:.75}
+.km-lg .guide{fill:none;stroke:var(--line);stroke-width:.8}
+.km-lg .ext{fill:none;stroke:var(--muted);stroke-width:.8}
+.km-lg .pen{fill:none;stroke:var(--accent);stroke-width:9;stroke-linejoin:round;stroke-dasharray:1;opacity:0}
+.km-lg .dim.ticks{stroke-width:1.5}
+@media (prefers-reduced-motion:no-preference){
+  .km-lg .pen{animation:km-pen 4.2s ease-in-out both}
+  .km-lg .pen2,.km-lg .k2{animation-delay:.5s}
+  .km-lg .k{animation:km-fill 4.6s ease-out both}
+  .km-lg .line{stroke-dasharray:1;animation:km-dim 1.4s 3.6s ease-out both}
+}
+@keyframes km-pen{0%{stroke-dashoffset:1;opacity:1}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes km-fill{0%,62%{opacity:0}100%{opacity:1}}
+@keyframes km-dim{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (max-width:820px){.km-lg{width:160px}}
