@@ -88,3 +88,10 @@ html:has(#planBtn) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[hr
 a.btn[href*="maturity/"]{--ic:url(icons/firm.svg)}
 a.btn[href*="bep-builder.html"]{--ic:url(icons/plan.svg)}
 @media print{:is(.sitenav,.top-links) a::before,button::before,label.btn::before,a.btn::before{display:none}}
+
+/* Japanese pages: 計画 ("plan") mark beside the OpenBEP wordmark (assets/kanji.svg, option B designed with Fable, 2026-12-09).
+   Static, decorative (aria-hidden); colours from the page theme so light and dark both work. */
+.km{display:inline-block;overflow:visible}
+.km .k{fill:var(--ink)}
+.km .dim{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-linecap:round}
+.brand .km-sm{width:46px;height:24px;vertical-align:-5px;margin-right:.4em}
