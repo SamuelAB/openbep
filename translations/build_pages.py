@@ -247,6 +247,8 @@ def main():
                 continue  # language column not started for this page
             missing = set()
             out = translate(master, lang, table, missing, p)
+            if lang == 'fr':  # French brand (Sam, 2026-12-08): PGB ouvert
+                out = re.sub(r'(<a class="brand"[^>]*>)OpenBEP(</a>)', r'\1PGB ouvert\2', out)
             dest = os.path.join(ROOT, os.path.dirname(p), lang, os.path.basename(p))
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             open(dest, 'w', encoding='utf-8').write(out)

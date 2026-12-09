@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Montréal : exigences BIM, contrats et simulation complète avec OpenBEP</title>
-<meta name="description" content="Ce que la Ville de Montréal a et n'a pas en matière de BIM, comment elle achète la conception et la construction, et une simulation complète d'un projet de la Ville mené avec OpenBEP, de la première maquette à la remise des ouvrages.">
+<title>Montréal : exigences BIM, contrats et simulation complète avec PGB ouvert</title>
+<meta name="description" content="Ce que la Ville de Montréal a et n'a pas en matière de BIM, comment elle achète la conception et la construction, et une simulation complète d'un projet de la Ville mené avec PGB ouvert, de la première maquette à la remise des ouvrages.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenBEP">
-<meta property="og:title" content="Montréal : exigences BIM, contrats et simulation complète avec OpenBEP">
-<meta property="og:description" content="Ce que la Ville de Montréal a et n'a pas en matière de BIM, comment elle achète la conception et la construction, et une simulation complète d'un projet de la Ville mené avec OpenBEP, de la première maquette à la remise des ouvrages.">
+<meta property="og:title" content="Montréal : exigences BIM, contrats et simulation complète avec PGB ouvert">
+<meta property="og:description" content="Ce que la Ville de Montréal a et n'a pas en matière de BIM, comment elle achète la conception et la construction, et une simulation complète d'un projet de la Ville mené avec PGB ouvert, de la première maquette à la remise des ouvrages.">
 <meta property="og:url" content="https://openbep.com/montreal/fr/">
 <meta property="og:image" content="https://openbep.com/assets/og/montreal-fr.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../app/bep-builder.html?lang=fr">OpenBEP</a>
+    <a class="brand" href="../../app/bep-builder.html?lang=fr">PGB ouvert</a>
     <nav class="top-links">
       <a href="../requirements/fr/">Exigences BIM de la Ville (ébauche)</a>
       <a href="../../compliance/?lang=fr">Conformité dans le temps</a>
@@ -36,10 +36,10 @@
 </header>
 
 <main class="wrap">
-  <p class="draft"><b>Étude de cas réalisée par OpenBEP à partir de sources publiques.</b> Ce n'est pas un document de la Ville de Montréal et la Ville ne l'a pas révisé. Le projet de la simulation est fictif.</p>
+  <p class="draft"><b>Étude de cas réalisée par PGB ouvert à partir de sources publiques.</b> Ce n'est pas un document de la Ville de Montréal et la Ville ne l'a pas révisé. Le projet de la simulation est fictif.</p>
 
-  <h1>Montréal : exigences BIM, contrats et simulation complète avec OpenBEP</h1>
-  <p class="lede">La Ville de Montréal a amorcé le virage BIM, mais elle n'a publié aucune norme BIM et son contrat de construction ne dit rien des maquettes. Voici ce qui existe, comment la Ville achète, ce qui manque, et à quoi ressemblerait un projet de la Ville mené avec OpenBEP, de la première maquette à la remise des ouvrages.</p>
+  <h1>Montréal : exigences BIM, contrats et simulation complète avec PGB ouvert</h1>
+  <p class="lede">La Ville de Montréal a amorcé le virage BIM, mais elle n'a publié aucune norme BIM et son contrat de construction ne dit rien des maquettes. Voici ce qui existe, comment la Ville achète, ce qui manque, et à quoi ressemblerait un projet de la Ville mené avec PGB ouvert, de la première maquette à la remise des ouvrages.</p>
 
   <figure class="mtl-ill">
     <svg viewBox="0 18 640 246" aria-hidden="true" focusable="false">
@@ -139,7 +139,7 @@
     <li>Les interfaces avec les réseaux d'autres propriétaires (conduits souterrains, eau, transport collectif, distributeur d'électricité) n'ont aucun processus de maquette commun.</li>
   </ol>
 
-  <h2 class="hi hi-plan">Si OpenBEP menait un projet de la Ville</h2>
+  <h2 class="hi hi-plan">Si PGB ouvert menait un projet de la Ville</h2>
   <p>Nous avons rédigé le plan qu'un chargé de projet de la Ville rédigerait dans le <a href="../../app/bep-builder.html?lang=fr&amp;plan=/montreal/plan/montreal-aquatic-centre.openbep.json">Générateur de plan</a>, pour un centre aquatique d'arrondissement fictif : mode traditionnel, conventions de services professionnels de la Ville pour les concepteurs, CCAG pour l'entrepreneur avec des clauses BIM au cahier des clauses administratives spéciales. Quatre firmes de conception, un économiste de la construction, un agent de mise en service et les personnes de la Ville responsables du BIM, des actifs et de la sécurité. 21 usages BIM, 45 types d'éléments, 11 règles de maquette, un calendrier de janvier 2027 à la remise des ouvrages en avril 2030, les vacances de la construction du Québec, le système de coordonnées de la Ville et son futur système d'entretien. Le plan s'ouvre sans aucun problème bloquant.</p>
   <p>Ensuite, nous avons inventé les maquettes Revit et les avons exportées comme une firme le ferait avec le module OpenBepSync : un fichier par firme par export, chaque élément avec les valeurs que le plan demande. Un script vérifie chaque export par rapport au fichier d'exigences du plan, élément par élément, et alimente les tableaux de bord de conformité existants. Aucun résultat n'est écrit à la main; chaque pourcentage est compté à partir des valeurs inventées.</p>
 
@@ -173,7 +173,7 @@
   </ol>
   <p>Les formats et le travail sur le module sont documentés pour pouvoir être développés et testés (en anglais) : <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/SNAPSHOT.md">format des instantanés et règles de comptage</a>, <a href="https://github.com/SamuelAB/openbep/blob/main/revit-addin/docs/continuous-check.md">devis du module</a> et la <a href="https://github.com/SamuelAB/openbep/tree/main/montreal/tools">simulation</a> qui a produit tout ce qui précède.</p>
 
-  <h2 class="hi hi-bulb">Ce que cette étude nous a appris sur OpenBEP</h2>
+  <h2 class="hi hi-bulb">Ce que cette étude nous a appris sur PGB ouvert</h2>
   <ul>
     <li>La vérification des tableaux de maquette du Générateur de plan ne lisait pas les colonnes nommées avec les paramètres partagés du plan lui-même (OB_...) pour 284 des 368 exigences nommées. Corrigé dans le cadre de cette étude.</li>
     <li>Plusieurs types d'éléments partagent une catégorie Revit (pompes, chaudières et ventilateurs sont tous de l'équipement mécanique). Le plan ne peut pas encore les distinguer, donc la simulation ne modélise que des unités de traitement d'air dans cette catégorie, et les conduites civiles sont vérifiées comme des canalisations de bâtiment. Le Générateur de plan le signale déjà; il faut une règle par type d'élément.</li>
@@ -194,7 +194,7 @@
     <li id="s10">Ville de Montréal, Bureau de l'inspecteur général. <a href="https://montreal.ca/unites/bureau-de-linspecteur-general">montreal.ca</a></li>
   </ol>
 </main>
-<footer><div class="wrap">OpenBEP. Texte CC BY 4.0, code Apache-2.0. Données simulées : aucune maquette, firme ou projet réel de la Ville n'a été mesuré.</div></footer>
+<footer><div class="wrap">PGB ouvert. Texte CC BY 4.0, code Apache-2.0. Données simulées : aucune maquette, firme ou projet réel de la Ville n'a été mesuré.</div></footer>
 <script src="../../assets/langlinks.js" defer></script>
 </body>
 </html>
