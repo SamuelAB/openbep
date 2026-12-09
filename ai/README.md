@@ -1,0 +1,6 @@
+# AI on BIM projects page
+
+- `index.html` is served at https://openbep.com/ai/. It gives practical rules for AI on BIM projects: what AI can safely do today, what it must not do alone, AI safety in BIM terms, where project data may go, local AI, and the clauses a BIM execution plan should carry. `ai.css` holds the page table and the six animated illustrations (scoped under `.ai-ill`, CSS-only motion, final frame shown with reduced motion).
+- The Builder's Contract and money step has the matching clauses under "Use of AI on project data" (`AIWHERE`, `CL_AI` in `app/bep-builder.html`), printed in plan section 2.3, with a blocking issue when a firm's declared AI data location breaks the rule.
+- English only until Sam reviews it. To translate later: add `'ai/index.html': 'AI guide page'` to `PAGES` in `translations/build_pages.py`, run `python3 translations/build_pages.py --extract`, fill the `fr` and `ja` cells, then `python3 translations/check_i18n.py --fix && python3 translations/build_pages.py`, add the languages to `'ai/'` in `assets/langlinks.js`, and add the language links to the header. The phone table labels "AI:" and "Person:" are CSS `content` in `ai.css` and need a per-language rule.
+- Every source was opened before it was cited (December 9, 2026). Not legal advice.

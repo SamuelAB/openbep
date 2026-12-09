@@ -34,6 +34,7 @@
     'training/':{f:['en','fr','ja']},
     'one-model/':{f:['en']},
     'model-ownership/':{f:['en','fr','ja']},
+    'ai/':{f:['en']},
     'fr/gouvernement/':{o:['fr']}
   };
   var NOTE={fr:' (en anglais)',ja:'（英語）'};

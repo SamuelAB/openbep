@@ -328,13 +328,13 @@ def transports():
 @example(id='ville-rue', lang='fr', group='public', art='road',
          title='Municipalité : réfection d’une rue et de ses conduites',
          who='Service des infrastructures d’une ville. Chaussée, trottoirs, aqueduc et égouts refaits ensemble, outils civils, plus bas soumissionnaire.',
-         story='Les plans des conduites datent de 1958 et sont déclarés peu fiables : un relevé des regards et des vannes est prévu avant la conception. Changez la fiabilité des plans à l’étape 3 et voyez ce que le plan exige de plus.',
+         story='Les plans des conduites datent de 1958 et personne n’a encore vérifié leur fiabilité : un relevé des regards et des vannes est prévu avant la conception. Déclarez-les peu fiables à l’étape 3 et voyez ce que le plan exige de plus.',
          custom=['Aucun bâtiment : les types d’éléments sont la chaussée, les trottoirs, les conduites, les regards, la signalisation et le terrain.',
                  'Outils civils (Civil 3D) nommés par firme : le plan ne suppose pas Revit.',
                  'Les conduites existantes sont relevées avant la conception, et les nouvelles sont relevées avant le remblayage.',
                  'Les données remises vont dans le système d’information géographique de la Ville, avec l’identifiant de chaque conduite.'],
          en_title='Municipality: rebuilding a street and the pipes under it', en_who='Infrastructure department of a city. Roadway, sidewalks, water main and sewers rebuilt together, civil tools, lowest bidder.',
-         en_story='The pipe drawings date from 1958 and are declared unreliable, so a survey of manholes and valves comes before design. Change the reliability of the records in step 3 and see what more the plan asks for.')
+         en_story='The pipe drawings date from 1958 and nobody has checked how reliable they are yet, so a survey of manholes and valves comes before design. Mark them unreliable in step 3 and see what more the plan asks for.')
 def rue():
     P = transports()
     P['project'].update(name='Exemple : réfection d’une rue, de son aqueduc et de ses égouts', owner='Ville, service des infrastructures (exemple)',
