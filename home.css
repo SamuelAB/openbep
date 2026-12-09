@@ -283,7 +283,7 @@ body.home .top-links a{display:inline-flex;align-items:center;gap:6px}
 @keyframes cb-c-air{0%,100%{opacity:0;transform:translateX(3px)}45%{opacity:.6;transform:translateX(0)}70%{opacity:0;transform:translateX(-3px)}}
 @keyframes cb-c-spin{to{transform:rotate(360deg)}}
 
-.cb-c{max-width:520px;margin:0 auto}
+.cb-c{max-width:none;margin:0}
 .cb-c svg{border-radius:14px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
 .cb-c .grid{fill:none;stroke:var(--line);stroke-width:.6}
 .cb-c .gnd{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
@@ -302,3 +302,6 @@ body.home .top-links a{display:inline-flex;align-items:center;gap:6px}
 .cb-c-roles{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 0;padding:0 5%;list-style:none;text-align:center}
 .cb-c-roles li{font:600 .8rem var(--f-body,system-ui,sans-serif);letter-spacing:.08em;color:var(--muted)}
 .cb-c{margin:4px auto 22px}
+/* Full content width (Sam 2026-12-09): the card spans the column, the scene stays centred and the grid, ground and side buildings run to both edges. */
+@media (min-width:700px){.cb-c svg{height:260px}.cb-c-roles{max-width:626px;margin-left:auto;margin-right:auto}}
+.cb-c-roles{padding:0 5%}
