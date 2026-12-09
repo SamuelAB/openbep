@@ -3,6 +3,7 @@
 
 Sources, never edited here:
 - shared-parameters/OpenBEP_SharedParameters_v0.1.txt   (every OB_ shared parameter, GUID, group)
+- shared-parameters/OpenBEP_Parameters_Lock_FR.csv     (French name and GUID of each shared parameter)
 - shared-parameters/OpenBEP_Parameters_Manifest_v0.1.csv (labels, element types, LOD, built-ins)
 - lod/spec.json                                          (labels of shared parameters not yet in the manifest)
 - docs/graphics-and-materials-standard.md                (materials, line, text and dimension tables)
@@ -101,6 +102,13 @@ def parameters():
                     p['els'].append(c['n'])
                 if not p['lod'] or lod_key(lod) < lod_key(p['lod']):
                     p['lod'] = lod
+    # French name of each shared parameter (shared-parameters/build_fr.py): own name and GUID, same data type.
+    with open(SP / 'OpenBEP_Parameters_Lock_FR.csv', encoding='utf-8-sig', newline='') as fh:
+        fr = {r['Equivalent anglais']: r for r in csv.DictReader(fh) if r['Statut'] == 'active'}
+    for n, p in rows.items():
+        if p['kind'] != 'Shared': continue
+        f = fr.get(n)
+        p['frn'], p['frg'] = (f['Nom'], f['GUID']) if f else (n, p['guid'])
     for p in rows.values():
         p['req'] = sorted(p.get('req', {}).items(), key=lambda x: (lod_key(x[1]), x[0]))
     missing = [n for n, p in rows.items() if p['kind'] == 'Shared' and n not in shared]
@@ -315,9 +323,9 @@ def build():
              for b in N['builtins']]),
         'openbep-parameters.csv': csv_text(
             ['Revit name', 'Shared or built-in', 'GUID', 'Data type', 'Unit', 'Instance or type', 'Group', 'Label (EN)',
-             'Label (FR)', 'Element types', 'Revit categories', 'First required at LOD', 'LOD per element type',
+             'Label (FR)', 'French name (Quebec list)', 'French GUID', 'Element types', 'Revit categories', 'First required at LOD', 'LOD per element type',
              'Example value', 'Description'],
-            [[p['name'], p['kind'], p['guid'], p['type'], p['unit'], p['scope'], p['group'], p['en'], p['fr'],
+            [[p['name'], p['kind'], p['guid'], p['type'], p['unit'], p['scope'], p['group'], p['en'], p['fr'], p.get('frn', ''), p.get('frg', ''),
               '; '.join(p['els']), '; '.join(sorted({c for e in p['els'] for c in EC.get(e, [])})), p['lod'],
               '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc']] for p in P]),
         'openbep-materials.csv': csv_text(
