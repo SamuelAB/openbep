@@ -42,11 +42,9 @@
   .gov-ill-regle .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
   .gov-ill-regle .sunk{fill:var(--sunk);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
   .gov-ill-regle .ground{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-  .gov-ill-regle .under{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 4}
   .gov-ill-regle .water{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
   .gov-ill-regle .doc{fill:var(--surface);stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
   .gov-ill-regle .docl{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
-  .gov-ill-regle .art{fill:var(--ink);font:600 14px var(--f-body);text-anchor:middle}
   .gov-ill-regle .seal{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
   .gov-ill-regle .seald{fill:var(--accent)}
   .gov-ill-regle .wire{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 4}
@@ -77,55 +75,112 @@
   @keyframes gov-regle-chk{0%,44%{opacity:0;transform:scale(.4)}49%{opacity:1;transform:scale(1.2)}53%,74%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(.4)}}
 </style>
 <style>
-  .gov-ill-donnees .ground{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-  .gov-ill-donnees .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
-  .gov-ill-donnees .dash{fill:var(--surface);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4;stroke-linejoin:round}
-  .gov-ill-donnees .lab{fill:var(--muted)}
-  .gov-ill-donnees .bar{fill:var(--muted);opacity:.45}
-  .gov-ill-donnees .lito{fill:none;stroke:var(--good);stroke-width:2;stroke-linejoin:round}
-  .gov-ill-donnees .band{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
-  .gov-ill-donnees .glab,.gov-ill-donnees .gbar{fill:var(--good)}
-  .gov-ill-donnees .ckc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
-  .gov-ill-donnees .ck{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .gov-ill-donnees .link{fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:3 4}
-  .gov-ill-donnees .scan{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 4}
-  .gov-ill-donnees .lens{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
-  .gov-ill-donnees .hand{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
-  .gov-ill-donnees .q{fill:var(--ink);font:600 14px var(--f-body);text-anchor:middle}
-  .gov-ill-donnees .mv{transform-box:fill-box;transform-origin:left center}
+  .gov-ill-feu .ground{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .gov-ill-feu .wall{fill:var(--sunk);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+  .gov-ill-feu .hatch{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.6}
+  .gov-ill-feu .flo{fill:var(--bad-soft);stroke:var(--bad);stroke-width:2;stroke-linejoin:round}
+  .gov-ill-feu .fli{fill:var(--surface);stroke:var(--bad);stroke-width:1.6;stroke-linejoin:round}
+  .gov-ill-feu .flame,.gov-ill-feu .flame-in{transform-box:fill-box;transform-origin:50% 100%}
+  .gov-ill-feu .brk{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-feu .dot{fill:var(--ink)}
+  .gov-ill-feu .obox{fill:var(--sunk);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4}
+  .gov-ill-feu .otxt{fill:var(--ink);font:600 14px var(--f-body);text-anchor:middle}
+  .gov-ill-feu .strike{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+  .gov-ill-feu .arr{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-feu .band{fill:var(--surface);stroke:var(--line);stroke-width:1.6}
+  .gov-ill-feu .fl{fill:none;stroke:var(--ink);stroke-width:5.5;stroke-linejoin:round}
+  .gov-ill-feu .nbar{fill:var(--muted);opacity:.45}
+  .gov-ill-feu .pill{fill:var(--good-soft);stroke:var(--good);stroke-width:1.8}
+  .gov-ill-feu .num{fill:var(--ink);font:700 14px var(--f-body);text-anchor:middle}
+  .gov-ill-feu .unit{fill:var(--muted);font:600 14px var(--f-body)}
+  .gov-ill-feu .ckc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+  .gov-ill-feu .ck{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-feu .old{transform-box:fill-box;transform-origin:center}
+  .gov-ill-feu .chk{transform-box:fill-box;transform-origin:center}
   /* final frame */
-  .gov-ill-donnees .mag{transform:translateX(654px);opacity:1}
-  .gov-ill-donnees .mv{transform:none}
-  .gov-ill-donnees .dash{opacity:0}
-  .gov-ill-donnees .fix{opacity:1}
-  .gov-ill-donnees .lit{opacity:1}
-  .gov-ill-donnees .link{opacity:1}
+  .gov-ill-feu .old{transform:none;opacity:.8}
+  .gov-ill-feu .strike{opacity:1}
+  .gov-ill-feu .arr,.gov-ill-feu .new,.gov-ill-feu .brk{opacity:1}
   @media (prefers-reduced-motion: no-preference){
-    .gov-ill-donnees .mag{animation:gov-donnees-mag 16s ease-in-out infinite both}
-    .gov-ill-donnees .lab.mv{animation:gov-donnees-lab 16s ease-in-out infinite both}
-    .gov-ill-donnees .bar.mv{animation:gov-donnees-bar 16s ease-in-out infinite both}
-    .gov-ill-donnees .dash{animation:gov-donnees-dash 16s ease-in-out infinite both}
-    .gov-ill-donnees .fix{animation:gov-donnees-fix 16s ease-in-out infinite both}
-    .gov-ill-donnees .link{animation:gov-donnees-link 16s ease-in-out infinite both}
-    .gov-ill-donnees .lit1{animation:gov-donnees-lit1 16s ease-in-out infinite both}
-    .gov-ill-donnees .lit2{animation:gov-donnees-lit2 16s ease-in-out infinite both}
-    .gov-ill-donnees .lit3{animation:gov-donnees-lit3 16s ease-in-out infinite both}
-    .gov-ill-donnees .lit4{animation:gov-donnees-lit4 16s ease-in-out infinite both}
-    .gov-ill-donnees .lit5{animation:gov-donnees-lit5 16s ease-in-out infinite both}
-    .gov-ill-donnees .lit6{animation:gov-donnees-lit6 16s ease-in-out infinite both}
+    .gov-ill-feu .flame{animation:gov-feu-flick 8s ease-in-out infinite both}
+    .gov-ill-feu .flame-in{animation:gov-feu-flick2 8s ease-in-out infinite both}
+    .gov-ill-feu .brk{animation:gov-feu-brk 16s ease-in-out infinite both}
+    .gov-ill-feu .old{animation:gov-feu-old 16s ease-in-out infinite both}
+    .gov-ill-feu .strike{animation:gov-feu-strike 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-feu .arr{animation:gov-feu-arr 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-feu .new{animation:gov-feu-new 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-feu .chk{animation:gov-feu-chk 16s ease-in-out infinite both;animation-delay:var(--d)}
   }
-  @keyframes gov-donnees-mag{0%,4%{transform:translateX(22px);opacity:1}30%{transform:translateX(654px);opacity:1}33%{transform:translateX(654px);opacity:0}36%{transform:translateX(22px);opacity:0}39%,52%{transform:translateX(22px);opacity:1}78%,91%{transform:translateX(654px);opacity:1}94%{transform:translateX(654px);opacity:0}97%{transform:translateX(22px);opacity:0}100%{transform:translateX(22px);opacity:1}}
-  @keyframes gov-donnees-lab{0%,38%{transform:translateX(var(--lx))}49%,89%{transform:translateX(0)}98%,100%{transform:translateX(var(--lx))}}
-  @keyframes gov-donnees-bar{0%,38%{transform:translateX(var(--bx)) scaleX(var(--bs))}49%,89%{transform:translateX(0) scaleX(1)}98%,100%{transform:translateX(var(--bx)) scaleX(var(--bs))}}
-  @keyframes gov-donnees-dash{0%,40%{opacity:1}49%,89%{opacity:0}97%,100%{opacity:1}}
-  @keyframes gov-donnees-fix{0%,40%{opacity:0}49%,89%{opacity:1}97%,100%{opacity:0}}
-  @keyframes gov-donnees-link{0%,76%{opacity:0}83%,90%{opacity:1}95%,100%{opacity:0}}
-  @keyframes gov-donnees-lit1{0%,56.2%{opacity:0}59.7%,90%{opacity:1}96%,100%{opacity:0}}
-  @keyframes gov-donnees-lit2{0%,12.4%{opacity:0}15.9%,90%{opacity:1}96%,100%{opacity:0}}
-  @keyframes gov-donnees-lit3{0%,62.8%{opacity:0}66.3%,90%{opacity:1}96%,100%{opacity:0}}
-  @keyframes gov-donnees-lit4{0%,65.2%{opacity:0}68.7%,90%{opacity:1}96%,100%{opacity:0}}
-  @keyframes gov-donnees-lit5{0%,19.6%{opacity:0}23.1%,90%{opacity:1}96%,100%{opacity:0}}
-  @keyframes gov-donnees-lit6{0%,71.8%{opacity:0}75.3%,90%{opacity:1}96%,100%{opacity:0}}
+  @keyframes gov-feu-flick{0%,100%{transform:scale(1,1)}12%{transform:scale(.97,1.05)}25%{transform:scale(1.02,.98)}38%{transform:scale(.98,1.04)}50%{transform:scale(1,1)}62%{transform:scale(.97,1.05)}75%{transform:scale(1.02,.98)}88%{transform:scale(.98,1.03)}}
+  @keyframes gov-feu-flick2{0%,100%{transform:scale(1,1)}17%{transform:scale(1.05,.94)}33%{transform:scale(.96,1.06)}50%{transform:scale(1,1)}67%{transform:scale(1.05,.94)}83%{transform:scale(.96,1.06)}}
+  @keyframes gov-feu-old{0%,22%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}36%{transform:none;opacity:1}46%,88%{transform:none;opacity:.8}98%,100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}}
+  @keyframes gov-feu-brk{0%,30%{opacity:0}38%,86%{opacity:1}91%,100%{opacity:0}}
+  @keyframes gov-feu-strike{0%,38%{stroke-dashoffset:100;opacity:0}38.5%{stroke-dashoffset:100;opacity:1}43%,82%{stroke-dashoffset:0;opacity:1}86%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+  @keyframes gov-feu-arr{0%,43%{opacity:0;transform:translateX(-8px)}48%,82%{opacity:1;transform:none}86%,100%{opacity:0;transform:none}}
+  @keyframes gov-feu-new{0%,47%{opacity:0;transform:translateX(-10px)}52%,82%{opacity:1;transform:none}86%,100%{opacity:0;transform:none}}
+  @keyframes gov-feu-chk{0%,52%{transform:scale(0)}55%{transform:scale(1.2)}57%,100%{transform:scale(1)}}
+</style>
+<style>
+  .gov-ill-parametres .card{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .gov-ill-parametres .old{fill:var(--ink);font:600 14px var(--f-body)}
+  .gov-ill-parametres .strike{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+  .gov-ill-parametres .tagb{fill:var(--sunk);stroke:var(--line);stroke-width:1.6}
+  .gov-ill-parametres .tagt{fill:var(--muted);font:600 14px var(--f-body);text-anchor:middle}
+  .gov-ill-parametres .slot{fill:var(--sunk);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 4}
+  .gov-ill-parametres .map{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-parametres .nbg{fill:var(--surface)}
+  .gov-ill-parametres .npill{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+  .gov-ill-parametres .ntxt{fill:var(--ink);font:700 14px var(--f-body);text-anchor:middle}
+  .gov-ill-parametres .wire{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:4 7}
+  .gov-ill-parametres .wok{fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:4 7}
+  .gov-ill-parametres .dot{fill:var(--good);stroke:var(--surface);stroke-width:1.6;transform-box:fill-box;transform-origin:center}
+  .gov-ill-parametres .hub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+  .gov-ill-parametres .spin{transform-box:view-box;transform-origin:308px 126px}
+  .gov-ill-parametres .sarr{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-parametres .out{fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-parametres .lito{fill:none;stroke:var(--good);stroke-width:2;stroke-linejoin:round}
+  .gov-ill-parametres .fl{fill:none;stroke:var(--ink);stroke-width:5.5;stroke-linejoin:round}
+  .gov-ill-parametres .sname{fill:var(--ink);font:700 17px var(--f-body)}
+  .gov-ill-parametres .glab{fill:var(--muted);font:600 14px var(--f-body)}
+  .gov-ill-parametres .gbox{fill:var(--sunk);stroke:var(--line);stroke-width:1.6}
+  .gov-ill-parametres .gtxt{fill:var(--ink);font:600 14px var(--f-body);text-anchor:middle}
+  .gov-ill-parametres .vpill{fill:var(--good-soft);stroke:var(--good);stroke-width:1.8}
+  .gov-ill-parametres .num{fill:var(--ink);font:700 15px var(--f-body);text-anchor:middle}
+  .gov-ill-parametres .unit{fill:var(--muted);font:600 14px var(--f-body)}
+  .gov-ill-parametres .ckc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+  .gov-ill-parametres .ck{fill:none;stroke:var(--good);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gov-ill-parametres .val,.gov-ill-parametres .chk{transform-box:fill-box;transform-origin:center}
+  /* final frame */
+  .gov-ill-parametres .wire{opacity:0}
+  .gov-ill-parametres .old{opacity:.55}
+  .gov-ill-parametres .wok,.gov-ill-parametres .map,.gov-ill-parametres .new,.gov-ill-parametres .out,.gov-ill-parametres .val,.gov-ill-parametres .lit,.gov-ill-parametres .strike{opacity:1}
+  @media (prefers-reduced-motion: no-preference){
+    .gov-ill-parametres .wire{animation:gov-parametres-wire 16s ease-in-out infinite both,gov-parametres-flow 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-parametres .wok{animation:gov-parametres-wok 16s ease-in-out infinite both,gov-parametres-flow 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-parametres .map{animation:gov-parametres-map 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-parametres .dot{animation:gov-parametres-dot 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-parametres .old{animation:gov-parametres-old 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-parametres .strike{animation:gov-parametres-strike 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-parametres .new{animation:gov-parametres-new 16s ease-in-out infinite both;animation-delay:var(--d)}
+    .gov-ill-parametres .spin{animation:gov-parametres-spin 16s ease-in-out infinite both}
+    .gov-ill-parametres .out{animation:gov-parametres-out 16s ease-in-out infinite both}
+    .gov-ill-parametres .val{animation:gov-parametres-val 16s ease-in-out infinite both}
+    .gov-ill-parametres .lit{animation:gov-parametres-lit 16s ease-in-out infinite both}
+    .gov-ill-parametres .chk{animation:gov-parametres-chk 16s ease-in-out infinite both}
+  }
+  @keyframes gov-parametres-wire{0%,5%{opacity:0}11%,30%{opacity:1}36%,100%{opacity:0}}
+  @keyframes gov-parametres-flow{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-264}}
+  @keyframes gov-parametres-wok{0%,30%{opacity:0}36%,90%{opacity:1}96%,100%{opacity:0}}
+  @keyframes gov-parametres-map{0%,19%{opacity:0;transform:translateY(-5px)}25%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes gov-parametres-dot{0%,30%{transform:scale(0)}34%{transform:scale(1.3)}37%,90%{transform:scale(1)}96%,100%{transform:scale(0)}}
+  @keyframes gov-parametres-spin{0%,6%{transform:rotate(0deg)}62%,100%{transform:rotate(720deg)}}
+  @keyframes gov-parametres-out{0%,38%{opacity:0;transform:translateX(-8px)}44%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes gov-parametres-val{0%,44%{opacity:0;transform:scale(.6)}49%{opacity:1;transform:scale(1.08)}52%,90%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+  @keyframes gov-parametres-lit{0%,46%{opacity:0}52%,90%{opacity:1}96%,100%{opacity:0}}
+  @keyframes gov-parametres-chk{0%,49%{transform:scale(0)}53%{transform:scale(1.2)}56%,90%{transform:scale(1)}96%,100%{transform:scale(0)}}
+  @keyframes gov-parametres-new{0%,56%{opacity:0;transform:translateX(-10px)}62%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes gov-parametres-old{0%,56%{opacity:1}62%,90%{opacity:.55}97%,100%{opacity:1}}
+  @keyframes gov-parametres-strike{0%,56%{stroke-dashoffset:100;opacity:0}56.5%{stroke-dashoffset:100;opacity:1}62%,90%{stroke-dashoffset:0;opacity:1}95%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
 </style>
 <style>
 .gov-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
@@ -253,9 +308,9 @@
 <main class="wrap">
   <h1>Le BIM dans les projets publics : une règle commune et vérifiable</h1>
   <p class="lede"><strong>Le Québec vise depuis 2021 à faire du BIM une exigence dans ses projets d’infrastructure. Aucune règle commune ne l’exige encore.</strong> Cette page résume la proposition transmise aux ministères concernés : ce qui est demandé, à quoi cela ressemble dans un projet et ce que cela demande à l’État.</p>
-  <p class="note">Par Samuel Arsenault-Brassard, fondateur d’OpenBEP. <a href="#auteur">Déclaration d’intérêts</a> au bas de la page.</p>
+  <p class="note">Par Samuel Arsenault-Brassard, fondateur d’OpenBEP. <a href="memoire-bim-conseil-du-tresor.pdf">Le mémoire complet (PDF, 9 pages)</a> présente le détail et les sources. <a href="#auteur">Déclaration d’intérêts</a> au bas de la page.</p>
 
-  <h2 class="hi hi-steps">La demande, en trois lignes</h2>
+  <h2 class="hi hi-steps">La proposition, en trois lignes</h2>
   <ol class="gov-ask">
     <li><strong>Une modification à la Directive sur la gestion des projets majeurs d’infrastructure publique</strong> (Loi sur les infrastructures publiques, art.&nbsp;14 et 18), pour ajouter la gestion de l’information (BIM) au contenu du dossier d’affaires.</li>
     <li><strong>Les mêmes exigences pour les projets municipaux et de transport collectif</strong>, par les conditions des programmes québécois qui les financent ou par une décision du Conseil du trésor (art.&nbsp;15). Les villes et les sociétés de transport ne sont pas des organismes publics au sens de cette loi.</li>
@@ -263,7 +318,7 @@
   </ol>
   <p>Aucune modification législative n’est nécessaire : la loi permet déjà au Conseil du trésor de prendre une telle directive, qui lie les organismes publics une fois approuvée par le gouvernement. L’article&nbsp;18 lui permet aussi de confier le contenu technique à la SQI, qui dispose déjà d’exigences BIM complètes et publiques.</p>
   <figure class="gov-ill gov-ill-regle" aria-hidden="true">
-  <svg viewBox="0 0 680 248" role="presentation">
+  <svg viewBox="0 0 680 232" role="presentation">
     <!-- directive -->
     <path class="doc" d="M304 10 H362 L376 24 V76 H304 Z"/>
     <path class="doc" d="M362 10 V24 H376"/>
@@ -277,38 +332,38 @@
     <path class="wire" d="M208 89 V99"/>
     <path class="wire" d="M340 90 V99"/>
     <path class="wire" d="M472 89 V99"/>
-    <!-- hospital pavilion -->
-    <rect class="solid" x="38" y="148" width="60" height="64"/>
-    <rect class="solid" x="98" y="180" width="24" height="32"/>
-    <path class="ln" d="M46 158 h9 v8 h-9 z M63.5 158 h9 v8 h-9 z M81 158 h9 v8 h-9 z M46 174 h9 v8 h-9 z M63.5 174 h9 v8 h-9 z M81 174 h9 v8 h-9 z M105 190 h10 v8 h-10 z"/>
-    <path class="ln" d="M61 212 V196 H75 V212 M56 192 H80"/>
-    <!-- school -->
-    <rect class="solid" x="164" y="178" width="88" height="34"/>
-    <path class="solid" d="M188 178 L208 158 L228 178 Z"/>
-    <circle class="ln" cx="208" cy="171" r="3.6"/>
-    <path class="ln" d="M202 212 V194 H214 V212 M172 188 h12 v9 h-12 z M232 188 h12 v9 h-12 z"/>
-    <path class="ln" d="M208 158 V140 l11 4 l-11 4"/>
-    <!-- bridge -->
-    <path class="water" d="M318 205 q5 -4 10 0 t10 0 M342 205 q5 -4 10 0 t10 0"/>
-    <path class="ln" d="M300 212 Q340 168 380 212"/>
-    <path class="ln" d="M306 177 V205 M320 177 V195 M360 177 V195 M374 177 V205"/>
-    <rect class="solid" x="286" y="170" width="108" height="7"/>
-    <path class="ln" d="M288 161 H392 M294 161 V170 M317 161 V170 M340 161 V170 M363 161 V170 M386 161 V170"/>
+    <!-- Grande Bibliotheque: long low glass box, staggered glass slats -->
+    <rect class="solid" x="116" y="188" width="16" height="24"/>
+    <rect class="solid" x="24" y="165" width="92" height="47"/>
+    <path class="ln" d="M31 171 V182 M38 171 V182 M45 171 V182 M52 171 V182 M59 171 V182 M66 171 V182 M73 171 V182 M80 171 V182 M87 171 V182 M94 171 V182 M101 171 V182 M108 171 V182 M34.5 186 V197 M41.5 186 V197 M48.5 186 V197 M55.5 186 V197 M62.5 186 V197 M69.5 186 V197 M76.5 186 V197 M83.5 186 V197 M90.5 186 V197 M97.5 186 V197 M104.5 186 V197"/>
+    <path class="ln" d="M24 201 H116 M62 212 V204 H78 V212 M70 204 V212 M121 196 h6 v6 h-6 z"/>
+    <!-- Stade olympique: bowl, roof, inclined tower and cables -->
+    <path class="solid" d="M154 212 V201 Q154 190 168 188 H236 Q248 190 248 201 V212 Z"/>
+    <path class="solid" d="M166 188 Q201 172 236 188 Z"/>
+    <path class="ln" d="M154 200 H248 M166 200 V212 M180 200 V212 M194 200 V212 M208 200 V212 M222 200 V212 M236 200 V212"/>
+    <path class="ln" d="M207 141 L176 184 M207 141 L189 181 M207 141 L202 180 M207 141 L216 181"/>
+    <path class="solid" d="M264 212 Q254 168 212 136 L203 142 Q236 174 242 212 Z"/>
+    <path class="ln" d="M253 212 Q245 171 208 139"/>
+    <!-- Hydro-Quebec head office: modernist slab with vertical lines on a low base -->
+    <rect class="solid" x="316" y="136" width="48" height="62"/>
+    <path class="ln" d="M316 145 H364 M324 145 V198 M332 145 V198 M340 145 V198 M348 145 V198 M356 145 V198"/>
+    <rect class="solid" x="298" y="198" width="84" height="14"/>
+    <path class="ln" d="M308 204 V212 M320 204 V212 M332 204 V212 M348 204 V212 M360 204 V212 M372 204 V212 M298 204 H382"/>
+    <!-- steel cantilever truss bridge -->
+    <path class="water" d="M452 206 q5 -4 10 0 t10 0 t10 0 t10 0 M418 206 q5 -4 10 0 t10 0 M506 206 q5 -4 10 0 t10 0"/>
+    <path class="ln" d="M412 184 L428 176 L446 156 L472 172 L498 156 L516 176 L532 184"/>
+    <path class="ln" d="M428 176 V184 M446 156 V184 M472 172 V184 M498 156 V184 M516 176 V184 M446 156 L433 184 M446 156 L459 184 M472 172 L459 184 M472 172 L485 184 M498 156 L485 184 M498 156 L511 184"/>
+    <rect class="solid" x="443" y="189" width="6" height="23"/>
+    <rect class="solid" x="495" y="189" width="6" height="23"/>
+    <rect class="solid" x="408" y="184" width="128" height="5"/>
     <!-- substation -->
+    <g transform="translate(129 0)">
     <path class="ln" d="M447 212 L455 142 H461 L469 212 M442 153 H474 M438 168 H478 M452.5 168 L467 190 M463.5 168 L449 190 M449 190 H467 M455 153 L462 168 M461 153 L454 168"/>
     <path class="ln" d="M478 168 Q486 180 490 177"/>
     <rect class="sunk" x="484" y="188" width="28" height="24" rx="2"/>
     <path class="ln" d="M490 188 V178 M498 188 V178 M506 188 V178 M490 196 H506 M490 203 H506"/>
-    <!-- street -->
-    <rect class="solid" x="614" y="178" width="20" height="34"/>
-    <rect class="solid" x="634" y="162" width="22" height="50"/>
-    <path class="ln" d="M620 186 h8 v7 h-8 z M641 170 h8 v7 h-8 z M641 185 h8 v7 h-8 z M621 212 V201 H627 V212"/>
-    <path class="ln" d="M560 212 V152 Q560 144 569 144 H574"/>
-    <path class="ln" d="M571 144 h8 v4 h-8 z"/>
-    <path class="under" d="M548 230 H579 M603 230 H656 M548 239 H656"/>
-    <path class="ln" d="M581 213 V231 M601 213 V231"/>
+    </g>
     <path class="ground" d="M20 212 H660"/>
-    <path class="ln" style="stroke-width:3.6" d="M577 212 H605"/>
     <!-- each owner's data requirement -->
     <g class="gh" style="--i:0"><rect x="64" y="102" width="24" height="24" rx="2"/></g>
     <g class="tok" style="--i:0"><rect x="47" y="102" width="58" height="24" rx="12"/><text x="76" y="119">BIM</text></g>
@@ -327,113 +382,253 @@
     <g class="chk" style="--i:4"><circle cx="633" cy="101" r="8.5"/><path d="M629 101.5 l3 3 l5.5 -6.5"/></g>
   </svg>
 </figure>
-  <p class="note gov-cap">Une même exigence pour tous les ouvrages : par la directive pour les organismes publics, par les conditions de financement pour les villes et le transport collectif.</p>
+  <p class="note gov-cap">Une même exigence pour tous les ouvrages publics, de la bibliothèque au poste électrique : par la directive pour les organismes publics, par les conditions de financement pour les villes et le transport collectif.</p>
 
   <h2 class="hi hi-info">Pourquoi une règle, et pourquoi maintenant</h2>
   <ul class="gov-facts">
     <li><strong>Le travail de fond existe.</strong> La feuille de route 2021-2026 a produit un glossaire, des fiches d’usages, un gabarit de cahier d’exigences et des libellés contractuels harmonisés. Il reste à les faire passer dans les projets.</li>
     <li><strong>La démarche repose sur l’adhésion volontaire.</strong> Chaque donneur d’ouvrage fixe ses propres exigences. La Directive sur la gestion des projets majeurs, en vigueur depuis le 1<sup>er</sup>&nbsp;mai 2025, ne mentionne ni le BIM ni les maquettes numériques.</li>
     <li><strong>La maquette n’a pas de statut clair.</strong> Les concepteurs répondent de leurs plans 2D signés. La maquette peut indiquer un mur sans résistance au feu là où le plan prévoit 2&nbsp;heures, sans que personne soit tenu de corriger l’écart.</li>
-    <li><strong>Les données ne sont pas comparables.</strong> Des maquettes commandées selon des exigences différentes ne s’interrogent pas ensemble. Or le Plan québécois des infrastructures 2026-2036 réserve 105,8&nbsp;milliards de dollars au maintien du parc existant, soit 71&nbsp;% des investissements selon le Plan : c’est là que des données fiables ont le plus de valeur.</li>
+    <li><strong>Les données ne sont pas comparables.</strong> Des maquettes commandées selon des exigences différentes ne s’interrogent pas ensemble. Or le Plan québécois des infrastructures 2026-2036 réserve 105,8&nbsp;milliards de dollars au maintien du parc existant, soit 71&nbsp;% des investissements selon le Plan : c’est là que des données fiables ont le plus de valeur. Une maquette produite sans exigences communes doit être revalidée, et souvent refaite, avant de resservir.</li>
   </ul>
-  <p>Il s’agit d’un retard structurel, et la bonne volonté des équipes n’est pas en cause. Les organisations qui ont pris de l’avance et celles qui n’ont pas encore amorcé le virage sont soumises aux mêmes règles. La nouvelle feuille de route de CO-BÂTIR, attendue prochainement, sera utile. Si elle reprend le modèle de la précédente, elle restera toutefois volontaire, d’où l’intérêt d’un instrument contraignant pour l’accompagner.</p>
-  <figure class="gov-ill gov-ill-donnees" aria-hidden="true">
-  <svg viewBox="0 0 680 226" role="presentation">
-    <path class="ground" d="M16 206 H664"/>
-    <!-- building models as stacks of data rows -->
-    <g class="b b1">
-      <rect class="dash" x="27" y="98" width="84" height="108"/>
-      <rect class="solid fix" x="27" y="98" width="84" height="108"/>
-      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.7" x="36" y="182" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.7" x="51" y="183" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:0px;--bx:6px;--bs:0.55" x="36" y="162" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:6px;--bs:0.55" x="51" y="163" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:1" x="36" y="142" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:1" x="51" y="143" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:0px;--bx:-4px;--bs:0.8" x="36" y="122" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:-4px;--bs:0.8" x="51" y="123" width="50" height="6" rx="3"/>
-      <g class="lit lit1">
-        <rect class="lito" x="27" y="98" width="84" height="108"/>
-        <rect class="band" x="32" y="157" width="74" height="18" rx="5"/>
-        <rect class="glab" x="36" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="51" y="163" width="50" height="6" rx="3"/>
-        <circle class="ckc" cx="111" cy="98" r="8.5"/><path class="ck" d="M107 98.5 l3 3 l5.5 -6.5"/>
+  <p>La feuille de route gouvernementale 2021-2026 a produit de bons outils, et celle de CO-BÂTIR est attendue prochainement. La démarche reste toutefois volontaire : chaque donneur d’ouvrage fixe ses propres cibles et mesure lui-même ses résultats. Cinq ans plus tard, aucune exigence commune ne s’applique et les résultats ne se comparent pas d’un organisme à l’autre. Si la nouvelle feuille de route reprend le modèle de la précédente, elle restera volontaire, d’où l’intérêt d’un instrument contraignant pour l’accompagner.</p>
+  <p>Il s’agit d’un retard structurel, et la bonne volonté des équipes n’est pas en cause. Les organisations qui ont pris de l’avance et celles qui n’ont pas encore amorcé le virage sont soumises aux mêmes règles.</p>
+  <figure class="gov-ill gov-ill-feu" aria-hidden="true">
+  <svg viewBox="0 0 680 244" role="presentation">
+    <defs><clipPath id="gov-feu-wc"><rect x="98" y="52" width="28" height="176"/></clipPath></defs>
+    <path class="ground" d="M16 228 H146"/>
+    <!-- wall section with its fire rating -->
+    <rect class="wall" x="98" y="52" width="28" height="176"/>
+    <path class="hatch" clip-path="url(#gov-feu-wc)" d="M98 70 L126 42 M98 84 L126 56 M98 98 L126 70 M98 112 L126 84 M98 126 L126 98 M98 140 L126 112 M98 154 L126 126 M98 168 L126 140 M98 182 L126 154 M98 196 L126 168 M98 210 L126 182 M98 224 L126 196 M98 238 L126 210"/>
+    <rect class="wall" style="fill:none" x="98" y="52" width="28" height="176"/>
+    <g transform="translate(22 132) scale(1.5)">
+      <path class="flo flame" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+      <path class="fli flame-in" d="M24 58 C18 58 14 53 14 47 C14 41 19 38 21 32 C26 37 34 40 34 48 C34 54 30 58 24 58 Z"/>
+    </g>
+    <g class="brk">
+      <circle class="dot" cx="126" cy="125" r="3.2"/>
+      <path d="M126 125 H152 M164 35 H158 Q152 35 152 41 V209 Q152 215 158 215 H164 M152 65 H164 M152 95 H164 M152 125 H164 M152 155 H164 M152 185 H164"/>
+    </g>
+    <g class="row" style="--d:0.00s">
+      <g class="old" style="--dx:250px;--dy:8px;--r:-5deg">
+        <rect class="obox" x="172" y="23" width="96" height="24" rx="12"/>
+        <text class="otxt" x="220" y="40">2 h</text>
+      </g>
+      <path class="strike" pathLength="100" d="M204 36 H236"/>
+      <path class="arr" pathLength="100" d="M280 35 H318 M311 29 L319 35 L311 41"/>
+      <g class="new">
+        <rect class="band" x="334" y="22" width="328" height="26" rx="7"/>
+        <path class="fl" transform="translate(343 25) scale(.32)" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+        <rect class="nbar" x="368" y="32" width="78" height="6" rx="3"/>
+        <rect class="pill" x="462" y="25" width="62" height="20" rx="10"/>
+        <text class="num" x="493" y="40">120</text>
+        <text class="unit" x="532" y="40">min</text>
+        <g class="chk"><circle class="ckc" cx="640" cy="35" r="9"/><path class="ck" d="M635.500 35.5 l3.200 3.200 l5.800 -6.800"/></g>
       </g>
     </g>
-    <g class="b b2">
-      <rect class="solid" x="133" y="118" width="84" height="88"/>
-      <rect class="lab" x="142" y="182" width="8" height="8" rx="1.5"/><rect class="bar" x="157" y="183" width="50" height="6" rx="3"/>
-      <rect class="lab" x="142" y="162" width="8" height="8" rx="1.5"/><rect class="bar" x="157" y="163" width="50" height="6" rx="3"/>
-      <rect class="lab" x="142" y="142" width="8" height="8" rx="1.5"/><rect class="bar" x="157" y="143" width="50" height="6" rx="3"/>
-      <g class="lit lit2">
-        <rect class="lito" x="133" y="118" width="84" height="88"/>
-        <rect class="band" x="138" y="157" width="74" height="18" rx="5"/>
-        <rect class="glab" x="142" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="157" y="163" width="50" height="6" rx="3"/>
-        <circle class="ckc" cx="217" cy="118" r="8.5"/><path class="ck" d="M213 118.5 l3 3 l5.5 -6.5"/>
+    <g class="row" style="--d:0.16s">
+      <g class="old" style="--dx:40px;--dy:-4px;--r:4deg">
+        <rect class="obox" x="172" y="53" width="96" height="24" rx="12"/>
+        <text class="otxt" x="220" y="70">2hr</text>
+      </g>
+      <path class="strike" pathLength="100" d="M202 66 H238"/>
+      <path class="arr" pathLength="100" d="M280 65 H318 M311 59 L319 65 L311 71"/>
+      <g class="new">
+        <rect class="band" x="334" y="52" width="328" height="26" rx="7"/>
+        <path class="fl" transform="translate(343 55) scale(.32)" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+        <rect class="nbar" x="368" y="62" width="78" height="6" rx="3"/>
+        <rect class="pill" x="462" y="55" width="62" height="20" rx="10"/>
+        <text class="num" x="493" y="70">120</text>
+        <text class="unit" x="532" y="70">min</text>
+        <g class="chk"><circle class="ckc" cx="640" cy="65" r="9"/><path class="ck" d="M635.500 65.5 l3.200 3.200 l5.800 -6.800"/></g>
       </g>
     </g>
-    <g class="b b3">
-      <rect class="dash" x="239" y="80" width="84" height="126"/>
-      <rect class="solid fix" x="239" y="80" width="84" height="126"/>
-      <rect class="lab mv" style="--lx:0px;--bx:8px;--bs:0.6" x="248" y="182" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:8px;--bs:0.6" x="263" y="183" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.85" x="248" y="162" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.85" x="263" y="163" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:29px;--bx:-15px;--bs:0.4" x="248" y="142" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:29px;--bx:-15px;--bs:0.4" x="263" y="143" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.6" x="248" y="122" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.6" x="263" y="123" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:0px;--bx:2px;--bs:0.9" x="248" y="102" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:2px;--bs:0.9" x="263" y="103" width="50" height="6" rx="3"/>
-      <g class="lit lit3">
-        <rect class="lito" x="239" y="80" width="84" height="126"/>
-        <rect class="band" x="244" y="157" width="74" height="18" rx="5"/>
-        <rect class="glab" x="248" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="263" y="163" width="50" height="6" rx="3"/>
-        <circle class="ckc" cx="323" cy="80" r="8.5"/><path class="ck" d="M319 80.5 l3 3 l5.5 -6.5"/>
+    <g class="row" style="--d:0.32s">
+      <g class="old" style="--dx:380px;--dy:2px;--r:3deg">
+        <rect class="obox" x="172" y="83" width="96" height="24" rx="12"/>
+        <text class="otxt" x="220" y="100">2 heures</text>
+      </g>
+      <path class="strike" pathLength="100" d="M184 96 H256"/>
+      <path class="arr" pathLength="100" d="M280 95 H318 M311 89 L319 95 L311 101"/>
+      <g class="new">
+        <rect class="band" x="334" y="82" width="328" height="26" rx="7"/>
+        <path class="fl" transform="translate(343 85) scale(.32)" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+        <rect class="nbar" x="368" y="92" width="78" height="6" rx="3"/>
+        <rect class="pill" x="462" y="85" width="62" height="20" rx="10"/>
+        <text class="num" x="493" y="100">120</text>
+        <text class="unit" x="532" y="100">min</text>
+        <g class="chk"><circle class="ckc" cx="640" cy="95" r="9"/><path class="ck" d="M635.500 95.5 l3.200 3.200 l5.800 -6.800"/></g>
       </g>
     </g>
-    <g class="b b4">
-      <rect class="dash" x="345" y="108" width="84" height="98"/>
-      <rect class="solid fix" x="345" y="108" width="84" height="98"/>
-      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.9" x="354" y="182" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.9" x="369" y="183" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.5" x="354" y="162" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.5" x="369" y="163" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:0px;--bx:10px;--bs:0.7" x="354" y="142" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:10px;--bs:0.7" x="369" y="143" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:29px;--bx:-15px;--bs:0.4" x="354" y="122" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:29px;--bx:-15px;--bs:0.4" x="369" y="123" width="50" height="6" rx="3"/>
-      <g class="lit lit4">
-        <rect class="lito" x="345" y="108" width="84" height="98"/>
-        <rect class="band" x="350" y="157" width="74" height="18" rx="5"/>
-        <rect class="glab" x="354" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="369" y="163" width="50" height="6" rx="3"/>
-        <circle class="ckc" cx="429" cy="108" r="8.5"/><path class="ck" d="M425 108.5 l3 3 l5.5 -6.5"/>
+    <g class="row" style="--d:0.48s">
+      <g class="old" style="--dx:150px;--dy:-6px;--r:-3deg">
+        <rect class="obox" x="172" y="113" width="96" height="24" rx="12"/>
+        <text class="otxt" x="220" y="130">120 min</text>
+      </g>
+      <path class="strike" pathLength="100" d="M188 126 H252"/>
+      <path class="arr" pathLength="100" d="M280 125 H318 M311 119 L319 125 L311 131"/>
+      <g class="new">
+        <rect class="band" x="334" y="112" width="328" height="26" rx="7"/>
+        <path class="fl" transform="translate(343 115) scale(.32)" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+        <rect class="nbar" x="368" y="122" width="78" height="6" rx="3"/>
+        <rect class="pill" x="462" y="115" width="62" height="20" rx="10"/>
+        <text class="num" x="493" y="130">120</text>
+        <text class="unit" x="532" y="130">min</text>
+        <g class="chk"><circle class="ckc" cx="640" cy="125" r="9"/><path class="ck" d="M635.500 125.5 l3.200 3.200 l5.800 -6.800"/></g>
       </g>
     </g>
-    <g class="b b5">
-      <rect class="solid" x="451" y="90" width="84" height="116"/>
-      <rect class="lab" x="460" y="182" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="183" width="50" height="6" rx="3"/>
-      <rect class="lab" x="460" y="162" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="163" width="50" height="6" rx="3"/>
-      <rect class="lab" x="460" y="142" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="143" width="50" height="6" rx="3"/>
-      <rect class="lab" x="460" y="122" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="123" width="50" height="6" rx="3"/>
-      <rect class="lab" x="460" y="102" width="8" height="8" rx="1.5"/><rect class="bar" x="475" y="103" width="50" height="6" rx="3"/>
-      <g class="lit lit5">
-        <rect class="lito" x="451" y="90" width="84" height="116"/>
-        <rect class="band" x="456" y="157" width="74" height="18" rx="5"/>
-        <rect class="glab" x="460" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="475" y="163" width="50" height="6" rx="3"/>
-        <circle class="ckc" cx="535" cy="90" r="8.5"/><path class="ck" d="M531 90.5 l3 3 l5.5 -6.5"/>
+    <g class="row" style="--d:0.64s">
+      <g class="old" style="--dx:320px;--dy:6px;--r:5deg">
+        <rect class="obox" x="172" y="143" width="96" height="24" rx="12"/>
+        <text class="otxt" x="220" y="160">FRR-2</text>
+      </g>
+      <path class="strike" pathLength="100" d="M193 156 H247"/>
+      <path class="arr" pathLength="100" d="M280 155 H318 M311 149 L319 155 L311 161"/>
+      <g class="new">
+        <rect class="band" x="334" y="142" width="328" height="26" rx="7"/>
+        <path class="fl" transform="translate(343 145) scale(.32)" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+        <rect class="nbar" x="368" y="152" width="78" height="6" rx="3"/>
+        <rect class="pill" x="462" y="145" width="62" height="20" rx="10"/>
+        <text class="num" x="493" y="160">120</text>
+        <text class="unit" x="532" y="160">min</text>
+        <g class="chk"><circle class="ckc" cx="640" cy="155" r="9"/><path class="ck" d="M635.500 155.5 l3.200 3.200 l5.800 -6.800"/></g>
       </g>
     </g>
-    <g class="b b6">
-      <rect class="dash" x="557" y="128" width="84" height="78"/>
-      <rect class="solid fix" x="557" y="128" width="84" height="78"/>
-      <rect class="lab mv" style="--lx:0px;--bx:9px;--bs:0.5" x="566" y="182" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:9px;--bs:0.5" x="581" y="183" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:58px;--bx:-15px;--bs:0.75" x="566" y="162" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:58px;--bx:-15px;--bs:0.75" x="581" y="163" width="50" height="6" rx="3"/>
-      <rect class="lab mv" style="--lx:0px;--bx:-3px;--bs:0.6" x="566" y="142" width="8" height="8" rx="1.5"/><rect class="bar mv" style="--lx:0px;--bx:-3px;--bs:0.6" x="581" y="143" width="50" height="6" rx="3"/>
-      <g class="lit lit6">
-        <rect class="lito" x="557" y="128" width="84" height="78"/>
-        <rect class="band" x="562" y="157" width="74" height="18" rx="5"/>
-        <rect class="glab" x="566" y="162" width="8" height="8" rx="1.5"/><rect class="gbar" x="581" y="163" width="50" height="6" rx="3"/>
-        <circle class="ckc" cx="641" cy="128" r="8.5"/><path class="ck" d="M637 128.5 l3 3 l5.5 -6.5"/>
+    <g class="row" style="--d:0.80s">
+      <g class="old" style="--dx:20px;--dy:4px;--r:-4deg">
+        <rect class="obox" x="172" y="173" width="96" height="24" rx="12"/>
+        
+      </g>
+      
+      <path class="arr" pathLength="100" d="M280 185 H318 M311 179 L319 185 L311 191"/>
+      <g class="new">
+        <rect class="band" x="334" y="172" width="328" height="26" rx="7"/>
+        <path class="fl" transform="translate(343 175) scale(.32)" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+        <rect class="nbar" x="368" y="182" width="78" height="6" rx="3"/>
+        <rect class="pill" x="462" y="175" width="62" height="20" rx="10"/>
+        <text class="num" x="493" y="190">120</text>
+        <text class="unit" x="532" y="190">min</text>
+        <g class="chk"><circle class="ckc" cx="640" cy="185" r="9"/><path class="ck" d="M635.500 185.5 l3.200 3.200 l5.800 -6.800"/></g>
       </g>
     </g>
-    <path class="link" d="M114 166 H130 M220 166 H236 M326 166 H342 M432 166 H448 M538 166 H554"/>
-    <!-- the query -->
-    <g class="mag">
-      <path class="scan" d="M0 62 V204"/>
-      <path class="hand" d="M14 53 L21 61"/>
-      <circle class="lens" cx="0" cy="40" r="19"/>
-      <text class="q" x="0" y="45">2 h</text>
+    <g class="row" style="--d:0.96s">
+      <g class="old" style="--dx:210px;--dy:-8px;--r:2deg">
+        <rect class="obox" x="172" y="203" width="96" height="24" rx="12"/>
+        <text class="otxt" x="220" y="220">Type 2</text>
+      </g>
+      <path class="strike" pathLength="100" d="M192 216 H248"/>
+      <path class="arr" pathLength="100" d="M280 215 H318 M311 209 L319 215 L311 221"/>
+      <g class="new">
+        <rect class="band" x="334" y="202" width="328" height="26" rx="7"/>
+        <path class="fl" transform="translate(343 205) scale(.32)" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+        <rect class="nbar" x="368" y="212" width="78" height="6" rx="3"/>
+        <rect class="pill" x="462" y="205" width="62" height="20" rx="10"/>
+        <text class="num" x="493" y="220">120</text>
+        <text class="unit" x="532" y="220">min</text>
+        <g class="chk"><circle class="ckc" cx="640" cy="215" r="9"/><path class="ck" d="M635.500 215.5 l3.200 3.200 l5.800 -6.800"/></g>
+      </g>
     </g>
   </svg>
 </figure>
-  <p class="note gov-cap">Sans règle commune, la même question (ici, la résistance au feu) ne trouve pas la même donnée d’une maquette à l’autre.</p>
+  <p class="note gov-cap">Aujourd’hui, la même résistance au feu s’écrit de sept façons d’un projet à l’autre, ou pas du tout. Avec une règle commune, c’est un seul champ : 120, en minutes.</p>
+  <p>La solution technique existe déjà : chaque organisme garde ses logiciels, et ses paramètres se raccordent à des paramètres partagés, identifiés de façon unique, qui portent la même information partout.</p>
+  <figure class="gov-ill gov-ill-parametres" aria-hidden="true">
+  <svg viewBox="0 0 680 252" role="presentation">
+    <!-- project models: one property, four names, four standards -->
+    <g class="src">
+      <path class="wire" style="--d:0.00s" d="M222 36 C254 36 248 114 277 114"/>
+      <path class="wok" style="--d:0.00s" d="M222 36 C254 36 248 114 277 114"/>
+      <rect class="card" x="12" y="10" width="204" height="52" rx="8"/>
+      <text class="old" style="--d:0.00s" x="24" y="30">FireRating</text>
+      <path class="strike" style="--d:0.00s" pathLength="100" d="M22 25.5 H94"/>
+      <rect class="tagb" x="160" y="16" width="50" height="20" rx="10"/>
+      <text class="tagt" x="185" y="31">Std A</text>
+      <rect class="slot" x="44" y="38" width="122" height="19" rx="9.5"/>
+      <path class="map" style="--d:0.00s" d="M26 37 V47.5 H37 M32.5 43 L37.5 47.5 L32.5 52"/>
+      <g class="new" style="--d:0.00s">
+        <rect class="nbg" x="43" y="37" width="124" height="21" rx="10.5"/>
+        <rect class="npill" x="44" y="38" width="122" height="19" rx="9.5"/>
+        <text class="ntxt" x="105" y="52.5">OB_FireRating</text>
+      </g>
+      <circle class="dot" style="--d:0.00s" cx="216" cy="36" r="5.5"/>
+    </g>
+    <g class="src">
+      <path class="wire" style="--d:0.28s" d="M222 96 C254 96 248 122 277 122"/>
+      <path class="wok" style="--d:0.28s" d="M222 96 C254 96 248 122 277 122"/>
+      <rect class="card" x="12" y="70" width="204" height="52" rx="8"/>
+      <text class="old" style="--d:0.28s" x="24" y="90">Degré_feu</text>
+      <path class="strike" style="--d:0.28s" pathLength="100" d="M22 85.5 H95"/>
+      <rect class="tagb" x="160" y="76" width="50" height="20" rx="10"/>
+      <text class="tagt" x="185" y="91">Std B</text>
+      <rect class="slot" x="44" y="98" width="122" height="19" rx="9.5"/>
+      <path class="map" style="--d:0.28s" d="M26 97 V107.5 H37 M32.5 103 L37.5 107.5 L32.5 112"/>
+      <g class="new" style="--d:0.28s">
+        <rect class="nbg" x="43" y="97" width="124" height="21" rx="10.5"/>
+        <rect class="npill" x="44" y="98" width="122" height="19" rx="9.5"/>
+        <text class="ntxt" x="105" y="112.5">OB_FireRating</text>
+      </g>
+      <circle class="dot" style="--d:0.28s" cx="216" cy="96" r="5.5"/>
+    </g>
+    <g class="src">
+      <path class="wire" style="--d:0.56s" d="M222 156 C254 156 248 130 277 130"/>
+      <path class="wok" style="--d:0.56s" d="M222 156 C254 156 248 130 277 130"/>
+      <rect class="card" x="12" y="130" width="204" height="52" rx="8"/>
+      <text class="old" style="--d:0.56s" x="24" y="150">Résistance au feu</text>
+      <path class="strike" style="--d:0.56s" pathLength="100" d="M22 145.5 H146"/>
+      <rect class="tagb" x="160" y="136" width="50" height="20" rx="10"/>
+      <text class="tagt" x="185" y="151">Std C</text>
+      <rect class="slot" x="44" y="158" width="122" height="19" rx="9.5"/>
+      <path class="map" style="--d:0.56s" d="M26 157 V167.5 H37 M32.5 163 L37.5 167.5 L32.5 172"/>
+      <g class="new" style="--d:0.56s">
+        <rect class="nbg" x="43" y="157" width="124" height="21" rx="10.5"/>
+        <rect class="npill" x="44" y="158" width="122" height="19" rx="9.5"/>
+        <text class="ntxt" x="105" y="172.5">OB_FireRating</text>
+      </g>
+      <circle class="dot" style="--d:0.56s" cx="216" cy="156" r="5.5"/>
+    </g>
+    <g class="src">
+      <path class="wire" style="--d:0.84s" d="M222 216 C254 216 248 138 277 138"/>
+      <path class="wok" style="--d:0.84s" d="M222 216 C254 216 248 138 277 138"/>
+      <rect class="card" x="12" y="190" width="204" height="52" rx="8"/>
+      <text class="old" style="--d:0.84s" x="24" y="210">FRR</text>
+      <path class="strike" style="--d:0.84s" pathLength="100" d="M22 205.5 H52"/>
+      <rect class="tagb" x="160" y="196" width="50" height="20" rx="10"/>
+      <text class="tagt" x="185" y="211">Std D</text>
+      <rect class="slot" x="44" y="218" width="122" height="19" rx="9.5"/>
+      <path class="map" style="--d:0.84s" d="M26 217 V227.5 H37 M32.5 223 L37.5 227.5 L32.5 232"/>
+      <g class="new" style="--d:0.84s">
+        <rect class="nbg" x="43" y="217" width="124" height="21" rx="10.5"/>
+        <rect class="npill" x="44" y="218" width="122" height="19" rx="9.5"/>
+        <text class="ntxt" x="105" y="232.5">OB_FireRating</text>
+      </g>
+      <circle class="dot" style="--d:0.84s" cx="216" cy="216" r="5.5"/>
+    </g>
+    <!-- sync hub -->
+    <circle class="hub" cx="308" cy="126" r="28"/>
+    <g class="spin"><g transform="translate(308 126)">
+      <path class="sarr" d="M-13.2 -4.8 A14 14 0 0 1 13.2 -4.8 M13.2 -4.8 l1.6 -6.2 M13.2 -4.8 l-5.6 -3.2"/>
+      <path class="sarr" transform="rotate(180)" d="M-13.2 -4.8 A14 14 0 0 1 13.2 -4.8 M13.2 -4.8 l1.6 -6.2 M13.2 -4.8 l-5.6 -3.2"/>
+    </g></g>
+    <path class="out" d="M342 126 H390 M383 120 L391 126 L383 132"/>
+    <!-- the one shared parameter -->
+    <rect class="card" x="400" y="58" width="268" height="136" rx="10"/>
+    <rect class="lito lit" x="400" y="58" width="268" height="136" rx="10"/>
+    <path class="fl" transform="translate(416 74) scale(.32)" d="M24 2 C28 16 44 24 44 42 C44 54 35 62 24 62 C13 62 4 54 4 42 C4 32 10 26 14 18 C16 24 19 27 22 28 C20 18 21 9 24 2 Z"/>
+    <text class="sname" x="440" y="91">OB_FireRating</text>
+    <text class="glab" x="418" y="127">GUID</text>
+    <rect class="gbox" x="464" y="111" width="108" height="23" rx="6"/>
+    <text class="gtxt" x="518" y="127.5">a3f1…9c2e</text>
+    <rect class="slot" x="418" y="150" width="64" height="24" rx="12"/>
+    <g class="val">
+      <rect class="nbg" x="417" y="149" width="66" height="26" rx="13"/>
+      <rect class="vpill" x="418" y="150" width="64" height="24" rx="12"/>
+      <text class="num" x="450" y="167.5">120</text>
+    </g>
+    <text class="unit" x="492" y="167">min</text>
+    <g class="lit"><g class="chk"><circle class="ckc" cx="644" cy="84" r="10"/><path class="ck" d="M639 84.5 l3.5 3.5 l6.5 -7.5"/></g></g>
+  </svg>
+</figure>
+  <p class="note gov-cap">Des noms et des normes de modélisation différents, raccordés à un même paramètre partagé.</p>
 
   <h2 class="hi hi-milestone">Un calendrier qui se resserre chaque année</h2>
   <ol class="gov-years">
@@ -475,6 +670,7 @@
 
   <h2 class="hi hi-payment">Ce que cela demande à l’État</h2>
   <ul class="gov-facts">
+    <li><strong>Des exigences et des plans types à reprendre sans frais.</strong> Les exigences n’ont pas à être écrites à partir de zéro : celles de la SQI sont publiques, et OpenBEP publie sous licence libre (textes sous CC BY 4.0, code sous Apache 2.0) des exigences et des plans de gestion BIM types que l’État peut reprendre et adapter sans frais ni autorisation préalable, à la seule condition d’en mentionner la source. L’auteur offre de préparer bénévolement, avec chaque donneur d’ouvrage, une version adaptée.</li>
     <li><strong>Aucun logiciel n’est imposé ni à construire.</strong> Les exigences reposent sur des normes ouvertes : ISO&nbsp;19650 pour la gestion de l’information, IFC pour l’échange, IDS pour la vérification des exigences, BCF pour le suivi des problèmes. La vérification automatisée se fait avec des outils offerts par plusieurs fournisseurs, dont certains gratuits.</li>
     <li><strong>Des documents déjà produits.</strong> Les exigences reprennent les travaux de la feuille de route et les exigences BIM publiées par la SQI.</li>
     <li><strong>Le principal coût est du temps de personnel</strong> : rédiger les exigences, le seuil et le calendrier, puis accompagner les organismes et les firmes. La SQI a déjà pour mission de soutenir les organismes publics et pourrait offrir gabarits et vérification en service partagé.</li>
@@ -492,11 +688,14 @@
 </svg></figure>
   <p class="note gov-cap">Les mêmes normes ouvertes et le même plan, pour tous les types d’ouvrages.</p>
 
+  <h2 class="hi hi-training">Former la relève</h2>
+  <p>Une règle ne suffit pas si les équipes ne sont pas formées. Le mémoire recommande aussi que le BIM collaboratif devienne une exigence des programmes de formation en architecture, en génie et en technologie du bâtiment.</p>
+
   <h2 class="hi hi-owner" id="auteur">Déclaration d’intérêts</h2>
   <div class="gov-disc">
     <p>Samuel Arsenault-Brassard est le fondateur d’OpenBEP, un outil libre et gratuit de plans de gestion BIM. Il travaille par ailleurs chez VIMBuild LLC, une entreprise américaine de logiciels pour la construction. OpenBEP est un projet personnel, ni détenu ni financé par VIMBuild ; son générateur de plan suggère des logiciels de plusieurs fournisseurs, dont ceux de VIMBuild.</p>
     <p>Il fait cette démarche de sa propre initiative et n’est rémunéré par personne pour la faire. Il est inscrit au <a href="https://www.carrefourlobby.quebec/">registre des lobbyistes du Québec</a> au nom d’OpenBEP ; son mandat y est publié depuis le 9&nbsp;décembre 2026, et VIMBuild LLC y figure comme personne liée. Une exigence BIM pourrait profiter indirectement aux éditeurs de logiciels du secteur, dont son employeur.</p>
-    <p>La demande ne recommande aucun produit. Elle ne vise que des normes ouvertes et des exigences publiques.</p>
+    <p>La proposition ne recommande aucun produit commercial ; elle signale les contenus libres d’OpenBEP et ne vise que des normes ouvertes et des exigences publiques.</p>
   </div>
 
   <h2 class="hi hi-book" id="sources">Sources</h2>
