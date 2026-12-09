@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n>Qui paie le bâtiment reçoit la maquette</title>
+<meta name="description" data-i18n-attr content="Pourquoi le donneur d’ouvrage qui paie un bâtiment devrait recevoir toute la maquette native, et pas seulement une exportation IFC; pourquoi l’argent public rend l’argument encore plus fort; et comment protéger les firmes contre la copie sans bloquer les rénovations futures.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="Qui paie le bâtiment reçoit la maquette">
+<meta property="og:description" data-i18n-attr content="Pourquoi le donneur d’ouvrage qui paie un bâtiment devrait recevoir toute la maquette native, et pas seulement une exportation IFC; pourquoi l’argent public rend l’argument encore plus fort; et comment protéger les firmes contre la copie sans bloquer les rénovations futures.">
+<meta property="og:url" content="https://openbep.com/model-ownership/fr/">
+<meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://openbep.com/model-ownership/">
+<link rel="alternate" hreflang="fr" href="https://openbep.com/model-ownership/fr/">
+<link rel="alternate" hreflang="ja" href="https://openbep.com/model-ownership/ja/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css?v=a6230e49">
+<style>
+  ol.steps li{margin:10px 0}
+  .own-ill{margin:20px auto 24px;max-width:680px}
+  .own-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .own-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .own-ill .thin{fill:none;stroke:var(--muted);stroke-width:1;stroke-linecap:round}
+  .own-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .own-ill .soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
+  .own-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .own-ill .path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 5}
+  .own-ill .tok rect{fill:var(--accent)}
+  .own-ill .tok text{fill:#fff;font:600 11px var(--f-body);text-anchor:middle}
+  .own-ill .ghost rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+  .own-ill .ghost text{fill:var(--muted);font:600 11px var(--f-body);text-anchor:middle}
+  .own-ill .eye{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .own-ill .eyep{fill:var(--muted)}
+  .own-ill .xmark{fill:none;stroke:var(--bad);stroke-width:2.2;stroke-linecap:round}
+  .own-ill .ok{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .okc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+  .own-ill .rowt{fill:var(--ink);font:500 11px var(--f-body)}
+  .own-ill .rowt.mut{fill:var(--muted)}
+  .own-ill .strike{stroke:var(--bad);stroke-width:1.6;stroke-linecap:round}
+  .own-ill .crane{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .shelf{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+  .own-ill .link{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8}
+  .own-ill .lock{fill:var(--surface);stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .own-ill .dot{fill:var(--accent)}
+  /* Final frame (also what reduced-motion users see) */
+  .own-ill .tA{transform:translateX(436px)}
+  .own-ill .gA{transform:translateX(436px);opacity:.6}
+  .own-ill .x1{opacity:1}
+  .own-ill .reno{opacity:1}
+  .own-ill .cut{opacity:0}
+  .own-ill .strike{opacity:0}
+  .own-ill .chk{opacity:1}
+  .own-ill .fam{opacity:1;transform:none}
+  .own-ill .lk{opacity:.8}
+  @media (prefers-reduced-motion: no-preference){
+    .own-ill .tA{animation:own-tok 12s ease-in-out infinite}
+    .own-ill .gA{animation:own-ghost 12s ease-in-out infinite}
+    .own-ill .x1{animation:own-x 12s ease-in-out infinite}
+    .own-ill .reno{animation:own-reno 12s ease-in-out infinite}
+    .own-ill .cut{animation:own-cut 10s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
+    .own-ill .strike{animation:own-strike 10s ease-in-out infinite;animation-delay:calc(var(--i)*.35s)}
+    .own-ill .chk{animation:own-chk 10s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+    .own-ill .fam{animation:own-fam 12s ease-in-out infinite;animation-delay:calc(var(--i)*.25s)}
+    .own-ill .lk{animation:own-lk 12s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
+  }
+  @keyframes own-tok{0%,6%{transform:none;opacity:0}10%{transform:none;opacity:1}34%,48%{transform:translateX(218px);opacity:1}74%,92%{transform:translateX(436px);opacity:1}100%{transform:translateX(436px);opacity:0}}
+  @keyframes own-ghost{0%,10%{transform:none;opacity:0}14%{transform:none;opacity:.9}38%,50%{transform:translateX(218px);opacity:.8}78%,92%{transform:translateX(436px);opacity:.6}100%{transform:translateX(436px);opacity:0}}
+  @keyframes own-x{0%,78%{opacity:0}84%,92%{opacity:1}100%{opacity:0}}
+  @keyframes own-reno{0%,74%{opacity:0}82%,94%{opacity:1}100%{opacity:0}}
+  @keyframes own-strike{0%,20%{opacity:0}28%,46%{opacity:1}54%,100%{opacity:0}}
+  @keyframes own-cut{0%,40%{opacity:1;transform:none}56%,90%{opacity:0;transform:translateX(30px)}100%{opacity:1;transform:none}}
+  @keyframes own-chk{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
+  @keyframes own-fam{0%,8%{opacity:0;transform:translateY(-10px)}18%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes own-lk{0%,28%{opacity:0}40%,92%{opacity:.8}100%{opacity:0}}
+</style>
+<link rel="stylesheet" href="../../assets/icons.css?v=a8208fb5">
+</head>
+<body>
+<!-- English is the master. Other languages are generated from translations/canbim_strings.csv by translations/build_pages.py: edit the dictionary, not the generated pages. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../fr/">PGB ouvert</a>
+    <nav class="top-links">
+      <a href="../../why/fr/" data-i18n>Pourquoi PGB ouvert</a>
+      <a href="../../app/bep-builder.html?lang=fr" data-i18n>Ouvrir le générateur de PGB</a>
+      <ul class="lang">
+        <li><a href=".././" hreflang="en" lang="en">English</a></li>
+        <li><a href=".././fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href=".././ja/" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n>Qui paie le bâtiment reçoit la maquette</h1>
+  <p class="lede" data-i18n><strong>Un donneur d’ouvrage qui paie un bâtiment devrait recevoir toute sa maquette native, le fichier dans lequel l’équipe de conception travaille vraiment, et pas seulement une exportation. Quand le donneur d’ouvrage est public, l’argument est encore plus fort : argent public, maquette publique.</strong> Les firmes peuvent quand même être protégées contre la copie par d’autres. Cette protection ne doit pas empêcher la prochaine équipe de rénover le bâtiment.</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 220" role="presentation">
+    <line class="ground" x1="20" y1="178" x2="660" y2="178"/>
+    <path class="path" d="M120 120 H560"/>
+    <!-- design firm: a drafting desk -->
+    <g><rect class="solid" x="70" y="86" width="100" height="70" rx="6"/><path class="ln" d="M84 140 L130 100 L156 140"/><path class="thin" d="M84 148 H156"/><line class="ln" x1="90" y1="156" x2="90" y2="178"/><line class="ln" x1="150" y1="156" x2="150" y2="178"/></g>
+    <!-- owner: the building -->
+    <g><rect class="solid" x="290" y="70" width="100" height="108"/><path class="thin" d="M306 88h16M334 88h16M362 88h16M306 108h16M334 108h16M362 108h16M306 128h16M334 128h16M362 128h16"/><rect class="soft" x="328" y="150" width="24" height="28"/></g>
+    <!-- renovation team: crane over the building -->
+    <g class="reno"><path class="crane" d="M520 178 V64 H620 M520 76 L548 64 M600 64 V96"/><rect class="soft" x="590" y="96" width="20" height="16"/></g>
+    <g><rect class="solid" x="508" y="120" width="84" height="58"/><path class="thin" d="M522 136h14M548 136h14M574 136h10M522 154h14M548 154h14"/></g>
+    <!-- the native model travels all the way -->
+    <g class="tA"><g class="tok"><rect x="96" y="104" width="48" height="22" rx="11"/><text x="120" y="119">.rvt</text></g></g>
+    <!-- an export only reaches the owner and stops -->
+    <g class="gA"><g class="ghost"><rect x="96" y="36" width="48" height="22" rx="11"/><text x="120" y="51">IFC</text></g></g>
+    <g class="x1"><path class="eye" d="M590 47 q12 -10 24 0 q-12 10 -24 0Z"/><circle class="eyep" cx="602" cy="47" r="2.6"/><path class="thin" d="M622 54 L634 40 M622 54 l-1 3 l3 -1"/><path class="xmark" d="M619 40 L637 56"/></g>
+  </svg>
+  </figure>
+
+  <h2 class="hi hi-bulb" data-i18n>L’idée en bref</h2>
+  <ul>
+    <li data-i18n>Le donneur d’ouvrage paie la conception, il reçoit donc toute la maquette native à chaque jalon et à la remise. Cela fait partie du contrat et figure dans l’appel d’offres, de sorte que chaque soumissionnaire le sait et en tient compte dans son prix.</li>
+    <li data-i18n>La maquette sert aux usages BIM que le donneur d’ouvrage a approuvés. « Toute » veut dire chaque élément, chaque vue et chaque feuillet nécessaires pour continuer le travail. Avant la livraison, les firmes retirent seulement les paramètres dont aucun usage approuvé n’a besoin, jamais la géométrie, les vues ou les données exigées.</li>
+    <li data-i18n>Les firmes conservent leur droit d’auteur et peuvent être protégées contre la copie de leur conception sur d’autres projets. Cette protection ne vise jamais le donneur d’ouvrage, ni les firmes qu’il engage pour exploiter, rénover, agrandir ou démolir le même bâtiment.</li>
+    <li data-i18n>Une exportation IFC seule ne suffit pas. Avec les logiciels de conception actuels, elle sert de copie à consulter et à vérifier, pas de fichier dans lequel la prochaine équipe peut continuer à travailler. Demandez-la en plus de la maquette native quand un usage en a besoin.</li>
+    <li data-i18n>Une bibliothèque d’objets ouverte et normalisée réduit l’inquiétude au sujet du contenu propre aux firmes : si tout le monde modélise avec les mêmes familles publiques, elles ne contiennent rien de privé à perdre.</li>
+    <li data-i18n>Les bâtiments sensibles et secrets sont l’exception, et seulement pour savoir qui peut voir la maquette, pas pour décider si le donneur d’ouvrage la reçoit.</li>
+  </ul>
+  <p class="note" data-i18n>Cette page présente la position de PGB ouvert et renvoie à des sources publiques de droit et de contrats. Ce n’est pas un avis juridique. Faites réviser toute clause par un avocat avant de l’utiliser.</p>
+
+  <h2 class="hi hi-owner" data-i18n>Tout donneur d’ouvrage qui paie devrait recevoir la maquette</h2>
+  <p data-i18n>Quand un hôpital, un centre de services scolaire, un promoteur ou une petite entreprise commande un bâtiment, il paie le travail de conception, et c’est maintenant dans la maquette que ce travail se trouve. Les plans en sont tirés, les quantités y sont comptées et la prochaine rénovation part de là. Un donneur d’ouvrage qui ne reçoit que des PDF ou une exportation a payé le travail, mais ne peut pas s’en servir pleinement.</p>
+  <p data-i18n>Quand la firme de conception garde la seule copie de travail, le donneur d’ouvrage dépend d’elle pour chaque modification future, ou paie quelqu’un d’autre pour modéliser le bâtiment de nouveau. Ce n’est la mauvaise foi de personne. C’est ainsi qu’on rédigeait les contrats quand le livrable était un jeu de plans papier, et les contrats n’ont pas rattrapé la maquette. Les donneurs d’ouvrage s’en rendent compte tard. Andy Hamer écrivait en 2015 que son équipe avait rencontré des donneurs d’ouvrage qui voulaient utiliser <q>« leurs » données BIM après la conception et la construction</q> <q>pour découvrir qu’ils ne possédaient pas vraiment « leurs » données</q>.<sup><a href="#s5">5</a></sup></p>
+  <p data-i18n>Notre position est simple : vous modélisez, vous remettez toute la maquette native. Quand la maquette reste chez la firme, les rénovations repartent souvent de zéro ou d’une exportation périmée. Toute l’industrie en paie le prix.</p>
+
+  <h2 class="hi hi-building" data-i18n>L’argent public rend l’argument plus fort</h2>
+  <ul>
+    <li data-i18n><strong>Le public l’a payée.</strong> La maquette d’une école, d’un palais de justice ou d’une usine d’eau potable a été payée avec les taxes et les impôts. Elle devrait rester à l’organisme public pendant toute la vie du bâtiment, comme le bâtiment lui-même.</li>
+    <li data-i18n><strong>Une concurrence équitable plus tard.</strong> Quand un organisme public lance un appel d’offres pour une rénovation, chaque soumissionnaire devrait partir de la même maquette. Si seule la firme d’origine peut y travailler, le prochain appel d’offres n’est pas vraiment ouvert.</li>
+    <li data-i18n><strong>Les archives publiques.</strong> Les organismes publics conservent déjà les plans de leurs bâtiments pendant des décennies. La maquette native est maintenant le plan. Elle a sa place dans les mêmes archives, avec une copie en format ouvert à côté, pour qu’on puisse encore la lire quand le logiciel aura changé.</li>
+    <li data-i18n><strong>La maquette commune d’une ville.</strong> L’objectif à long terme de PGB ouvert est que la partie sans risque de chaque maquette financée par des fonds publics se joigne à une seule maquette commune. Cela commence par un donneur d’ouvrage qui détient l’original. <a href="../../one-model/">Voir une maquette commune du monde.</a></li>
+    <li data-i18n><strong>Public ne veut pas dire publié.</strong> L’organisme public détient la maquette. Qui d’autre peut la voir est une décision distincte, et la plus grande partie reste chez le donneur d’ouvrage.</li>
+  </ul>
+  <p data-i18n>Les donneurs d’ouvrage publics du Québec vont dans ce sens. Leur gabarit de cahier d’exigences BIM de 2026 décrit le donneur d’ouvrage public comme étant, en fin de compte, le propriétaire de tous les livrables BIM finaux. Il laisse à chaque contrat le choix entre la cession du droit d’auteur et une licence, et nomme les formats natifs parmi les formats qu’un donneur d’ouvrage peut exiger.<sup><a href="#s3">3</a></sup></p>
+
+  <h2 class="hi hi-book" data-i18n>Ce que disent aujourd’hui la loi et les contrats types</h2>
+  <ul>
+    <li data-i18n><strong>Par défaut, l’auteur détient le droit d’auteur.</strong> Selon la Loi sur le droit d’auteur du Canada, le droit d’auteur appartient d’abord à l’auteur (paragraphe 13(1)). Quand un employé crée l’œuvre pour un employeur, il appartient à l’employeur, sauf entente contraire (paragraphe 13(3)). Sans clause au contrat, chaque firme de conception est donc normalement titulaire du droit d’auteur sur les parties qu’elle a créées. Une œuvre préparée sous la direction ou la surveillance de la Couronne ou d’un ministère est un cas particulier : le droit d’auteur peut appartenir à la Couronne, sauf entente contraire (article 12). Jusqu’où cela s’applique est une question pour un avocat.<sup><a href="#s1">1</a></sup></li>
+    <li data-i18n><strong>Un contrat peut changer cela, par écrit.</strong> Le droit d’auteur ne peut être cédé, ou faire l’objet d’une licence exclusive, que par un écrit signé par son titulaire ou par son mandataire (paragraphes 13(4) et 13(7)). D’autres licences peuvent exister sans écrit, mais alors personne n’en connaît les limites : mettez-les par écrit. Les droits moraux (le droit de l’auteur d’être nommé et de s’opposer aux modifications qui portent atteinte à l’intégrité de l’œuvre) ne peuvent pas être cédés, mais on peut y renoncer (paragraphe 14.1(2)), et une renonciation faite en faveur du donneur d’ouvrage peut être invoquée par les personnes qu’il engage (paragraphe 14.1(4)).<sup><a href="#s1">1</a></sup> Posséder le fichier et détenir le droit d’auteur sont deux choses différentes : le contrat doit régler les deux.</li>
+    <li data-i18n><strong>Les donneurs d’ouvrage publics du Québec se sont entendus sur un libellé pour les droits de rénovation.</strong> Les libellés contractuels harmonisés pour le BIM de leur groupe de travail (GTDOP, version 1.01, approuvée en juin 2026) sont des exemples que chaque organisme public adapte et approuve. En l’absence de cession du droit d’auteur, ils accordent au donneur d’ouvrage public une licence non exclusive et perpétuelle d’utilisation et de modification des maquettes. Elle comprend notamment le droit de <q>construire, entretenir, transformer, démolir ou reconstruire</q> tout immeuble ou ouvrage qui en est issu, <q>pour toute finalité liée au projet ou à l’exploitation des ouvrages qui en découlent</q>. Les mêmes libellés demandent à chaque firme de renoncer à ses droits moraux pour que le donneur d’ouvrage puisse exploiter l’œuvre pleinement.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>Les mêmes libellés limitent déjà les autres firmes.</strong> Les autres firmes du projet obtiennent une licence plus étroite : conception, coordination et construction de ce projet seulement, dans les limites des usages BIM autorisés. Toute autre utilisation se fait à leurs propres risques.<sup><a href="#s2">2</a></sup> C’est le début de la protection que veulent les firmes : une licence étroite pour tout le monde sauf le donneur d’ouvrage. Le texte québécois ne va pas jusqu’à interdire expressément la réutilisation ailleurs. Notre clause 5 ci-dessous l’ajoute.</li>
+    <li data-i18n><strong>Un protocole type très utilisé limite encore les modifications et les agrandissements.</strong> Quand le contrat de la firme ne dit rien d’autre sur la propriété intellectuelle, le protocole d’information du UK BIM Framework (édition 6, 2023) laisse le droit d’auteur à la firme et accorde au client une licence pour des fins qui comprennent la rénovation et l’agrandissement. Mais à moins que le mandat de la firme ait été résilié, cette licence ne comprend pas le droit de modifier le contenu sans le consentement de la firme (qui ne peut être refusé sans motif raisonnable), et elle ne comprend jamais le droit de reproduire les conceptions de la firme pour un agrandissement de l’ouvrage.<sup><a href="#s4">4</a></sup> Selon ces conditions par défaut, un donneur d’ouvrage qui veut agrandir le bâtiment avec une autre firme doit négocier. C’est ce retard structurel dont parle cette page.</li>
+  </ul>
+  <p data-i18n>Rien de cela n’exige une nouvelle loi. Il faut que les donneurs d’ouvrage inscrivent ces conditions dans chaque appel d’offres, et qu’ils cessent d’accepter une licence qui exclut la modification de la maquette ou l’agrandissement du bâtiment.</p>
+
+  <h2 class="hi hi-export" data-i18n>« On n’enverra que l’IFC »</h2>
+  <p data-i18n>Certaines firmes offrent un fichier IFC, ou un autre format ouvert, au lieu de la maquette native, parce qu’elles craignent qu’on leur prenne leur travail. Cette crainte se comprend. La réponse proposée ne la règle pas.</p>
+  <ul>
+    <li data-i18n><strong>Une exportation est une copie, pas le fichier de travail.</strong> Dans les logiciels qu’utilisent la plupart des firmes, ouvrir un fichier IFC crée une nouvelle maquette, et la plupart des familles, des vues et des feuillets que l’équipe de conception a créés ne reviennent pas sous une forme modifiable. La prochaine équipe finit par tout refaire. <a href="../../formats/fr/">Voir pourquoi un format de fichier ne règle pas un BIM flou.</a></li>
+    <li data-i18n><strong>Une exportation ne protège pas la conception.</strong> La géométrie et les données sont dans le fichier IFC, et les plans montrent la conception de toute façon. Ce qu’une exportation cache, c’est le contenu de travail de la firme : familles, configurations de vues, nomenclatures. C’est une vraie préoccupation, et les sections ci-dessous y répondent. Mais ce même contenu est justement ce dont la prochaine équipe a besoin pour continuer à travailler sur le bâtiment.</li>
+    <li data-i18n><strong>C’est le contrat qui protège.</strong> Ce qui empêche la copie, c’est une clause qui limite qui peut utiliser la conception et à quelles fins, pas un format de fichier. Rédigez cette clause, et envoyez la maquette native.</li>
+    <li data-i18n><strong>Les formats ouverts gardent leur place.</strong> Demandez l’IFC ou une autre exportation en plus de la maquette native quand un usage précis en a besoin, comme une vérification automatique des données au moyen d’un fichier IDS (une liste lisible par machine des données exigées), l’examen d’un permis ou une partie qui n’a pas le logiciel de conception.</li>
+  </ul>
+  <p data-i18n>Il en va de même pour les autres façons de partager moins. Certains outils partagent un fichier de coordination plus léger (NWC) tout en, comme le disait l’annonce d’un module d’extension Revit en 2022, <q>conservant la propriété intellectuelle dans les fichiers RVT</q>.<sup><a href="#s6">6</a></sup> C’est utile entre firmes pendant la conception. Ce n’est pas une remise au donneur d’ouvrage.</p>
+
+  <h2 class="hi hi-lock" data-i18n>Ce que la firme conserve</h2>
+  <ul>
+    <li data-i18n><strong>Son droit d’auteur, si le donneur d’ouvrage choisit une licence.</strong> Le donneur d’ouvrage n’a pas besoin du droit d’auteur pour rénover. Une licence qui couvre l’utilisation, la modification et la réutilisation pour toute la vie du bâtiment suffit, comme le montrent les libellés québécois.</li>
+    <li data-i18n><strong>La protection contre la copie.</strong> Personne ne peut réutiliser la conception pour un autre bâtiment, la vendre ou la publier, sauf dans la mesure prévue au contrat. Le donneur d’ouvrage lui-même peut aussi y être tenu.</li>
+    <li data-i18n><strong>Son savoir-faire.</strong> Une firme peut continuer à réutiliser ses propres détails, familles et méthodes sur d’autres projets. Le gabarit québécois renvoie à une action prioritaire du groupe des donneurs d’ouvrage publics : en cas de cession des droits, accorder à l’auteur une licence non exclusive qui ne limite pas la réutilisation de ses propres éléments de maquette.<sup><a href="#s3">3</a></sup> Les gabarits, les scripts et les bibliothèques de détails qui ne font pas partie de la maquette livrée restent à la firme.</li>
+    <li data-i18n><strong>Aucun blâme pour les modifications des autres, si le contrat le prévoit.</strong> Notre clause 6 ci-dessous rend l’équipe qui modifie une maquette responsable de ses modifications, et limite la firme d’origine à ce qu’elle a livré, jusqu’au niveau de développement (le degré d’achèvement et de fiabilité de chaque élément) indiqué dans le plan. Les libellés québécois prévoient déjà qu’aucune partie ne garantit les données qu’elle transmet, sauf disposition contraire au contrat.<sup><a href="#s2">2</a></sup></li>
+  </ul>
+  <p data-i18n>Ce que le contrat ne devrait pas laisser en place, c’est l’obligation d’obtenir le consentement de la première firme avant que le donneur d’ouvrage puisse modifier son propre bâtiment. La rénovation par la prochaine équipe du donneur d’ouvrage n’est pas de la copie. C’est la raison pour laquelle la maquette a été payée.</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 230" role="presentation">
+    <rect class="solid" x="60" y="22" width="300" height="186" rx="10"/>
+    <path class="thin" d="M60 52 H360"/>
+    <!-- a door family -->
+    <rect class="soft" x="84" y="30" width="14" height="18" rx="1"/><circle class="dot" cx="95" cy="40" r="1.5"/>
+    <text class="rowt" x="110" y="43">OB_Door_Single</text>
+    <!-- rows the approved uses need -->
+    <g><text class="rowt" x="84" y="78">OB_FireRating</text><text class="rowt mut" x="300" y="78">90 min</text><g class="chk" style="--i:0"><circle class="okc" cx="380" cy="74" r="9"/><path class="ok" d="M375 74 l4 4 l7 -8"/></g></g>
+    <g><text class="rowt" x="84" y="104">OB_AssetTag</text><text class="rowt mut" x="300" y="104">D-2041</text><g class="chk" style="--i:1"><circle class="okc" cx="380" cy="100" r="9"/><path class="ok" d="M375 100 l4 4 l7 -8"/></g></g>
+    <g><text class="rowt" x="84" y="130">OB_Width</text><text class="rowt mut" x="300" y="130">915</text><g class="chk" style="--i:2"><circle class="okc" cx="380" cy="126" r="9"/><path class="ok" d="M375 126 l4 4 l7 -8"/></g></g>
+    <!-- rows no approved use needs: struck out, then removed -->
+    <g class="cut" style="--i:0"><text class="rowt mut" x="84" y="156">Office_Promo_Code</text><text class="rowt mut" x="300" y="156">X-17</text><line class="strike" style="--i:0" x1="80" y1="152" x2="340" y2="152"/></g>
+    <g class="cut" style="--i:1"><text class="rowt mut" x="84" y="182">Office_Internal_Note</text><text class="rowt mut" x="300" y="182">QA-3</text><line class="strike" style="--i:1" x1="80" y1="178" x2="340" y2="178"/></g>
+    <!-- the cleaned family goes into the delivered model -->
+    <path class="link" d="M410 115 H470"/>
+    <g><rect class="solid" x="480" y="60" width="140" height="110" rx="8"/><path class="thin" d="M496 86h108M496 110h108M496 134h70"/><g class="tok"><rect x="526" y="146" width="48" height="20" rx="10"/><text x="550" y="160">.rvt</text></g></g>
+  </svg>
+  </figure>
+
+  <h2 class="hi hi-params" data-i18n>Seulement ce dont les usages approuvés ont besoin</h2>
+  <p data-i18n>Le donneur d’ouvrage reçoit toute la maquette, mais la maquette sert aux usages BIM qu’il a approuvés dans le plan, comme la coordination, les quantités ou l’entretien. Chaque paramètre qu’elle contient devrait servir l’un de ces usages.</p>
+  <ul>
+    <li data-i18n><strong>Nettoyer avant de livrer.</strong> Les paramètres dont aucun usage approuvé n’a besoin sont retirés : les champs de marketing d’un fabricant, les codes de suivi internes d’une firme, la taille du coussin d’un canapé. Ils ne sont que du bruit pour le donneur d’ouvrage, et certains contiennent du contenu interne qu’une firme n’a aucune raison de partager.</li>
+    <li data-i18n><strong>C’est en grande partie automatisable.</strong> Retirer les paramètres inutiles est un travail répétitif que des scripts et des outils d’IA peuvent faire, en vérifiant ensuite que les nomenclatures, les étiquettes et les formules fonctionnent encore. PGB ouvert construit un outil de nettoyage pour son module d’extension Revit à cette fin.</li>
+    <li data-i18n><strong>Les valeurs approuvées sont celles qui comptent.</strong> Ce qui reste est vérifié par rapport au plan, et le concepteur en répond jusqu’au niveau de développement indiqué. <a href="../../one-model/">Voir quelles données sont officielles.</a></li>
+  </ul>
+  <p data-i18n>Une firme qui envoie toute la maquette n’envoie donc pas tout son bureau. Elle envoie le bâtiment, avec les données que le donneur d’ouvrage a demandées.</p>
+
+  <h2 class="hi hi-layers" data-i18n>Une bibliothèque commune règle la plus grande partie de l’inquiétude</h2>
+  <p data-i18n>Une grande partie de ce que les firmes appellent leur propriété intellectuelle se trouve dans leurs familles (les composants Revit réutilisables avec lesquels on construit une maquette) : portes, fenêtres, équipements et types de murs qu’elles ont créés au fil des années. Si la ville, la province ou toute l’industrie publie une bibliothèque ouverte de familles normalisées et bien faites, qui ne portent que les paramètres dont les usages approuvés ont besoin, cette partie de l’inquiétude diminue. Une firme qui modélise avec les familles publiques n’a rien de privé à y protéger, et une équipe de rénovation les reprend sans surprise.</p>
+
+  <figure class="own-ill" aria-hidden="true">
+  <svg viewBox="0 0 680 200" role="presentation">
+    <rect class="shelf" x="250" y="20" width="180" height="64" rx="8"/>
+    <g class="fam" style="--i:0"><rect class="solid" x="266" y="32" width="22" height="40" rx="2"/><circle class="dot" cx="283" cy="53" r="1.6"/></g>
+    <g class="fam" style="--i:1"><rect class="solid" x="300" y="36" width="34" height="30"/><path class="thin" d="M317 36v30M300 51h34"/></g>
+    <g class="fam" style="--i:2"><rect class="solid" x="346" y="44" width="30" height="22" rx="3"/><path class="thin" d="M350 66v8M372 66v8"/></g>
+    <g class="fam" style="--i:3"><rect class="solid" x="388" y="32" width="28" height="40" rx="2"/><path class="thin" d="M392 42h20M392 52h20M392 62h20"/></g>
+    <path class="link lk" style="--i:0" d="M290 84 L120 130"/>
+    <path class="link lk" style="--i:1" d="M340 84 V130"/>
+    <path class="link lk" style="--i:2" d="M390 84 L560 130"/>
+    <g><rect class="solid" x="80" y="130" width="80" height="48"/><path class="thin" d="M92 144h12M116 144h12M140 144h10M92 160h12M116 160h12"/></g>
+    <g><rect class="solid" x="300" y="118" width="80" height="60"/><path class="thin" d="M312 132h12M336 132h12M360 132h10M312 148h12M336 148h12M312 164h12"/></g>
+    <g><rect class="solid" x="520" y="138" width="80" height="40"/><path class="thin" d="M532 150h12M556 150h12M580 150h10"/></g>
+    <line class="ground" x1="40" y1="178" x2="640" y2="178"/>
+  </svg>
+  </figure>
+
+  <p data-i18n>PGB ouvert en a commencé une : une première <a href="https://github.com/SamuelAB/openbep/tree/main/library">bibliothèque de familles</a> Revit génériques qui portent déjà les paramètres partagés OpenBEP, avec les mêmes noms sur chaque projet. C’est un premier pas, pas une bibliothèque terminée.</p>
+
+  <h2 class="hi hi-lock" data-i18n>Bâtiments sensibles et secrets</h2>
+  <p data-i18n>Les établissements de détention, les sites de défense, certaines installations de services publics et de transport collectif et certains palais de justice exigent des règles plus strictes. Là, le plan de sécurité limite qui peut voir et détenir la maquette, et rien ne va dans une couche commune ou publique. Cela restreint qui d’autre voit la maquette. Ce n’est pas une raison pour que la firme la garde : le donneur d’ouvrage d’un bâtiment sensible a encore plus besoin de sa maquette complète, conservée sous son propre contrôle. L’étape IA et sécurité du générateur de PGB règle cela pour chaque projet.</p>
+
+  <h2 class="hi hi-plan" data-i18n>Ce qu’il faut écrire dans le contrat</h2>
+  <p data-i18n>Notre libellé, à adapter avec votre avocat. L’étape Contrat et finances du générateur de PGB contient déjà la plupart de ces clauses, qu’il suffit de cocher.</p>
+  <ol class="steps">
+    <li data-i18n><strong>Livrable.</strong> Chaque firme livre ses maquettes natives complètes, dans le logiciel et la version convenus, à chaque jalon du plan et à la remise, avec toute exportation dont un usage BIM précis a besoin et une copie en format ouvert pour les archives. Cela comprend les maquettes des sous-consultants, et celles de l’entrepreneur quand le plan les prévoit. Chaque firme inscrit les mêmes conditions dans ses contrats de sous-traitance.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>Données propres.</strong> Avant chaque livraison, chaque firme retire les paramètres dont aucun usage BIM approuvé n’a besoin. Les paramètres exigés par le plan restent, avec leurs valeurs.</li>
+    <li data-i18n><strong>Droits.</strong> Soit le droit d’auteur est cédé au donneur d’ouvrage, soit chaque firme lui accorde une licence perpétuelle et irrévocable pour utiliser, modifier et réutiliser les maquettes, et y faire travailler d’autres personnes, aux fins de l’exploitation, de l’entretien, de la rénovation, de l’agrandissement et de la démolition du bâtiment. La licence survit à la fin du contrat. Chaque firme garantit qu’elle détient les droits sur ce qu’elle livre, y compris le contenu de fabricants ou d’autres tiers dans la maquette.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>Droits moraux.</strong> Chaque firme renonce à ses droits moraux sur les maquettes et obtient la même renonciation de son personnel et de ses sous-consultants.</li>
+    <li data-i18n><strong>Protection de la firme.</strong> Personne ne peut utiliser la conception pour un autre bâtiment, ni la publier ou la vendre, sans le consentement de la firme. Les autres firmes du projet n’utilisent les maquettes que pour les usages BIM approuvés de ce projet.</li>
+    <li data-i18n><strong>Responsabilité.</strong> Chaque firme répond des maquettes qu’elle a livrées, jusqu’au niveau de développement indiqué, pour les usages BIM du plan. Elle ne les garantit pas pour des usages ultérieurs. Quiconque réutilise une maquette la vérifie d’abord, et quiconque la modifie répond de ses modifications.</li>
+    <li data-i18n><strong>Savoir-faire.</strong> Chaque firme peut continuer à réutiliser ses propres détails types, familles et méthodes sur d’autres projets, sauf si la conception est propre à ce bâtiment.</li>
+    <li data-i18n><strong>Sécurité.</strong> Pour les projets sensibles, le plan de sécurité fixe qui peut détenir et voir chaque maquette. Il ne supprime jamais la livraison au donneur d’ouvrage.</li>
+  </ol>
+  <p data-i18n><a href="../../app/bep-builder.html?lang=fr">Ouvrez le générateur de PGB</a> et allez à Contrat et finances pour régler ces clauses dans un projet.</p>
+
+  <h2 class="hi hi-quote" data-i18n>Ce que disent les gens du métier</h2>
+  <p data-i18n>Tiré d’articles et de commentaires publics sur LinkedIn, y compris de personnes qui ne sont pas d’accord. Les citations sont traduites de l’anglais. Ces publications sont anciennes : nous en avons trouvé peu de récentes, publiques et lisibles en entier.</p>
+  <ul class="evidence">
+    <li data-i18n>Andy Hamer, 2015 : <q>Il faut reconnaître que les maquettes et les données ont une vie après la fin du projet, et que l’accès futur doit être réglé, pas présumé!</q><sup><a href="#s5">5</a></sup></li>
+    <li data-i18n>Robert Klaschka, en réponse sous le même article, sur la pratique au Royaume-Uni : <q>La remise de la maquette et sa propriété par le client sont une exigence contractuelle.</q><sup><a href="#s5">5</a></sup> Il renvoie au CIC BIM Protocol. Son successeur, le protocole d’information, accorde au client une licence plutôt que la propriété, avec les limites décrites plus haut.<sup><a href="#s4">4</a></sup></li>
+    <li data-i18n>Adam Nicholes, 2015, au sujet des donneurs d’ouvrage qui ont commencé à <q>fournir la maquette finale aux futurs architectes et ingénieurs comme documents « tel que construit » pour de nouvelles rénovations ou de nouveaux agrandissements</q>.<sup><a href="#s7">7</a></sup></li>
+  </ul>
+  <p class="claim" data-i18n>L’autre point de vue</p>
+  <ul class="evidence">
+    <li data-i18n>Brian Myers, en réponse à Nicholes : <q>Je ne crois pas qu’on devrait s’attendre à ce que l’architecte OU l’entrepreneur remette sa maquette... les deux devraient facturer le livrable précis que le client exige au-delà de ce qui est requis dans leur portée de travail traditionnelle.</q><sup><a href="#s7">7</a></sup></li>
+  </ul>
+  <p data-i18n>Nous sommes d’accord avec la moitié de cette idée : le travail doit être payé. C’est pourquoi la maquette doit faire partie de la portée et du prix dès l’appel d’offres, et non d’une négociation après la remise. Une fois qu’elle figure dans l’appel d’offres, chaque soumissionnaire en tient compte dans son prix, et le donneur d’ouvrage l’a payée.</p>
+
+  <h2 class="hi hi-info" data-i18n>Ce que nous ne disons pas</h2>
+  <ul>
+    <li data-i18n>Nous ne disons pas que les firmes perdent leur droit d’auteur. Une licence qui couvre la vie du bâtiment suffit; la cession est le choix du donneur d’ouvrage.</li>
+    <li data-i18n>Nous ne disons pas que n’importe qui peut copier la conception d’une firme. La réutilisation sur d’autres bâtiments reste protégée.</li>
+    <li data-i18n>Nous ne disons pas que les firmes qui gardent leurs maquettes sont de mauvaise foi. Les contrats ont été rédigés pour des plans papier, et beaucoup le sont encore.</li>
+    <li data-i18n>Nous ne disons pas que l’IFC est inutile. C’est une bonne exportation pour des usages précis. Ce n’est pas la remise.</li>
+    <li data-i18n>Nous ne disons pas que chaque maquette devient publique. Le donneur d’ouvrage reçoit la maquette; seule une couche publique sans risque serait un jour partagée, et les bâtiments sensibles ne partagent rien.</li>
+  </ul>
+
+  <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
+  <p class="note" data-i18n>Chaque lien ci-dessous a été ouvert et vérifié le 8 décembre 2026. Les numéros de page sont ceux du PDF. Les citations de sources anglaises sont notre traduction; les citations françaises sont textuelles.</p>
+  <ol class="sources">
+    <li id="s1"><span data-i18n>Gouvernement du Canada,</span> <a href="https://laws-lois.justice.gc.ca/eng/acts/c-42/page-3.html"><cite>Copyright Act</cite></a>, R.S.C. 1985, c. C-42, <span data-i18n>articles 12, 13(1), 13(3), 13(4), 13(7), 14.1(2) et 14.1(4)</span>.</li>
+    <li id="s2"><span data-i18n>Groupe de travail des donneurs d’ouvrage publics du Québec (GTDOP), CO-BÂTIR,</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/3.3.3_recommandationsclausesbim_gtdop_v1.01.pdf"><cite lang="fr">Ensemble de libellés contractuels harmonisés pour le BIM</cite></a>, <span data-i18n>version 1.01, approuvée le 19 juin 2026, pages 4, 8 et 9 du PDF</span>.</li>
+    <li id="s3"><span data-i18n>Feuille de route gouvernementale BIM du Québec, CO-BÂTIR,</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf"><cite lang="fr">Gabarit de cahier d’exigences BIM</cite></a>, <span data-i18n>version du 10 avril 2026, pages 10, 11 et 16 du PDF</span>.</li>
+    <li id="s4">UK BIM Framework, <a href="https://imiframework.org/wp-content/uploads/2023/07/Protocols-Pt2-_Ed6.docx"><cite>Information Protocol to support BS EN ISO 19650-2</cite></a>, <span data-i18n>édition 6, 2023, clauses 8.2 à 8.5 et définition de Permitted Purpose</span>.</li>
+    <li id="s5">A. Hamer, <a href="https://www.linkedin.com/pulse/who-owns-your-bim-models-data-andy-hamer"><cite>Who owns your BIM Models and Data?</cite></a>, LinkedIn, <span data-i18n>5 mai 2015, avec le commentaire de R. Klaschka (sur le CIC BIM Protocol)</span>.</li>
+    <li id="s6">M. Ramolla, <a href="https://www.linkedin.com/posts/marco-ramolla-2b56391a_revit-nwc-modelcoordination-activity-6982743888557940737-utYt"><span data-i18n>Publication LinkedIn annonçant le module d’extension Publish NWC pour Revit</span></a>, <span data-i18n>octobre 2022</span>.</li>
+    <li id="s7">A. Nicholes, <a href="https://www.linkedin.com/pulse/bim-deliverables-whos-responsibility-adam-nicholes-associate-aia"><cite>BIM Deliverable's: Who's responsibility is it?</cite></a>, LinkedIn, <span data-i18n>1er mai 2015, avec le commentaire de B. Myers</span>.</li>
+  </ol>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n>PGB ouvert est un projet libre et indépendant. Textes sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, code sous licence Apache 2.0. Code source sur <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
+  </div>
+</footer>
+<script src="../../assets/langlinks.js" defer></script>
+<script src="../../assets/essay.js" defer></script>
+</body>
+</html>

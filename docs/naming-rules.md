@@ -29,7 +29,7 @@ When the plan uses ISO 19650 file naming fields instead, the discipline codes be
 | --- | --- | --- |
 | `ARCH` | Architecture | Architecture |
 | `STRUCT` | Structure | Structure |
-| `MEP` | Mechanical, electrical and plumbing in one model | Mécanique, électricité et plomberie en un modèle |
+| `MEP` | Mechanical, electrical and plumbing in one model | Mécanique, électricité et plomberie dans une seule maquette |
 | `MECH` | Mechanical (HVAC) | Mécanique (CVCA) |
 | `ELECT` | Electrical | Électricité |
 | `PLUMB` | Plumbing | Plomberie |
@@ -153,7 +153,7 @@ Sets starting with `Z-` sort last. A browser filter on `OB_ViewSet` not beginnin
 
 ### View types
 
-`OB_ViewType` holds the type with a three-digit number in front, so the folders sort in a fixed order: 3D first, then site, then floor plans, ceilings, sections, elevations and details. The numbers leave gaps; a project adds its own types in the gaps and lists them in the plan. The view name carries the type without its number.
+`OB_ViewType` holds the type with a three-digit number in front, so the folders sort in a fixed order: 3D first, then site, then floor plans, ceilings, sections, elevations and details. The first digit is also the sheet series the view goes on (see Sheet series below): a `200-SECT` view goes on an `A-2xx` sheet. The numbers leave gaps; a project adds its own types in the gaps, keeping the first digit of the series, and lists them in the plan. The view name carries the type without its number.
 
 | Type | View | Vue (FR) |
 | --- | --- | --- |
@@ -228,7 +228,53 @@ Name the browser organization `Views (Phase-Set-Type-Family)` so everyone knows 
 
 ### View templates
 
-`<Discipline>-<TYPE>-<Set>-<scale>`, for example `ARCH-PLAN-CON-100` or `MECH-RCP-CON-50`. Each template sets `OB_ViewSet` and `OB_ViewType`, so a new view files itself.
+`<Discipline>-<TYPE>-<Set>-<scale>`, for example `ARCH-PLAN-CON-100` or `MECH-RCP-CON-50`. Each template sets `OB_ViewSet`, `OB_ViewType` and the phase filter, so a new view files itself and shows the right elements. The template with the scale of the drawing is applied to every view placed on a sheet; a project adds templates for its own disciplines and types by the same pattern and lists them in the plan.
+
+#### Template list
+
+The starting set in the OpenBEP template. Other disciplines (`LAND`, `INT`, `COMM` and the rest) copy the architecture templates they need under their own code.
+
+| Template | View type | Set | Scale | Phase filter |
+| --- | --- | --- | --- | --- |
+| `ARCH-AXO-WORK-100` | `000-AXO` | WORK | 1:100 | `Show All` |
+| `LOCATION-PLAN-GEOREF-BIM-500` | `001-PLAN-GEOREF` | BIM MANAGEMENT | 1:500 | `Show All` |
+| `LOCATION-PLAN-GRID-BIM-200` | `002-PLAN-GRID` | BIM MANAGEMENT | 1:200 | `Show All` |
+| `ARCH-LEGEND-CON-50` | `410-LEGEND` | CONSTRUCTION | 1:50 | None (drafting view) |
+| `ARCH-PLAN-SITE-CON-500` | `005-PLAN-SITE` | CONSTRUCTION | 1:500 | `Show Previous + New` |
+| `CIVIL-PLAN-CIVIL-CON-500` | `006-PLAN-CIVIL` | CONSTRUCTION | 1:500 | `Show Previous + New` |
+| `ARCH-PLAN-DEMO-CON-100` | `009-PLAN-DEMO` | CONSTRUCTION | 1:100 | `Show Previous + Demo` |
+| `ARCH-PLAN-CON-100` | `010-PLAN` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ARCH-PLAN-CON-50` | `010-PLAN` | CONSTRUCTION | 1:50 | `Show Previous + New` |
+| `ARCH-PLAN-WORK-100` | `010-PLAN` | WORK | 1:100 | `Show All` |
+| `ARCH-PLAN-ROOF-CON-100` | `011-PLAN-ROOF` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ARCH-PLAN-ROOM-WORK-100` | `013-PLAN-ROOM` | WORK | 1:100 | `Show Previous + New` |
+| `ARCH-PLAN-FIRE-PERMIT-200` | `014-PLAN-FIRE` | PERMIT | 1:200 | `Show Complete` |
+| `ARCH-PLAN-DOOR-CON-100` | `015-PLAN-DOOR` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ARCH-PLAN-WALL-CON-100` | `016-PLAN-WALL` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ARCH-PLAN-EGRESS-PERMIT-200` | `020-PLAN-EGRESS` | PERMIT | 1:200 | `Show Complete` |
+| `ARCH-PLAN-DEPT-PRES-200` | `021-PLAN-DEPT` | PRESENTATION | 1:200 | `Show Complete` |
+| `ARCH-RCP-CON-100` | `030-RCP` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ARCH-PLAN-FURN-CON-100` | `050-PLAN-FURN` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ARCH-ELEV-CON-100` | `300-ELEV` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ARCH-SECT-CON-100` | `200-SECT` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ARCH-SECT-DET-CON-20` | `210-SECT-DET` | CONSTRUCTION | 1:20 | `Show Previous + New` |
+| `ARCH-PLAN-STAIR-CON-50` | `070-PLAN-STAIR` | CONSTRUCTION | 1:50 | `Show Previous + New` |
+| `ARCH-ELEV-CON-50` | `300-ELEV` | CONSTRUCTION | 1:50 | `Show Previous + New` |
+| `ARCH-DET-CON-5` | `400-DET` | CONSTRUCTION | 1:5 | None (drafting view) |
+| `ARCH-3D-PRES-100` | `500-3D` | PRESENTATION | 1:100 | `Show Complete` |
+| `ARCH-AXO-EXPORT-EXPORT-100` | `004-AXO-EXPORT` | EXPORT | 1:100 | `Show Complete` |
+| `ARCH-PLAN-QC-200` | `010-PLAN` | QUALITY CONTROL | 1:200 | `Show All` |
+| `STRUCT-PLAN-CON-100` | `010-PLAN` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `STRUCT-SECT-CON-50` | `200-SECT` | CONSTRUCTION | 1:50 | `Show Previous + New` |
+| `STRUCT-AXO-WORK-100` | `000-AXO` | WORK | 1:100 | `Show All` |
+| `MECH-PLAN-CON-100` | `010-PLAN` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `MECH-RCP-CON-50` | `030-RCP` | CONSTRUCTION | 1:50 | `Show Previous + New` |
+| `MECH-SECT-CON-50` | `200-SECT` | CONSTRUCTION | 1:50 | `Show Previous + New` |
+| `PLUMB-PLAN-CON-100` | `010-PLAN` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `FIRE-PLAN-CON-100` | `010-PLAN` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ELECT-PLAN-CON-100` | `010-PLAN` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ELECT-PLAN-LIGHT-CON-100` | `023-PLAN-LIGHT` | CONSTRUCTION | 1:100 | `Show Previous + New` |
+| `ELECT-RCP-LIGHT-CON-100` | `017-RCP-LIGHT` | CONSTRUCTION | 1:100 | `Show Previous + New` |
 
 ### Example project browser
 
@@ -251,6 +297,9 @@ Name the browser organization `Views (Phase-Set-Type-Family)` so everyone knows 
         - Floor Plans
           - N-BIM-PLAN-GRID-1ST-FLR
     - CONSTRUCTION
+      - 009-PLAN-DEMO
+        - Floor Plans
+          - N-CON-PLAN-DEMO-1ST-FLR
       - 010-PLAN
         - Floor Plans
           - N-CON-PLAN-1ST-FLR
@@ -258,9 +307,22 @@ Name the browser organization `Views (Phase-Set-Type-Family)` so everyone knows 
       - 020-PLAN-EGRESS
         - Floor Plans
           - N-CON-PLAN-EGRESS-2ND-FLR
+      - 030-RCP
+        - Ceiling Plans
+          - N-CON-RCP-2ND-FLR
       - 200-SECT
         - Sections (Building Section)
           - N-CON-SECT-STAIR-01
+      - 210-SECT-DET
+        - Sections (Wall Section)
+          - N-CON-SECT-DET-PARAPET
+      - 300-ELEV
+        - Elevations (Building Elevation)
+          - N-CON-ELEV-NORTH
+    - PRESENTATION
+      - 500-3D
+        - 3D Views
+          - N-PRES-3D-LOBBY
     - WORK
       - 000-AXO
         - 3D Views
@@ -285,7 +347,7 @@ Name the browser organization `Views (Phase-Set-Type-Family)` so everyone knows 
 
 ## Sheets
 
-`<Letter>-<Series><Sequence>`, for example `A-101`. One letter for the discipline, as title blocks and drawing lists expect, then three digits.
+`<Letter>-<Series><Sequence>`, for example `A-001`. One letter for the discipline, as title blocks and drawing lists expect, then three digits.
 
 | Letter | Discipline | Discipline (FR) |
 | --- | --- | --- |
@@ -304,16 +366,15 @@ Name the browser organization `Views (Phase-Set-Type-Family)` so everyone knows 
 
 | Series | Holds | Série (FR) |
 | --- | --- | --- |
-| `0` | General notes, legends, wall types | Notes générales, légendes, types de murs |
-| `1` | Plans | Plans |
-| `2` | Elevations | Élévations |
-| `3` | Sections | Coupes |
-| `4` | Enlarged plans and interior elevations | Plans agrandis et élévations intérieures |
-| `5` | Details | Détails |
+| `0` | Plans: site, demolition, floor, roof, ceiling and coordination plans | Plans : implantation, démolition, étages, toiture, plafonds et coordination |
+| `1` | Detail plans | Plans de détail |
+| `2` | Sections and section details | Coupes et coupes de détail |
+| `3` | Elevations and interior elevations | Élévations et élévations intérieures |
+| `4` | Details and legends | Détails et légendes |
+| `5` | 3D views and presentation | Vues 3D et présentation |
 | `6` | Schedules | Nomenclatures |
-| `9` | 3D views and presentation | Vues 3D et présentation |
 
-Plans number from the lowest level up (`A-101` for `BSMNT-1`, `A-102` for `1ST-FLR`), so the set reads the way the building stacks. The sheet name is plain words, the same as the Title on Sheet of its main view. (Proposal: the series are to confirm.)
+The series digit is the first digit of the view type of the sheet's main view (`010-PLAN` on `A-0xx`, `200-SECT` on `A-2xx`), so a view's folder in the project browser already says which sheets it belongs on. Cover, drawing list and general notes go on `G` sheets. Plans number from the lowest level up (`A-001` for `BSMNT-1`, `A-002` for `1ST-FLR`), so the set reads the way the building stacks. The sheet name is plain words, the same as the Title on Sheet of its main view. Schedules (series `6`) are not views in the browser's Views folder. (Proposal: the series follow the view type numbers and are to confirm.)
 
 ## Rooms
 

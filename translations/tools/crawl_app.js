@@ -76,9 +76,7 @@ for (const lang of ['en']) {
   await page.selectOption('#langSel', lang);
   await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
   await page.locator('#steps [data-step="5"]').click(); await openAll();
-  // The worked example and the element-type view under a matrix row (one with a 2D and a "not modelled" stage).
-  await page.locator('[data-lodpeekgo]').click(); await page.waitForTimeout(150); await openAll();
-  for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
+  // The element-type view under a matrix row (one with a 2D and a "not modelled" stage).
   await page.locator('button.etchip', { hasText: 'Concrete reinforcement' }).first().click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
   await page.locator('.pk-h .x').click(); await page.waitForTimeout(150);
@@ -87,7 +85,7 @@ for (const lang of ['en']) {
   const setv = (q, v) => page.evaluate(([q, v]) => { const x = document.querySelector(q); if (x) { if (x.type === 'checkbox') x.checked = v; else x.value = v; x.dispatchEvent(new Event('change', { bubbles: true })); } }, [q, v]);
   await setv('[data-lbnote]', 'Crawl note'); await openAll(); await setv('[data-lbgf]', '400'); await openAll();
   await page.fill('#lbg-t', 'Crawl geometry'); await page.locator('#lbgAdd').click(); await page.waitForTimeout(150); await openAll();
-  await setv('[data-lodt$=".ops"]', '500'); await page.waitForTimeout(150); await openAll(); await page.locator('[data-lbview="500"]').click(); await page.waitForTimeout(150); await openAll();
+  await setv('[data-lodt$=".ops"]', '500'); await page.waitForTimeout(150); await openAll(); await page.locator('[data-lbview="500"]').first().click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
 }
 // Airport terminal: specialty systems (baggage handling, boarding bridges) and an element type the project adds itself.
@@ -100,9 +98,9 @@ for (const lang of ['en']) {
   await page.locator('#steps [data-step="5"]').click(); await openAll();
   await page.locator('#steps [data-step="6"]').click(); await openAll();
   await page.fill('#cel-n', 'Crawl element'); await page.locator('#celAdd').click(); await page.waitForTimeout(150); await openAll();
-  await page.locator('[data-lbsel="baggage_handling"]').click(); await page.waitForTimeout(150); await openAll();
+  await page.locator('[data-lbsel="baggage_handling"]').first().click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k) && !k.includes('Crawl element')) seen.set(k, [w, fr]);
-  await page.locator('[data-lbsel="boarding_bridge"]').click(); await page.waitForTimeout(150); await openAll();
+  await page.locator('[data-lbsel="boarding_bridge"]').first().click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k) && !k.includes('Crawl element')) seen.set(k, [w, fr]);
 }
 // Model rules: every rule switched on, with each setting that changes its sentence, then the BEP draft that states them.
@@ -122,6 +120,23 @@ for (const lang of ['en']) {
   await page.locator('#steps [data-step="13"]').click(); await page.waitForTimeout(150); await openAll();
   for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
 }
+// LOD pack of one team: the list in the LOD matrix step, the pack of the designer and of the contractor, the test of a simulated
+// export in the pack and in Element requirements (one team, then every team), and the empty result.
+{
+  await page.evaluate(() => { localStorage.clear(); }); await page.reload();
+  if (await page.locator('#ctrySel').count()) await page.selectOption('#ctrySel', 'ca');
+  await page.selectOption('#langSel', 'en');
+  await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
+  const grab = async () => { for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]); };
+  await page.locator('#steps [data-step="5"]').click(); await page.waitForTimeout(150); await openAll(); await grab();
+  for (const v of ['0', '1', 'c']) { if (!(await page.locator(`[data-pack="${v}"]`).count())) continue;
+    await page.locator(`[data-pack="${v}"]`).first().click(); await page.waitForTimeout(300); await openAll(); await grab();
+    for (const m of ['final90', 'prelim100', 'handover']) { await page.selectOption('#mck-ms', m); await page.locator('#mckSample').click(); await page.waitForTimeout(400); await openAll(); await grab(); }
+    await page.locator('#pkBack').click(); await page.waitForTimeout(200); }
+  await page.locator('#steps [data-step="6"]').click(); await page.waitForTimeout(150); await openAll();
+  await page.locator('#mckSample').click(); await page.waitForTimeout(500); await openAll(); await grab();
+  await page.selectOption('#mck-firm', { index: 1 }); await page.locator('#mckSample').click(); await page.waitForTimeout(500); await openAll(); await grab();
+}
 // Other site pages use translations/i18n.js; record what they show too.
 const record = async (p2, rel) => {
   for (const k of await p2.evaluate(() => window.openbepStrings ? window.openbepStrings() : [])) {
@@ -129,7 +144,7 @@ const record = async (p2, rel) => {
     if (r && !seen.has(r[0])) seen.set(r[0], [rel, r[1]]);
   }
 };
-for (const rel of ['app/scorecard.html', 'lod/index.html']) {
+for (const rel of ['app/scorecard.html', 'lod/index.html', 'maturity/index.html']) {
   const p2 = await browser.newPage();
   p2.on('pageerror', e => errors.push(rel + ': ' + String(e)));
   p2.on('dialog', d => d.dismiss());
@@ -146,6 +161,14 @@ for (const rel of ['app/scorecard.html', 'lod/index.html']) {
     for (const g of ['uf', 'mf', 'az']) { await p2.selectOption('#grp', g); await p2.waitForTimeout(100); }
     await p2.evaluate(() => localStorage.setItem('openbep-lod-project', JSON.stringify({ name: 'Test', stages: [['final', 'Final design']], el: { door: { final: '300' } }, cls: [] })));
     await record(p2, rel); await p2.reload(); await p2.waitForTimeout(200); await p2.locator('[data-el="door"]').click();
+  }
+  // Owner maturity: the example, then levels that raise every warning, then the empty page.
+  if (rel === 'maturity/index.html') {
+    await record(p2, rel);
+    for (const [id, k, v] of [['tech', 'tgt', '5'], ['info', 'tgt', '0'], ['process', 'tgt', '4'], ['people', 'now', '0'], ['goals', 'now', '3']]) { if (!(await p2.locator(`#a-${id}.open`).count())) await p2.locator(`.ahd[data-open="${id}"]`).click(); await p2.locator(`[data-r="${id}"][data-rk="${k}"][value="${v}"]`).check(); await p2.waitForTimeout(80); }
+    await record(p2, rel);
+    await p2.locator('#clearBtn').click(); await p2.locator('#clearBtn').click(); await p2.waitForTimeout(150); await record(p2, rel);
+    await p2.locator('#planBtn').click(); await p2.waitForTimeout(100); await record(p2, rel);
   }
   await record(p2, rel);
   await p2.selectOption('select[data-i18n-lang]', 'fr');

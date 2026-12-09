@@ -5,18 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n>Formats won't fix vague BIM</title>
 <meta name="description" data-i18n-attr content="Why requiring IFC or COBie on every project does not fix BIM, what open BIM gets right, and what owners should ask for first. With links to every source.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="Formats won't fix vague BIM">
+<meta property="og:description" data-i18n-attr content="Why requiring IFC or COBie on every project does not fix BIM, what open BIM gets right, and what owners should ask for first. With links to every source.">
+<meta property="og:url" content="https://openbep.com/formats/">
+<meta property="og:image" content="https://openbep.com/assets/og/formats-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://openbep.com/formats/">
 <link rel="alternate" hreflang="fr" href="https://openbep.com/formats/fr/">
 <link rel="alternate" hreflang="ja" href="https://openbep.com/formats/ja/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../why/why.css">
+<link rel="stylesheet" href="../why/why.css?v=a6230e49">
 <style>
   .claim{font-weight:600;margin:28px 0 4px}
   ol.steps li{margin:8px 0}
   .disclose{border-left:3px solid var(--line);padding:6px 12px;background:var(--surface);border-radius:0 var(--r) var(--r) 0}
+  /* animated illustrations (this page only) */
+  .fmt-ill{margin:18px 0 26px;--fmt-age:#F1DEA6;--fmt-on:#fff}
+  .fmt-ill.small{max-width:420px;margin:18px auto 26px}
+  .fmt-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fmt-ill{--fmt-age:#4A3F1C;--fmt-on:#0B1020}}
+  :root[data-theme="dark"] .fmt-ill{--fmt-age:#4A3F1C;--fmt-on:#0B1020}
+  .fmt-ill .grid{stroke:var(--line);stroke-width:.6;fill:none}
+  .fmt-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .fmt-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .fmt-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+  .fmt-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8}
+  .fmt-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .fmt-ill .new{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .fmt-ill .paper{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+  .fmt-ill .age{fill:var(--fmt-age);opacity:.8}
+  .fmt-ill .print{opacity:.5}
+  .fmt-ill .print .ln,.fmt-ill .print .ground{stroke-width:1.1}
+  .fmt-ill .pill{fill:var(--accent)}
+  .fmt-ill .pill-o{fill:var(--surface);stroke:var(--muted);stroke-width:1}
+  .fmt-ill text{font:600 13px var(--f-body);letter-spacing:.02em}
+  .fmt-ill .on{fill:var(--fmt-on)}
+  .fmt-ill .off{fill:var(--muted)}
+  .fmt-ill .lead{stroke:var(--accent);stroke-width:1.2}
+  .fmt-ill .dot{fill:var(--accent)}
+  .fmt-ill .arrow{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+  .fmt-ill .arrow .dash{stroke-dasharray:5 5}
+  .fmt-ill .sym{font:700 34px var(--f-display);text-anchor:middle}
+  .fmt-ill .neq{fill:var(--bad)}
+  .fmt-ill .eq{fill:var(--muted)}
+  .fmt-ill .v1,.fmt-ill .v2{opacity:0}
+  .fmt-ill .sheet{transform-origin:100px 136px;transform:translate(350px,0) rotate(3deg)}
+  .fmt-ill .wing-o{stroke-dasharray:1;stroke-dashoffset:0}
+  .fmt-ill .fog{fill:var(--accent-soft);stroke:var(--accent);stroke-width:5;stroke-linejoin:round;opacity:.8}
+  .fmt-ill .vague{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:2 5;stroke-linecap:round;stroke-linejoin:round}
+  .fmt-ill .q{font:700 22px var(--f-display);text-anchor:middle;fill:var(--muted)}
+  .fmt-ill .copy{transform:translate(200px,0)}
+  @media (prefers-reduced-motion: no-preference){
+    .fmt-ill .sheet{animation:fmt-sheet 14s ease-in-out infinite}
+    .fmt-ill .age{animation:fmt-age 14s ease-in-out infinite}
+    .fmt-ill .print{animation:fmt-print 14s ease-in-out infinite}
+    .fmt-ill .arrow{animation:fmt-arrow 14s ease-in-out infinite}
+    .fmt-ill .wing-o{animation:fmt-wing-o 14s ease-in-out infinite}
+    .fmt-ill .wing-f{animation:fmt-wing-f 14s ease-in-out infinite}
+    .fmt-ill .new{animation:fmt-new 14s ease-in-out infinite}
+    .fmt-ill .v1{animation:fmt-v1 14s ease-in-out infinite}
+    .fmt-ill .v2{animation:fmt-v2 14s ease-in-out infinite}
+    .fmt-ill .v3{animation:fmt-v3 14s ease-in-out infinite}
+    .fmt-ill .neq{animation:fmt-neq 14s ease-in-out infinite}
+    .fmt-ill .copy{animation:fmt-copy 10s ease-in-out infinite}
+    .fmt-ill .eq{animation:fmt-eq 10s ease-in-out infinite}
+  }
+  @keyframes fmt-sheet{0%,4%{opacity:0;transform:translate(0,0) rotate(0deg)}14%,18%{opacity:1;transform:translate(0,0) rotate(0deg)}32%,90%{opacity:1;transform:translate(350px,0) rotate(3deg)}97%{opacity:0;transform:translate(350px,0) rotate(3deg)}100%{opacity:0;transform:translate(0,0) rotate(0deg)}}
+  @keyframes fmt-age{0%,50%{opacity:0}76%,100%{opacity:.8}}
+  @keyframes fmt-print{0%,50%{opacity:1}76%,100%{opacity:.5}}
+  @keyframes fmt-arrow{0%,20%{opacity:0}32%,66%{opacity:1}78%,90%{opacity:.45}97%,100%{opacity:0}}
+  @keyframes fmt-wing-o{0%,35%{opacity:0;stroke-dashoffset:1}36%{opacity:1;stroke-dashoffset:1}50%,90%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-wing-f{0%,42%{opacity:0}54%,90%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-new{0%,56%{opacity:0}68%,90%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-v1{0%,38%{opacity:1}46%,92%{opacity:0}100%{opacity:1}}
+  @keyframes fmt-v2{0%,38%{opacity:0}46%,56%{opacity:1}64%,100%{opacity:0}}
+  @keyframes fmt-v3{0%,56%{opacity:0}64%,92%{opacity:1}100%{opacity:0}}
+  @keyframes fmt-neq{0%,72%{opacity:0}84%,90%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-copy{0%,8%{opacity:0;transform:translate(0,0)}24%,30%{opacity:1;transform:translate(0,0)}52%,88%{opacity:1;transform:translate(200px,0)}96%{opacity:0;transform:translate(200px,0)}100%{opacity:0;transform:translate(0,0)}}
+  @keyframes fmt-eq{0%,54%{opacity:0}68%,88%{opacity:1}96%,100%{opacity:0}}
+  /* second set of diagrams, further down the page */
+  .fmt-ill.mid{max-width:600px;margin:22px auto 28px}
+  .fmt-ill .ink{fill:var(--ink)}
+  .fmt-ill .acc{fill:var(--accent)}
+  .fmt-ill .mid-a{text-anchor:middle}
+  .fmt-ill .row{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;opacity:.6}
+  .fmt-ill .row.strong{opacity:1}
+  .fmt-ill .key{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+  .fmt-ill .tick{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+  .fmt-ill .hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;opacity:0}
+  .fmt-ill .card{fill:var(--surface);stroke:var(--accent);stroke-width:1.3}
+  .fmt-ill .band{fill:var(--accent-soft)}
+  .fmt-ill .hd{fill:var(--line)}
+  .fmt-ill .cell{fill:none;stroke:var(--line);stroke-width:1}
+  .fmt-ill .link{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 4;opacity:.7}
+  .fmt-ill .flow{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .fmt-ill .flow[pathLength]{stroke-dasharray:1}
+  .fmt-ill .gap{fill:none;stroke:var(--bad);stroke-width:1.3;stroke-dasharray:4 3}
+  .fmt-ill .badge{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+  .fmt-ill .use{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3}
+  .fmt-ill .opt{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+  .fmt-ill .ico{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .fmt-ill .num{font:700 11px var(--f-body);fill:var(--muted);text-anchor:middle}
+  .fmt-ill .numc{fill:var(--surface);stroke:var(--muted);stroke-width:1}
+  .fmt-ill .hole{fill:var(--fmt-on)}
+  .fmt-ill .bne{fill:var(--bad)}
+  .fmt-ill .crest{opacity:.35}
+  @media (prefers-reduced-motion: no-preference){
+    .fmt-ill .ah1{animation:fmt-ah1 12s ease-in-out infinite}
+    .fmt-ill .at1{animation:fmt-at1 12s ease-in-out infinite}
+    .fmt-ill .ah2{animation:fmt-ah2 12s ease-in-out infinite}
+    .fmt-ill .at2{animation:fmt-at2 12s ease-in-out infinite}
+    .fmt-ill .ah3{animation:fmt-ah3 12s ease-in-out infinite}
+    .fmt-ill .at3{animation:fmt-at3 12s ease-in-out infinite}
+    .fmt-ill .apin{animation:fmt-apin 12s ease-in-out infinite}
+    .fmt-ill .alead{animation:fmt-alead 12s ease-in-out infinite}
+    .fmt-ill .acard{animation:fmt-acard 12s ease-in-out infinite}
+    .fmt-ill .bf1{animation:fmt-bf1 12s ease-in-out infinite}
+    .fmt-ill .bf2{animation:fmt-bf2 12s ease-in-out infinite}
+    .fmt-ill .bb1{animation:fmt-bb1 12s ease-in-out infinite}
+    .fmt-ill .bb2{animation:fmt-bb2 12s ease-in-out infinite}
+    .fmt-ill .bc1{animation:fmt-bc1 12s ease-in-out infinite}
+    .fmt-ill .bc2{animation:fmt-bc2 12s ease-in-out infinite}
+    .fmt-ill .bg1{animation:fmt-bg1 12s ease-in-out infinite}
+    .fmt-ill .bg2{animation:fmt-bg2 12s ease-in-out infinite}
+    .fmt-ill .bne{animation:fmt-bne 12s ease-in-out infinite}
+    .fmt-ill .cb1{animation:fmt-cb1 12s ease-in-out infinite}
+    .fmt-ill .cb2{animation:fmt-cb2 12s ease-in-out infinite}
+    .fmt-ill .cb3{animation:fmt-cb3 12s ease-in-out infinite}
+    .fmt-ill .cf{animation:fmt-cf 12s ease-in-out infinite}
+    .fmt-ill .cfh{animation:fmt-cfh 12s ease-in-out infinite}
+    .fmt-ill .ccard{animation:fmt-ccard 12s ease-in-out infinite}
+    .fmt-ill .cs1{animation:fmt-cs1 12s ease-in-out infinite}
+    .fmt-ill .cs2{animation:fmt-cs2 12s ease-in-out infinite}
+    .fmt-ill .cs3{animation:fmt-cs3 12s ease-in-out infinite}
+    .fmt-ill .crest{animation:fmt-crest 12s ease-in-out infinite}
+    .fmt-ill .du1{animation:fmt-du1 12s ease-in-out infinite}
+    .fmt-ill .dc1{animation:fmt-dc1 12s ease-in-out infinite}
+    .fmt-ill .du2{animation:fmt-du2 12s ease-in-out infinite}
+    .fmt-ill .dc2{animation:fmt-dc2 12s ease-in-out infinite}
+    .fmt-ill .du3{animation:fmt-du3 12s ease-in-out infinite}
+    .fmt-ill .dc3{animation:fmt-dc3 12s ease-in-out infinite}
+    .fmt-ill .dbep{animation:fmt-dbep 12s ease-in-out infinite}
+    .fmt-ill .dr1{animation:fmt-dr1 12s ease-in-out infinite}
+    .fmt-ill .dr2{animation:fmt-dr2 12s ease-in-out infinite}
+    .fmt-ill .dr3{animation:fmt-dr3 12s ease-in-out infinite}
+    .fmt-ill .dr4{animation:fmt-dr4 12s ease-in-out infinite}
+    .fmt-ill .dr5{animation:fmt-dr5 12s ease-in-out infinite}
+    .fmt-ill .do1{animation:fmt-do1 12s ease-in-out infinite}
+    .fmt-ill .do2{animation:fmt-do2 12s ease-in-out infinite}
+    .fmt-ill .do3{animation:fmt-do3 12s ease-in-out infinite}
+    .fmt-ill .do4{animation:fmt-do4 12s ease-in-out infinite}
+    .fmt-ill .dp1{animation:fmt-dp1 12s ease-in-out infinite}
+    .fmt-ill .dp2{animation:fmt-dp2 12s ease-in-out infinite}
+    .fmt-ill .dp3{animation:fmt-dp3 12s ease-in-out infinite}
+    .fmt-ill .dp4{animation:fmt-dp4 12s ease-in-out infinite}
+  }
+  @keyframes fmt-ah1{0%,6%{opacity:0}10%,18%{opacity:1}22%,100%{opacity:0}}
+  @keyframes fmt-at1{0%,9.5%{opacity:0;stroke-dashoffset:1}10%{opacity:1;stroke-dashoffset:1}16%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-ah2{0%,20%{opacity:0}24%,32%{opacity:1}36%,100%{opacity:0}}
+  @keyframes fmt-at2{0%,23.5%{opacity:0;stroke-dashoffset:1}24%{opacity:1;stroke-dashoffset:1}30%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-ah3{0%,34%{opacity:0}38%,46%{opacity:1}50%,100%{opacity:0}}
+  @keyframes fmt-at3{0%,37.5%{opacity:0;stroke-dashoffset:1}38%{opacity:1;stroke-dashoffset:1}44%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-apin{0%,52%{opacity:0;transform:translateY(-14px)}62%,92%{opacity:1;transform:translateY(0)}97%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(-14px)}}
+  @keyframes fmt-alead{0%,61.5%{opacity:0;stroke-dashoffset:1}62%{opacity:1;stroke-dashoffset:1}70%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-acard{0%,68%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bf1{0%,5.5%{opacity:0;stroke-dashoffset:1}6%{opacity:1;stroke-dashoffset:1}16%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-bf2{0%,9.5%{opacity:0;stroke-dashoffset:1}10%{opacity:1;stroke-dashoffset:1}20%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-bb1{0%,14%{opacity:0}20%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bb2{0%,18%{opacity:0}24%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bc1{0%,22%{opacity:0}32%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bc2{0%,28%{opacity:0}38%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bg1{0%,48%{opacity:0}58%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bg2{0%,54%{opacity:0}64%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-bne{0%,68%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cb1{0%,6%{opacity:0}12%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cb2{0%,12%{opacity:0}18%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cb3{0%,18%{opacity:0}24%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cf{0%,25.5%{opacity:0;stroke-dashoffset:1}26%{opacity:1;stroke-dashoffset:1}36%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-cfh{0%,34%{opacity:0}38%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-ccard{0%,30%{opacity:0}38%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-cs1{0%,38%{opacity:0;transform:translate(-336px,-27.25px)}42%{opacity:1;transform:translate(-336px,-27.25px)}54%,92%{opacity:1;transform:translate(0,0)}97%{opacity:0;transform:translate(0,0)}100%{opacity:0;transform:translate(-336px,-27.25px)}}
+  @keyframes fmt-cs2{0%,44%{opacity:0;transform:translate(-336px,4.25px)}48%{opacity:1;transform:translate(-336px,4.25px)}60%,92%{opacity:1;transform:translate(0,0)}97%{opacity:0;transform:translate(0,0)}100%{opacity:0;transform:translate(-336px,4.25px)}}
+  @keyframes fmt-cs3{0%,50%{opacity:0;transform:translate(-336px,19.25px)}54%{opacity:1;transform:translate(-336px,19.25px)}66%,92%{opacity:1;transform:translate(0,0)}97%{opacity:0;transform:translate(0,0)}100%{opacity:0;transform:translate(-336px,19.25px)}}
+  @keyframes fmt-crest{0%,64%{opacity:1}76%,92%{opacity:.35}98%,100%{opacity:1}}
+  @keyframes fmt-du1{0%,3%{opacity:0}8%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dc1{0%,17.5%{opacity:0;stroke-dashoffset:1}18%{opacity:1;stroke-dashoffset:1}26%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-du2{0%,8%{opacity:0}13%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dc2{0%,20.5%{opacity:0;stroke-dashoffset:1}21%{opacity:1;stroke-dashoffset:1}29%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-du3{0%,13%{opacity:0}18%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dc3{0%,23.5%{opacity:0;stroke-dashoffset:1}24%{opacity:1;stroke-dashoffset:1}32%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-dbep{0%,30%{opacity:0}36%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr1{0%,36%{opacity:0}40%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr2{0%,40%{opacity:0}44%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr3{0%,44%{opacity:0}48%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr4{0%,48%{opacity:0}52%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dr5{0%,52%{opacity:0}56%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-do1{0%,57.5%{opacity:0;stroke-dashoffset:1}58%{opacity:1;stroke-dashoffset:1}66%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-do2{0%,61.5%{opacity:0;stroke-dashoffset:1}62%{opacity:1;stroke-dashoffset:1}70%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-do3{0%,65.5%{opacity:0;stroke-dashoffset:1}66%{opacity:1;stroke-dashoffset:1}74%,92%{opacity:1;stroke-dashoffset:0}97%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
+  @keyframes fmt-do4{0%,70%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dp1{0%,64%{opacity:0}70%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dp2{0%,68%{opacity:0}74%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dp3{0%,72%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
+  @keyframes fmt-dp4{0%,76%{opacity:0}82%,92%{opacity:1}97%,100%{opacity:0}}
 </style>
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
+<link rel="stylesheet" href="../assets/icons.css?v=a8208fb5">
 </head>
 <body>
 <!-- English is the master. Other languages are generated from the dictionary,
@@ -40,6 +240,39 @@
 <main class="wrap">
   <h1 data-i18n>A file format won't fix vague BIM</h1>
   <p class="lede" data-i18n><strong>An IFC or COBie file is a printout of the model. It is not a plan, and it goes stale.</strong></p>
+  <figure class="fmt-ill" aria-hidden="true">
+    <svg viewBox="0 0 560 260" aria-hidden="true" focusable="false">
+      <defs><pattern id="fmt-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs>
+      <rect width="560" height="260" fill="url(#fmt-gp)"/>
+      <line class="ground" x1="14" y1="200" x2="250" y2="200"/>
+      <rect class="solid" x="50" y="110" width="100" height="90"/>
+      <line class="thin" x1="50" y1="155" x2="150" y2="155"/>
+      <g class="glass"><rect x="62" y="121" width="18" height="24"/><rect x="91" y="121" width="18" height="24"/><rect x="120" y="121" width="18" height="24"/><rect x="62" y="166" width="18" height="22"/><rect x="91" y="166" width="18" height="34"/><rect x="120" y="166" width="18" height="22"/></g>
+      <g class="wing-f"><rect x="150" y="155" width="74" height="45" fill="var(--surface)"/><g class="glass"><rect x="163" y="166" width="18" height="22"/><rect x="193" y="166" width="18" height="22"/></g></g>
+      <path class="ln wing-o" pathLength="1" d="M150 155H224V200"/>
+      <rect class="new" x="91" y="121" width="47" height="24"/>
+      <line class="lead" x1="62" y1="94" x2="62" y2="110"/><circle class="dot" cx="62" cy="110" r="2.4"/>
+      <rect class="pill" x="50" y="72" width="76" height="22" rx="5"/>
+      <text class="on" x="59" y="87.5">.rvt</text>
+      <text class="on v1" x="95" y="87.5">v1</text><text class="on v2" x="95" y="87.5">v2</text><text class="on v3" x="95" y="87.5">v3</text>
+      <g class="arrow"><path class="dash" d="M240 100C282 74 326 74 362 96"/><path d="M352 86.5L362 96L348.5 98"/></g>
+      <text class="sym neq" x="297" y="170">≠</text>
+      <g class="sheet">
+        <path class="paper" d="M20 40H164L180 56V232H20Z"/>
+        <path class="age" d="M20 40H164L180 56V232H20Z"/>
+        <path class="paper" style="fill:none" d="M20 40H164L180 56V232H20Z"/>
+        <path class="paper" d="M164 40V56H180Z"/>
+        <g class="print">
+          <line class="ground" x1="34" y1="200" x2="166" y2="200"/>
+          <rect class="ln" x="50" y="110" width="100" height="90"/>
+          <line class="thin" x1="50" y1="155" x2="150" y2="155"/>
+          <g class="thin"><rect x="62" y="121" width="18" height="24"/><rect x="91" y="121" width="18" height="24"/><rect x="120" y="121" width="18" height="24"/><rect x="62" y="166" width="18" height="22"/><rect x="91" y="166" width="18" height="34"/><rect x="120" y="166" width="18" height="22"/></g>
+        </g>
+        <rect class="pill-o" x="50" y="72" width="76" height="22" rx="5"/>
+        <text class="off" x="59" y="87.5">.ifc</text><text class="off" x="95" y="87.5">v1</text>
+      </g>
+    </svg>
+  </figure>
 <!--not:ja-->
 <!--only:fr
   <p data-i18n>Across Canada and the United States, owners are told that open formats are the answer. In the United States, COBie has been part of the national BIM standard since 2012.<sup><a href="#s34">34</a></sup> The federal highway agency's 2021 roadmap for state transportation departments points to the IFC work on bridges and roads as its starting point.<sup><a href="#s35">35</a></sup> Canada published ISO 19650-2 as a national standard in November 2024.<sup><a href="#s36">36</a></sup> The clearest written case for "open BIM" in Canada is Quebec's: its government BIM roadmap promotes IFC model files, IDS requirement files, the bSDD data dictionary and the other buildingSMART standards. Its guidance document, written by Érik Poirier and Cloé Arnould and approved in May 2025, is a serious piece of work, and we quote it below as "the guide".<sup><a href="#s1">1</a></sup></p>
@@ -55,12 +288,23 @@ only:fr-->
   <p data-i18n>Japan has taken a careful route. Since April 2026, a building permit application can use BIM: the designer submits PDF drawings exported from the BIM model, with an IFC file exported from the same model at the same time. The PDF drawings are what is reviewed. The IFC file is there to help the reviewer understand the building's shape, and the ministry's manual says no decision is based on information found only in the IFC data.<sup><a href="#s38">38</a></sup> A review of the BIM data itself is planned for spring 2029.<sup><a href="#s38">38</a></sup></p>
   <p data-i18n>This page was first written for North America, where a common view is that requiring IFC and open tools on every project will fix BIM. In Canada it is led by buildingSMART Canada, the national chapter of the body that maintains IFC: its 2024 report with the National Research Council says Canada <q>can set clear openBIM mandates for public projects</q>.<sup><a href="#s40">40</a></sup></p>
 only:ja-->
-  <p data-i18n>One disclosure up front: OpenBEP's founder works at VIM, a company with its own exchange format, which this page discusses with other alternatives near the end.</p>
   <p data-i18n>We agree with much of the open BIM case. We disagree with an idea we hear often: that if public owners require IFC and open tools on every project, the industry's BIM problems will go away.</p>
   <p data-i18n>In our experience, the main problem is not the file format. It is that owners ask for "the BIM" without saying what it is for. A vague model saved as IFC is still a vague model.</p>
+  <figure class="fmt-ill small" aria-hidden="true">
+    <svg viewBox="0 0 420 150" aria-hidden="true" focusable="false">
+      <defs><filter id="fmt-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+      <path class="paper" d="M60 14H144L160 30V136H60Z"/><path class="paper" d="M144 14V30H160Z"/>
+      <path class="paper" d="M260 14H344L360 30V136H260Z"/><path class="paper" d="M344 14V30H360Z"/>
+      <rect class="pill" x="84" y="106" width="52" height="20" rx="5"/><text class="on" x="110" y="120.5" text-anchor="middle">.rvt</text>
+      <rect class="pill-o" x="284" y="106" width="52" height="20" rx="5"/><text class="off" x="310" y="120.5" text-anchor="middle">.ifc</text>
+      <g><path class="fog" filter="url(#fmt-blur)" d="M86 92V62L110 44L134 62V92Z"/><path class="vague" d="M84 94V60L110 41L136 60V94Z"/><text class="q" x="110" y="85">?</text></g>
+      <text class="sym eq" x="210" y="86">=</text>
+      <g class="copy"><path class="fog" filter="url(#fmt-blur)" d="M86 92V62L110 44L134 62V92Z"/><path class="vague" d="M84 94V60L110 41L136 60V94Z"/><text class="q" x="110" y="85">?</text></g>
+    </svg>
+  </figure>
 
   <div class="box key">
-    <h2 data-i18n>The argument in short</h2>
+    <h2 class="hi hi-bulb" data-i18n>The argument in short</h2>
     <ul>
       <li data-i18n><strong>An export is a PDF of the model.</strong> You can read it, but nobody can keep working in it. The next team still needs the native files, and the export is out of date at the first renovation.</li>
       <li data-i18n><strong>A format says how to write a file, not what goes in it.</strong> Only the owner's requirements say that: the uses, the elements, the parameters, the checks.</li>
@@ -77,7 +321,7 @@ only:fr-->
   <p class="note" data-i18n>This is a disagreement about priorities and order, not about anyone's good faith. Quotes from Dutch and Japanese sources are our translations.</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>What open BIM gets right</h2>
+  <h2 class="hi hi-check" data-i18n>What open BIM gets right</h2>
   <div class="box fix">
     <ul>
 <!--only:fr
@@ -108,8 +352,32 @@ only:fr-->
     </ul>
   </div>
   <p data-i18n>Notice what these have in common. IDS and BCF describe requirements and issues. They do not try to be the master copy of the model.</p>
+  <figure class="fmt-ill mid" aria-hidden="true">
+    <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
+      <rect width="560" height="210" fill="url(#fmt-gp)"/>
+      <path class="paper" d="M28 26H132L148 42V184H28Z"/><path class="paper" d="M132 26V42H148Z"/>
+      <rect class="pill" x="40" y="40" width="46" height="20" rx="5"/><text class="on mid-a" x="63" y="54.5">IDS</text>
+      <rect class="thin" x="42" y="82" width="12" height="12" rx="2"/><line class="row" x1="64" y1="88" x2="132" y2="88"/><path class="tick at1" pathLength="1" d="M44.6 88.6l2.8 3 5.2-6.5"/>
+      <rect class="thin" x="42" y="112" width="12" height="12" rx="2"/><line class="row" x1="64" y1="118" x2="120" y2="118"/><path class="tick at2" pathLength="1" d="M44.6 118.6l2.8 3 5.2-6.5"/>
+      <rect class="thin" x="42" y="142" width="12" height="12" rx="2"/><line class="row" x1="64" y1="148" x2="128" y2="148"/><path class="tick at3" pathLength="1" d="M44.6 148.6l2.8 3 5.2-6.5"/>
+      <g class="link"><path d="M156 104C176 92 194 92 208 102"/><path d="M199 93.5L208 102L196 104"/></g>
+      <line class="ground" x1="190" y1="176" x2="350" y2="176"/>
+      <rect class="solid" x="220" y="84" width="100" height="92"/>
+      <line class="thin" x1="220" y1="130" x2="320" y2="130"/>
+      <g class="glass"><rect x="232" y="96" width="18" height="22"/><rect x="261" y="96" width="18" height="22"/><rect x="290" y="96" width="18" height="22"/><rect x="232" y="142" width="18" height="22"/><rect x="290" y="142" width="18" height="22"/><rect x="261" y="142" width="18" height="34"/></g>
+      <g class="hl ah1"><rect x="232" y="96" width="18" height="22"/><rect x="261" y="96" width="18" height="22"/><rect x="290" y="96" width="18" height="22"/><rect x="232" y="142" width="18" height="22"/><rect x="290" y="142" width="18" height="22"/></g>
+      <g class="hl ah2"><rect x="261" y="142" width="18" height="34"/></g>
+      <rect class="hl ah3" style="fill:none;stroke-width:3" x="220" y="84" width="100" height="92"/>
+      <path class="flow alead" pathLength="1" d="M308 93H392"/>
+      <g class="acard"><rect class="card" x="392" y="44" width="140" height="104" rx="10"/>
+        <rect class="pill" x="404" y="56" width="46" height="20" rx="5"/><text class="on mid-a" x="427" y="70.5">BCF</text>
+        <rect class="thin" x="404" y="88" width="48" height="48" rx="4"/><rect class="glass" x="417" y="99" width="22" height="26"/><circle class="dot" cx="428" cy="110" r="3.4"/>
+        <line class="row" x1="464" y1="96" x2="520" y2="96"/><line class="row" x1="464" y1="110" x2="508" y2="110"/><line class="row" x1="464" y1="124" x2="516" y2="124"/></g>
+      <g class="apin"><path class="pill" d="M299 108c-5-7-8-10.5-8-15a8 8 0 0 1 16 0c0 4.5-3 8-8 15z"/><circle class="hole" cx="299" cy="93" r="2.8"/></g>
+    </svg>
+  </figure>
 
-  <h2 data-i18n>An export is a PDF of the model</h2>
+  <h2 class="hi hi-export" data-i18n>An export is a PDF of the model</h2>
 <!--only:fr
   <p data-i18n>The guide says open formats "guarantee interoperability between software" and that data exchange "will be done with interoperable files encoded in the IFC schema".<sup><a href="#s1">1</a></sup> A format guarantees that another program can open the file. It does not make the file a working model.</p>
 only:fr-->
@@ -143,7 +411,7 @@ only:fr-->
   <p data-i18n>An IFC export never holds all the data of the original model: the exporting software writes only the subset its model view definition covers.<sup><a href="#s10">10</a></sup> That is usually presented as a weakness. We see it the other way. An owner does not want every working parameter and every helper object a designer used. It wants the data its uses need, and nothing else. That is the idea behind our <a href="../lod/?lang=en">LOD specification</a>, where the as-built level keeps less than the construction model, not more. The problem is not that exports filter. It is that, without owner requirements, nobody decides what the filter keeps.</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>The problem with IFC</h2>
+  <h2 class="hi hi-issue" data-i18n>The problem with IFC</h2>
   <p data-i18n>Requiring IFC on every project means asking every firm to carry the weight of the standard as it is today. buildingSMART, the body that maintains IFC, and the researchers who work with it have been frank about that weight.</p>
 
   <p class="claim" data-i18n>Too big to implement, so it splits into dialects.</p>
@@ -153,6 +421,25 @@ only:fr-->
     <li data-i18n>A 2021 study inspected 57 IFC models from practice, almost all in the older IFC2x3 version, which is still what much of the market exchanges. IFC's flexibility <q>allows several interpretations</q>, which <q>results in heterogeneous IFC solutions for similar situations which significantly hinders interoperability</q>. Only 8 of the 39 models checked had sufficient semantics.<sup><a href="#s11">11</a></sup></li>
     <li data-i18n>So "deliver an IFC" in a contract means little on its own. Someone has to say which version, which subset and which properties, and check that the receiving software supports them.</li>
   </ul>
+  <figure class="fmt-ill mid" aria-hidden="true">
+    <svg viewBox="0 0 560 220" aria-hidden="true" focusable="false">
+      <rect width="560" height="220" fill="url(#fmt-gp)"/>
+      <line class="lead" x1="52" y1="48" x2="52" y2="64"/><circle class="dot" cx="52" cy="64" r="2.4"/>
+      <rect class="pill" x="40" y="26" width="46" height="22" rx="5"/><text class="on mid-a" x="63" y="41.5">.rvt</text>
+      <line class="ground" x1="26" y1="126" x2="164" y2="126"/><rect class="solid" x="40" y="64" width="110" height="62"/><rect class="glass" x="78" y="78" width="34" height="28"/>
+      <rect class="pill-o" x="40" y="140" width="110" height="56" rx="6"/><circle class="dot" cx="50" cy="154" r="2.4"/><line class="key" x1="59" y1="154" x2="79" y2="154"/><line class="row strong" x1="88" y1="154" x2="144" y2="154"/><circle class="dot" cx="50" cy="168" r="2.4"/><line class="key" x1="59" y1="168" x2="85" y2="168"/><line class="row strong" x1="94" y1="168" x2="134" y2="168"/><circle class="dot" cx="50" cy="182" r="2.4"/><line class="key" x1="59" y1="182" x2="75" y2="182"/><line class="row strong" x1="84" y1="182" x2="140" y2="182"/>
+      <path class="flow bf1" pathLength="1" d="M166 90C200 90 204 55 238 55"/><path class="flow bf2" pathLength="1" d="M166 104C200 104 204 165 238 165"/>
+      <g class="bb1"><path class="flow" d="M231 49.5L239 55L231 60.5"/><circle class="badge" cx="202" cy="71" r="11"/><text class="ink mid-a" x="202" y="75.5">A</text></g>
+      <g class="bb2"><path class="flow" d="M231 159.5L239 165L231 170.5"/><circle class="badge" cx="202" cy="137" r="11"/><text class="ink mid-a" x="202" y="141.5">B</text></g>
+      <rect class="paper" x="246" y="14" width="290" height="82" rx="10"/>
+      <g class="bc1"><rect class="pill-o" x="258" y="45" width="46" height="20" rx="5"/><text class="off mid-a" x="281" y="59.5">.ifc</text><line class="thin" x1="314" y1="80" x2="412" y2="80"/><rect class="solid" x="320" y="28" width="86" height="52"/><rect class="glass" x="350" y="39" width="26" height="23"/><circle class="dot" cx="430" cy="38" r="2.4"/><line class="key" x1="439" y1="38" x2="459" y2="38"/><line class="row strong" x1="468" y1="38" x2="524" y2="38"/><circle class="dot" cx="430" cy="55" r="2.4"/><line class="key" x1="439" y1="55" x2="465" y2="55"/><line class="row strong" x1="474" y1="55" x2="514" y2="55"/></g>
+      <rect class="paper" x="246" y="124" width="290" height="82" rx="10"/>
+      <g class="bc2"><rect class="pill-o" x="258" y="155" width="46" height="20" rx="5"/><text class="off mid-a" x="281" y="169.5">.ifc</text><line class="thin" x1="314" y1="190" x2="412" y2="190"/><rect class="solid" x="320" y="138" width="86" height="52"/><circle class="dot" cx="430" cy="148" r="2.4"/><line class="key" x1="439" y1="148" x2="459" y2="148"/><line class="row strong" x1="468" y1="148" x2="524" y2="148"/><circle class="dot" cx="430" cy="182" r="2.4"/><line class="key" x1="439" y1="182" x2="455" y2="182"/><line class="row strong" x1="464" y1="182" x2="506" y2="182"/></g>
+      <rect class="gap bg1" x="424" y="64" width="102" height="16" rx="4"/>
+      <g class="bg2"><rect class="gap" x="350" y="149" width="26" height="23" rx="2"/><rect class="gap" x="424" y="157" width="102" height="16" rx="4"/></g>
+      <text class="sym bne" x="391" y="121.5">≠</text>
+    </svg>
+  </figure>
 
   <p class="claim" data-i18n>Geometry that does not scale.</p>
   <ul>
@@ -196,7 +483,7 @@ only:fr-->
 <!--/not:fr-->
 <!--/not:ja-->
 
-  <h2 data-i18n>The problem with COBie</h2>
+  <h2 class="hi hi-params" data-i18n>The problem with COBie</h2>
   <p data-i18n>COBie is a spreadsheet handover format, built as a subset of IFC. The UK government's 2011 construction strategy required it on centrally funded projects.<sup><a href="#s3">3</a></sup><sup><a href="#s7">7</a></sup> That was a format requirement at national scale, and the results are on record. In the United States, COBie is part of the national BIM standard, where it first appeared in 2012 (version 2.26). The National Institute of Building Sciences has maintained it since 2013 and published version 3.0 in 2023.<sup><a href="#s34">34</a></sup> We found no US study of how its data is used after handover to match the UK record below.</p>
   <ul class="evidence">
     <li data-i18n><strong>Clients who asked for the format, not the content.</strong> Birmingham City University's BIM process manager: <q>When a client just says ‘give me COBie’ without identifying their specific requirements, consultants will be ripping their hair out because that level of information is just not needed to manage buildings. It’s a big job for someone that will have to be paid for unnecessarily.</q><sup><a href="#s3">3</a></sup></li>
@@ -207,6 +494,25 @@ only:fr-->
     <li data-i18n><strong>Generic requirements.</strong> In Wales, a 2026 study heard: <q>We get EIRs that are either copied from old projects or so generic they're useless.</q> Participants described COBie outputs delivered as static spreadsheets late in delivery.<sup><a href="#s9">9</a></sup></li>
   </ul>
   <p data-i18n>To be fair, the 2016 article also quotes clients who valued full COBie data, such as Sandwell council for its housing.<sup><a href="#s3">3</a></sup> The difference is that those clients knew what they would do with the data.</p>
+  <figure class="fmt-ill mid" aria-hidden="true">
+    <svg viewBox="0 0 560 200" aria-hidden="true" focusable="false">
+      <rect width="560" height="200" fill="url(#fmt-gp)"/>
+      <rect class="paper" x="28" y="20" width="232" height="150" rx="4"/><rect class="hd" x="28.6" y="20.6" width="230.8" height="17.4" rx="3"/>
+      <path class="cell" d="M28 38H260M28 54.5H260M28 71H260M28 87.5H260M28 104H260M28 120.5H260M28 137H260M28 153.5H260M86 20V170M144 20V170M202 20V170"/>
+      <path class="paper" d="M36 170h40v8a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4z"/><path class="paper" style="opacity:.6" d="M82 170h40v8a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4zM128 170h40v8a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4z"/>
+      <path class="row strong" d="M38 29.3H64M96 29.3H126M154 29.3H176M212 29.3H240"/>
+      <rect class="band cb1" x="29" y="55" width="230" height="15.5"/>
+      <rect class="band cb2" x="29" y="104.5" width="230" height="15.5"/>
+      <rect class="band cb3" x="29" y="137.5" width="230" height="15.5"/>
+      <path class="row crest" d="M38 46.25H68M96 46.25H120M154 46.25H190M212 46.25H230M38 79.25H62M96 79.25H114M154 79.25H172M212 79.25H248M38 95.75H74M96 95.75H114M154 95.75H178M212 95.75H230M38 128.75H56M96 128.75H132M154 128.75H172M212 128.75H236M38 161.75H62M96 161.75H114M154 161.75H184M212 161.75H236"/>
+      <path class="row strong" d="M38 62.75H56M96 62.75H114M154 62.75H184M212 62.75H230M38 112.25H74M96 112.25H114M154 112.25H172M212 112.25H236M38 145.25H56M96 145.25H120M154 145.25H184M212 145.25H248"/>
+      <path class="flow cf" pathLength="1" d="M274 95H350"/><path class="flow cfh" d="M343 89.5L351 95L343 100.5"/>
+      <g class="ccard"><rect class="card" x="364" y="42" width="168" height="106" rx="10"/><path class="ico" transform="translate(376 52)" d="M15.5 4.2a4.6 4.6 0 0 1-6 5.6L4 15.3a1.6 1.6 0 0 1-2.3-2.3l5.5-5.5a4.6 4.6 0 0 1 5.6-6L10 4.3l.6 2.1 2.1.6z"/><line class="row strong" x1="404" y1="61" x2="452" y2="61"/></g>
+      <g class="cs1"><rect class="band" x="376" y="82" width="144" height="15" rx="3"/><path class="row strong" d="M384 90H410M422 90H458M470 90H500"/></g>
+      <g class="cs2"><rect class="band" x="376" y="100" width="144" height="15" rx="3"/><path class="row strong" d="M384 108H410M422 108H458M470 108H500"/></g>
+      <g class="cs3"><rect class="band" x="376" y="118" width="144" height="15" rx="3"/><path class="row strong" d="M384 126H410M422 126H458M470 126H500"/></g>
+    </svg>
+  </figure>
 
   <p class="claim" data-i18n>Why it fails, in our view.</p>
   <p data-i18n>The points below are our own view, from daily work on Revit projects.</p>
@@ -225,7 +531,7 @@ only:fr-->
   </ul>
   <p data-i18n>An owner who asks for COBie today is paying for a format on its way out. Ask operations for the short list of data they use, in the format their system imports.</p>
 
-  <h2 data-i18n>ISO 19650 is not a revelation</h2>
+  <h2 class="hi hi-globe" data-i18n>ISO 19650 is not a revelation</h2>
   <p data-i18n>ISO 19650 is often presented as if being an international standard made it the one source of truth. It is useful, but most of its core ideas were published years earlier, for free.</p>
   <ul>
     <li data-i18n>In 2010, Penn State's Computer Integrated Construction research group published its <em>BIM Project Execution Planning Guide</em> under a Creative Commons licence. Its procedure has <q>four primary steps: 1) identify BIM Goals and BIM Uses, 2) design BIM Project Execution Process, 3) develop Information Exchanges, 4) define supporting infrastructure for BIM Implementation</q>.<sup><a href="#s13">13</a></sup></li>
@@ -234,7 +540,7 @@ only:fr-->
     <li data-i18n>So ISO 19650 is a good shared vocabulary for contracts. It does not tell an owner which uses it needs, and its text is sold under licence while Penn State's guide is free.</li>
   </ul>
 
-  <h2 data-i18n>Free tools are not the bottleneck</h2>
+  <h2 class="hi hi-uses" data-i18n>Free tools are not the bottleneck</h2>
 <!--only:fr
   <p data-i18n>Open-source tools are welcome, and several can already write IDS files.<sup><a href="#s1">1</a></sup> But in our experience, the price of a licence is rarely what stops a project from getting useful BIM. What stops it is an owner who cannot say what it needs, a team that was never trained to deliver it, and nobody checking the result. What the Welsh study's participants asked for was practical templates, worked examples and validation tools.<sup><a href="#s9">9</a></sup> A free tool in untrained hands produces a free vague model.</p>
 only:fr-->
@@ -242,14 +548,13 @@ only:fr-->
   <p data-i18n>Open-source tools are welcome. But in our experience, the price of a licence is rarely what stops a project from getting useful BIM. What stops it is an owner who cannot say what it needs, a team that was never trained to deliver it, and nobody checking the result. What the Welsh study's participants asked for was practical templates, worked examples and validation tools.<sup><a href="#s9">9</a></sup> A free tool in untrained hands produces a free vague model.</p>
 <!--/not:fr-->
 
-  <h2 data-i18n>Other designs worth watching</h2>
+  <h2 class="hi hi-layers" data-i18n>Other designs worth watching</h2>
   <p data-i18n>If the industry wants open exchange that copes with very large models, it is worth looking at formats designed for that from the start. None of them is an ISO standard, and each is backed by one company or a small community. All of them are newer than IFC, and the claims below come from their own documentation; we have not benchmarked them.</p>
 
   <p class="claim" data-i18n>Fragments, by That Open Company</p>
   <p data-i18n>That Open Company, the team behind IFC.js, publishes Fragments, which it describes as <q>an open BIM format optimized for handling large datasets efficiently</q>: binary, compact, and supporting <q>geometries, properties, and relationships</q>. Its viewer is <q>designed to handle millions of elements in seconds</q>. The format is built on Google's FlatBuffers, so anyone can write a reader or writer in any language, and the libraries are published under the MIT licence.<sup><a href="#s28">28</a></sup> Its README says the easiest way to make Fragments is its built-in IFC importer, so today it builds on IFC rather than replacing it.<sup><a href="#s28">28</a></sup></p>
 
   <p class="claim" data-i18n>VIM</p>
-  <p class="disclose" data-i18n><strong>Disclosure:</strong> OpenBEP's founder works at VIM, the company behind this format. Weigh this part with that in mind.</p>
   <p data-i18n>An open-licence (MIT) binary format from the employer of OpenBEP's founder. Its specification describes it as <q>a modern and efficient open 3D data interchange format designed for BIM and manufacturing data optimized for efficient loading and rendering on low-power devices</q>.<sup><a href="#s26">26</a></sup> Geometry is instanced triangle meshes; BIM data is relational tables.<sup><a href="#s26">26</a></sup></p>
   <ul>
     <li data-i18n><strong>A value can be traced back.</strong> Unlike a COBie row, each element row keeps the Revit element id and unique id and the source file it came from, and every parameter value points to a descriptor with the parameter's name, group, instance-or-type flag and shared-parameter GUID.<sup><a href="#s33">33</a></sup> A checker can say which parameter, on which element, in which file, gave a value.</li>
@@ -267,7 +572,7 @@ only:fr-->
   </ul>
   <p data-i18n>We are not asking owners to require any of these instead of IFC. Like IFC, they are exports, not authoring masters, so the native files still matter. Our point is narrower: a requirement written only as "deliver IFC" fixes the container, while a requirement written as "deliver this data, checkable against this IDS" fixes what matters and leaves room for better containers.</p>
 
-  <h2 data-i18n>What practitioners say</h2>
+  <h2 class="hi hi-quote" data-i18n>What practitioners say</h2>
   <p data-i18n>We read public LinkedIn posts and the replies under them, including under buildingSMART International's own posts. Quotes are word for word. Where someone's role was not shown, we give only their name. The people defending IFC are quoted too.</p>
   <ul class="evidence">
     <li data-i18n>Marko Lazic: <q>Two decades of standards, and "just send me the IFC" is still the sentence that ruins an afternoon.</q> And: <q>Every real project has a folder of half-broken exports and one person whose whole job is fixing what the format dropped.</q><sup><a href="#s18">18</a></sup></li>
@@ -286,30 +591,57 @@ only:fr-->
   <h3 data-i18n>What did it cost?</h3>
   <p data-i18n>We looked for measured figures: hours or dollars lost to COBie or IFC deliverables on a named project. We found none published, including in the LinkedIn threads above, where the nearest thing is one practitioner's count of errors in a single IFC file. The sources describe the waste in words, not numbers. If you know of a measured case, tell us and we will add it with its source.</p>
 
-  <h2 data-i18n>What owners should ask for first</h2>
+  <h2 class="hi hi-owner" data-i18n>What owners should ask for first</h2>
   <ol class="steps">
     <li data-i18n><strong>The uses.</strong> Name the BIM uses you need, phase by phase: coordination, quantities, permits, operations. No use, no requirement.</li>
     <li data-i18n><strong>The content.</strong> For each use, list the elements, the level of development at each stage, and the parameters each element must carry, with the same names on every project.</li>
-    <li data-i18n><strong>The master files.</strong> Make the native authoring files the contractual deliverable, so the next team, and the next renovation, can keep working.</li>
+    <li data-i18n><strong>The master files.</strong> Make the native authoring files the contractual deliverable, so the next team, and the next renovation, can keep working. <a href="../model-ownership/">See why the owner should get the whole native model.</a></li>
     <li data-i18n><strong>Checkable requirements.</strong> Issue the requirements as an IDS file as well, so a delivery can be checked automatically.</li>
     <li data-i18n><strong>Issues in BCF.</strong> Ask for coordination issues in BCF so they move between tools with their viewpoints.</li>
     <li data-i18n><strong>Exports only where a use needs them.</strong> Ask for IFC, or another exchange format, when a named party must use the model without the authoring software. Say which version and which properties.</li>
     <li data-i18n><strong>Checks with consequences.</strong> Check the model at each milestone and hold payment until it passes.</li>
     <li data-i18n><strong>Handover data people will use.</strong> Ask operations for the short list of asset data they actually use, in the format their system imports. Don't ask for COBie by default.</li>
   </ol>
+  <figure class="fmt-ill mid" aria-hidden="true">
+    <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
+      <rect width="560" height="210" fill="url(#fmt-gp)"/>
+      <circle class="numc" cx="66" cy="20" r="9"/><text class="num" x="66" y="24">1</text>
+      <circle class="numc" cx="270" cy="20" r="9"/><text class="num" x="270" y="24">2</text>
+      <circle class="numc" cx="494" cy="20" r="9"/><text class="num" x="494" y="24">3</text>
+      <g class="du1"><rect class="use" x="24" y="40" width="84" height="34" rx="8"/><g class="ico"><rect x="56" y="48" width="13" height="13" rx="1.5"/><rect x="63" y="54" width="13" height="13" rx="1.5"/></g></g>
+      <g class="du2"><rect class="use" x="24" y="94" width="84" height="34" rx="8"/><g class="ico"><path d="M55 121H77M59 117v-6M66 117v-13M73 117v-9"/></g></g>
+      <g class="du3"><rect class="use" x="24" y="148" width="84" height="34" rx="8"/><g class="ico"><path transform="translate(57 156)" d="M15.5 4.2a4.6 4.6 0 0 1-6 5.6L4 15.3a1.6 1.6 0 0 1-2.3-2.3l5.5-5.5a4.6 4.6 0 0 1 5.6-6L10 4.3l.6 2.1 2.1.6z"/></g></g>
+      <path class="flow dc1" pathLength="1" d="M110 57C168 57 168 100 224 100"/><path class="flow dc2" pathLength="1" d="M110 111H224"/><path class="flow dc3" pathLength="1" d="M110 165C168 165 168 122 224 122"/>
+      <path class="paper" d="M228 44H296L312 60V184H228Z"/><path class="paper" d="M296 44V60H312Z"/>
+      <g class="dbep"><rect class="pill" x="240" y="58" width="46" height="20" rx="5"/><text class="on mid-a" x="263" y="72.5">BEP</text></g>
+      <g class="dr1"><circle class="dot" cx="244" cy="98" r="2.2"/><line class="row strong" x1="252" y1="98" x2="298" y2="98"/></g>
+      <g class="dr2"><circle class="dot" cx="244" cy="114" r="2.2"/><line class="row strong" x1="252" y1="114" x2="288" y2="114"/></g>
+      <g class="dr3"><circle class="dot" cx="244" cy="130" r="2.2"/><line class="row strong" x1="252" y1="130" x2="300" y2="130"/></g>
+      <g class="dr4"><circle class="dot" cx="244" cy="146" r="2.2"/><line class="row strong" x1="252" y1="146" x2="284" y2="146"/></g>
+      <g class="dr5"><circle class="dot" cx="244" cy="162" r="2.2"/><line class="row strong" x1="252" y1="162" x2="294" y2="162"/></g>
+      <path class="flow do1" pathLength="1" d="M316 102C384 102 384 49 450 49"/>
+      <path class="flow do2" pathLength="1" d="M316 110C384 110 384 95 450 95"/>
+      <path class="flow do3" pathLength="1" d="M316 118C384 118 384 141 450 141"/>
+      <path class="link do4" d="M316 126C384 126 384 187 450 187"/>
+      <g class="dp1"><rect class="pill" x="452" y="37" width="84" height="24" rx="6"/><text class="on mid-a" x="494" y="53.5">.rvt</text></g>
+      <g class="dp2"><rect class="card" x="452" y="83" width="84" height="24" rx="6"/><text class="acc mid-a" x="494" y="99.5">IDS</text></g>
+      <g class="dp3"><rect class="card" x="452" y="129" width="84" height="24" rx="6"/><text class="acc mid-a" x="494" y="145.5">BCF</text></g>
+      <g class="dp4"><rect class="opt" x="452" y="175" width="84" height="24" rx="6"/><text class="off mid-a" x="494" y="191.5">.ifc</text></g>
+    </svg>
+  </figure>
   <div class="box fix">
     <p data-i18n>OpenBEP does these steps in order. The owner picks the uses, and the BEP Builder turns them into the plan, the element-by-element requirements, the shared parameters, an IDS file and the milestone checks.</p>
     <a class="cta" href="../app/bep-builder.html?lang=en" data-i18n>Build a BEP</a>
   </div>
 
-  <h2 data-i18n>What this page does not say</h2>
+  <h2 class="hi hi-info" data-i18n>What this page does not say</h2>
   <ul>
     <li data-i18n>It does not say exports are useless. An export is the right tool when someone without the authoring software must use the model.</li>
     <li data-i18n>It does not say open standards are a bad idea. IDS and BCF are worth requiring, and ISO 19650 is a useful vocabulary.</li>
     <li data-i18n>It does not question anyone's motives. Much of the evidence on this page comes from buildingSMART and from open BIM's own advocates.</li>
   </ul>
 
-  <h2 id="sources" data-i18n>Sources</h2>
+  <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
   <p class="note" data-i18n>Every link below was opened and checked on October 20 or 21, 2026. Page numbers are PDF pages. Quotes from French, Dutch and Japanese sources are our translations; English quotes are word for word.</p>
   <ol class="sources">
     <li id="s1">É. Poirier, C. Arnould, <a href="https://www.sqi.gouv.qc.ca/fileadmin/fdr_bim_gouv/les_principes_du_bim_ouvert_et_de_son_application_dans_les_projets_publics.pdf"><cite>Les principes du BIM ouvert et de son application dans les projets publics</cite></a>, Feuille de route gouvernementale pour la modélisation des données des infrastructures, <span data-i18n>version approved May 14, 2025</span>, p. 1, 2, 8, 11, 12, 13, 17, 19, 20, 23, 24, 25.</li>
@@ -361,5 +693,7 @@ only:fr-->
     <p data-i18n>OpenBEP is an independent open project. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under Apache 2.0. Source on <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
   </div>
 </footer>
+<script src="../assets/langlinks.js" defer></script>
+<script src="../assets/essay.js" defer></script>
 </body>
 </html>

@@ -3,25 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n>Pourquoi OpenBEP</title>
-<meta name="description" data-i18n-attr content="Un BIM flou, c’est un BIM inutile. Les faits derrière OpenBEP, avec un lien vers chaque source.">
+<title data-i18n>Pourquoi PGB ouvert</title>
+<meta name="description" data-i18n-attr content="Un BIM flou, c’est un BIM inutile. Les faits derrière PGB ouvert, avec un lien vers chaque source.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="Pourquoi PGB ouvert">
+<meta property="og:description" data-i18n-attr content="Un BIM flou, c’est un BIM inutile. Les faits derrière PGB ouvert, avec un lien vers chaque source.">
+<meta property="og:url" content="https://openbep.com/why/fr/">
+<meta property="og:image" content="https://openbep.com/assets/og/why-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://openbep.com/why/">
 <link rel="alternate" hreflang="fr" href="https://openbep.com/why/fr/">
 <link rel="alternate" hreflang="ja" href="https://openbep.com/why/ja/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../why.css">
+<link rel="stylesheet" href="../why.css?v=a6230e49">
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
+<link rel="stylesheet" href="../../assets/icons.css?v=a8208fb5">
 </head>
 <body>
 <!-- English is the master. Other languages are generated from the dictionary,
      translations/canbim_strings.csv, by translations/build_pages.py: edit the dictionary, not the generated pages. -->
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../app/bep-builder.html?lang=fr">OpenBEP</a>
+    <a class="brand" href="../../app/bep-builder.html?lang=fr">PGB ouvert</a>
     <nav class="top-links">
       <a href="../../formats/fr/" data-i18n>Pourquoi un format de fichier ne règle pas le problème</a>
-      <a href="../../app/bep-builder.html?lang=fr" data-i18n>Ouvrir le générateur de PEB</a>
+      <a href="../../app/bep-builder.html?lang=fr" data-i18n>Ouvrir le générateur de PGB</a>
       <ul class="lang" data-lang-switcher data-root=".././">
         <li><a href=".././" hreflang="en" lang="en">English</a></li>
         <li><a href=".././fr/" hreflang="fr" lang="fr">Français</a></li>
@@ -32,14 +43,62 @@
 </header>
 
 <main class="wrap">
-  <h1 data-i18n>Pourquoi OpenBEP</h1>
+  <h1 data-i18n>Pourquoi PGB ouvert</h1>
   <p class="lede" data-i18n><strong>Un BIM flou, c’est un BIM inutile.</strong></p>
+  <figure class="why-ill">
+    <svg viewBox="0 0 500 270" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="wi-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern>
+        <pattern id="wi-hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern>
+      </defs>
+      <rect width="500" height="270" fill="url(#wi-gp)"/>
+      <line class="ground" x1="214" y1="210" x2="430" y2="210"/>
+      <rect x="214" y="211" width="216" height="8" fill="url(#wi-hp)"/>
+      <circle class="solid" cx="80" cy="207" r="13"/>
+      <path class="solid" d="M52 252q0-26 28-26q28 0 28 26z"/>
+      <line class="rail" x1="214" y1="246" x2="472" y2="246"/>
+      <g class="wi-stage">
+        <g class="wi-cloud">
+          <g class="cl-o"><circle cx="62" cy="108" r="22"/><circle cx="84" cy="84" r="26"/><circle cx="116" cy="88" r="24"/><circle cx="132" cy="112" r="20"/><circle cx="98" cy="116" r="24"/><circle cx="82" cy="184" r="3"/><circle cx="87" cy="167" r="5"/></g>
+          <g class="cl-f"><circle cx="62" cy="108" r="22"/><circle cx="84" cy="84" r="26"/><circle cx="116" cy="88" r="24"/><circle cx="132" cy="112" r="20"/><circle cx="98" cy="116" r="24"/><circle cx="82" cy="184" r="3"/><circle cx="87" cy="167" r="5"/></g>
+          <text class="big" x="96" y="110" text-anchor="middle">BIM<tspan class="q" dx="3">?</tspan></text>
+        </g>
+        <g class="wi-doc">
+          <path class="solid" d="M46 34h76l16 16v100h-92z"/><path class="ln" d="M122 34v16h16"/>
+          <text class="big" x="58" y="62" data-i18n>PGB</text><line class="thin" x1="58" y1="71" x2="126" y2="71"/>
+          <g class="row r1"><rect x="58" y="82" width="12" height="12" rx="2"/><path d="M61 88l2.5 2.5l4-5"/><line x1="79" y1="85" x2="126" y2="85"/><line x1="79" y1="92" x2="110" y2="92"/></g>
+          <g class="row r2"><rect x="58" y="104" width="12" height="12" rx="2"/><path d="M61 110l2.5 2.5l4-5"/><line x1="79" y1="107" x2="126" y2="107"/><line x1="79" y1="114" x2="116" y2="114"/></g>
+          <g class="row r3"><rect x="58" y="126" width="12" height="12" rx="2"/><path d="M61 132l2.5 2.5l4-5"/><line x1="79" y1="129" x2="126" y2="129"/><line x1="79" y1="136" x2="104" y2="136"/></g>
+        </g>
+        <g class="wi-arrow"><path class="shaft" pathLength="1" d="M148 104H218"/><path class="head" d="M211 98l8 6l-8 6"/></g>
+        <g class="wi-pc st">
+          <g class="solid"><rect x="240" y="86" width="8" height="118"/><rect x="316" y="86" width="8" height="118"/><rect x="392" y="86" width="8" height="118"/>
+          <rect x="234" y="204" width="172" height="6"/><rect x="234" y="142" width="172" height="6"/><rect x="234" y="80" width="172" height="6"/></g>
+        </g>
+        <g class="wi-pc fa">
+          <rect class="solid" x="250" y="88" width="64" height="114"/>
+          <g class="glass"><rect x="262" y="100" width="16" height="28"/><rect x="286" y="100" width="16" height="28"/><rect x="260" y="160" width="20" height="24"/><rect x="290" y="162" width="16" height="40"/></g>
+        </g>
+        <g class="wi-pc me">
+          <path class="duct" d="M374 92h10v62h4v10h-60v-10h46z"/>
+          <path class="thin" style="opacity:1" d="M340 164l-3 6h14l-3-6M360 164l-3 6h14l-3-6"/>
+        </g>
+        <g class="wi-x"><g transform="translate(318 96)"><circle r="7"/><path d="M-3-3l6 6M3-3l-6 6"/></g><g transform="translate(404 138)"><circle r="7"/><path d="M-3-3l6 6M3-3l-6 6"/></g><g transform="translate(300 196)"><circle r="7"/><path d="M-3-3l6 6M3-3l-6 6"/></g></g>
+        <g class="tag t1"><line x1="250" y1="58" x2="256" y2="96"/><circle cx="256" cy="96" r="3"/><rect x="216" y="40" width="62" height="19" rx="4"/><text x="247" y="53.5" text-anchor="middle">LOD 300</text></g>
+        <g class="tag t2"><line x1="379" y1="58" x2="379" y2="112"/><circle cx="379" cy="112" r="3"/><rect x="348" y="40" width="62" height="19" rx="4"/><text x="379" y="53.5" text-anchor="middle">LOD 200</text></g>
+        <g class="tag t3"><line x1="396" y1="176" x2="426" y2="176"/><circle cx="396" cy="176" r="3"/><rect x="426" y="166.5" width="62" height="19" rx="4"/><text x="457" y="180" text-anchor="middle">LOD 350</text></g>
+        <path class="prog" pathLength="1" d="M214 246H330"/>
+      </g>
+      <g class="ms"><path d="M250 240l6 6l-6 6l-6-6z"/><path d="M410 240l6 6l-6 6l-6-6z"/><path d="M330 240l6 6l-6 6l-6-6z"/></g>
+      <g class="wi-stage"><g class="wi-ok"><circle cx="330" cy="246" r="11"/><path d="M324.5 246.5l4 4l7-8.5"/></g></g>
+    </svg>
+  </figure>
   <p data-i18n>D’après notre expérience, bien des donneurs d’ouvrage sont passés du DAO au BIM en demandant simplement « le BIM ». Ils ne disent pas à quoi serviront les maquettes, de quels usages BIM ils ont besoin, ce que chaque partie doit livrer, ni quand. Résultat : chaque firme modélise à sa façon, les maquettes ne fonctionnent pas ensemble et le donneur d’ouvrage se retrouve avec des fichiers que personne n’utilise.</p>
-  <p data-i18n>OpenBEP est une trousse libre et gratuite qui part des usages dont le donneur d’ouvrage a vraiment besoin et en tire tout le reste : le plan d’exécution BIM (PEB), le niveau de développement de chaque élément, les paramètres que chaque élément doit porter et les vérifications à chaque jalon.</p>
-  <p data-i18n>Le PEB est le document qui traduit les exigences BIM du donneur d’ouvrage en qui modélise quoi, à quel niveau, pour quand, et comment c’est vérifié.</p>
+  <p data-i18n>PGB ouvert est une trousse libre et gratuite qui part des usages dont le donneur d’ouvrage a vraiment besoin et en tire tout le reste : le plan de gestion BIM (PGB), le niveau de développement de chaque élément, les paramètres que chaque élément doit porter et les vérifications à chaque jalon.</p>
+  <p data-i18n>Le PGB est le document qui traduit les exigences BIM du donneur d’ouvrage en qui modélise quoi, à quel niveau, pour quand, et comment c’est vérifié.</p>
 
   <div class="box key">
-    <h2 data-i18n>Le problème en cinq points</h2>
+    <h2 class="hi hi-issue" data-i18n>Le problème en cinq points</h2>
     <ul>
       <li data-i18n>Les donneurs d’ouvrage demandent du BIM sans dire à quoi il doit servir.</li>
       <li data-i18n>Chaque donneur d’ouvrage rédige ses propres définitions, gabarits et clauses contractuelles.</li>
@@ -47,20 +106,34 @@
       <li data-i18n>Les données se rendent rarement jusqu’aux gens qui exploitent le bâtiment après la remise de l’ouvrage.</li>
       <li data-i18n>Le programme officiel n’a pas suivi : le programme d’études collégiales en Technologie de l’architecture date de 2004 et ne mentionne pas le BIM.</li>
     </ul>
-    <p data-i18n>La réponse d’OpenBEP est <a href="#fix">plus bas</a> : partir des usages dont le donneur d’ouvrage a besoin, et en tirer le plan, les exigences et les vérifications.</p>
+    <p data-i18n>La réponse de PGB ouvert est <a href="#fix">plus bas</a> : partir des usages dont le donneur d’ouvrage a besoin, et en tirer le plan, les exigences et les vérifications.</p>
   </div>
 
   <p class="note" data-i18n>Ce sont des retards structurels, pas de la mauvaise foi. Une bonne partie des constats ci-dessous, surtout pour le Québec, a été publiée par les donneurs d’ouvrage eux-mêmes. C’est justement cette franchise qui permet de s’améliorer.</p>
 
-  <h2 data-i18n>Ce que montrent les faits</h2>
+  <h2 class="hi hi-dashboard" data-i18n>Ce que montrent les faits</h2>
+  <figure class="why-ill why-count">
+    <svg viewBox="0 0 500 190" aria-hidden="true" focusable="false">
+      <rect width="500" height="190" fill="url(#wi-gp)"/>
+      <g class="wa-tiles"><g style="--i:0"><rect class="solid" x="40" y="40" width="18" height="18" rx="3"/><rect class="glass" x="45" y="45" width="8" height="8"/></g><g style="--i:1"><rect class="solid" x="64" y="40" width="18" height="18" rx="3"/><rect class="glass" x="69" y="45" width="8" height="8"/></g><g style="--i:2"><rect class="solid" x="88" y="40" width="18" height="18" rx="3"/><rect class="glass" x="93" y="45" width="8" height="8"/></g><g style="--i:3"><rect class="solid" x="112" y="40" width="18" height="18" rx="3"/><rect class="glass" x="117" y="45" width="8" height="8"/></g><g style="--i:4"><rect class="solid" x="136" y="40" width="18" height="18" rx="3"/><rect class="glass" x="141" y="45" width="8" height="8"/></g><g style="--i:5"><rect class="solid" x="160" y="40" width="18" height="18" rx="3"/><rect class="glass" x="165" y="45" width="8" height="8"/></g><g style="--i:6"><rect class="solid" x="40" y="64" width="18" height="18" rx="3"/><rect class="glass" x="45" y="69" width="8" height="8"/></g><g style="--i:7"><rect class="solid" x="64" y="64" width="18" height="18" rx="3"/><rect class="glass" x="69" y="69" width="8" height="8"/></g><g style="--i:8"><rect class="solid" x="88" y="64" width="18" height="18" rx="3"/><rect class="glass" x="93" y="69" width="8" height="8"/></g><g style="--i:9"><rect class="solid" x="112" y="64" width="18" height="18" rx="3"/><rect class="glass" x="117" y="69" width="8" height="8"/></g><g style="--i:10"><rect class="solid" x="136" y="64" width="18" height="18" rx="3"/><rect class="glass" x="141" y="69" width="8" height="8"/></g><g style="--i:11"><rect class="solid" x="160" y="64" width="18" height="18" rx="3"/><rect class="glass" x="165" y="69" width="8" height="8"/></g><g style="--i:12"><rect class="solid" x="40" y="88" width="18" height="18" rx="3"/><rect class="glass" x="45" y="93" width="8" height="8"/></g><g style="--i:13"><rect class="solid" x="64" y="88" width="18" height="18" rx="3"/><rect class="glass" x="69" y="93" width="8" height="8"/></g><g style="--i:14"><rect class="solid" x="88" y="88" width="18" height="18" rx="3"/><rect class="glass" x="93" y="93" width="8" height="8"/></g><g style="--i:15"><rect class="solid" x="112" y="88" width="18" height="18" rx="3"/><rect class="glass" x="117" y="93" width="8" height="8"/></g><g style="--i:16"><rect class="solid" x="136" y="88" width="18" height="18" rx="3"/><rect class="glass" x="141" y="93" width="8" height="8"/></g><g style="--i:17"><rect class="solid" x="160" y="88" width="18" height="18" rx="3"/><rect class="glass" x="165" y="93" width="8" height="8"/></g></g>
+      <g class="wa-up"><path class="wa-stair" pathLength="1" d="M40 162h28v-7h28v-7h28v-7h28v-7h20"/><path class="wa-head" d="M168 128l7 6l-7 6"/></g>
+      <text class="wa-ne" x="246" y="112" text-anchor="middle">≠</text>
+      <path class="wa-track" d="M310 138A62 62 0 0 1 434 138"/>
+      <path class="wa-ticks" d="M300.0 138.0L294.0 138.0M321.1 87.1L316.8 82.8M372.0 66.0L372.0 60.0M422.9 87.1L427.2 82.8M444.0 138.0L450.0 138.0"/>
+      <line class="ground" x1="298" y1="139" x2="446" y2="139"/>
+      <text class="big q" x="372" y="116" text-anchor="middle">?</text>
+      <g class="wa-needle"><line x1="372" y1="138" x2="324" y2="138"/></g>
+      <circle class="wa-hub" cx="372" cy="138" r="5.5"/>
+    </svg>
+  </figure>
 
   <h3 data-i18n>Au Québec</h3>
   <ul class="evidence">
     <li data-i18n>La feuille de route gouvernementale (2021-2026) visait à faire du BIM une exigence pour les projets d’infrastructure publique. Mais chaque donneur d’ouvrage public trace son propre chemin : « Chacun établira ainsi sa propre feuille de route ».<sup><a href="#s1">1</a></sup></li>
-    <li data-i18n>Les progrès sont présentés comme un décompte : de 182 à 265 projets « en BIM » en un an, ce que le document présente comme le signe que le virage numérique est bien amorcé.<sup><a href="#s2">2</a></sup> Ce qui compte comme projet BIM dépend de chaque donneur d’ouvrage. Montréal distingue les « projets-tests », où des professionnels ou des entrepreneurs ont choisi de modéliser de leur propre initiative, des projets-pilotes encadrés par les exigences BIM de la Ville. Deux de ses 19 projets de bâtiment sont des projets-pilotes, avec un PEB et un accompagnement dédié.<sup><a href="#s2">2</a></sup> Le ministère des Transports et de la Mobilité durable décrit ses 23 projets comme de la conception 3D, premier jalon de sa propre feuille de route BIM, et juge qu’il est encore trop tôt pour en chiffrer les bénéfices.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n>Les progrès sont présentés comme un décompte : de 182 à 265 projets « en BIM » en un an, ce que le document présente comme le signe que le virage numérique est bien amorcé.<sup><a href="#s2">2</a></sup> Ce qui compte comme projet BIM dépend de chaque donneur d’ouvrage. Montréal distingue les « projets-tests », où des professionnels ou des entrepreneurs ont choisi de modéliser de leur propre initiative, des projets-pilotes encadrés par les exigences BIM de la Ville. Deux de ses 19 projets de bâtiment sont des projets-pilotes, avec un PGB et un accompagnement dédié.<sup><a href="#s2">2</a></sup> Le ministère des Transports et de la Mobilité durable décrit ses 23 projets comme de la conception 3D, premier jalon de sa propre feuille de route BIM, et juge qu’il est encore trop tôt pour en chiffrer les bénéfices.<sup><a href="#s2">2</a></sup></li>
     <li data-i18n>L’étude sur les indicateurs de la feuille de route constate elle-même que la démarche repose sur « une hypothèse d’amélioration avec peu de données probantes ».<sup><a href="#s3">3</a></sup> Les cinq donneurs d’ouvrage interviewés saisissent leurs données de performance au moins en partie manuellement, le plus souvent dans Excel.<sup><a href="#s3">3</a></sup> L’étude a retenu 17 mesures en avril 2026, après la fin de la feuille de route, et note l’absence de données historiques fiables pour comparer.<sup><a href="#s3">3</a></sup></li>
     <li data-i18n>Chaque donneur d’ouvrage établit encore ses propres définitions contractuelles pour le BIM, et le groupe de travail des donneurs d’ouvrage sur les aspects légaux demande des définitions communes.<sup><a href="#s4">4</a></sup> Le BIM ouvert est jugé « naturellement souhaitable », pas obligatoire.<sup><a href="#s5">5</a></sup></li>
-    <li data-i18n>Un gabarit de PEB commun à tous les donneurs d’ouvrage publics a été entamé en 2024-2025 et annoncé pour la cinquième année de la feuille de route.<sup><a href="#s2">2</a></sup> Le gabarit d’exigences BIM des donneurs d’ouvrage, publié en 2026, indique qu’un gabarit de PEB « a été développé et est disponible pour adaptation au contexte de chaque DOP ».<sup><a href="#s19">19</a></sup> En octobre 2026, nous ne l’avons pas trouvé publié dans les pages publiques de la feuille de route.</li>
+    <li data-i18n>Un gabarit de PGB commun à tous les donneurs d’ouvrage publics a été entamé en 2024-2025 et annoncé pour la cinquième année de la feuille de route.<sup><a href="#s2">2</a></sup> Le gabarit d’exigences BIM des donneurs d’ouvrage, publié en 2026, indique qu’un gabarit de PGB « a été développé et est disponible pour adaptation au contexte de chaque DOP ».<sup><a href="#s19">19</a></sup> En octobre 2026, nous ne l’avons pas trouvé publié dans les pages publiques de la feuille de route.</li>
     <li data-i18n>Dans un contrat de conception-construction à Montréal, le projet-pilote BIM a été annoncé alors que l’appel d’offres était déjà publié.<sup><a href="#s6">6</a></sup> La Commission permanente sur l’examen des contrats a jugé le processus conforme. L’exemple montre un projet-pilote BIM annoncé alors que l’appel d’offres était déjà en cours.</li>
     <li data-i18n>Le programme d’études collégiales officiel du ministère de l’Éducation en Technologie de l’architecture (DEC 221.A0) date de 2004. Aucune de ses compétences ne mentionne le BIM, la maquette numérique ou un logiciel de modélisation.<sup><a href="#s7">7</a></sup> Certains cégeps enseignent Revit quand même, mais c’est un choix local, pas une exigence.</li>
     <li data-i18n>Les donneurs d’ouvrage s’entendent sur la suite. La mise à jour 2025 de la feuille de route indique que « l’ensemble des parties prenantes s’accorde sur la nécessité de poursuivre et de renforcer cette démarche au-delà de l’an 5 », notamment par « l’adoption de normes communes ».<sup><a href="#s2">2</a></sup></li>
@@ -82,31 +155,74 @@
     <li data-i18n>Une norme a besoin d’un organisme pour la tenir à jour. Le Danemark a inscrit une classification du bâtiment dans sa réglementation en 2007, sans organisme capable de la tenir à jour. L’industrie a prévenu qu’elle n’avait pas de porteur; elle a été déclarée inadéquate en 2010 et retirée de la réglementation en 2013.<sup><a href="#s17">17</a></sup><sup><a href="#s18">18</a></sup></li>
   </ul>
 
-  <h2 data-i18n>Ce qui fonctionne</h2>
+  <figure class="why-ill why-hand">
+    <svg viewBox="0 0 500 210" aria-hidden="true" focusable="false">
+      <rect width="500" height="210" fill="url(#wi-gp)"/>
+      <line class="rail" x1="250" y1="34" x2="250" y2="194"/>
+      <g class="wh-key"><circle cx="241" cy="20" r="5"/><path d="M246 20h14M255 20v4.500M260 20v4.500"/></g>
+      <g transform="translate(-210 31)"><path class="solid" d="M280 20l18 9v20l-18 9l-18-9v-20z"/><path class="ln" d="M262 29l18 9l18-9M280 38v20"/><path class="glass" d="M280 20l18 9l-18 9l-18-9z"/></g>
+      <path class="rail" d="M258 70H380"/>
+      <path class="wh-flow" d="M98 70H236q14 0 14 14v6"/><path class="wh-flow" d="M244.500 85l5.500 6l5.500-6"/>
+      <g class="wh-box"><rect class="solid" x="230" y="96" width="40" height="22" rx="2"/><path class="ln" d="M230 103h40M245 110h10"/></g>
+      <rect class="solid" x="392" y="44" width="44" height="52"/><g class="wh-dark"><rect x="400" y="52" width="9" height="8"/><rect x="419" y="52" width="9" height="8"/><rect x="400" y="66" width="9" height="8"/><rect x="419" y="66" width="9" height="8"/><rect x="400" y="80" width="9" height="8"/><rect x="419" y="80" width="9" height="8"/></g><line class="ground" x1="382" y1="96" x2="446" y2="96"/>
+      <g class="wh-sheet"><rect class="solid" x="453" y="72" width="24" height="24" rx="2"/><path class="thin" d="M453 80h24M453 88h24M461 72v24M469 72v24"/></g>
+      <g class="wh-no" transform="translate(436 44)"><circle r="7"/><path d="M-3-3l6 6M3-3l-6 6"/></g>
+      <g transform="translate(-210 121)"><path class="solid" d="M280 20l18 9v20l-18 9l-18-9v-20z"/><path class="ln" d="M262 29l18 9l18-9M280 38v20"/><path class="glass" d="M280 20l18 9l-18 9l-18-9z"/></g>
+      <path class="wh-flow" d="M98 160H382"/><path class="wh-flow" d="M376 154.500l6.500 5.500l-6.500 5.500"/>
+      <rect class="solid" x="392" y="134" width="44" height="52"/><g class="glass"><rect x="400" y="142" width="9" height="8"/><rect x="419" y="142" width="9" height="8"/><rect x="400" y="156" width="9" height="8"/><rect x="419" y="156" width="9" height="8"/><rect x="400" y="170" width="9" height="8"/><rect x="419" y="170" width="9" height="8"/></g><line class="ground" x1="382" y1="186" x2="446" y2="186"/>
+      <g class="wh-yes" transform="translate(436 134)"><circle r="7.500"/><path d="M-3.500 0l2.500 2.800l4.500-5.500"/></g>
+      <g class="wh-d1"><circle cx="100" cy="70" r="3.500"/><circle cx="100" cy="70" r="3.500"/><circle cx="100" cy="70" r="3.500"/></g>
+      <g class="wh-d2"><circle cx="100" cy="160" r="3.500"/><circle cx="100" cy="160" r="3.500"/><circle cx="100" cy="160" r="3.500"/></g>
+    </svg>
+  </figure>
+
+  <h2 class="hi hi-check" data-i18n>Ce qui fonctionne</h2>
   <p data-i18n>Les cas qui tiennent la route ont un point en commun : le donneur d’ouvrage définit ce dont il a besoin, l’inscrit au contrat et le vérifie.</p>
+  <figure class="why-ill why-works">
+    <svg viewBox="0 0 500 200" aria-hidden="true" focusable="false">
+      <rect width="500" height="200" fill="url(#wi-gp)"/>
+      <g class="ww-cv"><path class="k1" pathLength="1" d="M66 31.5C128 31.5 124 100 186 100"/><path class="k2" pathLength="1" d="M66 65.5C128 65.5 124 100 186 100"/><path class="k3" pathLength="1" d="M66 99.5C128 99.5 124 100 186 100"/><path class="k4" pathLength="1" d="M66 133.5C128 133.5 124 100 186 100"/><path class="k5" pathLength="1" d="M66 167.5C128 167.5 124 100 186 100"/></g>
+      <g class="ww-chip c1"><rect x="24" y="22" width="42" height="19" rx="4"/><text x="45" y="35.5" text-anchor="middle">QC</text></g><g class="ww-chip c2"><rect x="24" y="56" width="42" height="19" rx="4"/><text x="45" y="69.5" text-anchor="middle">ON</text></g><g class="ww-chip c3"><rect x="24" y="90" width="42" height="19" rx="4"/><text x="45" y="103.5" text-anchor="middle">HK</text></g><g class="ww-chip c4"><rect x="24" y="124" width="42" height="19" rx="4"/><text x="45" y="137.5" text-anchor="middle">NO</text></g><g class="ww-chip c5"><rect x="24" y="158" width="42" height="19" rx="4"/><text x="45" y="171.5" text-anchor="middle">UK</text></g>
+      <circle class="ww-dot" cx="187" cy="100" r="3.500"/>
+      <g class="ww-lk"><path class="m1" pathLength="1" d="M252 100H296"/><path class="m2" pathLength="1" d="M358 100H398"/></g>
+      <g class="ww-nd w1" transform="translate(166 62)"><g class="row"><rect x="38" y="16" width="10" height="10" rx="2"/><path d="M40.500 21l2 2l3.200-4"/><line x1="54" y1="21" x2="74" y2="21"/></g><g class="row"><rect x="38" y="33" width="10" height="10" rx="2"/><path d="M40.500 38l2 2l3.200-4"/><line x1="54" y1="38" x2="70" y2="38"/></g><g class="row"><rect x="38" y="50" width="10" height="10" rx="2"/><path d="M40.500 55l2 2l3.200-4"/><line x1="54" y1="55" x2="74" y2="55"/></g></g>
+      <g class="ww-nd w2" transform="translate(158 62)"><path class="solid" d="M150 12h26l10 10v42h-36z"/><path class="ln" d="M176 12v10h10"/><path class="thin" d="M157 30h22M157 37h22M157 44h14"/><path class="ww-sig" d="M157 56q2.500-6 5 0t5 0t5 0t5 0"/></g>
+      <g class="ww-nd w3 n5c"><circle cx="430" cy="100" r="20"/><path d="M420 100.500l7 7l13-15"/></g>
+    </svg>
+  </figure>
   <ul class="evidence">
-    <li data-i18n>Les donneurs d’ouvrage publics du Québec le disent déjà eux-mêmes. Leur gabarit commun d’exigences BIM de 2026 affirme que « la clé d’exigences BIM réussies est leur clarté, leur spécificité et leur alignement avec les objectifs du projet », et demande aux soumissionnaires d’y répondre avec un PEB à l’appel d’offres, puis de nouveau une fois le mandat obtenu.<sup><a href="#s19">19</a></sup></li>
-    <li data-i18n>La SQI publie un ensemble public complet : un guide, un cahier d’exigences contractuel, un dictionnaire des usages BIM, des niveaux d’information et un gabarit de PEB qui nomme 12 usages.<sup><a href="#s20">20</a></sup> Elle affirme que c’est au donneur d’ouvrage de « définir des exigences claires et précises ».<sup><a href="#s21">21</a></sup> Son dictionnaire définit un usage BIM comme une façon de répondre à « un ou des besoins du donneur d’ouvrage ».<sup><a href="#s22">22</a></sup> Pas de besoin exprimé, pas d’usage.</li>
-    <li data-i18n>Metrolinx (Ontario) publie ses propres exigences d’information, exige une réalisation selon ISO 19650 et un PEB dès l’appel d’offres, et fournit des gabarits de PEB.<sup><a href="#s23">23</a></sup></li>
+    <li data-i18n>Les donneurs d’ouvrage publics du Québec le disent déjà eux-mêmes. Leur gabarit commun d’exigences BIM de 2026 affirme que « la clé d’exigences BIM réussies est leur clarté, leur spécificité et leur alignement avec les objectifs du projet », et demande aux soumissionnaires d’y répondre avec un PGB à l’appel d’offres, puis de nouveau une fois le mandat obtenu.<sup><a href="#s19">19</a></sup></li>
+    <li data-i18n>La SQI publie un ensemble public complet : un guide, un cahier d’exigences contractuel, un dictionnaire des usages BIM, des niveaux d’information et un gabarit de PGB (que la SQI appelle PEB) qui nomme 12 usages.<sup><a href="#s20">20</a></sup> Elle affirme que c’est au donneur d’ouvrage de « définir des exigences claires et précises ».<sup><a href="#s21">21</a></sup> Son dictionnaire définit un usage BIM comme une façon de répondre à « un ou des besoins du donneur d’ouvrage ».<sup><a href="#s22">22</a></sup> Pas de besoin exprimé, pas d’usage.</li>
+    <li data-i18n>Metrolinx (Ontario) publie ses propres exigences d’information, exige une réalisation selon ISO 19650 et un PGB dès l’appel d’offres, et fournit des gabarits de PGB.<sup><a href="#s23">23</a></sup></li>
     <li data-i18n>Hong Kong exige qu’un gestionnaire BIM certifié dirige l’équipe BIM et, pour les appels d’offres lancés à partir d’avril 2025, les maquettes de conception incluses dans les documents d’appel d’offres ont une valeur contractuelle.<sup><a href="#s24">24</a></sup><sup><a href="#s25">25</a></sup></li>
     <li data-i18n>Quand les donneurs d’ouvrage mesurent, ils peuvent montrer des résultats. L’agence routière norvégienne a rapporté une économie nette moyenne de 11,5 % du coût de construction sur ses projets BIM, d’après des études sur le terrain.<sup><a href="#s26">26</a></sup> Hydro-Québec a rapporté des changements de l’ordre de 3,6 % du coût d’un projet BIM, contre 15 % à 18 % sur des projets semblables réalisés de façon traditionnelle.<sup><a href="#s1">1</a></sup> Une prison britannique a coûté environ 20 % de moins que la référence, avec le BIM comme un élément parmi d’autres, dont l’approvisionnement à livre ouvert en deux étapes et la sélection précoce des sous-traitants; le client a mis en garde contre le « BIM pour le BIM ».<sup><a href="#s27">27</a></sup><sup><a href="#s28">28</a></sup></li>
   </ul>
 
-  <h2 id="fix" data-i18n>Ce qu’OpenBEP y change</h2>
+  <h2 class="hi hi-plan" id="fix" data-i18n>Ce que PGB ouvert y change</h2>
   <div class="box fix">
+    <div class="why-ill why-chain">
+      <svg viewBox="0 0 560 76" aria-hidden="true" focusable="false">
+        <g class="lk"><path class="l1" pathLength="1" d="M82 38H142"/><path class="l2" pathLength="1" d="M194 38H254"/><path class="l3" pathLength="1" d="M306 38H366"/><path class="l4" pathLength="1" d="M418 38H478"/></g>
+        <g class="nd n1"><g class="row"><rect x="38" y="16" width="10" height="10" rx="2"/><path d="M40.5 21l2 2l3.2-4"/><line x1="54" y1="21" x2="74" y2="21"/></g><g class="row"><rect x="38" y="33" width="10" height="10" rx="2"/><path d="M40.5 38l2 2l3.2-4"/><line x1="54" y1="38" x2="70" y2="38"/></g><g class="row"><rect x="38" y="50" width="10" height="10" rx="2"/><path d="M40.5 55l2 2l3.2-4"/><line x1="54" y1="55" x2="74" y2="55"/></g></g>
+        <g class="nd n2"><path class="solid" d="M150 12h26l10 10v42h-36z"/><path class="ln" d="M176 12v10h10"/><text class="sm" x="168" y="37" text-anchor="middle" data-i18n>PGB</text><path class="thin" d="M157 45h22M157 52h22M157 59h14"/></g>
+        <g class="nd n3"><path class="solid" d="M280 20l18 9v20l-18 9l-18-9v-20z"/><path class="ln" d="M262 29l18 9l18-9M280 38v20"/><path class="glass" d="M280 20l18 9l-18 9l-18-9z"/><text class="sm" x="280" y="13" text-anchor="middle">LOD</text></g>
+        <g class="nd n4"><rect class="solid" x="372" y="16" width="40" height="44" rx="3"/><path class="thin" d="M372 30.700h40M372 45.300h40M388 16v44"/><g class="glass"><rect x="376" y="20.5" width="8" height="6"/><rect x="376" y="35" width="8" height="6"/><rect x="376" y="49.5" width="8" height="6"/></g><path class="ln" d="M393 23.500h14M393 38h10M393 52.500h14"/></g>
+        <g class="nd n5"><circle cx="504" cy="38" r="20"/><path d="M494 38.500l7 7l13-15"/></g>
+      </svg>
+    </div>
     <ul>
       <li data-i18n><strong>Les usages d’abord.</strong> Le donneur d’ouvrage choisit les usages BIM dont il a besoin, à toutes les étapes. Tout le reste en découle.</li>
-      <li data-i18n><strong>Un plan, pas une promesse.</strong> Le générateur de PEB transforme ces usages en un plan avec des livrables, des dates, des responsabilités et des approbations.</li>
+      <li data-i18n><strong>Un plan, pas une promesse.</strong> Le générateur de PGB transforme ces usages en un plan avec des livrables, des dates, des responsabilités et des approbations.</li>
       <li data-i18n><strong>Un niveau de développement par élément.</strong> Chaque élément reçoit la géométrie et l’information dont ses usages ont besoin, sans plus.</li>
       <li data-i18n><strong>Une seule liste de paramètres.</strong> Une liste commune de paramètres partagés Revit pour le Canada, avec des libellés en anglais et en français.</li>
       <li data-i18n><strong>Des vérifications à chaque jalon.</strong> La maquette est vérifiée par rapport au plan, et une fiche de suivi montre qui a livré quoi.</li>
       <li data-i18n><strong>Libre et gratuit.</strong> Le code et les textes sont sous licence libre : tout donneur d’ouvrage peut les utiliser et les améliorer.</li>
     </ul>
-    <a class="cta" href="../../app/bep-builder.html?lang=fr&amp;step=1" data-i18n>Bâtir un PEB</a>
+    <a class="cta" href="../../app/bep-builder.html?lang=fr&amp;step=1" data-i18n>Bâtir un PGB</a>
     <p class="note" data-i18n>Gratuit, dans votre navigateur, sans compte.</p>
   </div>
 
-  <h2 id="sources" data-i18n>Sources</h2>
+  <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
   <p class="note" data-i18n>Chaque lien ci-dessous a été ouvert et vérifié le 19 octobre 2026. Les numéros de page sont ceux du fichier PDF. Quand un chiffre est déclaré par l’organisme lui-même ou rapporté par un tiers, le texte ci-dessus le précise.</p>
   <ol class="sources">
     <li id="s1">Gouvernement du Québec, <a href="https://sqi.gouv.qc.ca/fileadmin/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2024.pdf"><cite>Feuille de route gouvernementale pour la modélisation des données des infrastructures (2021-2026)</cite>, mise à jour au 31 mars 2024</a>, p. 3, 20, 62.</li>
@@ -128,7 +244,7 @@
     <li id="s17">Digital Konvergens, <a href="https://ing.dk/artikel/kronik-store-revner-i-det-digitale-byggeri"><cite>Kronik: Store revner i Det Digitale Byggeri</cite></a>, Ingeniøren, 2008-12-05.</li>
     <li id="s18">A. Larsen, <a href="https://projekter.aau.dk/projekter/files/175820618/Bips_rolle_i_digitaliseringen_af_den_danske_byggeindustri.pdf"><cite>Bips rolle i digitaliseringen af den danske byggeindustri</cite></a>, Aalborg University, 2014.</li>
     <li id="s19">FdR-BIM Gouv., <a href="https://www.sqi.gouv.qc.ca/fileadmin/fdr_bim_gouv/fdrbim_gabarit_exigences_bim.pdf"><cite>Gabarit de cahier d’exigences BIM – Document de référence pour les DOP</cite></a>, 2026, p. 4–5.</li>
-    <li id="s20">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/expertises/pratiques-integrees-bim-pci/outils-dencadrement-des-pratiques-bim-pci"><cite>Outils d’encadrement des pratiques BIM-PCI</cite></a>, <span data-i18n>dont le</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-040-013_peb.docx" data-i18n>gabarit de PEB</a> <span data-i18n>et le</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-030.079_-exigences_bim_web.pdf"><cite>Cahier des exigences BIM de projet</cite></a>, 2025.</li>
+    <li id="s20">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/expertises/pratiques-integrees-bim-pci/outils-dencadrement-des-pratiques-bim-pci"><cite>Outils d’encadrement des pratiques BIM-PCI</cite></a>, <span data-i18n>dont le</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-040-013_peb.docx" data-i18n>gabarit de PGB</a> <span data-i18n>et le</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-030.079_-exigences_bim_web.pdf"><cite>Cahier des exigences BIM de projet</cite></a>, 2025.</li>
     <li id="s21">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/rf-gp-030.043_-_guide_d_application_du_bim_a_la_sqi.pdf"><cite>Guide d’application du BIM à la SQI</cite></a>, 2025, p. 21.</li>
     <li id="s22">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/rf-pi-020.002_-_appendice_b_dictionnaire_usages.pdf"><cite>Appendice B – Dictionnaire des usages BIM</cite></a>, p. 4.</li>
     <li id="s23">Metrolinx, <a href="https://assets.metrolinx.com/image/upload/v1750963181/Documents/Engineering/Metrolinx_Exchange_Information_Requirements_BIM.pdf"><cite>Metrolinx Exchange Information Requirements (BIM)</cite>, MX-ALM-GDC-003</a>, 2025-06.</li>
@@ -142,9 +258,11 @@
 
 <footer>
   <div class="wrap">
-    <p data-i18n>OpenBEP est un projet libre et indépendant. Textes sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, code sous licence Apache 2.0. Code source sur <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
+    <p data-i18n>PGB ouvert est un projet libre et indépendant. Textes sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, code sous licence Apache 2.0. Code source sur <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
   </div>
 </footer>
 <script src="../languages.js"></script>
+<script src="../../assets/langlinks.js" defer></script>
+<script src="../../assets/essay.js" defer></script>
 </body>
 </html>

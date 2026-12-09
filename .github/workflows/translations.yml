@@ -24,8 +24,12 @@ jobs:
         run: python3 shared-parameters/bsdd/build_bsdd.py --check
       - name: Naming lists page built from its sources
         run: python3 names/build_names.py --check
+      - name: Stylesheet links carry the current version (no stale CSS after a release)
+        run: python3 translations/tools/css_version.py --check
       - name: Family library list
         run: python3 library/check_library.py
+      - name: Saint-Michel renovation building and plan built from their scripts
+        run: python3 montreal/renovation/tools/make_building.py --check && python3 montreal/tools/plan_fr.py --check && python3 montreal/renovation/tools/make_plan.py --check
       - name: Compliance example built from its script
         run: python3 compliance/build_example.py --check
       - name: Lookup rules
@@ -37,6 +41,15 @@ jobs:
         run: node compliance/test/test_reqeval.js
       - name: Montreal simulation and add-in read list built from their scripts
         run: node montreal/tools/simulate.js --check && node compliance/tools/read_plan.js montreal/plan/OpenBEP-requirements-montreal.json revit-addin/OpenBepSync/test/snapshot-read-plan-montreal.json --check
+      - name: School add-in read list built from its script
+        run: node compliance/tools/read_plan.js revit-addin/OpenBepSync/test/OpenBEP-requirements-school-example.json revit-addin/OpenBepSync.Tests/fixtures/snapshot-read-plan-school.json --check
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Revit add-in offline tests, and its snapshot read by the series script
+        run: OPENBEP_SNAPSHOT_OUT=/tmp/addin-snapshot.json dotnet test revit-addin/OpenBepSync.Tests && node compliance/test/test_addin_snapshot.js /tmp/addin-snapshot.json
+      - name: Links between pages keep the reader's language (French page to French page, Japanese to Japanese)
+        run: node translations/tools/lang_links.js --gaps
       - name: Open every page and list what it shows
         run: node translations/tools/crawl_app.js
       - name: Requirement file gives the Builder's own check result
@@ -46,6 +59,14 @@ jobs:
       - name: Model page drills to one element with any results file
         run: node compliance/test/test_model.js
       - name: Montreal plan opens with 0 blocking issues and gives the committed requirement file
-        run: node montreal/tools/test_plan.js
+        run: node montreal/tools/test_plan.js && node montreal/tools/test_plan.js --plan bibliotheque
+      - name: Example plans are up to date with their generator
+        run: python3 examples/tools/make_examples.py --check
+      - name: Every example plan opens with 0 blocking issues and simulates a dashboard
+        run: node examples/tools/test_examples.js
+      - name: Example pages show what their plans say (facts, LOD matrix, teams)
+        run: node examples/tools/render_sheets.js --check
+      - name: No other region's rules in a plan (Canadian forms in Japan or US, Japan's overtime rules in Canada)
+        run: node translations/tools/region_guard.js
       - name: Dictionary, glossary and coverage
         run: python3 translations/check_i18n.py --app --strict

@@ -109,7 +109,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_FinishColour` | Finish colour / Couleur de finition | Text, type | Free text; e.g. White RAL 9010 | Air Terminals, Casework, Furniture, Furniture Systems, Plumbing Fixtures | Design review / authoring, Visualisation and photometric rendering | 300 |
 | `OB_FireResistanceRating` | Fire-resistance rating / Degré de résistance au feu | Text, type | Pattern; e.g. `1.5 h`, `1 h` | Duct Accessories | Optional (off unless the owner switches it on), for tags; the requirement is the minutes parameter | 300 |
 | `OB_FireResistanceRating_min` | Fire-resistance rating (min) / Degré de résistance au feu (min) | Integer, type | `0`, `20`, `30`, `45`, `60`, `90`, `120`, `180`, `240` (0 = no rating required) | Areas, Ceilings, Curtain Panels, Curtain Wall Mullions, Floors, HVAC Zones +10 | Code and accessibility compliance checking, Design review / authoring, Facility management / maintenance | 300 |
-| `OB_GrossWeight_kg` | Gross weight / Poids brut | Number, type | > 0 kg; e.g. 1850 | Electrical Equipment, Floors, Food Service Equipment, Lighting Fixtures, Mechanical Equipment, Medical Equipment +5 | 3D coordination / clash avoidance, Cost estimating, Design review / authoring, Prefabrication / digital fabrication | 350 |
+| `OB_GrossWeight` | Gross weight / Poids brut | Number, type | > 0 kg; e.g. 1850 | Electrical Equipment, Floors, Food Service Equipment, Lighting Fixtures, Mechanical Equipment, Medical Equipment +5 | 3D coordination / clash avoidance, Cost estimating, Design review / authoring, Prefabrication / digital fabrication | 350 |
 | `OB_InstallationDate` | Installation date / Date d'installation | Date (text), instance | YYYY-MM-DD; e.g. `2027-05-14` | Casework, Communication Devices, Curtain Panels, Curtain Wall Mullions, Data Devices, Doors +31 | Asset register, Facility management / maintenance, Handover / record model | 500 |
 | `OB_MountingType` | Mounting type / Type de montage | Code list (text), type | `CABLESPANNED`, `FREESTANDING`, `POLE_SIDE`, `POLE_TOP`, `RECESSED`, `SURFACE`, `SUSPENDED`, `TRACKMOUNTED`, `FLATFLUSH`, `LAYIN`, `BACKTOWALL`, `COUNTERTOP` (+15 more) | Air Terminals, Lighting Fixtures, Mechanical Equipment, Plumbing Fixtures | 3D coordination / clash avoidance, Cost estimating, Design review / authoring | 300 |
 | `OB_OwnerAssetIdentifier` | Owner asset identifier / Identifiant d'actif du propriétaire | Identifier (text), instance | Pattern; e.g. `AHU-0003`, `P-CHW-001` | Casework, Communication Devices, Curtain Panels, Curtain Wall Mullions, Data Devices, Doors +30 | Asset register, Facility management / maintenance | 500 |
@@ -150,7 +150,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `Volume` (built-in) | Volume / Volume | Volume, instance | > 0 m³; e.g. 173 | Areas, Floors, Rooms, Spaces, Structural Columns, Structural Foundations +2 | Cost estimating, Energy and load analysis, Quantity take-off | 300 |
 | `OB_AccessibleCeiling` | Accessible (demountable) ceiling / Plafond démontable | Yes/No, type | `Yes`, `No` | Ceilings | 3D coordination / clash avoidance, Facility management / maintenance | 300 |
 | `OB_AcousticRating` | Acoustic rating (STC / ASTC) / Indice de transmission du son | Text, type | Pattern; e.g. `STC 50`, `STC 45` | Curtain Panels, Curtain Wall Mullions, Doors, Floors, Structural Foundations, Walls +1 | Optional (off unless the owner switches it on), for tags; the requirement is `OB_STC` | 300 |
-| `OB_AirLeakageRate_Lsm2` | Air leakage rate / Taux d'infiltration d'air | Number, type | > 0 L/(s·m²); e.g. 0.3 | Curtain Panels, Curtain Wall Mullions, Walls, Windows | Energy and load analysis | 300 |
+| `OB_AirLeakageRate` | Air leakage rate / Taux d'infiltration d'air | Number, type | > 0 L/(s·m²); e.g. 0.3 | Curtain Panels, Curtain Wall Mullions, Walls, Windows | Energy and load analysis | 300 |
 | `OB_ASTC` | Apparent sound transmission class (ASTC) / Indice de transmission du son apparent (ITSA) | Integer, type | Whole number 20 to 80; e.g. 47 | Floors, Structural Foundations, Walls | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_BarrierFree` | Barrier-free (accessible) / Sans obstacles | Yes/No, type | `Yes`, `No` | Doors | Code and accessibility compliance checking | 300 |
 | `OB_BarrierFreeFeatures` | Barrier-free features / Conception sans obstacles | Yes/No, type | `Yes`, `No` | Areas, Floors, Landings, Ramps, Rooms, Runs +3 | Code and accessibility compliance checking | 300 |
@@ -160,7 +160,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_CeilingSystem` | Ceiling system / Système de plafond | Text, type | Free text; e.g. 600x600 mineral fibre on 24 mm grid | Ceilings | Cost estimating, Design review / authoring, Facility management / maintenance | 300 |
 | `OB_CombustibleConstruction` | Combustible construction / Construction combustible | Yes/No, type | `Yes`, `No` | Ceilings, Walls | Code and accessibility compliance checking | 300 |
 | `OB_CurtainWallSystem` | Curtain wall system / Système de mur-rideau | Text, type | Free text; e.g. Unitized, 150 mm thermally broken aluminium | Curtain Panels, Curtain Wall Mullions, Walls | Cost estimating, Design review / authoring | 300 |
-| `OB_DesignLoad_kNm` | Design load / Charge de calcul | Number, type | > 0 kN/m; e.g. 0.75 | Railings | Code and accessibility compliance checking, Design review / authoring | 300 |
+| `OB_DesignLineLoad` | Design load / Charge de calcul | Number, type | > 0 kN/m; e.g. 0.75 | Railings | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_DesignTemperatureSetPoints` | Design temperature set-points / Consignes de température de conception | Text, instance | Pattern; e.g. `21 heating / 24 cooling`, `20.5 heating / 23.5 cooling` | Areas, Rooms, Spaces | Commissioning, Energy and load analysis | 300 |
 | `OB_ExtendsToStructure` | Extends to structure / Jusqu'à la structure | Yes/No, type | `Yes`, `No` | Walls | 3D coordination / clash avoidance, Code and accessibility compliance checking, Cost estimating | 300 |
 | `OB_Finish` | Finish / Fini | Multiline text, type | Free text; e.g. White, fine fissured | Ceilings | Design review / authoring, Visualisation and photometric rendering | 300 |
@@ -190,15 +190,15 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_OccupantLoad` | Occupant load / Nombre de personnes | Integer, instance | ≥ 0; e.g. 32 | Areas, Rooms, Spaces | Code and accessibility compliance checking, Energy and load analysis | 300 |
 | `OB_OperationPartitioning` | Operation / partitioning / Mode d'ouverture | Code list (text), type | `SINGLE_PANEL`, `DOUBLE_PANEL_VERTICAL`, `DOUBLE_PANEL_HORIZONTAL`, `TRIPLE_PANEL_VERTICAL`, `TRIPLE_PANEL_BOTTOM`, `TRIPLE_PANEL_TOP`, `TRIPLE_PANEL_LEFT`, `TRIPLE_PANEL_RIGHT`, `TRIPLE_PANEL_HORIZONTAL`, `USERDEFINED`, `NOTDEFINED` | Windows | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_OperationType` | Operation type / Mode d'ouverture | Code list (text), type | `SINGLE_SWING_LEFT`, `SINGLE_SWING_RIGHT`, `DOUBLE_DOOR_SINGLE_SWING`, `DOUBLE_DOOR_SINGLE_SWING_OPPOSITE_LEFT`, `DOUBLE_DOOR_SINGLE_SWING_OPPOSITE_RIGHT`, `DOUBLE_SWING_LEFT`, `DOUBLE_SWING_RIGHT`, `DOUBLE_DOOR_DOUBLE_SWING`, `SLIDING_TO_LEFT`, `SLIDING_TO_RIGHT`, `DOUBLE_DOOR_SLIDING`, `FOLDING_TO_LEFT` (+13 more) | Doors | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_OutdoorAirVentilation_Ls` | Outdoor-air ventilation / Débit d'air neuf | Number, instance | > 0 L/s; e.g. 180 | Areas, Rooms, Spaces | Code and accessibility compliance checking, Energy and load analysis | 300 |
+| `OB_OutdoorAirVentilation` | Outdoor-air ventilation / Débit d'air neuf | Number, instance | > 0 L/s; e.g. 180 | Areas, Rooms, Spaces | Code and accessibility compliance checking, Energy and load analysis | 300 |
 | `OB_PartOfAnExit` | Part of an exit / Fait partie d'une issue | Yes/No, instance | `Yes`, `No` | Landings, Ramps, Runs, Stairs | Code and accessibility compliance checking | 300 |
 | `OB_PerformanceClass` | Performance class (NAFS) / Classe de performance (NAFS) | Text, type | Pattern; e.g. `CW-PG50`, `LC-PG35` | Curtain Panels, Curtain Wall Mullions, Walls, Windows | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_ProgramArea` | Program area / Superficie au programme | Area, instance | > 0 m²; e.g. 65 | Areas, Rooms, Spaces | Design review / authoring, Space management | 200 |
-| `OB_RatedLoad_kg` | Rated load / Charge nominale | Number, type | > 0 kg; e.g. 1600 | Specialty Equipment, Vertical Circulation | Code and accessibility compliance checking, Design review / authoring | 200 |
+| `OB_RatedLoad` | Rated load / Charge nominale | Number, type | > 0 kg; e.g. 1600 | Specialty Equipment, Vertical Circulation | Code and accessibility compliance checking, Design review / authoring | 200 |
 | `OB_RatedPassengers` | Rated passengers / Nombre de passagers | Integer, type | ≥ 1; e.g. 21 | Specialty Equipment, Vertical Circulation | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_RatedSpeed_ms` | Rated speed / Vitesse nominale | Number, type | > 0 m/s; e.g. 1.75 | Specialty Equipment, Vertical Circulation | Design review / authoring, Energy and load analysis | 300 |
+| `OB_RatedSpeed` | Rated speed / Vitesse nominale | Number, type | > 0 m/s; e.g. 1.75 | Specialty Equipment, Vertical Circulation | Design review / authoring, Energy and load analysis | 300 |
 | `OB_RegulatorDeviceNumber` | Regulator device number / Numéro d'enregistrement de l'appareil | Text, instance | Free text; e.g. TSSA-EL-004512 | Specialty Equipment, Vertical Circulation | Asset register, Facility management / maintenance, Handover / record model | 500 |
-| `OB_RequiredIlluminance_lx` | Required illuminance (space) / Éclairement requis (local) | Number, instance | > 0 lx; e.g. 500 | Areas, Rooms, Spaces | Lighting / daylighting analysis | 300 |
+| `OB_RequiredIlluminance` | Required illuminance (space) / Éclairement requis (local) | Number, instance | > 0 lx; e.g. 500 | Areas, Rooms, Spaces | Lighting / daylighting analysis | 300 |
 | `OB_RetroreflectiveSheeting` | Retroreflective sheeting / Pellicule rétroréfléchissante | Text, type | Pattern; e.g. `ASTM D4956 Type XI`, `ASTM D4956 Type III` | Generic Models, Signage, Specialty Equipment | Code and accessibility compliance checking, Cost estimating | 300 |
 | `OB_RoofingMembraneSystem` | Roofing membrane system / Système de membrane de toiture | Text, type | Free text; e.g. 2-ply SBS modified bitumen | Roofs | Cost estimating, Facility management / maintenance | 300 |
 | `OB_SecurityRating` | Security rating / Cote de sécurité | Text, type | Free text; e.g. Owner level 2 | Doors | Design review / authoring, Facility management / maintenance | 350 |
@@ -243,9 +243,9 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_ConcreteCover` | Concrete cover / Enrobage | Length, type | > 0 mm; e.g. 40 | Floors, Structural Area Reinforcement, Structural Columns, Structural Fabric Reinforcement, Structural Foundations, Structural Framing +2 | 3D coordination / clash avoidance, Code and accessibility compliance checking, Design review / authoring, Prefabrication / digital fabrication | 300 |
 | `OB_ConcreteExposureClass` | Concrete exposure class / Classe d'exposition | Code list (text), type | `C-XL`, `C-1`, `C-2`, `C-3`, `C-4`, `F-1`, `F-2`, `N`, `A-XL`, `A-1`, `A-2`, `A-3` (+4 more) | Floors, Structural Columns, Structural Foundations, Structural Framing, Walls | Code and accessibility compliance checking, Cost estimating, Design review / authoring | 300 |
 | `OB_DelegatedDesign` | Delegated (supplier) design / Conception déléguée | Yes/No, type | `Yes`, `No` | Structural Framing, Structural Trusses | Cost estimating, Design review / authoring | 300 |
-| `OB_DesignAxialResistance_kN` | Design axial resistance / Résistance axiale pondérée | Number, type | > 0 kN; e.g. 2400 | Structural Foundations | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_DesignBearingResistance_kPa` | Design bearing resistance / Résistance pondérée du sol | Number, instance | > 0 kPa; e.g. 225 | Structural Foundations | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_DesignLiveLoad_kPa` | Design live load / Surcharge d'utilisation | Number, instance | > 0 kPa; e.g. 4.8 | Floors, Structural Foundations | Code and accessibility compliance checking, Design review / authoring, Facility management / maintenance | 300 |
+| `OB_DesignAxialResistance` | Design axial resistance / Résistance axiale pondérée | Number, type | > 0 kN; e.g. 2400 | Structural Foundations | Code and accessibility compliance checking, Design review / authoring | 300 |
+| `OB_DesignBearingResistance` | Design bearing resistance / Résistance pondérée du sol | Number, instance | > 0 kPa; e.g. 225 | Structural Foundations | Code and accessibility compliance checking, Design review / authoring | 300 |
+| `OB_DesignLiveLoad` | Design live load / Surcharge d'utilisation | Number, instance | > 0 kPa; e.g. 4.8 | Floors, Structural Foundations | Code and accessibility compliance checking, Design review / authoring, Facility management / maintenance | 300 |
 | `OB_DiameterSection` | Diameter / section / Diamètre ou section | Text, type | Pattern; e.g. `610 dia.`, `HP310x110` | Structural Foundations | Cost estimating, Quantity take-off | 200 |
 | `OB_DrainageProvisions` | Drainage provisions / Dispositif de drainage | Multiline text, type | Free text; e.g. Perforated drain and free-draining backfill | Walls | Design review / authoring, Facility management / maintenance | 300 |
 | `OB_FireProtection` | Fire protection / Protection incendie | Text, type | Free text; e.g. Intumescent, 1 h | Structural Framing | Code and accessibility compliance checking, Cost estimating | 300 |
@@ -253,9 +253,9 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_IIC` | Impact insulation class (IIC) / Indice d’isolation aux bruits d’impact (IIC) | Integer, type | Whole number 20 to 80; e.g. 55 | Floors, Structural Foundations | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_InstallationRecord` | Installation record / Relevé de mise en place | Multiline text, instance | Free text; e.g. Driven 22.4 m, set 3 mm/blow | Structural Foundations | Existing conditions modelling / renovation, Handover / record model | 500 |
 | `OB_ReinforcementGrade` | Reinforcement grade / Nuance de l'armature | Text, type | Pattern; e.g. `CSA G30.18 400W`, `CSA G30.18 500W` | Structural Area Reinforcement, Structural Fabric Reinforcement, Structural Rebar | Cost estimating, Design review / authoring | 300 |
-| `OB_ReinforcementRatio_kgm3` | Reinforcement ratio / Taux d'armature | Number, type | > 0 kg/m³; e.g. 180 | Floors, Structural Area Reinforcement, Structural Columns, Structural Fabric Reinforcement, Structural Foundations, Structural Framing +2 | Cost estimating, Quantity take-off | 200 |
+| `OB_ReinforcementRatio` | Reinforcement ratio / Taux d'armature | Number, type | > 0 kg/m³; e.g. 180 | Floors, Structural Area Reinforcement, Structural Columns, Structural Fabric Reinforcement, Structural Foundations, Structural Framing +2 | Cost estimating, Quantity take-off | 200 |
 | `OB_Span` | Span / Portée | Length, instance | > 0 mm; e.g. 9000 | Floors, Structural Framing | Design review / authoring | 200 |
-| `OB_TotalMass_kg` | Total mass / Masse totale | Number, instance | > 0 kg; e.g. 1840 | Structural Area Reinforcement, Structural Fabric Reinforcement, Structural Rebar | Cost estimating, Quantity take-off | 350 |
+| `OB_TotalMass` | Total mass / Masse totale | Number, instance | > 0 kg; e.g. 1840 | Structural Area Reinforcement, Structural Fabric Reinforcement, Structural Rebar | Cost estimating, Quantity take-off | 350 |
 | `OB_WallSystem` | Wall system / Type de mur de soutènement | Text, type | Free text; e.g. Cast-in-place cantilever | Walls | Cost estimating, Design review / authoring | 200 |
 
 ### 04 Mechanical (60)
@@ -275,53 +275,53 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_CapacityControl` | Capacity control / Régulation de débit | Code list (text), type | `BLADEPITCHANGLE`, `DISCHARGEDAMPER`, `INLETVANE`, `TWOSPEED`, `VARIABLESPEEDDRIVE`, `OTHER`, `NOTKNOWN`, `UNSET` | Mechanical Equipment | Energy and load analysis | 300 |
 | `OB_CircuitType` | Circuit type / Type de circuit | Code list (text), type | `CLOSEDCIRCUITDRY`, `CLOSEDCIRCUITDRYWET`, `CLOSEDCIRCUITWET`, `OPENCIRCUIT`, `OTHER`, `NOTKNOWN`, `UNSET` | Mechanical Equipment | Design review / authoring | 300 |
 | `OB_Construction` | Construction (factory / site-built) / Construction | Code list (text), type | `CONSTRUCTEDONSITE`, `MANUFACTUREDITEM`, `OTHER`, `NOTKNOWN`, `UNSET` | Mechanical Equipment | Cost estimating, Prefabrication / digital fabrication | 300 |
-| `OB_CoolingCapacity_kW` | Cooling capacity / Puissance frigorifique | Number, type | > 0 kW; e.g. 1050 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
+| `OB_CoolingCapacity` | Cooling capacity / Puissance frigorifique | Number, type | > 0 kW; e.g. 1050 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
 | `OB_CrossSectionShape` | Cross-section shape / Forme de la section | Code list (text), type | `FLATOVAL`, `RECTANGULAR`, `ROUND`, `OTHER`, `NOTKNOWN`, `UNSET` | Duct Fittings, Ducts, Flex Ducts | 3D coordination / clash avoidance, Cost estimating | 200 |
 | `OB_DesignFlows` | Design flows (primary / secondary) / Débits de conception (primaire / secondaire) | Text, type | Pattern; e.g. `12.0 / 11.5`, `8 / 8` | Mechanical Equipment | Commissioning, Energy and load analysis | 300 |
-| `OB_DesignSupplyAirflow_Ls` | Design supply airflow / Débit d'air soufflé | Number, type | > 0 L/s; e.g. 9500 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
-| `OB_DesignSupplyTemperature_C` | Design supply temperature / Température d'alimentation de conception | Number, type | > 0 and ≤ 200 °C; e.g. 60 | Mechanical Equipment | Commissioning, Energy and load analysis | 300 |
-| `OB_DesignWetBulbTemperature_C` | Design wet-bulb temperature / Température humide de calcul | Number, type | ≥ -10 and ≤ 40 °C; e.g. 23 | Mechanical Equipment | Energy and load analysis | 300 |
+| `OB_DesignSupplyAirflow` | Design supply airflow / Débit d'air soufflé | Number, type | > 0 L/s; e.g. 9500 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
+| `OB_DesignSupplyTemperature` | Design supply temperature / Température d'alimentation de conception | Number, type | > 0 and ≤ 200 °C; e.g. 60 | Mechanical Equipment | Commissioning, Energy and load analysis | 300 |
+| `OB_DesignWetBulbTemperature` | Design wet-bulb temperature / Température humide de calcul | Number, type | ≥ -10 and ≤ 40 °C; e.g. 23 | Mechanical Equipment | Energy and load analysis | 300 |
 | `OB_DriveType` | Drive type / Type d'entraînement | Code list (text), type | `BELTDRIVE`, `COUPLING`, `DIRECTDRIVE`, `TRACTION_GEARED`, `TRACTION_GEARLESS`, `TRACTION_MRL`, `HYDRAULIC`, `HYDRAULIC_ROPED`, `OTHER`, `NOTKNOWN`, `UNSET` | Mechanical Equipment, Specialty Equipment, Vertical Circulation | Cost estimating, Energy and load analysis, Facility management / maintenance | 300 |
 | `OB_DynamicStaticRating` | Dynamic / static rating / Homologation dynamique / statique | Code list (text), type | `DYNAMIC`, `STATIC`, `OTHER`, `NOTKNOWN`, `UNSET` | Duct Accessories | Code and accessibility compliance checking | 300 |
-| `OB_ExternalStaticPressure_Pa` | External static pressure / Pression statique externe | Number, type | > 0 Pa; e.g. 500 | Mechanical Equipment | Commissioning, Energy and load analysis | 300 |
+| `OB_ExternalStaticPressure` | External static pressure / Pression statique externe | Number, type | > 0 Pa; e.g. 500 | Mechanical Equipment | Commissioning, Energy and load analysis | 300 |
 | `OB_FaceType` | Face type / Type de face | Code list (text), type | `DOUBLEDEFLECTION`, `EGGCRATE`, `FOURWAYPATTERN`, `LOUVERED`, `PERFORATED`, `SIGHTPROOF`, `SINGLEDEFLECTION`, `OTHER`, `NOTKNOWN`, `UNSET` | Air Terminals | Design review / authoring, Visualisation and photometric rendering | 300 |
 | `OB_FanArrangement` | Fan arrangement / Disposition du ventilateur | Code list (text), type | `BLOWTHROUGH`, `DRAWTHROUGH`, `OTHER`, `NOTKNOWN`, `UNSET` | Mechanical Equipment | Design review / authoring | 300 |
-| `OB_FanMotorPower_kW` | Fan motor power / Puissance moteur ventilateur | Number, type | > 0 kW; e.g. 15 | Mechanical Equipment | Cost estimating, Energy and load analysis | 300 |
+| `OB_FanMotorPower` | Fan motor power / Puissance moteur ventilateur | Number, type | > 0 kW; e.g. 15 | Mechanical Equipment | Cost estimating, Energy and load analysis | 300 |
 | `OB_FanPowered` | Fan-powered / Avec ventilateur | Yes/No, type | `Yes`, `No` | Duct Accessories, Mechanical Equipment | Energy and load analysis | 300 |
 | `OB_FilterRating` | Filter rating (MERV) / Cote de filtre (MERV) | Text, type | Pattern; e.g. `MERV 13`, `ISO ePM1 50%` | Mechanical Equipment | Design review / authoring, Facility management / maintenance | 300 |
 | `OB_FiringOperatingMode` | Firing / operating mode / Mode de fonctionnement | Code list (text), type | `FIXED`, `MODULATING`, `TWOSTEP`, `OTHER`, `NOTKNOWN`, `UNSET` | Mechanical Equipment | Commissioning, Energy and load analysis | 300 |
 | `OB_FlowArrangement` | Flow arrangement / Disposition des écoulements | Code list (text), type | `COUNTERFLOW`, `CROSSFLOW`, `MULTIPASS`, `PARALLELFLOW`, `OTHER`, `NOTKNOWN`, `UNSET` | Mechanical Equipment | Design review / authoring | 300 |
 | `OB_FullLoadEfficiency` | Full-load efficiency (COP) / Efficacité à pleine charge (COP) | Number, type | > 0 and ≤ 15; e.g. 6.1 | Mechanical Equipment | Energy and load analysis | 300 |
 | `OB_HasIntegralDamperControl` | Has integral damper / control / Registre intégré | Yes/No, type | `Yes`, `No` | Air Terminals | 3D coordination / clash avoidance, Commissioning | 350 |
-| `OB_HeatRecoveryEffectiveness_pct` | Heat-recovery effectiveness / Efficacité de récupération | Number, type | > 0 and ≤ 100 %; e.g. 70 | Mechanical Equipment | Energy and load analysis | 300 |
-| `OB_HeatRejectionCapacity_kW` | Heat rejection capacity / Puissance de refroidissement | Number, type | > 0 kW; e.g. 1250 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
-| `OB_HeatRejectionRate_kW` | Heat rejection rate / Taux de rejet thermique | Number, type | > 0 kW; e.g. 1230 | Mechanical Equipment | Energy and load analysis | 300 |
-| `OB_HeatTransferCapacity_kW` | Heat transfer capacity / Puissance d'échange | Number, type | > 0 kW; e.g. 800 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
-| `OB_HeatingCapacity_kW` | Heating capacity / Puissance calorifique | Number, type | > 0 kW; e.g. 220 | Mechanical Equipment | Energy and load analysis | 200 |
-| `OB_HeatingOutput_kW` | Heating output / Puissance utile | Number, type | > 0 kW; e.g. 610 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
+| `OB_HeatRecoveryEffectivenessPercent` | Heat-recovery effectiveness / Efficacité de récupération | Number, type | > 0 and ≤ 100 %; e.g. 70 | Mechanical Equipment | Energy and load analysis | 300 |
+| `OB_HeatRejectionCapacity` | Heat rejection capacity / Puissance de refroidissement | Number, type | > 0 kW; e.g. 1250 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
+| `OB_HeatRejectionRate` | Heat rejection rate / Taux de rejet thermique | Number, type | > 0 kW; e.g. 1230 | Mechanical Equipment | Energy and load analysis | 300 |
+| `OB_HeatTransferCapacity` | Heat transfer capacity / Puissance d'échange | Number, type | > 0 kW; e.g. 800 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
+| `OB_HeatingCapacity` | Heating capacity / Puissance calorifique | Number, type | > 0 kW; e.g. 220 | Mechanical Equipment | Energy and load analysis | 200 |
+| `OB_HeatingOutput` | Heating output / Puissance utile | Number, type | > 0 kW; e.g. 610 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 200 |
 | `OB_InletSize` | Inlet size / Diamètre d'entrée | Length, type | > 0 mm; e.g. 200 | Duct Accessories, Mechanical Equipment | 3D coordination / clash avoidance | 300 |
-| `OB_InputPower_kW` | Input power / Puissance absorbée | Number, type | > 0 kW; e.g. 172 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 300 |
-| `OB_InputRating_kW` | Input rating / Puissance absorbée | Number, type | > 0 kW; e.g. 650 | Mechanical Equipment, Plumbing Equipment | Code and accessibility compliance checking, Energy and load analysis | 300 |
-| `OB_LeakageWhenClosed_Ls` | Leakage when closed / Fuite en position fermée | Number, type | > 0 L/s; e.g. 12 | Duct Accessories | Code and accessibility compliance checking, Commissioning | 300 |
-| `OB_MakeUpWaterRequirement_Ls` | Make-up water requirement / Besoin en eau d'appoint | Number, type | > 0 L/s; e.g. 1.8 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 300 |
-| `OB_MinimumMaximumAirflow_Ls` | Minimum / maximum airflow / Débit d'air minimal / maximal | Number, instance | > 0 L/s; e.g. 420 | Duct Accessories, Mechanical Equipment | Commissioning, Energy and load analysis, Handover / record model | 300 |
-| `OB_MinimumOutdoorAirflow_Ls` | Minimum outdoor airflow / Débit d'air neuf minimal | Number, type | > 0 L/s; e.g. 2400 | Mechanical Equipment | Code and accessibility compliance checking, Commissioning, Energy and load analysis | 300 |
+| `OB_InputPower` | Input power / Puissance absorbée | Number, type | > 0 kW; e.g. 172 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 300 |
+| `OB_InputRating` | Input rating / Puissance absorbée | Number, type | > 0 kW; e.g. 650 | Mechanical Equipment, Plumbing Equipment | Code and accessibility compliance checking, Energy and load analysis | 300 |
+| `OB_LeakageWhenClosed` | Leakage when closed / Fuite en position fermée | Number, type | > 0 L/s; e.g. 12 | Duct Accessories | Code and accessibility compliance checking, Commissioning | 300 |
+| `OB_MakeUpWaterRequirement` | Make-up water requirement / Besoin en eau d'appoint | Number, type | > 0 L/s; e.g. 1.8 | Mechanical Equipment | Design review / authoring, Energy and load analysis | 300 |
+| `OB_MinimumMaximumAirflow` | Minimum / maximum airflow / Débit d'air minimal / maximal | Number, instance | > 0 L/s; e.g. 420 | Duct Accessories, Mechanical Equipment | Commissioning, Energy and load analysis, Handover / record model | 300 |
+| `OB_MinimumOutdoorAirflow` | Minimum outdoor airflow / Débit d'air neuf minimal | Number, type | > 0 L/s; e.g. 2400 | Mechanical Equipment | Code and accessibility compliance checking, Commissioning, Energy and load analysis | 300 |
 | `OB_NoiseCriterionAtDesignFlow` | Noise criterion (NC) at design flow / Critère de bruit (NC) | Text, type | Pattern; e.g. `NC 30`, `NC 25` | Air Terminals | Commissioning, Design review / authoring | 300 |
-| `OB_NominalAirflow_Ls` | Nominal airflow / Débit d'air nominal | Number, type | > 0 L/s; e.g. 1200 | Duct Accessories | Commissioning | 300 |
+| `OB_NominalAirflow` | Nominal airflow / Débit d'air nominal | Number, type | > 0 L/s; e.g. 1200 | Duct Accessories | Commissioning | 300 |
 | `OB_NumberOfCells` | Number of cells / Nombre de cellules | Integer, type | ≥ 1; e.g. 2 | Mechanical Equipment | Design review / authoring | 300 |
 | `OB_NumberOfPlates` | Number of plates / Nombre de plaques | Integer, type | ≥ 1; e.g. 61 | Mechanical Equipment | Facility management / maintenance | 400 |
 | `OB_PartLoadEfficiency` | Part-load efficiency (IPLV) / Efficacité à charge partielle (IPLV) | Number, type | > 0 and ≤ 20; e.g. 9.2 | Mechanical Equipment | Energy and load analysis | 300 |
-| `OB_PressureClass_Pa` | Pressure class / Classe de pression | Number, type | > 0 Pa; e.g. 500 | Duct Fittings, Ducts, Flex Ducts | Commissioning, Cost estimating | 300 |
-| `OB_PressureRating_kPa` | Pressure rating / Pression nominale | Number, type | > 0 kPa; e.g. 1100 | Mechanical Equipment | Code and accessibility compliance checking, Design review / authoring | 300 |
+| `OB_PressureClass` | Pressure class / Classe de pression | Number, type | > 0 Pa; e.g. 500 | Duct Fittings, Ducts, Flex Ducts | Commissioning, Cost estimating | 300 |
+| `OB_PressureRating` | Pressure rating / Pression nominale | Number, type | > 0 kPa; e.g. 1100 | Mechanical Equipment | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_Refrigerant` | Refrigerant / Frigorigène | Text, type | Pattern; e.g. `R-513A`, `R-1234ze(E)` | Mechanical Equipment | Code and accessibility compliance checking, Design review / authoring, Facility management / maintenance | 300 |
 | `OB_ReheatType` | Reheat type / Type de réchauffage | Code list (text), type | `ELECTRICALREHEAT`, `GASREHEAT`, `NONE`, `STEAMCOILREHEAT`, `WATERCOILREHEAT`, `OTHER`, `NOTKNOWN`, `UNSET` | Duct Accessories, Mechanical Equipment | Energy and load analysis | 300 |
-| `OB_ReleaseTemperature_C` | Release temperature / Température de déclenchement | Number, type | ≥ 50 and ≤ 300 °C; e.g. 74 | Duct Accessories | Code and accessibility compliance checking, Facility management / maintenance | 300 |
+| `OB_ReleaseTemperature` | Release temperature / Température de déclenchement | Number, type | ≥ 50 and ≤ 300 °C; e.g. 74 | Duct Accessories | Code and accessibility compliance checking, Facility management / maintenance | 300 |
 | `OB_SealLeakageClass` | Seal / leakage class / Classe d'étanchéité | Code list (text), type | `Seal class A`, `Seal class B`, `Seal class C` | Duct Fittings, Ducts, Flex Ducts | Commissioning, Energy and load analysis | 300 |
 | `OB_Shape` | Shape / Forme | Code list (text), type | `RECTANGULAR`, `ROUND`, `SLOT`, `SQUARE`, `OTHER`, `NOTKNOWN`, `UNSET` | Air Terminals | Design review / authoring, Visualisation and photometric rendering | 300 |
-| `OB_StaticPressure_Pa` | Static pressure / Pression statique | Number, type | > 0 Pa; e.g. 375 | Mechanical Equipment | Commissioning, Energy and load analysis | 300 |
-| `OB_ThermalEfficiency_pct` | Thermal efficiency / Rendement thermique | Number, type | > 0 and ≤ 100 %; e.g. 95 | Mechanical Equipment, Plumbing Equipment | Energy and load analysis | 300 |
+| `OB_StaticPressure` | Static pressure / Pression statique | Number, type | > 0 Pa; e.g. 375 | Mechanical Equipment | Commissioning, Energy and load analysis | 300 |
+| `OB_ThermalEfficiencyPercent` | Thermal efficiency / Rendement thermique | Number, type | > 0 and ≤ 100 %; e.g. 95 | Mechanical Equipment, Plumbing Equipment | Energy and load analysis | 300 |
 | `OB_ThrowLength` | Throw length / Portée | Length, type | > 0 m; e.g. 3.0 | Air Terminals | Design review / authoring, Energy and load analysis | 300 |
-| `OB_TotalCoolingCapacity_kW` | Total cooling capacity / Puissance frigorifique | Number, type | > 0 kW; e.g. 180 | Mechanical Equipment | Energy and load analysis | 200 |
+| `OB_TotalCoolingCapacity` | Total cooling capacity / Puissance frigorifique | Number, type | > 0 kW; e.g. 180 | Mechanical Equipment | Energy and load analysis | 200 |
 
 ### 05 Plumbing and fire protection (31)
 
@@ -336,28 +336,28 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_BaseDriveArrangement` | Base / drive arrangement / Socle / entraînement | Code list (text), instance | Pattern; e.g. `FRAME / DIRECTDRIVE`, `BASE / COUPLING` | Mechanical Equipment, Plumbing Equipment | 3D coordination / clash avoidance, Cost estimating | 300 |
 | `OB_ConnectionSize` | Connection size / Diamètre de raccordement | Length, type | > 0 mm; e.g. 80 | Mechanical Equipment, Plumbing Equipment | 3D coordination / clash avoidance | 300 |
 | `OB_CoverageArea` | Coverage area / Surface de couverture | Area, type | > 0 m²; e.g. 81 | Fire Alarm Devices, Sprinklers | Code and accessibility compliance checking | 300 |
-| `OB_DesignHead_kPa` | Design head / Hauteur manométrique | Number, type | > 0 kPa; e.g. 210 | Mechanical Equipment, Plumbing Equipment | Design review / authoring, Energy and load analysis | 200 |
+| `OB_DesignHead` | Design head / Hauteur manométrique | Number, type | > 0 kPa; e.g. 210 | Mechanical Equipment, Plumbing Equipment | Design review / authoring, Energy and load analysis | 200 |
 | `OB_FlowCoefficient` | Flow coefficient (Kv / Cv) / Coefficient de débit (Kv / Cv) | Number, type | > 0; e.g. 25 | Pipe Accessories | Commissioning, Energy and load analysis | 300 |
 | `OB_FlowRateFlushVolume` | Flow rate / flush volume / Débit / volume de chasse | Text, type | Pattern; e.g. `4.8 Lpf`, `1.9 L/min` | Plumbing Fixtures | Code and accessibility compliance checking, Energy and load analysis | 300 |
 | `OB_HazardClassification` | Hazard classification / Classe de risque | Code list (text), instance | `Light hazard`, `Ordinary hazard group 1`, `Ordinary hazard group 2`, `Extra hazard group 1`, `Extra hazard group 2` | Sprinklers | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_JointType` | Joint type / Type de joint | Text, type | Free text; e.g. Grooved mechanical | Flex Pipes, Pipe Fittings, Pipes | Cost estimating, Prefabrication / digital fabrication | 300 |
 | `OB_KFactor` | K-factor / Facteur K | Number, type | > 0; e.g. 80 | Sprinklers | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_MotorNameplatePower_kW` | Motor nameplate power / Puissance nominale du moteur | Number, type | > 0 kW; e.g. 7.5 | Mechanical Equipment, Plumbing Equipment | Cost estimating, Energy and load analysis | 300 |
+| `OB_MotorNameplatePower` | Motor nameplate power / Puissance nominale du moteur | Number, type | > 0 kW; e.g. 7.5 | Mechanical Equipment, Plumbing Equipment | Cost estimating, Energy and load analysis | 300 |
 | `OB_NominalLength` | Nominal length / Longueur nominale | Length, type | > 0 mm; e.g. 560 | Plumbing Fixtures | Code and accessibility compliance checking, Design review / authoring, Space management | 300 |
-| `OB_NominalSpeed_rpm` | Nominal speed / Vitesse de rotation | Number, type | > 0 rpm; e.g. 1150 | Mechanical Equipment, Plumbing Equipment | Commissioning | 300 |
+| `OB_NominalSpeedRpm` | Nominal speed / Vitesse de rotation | Number, type | > 0 rpm; e.g. 1150 | Mechanical Equipment, Plumbing Equipment | Commissioning | 300 |
 | `OB_NominalWidth` | Nominal width / Largeur nominale | Length, type | > 0 mm; e.g. 460 | Plumbing Fixtures | Code and accessibility compliance checking, Design review / authoring, Space management | 300 |
 | `OB_NormallyOpen` | Normally open / Normalement ouvert | Yes/No, instance | `Yes`, `No` | Pipe Accessories | Commissioning, Facility management / maintenance | 300 |
 | `OB_Operation` | Operation / Mode de manœuvre | Code list (text), type | `DROPWEIGHT`, `FLOAT`, `HYDRAULIC`, `LEVER`, `LOCKSHIELD`, `MOTORIZED`, `PNEUMATIC`, `SOLENOID`, `SPRING`, `THERMOSTATIC`, `WHEEL`, `OTHER` (+2 more) | Pipe Accessories | Commissioning, Facility management / maintenance | 300 |
-| `OB_RecoveryRate_Lh` | Recovery rate / Taux de récupération | Number, type | > 0 L/h; e.g. 1200 | Mechanical Equipment, Plumbing Equipment | Design review / authoring | 300 |
+| `OB_RecoveryRate` | Recovery rate / Taux de récupération | Number, type | > 0 L/h; e.g. 1200 | Mechanical Equipment, Plumbing Equipment | Design review / authoring | 300 |
 | `OB_Response` | Response / Réponse | Code list (text), type | `QUICK`, `STANDARD`, `NOTKNOWN`, `UNSET` | Sprinklers | Code and accessibility compliance checking | 300 |
 | `OB_SprinklerType` | Sprinkler type / Type de gicleur | Code list (text), type | `CEILING`, `CONCEALED`, `CUTOFF`, `PENDANT`, `RECESSEDPENDANT`, `SIDEWALL`, `UPRIGHT`, `OTHER`, `NOTKNOWN`, `UNSET` | Sprinklers | 3D coordination / clash avoidance, Design review / authoring | 200 |
-| `OB_StorageCapacity_L` | Storage capacity / Volume de stockage | Number, type | > 0 L; e.g. 450 | Mechanical Equipment, Plumbing Equipment | Design review / authoring, Energy and load analysis | 200 |
-| `OB_StorageSetPoint_C` | Storage set-point / Température de consigne du stockage | Number, instance | > 0 and ≤ 100 °C; e.g. 60 | Mechanical Equipment, Plumbing Equipment | Code and accessibility compliance checking, Facility management / maintenance | 300 |
-| `OB_TemperatureRating_C` | Temperature rating / Température de déclenchement | Number, type | ≥ 50 and ≤ 350 °C; e.g. 68 | Sprinklers | Code and accessibility compliance checking | 300 |
+| `OB_StorageCapacity` | Storage capacity / Volume de stockage | Number, type | > 0 L; e.g. 450 | Mechanical Equipment, Plumbing Equipment | Design review / authoring, Energy and load analysis | 200 |
+| `OB_StorageSetPoint` | Storage set-point / Température de consigne du stockage | Number, instance | > 0 and ≤ 100 °C; e.g. 60 | Mechanical Equipment, Plumbing Equipment | Code and accessibility compliance checking, Facility management / maintenance | 300 |
+| `OB_TemperatureRating` | Temperature rating / Température de déclenchement | Number, type | ≥ 50 and ≤ 350 °C; e.g. 68 | Sprinklers | Code and accessibility compliance checking | 300 |
 | `OB_ValveMechanism` | Valve mechanism / Mécanisme du robinet | Code list (text), type | `BALL`, `BUTTERFLY`, `CONFIGUREDGATE`, `GLAND`, `GLOBE`, `LUBRICATEDPLUG`, `NEEDLE`, `PARALLELSLIDE`, `PLUG`, `WEDGEGATE`, `OTHER`, `NOTKNOWN` (+1 more) | Pipe Accessories | Cost estimating, Facility management / maintenance | 300 |
 | `OB_VariableFrequencyDrive` | Variable-frequency drive / Variateur de fréquence | Yes/No, type | `Yes`, `No` | Mechanical Equipment, Plumbing Equipment | Commissioning, Energy and load analysis | 300 |
-| `OB_WorkingPressureRating_kPa` | Working pressure rating / Pression de service | Number, type | > 0 kPa; e.g. 1035 | Flex Pipes, Pipe Fittings, Pipes | Commissioning, Design review / authoring | 300 |
-| `OB_WorkingTestPressure_kPa` | Working / test pressure / Pression de service / d'essai | Number, type | > 0 kPa; e.g. 1380 | Pipe Accessories | Design review / authoring | 300 |
+| `OB_WorkingPressureRating` | Working pressure rating / Pression de service | Number, type | > 0 kPa; e.g. 1035 | Flex Pipes, Pipe Fittings, Pipes | Commissioning, Design review / authoring | 300 |
+| `OB_WorkingTestPressure` | Working / test pressure / Pression de service / d'essai | Number, type | > 0 kPa; e.g. 1380 | Pipe Accessories | Design review / authoring | 300 |
 
 ### 06 Electrical and communications (52)
 
@@ -383,15 +383,15 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_ColourRenderingIndex` | Colour rendering index / Indice de rendu des couleurs | Integer, type | ≥ 0 and ≤ 100; e.g. 90 | Lighting Fixtures | Design review / authoring, Lighting / daylighting analysis | 300 |
 | `OB_DetectionSetPoint` | Detection set point / Seuil de détection | Text, type | Free text; e.g. 57 °C fixed / rate of rise | Fire Alarm Devices | Code and accessibility compliance checking, Commissioning | 300 |
 | `OB_DeviceAddress` | Device address / Adresse de l'appareil | Identifier (text), instance | Pattern; e.g. `L2-D045`, `L1-M012` | Fire Alarm Devices | Commissioning, Facility management / maintenance, Handover / record model | 400 |
-| `OB_Efficiency_pct` | Efficiency / Rendement | Number, type | > 0 and ≤ 100 %; e.g. 98.6 | Electrical Equipment | Energy and load analysis | 300 |
+| `OB_EfficiencyPercent` | Efficiency / Rendement | Number, type | > 0 and ≤ 100 %; e.g. 98.6 | Electrical Equipment | Energy and load analysis | 300 |
 | `OB_EmergencySecurityLightingType` | Emergency / security lighting type / Éclairage de sécurité | Code list (text), type | `BLUEILLUMINATION`, `EMERGENCYEXITLIGHT`, `SAFETYLIGHT`, `WARNINGLIGHT`, `OTHER`, `NOTKNOWN`, `UNSET` | Lighting Fixtures | Code and accessibility compliance checking | 300 |
-| `OB_FillRatio_pct` | Fill ratio / Taux de remplissage | Number, instance | > 0 and ≤ 100 %; e.g. 40 | Cable Tray Fittings, Cable Trays, Conduit Fittings, Conduits | Design review / authoring | 350 |
-| `OB_FuelAutonomy_h` | Fuel autonomy / Autonomie en carburant | Number, type | > 0 h; e.g. 2 | Electrical Equipment | Code and accessibility compliance checking | 300 |
-| `OB_FuelTankCapacity_L` | Fuel tank capacity / Capacité du réservoir | Number, type | > 0 L; e.g. 1800 | Electrical Equipment | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_GeneratorEfficiency_pct` | Generator efficiency / Rendement de l'alternateur | Number, type | > 0 and ≤ 100 %; e.g. 94 | Electrical Equipment | Energy and load analysis | 300 |
+| `OB_FillRatioPercent` | Fill ratio / Taux de remplissage | Number, instance | > 0 and ≤ 100 %; e.g. 40 | Cable Tray Fittings, Cable Trays, Conduit Fittings, Conduits | Design review / authoring | 350 |
+| `OB_FuelAutonomyHours` | Fuel autonomy / Autonomie en carburant | Number, type | > 0 h; e.g. 2 | Electrical Equipment | Code and accessibility compliance checking | 300 |
+| `OB_FuelTankCapacity` | Fuel tank capacity / Capacité du réservoir | Number, type | > 0 L; e.g. 1800 | Electrical Equipment | Code and accessibility compliance checking, Design review / authoring | 300 |
+| `OB_GeneratorEfficiencyPercent` | Generator efficiency / Rendement de l'alternateur | Number, type | > 0 and ≤ 100 %; e.g. 94 | Electrical Equipment | Energy and load analysis | 300 |
 | `OB_GroundFaultProtected` | Ground-fault protected (GFCI) / Protégé par DDFT | Yes/No, type | `Yes`, `No` | Electrical Fixtures, Lighting Devices | Code and accessibility compliance checking | 300 |
 | `OB_HasCover` | Has cover / Avec couvercle | Yes/No, type | `Yes`, `No` | Cable Tray Fittings, Cable Trays, Conduit Fittings, Conduits | Cost estimating | 300 |
-| `OB_HeatGainToSpace_W` | Heat gain to space / Gain thermique au local | Number, type | > 0 W; e.g. 28 | Electrical Equipment, Food Service Equipment, Lighting Fixtures, Medical Equipment, Specialty Equipment | Energy and load analysis | 300 |
+| `OB_HeatGainToSpace` | Heat gain to space / Gain thermique au local | Number, type | > 0 W; e.g. 28 | Electrical Equipment, Food Service Equipment, Lighting Fixtures, Medical Equipment, Specialty Equipment | Energy and load analysis | 300 |
 | `OB_IPRating` | IP rating / Indice IP | Text, type | Pattern; e.g. `IP65`, `IP20` | Lighting Fixtures | Code and accessibility compliance checking | 300 |
 | `OB_Impedance` | Impedance / Impédance | Text, type | Pattern; e.g. `5.75 %`, `4.5 %` | Electrical Equipment | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_LampLightSourceType` | Lamp / light source type / Type de lampe | Code list (text), type | `COMPACTFLUORESCENT`, `FLUORESCENT`, `HALOGEN`, `HIGHPRESSUREMERCURY`, `HIGHPRESSURESODIUM`, `LED`, `METALHALIDE`, `OLED`, `TUNGSTENFILAMENT`, `USERDEFINED`, `NOTDEFINED` | Lighting Fixtures | Asset register, Energy and load analysis, Facility management / maintenance, Handover / record model | 400 |
@@ -404,17 +404,17 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_OnEmergencyLifeSafetyPower` | On emergency / life-safety power / Alimentation de secours | Yes/No, instance | `Yes`, `No` | Electrical Equipment, Electrical Fixtures, Fire Alarm Devices, Lighting Devices, Mechanical Equipment, Plumbing Equipment | Code and accessibility compliance checking | 300 |
 | `OB_Placing` | Placing (ceiling / wall / floor ...) / Emplacement | Code list (text), type | `CEILING`, `FLOOR`, `FURNITURE`, `POLE`, `WALL`, `OTHER`, `NOTKNOWN`, `UNSET` | Lighting Fixtures | 3D coordination / clash avoidance, Design review / authoring | 300 |
 | `OB_PowerSource` | Power source / Source d'alimentation | Code list (text), type | `PoE`, `PoE+`, `PoE++`, `24 V AC`, `24 V DC`, `120 V`, `347 V`, `Battery` | Communication Devices, Data Devices, Nurse Call Devices, Security Devices, Telephone Devices | Design review / authoring | 300 |
-| `OB_PrimaryVoltage_V` | Primary voltage / Tension primaire | Number, type | > 0 V; e.g. 600 | Electrical Equipment | Design review / authoring | 300 |
-| `OB_RatedOutput_kW` | Rated output / Puissance assignée | Number, type | > 0 kW; e.g. 500 | Electrical Equipment | Design review / authoring | 200 |
-| `OB_RatedPower_kVA` | Rated power / Puissance assignée | Number, type | > 0 kVA; e.g. 150 | Electrical Equipment | Design review / authoring, Energy and load analysis | 200 |
-| `OB_SecondaryVoltage_V` | Secondary voltage / Tension secondaire | Number, type | > 0 V; e.g. 208 | Electrical Equipment | Design review / authoring | 300 |
+| `OB_PrimaryVoltage` | Primary voltage / Tension primaire | Number, type | > 0 V; e.g. 600 | Electrical Equipment | Design review / authoring | 300 |
+| `OB_RatedOutput` | Rated output / Puissance assignée | Number, type | > 0 kW; e.g. 500 | Electrical Equipment | Design review / authoring | 200 |
+| `OB_RatedApparentPower` | Rated power / Puissance assignée | Number, type | > 0 kVA; e.g. 150 | Electrical Equipment | Design review / authoring, Energy and load analysis | 200 |
+| `OB_SecondaryVoltage` | Secondary voltage / Tension secondaire | Number, type | > 0 V; e.g. 208 | Electrical Equipment | Design review / authoring | 300 |
 | `OB_SecurityZone` | Security zone / Zone de sécurité | Text, instance | Free text; e.g. Zone B - staff only | Communication Devices, Data Devices, Nurse Call Devices, Security Devices, Telephone Devices | Design review / authoring, Facility management / maintenance | 300 |
 | `OB_SwitchFunction` | Switch function / Fonction de l'interrupteur | Code list (text), type | `DOUBLETHROWSWITCH`, `INTERMEDIATESWITCH`, `ONOFFSWITCH`, `OTHER`, `NOTKNOWN`, `UNSET` | Electrical Fixtures, Lighting Devices | Design review / authoring | 300 |
 | `OB_TrayConduitType` | Tray / conduit type / Type de chemin de câbles / conduit | Code list (text), type | `LADDER_TRAY`, `VENTILATED_TRAY`, `SOLID_BOTTOM_TRAY`, `WIRE_MESH_TRAY`, `CHANNEL_TRAY`, `EMT`, `RMC`, `IMC`, `RPVC`, `FMC`, `LFMC`, `BUSWAY` | Cable Tray Fittings, Cable Trays, Conduit Fittings, Conduits | Cost estimating | 300 |
 | `OB_Type` | Type (dry / liquid-filled) / Type (sec / à liquide isolant) | Text, type | Free text; e.g. Dry type, 150 °C rise | Electrical Equipment | Code and accessibility compliance checking, Cost estimating | 300 |
 | `OB_VectorGroup` | Vector group / Couplage | Text, type | Pattern; e.g. `Dyn1`, `YNyn0` | Electrical Equipment | Design review / authoring | 300 |
 | `OB_VideoResolution` | Video resolution / Résolution vidéo | Text, type | Pattern; e.g. `3840 x 2160`, `1920 x 1080` | Communication Devices, Data Devices, Nurse Call Devices, Security Devices, Telephone Devices | Design review / authoring | 300 |
-| `OB_VisualSignalIntensity_cd` | Visual signal intensity / Intensité du signal visuel | Number, type | > 0 cd; e.g. 75 | Fire Alarm Devices | Code and accessibility compliance checking | 300 |
+| `OB_VisualSignalIntensity` | Visual signal intensity / Intensité du signal visuel | Number, type | > 0 cd; e.g. 75 | Fire Alarm Devices | Code and accessibility compliance checking | 300 |
 
 ### 07 Site and civil (39)
 
@@ -426,13 +426,13 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_ChamberSize` | Chamber size / Dimensions de la chambre | Text, type | Pattern; e.g. `1200 dia.`, `1500 x 1200` | Generic Models, Plumbing Equipment | Cost estimating | 200 |
 | `OB_CoordinateReferenceSystem` | Coordinate reference system / Système de référence de coordonnées | Text, instance | Free text; e.g. NAD83(CSRS) MTM zone 8 / CGVD2013 | Site, Topography, Toposolid | 3D coordination / clash avoidance, Design review / authoring, Existing conditions modelling / renovation | 100 |
 | `OB_CoverFrame` | Cover / frame / Couvercle / cadre | Text, type | Free text; e.g. Cast iron, heavy duty | Generic Models, Plumbing Equipment | Cost estimating, Facility management / maintenance | 300 |
-| `OB_CrossSlope_pct` | Cross slope / Pente transversale | Number, instance | ≥ 0 and ≤ 100 %; e.g. 2 | Floors, Hardscape, Parking | Code and accessibility compliance checking, Design review / authoring | 300 |
+| `OB_CrossSlopePercent` | Cross slope / Pente transversale | Number, instance | ≥ 0 and ≤ 100 %; e.g. 2 | Floors, Hardscape, Parking | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_CulvertOpening` | Culvert opening / Ouverture du ponceau | Text, type | Pattern; e.g. `2400 x 1800`, `1200 dia.` | Pipes | Design review / authoring | 300 |
 | `OB_CurbType` | Curb type / Type de bordure | Text, type | Free text; e.g. Barrier curb, 150 mm reveal | Floors, Hardscape, Parking | Cost estimating, Design review / authoring | 300 |
 | `OB_CutFillVolumes` | Cut / fill volumes / Volumes de déblai / remblai | Volume, instance | > 0 m³; e.g. 3200 | Site, Topography, Toposolid | Cost estimating, Quantity take-off | 300 |
 | `OB_Depth` | Depth / Profondeur | Length, instance | > 0 m; e.g. 3.4 | Generic Models, Plumbing Equipment | Cost estimating, Quantity take-off | 300 |
 | `OB_DepthOfCover` | Depth of cover / Profondeur de recouvrement | Length, instance | > 0 mm; e.g. 1800 | Pipes | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_DesignSpeed_kmh` | Design speed / Vitesse de base | Number, instance | > 0 km/h; e.g. 80 |  | Code and accessibility compliance checking, Design review / authoring | 200 |
+| `OB_DesignSpeed` | Design speed / Vitesse de base | Number, instance | > 0 km/h; e.g. 80 |  | Code and accessibility compliance checking, Design review / authoring | 200 |
 | `OB_DropStructure` | Drop structure / Chute (regard de chute) | Yes/No, instance | `Yes`, `No` | Generic Models, Plumbing Equipment | Design review / authoring | 300 |
 | `OB_EndTerminal` | End terminal / Extrémité | Text, type | Free text; e.g. Energy-absorbing terminal |  | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_FromToStructure` | From / to structure / Regard amont / aval | Text, instance | Pattern; e.g. `MH-12 to MH-13`, `CB-4 to MH-2` | Pipes | Asset register, Design review / authoring | 300 |
@@ -441,7 +441,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_InvertElevation` | Invert elevation(s) / Élévation(s) du radier | Length, instance | any m; e.g. 97.820 | Generic Models, Plumbing Equipment | 3D coordination / clash avoidance, Design review / authoring, Handover / record model | 300 |
 | `OB_LaneWidth` | Lane width / Largeur de voie | Length, instance | > 0 m; e.g. 3.5 |  | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_LayerFunction` | Layer function / Fonction de la couche | Code list (text), type | `SURFACE_COURSE`, `BINDER_COURSE`, `BASE`, `SUBBASE`, `SUBGRADE` |  | Cost estimating, Design review / authoring | 200 |
-| `OB_LayerMass_t` | Layer mass / Masse de la couche | Number, instance | > 0 t; e.g. 985 |  | Cost estimating, Quantity take-off | 300 |
+| `OB_LayerMass` | Layer mass / Masse de la couche | Number, instance | > 0 t; e.g. 985 |  | Cost estimating, Quantity take-off | 300 |
 | `OB_LayerThickness` | Layer thickness / Épaisseur de la couche | Length, type | > 0 mm; e.g. 50 |  | Cost estimating, Design review / authoring, Handover / record model | 200 |
 | `OB_LayerVolume` | Layer volume / Volume de la couche | Volume, instance | > 0 m³; e.g. 420 |  | Cost estimating, Quantity take-off | 300 |
 | `OB_MixMaterialSpecification` | Mix / material specification / Enrobé / matériau | Text, type | Free text; e.g. HMA surface course, PG 58-28 |  | Cost estimating | 300 |
@@ -454,7 +454,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_PipeClass` | Pipe class / Classe de tuyau | Text, type | Free text; e.g. PVC DR35 | Pipes | Cost estimating, Design review / authoring | 300 |
 | `OB_PostSpacing` | Post spacing / Espacement des poteaux | Length, type | > 0 mm; e.g. 1905 |  | Cost estimating | 300 |
 | `OB_RimCoverElevation` | Rim / cover elevation / Élévation du couvercle | Length, instance | any m; e.g. 101.250 | Generic Models, Plumbing Equipment | 3D coordination / clash avoidance, Design review / authoring, Handover / record model | 300 |
-| `OB_RoughnessAtHandover_mkm` | Roughness (IRI) at handover / Uni (IRI) à la réception | Number, instance | > 0 and ≤ 20 m/km; e.g. 1.2 |  | Asset register, Handover / record model | 500 |
+| `OB_RoughnessIRIAtHandover` | Roughness (IRI) at handover / Uni (IRI) à la réception | Number, instance | > 0 and ≤ 20 m/km; e.g. 1.2 |  | Asset register, Handover / record model | 500 |
 | `OB_SiteArea` | Site area / Superficie du terrain | Area, instance | > 0 m²; e.g. 12500 | Site, Topography, Toposolid | Code and accessibility compliance checking, Design review / authoring | 200 |
 | `OB_SurveySourceAndDate` | Survey source and date / Source et date du relevé | Text, instance | Pattern; e.g. `Land surveyor, 2026-04-12`, `Lidar scan, 2025-09-03` | Site, Topography, Toposolid | Existing conditions modelling / renovation | 200 |
 | `OB_TransitionSection` | Transition section / Section de transition | Yes/No, instance | `Yes`, `No` |  | Design review / authoring | 300 |
@@ -464,7 +464,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 
 | Parameter | Label EN / FR | Type | Accepted values | Revit categories | BIM uses | From LOD |
 | --- | --- | --- | --- | --- | --- | --- |
-| `OB_ApproachSpeed_kmh` | Approach speed / Vitesse d'approche | Number, instance | > 0 km/h; e.g. 70 |  | Design review / authoring | 300 |
+| `OB_ApproachSpeed` | Approach speed / Vitesse d'approche | Number, instance | > 0 km/h; e.g. 70 |  | Design review / authoring | 300 |
 | `OB_BallastDepth` | Ballast depth / Épaisseur du ballast | Length, instance | > 0 mm; e.g. 300 |  | Cost estimating, Quantity take-off | 300 |
 | `OB_BallastedTrack` | Ballasted track / Voie ballastée | Yes/No, instance | `Yes`, `No` |  | Cost estimating, Design review / authoring | 200 |
 | `OB_Cant` | Cant (superelevation) / Dévers | Length, instance | ≥ 0 and ≤ 200 mm; e.g. 75 |  | Design review / authoring | 300 |
@@ -474,7 +474,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_DesignMovementRange` | Design movement range / Course de déplacement de calcul | Text, type | Pattern; e.g. `±75 long. / ±10 trans.`, `±50 long. / ±0 trans.` | Generic Models, Structural Connections | Design review / authoring, Facility management / maintenance | 300 |
 | `OB_DisplacementAccommodated` | Displacement accommodated / Déplacement permis | Yes/No, type | `Yes`, `No` | Generic Models, Structural Connections | Design review / authoring | 300 |
 | `OB_DivergingRadius` | Diverging radius / Rayon de la voie déviée | Length, type | > 0 m; e.g. 190 |  | Design review / authoring | 300 |
-| `OB_DivergingSpeed_kmh` | Diverging speed / Vitesse en voie déviée | Number, type | > 0 km/h; e.g. 40 |  | Design review / authoring | 300 |
+| `OB_DivergingSpeed` | Diverging speed / Vitesse en voie déviée | Number, type | > 0 km/h; e.g. 40 |  | Design review / authoring | 300 |
 | `OB_EdgeOffsetFromTrack` | Edge offset from track / Distance du bord à l'axe de la voie | Length, instance | > 0 mm; e.g. 1600 | Floors, Structural Foundations | 3D coordination / clash avoidance, Code and accessibility compliance checking, Design review / authoring, Handover / record model | 300 |
 | `OB_ElectricalClearance` | Electrical clearance / Distance d'isolement | Length, type | > 0 mm; e.g. 250 |  | 3D coordination / clash avoidance, Code and accessibility compliance checking | 300 |
 | `OB_FasteningSystem` | Fastening system / Système d'attache | Text, type | Free text; e.g. Elastic clip on tie plate |  | Cost estimating, Facility management / maintenance | 300 |
@@ -482,7 +482,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Hand` | Hand / Sens de déviation | Code list (text), instance | `LEFTDEVIATION`, `LEFT_LEFTDEVIATION`, `LEFT_RIGHTDEVIATION`, `RIGHTDEVIATION`, `RIGHT_LEFTDEVIATION`, `RIGHT_RIGHTDEVIATION`, `SYMETRIC`, `OTHER`, `NOTKNOWN`, `UNSET` |  | Design review / authoring | 200 |
 | `OB_InspectionElementReference` | Inspection element reference / Élément d'inspection | Text, type | Free text; e.g. OSIM 201-GIRDER | Floors, Generic Models, Structural Columns, Structural Connections, Structural Foundations, Structural Framing +1 | Asset register, Facility management / maintenance | 500 |
 | `OB_InternalDiameter` | Internal diameter / Diamètre intérieur | Length, type | > 0 mm; e.g. 5800 |  | Design review / authoring | 200 |
-| `OB_LineSpeed_kmh` | Line speed / Vitesse de la ligne | Number, instance | > 0 km/h; e.g. 80 |  | Design review / authoring | 200 |
+| `OB_LineSpeed` | Line speed / Vitesse de la ligne | Number, instance | > 0 km/h; e.g. 80 |  | Design review / authoring | 200 |
 | `OB_LiningThickness` | Lining thickness / Épaisseur du revêtement | Length, type | > 0 mm; e.g. 300 |  | Cost estimating, Design review / authoring | 200 |
 | `OB_NumberOfLampsAspects` | Number of lamps / aspects / Nombre de feux | Integer, type | ≥ 1; e.g. 3 |  | Cost estimating, Design review / authoring | 300 |
 | `OB_PlatformHeightAboveRail` | Platform height above rail / Hauteur du quai au-dessus du rail | Length, instance | > 0 mm; e.g. 915 | Floors, Structural Foundations | Code and accessibility compliance checking, Design review / authoring, Handover / record model | 300 |
@@ -511,5 +511,5 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_TrackGauge` | Track gauge / Écartement de la voie | Length, type | > 0 mm; e.g. 1435 |  | Design review / authoring | 200 |
 | `OB_TrackIdentifier` | Track identifier / Identifiant de voie | Text, instance | Free text; e.g. Track 2 |  | Design review / authoring, Facility management / maintenance | 200 |
 | `OB_TurnoutType` | Turnout type / Type d'aiguillage | Text, type | Free text; e.g. No. 10, RBM frog |  | Cost estimating, Design review / authoring | 200 |
-| `OB_VerticalLoadCapacity_kN` | Vertical load capacity / Capacité verticale | Number, type | > 0 kN; e.g. 3500 | Generic Models, Structural Connections | Design review / authoring | 300 |
+| `OB_VerticalLoadCapacity` | Vertical load capacity / Capacité verticale | Number, type | > 0 kN; e.g. 3500 | Generic Models, Structural Connections | Design review / authoring | 300 |
 | `OB_WearingSurfaceWaterproofing` | Wearing surface / waterproofing / Couche de roulement / imperméabilisation | Text, type | Free text; e.g. Membrane + 90 mm asphalt | Floors, Structural Framing | Cost estimating, Facility management / maintenance | 300 |
