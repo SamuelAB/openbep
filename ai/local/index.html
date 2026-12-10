@@ -258,6 +258,15 @@
     <figcaption data-i18n>Training puts the data inside the model itself, where it cannot be separated by project. A user from project A can then get text that came from project B.</figcaption></figure>
   <p data-i18n><strong>A safe rule:</strong> train only on the firm's own standards and on examples cleaned of client information, such as name mappings. Use retrieval, with one index per project, for everything specific to a project. Under the OpenBEP clauses, training on project data needs the owner's written approval.</p>
 
+  <h3 data-i18n>What some firms have done with images</h3>
+  <p data-i18n>Several architecture firms have built their own image models for renderings and concept images, so that their designs and their clients' images stay inside the firm. The published accounts:</p>
+  <ul>
+    <li data-i18n><b>Gensler</b> built gDiffusion, an in-house text-to-image tool that the firm says is “deployed securely inside our ‘cyber walls’ to make sure our design IP and clients’ data are kept secure.”<sup><a href="#s13">13</a></sup></li>
+    <li data-i18n><b>Partisans</b> (Toronto) was building a firewalled rendering system by fine-tuning Stable Diffusion with LoRA, a light form of training, and exploring training it on the firm's own images. Its founder warns that “the cost is enormous” and that it needs a small team of dedicated people.<sup><a href="#s13">13</a></sup></li>
+    <li data-i18n><b>KieranTimberlake</b> (Philadelphia) was testing “smaller local models trained on our own images (LoRA)” for image editing in a consistent style, a retrieval system over its project submittals, and fast models trained on the results of its past wind simulations. The firm also wrote an internal AI code covering approved software, quality checks, disclosure and data security.<sup><a href="#s14">14</a></sup></li>
+  </ul>
+  <p data-i18n>None of these accounts says what hardware the firms used. The same rules apply as for text: train on the firm's own work, not on a client's confidential images, and keep the training images, the model file and the generated images under the same access rules as the projects they come from.</p>
+
   <h2 class="hi hi-lock" data-nofold data-i18n>6. Hooks and limits</h2>
   <p data-i18n>A model on its own only writes text. It becomes risky when it is connected to tools: the file server, the model, email. Put a harness between the model and every tool, and run checks, often called hooks, before and after each action.</p>
   <ul>
@@ -444,6 +453,8 @@
     <li id="s10">ISO, <a href="https://www.iso.org/standard/74206.html"><cite>ISO 19650-5:2020, Security-minded approach to information management</cite></a>, <span data-i18n>adopted in Canada as CAN/CGSB/CSA-ISO 19650-5:24.</span></li>
     <li id="s11">Qwen, <a href="https://huggingface.co/Qwen/Qwen3.8-27B"><cite>Qwen3.8-27B model card</cite></a>, <span data-i18n>Hugging Face, published August 5, 2026: 27B parameters; Apache 2.0.</span></li>
     <li id="s12">Qwen, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B"><cite>Qwen4-35B-A3B model card</cite></a>, <span data-i18n>Hugging Face, published December 3, 2026: “35B with 3B activated, plus 20B n-gram embedding and 2B MTP”; Apache 2.0; the tokenizer needs “trust_remote_code=True”; runs on vLLM, SGLang, llama.cpp and Ollama, among others.</span></li>
+    <li id="s13">Elizabeth Pagliacolo, <a href="https://www.azuremagazine.com/article/a-i-in-architecture-the-shape-of-design-to-come/"><cite>A.I. in Architecture: The Shape of Design to Come?</cite></a>, <span data-i18n>Azure Magazine, April 24, 2025: Gensler gDiffusion; Partisans' LoRA rendering system and Alex Josephson's comments on cost.</span></li>
+    <li id="s14">Danielle DiLeo Kim, <a href="https://aiaphiladelphia.org/news/chapter-news/1461/1461-Thinking-AI-First-How-Architects-Are-Adapting-to-the-Future-Now"><cite>Thinking AI-First: How Architects Are Adapting to the Future, Now</cite></a>, <span data-i18n>AIA Philadelphia, August 1, 2025: answers from KieranTimberlake, DIGSAU and Stantec.</span></li>
   </ol>
 </main>
 <footer>
