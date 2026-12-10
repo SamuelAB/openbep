@@ -184,6 +184,8 @@ def civil_fr(P):
     for x in P['people']:
         if x['role'] == 'energy':
             x['name'] = 'Analyste des risques climatiques' + PH   # the site options keep a climate risk screening
+        if (x.get('pc') or {}).get('sw', '').startswith('Revit'):
+            x['pc']['sw'] = 'Civil 3D, Navisworks'          # the BIM leads' computers run the civil tools the plan names
     return P
 
 
