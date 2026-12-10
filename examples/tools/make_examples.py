@@ -140,6 +140,9 @@ def generic_fr(P):
     ud(P, 'vr', qa='Les utilisateurs et le personnel d’entretien signent le compte rendu de la séance')
     ud(P, 'interfaces', tool='Registre des interfaces avec la municipalité, le distributeur d’électricité et les réseaux de télécommunications, vérifié dans la maquette à chaque cycle')
     ud(P, 'handover', tool='Données d’actifs selon le gabarit du donneur d’ouvrage, importées dans son système d’entretien; actifs nommés selon sa convention de nommage')
+    # Renovations: the two required existing-conditions uses always have someone responsible and a due milestone.
+    ud(P, 'existinfo', tool='Revue des plans et des documents existants, comparés au relevé', by='lead', chk='owner', due='exist')
+    ud(P, 'exist', tool='Relevé ou balayage laser des parties conservées, puis maquette des conditions existantes', by='surveyor', chk='owner', due='exist')
     coord_fr(P, 1, proof='Coordination BIM en structure, 4 bâtiments institutionnels')
     coord_fr(P, 3, proof='Coordination BIM en génie civil et travaux de site')
     return P
@@ -282,7 +285,7 @@ def transports():
     P['owner']['air']['system'] = 'Système de gestion des structures du Ministère (inventaire et inspections); le Ministère en fixe les champs avant l’appel d’offres'
     P['owner']['air']['classes'] = {'civil': True, 'elec': True}
     team_fr(P, ['Firme de génie en structures d’ouvrages d’art (à inscrire)', 'Firme de génie routier (à inscrire)', 'Firme de génie électrique et éclairage routier (à inscrire)', 'Firme de géotechnique (à inscrire)', None, None, 'Ministère, direction des structures (exemple)'])
-    firm(P, 0, code='STRUCT', role='Ingénieur en structures', disc='Pont, culées, piles, appareils d’appui; responsable BIM de l’équipe de conception', auth='openroads')
+    firm(P, 0, code='STRUCT', role='Ingénieur en structures', disc='Pont, culées, piles, appareils d’appui; responsable BIM de l’équipe de conception', auth='openbridge')
     firm(P, 1, code='ROUTE', role='Ingénieur routier', disc='Tracé, profils, chaussées, drainage, signalisation', auth='civil3d')
     firm(P, 2, code='ELEC', role='Ingénieur électricien', disc='Éclairage routier, feux de circulation, systèmes de transport intelligents', auth='civil3d')
     firm(P, 3, code='GEO', role='Géotechnicien', disc='Forages, profils stratigraphiques, fondations', auth='other', authOther='Tableurs et rapports de forage')
@@ -451,6 +454,8 @@ def sante():
     ud(P, 'interfaces', tool='Registre des interfaces avec les zones qui restent ouvertes : coupures de gaz médicaux, de ventilation et d’électricité planifiées avec les soins, mesures de prévention des infections par phase')
     P['contract']['form'] = 'Contrats de services professionnels et de gérance de construction de l’établissement, avec les clauses BIM du présent plan et le devis de prévention des infections'
     P['msName'] = {'subst': 'Réception avec réserve'}
+    ud(P, 'existinfo', tool='Revue des plans et des documents existants, comparés au relevé', by='lead', chk='owner', due='exist')
+    ud(P, 'exist', tool='Relevé ou balayage laser des parties conservées, puis maquette des conditions existantes', by='surveyor', chk='owner', due='exist')
     return P
 
 
@@ -684,6 +689,8 @@ def transport_station():
     ud(P, 'interfaces', tool='Registre des interfaces avec l’exploitation : fermetures de voie, coupures électriques et travaux de nuit planifiés avec le centre de contrôle')
     ud(P, 'handover', tool='Données d’actifs selon la nomenclature d’actifs de la société, importées dans son système de gestion de l’entretien')
     P['msName'] = {'prelim100': 'Dossier préliminaire approuvé', 'final100': 'Plans et devis définitifs pour appel d’offres', 'subst': 'Mise en service des ascenseurs'}
+    ud(P, 'existinfo', tool='Revue des plans de 1976 et des mises à jour de 2009 et 2014, comparés au nuage de points', by='f0', chk='owner', due='exist')
+    ud(P, 'exist', tool='Balayage laser de nuit de la station complète, puis maquette des conditions existantes', by='surveyor', chk='owner', due='exist')
     return P
 
 
@@ -786,6 +793,10 @@ def stade():
     P['comm']['cdeName'] = 'Plateforme de collaboration du projet, administrée par la société d’État; le consortium y publie à chaque jalon'
     P['contract']['form'] = 'Entente de conception-construction progressive de la société d’État (phase de développement, puis prix cible convenu), avec les clauses BIM du présent plan'
     P['msName'] = {'start': 'Entente de développement signée', 'final100': 'Prix cible convenu', 'subst': 'Toiture hors d’eau et réception provisoire'}
+    P['mea'].pop('str.1', None)   # the structure engineer models the roof structure from concept
+    ud(P, 'existinfo', tool='Revue des plans de 1976 et des modifications de la toiture, comparés au nuage de points', by='f1', chk='owner', due='exist')
+    ud(P, 'survey', by='f3')   # one survey firm does the survey, the scan and the existing model
+    ud(P, 'exist', tool='Balayage laser du stade complet, puis maquette des conditions existantes de la toiture, des câbles, du mât et de l’anneau', by='f3', chk='owner', due='exist')
     return P
 
 
