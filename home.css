@@ -343,3 +343,13 @@ body.home .top-links a{display:inline-flex;align-items:center;gap:6px}
 /* Full content width (Sam 2026-12-09): the card spans the column, the scene stays centred and the grid, ground and side buildings run to both edges. */
 @media (min-width:700px){.cb-c svg{height:260px}.cb-c-roles{max-width:626px;margin-left:auto;margin-right:auto}}
 .cb-c-roles{padding:0 5%}
+/* AI cards: drawings reused from /ai/ (ai/ai.css) */
+.ai-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0 8px}
+@media (max-width:1000px){.ai-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ai-cards{grid-template-columns:1fr}}
+.ai-cards a{display:flex;flex-direction:column;gap:6px;padding:12px 12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.ai-cards a:hover,.ai-cards a:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.ai-cards .ai-ill{display:block;margin:0 0 6px;max-width:none}
+.ai-cards .ai-ill svg{border-radius:10px}
+.ai-cards b{font:700 1rem/1.25 var(--f-display)}
+.ai-cards a>span:last-child{font-size:.88rem;color:var(--muted)}
