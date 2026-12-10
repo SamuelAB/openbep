@@ -500,7 +500,12 @@ if (require.main === module) (async () => {
     assert.ok(ga.marked >= 4, 'interior walls at LOD 350: structural-walls rows not shown inline with their mark (' + ga.marked + ')');
     assert.deepStrictEqual(ga.heads, [], 'a structural sub-list heading is still shown');
     assert.ok(['Concrete cover', 'Concrete exposure class', 'Reinforcement ratio'].every(n => ga.both.includes(n)), 'concrete rows lack "Concrete only": ' + ga.both.join(', '));
+    // A Quebec public owner's plan leaves the per-element sheets to the information workbook (qcPub); the inline rows are
+    // checked on the same plan under another jurisdiction, which still prints the sheets.
+    assert.ok((await draft()).includes('listed in the information workbook'), 'Quebec public plan: no pointer to the information workbook');
+    await go(1); await page.selectOption('[data-p="juris"]', 'on'); await page.waitForTimeout(200);
     const drL = (await draft()).split('\n');
+    await go(1); await page.selectOption('[data-p="juris"]', 'qc'); await page.waitForTimeout(200);
     assert.ok(drL.some(l => /Concrete exposure class · Structural walls only · Concrete only/.test(l)), "draft: concrete exposure class not inline with its marks");
     assert.ok(!drL.some(l => /Also required when the wall is structural/.test(l)), 'draft: structural sub-list heading still there');
     assert.ok(!drL.some(l => /Structural walls only|Concrete only|Structural Usage/.test(l) && /group/i.test(l)), 'draft: "group" next to the structural rows');
