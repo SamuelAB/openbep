@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Builds the French OpenBEP shared parameter list.
+
+Each French parameter is a real Revit shared parameter: its own name, its own GUID, and the same data
+type as the English parameter it maps to. Names follow the scheme in GOVERNANCE.md ("French names"):
+OB_ then the key words of the French label, each capitalised, no accents, little words dropped, units in
+the Revit data type (only whole-minute ratings keep _min). When the French name would be the same as the
+English one (OB_IIC), there is no French copy: the French list uses the English parameter.
+
+The French lock (OpenBEP_Parameters_Lock_FR.csv) works like the English one: once a French name is in
+it, its name, GUID and data type never change and it is never deleted. This script only adds names for
+English parameters that have none yet; it never renames one already locked.
+
+  python3 shared-parameters/build_fr.py           writes the French .txt, adds new names to the lock and writes
+                                                  the BEP Builder's French names (block /*SPFR*/ in app/bep-builder.html)
+  python3 shared-parameters/build_fr.py --check   CI: fails if the .txt or the lock is out of date
+"""
+import csv, json, pathlib, re, sys, unicodedata
+
+SP = pathlib.Path(__file__).resolve().parent
+ROOT = SP.parent
+sys.path.insert(0, str(SP))
+import freeze  # noqa: E402
+
+LOCK_FR = SP / 'OpenBEP_Parameters_Lock_FR.csv'
+TXT_FR = SP / 'OpenBEP_ParametresPartages_FR_v0.1.txt'
+COLS = ['Nom', 'GUID', 'Type de donnees', 'Depuis la version de liste', 'Statut', 'Remplace par', 'Equivalent anglais']
+VERSION = '0.1'
+GROUPS_FR = ['01 Identite et actif', '02 Architecture', '03 Structure', '04 Mecanique', '05 Plomberie et protection incendie',
+             '06 Electricite et communications', '07 Site et genie civil', '08 Rail, ponts et tunnels', '09 Systemes specialises',
+             '10 Transport et postes electriques']
+STOP = set("de du des la le les l d au aux a et en un une ou dans".split())
+
+# Names chosen by hand where the rule gives a name that is unclear or already taken.
+OVERRIDES = {
+    'OB_STC': 'OB_ITS', 'OB_ASTC': 'OB_ITSA', 'OB_AcousticRating': 'OB_IndiceAcoustique',
+    'OB_ActuationOperation': 'OB_ModeManoeuvreRegistre', 'OB_Operation': 'OB_ModeManoeuvre',
+    'OB_TotalCoolingCapacity': 'OB_PuissanceFrigorifiqueTotale',
+    'OB_InputPower': 'OB_PuissanceAbsorbee', 'OB_InputRating': 'OB_PuissanceEntree',
+    'OB_OperationPartitioning': 'OB_ModeOuvertureCloison',
+    'OB_RatedApparentPower': 'OB_PuissanceApparenteAssignee',
+    'OB_TemperatureRating': 'OB_TemperatureActivation', 'OB_ThrowLength': 'OB_PorteeJet',
+    'OB_FireRatingFromAbove_min': 'OB_DegreResistanceFeuDessus_min', 'OB_FireRatingFromBelow_min': 'OB_DegreResistanceFeuDessous_min',
+    'OB_FireRatingFromInside_min': 'OB_DegreResistanceFeuInterieur_min', 'OB_FireRatingFromOutside_min': 'OB_DegreResistanceFeuExterieur_min',
+    'OB_ExtendsToStructure': 'OB_JusquaStructure', 'OB_StampedBy': 'OB_ScellePar',
+    'OB_Response': 'OB_TypeReponse', 'OB_UtilityService': 'OB_TypeReseau', 'OB_LegendMessage': 'OB_MessagePanneau',
+    'OB_DropStructure': 'OB_RegardChute', 'OB_EndTerminal': 'OB_TypeExtremite',
+    'OB_SupplyInstallResponsibility': 'OB_FourniInstallePar', 'OB_DriveConnectionType': 'OB_TypeRaccordementEntrainement',
+    'OB_IIC': 'OB_IIC', 'OB_Construction': 'OB_Construction', 'OB_Impedance': 'OB_Impedance',
+    'OB_TactileBraille': 'OB_TactileBraille', 'OB_Type': 'OB_Type',
+}
+
+
+def plain(t):
+    t = (t or '').replace('œ', 'oe').replace('Œ', 'Oe').replace('æ', 'ae').replace('’', "'")
+    return ''.join(c for c in unicodedata.normalize('NFD', t) if not unicodedata.combining(c))
+
+
+def fr_name(en, label):
+    if en in OVERRIDES: return OVERRIDES[en]
+    words = [w for w in re.split(r'[^A-Za-z0-9]+', plain(re.sub(r'\([^)]*\)', '', label))) if w and w.lower() not in STOP]
+    name = 'OB_' + ''.join(w if w.isupper() else w[0].upper() + w[1:] for w in words)
+    return name + ('_min' if en.endswith('_min') else '')
+
+
+def english():
+    """Active English shared parameters: name -> guid, type, group, French label, English label."""
+    lock = {r['Name']: r for r in freeze.read_lock() if r['Status'] == 'active'}
+    _, params = freeze.read_txt()
+    with open(ROOT / 'names' / 'openbep-parameters.csv', encoding='utf-8-sig', newline='') as fh:
+        labels = {r['Revit name']: r for r in csv.DictReader(fh)}
+    out = {}
+    for n, r in lock.items():
+        p = params[n]; lab = labels.get(n, {})
+        out[n] = {'guid': r['GUID'], 'type': r['Data type'], 'group': p['group'], 'fr': lab.get('Label (FR)') or n, 'en': lab.get('Label (EN)') or n}
+    return out
+
+
+def read_lock_fr():
+    if not LOCK_FR.exists(): return []
+    with open(LOCK_FR, encoding='utf-8-sig', newline='') as fh: return list(csv.DictReader(fh))
+
+
+def write_lock_fr(rows):
+    with open(LOCK_FR, 'w', encoding='utf-8', newline='') as fh:
+        w = csv.DictWriter(fh, COLS, lineterminator='\n'); w.writeheader()
+        for r in sorted(rows, key=lambda r: r['Nom']): w.writerow(r)
+
+
+def plan():
+    """The French lock as it should be, the .txt text, and errors."""
+    en = english(); lock = read_lock_fr(); errors = []
+    by_en = {r['Equivalent anglais']: r for r in lock}
+    en_names = set(r['Name'] for r in freeze.read_lock())
+    rows = list(lock)
+    for n, e in sorted(en.items()):
+        if n in by_en: continue
+        f = fr_name(n, e['fr'])
+        if f == n: continue  # same name in both languages: the French list uses the English parameter
+        rows.append({'Nom': f, 'GUID': freeze.guid_for(f), 'Type de donnees': e['type'], 'Depuis la version de liste': VERSION,
+                     'Statut': 'active', 'Remplace par': '', 'Equivalent anglais': n})
+    # An English parameter that was retired takes its French name with it: retired too, pointing to the French
+    # names of the parameters that replace it. Never deleted, like the English one.
+    en_lock = {r['Name']: r for r in freeze.read_lock()}
+    fr_of = {r['Equivalent anglais']: r['Nom'] for r in rows}
+    for r in rows:
+        e = en_lock.get(r['Equivalent anglais'])
+        if r['Statut'] == 'active' and e and e['Status'] == 'retired':
+            r['Statut'] = 'retired'
+            r['Remplace par'] = '; '.join(fr_of.get(x.strip(), x.strip()) for x in e['Replaced by'].split(';') if x.strip())
+    seen_n, seen_g = {}, {r['GUID']: r['Name'] for r in freeze.read_lock()}
+    for r in rows:
+        f = r['Nom']
+        if not re.fullmatch(r'OB_[A-Za-z0-9_]+', f): errors.append(f'{f}: a French name is OB_ then plain letters, digits or _ (no accents)')
+        if f in seen_n: errors.append(f'{f} is the French name of both {seen_n[f]} and {r["Equivalent anglais"]}: give one a name in OVERRIDES')
+        if f in en_names: errors.append(f'{f} is already an English parameter name')
+        if r['GUID'] in seen_g: errors.append(f'{f} has the GUID of {seen_g[r["GUID"]]}')
+        seen_n[f] = r['Equivalent anglais']; seen_g[r['GUID']] = f
+        e = en.get(r['Equivalent anglais'])
+        if r['Statut'] == 'active':
+            if not e: errors.append(f'{f} maps to {r["Equivalent anglais"]}, which is not an active English parameter: retire it')
+            elif e['type'] != r['Type de donnees']: errors.append(f'{f} is {r["Type de donnees"]} but {r["Equivalent anglais"]} is {e["type"]}')
+    L = ['# This is a Revit shared parameter file.', '# Do not edit manually.', '*META\tVERSION\tMINVERSION', 'META\t2\t1', '*GROUP\tID\tNAME']
+    L += [f'GROUP\t{i + 1}\tOpenBEP FR {g}' for i, g in enumerate(GROUPS_FR)]
+    L.append('*PARAM\tGUID\tNAME\tDATATYPE\tDATACATEGORY\tGROUP\tVISIBLE\tDESCRIPTION\tUSERMODIFIABLE')
+    act = [r for r in rows if r['Statut'] == 'active' and r['Equivalent anglais'] in en]
+    for r in sorted(act, key=lambda r: (en[r['Equivalent anglais']]['group'], r['Nom'])):
+        e = en[r['Equivalent anglais']]
+        desc = freeze.ascii_(f"{e['fr']}. Equivalent anglais : {r['Equivalent anglais']}.")[:250]
+        L.append(f"PARAM\t{r['GUID']}\t{r['Nom']}\t{r['Type de donnees']}\t\t{e['group']}\t1\t{desc}\t1")
+    # Same name in both languages: the English parameter itself, so the French file is complete on its own.
+    mapped = {r['Equivalent anglais'] for r in act}
+    for n, e in sorted(en.items(), key=lambda x: (x[1]['group'], x[0])):
+        if n in mapped: continue
+        desc = freeze.ascii_(f"{e['fr']}. Meme nom en anglais et en francais.")[:250]
+        L.append(f"PARAM\t{e['guid']}\t{n}\t{e['type']}\t\t{e['group']}\t1\t{desc}\t1")
+    return rows, '\r\n'.join(L) + '\r\n', errors
+
+
+APP = ROOT / 'app' / 'bep-builder.html'
+
+
+def app_block(rows):
+    """The BEP Builder's French names: {parameter id: [French name, French GUID]} between /*SPFR*/ and /*/SPFR*/."""
+    app = APP.read_text(encoding='utf-8')
+    i = app.index('const SP={'); sp = json.loads(app[i + 9:app.index('\n', i)].rstrip(';'))
+    fr = {r['Equivalent anglais']: r for r in rows if r['Statut'] == 'active'}
+    d = {pid: [fr[m[0]]['Nom'], fr[m[0]]['GUID']] for pid, m in sorted(sp['p'].items()) if m[0] in fr}
+    g = ['OpenBEP FR ' + x for x in GROUPS_FR]
+    block = json.dumps({'p': d, 'g': g}, separators=(',', ':'), ensure_ascii=False)
+    a, b = '/*SPFR*/', '/*/SPFR*/'
+    j, k = app.index(a) + len(a), app.index(b)
+    return app, app[:j] + block + app[k:]
+
+
+def check_locked(rows):
+    """Locked French rows never change: compare with what is committed."""
+    errors = []; now = {r['Nom']: r for r in rows}
+    for r in read_lock_fr():
+        n = now.get(r['Nom'])
+        if not n: errors.append(f'{r["Nom"]} is locked but gone')
+        elif (n['GUID'], n['Type de donnees']) != (r['GUID'], r['Type de donnees']): errors.append(f'{r["Nom"]}: locked GUID or data type changed')
+    return errors
+
+
+if __name__ == '__main__':
+    rows, txt, errors = plan(); errors += check_locked(rows)
+    if errors: print('FRENCH PARAMETER LIST FAILED'); [print('  ' + e) for e in errors]; sys.exit(1)
+    if sys.argv[1:] == ['--check']:
+        app, new = app_block(rows)
+        if len(rows) != len(read_lock_fr()) or not TXT_FR.exists() or TXT_FR.read_bytes() != txt.encode('utf-8') or app != new: sys.exit('French parameter list out of date: run python3 shared-parameters/build_fr.py')
+        print(f'French parameter list OK: {len(rows)} French parameters, each mapped to an English one with the same data type'); sys.exit()
+    write_lock_fr(rows); TXT_FR.write_bytes(txt.encode('utf-8'))
+    app, new = app_block(rows)
+    if app != new: APP.write_text(new, encoding='utf-8')
+    print(f'{TXT_FR.name}: {sum(r["Statut"] == "active" for r in rows)} French parameters; {LOCK_FR.name}: {len(rows)} rows')

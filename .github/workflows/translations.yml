@@ -20,6 +20,8 @@ jobs:
         run: python3 lod/build_lod.py --check
       - name: Shared parameter names and GUIDs never change
         run: python3 shared-parameters/freeze.py --check
+      - name: French shared parameter list (own names and GUIDs, mapped to English)
+        run: python3 shared-parameters/build_fr.py --check
       - name: bSDD dictionary files built from the list
         run: python3 shared-parameters/bsdd/build_bsdd.py --check
       - name: Naming lists page built from its sources
