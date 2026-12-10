@@ -605,7 +605,7 @@ def japon():
     for x, t in zip(P['people'], ptxt):
         x['proof'] = t
     P['comm']['cdeName'] = '設計施工者の共通データ環境（クラウド、例）'
-    P['info'].update(bldgReg='発注者の物流拠点台帳', siteId='東京都内の地番（例）', terIn='基盤地図情報（国土地理院）による敷地周辺の地形データ')
+    P['info'].update(crs='jgd', datum='JGD2011 平面直角座標系 第IX系、標高は東京湾平均海面（T.P.）', bldgReg='発注者の物流拠点台帳', siteId='東京都内の地番（例）', terIn='基盤地図情報（国土地理院）による敷地周辺の地形データ')
     P['contract']['form'] = '発注者との設計施工一括請負契約に、本計画のBIM条項を添付'
     # Yen amounts, no holdback (not used in Japanese private contracts), private funding
     P['contract'].update(fund='capital', hold=0, coLimit=3000000, pl=200000000, plAgg=400000000)
@@ -638,7 +638,7 @@ def us_retail():
     for x, t in zip(P['people'], ptxt):
         x['proof'] = t
     P['comm']['cdeName'] = "Owner's cloud project platform, one folder set per store (example)"
-    P['info'].update(bldgReg="Owner's store number register", siteId='County appraisal district parcel ID (example)', terIn='Public terrain data (USGS 3D Elevation Program) for the site and 100 m around')
+    P['info'].update(crs='other', datum='NAD83(2011) / Texas State Plane, zone set by the surveyor; heights in NAVD88', bldgReg="Owner's store number register", siteId='County appraisal district parcel ID (example)', terIn='Public terrain data (USGS 3D Elevation Program) for the site and 100 m around')
     P['contract']['form'] = "Owner's standard architect agreement and construction contract, with this plan's BIM terms attached"
     ud(P, 'program', tool="The owner's prototype standard P-45, with a site adaptation sheet for each store")
     ud(P, 'handover', tool="Asset data to the owner's facilities template, loaded into its maintenance system before opening day")
@@ -1528,7 +1528,7 @@ def page(L):
 f.hidden=false;S.forEach(function(s){{var v=q.get(s.dataset.f);if(v&&[].some.call(s.options,function(o){{return o.value===v}}))s.value=v}});
 function go(){{var k=0;[].forEach.call(document.querySelectorAll('.ex'),function(c){{var ok=S.every(function(s){{return !s.value||c.dataset[s.dataset.f]===s.value}});c.hidden=!ok;if(ok)k++}});
 [].forEach.call(document.querySelectorAll('.grp'),function(g){{g.hidden=!g.querySelector('.ex:not([hidden])')}});n.textContent=k+' '+(k===1?'{P['f_n1']}':'{P['f_n']}');none.hidden=k>0;
-var p=S.filter(function(s){{return s.value}}).map(function(s){{return s.dataset.f+'='+s.value}}).join('&');history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}}
+var p=S.filter(function(s){{return s.value}}).map(function(s){{return s.dataset.f+'='+s.value}}).join('&');if(/[?&]lang=/.test(location.search)) return;history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}}
 S.forEach(function(s){{s.addEventListener('change',go)}});go();
 var B=[].slice.call(f.querySelectorAll('.vw button'));function view(v){{document.body.classList.toggle('exlist',v==='list');B.forEach(function(b){{b.setAttribute('aria-pressed',String(b.dataset.v===v))}});try{{localStorage.setItem('openbep-ex-view',v)}}catch(e){{}}}}
 B.forEach(function(b){{b.addEventListener('click',function(){{view(b.dataset.v)}})}});try{{if(localStorage.getItem('openbep-ex-view')==='list')view('list')}}catch(e){{}}}})();

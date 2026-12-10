@@ -326,7 +326,7 @@
 f.hidden=false;S.forEach(function(s){var v=q.get(s.dataset.f);if(v&&[].some.call(s.options,function(o){return o.value===v}))s.value=v});
 function go(){var k=0;[].forEach.call(document.querySelectorAll('.ex'),function(c){var ok=S.every(function(s){return !s.value||c.dataset[s.dataset.f]===s.value});c.hidden=!ok;if(ok)k++});
 [].forEach.call(document.querySelectorAll('.grp'),function(g){g.hidden=!g.querySelector('.ex:not([hidden])')});n.textContent=k+' '+(k===1?'example':'examples');none.hidden=k>0;
-var p=S.filter(function(s){return s.value}).map(function(s){return s.dataset.f+'='+s.value}).join('&');history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}
+var p=S.filter(function(s){return s.value}).map(function(s){return s.dataset.f+'='+s.value}).join('&');if(/[?&]lang=/.test(location.search)) return;history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}
 S.forEach(function(s){s.addEventListener('change',go)});go();
 var B=[].slice.call(f.querySelectorAll('.vw button'));function view(v){document.body.classList.toggle('exlist',v==='list');B.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});try{localStorage.setItem('openbep-ex-view',v)}catch(e){}}
 B.forEach(function(b){b.addEventListener('click',function(){view(b.dataset.v)})});try{if(localStorage.getItem('openbep-ex-view')==='list')view('list')}catch(e){}})();
