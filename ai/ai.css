@@ -14,7 +14,18 @@ table.ai-tasks td:first-child{width:22%}
   table.ai-tasks td:first-child{width:auto;padding-top:8px}
   table.ai-tasks td:nth-child(2)::before{content:"AI: ";font-weight:600;color:var(--muted)}
   table.ai-tasks td:nth-child(3)::before{content:"Person: ";font-weight:600;color:var(--muted)}
+  table.ai-tools td:first-child{width:auto}
+  table.ai-tools td:nth-child(2)::before{content:"AI: "}
+  table.ai-tools td:nth-child(3)::before{content:"Data: "}
+  table.ai-tools td:nth-child(4)::before{content:"Off switch: ";font-weight:600;color:var(--muted)}
+  table.ai-models td:nth-child(2)::before{content:"Size: "}
+  table.ai-models td:nth-child(3)::before{content:"Hardware: "}
+  table.ai-models td:nth-child(4)::before{content:"Licence: ";font-weight:600;color:var(--muted)}
+  table.ai-share td:nth-child(2)::before{content:"Good for: "}
+  table.ai-share td:nth-child(3)::before{content:"Watch out: "}
 }
+@media (min-width:641px){table.ai-tools td:first-child{width:18%}}
+table.ai-tools{font-size:.9rem}
 ol.steps li{margin:10px 0}
 
 /* ==========================================================================
@@ -181,3 +192,176 @@ ol.steps li{margin:10px 0}
 @keyframes ai-c-chk{0%,48%{opacity:0;transform:scale(.6)}54%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 @keyframes ai-c-spark{0%,100%{opacity:1}50%{opacity:.45}}
 .ai-ill figcaption{font-size:.9rem;color:var(--muted);margin:8px 4px 0;text-align:center}
+/* ===== BEGIN more /ai/ figures (loop, not, agent, leak, tools, recheck, clauses, ladder, balance) ===== */
+/* Same conventions as above: plain rules draw the final frame, keyframes hold the earlier ones.
+   Animation classes are scoped under each figure (s- loop, n- not, a- agent, d- leak, t- tools,
+   k- recheck, p- clauses, o- ladder, b- balance). Shared static shapes use the z- prefix. */
+.ai-ill .z-raw{fill:var(--sunk);stroke:var(--muted);stroke-width:1.4}
+.ai-ill .z-trk{fill:var(--sunk);stroke:var(--muted);stroke-width:1.4}
+.ai-ill .z-trk.on{fill:var(--accent-soft);stroke:var(--accent)}
+.ai-ill .z-knob{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.ai-ill .z-mdot{fill:var(--muted)}
+.ai-ill .z-badge{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.ai-ill .z-scr{fill:var(--sunk);stroke:var(--ink);stroke-width:1.8}
+.ai-ill .z-key{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ai-ill .z-key.on{stroke:var(--accent);stroke-width:2}
+.ai-ill .z-key.on .z-bow{fill:var(--accent-soft)}
+.ai-ill .z-key.off{stroke:var(--muted);stroke-width:1.5;opacity:.6}
+.ai-ill .z-gate{fill:var(--surface);stroke:var(--muted);stroke-width:1.4;stroke-dasharray:3 3}
+.ai-ill .z-pen{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.ai-ill .pl.tok .z-pen{stroke:var(--surface)}
+.ai-ill .z-badl{fill:none;stroke:var(--bad);stroke-width:1.4;stroke-linejoin:round}
+.ai-ill .z-keep{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.ai-ill .z-keep.z-gone{stroke:var(--muted)}
+.ai-ill .z-cell{fill:var(--ink)}
+.ai-ill .z-lens{fill:none;stroke:var(--accent);stroke-width:2.4}
+.ai-ill .z-hand{fill:none;stroke:var(--accent);stroke-width:3.6;stroke-linecap:round}
+.ai-ill .z-stair{fill:var(--sunk);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.ai-ill .z-q{fill:var(--muted)}
+.ai-ill .z-b5{stroke-width:5}
+.ai-ill .z-sm .solid,.ai-ill .z-sm .ln{stroke-width:1.9}
+.ai-ill .sc3{stroke-width:1.2}
+.ai-ill.ai-balance{max-width:420px}
+.ai-ill.ai-clauses,.ai-ill.ai-loop{max-width:600px}
+
+/* final frames */
+.ai-loop .s-dot{transform-origin:170px 132px;transform:rotate(270deg);opacity:0}
+.ai-loop .s-da{opacity:0}
+.ai-loop .s-arc,.ai-not .n-r,.ai-leak .d-bad,.ai-leak .d-good,.ai-clauses .p-sig{stroke-dasharray:100;stroke-dashoffset:0}
+.ai-loop .s-arc,.ai-not .n-r,.ai-leak .d-bad,.ai-leak .d-good{stroke-linecap:butt}
+.ai-loop .s-src,.ai-loop .s-chk,.ai-not .n-k,.ai-not .n-chk,.ai-agent .a-chk,.ai-leak .d-x,.ai-leak .d-chk,.ai-tools .t-s,.ai-tools .t-chk,.ai-clauses .p-t,.ai-ladder .o-chk{transform-box:fill-box;transform-origin:center}
+.ai-agent .a-pill{transform:translateX(186px)}
+.ai-agent .a-a{opacity:0}
+.ai-agent .a-rd{stroke-dashoffset:-40}
+.ai-leak .d-pub{opacity:.6}
+.ai-leak .d-cut,.ai-leak .d-on{opacity:0}
+.ai-leak .d-spk{opacity:.3}
+.ai-tools .t-s1,.ai-tools .t-s2,.ai-tools .t-s4,.ai-tools .t-on1,.ai-tools .t-on2,.ai-tools .t-on4{opacity:0}
+.ai-tools .t-k3{transform:translateX(18px)}
+.ai-recheck .k-dot{transform:translateX(320px)}
+.ai-recheck .k-mag{transform:translate(60px,72px)}
+.ai-ladder .o-p{transform:translate(214px,-84px)}
+.ai-ladder .o-fut{opacity:.8}
+.ai-balance .b-beam{transform-origin:260px 64px}
+
+@media (prefers-reduced-motion: no-preference){
+  .ai-loop .s-dot{animation:ai-s-dot 16s ease-in-out infinite}
+  .ai-loop .s-da{animation:ai-s-da 16s linear infinite}
+  .ai-loop .s-db{animation:ai-s-db 16s linear infinite}
+  .ai-loop .s-arc{animation:ai-s-arc 16s ease-in-out infinite}
+  .ai-loop .s-src{animation:ai-s-src 16s ease-in-out infinite}
+  .ai-loop .s-chk{animation:ai-s-chk 16s ease-in-out infinite}
+  .ai-loop .s-in{animation:ai-s-in 16s ease-in-out infinite}
+  .ai-loop .s-row{animation:ai-s-row 16s ease-in-out infinite}
+  .ai-loop .s-tk{animation:ai-s-tk 16s ease-in-out infinite}
+  .ai-not .n-r1{animation:ai-n-r1 14s ease-in-out infinite}
+  .ai-not .n-r2{animation:ai-n-r2 14s ease-in-out infinite}
+  .ai-not .n-r3{animation:ai-n-r3 14s ease-in-out infinite}
+  .ai-not .n-r4{animation:ai-n-r4 14s ease-in-out infinite}
+  .ai-not .n-k1{animation:ai-n-k 14s ease-in-out infinite}
+  .ai-not .n-k2{animation:ai-n-k 14s ease-in-out .84s infinite}
+  .ai-not .n-k3{animation:ai-n-k 14s ease-in-out 1.68s infinite}
+  .ai-not .n-prop{animation:ai-n-prop 14s ease-in-out infinite}
+  .ai-not .n-chk{animation:ai-n-chk 14s ease-in-out infinite}
+  .ai-not .n-stamp{animation:ai-n-stamp 14s ease-in-out infinite}
+  .ai-agent .a-rd{animation:ai-a-rd 3.5s linear infinite}
+  .ai-agent .a-pill{animation:ai-a-pill 14s ease-in-out infinite}
+  .ai-agent .a-a{animation:ai-a-a 14s linear infinite}
+  .ai-agent .a-c{animation:ai-a-c 14s linear infinite}
+  .ai-agent .a-chk{animation:ai-a-chk 14s ease-in-out infinite}
+  .ai-leak .d-th{animation:ai-d-th 16s ease-in-out infinite}
+  .ai-leak .d-bad{animation:ai-d-bad 16s ease-in-out infinite}
+  .ai-leak .d-x{animation:ai-d-x 16s ease-in-out infinite}
+  .ai-leak .d-cut{animation:ai-d-cut 16s ease-in-out infinite}
+  .ai-leak .d-good{animation:ai-d-good 16s ease-in-out infinite}
+  .ai-leak .d-csv{animation:ai-d-csv 16s ease-in-out infinite}
+  .ai-leak .d-chk{animation:ai-d-chk 16s ease-in-out infinite}
+  .ai-leak .d-knob{animation:ai-d-knob 16s ease-in-out infinite}
+  .ai-leak .d-on{animation:ai-d-on 16s ease-in-out infinite}
+  .ai-leak .d-spk{animation:ai-d-spk 16s ease-in-out infinite}
+  .ai-tools .t-up{animation:ai-t-up 16s ease-in-out infinite}
+  .ai-tools .t-tg{animation:ai-t-tg 16s ease-in-out infinite}
+  .ai-tools .t-s1{animation:ai-t-s1 16s ease-in-out infinite}
+  .ai-tools .t-s2{animation:ai-t-s2 16s ease-in-out infinite}
+  .ai-tools .t-s3{animation:ai-t-s3 16s ease-in-out infinite}
+  .ai-tools .t-s4{animation:ai-t-s4 16s ease-in-out infinite}
+  .ai-tools .t-on1{animation:ai-t-on1 16s ease-in-out infinite}
+  .ai-tools .t-on2{animation:ai-t-on2 16s ease-in-out infinite}
+  .ai-tools .t-on4{animation:ai-t-on4 16s ease-in-out infinite}
+  .ai-tools .t-k1{animation:ai-t-k1 16s ease-in-out infinite}
+  .ai-tools .t-k2{animation:ai-t-k2 16s ease-in-out infinite}
+  .ai-tools .t-k4{animation:ai-t-k4 16s ease-in-out infinite}
+  .ai-tools .t-chk{animation:ai-t-chk 16s ease-in-out infinite}
+  .ai-recheck .k-dot{animation:ai-k-dot 18s ease-in-out infinite}
+  .ai-recheck .k-mag{animation:ai-k-mag 18s ease-in-out infinite}
+  .ai-recheck .k-t1{animation:ai-k-t1 18s ease-in-out infinite}
+  .ai-recheck .k-t2{animation:ai-k-t2 18s ease-in-out infinite}
+  .ai-recheck .k-t3{animation:ai-k-t3 18s ease-in-out infinite}
+  .ai-clauses .p-t{animation:ai-p-t 14s ease-in-out infinite both;animation-delay:calc(var(--i)*.8s)}
+  .ai-clauses .p-sig{animation:ai-p-sig 14s ease-in-out infinite}
+  .ai-ladder .o-p{animation:ai-o-p 12s ease-in-out infinite}
+  .ai-ladder .o-chk{animation:ai-o-chk 12s ease-in-out infinite}
+  .ai-balance .b-beam{animation:ai-b-beam 10s ease-in-out infinite}
+  .ai-balance .b-l{animation:ai-b-l 10s ease-in-out infinite}
+  .ai-balance .b-r{animation:ai-b-r 10s ease-in-out infinite}
+  .ai-balance .b-pc{animation:ai-b-pc 10s ease-in-out infinite}
+}
+@keyframes ai-s-dot{0%{transform:rotate(0deg);opacity:0}3%,6%{transform:rotate(0deg);opacity:1}19%{transform:rotate(90deg);opacity:1}21%,29%{transform:rotate(90deg);opacity:0}31%{transform:rotate(90deg);opacity:1}44%{transform:rotate(180deg);opacity:1}46%,56%{transform:rotate(180deg);opacity:0}58%{transform:rotate(180deg);opacity:1}71%{transform:rotate(270deg);opacity:1}73%,100%{transform:rotate(270deg);opacity:0}}
+@keyframes ai-s-da{0%,24%{opacity:1}25%,100%{opacity:0}}
+@keyframes ai-s-db{0%,24%{opacity:0}25%,100%{opacity:1}}
+@keyframes ai-s-arc{0%,6%{stroke-dashoffset:100}19%,31%{stroke-dashoffset:66.7}44%,58%{stroke-dashoffset:33.3}71%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-s-src{0%,20%{transform:none}24%{transform:scale(1.6)}28%,100%{transform:none}}
+@keyframes ai-s-chk{0%,47%{opacity:0;transform:scale(.6)}52%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-s-in{0%,72%{opacity:0}76%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-s-row{0%,78%{opacity:0}83%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-s-tk{0%,84%{opacity:0}88%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-n-r1{0%,4%{stroke-dashoffset:100}14%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-n-r2{0%,10%{stroke-dashoffset:100}20%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-n-r3{0%,16%{stroke-dashoffset:100}26%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-n-r4{0%,36%{stroke-dashoffset:100}50%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-n-k{0%,13%{transform:none}16%{transform:scale(1.3)}19%,100%{transform:none}}
+@keyframes ai-n-prop{0%,36%{transform:translateX(-216px);opacity:0}39%{transform:translateX(-216px);opacity:1}54%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes ai-n-chk{0%,57%{opacity:0;transform:scale(.6)}62%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-n-stamp{0%,65%{transform:translateY(-9px)}69%,96%{transform:none}100%{transform:translateY(-9px)}}
+@keyframes ai-a-rd{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+@keyframes ai-a-pill{0%{transform:none;opacity:0}4%,8%{transform:none;opacity:1}22%,52%{transform:translateX(76px);opacity:1}66%,94%{transform:translateX(186px);opacity:1}100%{transform:translateX(186px);opacity:0}}
+@keyframes ai-a-a{0%,50%{opacity:1}53%,100%{opacity:0}}
+@keyframes ai-a-c{0%,50%{opacity:0}53%,100%{opacity:1}}
+@keyframes ai-a-chk{0%,40%{opacity:0;transform:scale(.6)}45%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-d-th{0%,9%{transform:translateX(-50px);opacity:0}12%{transform:translateX(-50px);opacity:1}20%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes ai-d-bad{0%,2%{stroke-dashoffset:100}11%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-d-x{0%,20%{opacity:0;transform:scale(.5)}24%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-d-cut{0%,34%{opacity:1}42%,96%{opacity:0}100%{opacity:1}}
+@keyframes ai-d-good{0%,48%{stroke-dashoffset:100}62%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes ai-d-csv{0%,46%{transform:translateX(-62px);opacity:0}49%{transform:translateX(-62px);opacity:1}62%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes ai-d-chk{0%,63%{opacity:0;transform:scale(.6)}68%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-d-knob{0%,74%{transform:translateX(18px)}79%,96%{transform:none}100%{transform:translateX(18px)}}
+@keyframes ai-d-on{0%,74%{opacity:1}79%,96%{opacity:0}100%{opacity:1}}
+@keyframes ai-d-spk{0%,74%{opacity:1}79%,96%{opacity:.3}100%{opacity:1}}
+@keyframes ai-t-up{0%{transform:translateY(-10px);opacity:0}4%{transform:translateY(-10px);opacity:1}10%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes ai-t-tg{0%,13%{opacity:0}17%,94%{opacity:1}100%{opacity:0}}
+@keyframes ai-t-s1{0%,13%{opacity:0;transform:scale(.5)}16%,40%{opacity:1;transform:none}44%,100%{opacity:0;transform:none}}
+@keyframes ai-t-s2{0%,16%{opacity:0;transform:scale(.5)}19%,48%{opacity:1;transform:none}52%,100%{opacity:0;transform:none}}
+@keyframes ai-t-s3{0%,19%{opacity:0;transform:scale(.5)}22%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-t-s4{0%,22%{opacity:0;transform:scale(.5)}25%,56%{opacity:1;transform:none}60%,100%{opacity:0;transform:none}}
+@keyframes ai-t-on1{0%,40%{opacity:1}44%,100%{opacity:0}}
+@keyframes ai-t-on2{0%,48%{opacity:1}52%,100%{opacity:0}}
+@keyframes ai-t-on4{0%,56%{opacity:1}60%,100%{opacity:0}}
+@keyframes ai-t-k1{0%,40%{transform:translateX(18px)}44%,100%{transform:none}}
+@keyframes ai-t-k2{0%,48%{transform:translateX(18px)}52%,100%{transform:none}}
+@keyframes ai-t-k4{0%,56%{transform:translateX(18px)}60%,100%{transform:none}}
+@keyframes ai-t-chk{0%,64%{opacity:0;transform:scale(.6)}68%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-k-dot{0%,31%{transform:none}35%,64%{transform:translateX(160px)}68%,97%{transform:translateX(320px)}100%{transform:none}}
+@keyframes ai-k-mag{0%,6%{transform:none}10%,14%{transform:translate(0,36px)}18%,29%{transform:translate(60px,72px)}34%,39%{transform:none}43%,47%{transform:translate(0,36px)}51%,62%{transform:translate(60px,72px)}67%,72%{transform:none}76%,80%{transform:translate(0,36px)}84%,97%{transform:translate(60px,72px)}100%{transform:none}}
+@keyframes ai-k-t1{0%,4%{opacity:0}6%,29%{opacity:1}31%,37%{opacity:0}39%,62%{opacity:1}64%,70%{opacity:0}72%,97%{opacity:1}100%{opacity:0}}
+@keyframes ai-k-t2{0%,12%{opacity:0}14%,29%{opacity:1}31%,45%{opacity:0}47%,62%{opacity:1}64%,78%{opacity:0}80%,97%{opacity:1}100%{opacity:0}}
+@keyframes ai-k-t3{0%,20%{opacity:0}22%,29%{opacity:1}31%,53%{opacity:0}55%,62%{opacity:1}64%,86%{opacity:0}88%,97%{opacity:1}100%{opacity:0}}
+@keyframes ai-p-t{0%,6%{opacity:0;transform:scale(.6)}10%,90%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+@keyframes ai-p-sig{0%,50%{stroke-dashoffset:100;opacity:0}52%{stroke-dashoffset:100;opacity:1}66%,94%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+@keyframes ai-o-p{0%{transform:none;opacity:0}3%,8%{transform:none;opacity:1}14%{transform:translate(35px,-40px)}20%,26%{transform:translate(70px,-28px)}32%{transform:translate(110px,-68px)}38%,44%{transform:translate(150px,-56px)}50%{transform:translate(182px,-96px)}56%,94%{transform:translate(214px,-84px);opacity:1}100%{transform:translate(214px,-84px);opacity:0}}
+@keyframes ai-o-chk{0%,57%{opacity:0;transform:scale(.6)}62%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ai-b-beam{0%,34%{transform:rotate(-6deg)}48%{transform:rotate(1.5deg)}58%,92%{transform:none}100%{transform:rotate(-6deg)}}
+@keyframes ai-b-l{0%,34%{transform:translateY(12.5px)}48%{transform:translateY(-3px)}58%,92%{transform:none}100%{transform:translateY(12.5px)}}
+@keyframes ai-b-r{0%,34%{transform:translateY(-12.5px)}48%{transform:translateY(3px)}58%,92%{transform:none}100%{transform:translateY(-12.5px)}}
+@keyframes ai-b-pc{0%,22%{opacity:0;transform:translateY(-14px)}32%,90%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+/* ===== END more /ai/ figures ===== */
