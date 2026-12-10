@@ -87,7 +87,7 @@
     <figcaption data-i18n>The five points: one machine to start, answers quoted from approved documents, no internet on the AI machine, hooks on every action, and one shared server.</figcaption></figure>
 
   <h2 class="hi hi-model" data-i18n>1. Choose a model</h2>
-  <p data-i18n>An open-weight model is one whose publisher lets anyone download the model file and run it. Three recent examples show the range, from a workstation to a data centre:</p>
+  <p data-i18n>An open-weight model is one whose publisher lets anyone download the model file and run it. The examples below show the range, from a workstation to a data centre. They come from several publishers, and none is a default:</p>
   <figure class="ai-ill ai-lo-models">
     <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
       <g class="lo-m-b1"><rect class="soft" x="72.0" y="64" width="36" height="36" rx="6.8"/><path class="spark" d="M90 73 Q90 82 99 82 Q90 82 90 91 Q90 82 81 82 Q90 82 90 73Z"/></g>
@@ -112,10 +112,13 @@
       <tr><td data-i18n><b>gpt-oss-20b</b> (OpenAI, August 2025)</td><td data-i18n>21 billion parameters, 3.6 billion active per word</td><td data-i18n>Runs within 16 GB of memory.<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
       <tr><td data-i18n><b>gpt-oss-120b</b> (OpenAI, August 2025)</td><td data-i18n>117 billion parameters, 5.1 billion active</td><td data-i18n>Fits on one 80 GB data-centre graphics card.<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
       <tr><td data-i18n><b>Amazon Ergo</b> (Amazon, December 2026)</td><td data-i18n>1.1 trillion parameters, 55 billion active</td><td data-i18n>Not stated in the sources we read. At this size it needs a server with several graphics cards.<sup><a href="#s2">2</a></sup></td><td data-i18n>Amazon Ergo-1.0 Open-Weights License: commercial use is allowed, but companies offering it as a hosted service with more than US$20 million in revenue need a separate agreement.<sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td data-i18n><b>Qwen3.8-27B</b> (Alibaba's Qwen team, August 2026)</td><td data-i18n>27 billion parameters, all active</td><td data-i18n>Not stated on the model card.<sup><a href="#s11">11</a></sup></td><td data-i18n>Apache 2.0</td></tr>
+      <tr><td data-i18n><b>Qwen4-35B-A3B</b> (Alibaba's Qwen team, December 2026)</td><td data-i18n>35 billion parameters, 3 billion active, plus 22 billion in extra lookup layers; also reads images</td><td data-i18n>Not stated on the model card.<sup><a href="#s12">12</a></sup></td><td data-i18n>Apache 2.0</td></tr>
     </tbody>
   </table>
   </div>
-  <p data-i18n>Other publishers release open-weight models too, such as the DeepSeek and Qwen families used in the studies below. “Active” parameters matter for speed: these models use only part of themselves for each word, so they run faster than their full size suggests, but the whole model still has to fit in memory.</p>
+  <p data-i18n>Other publishers release open-weight models too, such as DeepSeek, used in the studies below. Not every model a publisher makes is open, and licences can differ from one version to the next. Check the licence on the model card of the exact file you download. “Active” parameters matter for speed: these models use only part of themselves for each word, so they run faster than their full size suggests, but the whole model still has to fit in memory.</p>
+  <p data-i18n>The publisher's country does not change where your data goes: a model running on your own computer sends nothing back to its publisher. Some public owners still have rules on software by origin or supplier, so check the owner's policy before choosing.</p>
   <p data-i18n>Pick by the task, not by the ranking. Mapping names, sorting check results and summarizing documents need far less than writing a design report. Try the smallest model that does your task well enough.</p>
 
   <h2 class="hi hi-check" data-i18n>2. What has been tested on building work</h2>
@@ -191,6 +194,7 @@
     <li data-i18n>Check what the program listens to. Ollama, for example, accepts requests only from the same computer by default, on port 11434, until someone changes a setting.<sup><a href="#s7">7</a></sup> Keep it that way on workstations.</li>
     <li data-i18n>Check what it sends out. Some programs offer cloud models or web search next to local ones. Ollama has a local-only mode that removes both.<sup><a href="#s7">7</a></sup> Turn such options off, and block the machine's internet access anyway.</li>
     <li data-i18n>Prefer model files in a format that holds only numbers, not code, such as safetensors or GGUF. A model file is software from outside the firm; OWASP lists the supply chain among the top risks.<sup><a href="#s8">8</a></sup></li>
+    <li data-i18n>Some models ask the program that runs them to also run code shipped with the model. The Qwen4 model card, for example, says its recommended text reader needs <code>trust_remote_code=True</code>.<sup><a href="#s12">12</a></sup> Have someone read that code, or use a ready-made GGUF file that does not need it.</li>
   </ul>
 
   <h2 class="hi hi-firm" data-i18n>5. Giving the model the firm's own knowledge</h2>
@@ -253,6 +257,15 @@
     </svg>
     <figcaption data-i18n>Training puts the data inside the model itself, where it cannot be separated by project. A user from project A can then get text that came from project B.</figcaption></figure>
   <p data-i18n><strong>A safe rule:</strong> train only on the firm's own standards and on examples cleaned of client information, such as name mappings. Use retrieval, with one index per project, for everything specific to a project. Under the OpenBEP clauses, training on project data needs the owner's written approval.</p>
+
+  <h3 data-i18n>What some firms have done with images</h3>
+  <p data-i18n>Several architecture firms have built their own image models for renderings and concept images, so that their designs and their clients' images stay inside the firm. The published accounts:</p>
+  <ul>
+    <li data-i18n><b>Gensler</b> built gDiffusion, an in-house text-to-image tool that the firm says is “deployed securely inside our ‘cyber walls’ to make sure our design IP and clients’ data are kept secure.” Its co-CEO describes the method: draw a sketch, get a rendering in about 30 seconds, then mark one part of the image, such as the ceiling, and see about ten versions of just that part without remodelling. The base model is not named.<sup><a href="#s13">13</a>, <a href="#s15">15</a></sup></li>
+    <li data-i18n><b>Partisans</b> (Toronto) was building a firewalled rendering system by fine-tuning Stable Diffusion with LoRA, a light form of training, and exploring training it on the firm's own images. Its founder warns that “the cost is enormous” and that it needs a small team of dedicated people.<sup><a href="#s13">13</a></sup></li>
+    <li data-i18n><b>KieranTimberlake</b> (Philadelphia) was testing “smaller local models trained on our own images (LoRA)” for image editing in a consistent style, alongside Flux.1 Kontext, which edits an image from a written instruction while keeping the rest of it, a retrieval system over its project submittals, and fast models trained on the results of its past wind simulations. The firm also wrote an internal AI code covering approved software, quality checks, disclosure and data security.<sup><a href="#s14">14</a></sup></li>
+  </ul>
+  <p data-i18n>None of these accounts says what hardware the firms used. The same rules apply as for text: train on the firm's own work, not on a client's confidential images, and keep the training images, the model file and the generated images under the same access rules as the projects they come from.</p>
 
   <h2 class="hi hi-lock" data-nofold data-i18n>6. Hooks and limits</h2>
   <p data-i18n>A model on its own only writes text. It becomes risky when it is connected to tools: the file server, the model, email. Put a harness between the model and every tool, and run checks, often called hooks, before and after each action.</p>
@@ -438,6 +451,11 @@
     <li id="s8">OWASP, <a href="https://genai.owasp.org/llm-top-10/"><cite>Top 10 for LLM Applications 2025</cite></a>, <span data-i18n>LLM01 Prompt Injection, LLM03 Supply Chain, LLM06 Excessive Agency.</span></li>
     <li id="s9"><span data-i18n>Carlini et al.,</span> <a href="https://arxiv.org/abs/2012.07805"><cite>Extracting Training Data from Large Language Models</cite></a>, <span data-i18n>2020, revised 2021: the authors “are able to extract hundreds of verbatim text sequences from the model's training data.”</span></li>
     <li id="s10">ISO, <a href="https://www.iso.org/standard/74206.html"><cite>ISO 19650-5:2020, Security-minded approach to information management</cite></a>, <span data-i18n>adopted in Canada as CAN/CGSB/CSA-ISO 19650-5:24.</span></li>
+    <li id="s11">Qwen, <a href="https://huggingface.co/Qwen/Qwen3.8-27B"><cite>Qwen3.8-27B model card</cite></a>, <span data-i18n>Hugging Face, published August 5, 2026: 27B parameters; Apache 2.0.</span></li>
+    <li id="s12">Qwen, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B"><cite>Qwen4-35B-A3B model card</cite></a>, <span data-i18n>Hugging Face, published December 3, 2026: “35B with 3B activated, plus 20B n-gram embedding and 2B MTP”; Apache 2.0; the tokenizer needs “trust_remote_code=True”; runs on vLLM, SGLang, llama.cpp and Ollama, among others.</span></li>
+    <li id="s13">Elizabeth Pagliacolo, <a href="https://www.azuremagazine.com/article/a-i-in-architecture-the-shape-of-design-to-come/"><cite>A.I. in Architecture: The Shape of Design to Come?</cite></a>, <span data-i18n>Azure Magazine, April 24, 2025: Gensler gDiffusion; Partisans' LoRA rendering system and Alex Josephson's comments on cost.</span></li>
+    <li id="s14">Danielle DiLeo Kim, <a href="https://aiaphiladelphia.org/news/chapter-news/1461/1461-Thinking-AI-First-How-Architects-Are-Adapting-to-the-Future-Now"><cite>Thinking AI-First: How Architects Are Adapting to the Future, Now</cite></a>, <span data-i18n>AIA Philadelphia, August 1, 2025: answers from KieranTimberlake, DIGSAU and Stantec.</span></li>
+    <li id="s15">Max Gross, <a href="https://commercialobserver.com/2025/02/gensler-ceos-elizabeth-brink-jordan-goldstein-ai-architecture/"><cite>Gensler Co-CEOs Elizabeth Brink and Jordan Goldstein On AI in Architecture</cite></a>, <span data-i18n>Commercial Observer, February 18, 2025: Jordan Goldstein on gDiffusion.</span></li>
   </ol>
 </main>
 <footer>
