@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n>社内にローカルAIを導入する：モデル、ハードウェア、自社のデータ、セキュリティ</title>
+<meta name="description" data-i18n-attr content="自社のコンピューターでAIを使いたい建築・建設の会社のための実務ガイド：オープンウェイトのモデルと建築の作業で試験されたこと、ハードウェア、会社自身の文書の使い方、フックと制限、インターネット接続、セキュリティ、社内での1つのモデルの共有。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="社内にローカルAIを導入する：モデル、ハードウェア、自社のデータ、セキュリティ">
+<meta property="og:description" data-i18n-attr content="自社のコンピューターでAIを使いたい建築・建設の会社のための実務ガイド：オープンウェイトのモデルと建築の作業で試験されたこと、ハードウェア、会社自身の文書の使い方、フックと制限、インターネット接続、セキュリティ、社内での1つのモデルの共有。">
+<meta property="og:url" content="https://openbep.com/ai/local/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://openbep.com/ai/local/">
+<link rel="alternate" hreflang="fr" href="https://openbep.com/ai/local/fr/">
+<link rel="alternate" hreflang="ja" href="https://openbep.com/ai/local/ja/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../why/why.css?v=a6230e49">
+<link rel="stylesheet" href="../../ai.css?v=e5e448b1">
+<link rel="stylesheet" href="../local.css?v=237cf195">
+<link rel="stylesheet" href="../../../assets/icons.css?v=a8208fb5">
+</head>
+<body>
+<!-- English is the master. Translate only after Sam has reviewed the English (see ai/README.md). -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../../ja/"><svg class="km km-sm" viewBox="0 0 54 28" aria-hidden="true" focusable="false"><use class="k" href="/assets/kanji.svg#km-kei" x="0" y="-.9" width="26" height="26"/><use class="k" href="/assets/kanji.svg#km-kaku" x="28" y="-.9" width="26" height="26"/><path class="dim" d="M1.5 26.5H52.5M1.5 24.5v3.5M52.5 24.5v3.5"/></svg>OpenBEP</a>
+    <nav class="top-links">
+      <a href="../../ja/" data-i18n>BIMプロジェクトのAI</a>
+      <a href="../../../app/bep-builder.html?lang=ja" data-i18n>BEP Builder を開く</a>
+      <ul class="lang">
+        <li><a href=".././" hreflang="en" lang="en">English</a></li>
+        <li><a href=".././fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href=".././ja/" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n>社内にローカルAIを導入する</h1>
+  <p class="lede" data-i18n><strong>ローカルAIは会社が所有するコンピューターで動くので、正しく構成すれば、プロジェクトデータは外部のサービスに送られません。機密性の高いプロジェクトや、外部サービスを認めない発注者の仕事でAIを使うための方法です。このガイドでは、何を、どのハードウェアに入れるか、モデルに会社自身の知識をどう与えるか、どう閉じ込めておくかを説明します。</strong></p>
+
+  <figure class="ai-ill ai-lo-hero">
+    <svg aria-hidden="true" viewBox="0 0 520 244" role="presentation">
+      <line class="ground" x1="12" y1="232" x2="508" y2="232"/>
+      <!-- the firm's building -->
+      <rect class="room" x="40" y="84" width="320" height="148"/>
+      <path class="ln" d="M336 206 H386"/>
+      <path class="wall" d="M40 84 V232 M360 84 V199 M360 213 V232"/><path class="roof" d="M30 84 H370"/>
+      <!-- workstation and person -->
+      <path class="ln" d="M52 196 H152 M60 196 V232 M144 196 V232"/><circle class="solid" cx="70" cy="169" r="7"/><path class="solid" d="M58 196 v-6 a12 12 0 0 1 24 0 v6 z"/><rect class="solid" x="92" y="146" width="54" height="40" rx="4"/><path class="ln" d="M119 186 V196 M109 196 H129"/>
+      <!-- lanes between workstation and the AI server -->
+      <path class="path" d="M154 146 H266 M268 180 H156"/><path class="mutl" d="M261 141 l6 5 l-6 5 M161 175 l-6 5 l6 5"/>
+      <!-- the AI server -->
+      <rect class="solid" x="276" y="118" width="60" height="114" rx="3"/><path class="mutl" d="M284 188 H316"/><circle class="dot" cx="326" cy="188" r="2"/><path class="grid" d="M276 197 H336 M276 215 H336"/><path class="mutl" d="M284 206 H316"/><circle class="dot" cx="326" cy="206" r="2"/><path class="mutl" d="M284 224 H316"/><circle class="dot" cx="326" cy="224" r="2"/><rect class="soft" x="282" y="124" width="48" height="48" rx="9.1"/><g class="lo-h-spark"><path class="spark" d="M306 136 Q306 148 318 148 Q306 148 306 160 Q306 148 294 148 Q306 148 306 136Z"/></g>
+      <g class="lo-h-ifc"><g class="pl sug"><rect x="186" y="134" width="50" height="24" rx="12"/><text x="211" y="151.3">IFC</text></g></g>
+      <g class="lo-h-csv"><g class="pl tok"><rect x="185" y="168" width="52" height="24" rx="12"/><text x="211" y="185.3">CSV</text></g></g>
+      <g class="lo-h-chk"><circle class="okc" cx="119" cy="126" r="10"/><path class="ok" d="M114.6 126.6 l3.3 3.6 l5.8 -7.3"/></g>
+      <!-- the line to outside services, unplugged -->
+      <g class="lo-h-plug"><path class="ln" d="M374 206 H392 M406 202 H413 M406 210 H413"/><rect class="solid" x="392" y="199" width="14" height="14" rx="2"/></g>
+      <g class="lo-h-out"><path class="ln" d="M438 206 H462 V140"/><rect class="solid" x="426" y="197" width="12" height="18" rx="2"/><path class="cloud" d="M440 140 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g>
+      <g class="lo-h-x"><path class="xmark" d="M414 179 L424 189 M424 179 L414 189"/></g>
+    </svg>
+    <figcaption data-i18n>AIは会社の建物内のサーバーで動きます。ファイルがワークステーションからサーバーへ行き、結果が戻ってきます。外部サービスへの線は抜いてあります。</figcaption></figure>
+
+  <h2 class="hi hi-bulb" data-i18n>要点</h2>
+  <ul>
+    <li data-i18n>小さく始めてください。1台のマシンに1つのモデル、パラメータ名を標準リストに対応付けるような、人が確認できる1つの作業です。</li>
+    <li data-i18n>モデルに会社の知識を与えるには、承認された文書を検索して引用させます。会社のデータでモデルを学習させるのは繰り返しの作業だけにし、他のプロジェクトが見てはいけない機密のプロジェクトデータでは決して学習させないでください。</li>
+    <li data-i18n>モデルを動かすマシンはインターネットに接続しません。モデルとアップデートは別のマシンでダウンロードし、確認してから持ち込みます。</li>
+    <li data-i18n>AIが行えるすべての操作は、会社が管理するフックを通ります。読み取りは許可し、共有モデルの変更や外部への送信は遮断するか、人の承認を待ちます。</li>
+    <li data-i18n>社員がサインインするサーバーで1つのモデルを共有し、アクセスはプロジェクト単位にします。BIM実行計画書でモデルのバージョンを固定し、切り替える前に新しいバージョンを自社の作業で試験します。</li>
+  </ul>
+  <p class="note" data-i18n>以下でOpenBEPが製品名を挙げるのは、何があるかを示す例としてだけです。どれも推奨せず、どれも試験していません。使う前にそれぞれのライセンスを読んでください。</p>
+  <figure class="ai-ill ai-lo-short">
+    <svg aria-hidden="true" viewBox="0 0 520 104" role="presentation">
+      <!-- one machine -->
+      <g class="lo-s1"><rect class="solid" x="28" y="30" width="56" height="40" rx="4"/><path class="ln" d="M56 70 V80 M46 80 H66"/><path class="spark" d="M56 39 Q56 50 67 50 Q56 50 56 61 Q56 50 45 50 Q56 50 56 39Z"/></g>
+      <!-- search and quote -->
+      <g class="lo-s2"><rect class="solid" x="134" y="26" width="42" height="54" rx="4"/><path class="ln" d="M148 26 V80"/><circle class="solid" cx="141" cy="42.2" r="2.6"/><circle class="solid" cx="141" cy="63.8" r="2.6"/><text x="162" y="58.5"></text><circle class="solid" cx="178" cy="68" r="11"/><path class="ln" d="M186 76 l9 9"/></g>
+      <!-- no internet -->
+      <g class="lo-s3"><rect class="solid" x="238" y="24" width="44" height="60" rx="3"/><path class="mutl" d="M246 72 H262"/><circle class="dot" cx="272" cy="72" r="2"/><rect class="soft" x="246" y="30" width="28" height="28" rx="5.3"/><path class="spark" d="M260 37 Q260 44 267 44 Q260 44 260 51 Q260 44 253 44 Q260 44 260 37Z"/><path class="ln" d="M282 72 H294"/><path class="xmark" d="M299.5 67.5 L308.5 76.5 M308.5 67.5 L299.5 76.5"/></g>
+      <!-- hooks -->
+      <g class="lo-s4"><path class="wall" d="M362 20 V32 M362 58 V68 M362 86 V90"/><path class="route good" d="M334 45 H380"/><circle class="okc" cx="391" cy="45" r="8"/><path class="ok" d="M387.5 45.5 l2.6 2.9 l4.6 -5.8"/><path class="route badr" d="M334 77 H354"/><path class="wallhit" d="M362 68 V86"/><path class="xmark" d="M371.5 72.5 L380.5 81.5 M380.5 72.5 L371.5 81.5"/></g>
+      <!-- one shared server -->
+      <g class="lo-s5"><rect class="solid" x="449" y="20" width="30" height="32" rx="3"/><path class="mutl" d="M455 30 H467 M455 42 H467"/><path class="ln" d="M464 52 V64 H438 V70 M464 64 V70 M464 64 H490 V70"/><rect class="solid" x="428" y="70" width="20" height="15" rx="2"/><rect class="solid" x="454" y="70" width="20" height="15" rx="2"/><rect class="solid" x="480" y="70" width="20" height="15" rx="2"/></g>
+    </svg>
+    <figcaption data-i18n>5つのポイント：まず1台のマシン、承認された文書から引用した回答、AIマシンにはインターネットなし、すべての操作にフック、そして共有サーバー1台。</figcaption></figure>
+
+  <h2 class="hi hi-model" data-i18n>1. モデルを選ぶ</h2>
+  <p data-i18n>オープンウェイトモデルとは、公開元が誰にでもモデルファイルのダウンロードと実行を認めているモデルです。以下の例は、ワークステーションからデータセンターまでの幅を示しています。複数の公開元のもので、どれも既定の選択ではありません。</p>
+  <figure class="ai-ill ai-lo-models">
+    <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
+      <g class="lo-m-b1"><rect class="soft" x="72.0" y="64" width="36" height="36" rx="6.8"/><path class="spark" d="M90 73 Q90 82 99 82 Q90 82 90 91 Q90 82 81 82 Q90 82 90 73Z"/></g>
+      <path class="path" d="M90 104 V122"/>
+      <g class="lo-m-b2"><rect class="soft" x="232.0" y="44" width="56" height="56" rx="10.6"/><path class="spark" d="M260 58 Q260 72 274 72 Q260 72 260 86 Q260 72 246 72 Q260 72 260 58Z"/></g>
+      <path class="path" d="M260 104 V122"/>
+      <g class="lo-m-b3"><rect class="soft" x="388.0" y="16" width="84" height="84" rx="16"/><path class="spark" d="M430 37 Q430 58 451 58 Q430 58 430 79 Q430 58 409 58 Q430 58 430 37Z"/></g>
+      <path class="path" d="M430 104 V122"/>
+      <!-- workstation, one server with one card, a server with several cards -->
+      <rect class="solid" x="62" y="130" width="56" height="38" rx="4"/><path class="solid" d="M50 172 H130 L124 181 H56 Z"/>
+      <rect class="solid" x="220" y="134" width="80" height="46" rx="4"/><rect class="soft" x="230" y="143" width="44" height="12" rx="2"/><circle class="dot" cx="288" cy="149" r="2"/><path class="mutl" d="M230 168 H274"/><circle class="dot" cx="288" cy="168" r="2"/>
+      <rect class="solid" x="390" y="118" width="80" height="66" rx="4"/><g class="lo-m-c1"><rect class="soft" x="400" y="125" width="44" height="10" rx="2"/></g><circle class="dot" cx="458" cy="130" r="2"/><g class="lo-m-c2"><rect class="soft" x="400" y="139" width="44" height="10" rx="2"/></g><circle class="dot" cx="458" cy="144" r="2"/><g class="lo-m-c3"><rect class="soft" x="400" y="153" width="44" height="10" rx="2"/></g><circle class="dot" cx="458" cy="158" r="2"/><g class="lo-m-c4"><rect class="soft" x="400" y="167" width="44" height="10" rx="2"/></g><circle class="dot" cx="458" cy="172" r="2"/>
+      <g class="lo-m-t1"><g class="pl tok"><rect x="53" y="194" width="74" height="28" rx="14"/><text x="90" y="213.3">16 GB</text></g></g>
+      <g class="lo-m-t2"><g class="pl tok"><rect x="223" y="194" width="74" height="28" rx="14"/><text x="260" y="213.3">80 GB</text></g></g>
+      <g class="lo-m-t3"><g class="pl ghost"><rect x="410" y="194" width="40" height="28" rx="14"/><text x="430" y="213.3">?</text></g></g>
+    </svg>
+    <figcaption data-i18n>3つの大きさのモデルとそれぞれのハードウェア：16 GBのメモリを持つワークステーション、80 GBのグラフィックカード1枚のサーバー、最大のものには複数のカードを持つサーバー（数値の記載なし）。</figcaption></figure>
+  <div class="tbl-wrap">
+  <table class="ai-tasks ai-models">
+    <thead><tr><th data-i18n>モデル</th><th data-i18n>サイズ</th><th data-i18n>公開元が示すハードウェア</th><th data-i18n>ライセンス</th></tr></thead>
+    <tbody>
+      <tr><td data-i18n><b>gpt-oss-20b</b>（OpenAI、2025年8月）</td><td data-i18n>パラメータ210億、1語あたり36億がアクティブ</td><td data-i18n>16 GBのメモリで動きます。<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
+      <tr><td data-i18n><b>gpt-oss-120b</b>（OpenAI、2025年8月）</td><td data-i18n>パラメータ1170億、うち51億がアクティブ</td><td data-i18n>80 GBのデータセンター向けグラフィックカード1枚に収まります。<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
+      <tr><td data-i18n><b>Amazon Ergo</b>（Amazon、2026年12月）</td><td data-i18n>パラメータ1.1兆、うち550億がアクティブ</td><td data-i18n>読んだ資料には記載がありません。この大きさでは、複数のグラフィックカードを持つサーバーが必要です。<sup><a href="#s2">2</a></sup></td><td data-i18n>Amazon Ergo-1.0 Open-Weights License：商用利用は認められますが、収益2,000万米ドルを超える企業がホスト型サービスとして提供するには別途の契約が必要です。<sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td data-i18n><b>Qwen3.8-27B</b>（AlibabaのQwenチーム、2026年8月）</td><td data-i18n>パラメータ270億、すべてアクティブ</td><td data-i18n>モデルカードに記載がありません。<sup><a href="#s11">11</a></sup></td><td data-i18n>Apache 2.0</td></tr>
+      <tr><td data-i18n><b>Qwen4-35B-A3B</b>（AlibabaのQwenチーム、2026年12月）</td><td data-i18n>パラメータ350億、うち30億がアクティブ、さらに追加の参照層に220億。画像も読めます</td><td data-i18n>モデルカードに記載がありません。<sup><a href="#s12">12</a></sup></td><td data-i18n>Apache 2.0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p data-i18n>下の研究で使われているDeepSeekなど、ほかの公開元もオープンウェイトのモデルを出しています。公開元のモデルがすべてオープンなわけではなく、ライセンスはバージョンごとに違うこともあります。ダウンロードする正確なファイルのモデルカードでライセンスを確認してください。「アクティブ」なパラメータは速度に関係します。これらのモデルは1語ごとに自分の一部だけを使うので、全体の大きさから思うより速く動きますが、モデル全体はメモリに収まる必要があります。</p>
+  <p data-i18n>公開元の国によってデータの行き先は変わりません。自社のコンピューターで動くモデルは、公開元に何も送り返しません。それでも、ソフトの出どころや供給元についてルールを持つ公共発注者もあるので、選ぶ前に発注者の方針を確認してください。</p>
+  <p data-i18n>ランキングではなく作業で選んでください。名前の対応付け、チェック結果の分類、文書の要約は、設計報告書を書くよりずっと少ない能力で足ります。作業を十分にこなせる最も小さいモデルを試してください。</p>
+
+  <h2 class="hi hi-check" data-i18n>2. 建築の作業で試験されたこと</h2>
+  <p data-i18n>建築、エンジニアリング、建設の作業でオープンウェイトモデルを試験した公開資料を探しました。いくつかありますが、gpt-oss や Amazon Ergo を建築の作業で試験したものはまだありません。</p>
+  <figure class="ai-ill ai-lo-bench">
+    <svg aria-hidden="true" viewBox="0 0 520 234" role="presentation">
+      <!-- terms -->
+      <text class="lo-big" x="92" y="46">Aa</text><rect class="lo-track" x="124" y="32" width="320" height="16" rx="3"/><g class="lo-b-1"><rect class="lo-range" x="124" y="32" width="313.6" height="16" rx="3"/><rect class="lo-fill" x="124" y="32" width="304" height="16" rx="3"/></g><text x="480" y="45.5">95–98</text>
+      <!-- code tables -->
+      <rect class="solid" x="78" y="76" width="28" height="24" rx="2"/><path class="mutl" d="M78 84 H106 M78 92 H106 M92 76 V100"/><rect class="lo-track" x="124" y="80" width="320" height="16" rx="3"/><g class="lo-b-2"><rect class="lo-range" x="124" y="80" width="201.6" height="16" rx="3"/><rect class="lo-fill" x="124" y="80" width="112" height="16" rx="3"/></g><text x="480" y="93.5">35–63</text>
+      <!-- compliance checks -->
+      <rect class="solid" x="78" y="122" width="28" height="28" rx="3"/><path class="ok" d="M87.5 136 l3.1 3.6 l5.9 -7.2"/><rect class="lo-track" x="124" y="128" width="320" height="16" rx="3"/><g class="lo-b-3"><rect class="lo-range" x="124" y="128" width="166.4" height="16" rx="3"/><rect class="lo-fill" x="124" y="128" width="25.6" height="16" rx="3"/></g><text x="480" y="141.5">8–52</text>
+      <path class="grid" d="M16 168 H504"/>
+      <!-- the same tables rewritten as sentences -->
+      <g class="lo-b-hint"><path class="lo-hint" d="M74 88 C40 88 36 130 36 184"/><path class="mutl" d="M31 179 l5 6 l5 -6"/></g>
+      <g class="lo-b-tab"><rect class="solid" x="22" y="192" width="28" height="24" rx="2"/><path class="mutl" d="M22 200 H50 M22 208 H50 M36 192 V216"/></g>
+      <g class="lo-b-txt"><path class="ln" d="M55 204 H71 M66 199 l5 5 l-5 5"/><rect class="solid" x="78" y="190" width="28" height="28" rx="3"/><path class="mutl" d="M84 198 H100 M84 204 H100 M84 210 H95"/></g>
+      <rect class="lo-track" x="124" y="196" width="320" height="16" rx="3"/><g class="lo-b-4"><rect class="lo-goodfill" x="124" y="196" width="316.8" height="16" rx="3"/></g>
+      <g class="lo-b-99"><text class="lo-gtxt" x="480" y="209.5">≈99%</text></g>
+    </svg>
+    <figcaption data-i18n>AECBenchの試験では、モデルは用語で100点中95〜98点、基準の表の読み取りで35〜63点、適合チェックで8〜52点でした。専門家が表をふつうの文に書き直すと、読み取りの正答率は約99%に上がりました。</figcaption></figure>
+  <ul>
+    <li data-i18n><b>AECBench</b>（同済大学ほか、2025年9月）は、オープンウェイトのDeepSeek-R1、DeepSeek-V3、QwQ-32Bを含む9つのモデルを、中国の基準と実務に基づく23の作業で試験しました。どのモデルを著者自身のハードウェアで動かしたかは論文に書かれていません。モデルは用語をよく覚えていました（100点中95〜98点）が、基準の表の読み取り（35〜63点）、適合チェック（8〜52点）、専門文書の作成（すべて60点未満）は不得意でした。専門家が基準の表をふつうの文に書き直すと、読み取りの平均正答率は約45%から約99%に上がり、表を自動変換した場合は約73%でした。<sup><a href="#s3">3</a></sup></li>
+    <li data-i18n><b>Qwen-BIM</b>（2026年2月）は、BIMモデルから生成した文章で140億パラメータのオープンなモデルを学習させました。著者らは、BIM設計の作業でベースモデルより21%向上し、6710億パラメータの汎用モデルに匹敵する結果だったと報告しています。良いBIMの例で学習させた小さなモデルが、限られた作業ではずっと大きなモデルに並びうることを示唆しています。<sup><a href="#s4">4</a></sup></li>
+    <li data-i18n><b>AEC-Bench</b>（2026年）には実際の図面、集計表、仕様書を使った196の作業があり、<b>Buildrix</b>（2026年）には8分野の建築工学の作業があり、AIエージェントは100点中78点、エンジニアは84点でした。読んだ資料では、どちらもオープンウェイトモデルの結果を報告していません。Buildrixでは、明確で構造化された作業指示によって平均点が27点から75点に上がりました。<sup><a href="#s5">5</a>, <a href="#s6">6</a></sup></li>
+  </ul>
+  <p data-i18n><strong>ここからわかること：</strong>現在のモデルは用語は知っていますが、基準の表、計算、適合では間違えます。表は文章にして渡し、手順を追った明確な指示を与え、すべての結果を確認してください。モデルに頼る前に、手作業で対応付け済みの名前など、答えのわかっている自社の作業20〜50件で試験セットを作り、各モデルを採点してください。これらの研究はどれも日本語で試験していないので、日本のプロジェクトでは自社の文書を使い日本語で試験してください。</p>
+
+  <h2 class="hi hi-building" data-i18n>3. ハードウェア</h2>
+  <ul>
+    <li data-i18n><b>ワークステーション1台。</b>16 GB以上のグラフィックメモリを持つコンピューター、または十分な共有メモリを持つ最近のコンピューターで、gpt-oss-20b程度のモデルを1人で使えます。作業の試行や、1人の非公開の作業に向いています。</li>
+    <li data-i18n><b>会社に1台のサーバー。</b>80 GBのデータセンター向けグラフィックカード1枚のサーバーで、gpt-oss-120b程度のモデルをチームが交代で使えます。何人に対応できるかはモデルと作業量によるので、追加購入の前に測定してください。</li>
+    <li data-i18n><b>複数のカード。</b>最大級のオープンなモデルには、大きなグラフィックカードを複数持つサーバーが必要です。これが必要な建築・建設の会社はわずかです。まず、より小さなモデルで作業ができるか確認してください。</li>
+  </ul>
+  <p data-i18n>モデルはメモリに収まらなければなりません。収まらないと非常に遅くなるか、動きません。モデルファイルに加え、読み込むにつれてメモリを使う長い文書のための余裕も見込んでください。モデルの学習は、軽いものでも、動かすより多くを必要とします。OpenAIは、gpt-oss-120bはH100カードを持つサーバーノード1台でファインチューニングできるとしています。<sup><a href="#s1">1</a></sup></p>
+  <figure class="ai-ill ai-lo-mem">
+    <svg aria-hidden="true" viewBox="0 0 520 214" role="presentation">
+      <!-- the model file and a long document -->
+      <path class="solid" d="M26 28 H68 L78 38 V92 H26 Z"/><path class="ln" d="M68 28 V38 H78"/><path class="spark" d="M52 53 Q52 64 63 64 Q52 64 52 75 Q52 64 41 64 Q52 64 52 53Z"/>
+      <path class="solid" d="M26 124 H68 L78 134 V200 H26 Z"/><path class="ln" d="M68 124 V134 H78"/><path class="mutl" d="M36 146 H68 M36 156 H68 M36 166 H68 M36 176 H68 M36 186 H58"/>
+      <path class="path" d="M82 62 C122 62 118 100 150 100 M82 164 C122 164 118 122 150 122"/>
+      <!-- the graphics card and its memory -->
+      <rect class="solid" x="150" y="36" width="352" height="130" rx="8"/><path class="ln" d="M186 166 v12 H330 v-12"/><path class="mutl" d="M202 169 v6 M218 169 v6 M234 169 v6 M250 169 v6 M266 169 v6 M282 169 v6 M298 169 v6 M314 169 v6"/>
+      <text x="452" y="64">16 GB</text>
+      <rect class="lo-track" x="166" y="76" width="320" height="66" rx="5"/><rect class="ln" x="166" y="76" width="320" height="66" rx="5"/>
+      <g class="lo-g-model"><rect class="soft" x="171" y="81" width="188" height="56" rx="4"/></g>
+      <g class="lo-g-spark"><path class="spark" d="M265 95 Q265 109 279 109 Q265 109 265 123 Q265 109 251 109 Q265 109 265 95Z"/></g>
+      <g class="lo-g-doc"><rect class="solid" x="364" y="81" width="96" height="56" rx="4"/><path class="mutl" d="M374 95 H450 M374 105 H450 M374 115 H450 M374 125 H432"/></g>
+    </svg>
+    <figcaption data-i18n>まずモデルファイルがグラフィックメモリに読み込まれます。長い文書は読み込むにつれてさらにメモリを使うので、両方の余裕を見込んでください。</figcaption></figure>
+
+  <h2 class="hi hi-steps" data-i18n>4. モデルを動かすソフト</h2>
+  <p data-i18n>モデルファイルを動かすにはプログラムが必要です。gpt-ossのモデルカードには、1台のコンピューターに入れやすいOllamaやLM Studioなどのデスクトップアプリと、多くのユーザーに同時に対応するvLLMやSGLangなどのサーバー用エンジンが挙がっています。<sup><a href="#s1">1</a></sup>ほとんどは大手のホスト型サービスと同じ種類のインターフェースを持つので、一方向けに書かれたツールはたいてい他方でも動きます。</p>
+  <figure class="ai-ill ai-lo-run">
+    <svg aria-hidden="true" viewBox="0 0 520 212" role="presentation">
+      <!-- the model file -->
+      <path class="solid" d="M20 72 H62 L72 82 V138 H20 Z"/><path class="ln" d="M62 72 V82 H72"/><path class="spark" d="M46 99 Q46 110 57 110 Q46 110 46 121 Q46 110 35 110 Q46 110 46 99Z"/>
+      <path class="path" d="M76 104 H150"/>
+      <g class="lo-r-dot"><circle class="dot" cx="150" cy="104" r="5"/></g>
+      <!-- one computer: the program that runs the model, and the tool that asks it -->
+      <rect class="solid" x="136" y="28" width="240" height="152" rx="8"/><path class="ln" d="M256 180 V198 M222 198 H290"/>
+      <rect class="solid" x="156" y="66" width="76" height="76" rx="8"/><g class="lo-r-ai"><rect class="soft" x="170" y="80" width="48" height="48" rx="9.1"/><path class="spark" d="M194 92 Q194 104 206 104 Q194 104 194 116 Q194 104 182 104 Q194 104 194 92Z"/></g>
+      <rect class="solid" x="296" y="72" width="62" height="60" rx="6"/><path class="grid" d="M296 86 H358"/><path class="mutl" d="M306 100 H346 M306 112 H334"/>
+      <path class="loopbg" d="M296 92 H232 M232 116 H296"/><path class="loop lo-r-loop" d="M296 92 H232 M232 116 H296"/>
+      <g class="pl tok"><rect x="202" y="147" width="108" height="26" rx="13"/><text x="256" y="165.3">127.0.0.1</text></g>
+      <!-- the option that reaches an outside service is switched off -->
+      <g class="lo-r-out"><path class="lo-hint" d="M376 96 H388 M424 96 H438"/><path class="cloud" d="M454 122 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g>
+      <rect class="lo-sw" x="388" y="86" width="36" height="20" rx="10"/><g class="lo-r-knob"><circle class="lo-knob" cx="398" cy="96" r="6.5"/></g>
+      <g class="lo-r-x"><path class="xmark" d="M401 63 L411 73 M411 63 L401 73"/></g>
+    </svg>
+    <figcaption data-i18n>モデルファイルを動かすプログラムは、同じコンピューターからの要求（アドレス127.0.0.1）にだけ応答します。外部サービスに接続するオプションは無効です。</figcaption></figure>
+  <ul>
+    <li data-i18n>プログラムが何を待ち受けているか確認してください。たとえばOllamaは、誰かが設定を変えるまで、既定ではポート11434で同じコンピューターからの要求だけを受け付けます。<sup><a href="#s7">7</a></sup>ワークステーションではそのままにしてください。</li>
+    <li data-i18n>何を外に送るか確認してください。ローカルモデルと並べてクラウドのモデルやWeb検索を提供するプログラムもあります。Ollamaには、その両方を取り除くローカル専用モードがあります。<sup><a href="#s7">7</a></sup>そうしたオプションは無効にし、そのうえでマシンのインターネット接続も遮断してください。</li>
+    <li data-i18n>safetensorsやGGUFのように、コードではなく数値だけを持つ形式のモデルファイルを選んでください。モデルファイルは社外から来るソフトウェアです。OWASPはサプライチェーンを主要なリスクに挙げています。<sup><a href="#s8">8</a></sup></li>
+    <li data-i18n>モデルによっては、それを動かすプログラムに、モデルと一緒に配布されたコードの実行も求めます。たとえばQwen4のモデルカードには、推奨のトークナイザーに<code>trust_remote_code=True</code>が必要とあります。<sup><a href="#s12">12</a></sup>そのコードを誰かに読んでもらうか、それが不要な既製のGGUFファイルを使ってください。</li>
+  </ul>
+
+  <h2 class="hi hi-firm" data-i18n>5. モデルに会社自身の知識を与える</h2>
+  <p data-i18n>方法は2つあり、順番が大切です。</p>
+  <h3 data-i18n>まず：検索して引用させる（検索拡張）</h3>
+  <figure class="ai-ill ai-lo-rag">
+    <svg aria-hidden="true" viewBox="0 0 520 262" role="presentation">
+      <!-- the user, on project A, asks a question -->
+      <circle class="solid" cx="46" cy="123" r="7"/><path class="solid" d="M34 150 v-6 a12 12 0 0 1 24 0 v6 z"/><g class="pl tok"><rect x="30" y="158" width="32" height="24" rx="12"/><text x="46" y="175.3">A</text></g>
+      <g class="lo-q-q"><path class="solid" d="M71 62 H99 a9 9 0 0 1 9 9 V89 a9 9 0 0 1 -9 9 H80 l-12 10 v-10 H71 a9 9 0 0 1 -9 -9 V71 a9 9 0 0 1 9 -9 z"/><text class="lo-big" x="85" y="86">?</text></g>
+      <path class="path" d="M110 84 C150 84 150 120 180 124"/>
+      <rect class="soft" x="182" y="102" width="56" height="56" rx="10.6"/><path class="spark" d="M210 116 Q210 130 224 130 Q210 130 210 144 Q210 130 196 130 Q210 130 210 116Z"/>
+      <!-- another project's index stays locked -->
+      <g class="lo-q-rb"><path class="lo-hint" d="M238 116 C300 116 310 64 368 64"/></g>
+      <g class="lo-dim"><rect class="solid" x="384" y="24" width="64" height="80" rx="4"/><path class="ln" d="M398 24 V104"/><circle class="solid" cx="391" cy="48" r="2.6"/><circle class="solid" cx="391" cy="80" r="2.6"/><text x="423" y="69.5">B</text></g>
+      <g class="lo-q-lock"><circle class="lockc" cx="384" cy="64" r="12"/><rect class="lockb" x="378.5" y="62.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M380.5 62.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g>
+      <!-- the user's project index opens: a passage comes out -->
+      <path class="route acc lo-q-ra" pathLength="100" d="M238 142 C280 142 286 176 318 176"/>
+      <g class="lo-q-page"><rect class="solid" x="322" y="146" width="52" height="68" rx="3"/><path class="mutl" d="M330 158 H366 M330 168 H358"/><rect class="lo-hl" x="330" y="176" width="36" height="10" rx="2"/><text x="348" y="206">[1]</text></g>
+      <rect class="solid" x="384" y="140" width="64" height="80" rx="4"/><path class="ln" d="M398 140 V220"/><circle class="solid" cx="391" cy="164" r="2.6"/><circle class="solid" cx="391" cy="196" r="2.6"/><text x="423" y="185.5">A</text>
+      <!-- the answer cites the passage -->
+      <g class="lo-q-ans"><path class="solid" d="M93 192 H188 l12 -10 v10 H207 a9 9 0 0 1 9 9 V233 a9 9 0 0 1 -9 9 H93 a9 9 0 0 1 -9 -9 V201 a9 9 0 0 1 9 -9 z"/><path class="mutl" d="M98 210 H166 M98 224 H150"/></g>
+      <g class="lo-q-ref"><g class="pl tok"><rect x="172" y="210" width="36" height="24" rx="12"/><text x="190" y="227.3">[1]</text></g></g>
+      <g class="lo-q-cite"><path class="lo-cite" d="M220 228 C262 252 338 254 348 222"/><path class="ln acc" d="M341 229 l7 -8 l6 9"/></g>
+    </svg>
+    <figcaption data-i18n>質問は、プロジェクトごとに1つの索引を持つ社内文書の検索に送られます。開くのはユーザーのプロジェクトだけで、回答は使った箇所を示すので、人が確認できます。</figcaption></figure>
+  <p data-i18n>標準、詳細図、過去の仕様書、命名ルールなど、会社が承認した文書を社内のサーバーで索引にします。誰かが質問すると、システムが関係する箇所を探してモデルに渡し、モデルはそれを引用して答えます。モデルの中身は何も変わりません。</p>
+  <ul>
+    <li data-i18n>どの回答も、人が開いて確認できる文書を示します。</li>
+    <li data-i18n>アクセスは文書に従います。プロジェクトごとに索引を作り、ユーザーは見る権限のあるプロジェクトの箇所だけを得るようにします。</li>
+    <li data-i18n>更新は簡単です。文書を差し替えて索引を作り直します。文書を削除すれば回答からも消えます。</li>
+    <li data-i18n>検索もローカルで動きます。索引作りには、文章を数値に変える2つ目の小さなモデルを使います。これを社内のサーバーで動かさないと、索引作りのあいだに文書が社外に出ます。</li>
+    <li data-i18n>スキャンしたPDFや図面は、まずローカルで文字認識が必要です。上のモデルは文章向けとして説明されています。</li>
+  </ul>
+  <h3 data-i18n>次に、繰り返しの作業だけ：学習させる（ファインチューニング）</h3>
+  <p data-i18n>ファインチューニングは、何百ものばらばらなパラメータ名とそれぞれに対応する標準名のような例で、モデル自体を調整します。Qwen-BIMが示すように、同じ作業が毎日あり決まった形式が必要な場合に役立ちます。<sup><a href="#s4">4</a></sup>ただし検索拡張にはない代償があります。</p>
+  <ul>
+    <li data-i18n>学習したモデルは、学習した内容の一部をそのまま繰り返すことがあります。研究者は、公開モデルの学習データから何百もの文章をそのまま取り出しました。<sup><a href="#s9">9</a></sup>プロジェクトのデータで学習させたモデルは、そのデータと同じだけ機密として扱ってください。</li>
+    <li data-i18n>モデルにはプロジェクト単位のアクセス権がありません。使える人は誰でも、モデルが学んだすべてを引き出せます。複数の顧客の機密プロジェクトで1つのモデルを学習させないでください。</li>
+    <li data-i18n>何かを取り除くには、それを除いて最初から学習し直す必要があります。</li>
+  </ul>
+  <figure class="ai-ill ai-lo-train">
+    <svg aria-hidden="true" viewBox="0 0 520 212" role="presentation">
+      <!-- two projects' data -->
+      <rect class="solid" x="20" y="20" width="60" height="72" rx="4"/><path class="ln" d="M34 20 V92"/><circle class="solid" cx="27" cy="41.6" r="2.6"/><circle class="solid" cx="27" cy="70.4" r="2.6"/><text x="57" y="61.5">A</text><circle class="dot" cx="57" cy="78" r="4.5"/>
+      <rect class="solid" x="20" y="120" width="60" height="72" rx="4"/><path class="ln" d="M34 120 V192"/><circle class="solid" cx="27" cy="141.6" r="2.6"/><circle class="solid" cx="27" cy="170.4" r="2.6"/><text x="57" y="161.5">B</text><rect class="lo-sq" x="53" y="174" width="8" height="8"/>
+      <path class="route acc" d="M80 56 C124 56 130 92 176 92 M80 156 C124 156 130 120 176 120"/>
+      <g class="lo-t-a"><circle class="dot" cx="176" cy="92" r="4.5"/></g>
+      <g class="lo-t-b"><rect class="lo-sq" x="172" y="116" width="8" height="8"/></g>
+      <!-- training puts both inside the model, mixed -->
+      <rect class="soft" x="178" y="40" width="128" height="130" rx="18"/><path class="spark" d="M242 55 Q242 70 257 70 Q242 70 242 85 Q242 70 227 70 Q242 70 242 55Z"/>
+      <g class="lo-t-m1"><circle class="dot" cx="200" cy="106" r="4.5"/><circle class="dot" cx="263" cy="106" r="4.5"/><circle class="dot" cx="221" cy="126" r="4.5"/><circle class="dot" cx="284" cy="126" r="4.5"/><circle class="dot" cx="242" cy="146" r="4.5"/></g>
+      <g class="lo-t-m2"><rect class="lo-sq" x="217" y="102" width="8" height="8"/><rect class="lo-sq" x="280" y="102" width="8" height="8"/><circle class="dot" cx="242" cy="126" r="4.5"/><circle class="dot" cx="200" cy="146" r="4.5"/><rect class="lo-sq" x="259" y="142" width="8" height="8"/></g>
+      <g class="lo-t-m3"><rect class="lo-sq" x="238" y="102" width="8" height="8"/><rect class="lo-sq" x="196" y="122" width="8" height="8"/><rect class="lo-sq" x="259" y="122" width="8" height="8"/><rect class="lo-sq" x="217" y="142" width="8" height="8"/><rect class="lo-sq" x="280" y="142" width="8" height="8"/></g>
+      <!-- a user from project A gets text that came from project B -->
+      <path class="route acc lo-t-out" pathLength="100" d="M306 106 H346"/>
+      <g class="lo-t-page"><path class="solid" d="M350 50 H418 L428 60 V162 H350 Z"/><path class="ln" d="M418 50 V60 H428"/><circle class="dot" cx="366" cy="82" r="4.5"/><path class="mutl" d="M378 82 H412"/><circle class="dot" cx="366" cy="140" r="4.5"/><path class="mutl" d="M378 140 H406"/></g>
+      <g class="lo-t-leak"><rect class="strip" x="358" y="98" width="62" height="26" rx="3"/><rect class="lo-sqb" x="364" y="107" width="8" height="8"/><text class="lo-btxt" x="396" y="116.5">B</text></g>
+      <circle class="solid" cx="474" cy="77" r="7"/><path class="solid" d="M462 104 v-6 a12 12 0 0 1 24 0 v6 z"/><g class="pl tok"><rect x="458" y="112" width="32" height="24" rx="12"/><text x="474" y="129.3">A</text></g>
+    </svg>
+    <figcaption data-i18n>学習ではデータがモデル自体の中に入り、プロジェクトごとに分けられません。プロジェクトAのユーザーが、プロジェクトBから来た文章を得ることがあります。</figcaption></figure>
+  <p data-i18n><strong>安全なルール：</strong>学習させるのは、会社自身の標準と、名前の対応付けのように顧客情報を取り除いた例だけにします。プロジェクト固有のものには、プロジェクトごとに索引を持つ検索拡張を使います。OpenBEPの条項では、プロジェクトデータでの学習には発注者の書面による承認が必要です。</p>
+
+  <h3 data-i18n>画像で会社がしてきたこと</h3>
+  <p data-i18n>いくつかの設計事務所は、パースやコンセプト画像のために自社の画像モデルを作り、自社の設計と顧客の画像を社内にとどめています。公開されている事例：</p>
+  <ul>
+    <li data-i18n><b>Gensler</b>は社内のテキストから画像を作るツールgDiffusionを作りました。同社はそれを<q>設計の知的財産と顧客のデータを守るため、当社の「サイバーウォール」の内側に安全に展開している</q>としています。共同CEOはその方法を説明しています。スケッチを描き、約30秒でパースを得て、天井など画像の一部に印を付けると、モデルを作り直さずにその部分だけの案が10ほど見られます。ベースモデルの名前は書かれていません。<sup><a href="#s13">13</a>, <a href="#s15">15</a></sup></li>
+    <li data-i18n><b>Partisans</b>（トロント）は、軽い学習方法であるLoRAでStable Diffusionをファインチューニングし、ファイアウォールの内側でのパース作成システムを作っており、自社の画像での学習も検討していました。創設者は<q>費用は莫大だ</q>と警告し、専任の小さなチームが必要だとしています。<sup><a href="#s13">13</a></sup></li>
+    <li data-i18n><b>KieranTimberlake</b>（フィラデルフィア）は、一貫したスタイルでの画像編集のために<q>自社の画像で学習させた小さなローカルモデル（LoRA）</q>を試していました。あわせて、文章の指示で画像の残りを保ったまま編集するFlux.1 Kontext、プロジェクトの提出物に対する検索システム、過去の風環境シミュレーションの結果で学習させた高速なモデルも使っていました。同社は、承認ソフト、品質確認、開示、データセキュリティを扱う社内のAI規程も作りました。<sup><a href="#s14">14</a></sup></li>
+  </ul>
+  <p data-i18n>どの事例も、使ったハードウェアを書いていません。文章と同じルールが当てはまります。学習には会社自身の成果物を使い、顧客の機密の画像は使わず、学習用画像、モデルファイル、生成した画像を、元のプロジェクトと同じアクセスルールのもとに置いてください。</p>
+
+  <h2 class="hi hi-lock" data-nofold data-i18n>6. フックと制限</h2>
+  <p data-i18n>モデル単体は文章を書くだけです。危険になるのは、ファイルサーバー、モデル、メールなどのツールにつながったときです。モデルと各ツールのあいだにハーネスを置き、各操作の前後にチェック（フックと呼ばれることが多い）を行ってください。</p>
+  <ul>
+    <li data-i18n><b>禁止リストではなく許可リスト。</b>ハーネスは、「この書き出しデータを読む」「提案の表を書く」のように、作業に必要な操作だけを提供します。それ以外はモデルにとって存在しません。</li>
+    <li data-i18n><b>各操作の前のチェック。</b>プロジェクトフォルダ外のパス、中央モデルへの書き込み、外へ出るメッセージ、削除をすべて遮断します。共有データへの変更は、指名された人の承認を待ちます。</li>
+    <li data-i18n><b>各操作の後のチェック。</b>AIが作ったものに計画書のルールチェックをかけ、個人情報がないか調べ、変更表に1行加えます。要素、変更前後の値、出典、ツールとバージョン、日付、承認者です。</li>
+    <li data-i18n><b>制限。</b>作業ごとのステップ数、ファイル数、時間の上限を設け、混乱したエージェントが繰り返さずに止まるようにします。</li>
+    <li data-i18n><b>外部のファイルはデータとして読む。</b>仕様書やメーカーのPDFには隠れた指示が含まれることがあります。何を許すかはモデルではなくハーネスが決めるので、隠れた一文が操作を加えることはできません。<sup><a href="#s8">8</a></sup></li>
+  </ul>
+
+  <figure class="ai-ill ai-lo-hooks">
+    <svg aria-hidden="true" viewBox="0 0 520 202" role="presentation">
+      <!-- the harness around the AI -->
+      <rect class="harness" x="10" y="10" width="340" height="182" rx="14"/>
+      <rect class="soft" x="22" y="80" width="52" height="52" rx="9.9"/><path class="spark" d="M48 93 Q48 106 61 106 Q48 106 48 119 Q48 106 35 106 Q48 106 48 93Z"/>
+      <path class="mutl" d="M74 94 C90 94 86 46 102 46 M74 106 H100 M74 118 C90 118 84 160 96 160"/>
+      <!-- three requests: read, change the shared model, delete or send -->
+      <path class="ln" d="M108 46 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="118" cy="46" r="2.8"/>
+      <path class="solid" d="M118 93 L131 99.5 V112.5 L118 119 L105 112.5 V99.5 Z"/><path class="ln" d="M105 99.5 L118 106 L131 99.5 M118 106 V119"/>
+      <path class="ln" d="M101 152 H121 M107 152 v-3.5 h8 v3.5 M103.5 152 l1.5 17 h12 l1.5 -17"/><rect class="solid" x="130" y="151" width="24" height="17" rx="2"/><path class="ln" d="M130 153 L142 161 L154 153"/>
+      <!-- the check before each action -->
+      <path class="wall" d="M176 10 V32 M176 60 V92 M176 120 V192"/>
+      <path class="route good lo-k-1" pathLength="100" d="M134 46 H226 C256 46 258 78 286 78"/>
+      <path class="route acc lo-k-2a" pathLength="100" d="M136 106 H171"/>
+      <path class="route good lo-k-2b" pathLength="100" d="M181 106 H226 C256 106 258 78 286 78"/>
+      <g class="lo-k-bar"><path class="bar" d="M176 94 V118"/></g>
+      <circle class="solid" cx="206" cy="67" r="7"/><path class="solid" d="M194 94 v-6 a12 12 0 0 1 24 0 v6 z"/>
+      <g class="lo-k-ap"><circle class="okc" cx="233" cy="77" r="9"/><path class="ok" d="M229 77.5 l3 3.2 l5.2 -6.6"/></g>
+      <path class="route badr lo-k-3" pathLength="100" d="M158 160 H169"/>
+      <g class="lo-k-hit"><path class="wallhit" d="M176 148 V172"/></g>
+      <g class="lo-k-x"><path class="xmark" d="M188 155 L198 165 M198 155 L188 165"/></g>
+      <!-- the check after: rules, then a line in the log -->
+      <rect class="solid" x="286" y="56" width="42" height="44" rx="6"/><path class="mutl" d="M294 70 H306 M294 86 H306"/><g class="lo-k-c1"><path class="ok" d="M312 69 l2.8 3.2 l5.2 -6.4"/></g><g class="lo-k-c2"><path class="ok" d="M312 85 l2.8 3.2 l5.2 -6.4"/></g>
+      <path class="route good" d="M328 78 H390"/><path class="ok" d="M383 72 l7 6 l-7 6"/>
+      <rect class="solid" x="394" y="30" width="114" height="124" rx="4"/><rect class="room" x="395" y="31" width="112" height="23"/><g class="lo-k-r3"><rect class="lo-new" x="395" y="121" width="112" height="32"/></g><path class="grid" d="M394 54 H508 M394 87 H508 M394 120 H508 M478 30 V154"/><path class="mutl" d="M404 42 H440 M404 70.5 H464"/><path class="ok" d="M489.2 70.5 l2.6 3 l4.9 -6"/>
+      <g class="lo-k-r2"><path class="mutl" d="M404 103.5 H464"/><path class="ok" d="M489.2 103.5 l2.6 3 l4.9 -6"/></g>
+      <g class="lo-k-r3"><path class="mutl" d="M404 137 H464"/><path class="ok" d="M489.2 137 l2.6 3 l4.9 -6"/></g>
+    </svg>
+    <figcaption data-i18n>各操作は前後でチェックされます。読み取りは通り、共有モデルの変更は人の承認を待ち、削除や送信は遮断されます。通ったものはルールでチェックされ、記録に1行加わります。</figcaption></figure>
+
+  <h2 class="hi hi-globe" data-i18n>7. インターネット接続の程度</h2>
+  <ol class="steps">
+    <li data-i18n><b>モデルを動かすマシンは接続なし。</b>機密性の高いプロジェクトのための設定で、確認も最も簡単です。マシンがインターネットに届かなければ、そこへプロジェクトデータを送ることもできません。</li>
+    <li data-i18n><b>保守中だけ、会社のプロキシ経由で許可リスト。</b>マシンが自分でアップデートを取得する必要がある場合は、モデルの公開元とソフトの更新サイトだけを、保守時間のあいだだけ許可し、すべての接続を記録します。</li>
+    <li data-i18n><b>自由な接続。</b>プロジェクトデータを扱うマシンには使いません。</li>
+  </ol>
+  <p data-i18n>通常の手順：別のマシンでモデルとソフトをダウンロードし、ファイルのチェックサムを公開元が示すものと比べ、スキャンしてから、AIサーバーにコピーします。ネットワークを遮断していても、ソフトのWeb検索ツール、クラウドへの切り替え、利用状況の送信は無効にし、何も外に出ようとしないようにします。</p>
+  <figure class="ai-ill ai-lo-gap">
+    <svg aria-hidden="true" viewBox="0 0 520 224" role="presentation">
+      <line class="ground" x1="12" y1="212" x2="508" y2="212"/>
+      <!-- a separate machine downloads the model file -->
+      <path class="cloud lit" d="M40 64 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/>
+      <path class="ln" d="M62 64 V110"/>
+      <g class="lo-a-dl"><circle class="dot" cx="62" cy="106" r="5"/></g>
+      <rect class="solid" x="30" y="110" width="64" height="46" rx="4"/><path class="solid" d="M18 160 H106 L100 169 H24 Z"/><path class="ln" d="M14 169 H112 M22 169 V212 M104 169 V212"/>
+      <g class="lo-a-file"><rect class="soft" x="50" y="120" width="26" height="26" rx="4.9"/><path class="spark" d="M63 126.5 Q63 133 69.5 133 Q63 133 63 139.5 Q63 133 56.5 133 Q63 133 63 126.5Z"/></g>
+      <!-- its checksum is compared with the publisher's -->
+      <path class="mutl" d="M94 42 H122"/><g class="pl sug"><rect x="123" y="29" width="66" height="26" rx="13"/><text x="156" y="47.3">a3f9</text></g>
+      <g class="lo-a-h2"><path class="mutl" d="M96 132 H122"/><g class="pl sug"><rect x="123" y="119" width="66" height="26" rx="13"/><text x="156" y="137.3">a3f9</text></g></g>
+      <g class="lo-a-eq"><path class="mutl" d="M156 57 V74 M156 100 V117"/></g>
+      <g class="lo-a-ok"><circle class="okc" cx="156" cy="87" r="11"/><path class="ok" d="M151.2 87.7 l3.6 4 l6.4 -8"/></g>
+      <!-- the gap, and the file carried across -->
+      <path class="border" d="M256 14 V206"/>
+      <path class="path" d="M120 190 H388"/>
+      <g class="lo-a-usb"><rect class="solid" x="330" y="180" width="38" height="20" rx="3"/><rect class="solid" x="368" y="184" width="11" height="12"/><path class="spark" d="M349 183 Q349 190 356 190 Q349 190 349 197 Q349 190 342 190 Q349 190 349 183Z"/></g>
+      <!-- the AI server: no network line -->
+      <path class="ln" d="M426 84 V66"/><path class="xmark" d="M421 49 L431 59 M431 49 L421 59"/>
+      <g class="lo-dim"><path class="cloud" d="M450 58 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g>
+      <rect class="solid" x="392" y="84" width="68" height="128" rx="3"/><path class="mutl" d="M400 164 H440"/><circle class="dot" cx="450" cy="164" r="2"/><path class="grid" d="M392 174 H460 M392 193 H460"/><path class="mutl" d="M400 184 H440"/><circle class="dot" cx="450" cy="184" r="2"/><path class="mutl" d="M400 203 H440"/><circle class="dot" cx="450" cy="203" r="2"/><rect class="soft" x="400" y="92" width="52" height="52" rx="9.9"/><g class="lo-a-spark"><path class="spark" d="M426 105 Q426 118 439 118 Q426 118 426 131 Q426 118 413 118 Q426 118 426 105Z"/></g>
+    </svg>
+    <figcaption data-i18n>モデルファイルは別のマシンでダウンロードし、チェックサムを公開元のものと比べます。それからネットワーク回線のないAIサーバーへファイルを運びます。</figcaption></figure>
+
+  <h2 class="hi hi-info" data-i18n>8. セキュリティ</h2>
+  <ul>
+    <li data-i18n><b>サインイン。</b>モデルを動かすプログラムの中には独自のサインインを持たないものがあります。たとえばOllamaのドキュメントは、ネットワーク経由のアクセスにはプロキシサーバーを案内しています。<sup><a href="#s7">7</a></sup>共有のモデルは会社のアカウントを使うプロキシの後ろに置き、アクセスはプロジェクト単位で与えてください。</li>
+    <li data-i18n><b>ログはプロジェクトデータ。</b>質問と回答にはプロジェクトの情報が含まれます。ログは社内のサーバーに保存し、モデルと同じように守り、計画書の予定どおり削除します。</li>
+    <li data-i18n><b>個人情報の法律は引き続き適用される。</b>ログや索引の個人情報には、建物の外に何も出ない場合でも、ほかと同じ個人情報のルールが適用されます。</li>
+    <li data-i18n><b>通常のサーバー管理。</b>ディスクの暗号化、アップデート、設定と索引のバックアップ、指名された責任者。</li>
+    <li data-i18n><b>機密性の高いプロジェクト。</b>AIサーバーをISO 19650-5に基づくセキュリティ管理計画に含め、人と同じアクセスルールを適用します。<sup><a href="#s10">10</a></sup></li>
+  </ul>
+  <figure class="ai-ill ai-lo-sec">
+    <svg aria-hidden="true" viewBox="0 0 520 236" role="presentation">
+      <!-- a member of staff on project A signs in with the firm account -->
+      <circle class="solid" cx="40" cy="101" r="7"/><path class="solid" d="M28 128 v-6 a12 12 0 0 1 24 0 v6 z"/><g class="pl tok"><rect x="24" y="136" width="32" height="24" rx="12"/><text x="40" y="153.3">A</text></g>
+      <path class="route acc lo-c-in" pathLength="100" d="M68 120 H150"/>
+      <path class="wall" d="M112 14 V92 M112 148 V222"/>
+      <g class="lo-c-bar1"><path class="bar" d="M112 95 V145"/></g>
+      <rect class="solid" x="97" y="160" width="30" height="30" rx="6"/><g class="lo-c-ok"><path class="ok" d="M107.5 175 l3.1 3.6 l5.9 -7.2"/></g>
+      <!-- one door per project -->
+      <path class="route good lo-c-a" pathLength="100" d="M150 120 C192 120 190 70 228 70 H262"/>
+      <path class="route badr lo-c-b" pathLength="100" d="M150 120 C192 120 190 170 210 170"/>
+      <path class="wall" d="M236 14 V44 M236 96 V144 M236 196 V222"/>
+      <g class="lo-c-bar2"><path class="bar" d="M236 47 V93"/></g>
+      <path class="wallhit" d="M236 147 V193"/>
+      <g class="lo-c-x"><path class="xmark" d="M217 165 L227 175 M227 165 L217 175"/></g>
+      <rect class="solid" x="262" y="36" width="58" height="68" rx="4"/><path class="ln" d="M276 36 V104"/><circle class="solid" cx="269" cy="56.4" r="2.6"/><circle class="solid" cx="269" cy="83.6" r="2.6"/><text x="298" y="75.5">A</text>
+      <g class="lo-dim"><rect class="solid" x="262" y="136" width="58" height="68" rx="4"/><path class="ln" d="M276 136 V204"/><circle class="solid" cx="269" cy="156.4" r="2.6"/><circle class="solid" cx="269" cy="183.6" r="2.6"/><text x="298" y="175.5">B</text></g>
+      <!-- the AI server: encrypted disk, and a log of every question -->
+      <path class="route acc lo-c-s" pathLength="100" d="M320 70 H396"/>
+      <rect class="solid" x="396" y="22" width="72" height="122" rx="3"/><path class="mutl" d="M404 100 H448"/><circle class="dot" cx="458" cy="100" r="2"/><path class="grid" d="M396 109 H468 M396 126 H468"/><path class="mutl" d="M404 117 H448"/><circle class="dot" cx="458" cy="117" r="2"/><rect class="soft" x="408" y="30" width="48" height="48" rx="9.1"/><g class="lo-c-spark"><path class="spark" d="M432 42 Q432 54 444 54 Q432 54 432 66 Q432 54 420 54 Q432 54 432 42Z"/></g>
+      <circle class="solid" cx="466" cy="138" r="15"/><rect class="eyep" x="459" y="136" width="14" height="10.5" rx="2"/><path class="ln" d="M461.5 136 v-3 a4.5 4.5 0 0 1 9 0 v3"/>
+      <path class="lo-hint" d="M424 144 V174"/>
+      <path class="solid" d="M434 184 C420 176 402 176 388 182 V224 C402 218 420 218 434 226 Z"/><path class="solid" d="M434 184 C448 176 466 176 480 182 V224 C466 218 448 218 434 226 Z"/><path class="mutl" d="M396 192 C406 189 416 189 426 192 M396 202 C406 199 416 199 426 202 M442 192 C452 189 462 189 472 192"/>
+      <g class="lo-c-log"><path class="ln acc" d="M442 202 C452 199 462 199 472 202"/></g>
+    </svg>
+    <figcaption data-i18n>社員は会社のアカウントでサインインし、許可されたプロジェクトにだけアクセスします。サーバーのディスクは暗号化され、すべての質問と回答は社内のサーバーに保存されるログに記録されます。</figcaption></figure>
+
+  <h2 class="hi hi-dashboard" data-i18n>9. 社内で1つのモデルを共有する</h2>
+  <div class="tbl-wrap">
+  <table class="ai-tasks ai-share">
+    <thead><tr><th data-i18n>構成</th><th data-i18n>向いていること</th><th data-i18n>注意点</th></tr></thead>
+    <tbody>
+      <tr><td data-i18n><b>共有サーバー1台</b></td><td data-i18n>全員がより大きなモデルを使え、保護、更新、記録の場所が1か所、アクセスはプロジェクト単位。</td><td data-i18n>運用する人が必要で、混んでいるときは全員が待ちます。</td></tr>
+      <tr><td data-i18n><b>ワークステーションごとのモデル</b></td><td data-i18n>非公開の作業、試行、接続のない現場のノートPC。</td><td data-i18n>モデルが小さく、マシンごとにバージョンが違い、ログが散らばり、どこで何が動いたかを示しにくい。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li data-i18n><b>社員の使い方。</b>通常は社内ネットワーク上のチャット画面と、社員がすでに使っているツールのプラグインで、どれも同じサーバーと同じサインインにつながります。</li>
+    <li data-i18n><b>運用する人。</b>ほかの社内システムと同じように、サーバー、モデルのバージョン、索引、ログの責任者を指名します。</li>
+    <li data-i18n><b>バージョンを固定する。</b>BIM実行計画書は、ほかのソフトと同じように、AIの作業ごとにモデルとそのバージョンを挙げます。</li>
+    <li data-i18n><b>切り替える前に試験する。</b>新しいモデルやバージョンを自社の試験セットで動かし、点数を比べ、新しいものが実際のプロジェクトで使われるまで前のバージョンを残します。</li>
+    <li data-i18n><b>変更を知らせる。</b>モデルが変わると回答も変わるので、ユーザーに知らせます。</li>
+  </ul>
+
+  <figure class="ai-ill ai-lo-share">
+    <svg aria-hidden="true" viewBox="0 0 520 250" role="presentation">
+      <!-- one server, three workstations with access by project -->
+      <path class="loopbg" d="M185 148 V196 M185 172 H70 V196 M185 172 H300 V196"/><path class="loop lo-r-loop" d="M185 148 V196 M185 172 H70 V196 M185 172 H300 V196"/>
+      <rect class="solid" x="150" y="56" width="70" height="92" rx="3"/><path class="mutl" d="M158 124 H200"/><circle class="dot" cx="210" cy="124" r="2"/><path class="mutl" d="M158 138 H200"/><circle class="dot" cx="210" cy="138" r="2"/><rect class="soft" x="161" y="62" width="48" height="48" rx="9.1"/><path class="spark" d="M185 74 Q185 86 197 86 Q185 86 185 98 Q185 86 173 86 Q185 86 185 74Z"/><path class="ln" d="M185 56 V44"/>
+      <rect class="solid" x="42" y="196" width="56" height="38" rx="4"/><path class="ln" d="M70 234 V244 M60 244 H80"/><text x="70" y="220.5">A</text>
+      <rect class="solid" x="157" y="196" width="56" height="38" rx="4"/><path class="ln" d="M185 234 V244 M175 244 H195"/><text x="185" y="220.5">A</text>
+      <rect class="solid" x="272" y="196" width="56" height="38" rx="4"/><path class="ln" d="M300 234 V244 M290 244 H310"/><text x="300" y="220.5">B</text>
+      <!-- the firm's test set -->
+      <rect class="solid" x="392" y="18" width="86" height="112" rx="4"/><path class="mutl" d="M402 38 H440"/><g class="lo-v-t1"><path class="ok" d="M455 38 l2.8 3.2 l5.2 -6.4"/></g><path class="mutl" d="M402 62 H440"/><g class="lo-v-t2"><path class="ok" d="M455 62 l2.8 3.2 l5.2 -6.4"/></g><path class="mutl" d="M402 86 H440"/><g class="lo-v-t3"><path class="ok" d="M455 86 l2.8 3.2 l5.2 -6.4"/></g><path class="mutl" d="M402 110 H440"/><g class="lo-v-t4"><path class="ok" d="M455 110 l2.8 3.2 l5.2 -6.4"/></g>
+      <path class="path" d="M388 30 H224"/><path class="mutl" d="M231 25 l-7 5 l7 5"/>
+      <!-- the shelf where the previous version is kept -->
+      <path class="ln" d="M378 228 H502 M390 228 v10 M490 228 v10"/>
+      <g class="lo-v-old"><g class="pl ver"><rect x="411" y="199" width="58" height="26" rx="13"/><text x="440" y="217.3">v1.2</text></g></g>
+      <g class="lo-v-new"><g class="pl ver ai"><rect x="156" y="17" width="58" height="26" rx="13"/><text x="185" y="35.3">v1.3</text></g></g>
+    </svg>
+    <figcaption data-i18n>1台のサーバーがすべてのワークステーションに応答し、アクセスはプロジェクト単位です。新しいバージョンは引き継ぐ前に自社の試験セットで動かし、前のバージョンは残します。</figcaption></figure>
+
+  <h2 class="hi hi-milestone" data-i18n>最初のプロジェクトの手順</h2>
+  <ol class="steps">
+    <li data-i18n>500のパラメータ名を標準リストに対応付けるような、人がすぐ確認できる作業を1つ選びます。</li>
+    <li data-i18n>手作業で対応付け済みの名前30件で試験セットを作ります。</li>
+    <li data-i18n>チェックサムを確認したファイルから、インターネットに接続していないワークステーション1台に小さなオープンウェイトモデルを入れます。</li>
+    <li data-i18n>試験セットで採点します。ほとんどを正しく答え、残りを「自信なし」と示すなら使います。そうでなければ別のモデルを試すか、より明確な指示を与えます。</li>
+    <li data-i18n>実際の書き出しデータで動かします。何かの名前を変える前に、人が表を1行ずつ確認します。</li>
+    <li data-i18n>ツール、そのバージョン、作業、確認者を、BIM実行計画書のAIツールの一覧に書きます。</li>
+  </ol>
+  <figure class="ai-ill ai-lo-first">
+    <svg aria-hidden="true" viewBox="0 0 520 180" role="presentation">
+      <path class="path" d="M48 150 H473"/>
+      <g class="lo-f1"><rect class="solid" x="26" y="50" width="44" height="36" rx="2"/><rect class="lo-hl" x="48" y="50" width="22" height="36"/><path class="mutl" d="M26 62 H70 M26 74 H70 M48 50 V86"/><text x="48" y="112">500</text></g>
+      <circle class="solid" cx="48" cy="150" r="13"/><text class="num" x="48" y="155.3">1</text>
+      <g class="lo-f2"><rect class="solid" x="113" y="42" width="40" height="50" rx="3"/><path class="mutl" d="M120 54 H132"/><path class="ok" d="M140 54 l2.1 2.4 l3.9 -4.8"/><path class="mutl" d="M120 67 H132"/><path class="ok" d="M140 67 l2.1 2.4 l3.9 -4.8"/><path class="mutl" d="M120 80 H132"/><path class="ok" d="M140 80 l2.1 2.4 l3.9 -4.8"/><text x="133" y="112">30</text></g>
+      <circle class="solid" cx="133" cy="150" r="13"/><text class="num" x="133" y="155.3">2</text>
+      <g class="lo-f3"><rect class="solid" x="184" y="48" width="52" height="38" rx="4"/><path class="ln" d="M210 86 V96 M200 96 H220"/><path class="spark" d="M210 57 Q210 67 220 67 Q210 67 210 77 Q210 67 200 67 Q210 67 210 57Z"/><path class="ln" d="M236 78 H243"/><path class="xmark" d="M246.5 73.5 L255.5 82.5 M255.5 73.5 L246.5 82.5"/></g>
+      <circle class="solid" cx="218" cy="150" r="13"/><text class="num" x="218" y="155.3">3</text>
+      <g class="lo-f4"><rect class="solid" x="270" y="54" width="66" height="30" rx="4"/><path class="ok" d="M279.8 69 l2.3 2.6 l4.2 -5.2"/><path class="ok" d="M294.8 69 l2.3 2.6 l4.2 -5.2"/><path class="ok" d="M309.8 69 l2.3 2.6 l4.2 -5.2"/><text class="lo-mtxt" x="326" y="74.5">?</text></g>
+      <circle class="solid" cx="303" cy="150" r="13"/><text class="num" x="303" y="155.3">4</text>
+      <g class="lo-f5"><circle class="solid" cx="374" cy="65" r="7"/><path class="solid" d="M362 92 v-6 a12 12 0 0 1 24 0 v6 z"/><rect class="solid" x="392" y="62" width="30" height="30" rx="2"/><path class="mutl" d="M392 72 H422 M392 82 H422 M407 62 V92"/><circle class="okc" cx="422" cy="58" r="8"/><path class="ok" d="M418.5 58.5 l2.6 2.9 l4.6 -5.8"/></g>
+      <circle class="solid" cx="388" cy="150" r="13"/><text class="num" x="388" y="155.3">5</text>
+      <g class="lo-f6"><path class="solid" d="M450 36 H486 L496 46 V98 H450 Z"/><path class="ln" d="M486 36 V46 H496"/><text x="473" y="60">BEP</text><path class="mutl" d="M458 70 H488 M458 79 H488"/><path class="ln acc lo-f-line" pathLength="100" d="M458 88 H488"/></g>
+      <circle class="solid" cx="473" cy="150" r="13"/><text class="num" x="473" y="155.3">6</text>
+      <g class="lo-f-ring"><circle class="ring" cx="48" cy="150" r="17.5"/></g>
+    </svg>
+    <figcaption data-i18n>6つの手順：人が確認できる作業を選ぶ、試験セットを作る、インターネットなしで小さなモデルを入れる、採点する、実際の実行を人が確認する、ツールをBIM実行計画書に記録する。</figcaption></figure>
+
+  <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
+  <p class="note" data-i18n>以下のリンクはすべて2026年12月9日に開いて確認しました。引用は原文からの翻訳です。</p>
+  <ol class="sources">
+    <li id="s1">OpenAI, <a href="https://huggingface.co/openai/gpt-oss-120b"><cite>gpt-oss-120b model card</cite></a>, <span data-i18n>Hugging Face：1170億パラメータのうち51億がアクティブ、<q>80GBのGPU 1枚に</q>収まる。gpt-oss-20bは<q>16GBのメモリで</q>動く。Apache 2.0。実行方法としてTransformers、vLLM、Ollama、LM Studio、SGLangなどを挙げる。<q>H100ノード1台でファインチューニングできる</q>。</span></li>
+    <li id="s2">Amazon, <a href="https://www.aboutamazon.com/amazon-ergo"><cite>Introducing Amazon Ergo</cite></a>, <span data-i18n>2026年12月1日：Ergoを<q>完全なオープンウェイトモデルとして</q>公開。数値とライセンス条件の出典は</span> <a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">The Register</a>, <span data-i18n>2026年12月2日：パラメータ1.1兆、うち550億がアクティブ。Amazon Ergo-1.0 Open-Weights Licenseとその収益条件。重みはHugging Faceで公開。</span></li>
+    <li id="s3"><span data-i18n>Liangほか、</span> <a href="https://arxiv.org/abs/2509.18776"><cite>AECBench: A Hierarchical Benchmark for Knowledge Evaluation of Large Language Models in the AEC Field</cite></a>, <span data-i18n>arXiv、2025年9月。</span></li>
+    <li id="s4"><span data-i18n>Linほか、</span> <a href="https://arxiv.org/abs/2602.20812"><cite>Qwen-BIM: developing large language model for BIM-based design with domain-specific benchmark and dataset</cite></a>, <span data-i18n>arXiv、2026年2月。</span></li>
+    <li id="s5">Nomic, <a href="https://github.com/nomic-ai/aec-bench"><cite>AEC-Bench</cite></a>, <span data-i18n>ベンチマークのリポジトリと論文arXiv:2603.29199、2026年。</span></li>
+    <li id="s6"><span data-i18n>Jiangほか、</span> <a href="https://arxiv.org/abs/2606.25139"><cite>Buildrix: An Open Agentic AI Benchmark for Building Engineering</cite></a>, <span data-i18n>arXiv、2026年6月、2026年11月改訂。</span></li>
+    <li id="s7">Ollama, <a href="https://docs.ollama.com/faq"><cite>FAQ</cite></a>, <span data-i18n>ドキュメント：既定では127.0.0.1のポート11434で待ち受ける。ローカル専用モードはクラウドのモデルとWeb検索を無効にする。ネットワーク経由のアクセスにはプロキシサーバー。</span></li>
+    <li id="s8">OWASP, <a href="https://genai.owasp.org/llm-top-10/"><cite>Top 10 for LLM Applications 2025</cite></a>, <span data-i18n>LLM01 Prompt Injection、LLM03 Supply Chain、LLM06 Excessive Agency。</span></li>
+    <li id="s9"><span data-i18n>Carliniほか、</span> <a href="https://arxiv.org/abs/2012.07805"><cite>Extracting Training Data from Large Language Models</cite></a>, <span data-i18n>2020年、2021年改訂：著者らは<q>モデルの学習データから何百もの文章をそのまま取り出すことができる</q>。</span></li>
+    <li id="s10">ISO, <a href="https://www.iso.org/standard/74206.html"><cite>ISO 19650-5:2020, Security-minded approach to information management</cite></a>, <span data-i18n>カナダではCAN/CGSB/CSA-ISO 19650-5:24として採用。</span></li>
+    <li id="s11">Qwen, <a href="https://huggingface.co/Qwen/Qwen3.8-27B"><cite>Qwen3.8-27B model card</cite></a>, <span data-i18n>Hugging Face、2026年8月5日公開：パラメータ270億。Apache 2.0。</span></li>
+    <li id="s12">Qwen, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B"><cite>Qwen4-35B-A3B model card</cite></a>, <span data-i18n>Hugging Face、2026年12月3日公開：「35B with 3B activated, plus 20B n-gram embedding and 2B MTP」。Apache 2.0。トークナイザーには「trust_remote_code=True」が必要。vLLM、SGLang、llama.cpp、Ollamaなどで動く。</span></li>
+    <li id="s13">Elizabeth Pagliacolo, <a href="https://www.azuremagazine.com/article/a-i-in-architecture-the-shape-of-design-to-come/"><cite>A.I. in Architecture: The Shape of Design to Come?</cite></a>, <span data-i18n>Azure Magazine、2025年4月24日：GenslerのgDiffusion、PartisansのLoRAによるパース作成システムと、費用に関するAlex Josephsonの発言。</span></li>
+    <li id="s14">Danielle DiLeo Kim, <a href="https://aiaphiladelphia.org/news/chapter-news/1461/1461-Thinking-AI-First-How-Architects-Are-Adapting-to-the-Future-Now"><cite>Thinking AI-First: How Architects Are Adapting to the Future, Now</cite></a>, <span data-i18n>AIA Philadelphia、2025年8月1日：KieranTimberlake、DIGSAU、Stantecの回答。</span></li>
+    <li id="s15">Max Gross, <a href="https://commercialobserver.com/2025/02/gensler-ceos-elizabeth-brink-jordan-goldstein-ai-architecture/"><cite>Gensler Co-CEOs Elizabeth Brink and Jordan Goldstein On AI in Architecture</cite></a>, <span data-i18n>Commercial Observer、2025年2月18日：gDiffusionについてのJordan Goldstein。</span></li>
+  </ol>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n>開示：OpenBEPの創設者は、BIMソフトを作るVIMで働いています。このページは推奨するツールを挙げていません。</p>
+    <p data-i18n>OpenBEPは独立したオープンプロジェクトです。テキストは<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>、コードはApache 2.0で提供しています。ソースは<a href="https://github.com/SamuelAB/openbep">GitHub</a>で公開しています。</p>
+  </div>
+</footer>
+<script src="../../../assets/langlinks.js" defer></script>
+<script src="../../../assets/essay.js" defer></script>
+</body>
+</html>

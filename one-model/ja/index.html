@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n>世界でひとつの共有モデル</title>
+<meta name="description" data-i18n-attr content="OpenBEPの長期的な目標：公共のお金で建てた建物がBIMを引き渡し、各モデルの安全な公開部分がひとつの共有モデルに加わる。まず都市、次に州、国、そして世界へ。時間とともにひとつの標準にまとまっていく。今あるもの、足りないもの、そして手順。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="世界でひとつの共有モデル">
+<meta property="og:description" data-i18n-attr content="OpenBEPの長期的な目標：公共のお金で建てた建物がBIMを引き渡し、各モデルの安全な公開部分がひとつの共有モデルに加わる。まず都市、次に州、国、そして世界へ。時間とともにひとつの標準にまとまっていく。今あるもの、足りないもの、そして手順。">
+<meta property="og:url" content="https://openbep.com/one-model/ja/">
+<meta property="og:image" content="https://openbep.com/assets/og/one-model-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<link rel="alternate" hreflang="en" href="https://openbep.com/one-model/">
+<link rel="alternate" hreflang="fr" href="https://openbep.com/one-model/fr/">
+<link rel="alternate" hreflang="ja" href="https://openbep.com/one-model/ja/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css?v=a6230e49">
+<style>
+  ol.steps li{margin:10px 0}
+  .layers{display:grid;gap:10px;margin:16px 0}
+  .layers div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+  .layers b{display:block;font-family:var(--f-display)}
+  .om-ill{margin:20px auto 24px;max-width:680px}
+  .om-ill.om-small{max-width:560px;margin:8px auto 12px}
+  .om-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .om-ill .grid{stroke:var(--line);stroke-width:.6;fill:none}
+  .om-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .om-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+  .om-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .om-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8}
+  .om-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .om-ill .tree{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+  .om-ill .tag rect{fill:var(--accent)}
+  .om-ill .tag text{fill:#fff;font:600 10px var(--f-body)}
+  .om-ill .tag line{stroke:var(--accent);stroke-width:1.2}
+  .om-ill .tag circle{fill:var(--accent)}
+  .om-ill .num{fill:var(--muted);font:600 13px var(--f-body);text-anchor:middle}
+  .om-ill .link{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8}
+  .om-ill .pub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .mass{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+  .om-ill .lens-fill{fill:var(--accent-soft);opacity:.5}
+  .om-ill .lens{fill:none;stroke:var(--accent);stroke-width:1.4}
+  .om-ill .geo{fill:none;stroke:var(--accent);stroke-width:1;opacity:.4}
+  .om-ill .land{fill:var(--surface);stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+  .om-ill .border{fill:none;stroke:var(--muted);stroke-width:.9;stroke-dasharray:3 3}
+  .om-ill .wire{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+  .om-ill .off{fill:var(--surface);stroke:var(--muted);stroke-width:1.1}
+  .om-ill .dot{fill:var(--accent)}
+  .om-ill .halo{fill:none;stroke:var(--accent);stroke-width:1;opacity:.4}
+  .om-ill .pip{fill:var(--line)}
+  .om-ill .pip-on{fill:var(--accent)}
+  .om-ill .duct{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .lock{fill:var(--surface);stroke:var(--muted);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .sA,.om-ill .sB,.om-ill .sC{transform-origin:470px 132px}
+  .om-ill .sA,.om-ill .sB,.om-ill .chip,.om-ill .pA,.om-ill .pB{opacity:0}
+  .om-ill .mer{transform-origin:470px 132px;transform:scaleX(var(--s))}
+  .om-ill .spin{transform:translateX(calc(var(--a)*var(--p)))}
+  .om-ill text.tok{fill:var(--muted);font:600 12px var(--f-body);text-anchor:middle}
+  .om-ill text.tok.ink{fill:var(--ink)}
+  .om-ill text.tok.acc{fill:var(--accent)}
+  .om-ill text.tok.sm{font-size:8.5px}
+  .om-ill .stc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.3}
+  .om-ill .stk{fill:none;stroke:var(--good);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .a-use{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .om-ill .a-lk{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.7;stroke-dasharray:1;stroke-dashoffset:0}
+  .om-ill .a-sofa{fill:var(--surface);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+  .om-ill .a-dim{fill:none;stroke:var(--accent);stroke-width:1}
+  .om-ill .a-gh{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 2;opacity:.7}
+  .om-ill .a-row{fill:var(--muted);opacity:.5}
+  .om-ill .a-x{opacity:0}
+  .om-ill .a-on,.om-ill .a-on2{fill:var(--accent)}
+  .om-ill .a-arr{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+  .om-ill .b-scr{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-linecap:round;opacity:.8}
+  .om-ill .b-box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+  .om-ill .b-spark{fill:var(--accent)}
+  .om-ill .b-cv{fill:var(--surface);stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 3}
+  .om-ill .b-cvl{fill:none;stroke:var(--muted);stroke-width:.9;stroke-dasharray:2 3}
+  .om-ill .b-tc{fill:var(--surface);stroke:var(--muted);stroke-width:1.1;stroke-dasharray:2.5 2}
+  .om-ill .b-tl{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round}
+  .om-ill .b-c1{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;opacity:0}
+  .om-ill .b-c2{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 2;opacity:0}
+  .om-ill .c-cont{fill:none;stroke:var(--muted);stroke-width:.9;opacity:.8}
+  .om-ill .c-ico{fill:var(--surface);stroke:var(--line);stroke-width:1}
+  .om-ill .c-gov{stroke-width:1.3}
+  .om-ill .c-slot{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3}
+  .om-ill .c-frame{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+  .om-ill .c-tb{fill:var(--surface)}
+  .om-ill .c-te{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .c-hill{fill:var(--surface);stroke:var(--accent);stroke-width:1.3}
+  .om-ill .c-fl{fill:none;stroke:var(--accent);stroke-width:1;opacity:.7}
+  .om-ill .c-mound{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .d-doc{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+  .om-ill .d-no{fill:var(--surface);stroke:var(--line);stroke-width:1.4}
+  .om-ill .d-own{fill:var(--surface);stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2.5 2}
+  .om-ill .d-plus{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .om-ill .tag text{fill:#0B1020}}
+  :root[data-theme="dark"] .om-ill .tag text{fill:#0B1020}
+  @media (prefers-reduced-motion: no-preference){
+    .om-ill .sA{animation:om-a 18s ease-in-out infinite}
+    .om-ill .sB{animation:om-b 18s ease-in-out infinite}
+    .om-ill .sC{animation:om-c 18s ease-in-out infinite}
+    .om-ill .chip{animation:om-chip 18s ease-in-out infinite}
+    .om-ill .ours{animation:om-ours 18s ease-in-out infinite}
+    .om-ill .join{animation:om-join 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.22s)}
+    .om-ill .city{animation:om-city 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.55s)}
+    .om-ill .sB .wire{animation:om-wire 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.55s)}
+    .om-ill .pt{animation:om-pt 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.32s)}
+    .om-ill .pA{animation:om-pa 18s ease-in-out infinite}
+    .om-ill .pB{animation:om-pb 18s ease-in-out infinite}
+    .om-ill .pC{animation:om-pc 18s ease-in-out infinite}
+    .om-ill .mer{animation:om-mer 20s cubic-bezier(.37,0,.63,1) infinite alternate}
+    .om-ill .spin{animation:om-spin 40s linear infinite}
+    .om-ill .lv1{animation:om-l1 14s ease-in-out infinite}
+    .om-ill .lv2{animation:om-l2 14s ease-in-out infinite}
+    .om-ill .lv3{animation:om-l3 14s ease-in-out infinite}
+    .om-ill .lv4{animation:om-l4 14s ease-in-out infinite}
+    .om-ill .a-lk{animation:om-alk 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-on{animation:om-aon 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-st{animation:om-ast 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-x{animation:om-ax 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.2s)}
+    .om-ill .a-mv{animation:om-amv 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .b-c1{animation:om-bc1 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-c2{animation:om-bc2 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-bd{animation:om-bbd 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-new{animation:om-bnew 14s ease-in-out infinite}
+    .om-ill .b-st{animation:om-bst 14s ease-in-out infinite}
+    .om-ill .c-t1{animation:om-ct1 14s ease-in-out infinite}
+    .om-ill .c-mod{animation:om-cmod 14s ease-in-out infinite}
+    .om-ill .c-t2{animation:om-ct2 14s ease-in-out infinite}
+  }
+  @keyframes om-a{0%{opacity:0;transform:scale(1.35)}7%,33%{opacity:1;transform:none}41%,100%{opacity:0;transform:scale(.55)}}
+  @keyframes om-b{0%,33%{opacity:0;transform:scale(1.5)}41%,57%{opacity:1;transform:none}65%,100%{opacity:0;transform:scale(.55)}}
+  @keyframes om-c{0%,57%{opacity:0;transform:scale(1.5)}65%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-chip{0%,5%{opacity:0;transform:none}8%{opacity:1;transform:none}17%{opacity:1;transform:translate(166px,-14px)}20%,100%{opacity:0;transform:translate(166px,-14px)}}
+  @keyframes om-ours{0%,16%{opacity:0;transform:translateY(-8px)}22%,100%{opacity:1;transform:none}}
+  @keyframes om-join{0%,21%{opacity:0}27%,88%{opacity:1}90%,100%{opacity:0}}
+  @keyframes om-city{0%,42%{opacity:0}47%,88%{opacity:1}90%,100%{opacity:0}}
+  @keyframes om-wire{0%,42%{stroke-dashoffset:1}49%,88%{stroke-dashoffset:0}90%,100%{stroke-dashoffset:1}}
+  @keyframes om-pt{0%,64%{opacity:0}69%,100%{opacity:1}}
+  @keyframes om-pa{0%,37%{opacity:1}39%,100%{opacity:0}}
+  @keyframes om-pb{0%,37%{opacity:0}39%,61%{opacity:1}63%,100%{opacity:0}}
+  @keyframes om-pc{0%,61%{opacity:0}63%,97%{opacity:1}100%{opacity:0}}
+  @keyframes om-mer{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+  @keyframes om-spin{0%{transform:translateX(calc(var(--a)*-1));opacity:0;animation-timing-function:cubic-bezier(.37,0,.63,1)}5%,45%{opacity:1}50%,100%{transform:translateX(var(--a));opacity:0}}
+  @keyframes om-l1{0%{opacity:0;transform:translateY(6px)}10%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l2{0%,14%{opacity:0;transform:translateY(6px)}24%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l3{0%,28%{opacity:0;transform:translateY(6px)}38%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l4{0%,42%{opacity:0;transform:translateY(6px)}52%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-alk{0%,5%{stroke-dashoffset:1;opacity:.7}14%,94%{stroke-dashoffset:0;opacity:.7}97%,100%{stroke-dashoffset:0;opacity:0}}
+  @keyframes om-aon{0%,13%{opacity:0}19%,94%{opacity:1}97%,100%{opacity:0}}
+  @keyframes om-ast{0%,24%{opacity:0;transform:scale(1.5)}31%,94%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-ax{0%,40%{opacity:1;transform:none}50%,96%{opacity:0;transform:translateY(5px)}97%{opacity:0;transform:none}100%{opacity:1;transform:none}}
+  @keyframes om-amv{0%,57%{opacity:0;transform:translate(-268px,var(--dy))}61%{opacity:1;transform:translate(-268px,var(--dy))}76%,94%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-bc1{0%,3%{opacity:0;transform:translate(108px,118px)}6%{opacity:1;transform:translate(108px,118px)}16%{opacity:1;transform:translate(221px,118px)}19%,100%{opacity:0;transform:translate(221px,118px)}}
+  @keyframes om-bc2{0%,17%{opacity:0;transform:translate(221px,118px)}20%{opacity:1;transform:translate(221px,118px)}32%{opacity:1;transform:translate(var(--x),160px)}36%,100%{opacity:0;transform:translate(var(--x),160px)}}
+  @keyframes om-bbd{0%,30%{opacity:0}37%,93%{opacity:1}96%,100%{opacity:0}}
+  @keyframes om-bnew{0%,50%{opacity:0;transform:translateY(-12px)}61%,93%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes om-bst{0%,63%{opacity:0;transform:scale(1.5)}70%,93%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes om-ct1{0%,2%{opacity:0;transform:translateY(-116px)}6%,9%{opacity:1;transform:translateY(-116px)}24%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-cmod{0%,31%{opacity:0}44%,93%{opacity:1}97%,100%{opacity:0}}
+  @keyframes om-ct2{0%,54%{opacity:0;transform:translateY(116px)}58%,60%{opacity:1;transform:translateY(116px)}76%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+</style>
+<link rel="stylesheet" href="../../assets/icons.css?v=a8208fb5">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../ja/"><svg class="km km-sm" viewBox="0 0 54 28" aria-hidden="true" focusable="false"><use class="k" href="/assets/kanji.svg#km-kei" x="0" y="-.9" width="26" height="26"/><use class="k" href="/assets/kanji.svg#km-kaku" x="28" y="-.9" width="26" height="26"/><path class="dim" d="M1.5 26.5H52.5M1.5 24.5v3.5M52.5 24.5v3.5"/></svg>OpenBEP</a>
+    <nav class="top-links">
+      <a href="../../why/ja/" data-i18n>OpenBEPが必要な理由</a>
+      <a href="../../app/bep-builder.html?lang=ja" data-i18n>BEP Builder を開く</a>
+      <ul class="lang">
+        <li><a href=".././" hreflang="en" lang="en">English</a></li>
+        <li><a href=".././fr/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href=".././ja/" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n>世界でひとつの共有モデル</h1>
+  <p class="lede" data-i18n><strong>公共のお金で建てられた建物はモデルを引き渡し、共有しても安全な部分はひとつの共有モデルに加わるべきです。まず都市の、次に州と国の、そして他の国が同じオープンな標準を採用するにつれて世界のモデルに。建物ひとつずつ、ひとつの標準で作られたそのモデルは、読みやすく、再利用でき、ほぼリアルタイムに近いものになります。それがOpenBEPの長期的な目標です。</strong></p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 270" aria-hidden="true" focusable="false">
+    <defs><pattern id="omg" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern><clipPath id="omc"><circle cx="470" cy="132" r="112"/></clipPath></defs>
+    <rect width="640" height="270" fill="url(#omg)"/>
+    <rect class="solid" x="60" y="96" width="120" height="130"/>
+    <line class="thin" x1="60" y1="140" x2="180" y2="140"/><line class="thin" x1="60" y1="183" x2="180" y2="183"/>
+    <g class="glass"><rect x="74" y="106" width="16" height="22"/><rect x="100" y="106" width="16" height="22"/><rect x="126" y="106" width="16" height="22"/><rect x="152" y="106" width="16" height="22"/><rect x="74" y="149" width="16" height="22"/><rect x="100" y="149" width="16" height="22"/><rect x="126" y="149" width="16" height="22"/><rect x="152" y="149" width="16" height="22"/><rect x="74" y="193" width="16" height="20"/><rect x="152" y="193" width="16" height="20"/><rect x="109" y="193" width="22" height="33"/></g>
+    <circle class="tree" cx="208" cy="208" r="11"/><line class="ln" x1="208" y1="219" x2="208" y2="226"/>
+    <line class="ground" x1="26" y1="226" x2="246" y2="226"/>
+    <g class="tag"><line x1="120" y1="96" x2="120" y2="72"/><circle cx="120" cy="96" r="3"/><rect x="98" y="54" width="44" height="19" rx="4"/><text x="120" y="67" text-anchor="middle">.rvt</text></g>
+    <line class="link" x1="188" y1="148" x2="354" y2="134"/>
+    <rect class="pub chip" x="182" y="139" width="14" height="18" rx="1"/>
+    <circle class="lens-fill" cx="470" cy="132" r="112"/>
+    <g clip-path="url(#omc)">
+      <g class="sA">
+        <g class="mass"><rect x="388" y="142" width="26" height="48"/><rect x="418" y="104" width="24" height="86"/><rect x="482" y="84" width="26" height="106"/><rect x="512" y="148" width="32" height="42"/><rect x="548" y="120" width="22" height="70"/></g>
+        <rect class="pub join" style="--i:0" x="388" y="142" width="26" height="48"/><rect class="pub join" style="--i:1" x="418" y="104" width="24" height="86"/><rect class="pub join" style="--i:2" x="482" y="84" width="26" height="106"/><rect class="pub join" style="--i:3" x="512" y="148" width="32" height="42"/><rect class="pub join" style="--i:4" x="548" y="120" width="22" height="70"/>
+        <rect class="pub ours" x="446" y="128" width="32" height="62"/>
+        <line class="ground" x1="350" y1="190" x2="590" y2="190"/>
+      </g>
+      <g class="sB">
+        <path class="land" d="M392 118 L410 84 L452 66 L498 72 L540 92 L556 130 L538 172 L500 196 L452 190 L412 170Z"/>
+        <path class="border" d="M452 66 L470 128 L452 190M470 128 L556 130"/>
+        <path class="wire" style="--i:1" pathLength="1" d="M424 128 L486 98"/>
+        <path class="wire" style="--i:2" pathLength="1" d="M486 98 L520 152"/>
+        <path class="wire" style="--i:3" pathLength="1" d="M424 128 L476 166"/>
+        <path class="wire" style="--i:4" pathLength="1" d="M424 128 L440 92"/>
+        <path class="wire" style="--i:3" pathLength="1" d="M476 166 L520 152"/>
+        <g class="off"><circle cx="486" cy="98" r="4"/><circle cx="520" cy="152" r="4"/><circle cx="476" cy="166" r="4"/><circle cx="440" cy="92" r="4"/></g>
+        <circle class="halo" cx="424" cy="128" r="9"/><circle class="dot" cx="424" cy="128" r="5"/>
+        <g class="city" style="--i:1"><circle class="halo" cx="486" cy="98" r="9"/><circle class="dot" cx="486" cy="98" r="5"/></g>
+        <g class="city" style="--i:2"><circle class="halo" cx="520" cy="152" r="9"/><circle class="dot" cx="520" cy="152" r="5"/></g>
+        <g class="city" style="--i:3"><circle class="halo" cx="476" cy="166" r="9"/><circle class="dot" cx="476" cy="166" r="5"/></g>
+        <g class="city" style="--i:4"><circle class="halo" cx="440" cy="92" r="9"/><circle class="dot" cx="440" cy="92" r="5"/></g>
+      </g>
+      <g class="sC">
+        <g class="geo"><line x1="358" y1="132" x2="582" y2="132"/><line x1="373" y1="76" x2="567" y2="76"/><line x1="373" y1="188" x2="567" y2="188"/><line x1="412" y1="36" x2="528" y2="36"/><line x1="412" y1="228" x2="528" y2="228"/><ellipse class="mer" style="--s:.92;animation-delay:-2s" cx="470" cy="132" rx="112" ry="112"/><ellipse class="mer" style="--s:.62;animation-delay:-8.7s" cx="470" cy="132" rx="112" ry="112"/><ellipse class="mer" style="--s:.22;animation-delay:-15.3s" cx="470" cy="132" rx="112" ry="112"/></g>
+        <g class="pt" style="--i:0"><circle class="dot spin" style="--a:91px;--p:-0.55;animation-delay:-0.8s" cx="470" cy="74" r="5"/></g>
+        <g class="pt" style="--i:1"><circle class="dot spin" style="--a:101px;--p:0.1;animation-delay:-12.0s" cx="470" cy="96" r="4"/></g>
+        <g class="pt" style="--i:2"><circle class="dot spin" style="--a:86px;--p:0.5;animation-delay:-24.8s" cx="470" cy="66" r="4"/></g>
+        <g class="pt" style="--i:3"><circle class="dot spin" style="--a:106px;--p:-0.75;animation-delay:-35.2s" cx="470" cy="118" r="4"/></g>
+        <g class="pt" style="--i:4"><circle class="dot spin" style="--a:106px;--p:0.62;animation-delay:-17.6s" cx="470" cy="124" r="4"/></g>
+        <g class="pt" style="--i:5"><circle class="dot spin" style="--a:104px;--p:-0.2;animation-delay:-5.6s" cx="470" cy="154" r="4"/></g>
+        <g class="pt" style="--i:6"><circle class="dot spin" style="--a:99px;--p:0.45;animation-delay:-28.8s" cx="470" cy="172" r="4"/></g>
+        <g class="pt" style="--i:7"><circle class="dot spin" style="--a:91px;--p:-0.5;animation-delay:-21.6s" cx="470" cy="190" r="4"/></g>
+        <g class="pt" style="--i:8"><circle class="dot spin" style="--a:106px;--p:0.05;animation-delay:-38.0s" cx="470" cy="140" r="4"/></g>
+        <g class="pt" style="--i:9"><circle class="dot spin" style="--a:103px;--p:-0.35;animation-delay:-32.0s" cx="470" cy="102" r="4"/></g>
+        <g class="pt" style="--i:10"><circle class="dot spin" style="--a:103px;--p:0.85;animation-delay:-8.8s" cx="470" cy="162" r="4"/></g>
+        <g class="pt" style="--i:11"><circle class="dot spin" style="--a:87px;--p:0.15;animation-delay:-15.2s" cx="470" cy="196" r="4"/></g>
+      </g>
+    </g>
+    <circle class="lens" cx="470" cy="132" r="112"/>
+    <g class="pip"><circle cx="456" cy="257" r="3"/><circle cx="470" cy="257" r="3"/><circle cx="484" cy="257" r="3"/></g>
+    <g class="pip-on"><circle class="pA" cx="456" cy="257" r="3"/><circle class="pB" cx="470" cy="257" r="3"/><circle class="pC" cx="484" cy="257" r="3"/></g>
+  </svg>
+  </figure>
+
+  <p data-i18n>たとえば、学校、図書館、消防署を建てる都市は、3組のBIMファイルを受け取るのが普通です。それぞれ別の計画のもとで作られ、同じ情報に別の名前が付き、分類コードも違い、各段階でモデルにどこまでの詳細が必要かという考え方も違います。どの組も自分の建物には役立ちます。しかし3つをまとめて検索することはできません。3つのモデルに同じ質問をする簡単な方法がないのです。</p>
+  <p data-i18n>そうではなく、都市が発注するすべてのプロジェクト、のちには州や国のすべてのプロジェクトが、ひとつの共通ルールに従っていたらどうでしょう。都市はすべての建物に一度に質問できます。2030年までに想定耐用年数を迎える屋根はどれか、90分耐火の防火戸はいくつあるか、昨年引き渡した建物にどれだけの内包炭素が使われたか。標準はオープンなので、他の国も採用でき、カナダが先陣を切ることもできます。一歩ずつ、建物から都市、州、国、そして他の国へと広がり、世界でひとつの共有モデルになっていきます。</p>
+  <p data-i18n>これは来年ではなく数十年先の目標です。それでも、同じ標準で引き渡される建物が増えるたびに近づきます。そうしなければ、今と同じです。互いに通じない何千もの標準があり、扉も耐火性能も材料も、プロジェクトごとに違う方法でモデル化されています。</p>
+
+  <h2 class="hi hi-model" data-i18n>仕組み</h2>
+  <ol class="steps">
+    <li data-i18n><strong>元のモデルを引き渡す。</strong>公共のお金で建てた建物はすべて、Revitなど作成したソフトのネイティブモデルを公共の発注者に引き渡し、発注者がそれを記録として保管します。</li>
+    <li data-i18n><strong>公開レイヤーを共有する。</strong>共有しても安全で役に立つ部分だけを持つ、軽い読み取り専用のコピーを段階別に作ります（下記参照）。ほとんどの建物では、政府が完全なモデルを保管していても、共有するのは内部ではなく外皮です。すべての建物の公開レイヤーをつなぎ、ひとつの都市モデルにします。</li>
+    <li data-i18n><strong>責任は建物とともに移る。</strong>建物が売却、改修、所有者変更されると、新しい所有者が元のモデルを受け取り、公開レイヤーを最新に保つ責任を負います。公開レイヤーが共通の標準に従っている限り、同じソフトで作業を続けても、自社のソフトに移してもかまいません。</li>
+    <li data-i18n><strong>都市が再利用する。</strong>すべての建物に、ひとつのアーカイブとひとつの施設管理ビュー。建物ごとの継続的な適合状況（<a href="../../compliance/?lang=ja">適合状況のページを参照</a>）。水道・電力使用量や用途地域とのリンク。眺望や日影の検討。そして新しいプロジェクトは、周辺の建物がすでにモデル化された状態から始まり、周辺状況を作り直したりWeb地図からなぞったりする必要がありません。</li>
+    <li data-i18n><strong>ひとつにまとまっていく。</strong>新しい建物は同じ標準で加わります。扉の記録方法はひとつ、耐火性能の記録方法もひとつ（OpenBEPはすでに「1 HR」のような自由記述ではなく60のような分単位の整数を使っています）、同じ材料には同じ名前。従う建物が増えるほど、モデル全体が読みやすくなります。</li>
+  </ol>
+  <h3 data-i18n>誰が何を見るか</h3>
+  <figure class="om-ill om-small">
+  <svg viewBox="0 0 560 150" aria-hidden="true" focusable="false">
+    <line class="ground" x1="20" y1="112" x2="540" y2="112"/>
+    <g class="lv1"><rect class="pub" x="40" y="46" width="84" height="66"/><text class="num" x="82" y="134">1</text></g>
+    <g class="lv2"><rect class="solid" x="172" y="46" width="84" height="66"/><g class="glass"><rect x="182" y="54" width="11" height="14"/><rect x="201" y="54" width="11" height="14"/><rect x="220" y="54" width="11" height="14"/><rect x="239" y="54" width="11" height="14"/><rect x="182" y="78" width="11" height="14"/><rect x="201" y="78" width="11" height="14"/><rect x="220" y="78" width="11" height="14"/><rect x="239" y="78" width="11" height="14"/><rect x="182" y="98" width="11" height="10"/><rect x="239" y="98" width="11" height="10"/><rect x="207" y="96" width="14" height="16"/></g><text class="num" x="214" y="134">2</text></g>
+    <g class="lv3"><rect class="solid" x="304" y="46" width="84" height="66"/><path class="thin" d="M304 68H388M304 90H388M334 46V68M360 68V90M328 90V112M364 90V112M360 46V68"/><path class="thin" d="M338 90l4 -5.5h4l4 -5.5h4l4 -5.5h4"/><g class="lock" transform="translate(346 30)"><path d="M-4 0v-5a4 4 0 0 1 8 0"/><rect x="-7" y="0" width="14" height="10" rx="2"/></g><text class="num" x="346" y="134">3</text></g>
+    <g class="lv4"><rect class="solid" x="436" y="46" width="84" height="66"/><path class="thin" d="M436 68H520M436 90H520M466 46V68M492 68V90M460 90V112M496 90V112M492 46V68"/><path class="thin" d="M470 90l4 -5.5h4l4 -5.5h4l4 -5.5h4"/><path class="duct" d="M442 52H514M506 52V106M442 74H486M442 96H454"/><g class="dot"><circle cx="452" cy="60" r="2.5"/><circle cx="478" cy="82" r="2.5"/><circle cx="512" cy="100" r="2.5"/><circle cx="444" cy="104" r="2.5"/></g><g class="lock" transform="translate(478 30)"><path d="M-4 0v-5a4 4 0 0 1 8 0v5"/><rect x="-7" y="0" width="14" height="10" rx="2"/></g><text class="num" x="478" y="134">4</text></g>
+  </svg>
+  </figure>
+  <ol class="steps">
+    <li data-i18n><strong>ボリュームは誰でも。</strong>最も低い段階は建物のおおまかなボリュームで、正しい建築面積と高さを持つ箱だけでもかまいません。眺望や日影の検討、新しいプロジェクトの周辺状況には十分です。機密性の高い建物では、共有するのはこれだけかもしれません。</li>
+    <li data-i18n><strong>外皮は誰でも。</strong>パラメータを持たない外部要素です。壁、窓、屋根の形状だけです。</li>
+    <li data-i18n><strong>内部と設備は理由がある場合だけ。</strong>内部空間や主要な機械設備は、公共図書館の平面図のように、明確な公共の理由がある場合だけ共有します。</li>
+    <li data-i18n><strong>完全なモデルは必要な人だけ。</strong>建物の所有者、購入者、改修を実際に設計しているチームは、元の完全なモデルを受け取ります。それ以外の人は受け取りません。</li>
+  </ol>
+
+  <h2 class="hi hi-check" data-i18n>どのデータを公式とするか</h2>
+  <p data-i18n>多くの設計者は、自分のモデルが同意していない目的に使われることを心配し、パラメータの値に責任を持つことをためらいます。無理もありません。現在のモデルのほとんどは共通の計画に沿って作られておらず、そのデータは頼られる前提で作られていないからです。共有モデルが機能するのは、どの値を信頼でき、誰がその値に責任を持つのかを全員が知っている場合だけです。</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 236" aria-hidden="true" focusable="false">
+    <rect width="640" height="236" fill="url(#omg)"/>
+    <path class="solid" d="M30 74h44l16 16v62H30z"/><path class="thin" d="M74 74v16h16"/><text class="tok ink" x="56" y="108">BEP</text>
+    <path class="a-use" d="M40 120h40M40 130h40M40 140h40"/>
+    <path class="a-lk" pathLength="1" style="--i:0" d="M90 120C134 120 132 96 176 96"/>
+    <path class="a-lk" pathLength="1" style="--i:1" d="M90 130C134 130 132 141 176 141"/>
+    <path class="a-lk" pathLength="1" style="--i:2" d="M90 140C134 140 132 171 176 171"/>
+    <rect class="solid" x="176" y="20" width="194" height="196" rx="5"/><line class="thin" x1="176" y1="82" x2="370" y2="82"/>
+    <g class="a-sofa"><rect x="245" y="34" width="56" height="22" rx="4"/><rect x="247" y="51" width="26" height="13" rx="2"/><rect x="273" y="51" width="26" height="13" rx="2"/><rect x="237" y="45" width="10" height="21" rx="3"/><rect x="299" y="45" width="10" height="21" rx="3"/><path d="M242 66v4M304 66v4"/></g>
+    <path class="a-dim" d="M237 76h72M237 73v6M309 73v6M318 34v32M315 34h6M315 66h6"/>
+    <path class="a-gh" d="M190 107h8v8h-8zM206 108h74v6h-74zM294 108h22v6h-22zM190 122h8v8h-8zM206 123h48v6h-48zM294 123h36v6h-36zM190 152h8v8h-8zM206 153h80v6h-80zM294 153h18v6h-18zM190 182h8v8h-8zM206 183h70v6h-70zM294 183h26v6h-26zM190 197h8v8h-8zM206 198h58v6h-58zM294 198h32v6h-32z"/>
+    <path class="a-row a-x" style="--i:0" d="M190 107h8v8h-8zM206 108h74v6h-74zM294 108h22v6h-22z"/>
+    <path class="a-row a-x" style="--i:1" d="M190 122h8v8h-8zM206 123h48v6h-48zM294 123h36v6h-36z"/>
+    <path class="a-row a-x" style="--i:2" d="M190 152h8v8h-8zM206 153h80v6h-80zM294 153h18v6h-18z"/>
+    <path class="a-row a-x" style="--i:3" d="M190 182h8v8h-8zM206 183h70v6h-70zM294 183h26v6h-26z"/>
+    <path class="a-row a-x" style="--i:4" d="M190 197h8v8h-8zM206 198h58v6h-58zM294 198h32v6h-32z"/>
+    <path class="a-row" d="M190 92h8v8h-8zM206 93h62v6h-62zM294 93h30v6h-30z"/><path class="a-on" style="--i:0" d="M190 92h8v8h-8zM206 93h62v6h-62zM294 93h30v6h-30z"/><g transform="translate(350 96)"><g class="a-st" style="--i:0"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="a-row" d="M190 137h8v8h-8zM206 138h56v6h-56zM294 138h28v6h-28z"/><path class="a-on" style="--i:1" d="M190 137h8v8h-8zM206 138h56v6h-56zM294 138h28v6h-28z"/><g transform="translate(350 141)"><g class="a-st" style="--i:1"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="a-row" d="M190 167h8v8h-8zM206 168h44v6h-44zM294 168h34v6h-34z"/><path class="a-on" style="--i:2" d="M190 167h8v8h-8zM206 168h44v6h-44zM294 168h34v6h-34z"/><g transform="translate(350 171)"><g class="a-st" style="--i:2"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="border" d="M409 24V212"/><path class="a-arr" d="M396 44h26M416 38l6 6-6 6"/>
+    <rect class="solid" x="448" y="74" width="180" height="104" rx="5"/>
+    <g class="tag"><line x1="538" y1="74" x2="538" y2="54"/><circle cx="538" cy="74" r="3"/><rect x="516" y="36" width="44" height="19" rx="4"/><text x="538" y="49" text-anchor="middle">.rvt</text></g>
+    <g class="a-mv" style="--i:0;--dy:-4px"><path class="a-on2" d="M458 96h8v8h-8zM474 97h62v6h-62zM562 97h30v6h-30z"/><g transform="translate(618 100)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <g class="a-mv" style="--i:1;--dy:15px"><path class="a-on2" d="M458 122h8v8h-8zM474 123h56v6h-56zM562 123h28v6h-28z"/><g transform="translate(618 126)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <g class="a-mv" style="--i:2;--dy:19px"><path class="a-on2" d="M458 148h8v8h-8zM474 149h44v6h-44zM562 149h34v6h-34z"/><g transform="translate(618 152)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+  </svg>
+  </figure>
+  <ul>
+    <li data-i18n><strong>承認されたBIM活用がデータを公式にする。</strong>計画書には発注者が承認したBIM活用が載っています。それらの活用に必要なパラメータは公式です。責任ある設計者が承認して押印し、間違っていれば責任を負います。BEP Builderの契約の章には、モデルは計画書にあるBIM活用にのみ適し、それ以外の利用は利用者自身の責任であることがすでに書かれています。</li>
+    <li data-i18n><strong>承認された活用以外のものはモデルに入れない。</strong>ソファのファミリにクッション1つずつの長さは不要で、必要なのは全体寸法です。メーカーのファミリの多くは、承認されたどの活用も求めない何百ものパラメータを持っています。それらは引渡し前に削除し、残るのは誰かが責任を持つデータだけにします。</li>
+    <li data-i18n><strong>設備の種類ごとに公式のパラメータリストをひとつ。</strong>エレベーター、照明器具、冷凍機などについて、国のリストがどのパラメータが必要かを定めます。合わないファミリは、メーカーかそれを選んだ設計者が作り直します。</li>
+  </ul>
+  <p class="note" data-i18n>役に立つツールが2つあり、別の作業として計画しています。ファミリから使われていないタイプとパラメータを取り除くRevitアドイン、そして扉、壁、床、屋根とその材料の層をモデル化する最善の方法をひとつ示しつつ、異なる製品やBIM活用にも対応できる標準ファミリライブラリです。</p>
+
+  <h2 class="hi hi-export" data-i18n>既存のモデルを移行する</h2>
+  <p data-i18n>すでに多くのモデルがあり、さまざまな標準で、あるいは標準なしで作られています。すべてを手作業で作り直すことはできません。移行は2つの方法で同時に進め、各値にはその出どころを記録します。</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 230" aria-hidden="true" focusable="false">
+    <rect width="640" height="230" fill="url(#omg)"/>
+    <g transform="rotate(-5 66 66)"><rect class="mass" x="36" y="42" width="60" height="48" rx="2"/><path class="b-scr" d="M44 54h44M44 64h30M44 74h38"/></g>
+    <g transform="rotate(4 78 118)"><rect class="mass" x="48" y="94" width="60" height="48" rx="8"/><path class="b-scr" d="M58 104h10v10h-10zM74 104h10v10h-10zM90 104h8v10h-8zM58 122h10v10h-10zM74 122h10v10h-10z"/></g>
+    <g transform="rotate(-3 62 170)"><rect class="mass" x="32" y="146" width="60" height="48"/><path class="b-scr" d="M40 186l14-32M54 186l14-32M68 186l14-32"/></g>
+    <path class="link" d="M122 118H184M258 118H318"/><path class="a-arr" d="M310 112l6 6-6 6"/>
+    <rect class="b-box" x="190" y="87" width="62" height="62" rx="12"/><path class="b-spark" d="M218 100c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17zM238 98c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/>
+    <line class="ground" x1="322" y1="192" x2="616" y2="192"/>
+    <g class="b-bd" style="--i:0"><rect class="b-cv" x="338" y="120" width="58" height="72"/><path class="b-cvl" d="M338 142h58M338 164h58M338 186h58"/><g transform="translate(367 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-bd" style="--i:1"><rect class="b-cv" x="424" y="132" width="76" height="60"/><path class="b-cvl" d="M424 154h76M424 176h76"/><g transform="translate(462 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-bd" style="--i:2"><rect class="b-cv" x="528" y="104" width="70" height="88"/><path class="b-cvl" d="M528 126h70M528 148h70M528 170h70"/><g transform="translate(563 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-new"><rect class="solid" x="424" y="96" width="76" height="36"/><g class="glass"><rect x="433" y="105" width="9" height="16"/><rect x="450" y="105" width="9" height="16"/><rect x="467" y="105" width="9" height="16"/><rect x="484" y="105" width="9" height="16"/></g></g><g transform="translate(462 80)"><g class="b-st"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <rect class="b-c1" style="--i:0" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:0;--x:367px" x="-6" y="-7" width="12" height="14" rx="1"/>
+    <rect class="b-c1" style="--i:1" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:1;--x:462px" x="-6" y="-7" width="12" height="14" rx="1"/>
+    <rect class="b-c1" style="--i:2" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:2;--x:563px" x="-6" y="-7" width="12" height="14" rx="1"/>
+  </svg>
+  </figure>
+  <ol class="steps">
+    <li data-i18n><strong>新しい作業は押印する。</strong>建物を改修するとき、そのプロジェクトで作成または変更したものは共通の標準に従い、設計者が承認して押印します。それらの値が公式になります。</li>
+    <li data-i18n><strong>古い作業は変換し、変換済みと表示する。</strong>既存のモデルは、おそらくAIの助けを借りて、まとめて共通の標準に対応付けることができます。変換された値は役に立ちますが公式ではありません。のちのプロジェクトが確認して押印するまで「変換済み、未押印」と表示します。</li>
+    <li data-i18n><strong>誰でも違いがわかる。</strong>共有モデルを読む人は誰でも、押印済みの値と変換された値を見分け、どこまで頼るかを判断できます。</li>
+  </ol>
+
+  <h2 class="hi hi-terrain" data-i18n>地形も：ひとつの共有地形モデル</h2>
+  <p data-i18n>同じ考え方は、建物が立つ地面にも使えます。現在は、プロジェクトごとに敷地を測量し直し、プロジェクトが終わると測量データは引き出しにしまわれます。</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 236" aria-hidden="true" focusable="false">
+    <defs><path id="omt" d="M30 28C120 16 180 40 250 30S400 12 470 28 570 40 610 24M30 46C110 32 170 62 250 48S400 28 470 46 570 58 610 40M30 64C100 52 180 80 260 66S410 46 480 64 560 76 610 60M30 82C110 70 190 98 270 84S420 64 490 82 570 94 610 80"/><clipPath id="omm"><rect x="30" y="20" width="580" height="80" rx="6"/></clipPath><clipPath id="oms"><rect x="190" y="30" width="90" height="60"/></clipPath></defs>
+    <rect width="640" height="236" fill="url(#omg)"/>
+    <rect class="land" x="30" y="20" width="580" height="80" rx="6"/><g class="c-cont" clip-path="url(#omm)"><use href="#omt"/></g>
+    <rect class="c-ico" x="40" y="29" width="36" height="34" rx="4"/><path class="ln c-gov" d="M47 43l11-8 11 8zM50 46v9M55.3 46v9M60.7 46v9M66 46v9M46 58h24"/>
+    <rect class="c-slot" x="190" y="30" width="90" height="60"/>
+    <path class="a-arr" d="M172 108v28M166 130l6 6 6-6M298 138v-28M292 116l6-6 6 6"/>
+    <line class="ground" x1="344" y1="204" x2="604" y2="204"/><circle class="tree" cx="372" cy="186" r="11"/><line class="ln" x1="372" y1="197" x2="372" y2="204"/>
+    <g class="c-mod"><rect class="pub" x="416" y="152" width="74" height="52"/><path class="c-fl" d="M416 178h74"/><path class="c-mound" d="M510 204q38-44 76 0z"/></g>
+    <rect class="c-frame" x="190" y="146" width="90" height="60"/>
+    <g transform="translate(0 116)"><g class="c-t1"><rect class="c-tb" x="190" y="30" width="90" height="60"/><g class="c-cont" clip-path="url(#oms)"><use href="#omt"/></g><g class="c-mod"><rect class="pub" x="204" y="42" width="30" height="26"/><ellipse class="c-hill" cx="256" cy="68" rx="15" ry="10"/><ellipse class="c-hill" cx="256" cy="68" rx="7" ry="4.5"/></g><rect class="c-te" x="190" y="30" width="90" height="60"/></g></g>
+    <g class="c-t2"><rect class="c-tb" x="190" y="30" width="90" height="60"/><g class="c-cont" clip-path="url(#oms)"><use href="#omt"/></g><rect class="pub" x="204" y="42" width="30" height="26"/><ellipse class="c-hill" cx="256" cy="68" rx="15" ry="10"/><ellipse class="c-hill" cx="256" cy="68" rx="7" ry="4.5"/><rect class="c-te" x="190" y="30" width="90" height="60"/></g>
+  </svg>
+  </figure>
+  <ul>
+    <li data-i18n><strong>政府が中央の版を持つ。</strong>ほぼリアルタイムの地形モデルを、公的機関がひとつの標準で維持します。</li>
+    <li data-i18n><strong>プロジェクトはその部分を受け取る。</strong>開始時に、設計チームは敷地と周辺の地形を受け取り、測量やトレースをやり直す必要がありません。</li>
+    <li data-i18n><strong>地面を変えた人が更新する。</strong>敷地を整地したり、盛土をしたり、埋設管を敷き直したりした設計者や施工者は、標準に沿って更新した担当部分を返します。政府自身が工事をする場合は、政府の施工者が担当部分を更新します。地形全体に責任を持つ人はおらず、自分の工事による変更にだけ責任を持ちます。</li>
+  </ul>
+  <p data-i18n>カナダにはすでに強い土台があります。カナダ天然資源省の標高戦略は、<q>カナダの大都市100のうち99を網羅する</q>航空機搭載ライダーを統合しており、対象地域には<q>カナダの人口の96%以上が住んでいる</q>うえ、1〜2メートル解像度のオープンな地形モデルとして公開しています。<sup><a href="#s17">17</a></sup>足りないのは帰り道です。数年ごとの測量はその時点のスナップショットであり、各プロジェクトの変更をそこへ戻す仕組みはまだありません。</p>
+
+  <div class="box key">
+    <h2 class="hi hi-bulb" data-i18n>要点</h2>
+    <ul>
+      <li data-i18n><strong>公共のお金なら、公共のモデル。</strong>税金で建てた建物は元のモデルを引き渡し、その安全な公開レイヤーが都市モデルに加わります。</li>
+      <li data-i18n><strong>義務は建物とともに移る。</strong>次に所有または改修する人が、公開レイヤーを最新に保ちます。</li>
+      <li data-i18n><strong>公式データには責任者がいる。</strong>承認されたBIM活用に必要な値は、設計者が押印し、責任を負います。それ以外は入れず、まとめて変換した古いデータは未押印と表示します。</li>
+      <li data-i18n><strong>名前はひとつ。</strong>同じパラメータは同じ識別子を持ち、どのプロジェクトでも、どの会社からでも同じ意味です。</li>
+      <li data-i18n><strong>ひとつの規則集ではなく、レイヤー。</strong>土台に国際標準、中間に国のデータ辞書、上に各発注者の計画書があり、必要なBIM活用と詳細度を選びます。</li>
+      <li data-i18n><strong>多くのモデルから作るひとつの大きなモデル。</strong>各建物は自分のネイティブモデルを正本として持ち続けます。共有モデルとは、共通の名前、識別子、測量座標でつながったそれらの公開レイヤーのことです。</li>
+      <li data-i18n><strong>ツールの多くはすでにある。合意された中身がない。</strong>すべての発注者が求めるパラメータ（モデルが持つ名前付きのデータ項目）の実際のリストに、まだ誰も合意していません。</li>
+      <li data-i18n><strong>OpenBEPはルールを書く。データベースは持たない。</strong>統合されたモデルを保管し、チェックするのは、発注者、都市、そして彼らが選んだプラットフォームです。</li>
+    </ul>
+  </div>
+
+  <h2 class="hi hi-issue" data-i18n>今それが実現していない理由</h2>
+  <p data-i18n>誰かの失敗ではありません。業界がそのように育ってきたのです。発注者はそれぞれ独自のBIM要件を書くので、それぞれ独自の名前の付け方をしがちです。各社は発注者ごとに合わせたテンプレートを作り、引渡し時に戻ってくるデータは、その発注者の表計算シートにしか合いません。</p>
+  <p data-i18n>カナダには2つ目の理由があります。建設は州と準州が規制しています。カナダ国立研究機構は、カナダの国のモデルコードは<q>州と準州が採用するまで法的な効力を持たない</q>と述べています。<sup><a href="#s1">1</a></sup>共通のBIMデータセットも、おそらく同じように、発注者が採用を選ぶことで広がるでしょう。これは見た目より難しいことです。buildingSMART CanadaとNRCによる2024年の国の報告書は、先行する国々が<q>規制による義務化</q>によってそこに至ったと指摘しており、下記のシンガポールと日本はその例です。<sup><a href="#s15">15</a></sup></p>
+  <p data-i18n>現在ある標準の多くは、情報をどう交換し管理するかを定めており、情報の中身を定めてはいません。ISO 19650のパート2は2024年11月にカナダの規格として発行され、プロジェクトの実施中に情報をどう管理するかを定めていますが、その適用範囲にパラメータのリストは含まれません。<sup><a href="#s2">2</a></sup>ISO 23386はプロパティを定義し、リンクされたデータ辞書を維持する方法を定めていますが、その中身を提供することは規格の<q>適用範囲外</q>だと明言しています。<sup><a href="#s3">3</a></sup></p>
+  <p data-i18n>見つかった国のオープンな建物データベースは、ほとんどが地図上の輪郭です。カナダ統計局のOpen Database of Buildingsは、オープンな建物データを統合したもので、<q>主に建物のフットプリント</q>です。現行版は7つの州と1つの準州から約440万のフットプリントを収めています。<sup><a href="#s4">4</a></sup>よい出発点ですが、そのフットプリントの中に何があるかを示す国の記録からどれほど遠いかもわかります。</p>
+
+  <h2 class="hi hi-firm" data-i18n>すでに取り組んでいるところ</h2>
+  <p data-i18n>建物データを都市や国の規模でつなぐという考えは新しくありません。いくつかの国が、それぞれのやり方で公的なプログラムを持っています。</p>
+  <ul class="evidence">
+    <li data-i18n><strong>イギリス。</strong>2018年12月、Centre for Digital Built Britainは国のデジタルツインの指針としてGemini Principlesを公表し、それを<q>安全に共有されたデータでつながったデジタルツインのエコシステム</q>と説明しました。<sup><a href="#s5">5</a></sup>同センターは5年間の任務を終え、2022年9月末に閉鎖しましたが、その原則は今も役に立つチェックリストです。<sup><a href="#s5">5</a></sup></li>
+    <li data-i18n><strong>シンガポール。</strong>CORENET Xは<q>建築工事の承認のためのワンストップの統合デジタル窓口</q>で、そのBIM提出にはオープンなIFC形式のシンガポール版であるIFC+SGを使います。計画当局はこれを<q>openBIMの提出形式</q>と呼んでいます。<sup><a href="#s6">6</a></sup>提出の義務化は2025年10月1日に延床30,000 m²以上の新規プロジェクトで始まり、2026年10月1日からは5,000 m²以上の新規プロジェクトが対象です。それより小さいプロジェクトは当面対象外です。<sup><a href="#s6">6</a></sup><sup><a href="#s7">7</a></sup>これは統合された都市モデルではなく許認可の仕組みですが、大規模な新築建物は同じオープンな形式で政府に届くようになりました。</li>
+    <li data-i18n><strong>日本。</strong>2026年4月から、建築確認申請にBIMを使えるようになりました。モデルから出力したPDF図面を審査し、同じモデルのIFCファイルは参考として添付します。BIMデータそのものの審査は2029年春に予定されています。<sup><a href="#s8">8</a></sup>これとは別に、国土交通省のProject PLATEAUは約250都市の3D都市モデルを、CityGMLに基づく形式でオープンデータとして公開しています。<sup><a href="#s9">9</a></sup>現在第4.0版のBIMモデル活用マニュアルは、BIMモデルをIFC経由でPLATEAUの建築物に変換し、都市モデルに統合する方法を、RevitとArchicadからの書き出しの注意点とともに説明しています。<sup><a href="#s10">10</a></sup>BIMの建物を都市モデルに加える手順として、私たちが見つけた中で最も近い公開資料です。</li>
+    <li data-i18n><strong>フィンランド。</strong>国の建築環境情報システムRyhtiは、自治体と中央政府のシステムから<q>土地利用と建設のデータを1か所にまとめます</q>。データ保管サービスは2024年に始まり、自治体と地域評議会は遅くとも2028年末までにデータの提供を始めます。<sup><a href="#s11">11</a></sup></li>
+    <li data-i18n><strong>buildingSMART。</strong>buildingSMART Data Dictionary（bSDD）は<q>建築環境を記述する用語の定義を持つ、相互に結び付いたデータ辞書の集まり</q>で、無料で提供されています。その中身は<q>独立した組織が公開しており、国際的な分類、国の標準、企業固有の取り決めにわたります</q>。Revitのプラグインもあります。<sup><a href="#s12">12</a></sup>IFC（ISO 16739-1）はソフト間でモデルを交換するためのオープンなファイル形式です。<sup><a href="#s13">13</a></sup>ただし次の版のIFC 5はまだアルファ段階です。<sup><a href="#s18">18</a></sup>IDSは、IFCファイルが何を含むべきかを記述し、ソフトでチェックできるようにする、buildingSMARTの<q>コンピューターが解釈できるXMLベースの標準</q>です。<sup><a href="#s14">14</a></sup></li>
+    <li data-i18n><strong>カナダ。</strong>buildingSMART CanadaとNRCによる2024年の報告書は、<q>カナダのデータ辞書</q>を<q>国際標準と整合</q>させれば、国境を越えて働く会社の<q>摩擦を最小限にできる</q>と述べています。<sup><a href="#s15">15</a></sup>さらに、<q>国際的に整合したデータ辞書があれば、カナダは複数の分野と産業にわたって分類、定義、用語を調和させられる</q>としています。<sup><a href="#s15">15</a></sup>義務化については、公共プロジェクトで<q>検討できる</q>と提案しています。<sup><a href="#s15">15</a></sup>そのような公開されたカナダのデータ辞書は、まだ見つかっていません。</li>
+  </ul>
+
+  <h2 class="hi hi-milestone" data-i18n>カナダは待たずに先導できる</h2>
+  <p data-i18n>これまでのところ、カナダの国の文書は推奨し、検討しますが、決定はしません。合意形成の組織はそういうもので、時間がかかります。シンガポールと日本は世界的な合意を待ちませんでした。それぞれ独自の国のルールを書き、実際の許認可で使い始めました。<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup></p>
+  <p data-i18n>カナダも同じことができます。データ辞書を書き、公共プロジェクトで使い、オープンに公開し、他の州や国に意見、再利用、自国の辞書との対応付けを呼びかけるのです。他者が改善できる動く標準は、議論中の完璧な標準より速く進みます。同じオープンな標準を採用する国が増えるたびに、その国の建物が同じ共有モデルに加わり、ひとつの都市のモデルが世界のモデルへと育っていきます。OpenBEPの共有パラメータ、計画書のルール、国別プロファイルは、今日から誰でも試せる最初の草案です。</p>
+
+  <h2 class="hi hi-layers" data-i18n>レイヤーの組み合わせ方</h2>
+  <p data-i18n>「統一された国際BIM実行計画書」とは、東京とモントリオールが同じ文書に署名するという意味ではありません。同じレイヤーの上に積み上げ、本当に違うところだけ独自のルールを書くという意味です。</p>
+  <div class="layers">
+    <div data-i18n><b>1. 国際</b>うまく機能しているものは再利用する価値があります。ソフトでチェックできる要件にはIDS、課題にはBCF、公開された定義にはbSDD、情報管理にはISO 19650です。交換形式は決まっていません。IFCは現在のオープンな標準ですが、実装も読み取りも難しく、buildingSMARTは次の版のサンプルを今も<q>実務での使用には適さない</q>としています。<sup><a href="#s18">18</a></sup>カナダはそれを最終的な答えとして受け取るべきではありません（<a href="../../formats/ja/">ファイル形式であいまいなBIMは直らない理由を参照</a>）。</div>
+    <div data-i18n><b>2. 国</b>国の言語で書かれ、固定の識別子を持ち、IFCに対応付けられ、bSDDで公開されるパラメータのデータ辞書がひとつ。国の分類コードとルールも持ちます。敷地測量の座標系、休日、確認審査の手順などです。分類表の中には発行者のライセンスがあるものもあり、国のオープンなデータ辞書はそれを尊重しなければなりません。OpenBEPでは、これらのルールは国別プロファイル（カナダ、日本）です。</div>
+    <div data-i18n><b>3. 発注者</b>各発注者の計画書は、必要なBIM活用、要素、各段階の詳細度、誰が何をするかを選びます。2つの発注者が求めるデータの量が違っても、求めるものには同じ名前を使えます。</div>
+  </div>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 250" aria-hidden="true" focusable="false">
+    <rect width="640" height="250" fill="url(#omg)"/>
+    <g class="lv1"><rect class="solid" x="70" y="190" width="530" height="43" rx="5"/><rect class="off" x="96" y="201" width="56" height="21" rx="4"/><text class="tok" x="124" y="215.5">IDS</text><rect class="off" x="162" y="201" width="56" height="21" rx="4"/><text class="tok" x="190" y="215.5">BCF</text><rect class="off" x="228" y="201" width="64" height="21" rx="4"/><text class="tok" x="260" y="215.5">bSDD</text><rect class="off" x="302" y="201" width="96" height="21" rx="4"/><text class="tok" x="350" y="215.5">ISO 19650</text><text class="num" x="44" y="216">1</text></g>
+    <g class="lv2"><rect class="pub" x="70" y="124" width="530" height="52" rx="5"/><text class="tok acc" x="106" y="154.5">OB_</text><g class="dot"><rect x="146" y="141" width="28" height="18" rx="3"/><rect x="186" y="141" width="28" height="18" rx="3"/><rect x="226" y="141" width="28" height="18" rx="3"/><rect x="266" y="141" width="28" height="18" rx="3"/><rect x="306" y="141" width="28" height="18" rx="3"/><rect x="346" y="141" width="28" height="18" rx="3"/><rect x="386" y="141" width="28" height="18" rx="3"/><rect x="426" y="141" width="28" height="18" rx="3"/><rect x="466" y="141" width="28" height="18" rx="3"/><rect x="506" y="141" width="28" height="18" rx="3"/></g><text class="num" x="44" y="155">2</text></g>
+    <g class="lv3"><rect class="solid" x="70" y="68" width="530" height="36" rx="5"/><path class="d-doc" d="M82 73h22l8 8v18H82z"/><text class="tok ink sm" x="97" y="95">BEP</text><path class="geo" d="M160 141V86M200 141V86M240 141V86M280 141V86M320 141V86M360 141V86M400 141V86M440 141V86M480 141V86M520 141V86"/><circle class="d-no" cx="160" cy="86" r="6"/><circle class="pip-on" cx="200" cy="86" r="6"/><circle class="pip-on" cx="240" cy="86" r="6"/><circle class="pip-on" cx="280" cy="86" r="6"/><circle class="d-no" cx="320" cy="86" r="6"/><circle class="d-no" cx="360" cy="86" r="6"/><circle class="d-no" cx="400" cy="86" r="6"/><circle class="pip-on" cx="440" cy="86" r="6"/><circle class="pip-on" cx="480" cy="86" r="6"/><circle class="pip-on" cx="520" cy="86" r="6"/><rect class="d-own" x="553" y="79" width="14" height="14" rx="3"/><path class="d-plus" d="M556.5 86h7M560 82.5v7"/></g>
+    <g class="lv4"><rect class="solid" x="70" y="20" width="530" height="36" rx="5"/><path class="d-doc" d="M82 25h22l8 8v18H82z"/><text class="tok ink sm" x="97" y="47">BEP</text><path class="geo" d="M160 80V38M200 80V38M240 80V38M280 80V38M320 80V38M360 80V38M400 80V38M440 80V38M480 80V38M520 80V38"/><circle class="pip-on" cx="160" cy="38" r="6"/><circle class="pip-on" cx="200" cy="38" r="6"/><circle class="pip-on" cx="240" cy="38" r="6"/><circle class="d-no" cx="280" cy="38" r="6"/><circle class="pip-on" cx="320" cy="38" r="6"/><circle class="d-no" cx="360" cy="38" r="6"/><circle class="d-no" cx="400" cy="38" r="6"/><circle class="pip-on" cx="440" cy="38" r="6"/><circle class="d-no" cx="480" cy="38" r="6"/><circle class="d-no" cx="520" cy="38" r="6"/><text class="num" x="44" y="67">3</text></g>
+  </svg>
+  </figure>
+  <p data-i18n>統合を可能にするルールは単純です。発注者は求めるものを減らしたり、独自のパラメータを加えたりできますが、共通のパラメータの名前を変えたり、古い名前に新しい意味を与えたりしてはいけません。</p>
+
+  <h2 class="hi hi-plan" data-i18n>OpenBEPにすでにあるもの</h2>
+  <p data-i18n>OpenBEPは計画書を書くツールとして始まりましたが、国のレイヤーの芽をすでに持っています。以下はすべて公開リポジトリにあります。</p>
+  <ul>
+    <li data-i18n><strong>固定の識別子を持つ共有パラメータのリスト。</strong>接頭辞OB_を持つ397のRevit共有パラメータで、バージョン0.1です。それぞれ名前がひとつ、固定のGUID（Revitがパラメータを識別するための一意のコード）がひとつで、英語とフランス語のラベルがあります。GUIDはパラメータの元の名前から作られ、名前を直しても変わりません。2026年10月に接頭辞がCA_からOB_に変わりましたが、GUIDはひとつも変わっていません。<sup><a href="#s16">16</a></sup></li>
+    <li data-i18n><strong>名前のロック。</strong>公開されたパラメータはすべてGUIDとデータ型とともに登録され、名前の変更、削除、別のGUIDの付与を自動チェックが拒否します。不要になったパラメータは廃止するだけで、削除はしません。<a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">ルールと変更の依頼方法（英語）。</a></li>
+    <li data-i18n><strong>計画書に書かれた公開レイヤー。</strong>BEP Builderで、発注者は公開レイヤーに何を見せるかを選びます。なし、おおまかなボリューム、パラメータなしの外皮、または理由を書いたうえでそれ以上。計画書には、完全なモデルを誰が開けるかも書きます。</li>
+    <li data-i18n><strong>すべての計画書に建物の識別子、敷地の識別子、地形。</strong>計画書には、建物の番号とその出典の台帳、敷地の地番、チームが受け取る地形モデル、返す部分を記録します。</li>
+    <li data-i18n><strong>各要素のデータの状態。</strong>4つの任意のパラメータが、要素のデータが設計者によって押印されたのか、古いモデルから変換されたのか、出どころ不明なのか、誰がいつ行ったのかを示します。</li>
+    <li data-i18n><strong>詳細度の仕様。</strong>要素タイプごとに、各段階でどの形状とどのパラメータを持つべきかを定めます。<a href="../../lod/?lang=ja">LODのページを参照。</a></li>
+    <li data-i18n><strong>北米の分類コード。</strong>UniFormat II、MasterFormat 2012、OmniClass Table 23を、公開された表と照合済みです。</li>
+    <li data-i18n><strong>どのツールでも読めるファイル。</strong>BEP Builderは、IDSファイル、Revitの書き出し機能用のIFCプロパティセット対応表、要件ファイルを書き出すので、同じルールをRevitでも、IFCでも、発注者が選ぶどのプラットフォームでもチェックできます。OpenBEP自体はモデルをチェックしません。IFCの経路は、実際のRevitの書き出しではまだ試験していません。<sup><a href="#s16">16</a></sup></li>
+    <li data-i18n><strong>命名ルール。</strong>ビュー、レベル、材料、ファミリについて。<a href="../../names/ja/">名前の一覧を参照。</a></li>
+    <li data-i18n><strong>国の設定。</strong>日本向けに計画書をすでに変更でき、ひとつの名前の組が複数の国で使えるかを試しています。</li>
+  </ul>
+  <p data-i18n>私たちは意図的にRevitを優先しています。ネイティブモデルが契約上の正本であり、データが作られ最新に保たれる場所だからです。共有パラメータは、Revitがすべてのプロジェクトで同じ項目を持つための仕組みです。IFCのコピーは活用上必要なときにそこから作り、プロパティセットにも同じ名前を持たせます。</p>
+
+  <h2 class="hi hi-uses" data-i18n>足りないもの</h2>
+  <ul>
+    <li data-i18n><strong>建物識別子の台帳。</strong>計画書には建物の識別子とその出典の台帳を記録できるようになりました。都市と州の両方が認める台帳がどれかはまだ決まっておらず、それまでは各発注者が自分の台帳を使います。</li>
+    <li data-i18n><strong>公開されたデータ辞書。</strong>OB_パラメータは英語とフランス語でbSDDのインポート形式で書かれていますが、まだbSDDにアップロードしていないため、他のソフトがそれを見つける標準の場所はまだありません。</li>
+    <li data-i18n><strong>バージョン1.0。</strong>名前とGUIDはロックされましたが、リストはまだバージョン0.1で、今も増えています。バージョン1.0が、発注者に契約で頼ってもらう最初の版になります。</li>
+    <li data-i18n><strong>実際の統合。</strong>別々の会社による2つのOpenBEPプロジェクトをひとつのデータセットに統合した人はまだいません。それが意味のある最初の試験です。</li>
+    <li data-i18n><strong>ガバナンス。</strong>共有のデータ辞書には、依頼を受け付け、審査し、版を公開する組織が必要です。ISO 23386がその方法を定めていますが、このようなパラメータリストについてそれを行っている組織はカナダではまだ見つかっていません。当面はOpenBEPが独自のルールを書いています。<sup><a href="#s3">3</a></sup></li>
+  </ul>
+
+  <h2 class="hi hi-steps" data-i18n>手順</h2>
+  <ol class="steps">
+    <li data-i18n><strong>名前を固定する。</strong>ロックはできています。残るのはOB_リストのバージョン1.0の公開です。それ以降、名前とGUIDが別のものに再利用されることはなく、変更は新しいパラメータの追加か古いものの廃止だけです。</li>
+    <li data-i18n><strong>公開レイヤーを計画書に書く。</strong>実装済み：BEP Builderで、発注者は公開レイヤーに見せるものを要素タイプとパラメータの単位まで設定でき、各社は初日から何が共有されるかを知ることができます。</li>
+    <li data-i18n><strong>建物と敷地の識別子を加える。</strong>計画書がすでに求めている座標系と測量基準点の隣にすべての計画書で記録し、引渡しデータを地図上に置いて都市の記録と照合できるようにします。実装済み。</li>
+    <li data-i18n><strong>データ辞書をbSDDで公開する。</strong>IFCプロパティに対応付け、英語とフランス語で公開し、他のソフトや他の国が見つけて再利用できるようにします。ファイルは準備できていますが、アップロードはまだです。</li>
+    <li data-i18n><strong>ひとつの都市での試行。</strong>ひとつの都市が、自らのプロジェクトで数年間、同じOpenBEPパラメータセットを求めます。引渡しのたびに元のモデルを保管し、公開レイヤーを公開し、2社による2つの建物が同じ質問に同じように答えるかを確認します。</li>
+    <li data-i18n><strong>最新に保つ。</strong>改修や所有者変更のたびに、竣工モデル（実際に建てられたものに合わせて更新したモデル）から始め、更新した公開レイヤーを返します。そうしなければ、共有モデルはほかの書き出しデータと同じように、最初の改修で古くなります。</li>
+    <li data-i18n><strong>地形を渡し、受け取る。</strong>各計画書は、プロジェクトが受け取る地形の範囲と、更新して返すべき範囲を、計画書がすでに定めている座標系で示します。実装済み。</li>
+    <li data-i18n><strong>すべての値に表示を付ける。</strong>共有モデルが読める状態を加え、押印済みの値、変換された値、不明な値が混同されないようにします。要素単位では実装済みで、値単位の状態はこれからです。</li>
+    <li data-i18n><strong>採用によって広げる。</strong>州内の他の発注者、次に他の州が、同じ国のレイヤーを採用します。buildingSMART Canadaのような組織か公的機関が、その維持を引き継ぎます。</li>
+    <li data-i18n><strong>まず公開し、他を招く。</strong>カナダのデータ辞書をbSDDに載せ、他の国に対応付けや改善を呼びかけます。そうすれば、カナダと日本で働く会社は同じ項目を一度入力するだけで済みます。</li>
+    <li data-i18n><strong>交換形式は変更に開いておく。</strong>ネイティブモデルに加えて、BIM活用が本当に必要とする交換形式を求めます。IFCよりよいオープンな形式が現れても、共通の名前はそのまま引き継がれます。</li>
+  </ol>
+
+  <h2 class="hi hi-lock" data-i18n>難しい問題</h2>
+  <ul>
+    <li data-i18n><strong>セキュリティ。</strong>都市の刑務所、病院、浄水場を統合したモデルは機密性の高いものです。計画書は誰がどのレイヤーを見るかを定めなければならず、発注者の外に出してはいけないデータもあります。イギリスの国のデジタルツインの定義も<q>安全に共有されたデータ</q>について述べています。<sup><a href="#s5">5</a></sup></li>
+    <li data-i18n><strong>次の所有者に義務を引き継ぐこと。</strong>建設契約が拘束するのは署名した人であり、将来の購入者ではありません。新しい所有者に公開レイヤーの更新を義務づけるには、市の条例や許可の条件といった公的なルールが必要になるでしょう。それを決めるのは都市と州です。</li>
+    <li data-i18n><strong>データへの押印。</strong>設計者はすでに図面に押印しています。パラメータの値に責任を持つことは、ほとんどの会社とその保険会社にとって新しいことで、明確な範囲が必要です。計画書に書かれた承認された活用と詳細度です。</li>
+    <li data-i18n><strong>一括変換は間違うことがある。</strong>AIは古いパラメータを新しい名前に素早く対応付けられますが、間違いもします。そのため、変換された値は設計者が確認するまで表示を付けたままにします。</li>
+    <li data-i18n><strong>何を公開とするか。</strong>外装や機械設備でさえ、建物によっては機密性があります。各発注者が都市とともに、建物の種類ごとに線を引かなければなりません。</li>
+    <li data-i18n><strong>データは誰のものか。</strong>モデルは契約に基づいて会社が作ります。発注者はそれを再利用し統合するためのライセンスを必要とします。BEP Builderの契約の章は、ライセンス、守秘義務、個人情報をすでに扱っています。</li>
+    <li data-i18n><strong>Revitを使わない会社。</strong>リストはRevitの共有パラメータとして書かれています。他のソフトを使う会社は、同じ名前をIFCプロパティセット（IFCファイル内の名前付きのデータのまとまり）で納品することになりますが、その経路はまだ試験していません。</li>
+    <li data-i18n><strong>古い建物。</strong>ほとんどの建物にはモデルがまったくありません。改修や測量に合わせて、ゆっくりと共有セットに加わることになります。</li>
+    <li data-i18n><strong>言語。</strong>カナダではすべてのラベルを英語とフランス語で用意する必要があり、国際的なセットにはさらに多くの言語が必要です。OpenBEPは識別子をひとつに保ち、ラベルだけを翻訳します。</li>
+    <li data-i18n><strong>費用と忍耐。</strong>共有のデータ辞書は、多くのプロジェクトで使われて初めて元が取れます。最初の発注者は、先に進む費用を負担します。</li>
+  </ul>
+
+  <h2 class="hi hi-info" data-i18n>私たちが言っていないこと</h2>
+  <ul>
+    <li data-i18n>すべてをひとつのRevitファイルに入れるべきだと言っているのではありません。共有モデルとは、共通の名前でつながった多くのモデルのことです。</li>
+    <li data-i18n>建物の細部まですべて公開すべきだと言っているのではありません。共有するのは安全な公開レイヤーだけで、完全なモデルは発注者が持ちます。</li>
+    <li data-i18n>IFCが終着点だと言っているのではありません。共通の名前のほうが、それを運ぶファイルより大切です。</li>
+    <li data-i18n>ファイル形式でこれが解決すると言っているのではありません。形式はデータを運びますが、どのデータかは決めません。<a href="../../formats/ja/">ファイル形式であいまいなBIMは直らない理由を参照。</a></li>
+    <li data-i18n>OpenBEPが国のデータベースを運営すると言っているのではありません。OpenBEPは、他のプラットフォームがチェックし保管できる計画書を書きます。</li>
+    <li data-i18n>ひとつの組織が世界のモデルを持つと言っているのではありません。各発注者、都市、国が自分のモデルを持ち、共有するのは標準と公開レイヤーです。</li>
+    <li data-i18n>どこかの国がこれを完成させたと言っているのではありません。上の例はどれも進行中の取り組みです。</li>
+  </ul>
+
+  <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
+  <p class="note" data-i18n>以下のリンクはすべて2026年12月6日に開いて確認しました。ページ番号はPDFのページです。引用は原文からの翻訳です。</p>
+  <ol class="sources">
+    <li id="s1">National Research Council Canada, <a href="https://nrc.canada.ca/en/corporate/planning-reporting/evaluation-nrcs-codes-canada"><cite>Evaluation of NRC's Codes Canada</cite></a>, <span data-i18n>2021-02-23付のページ</span>.</li>
+    <li id="s2">Standards Council of Canada, <a href="https://scc-ccn.ca/standardsdb/standards/4033466">CAN/CGSB/CSA-ISO 19650-2:24</a>, 2024-11-30.</li>
+    <li id="s3">ISO, <a href="https://www.iso.org/standard/75401.html">ISO 23386:2020</a>, <cite>Methodology to describe, author and maintain properties in interconnected data dictionaries</cite>, <span data-i18n>要旨。2025年に確認</span>.</li>
+    <li id="s4">Statistics Canada, <a href="https://www150.statcan.gc.ca/n1/en/catalogue/34260001"><cite>The Open Database of Buildings</cite></a>, 34-26-0001, <span data-i18n>カタログの説明、2025年4月15日公開</span>.</li>
+    <li id="s5">Centre for Digital Built Britain, <a href="https://www.cdbb.cam.ac.uk/DFTG/GeminiPrinciples"><cite>The Gemini Principles</cite></a>, December 2018, <span data-i18n>およびサイトの閉鎖のお知らせ</span>.</li>
+    <li id="s6">Urban Redevelopment Authority, Singapore, <a href="https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc25-07"><cite>CORENET X: mandatory submissions starting from 1 October 2025</cite></a>, DC25-07, 2025-09-10.</li>
+    <li id="s7">Building and Construction Authority and Urban Redevelopment Authority, Singapore, <a href="https://www.ura.gov.sg/guidelines/circulars/dc26-08/"><cite>Updates to CORENET X implementation plan</cite></a>, DC26-08, 2026-07-23.</li>
+    <li id="s8"><span data-i18n>国土交通省(MLIT)、</span> <a href="https://www.mlit.go.jp/jutakukentiku/content/001990524.pdf"><cite lang="ja">BIM図面審査 申請・審査マニュアル</cite></a> <span data-i18n>第1版、2026年3月24日、PDFの3、17、86ページ</span>.</li>
+    <li id="s9">MLIT, <a href="https://www.mlit.go.jp/plateau/en/"><cite>Project PLATEAU</cite></a>, <span data-i18n>英語のトップページ（2026年12月6日閲覧）</span>.</li>
+    <li id="s10">MLIT, <a href="https://www.mlit.go.jp/plateau/file/libraries/doc/plateau_doc_0003_ver04.pdf"><cite lang="ja">3D都市モデル整備のためのBIM活用マニュアル 第4.0版</cite></a> <span data-i18n>2025年3月24日、PDFの2〜4ページ（改訂履歴と目次）</span>.</li>
+    <li id="s11">Finnish Environment Institute (Syke), <a href="https://ryhti.syke.fi/en/about-the-system/"><cite>About the system</cite></a>, Ryhti <span data-i18n>（2026年12月6日閲覧）</span>.</li>
+    <li id="s12">buildingSMART International, <a href="https://www.buildingsmart.org/users/services/buildingsmart-data-dictionary/"><cite>buildingSMART Data Dictionary (bSDD)</cite></a> <span data-i18n>（2026年12月6日閲覧）</span>.</li>
+    <li id="s13">ISO, <a href="https://www.iso.org/standard/84123.html">ISO 16739-1:2024</a>, <span data-i18n>Industry Foundation Classes（IFC）</span>.</li>
+    <li id="s14">buildingSMART International, <a href="https://github.com/buildingSMART/IDS">IDS</a>, <span data-i18n>GitHubのREADME（2026年12月6日閲覧）</span>.</li>
+    <li id="s15">C. Cozzitorto, F. Jalaei, Y. Sultan, S. Davari, D. Bhonde, <a href="https://doi.org/10.4224/40003364"><cite>openBIM implementations for a Canadian roadmap</cite></a>, National Research Council Canada and buildingSMART Canada, 2024-03-01, <span data-i18n>PDFの56、58、60ページ</span>.</li>
+    <li id="s16">OpenBEP, <a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/README.md"><cite>OpenBEP universal Revit parameter list</cite></a>, <span data-i18n>shared-parametersフォルダ、GitHub</span>.</li>
+    <li id="s17">Natural Resources Canada, <a href="https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/national-elevation-data-strategy"><cite>National Elevation Data Strategy</cite></a>, <span data-i18n>2026年10月時点のデータ整備状況（2026年11月24日更新のページ）</span>.</li>
+    <li id="s18">buildingSMART International, <a href="https://github.com/buildingSMART/IFC5-development"><cite>IFC 5 development repository</cite></a>, <span data-i18n>GitHubのREADME（2026年12月6日閲覧）</span>.</li>
+  </ol>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n>OpenBEPは独立したオープンプロジェクトです。テキストは<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>、コードはApache 2.0で提供しています。ソースは<a href="https://github.com/SamuelAB/openbep">GitHub</a>で公開しています。</p>
+  </div>
+</footer>
+<script src="../../assets/langlinks.js" defer></script>
+<script src="../../assets/essay.js" defer></script>
+</body>
+</html>
