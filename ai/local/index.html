@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n>Setting up local AI in a firm: models, hardware, your own data and security</title>
+<meta name="description" data-i18n-attr content="A practical guide for AEC firms that want AI on their own computers: open-weight models and what has been tested on building work, hardware, using the firm's own documents, hooks and limits, internet access, security and sharing one model across the firm.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="Setting up local AI in a firm: models, hardware, your own data and security">
+<meta property="og:description" data-i18n-attr content="A practical guide for AEC firms that want AI on their own computers: open-weight models and what has been tested on building work, hardware, using the firm's own documents, hooks and limits, internet access, security and sharing one model across the firm.">
+<meta property="og:url" content="https://openbep.com/ai/local/">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="https://openbep.com/ai/local/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css?v=a6230e49">
+<link rel="stylesheet" href="../ai.css?v=a0e29ee4">
+<link rel="stylesheet" href="local.css?v=237cf195">
+<link rel="stylesheet" href="../../assets/icons.css?v=a8208fb5">
+</head>
+<body>
+<!-- English is the master. Translate only after Sam has reviewed the English (see ai/README.md). -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../">OpenBEP</a>
+    <nav class="top-links">
+      <a href="../" data-i18n>AI on BIM projects</a>
+      <a href="../../app/bep-builder.html?lang=en" data-i18n>Open the BEP Builder</a>
+      <ul class="lang">
+        <li><span lang="en">English</span></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n>Setting up local AI in a firm</h1>
+  <p class="lede" data-i18n><strong>Local AI runs on computers the firm owns, so, set up correctly, project data does not go to an outside service. It is how a firm can use AI on a sensitive project, or for an owner who will not allow outside services. This guide covers what to install, on what hardware, how to give the model the firm's own knowledge, and how to keep it contained.</strong></p>
+
+  <figure class="ai-ill ai-lo-hero">
+    <svg aria-hidden="true" viewBox="0 0 520 244" role="presentation">
+      <line class="ground" x1="12" y1="232" x2="508" y2="232"/>
+      <!-- the firm's building -->
+      <rect class="room" x="40" y="84" width="320" height="148"/>
+      <path class="ln" d="M336 206 H386"/>
+      <path class="wall" d="M40 84 V232 M360 84 V199 M360 213 V232"/><path class="roof" d="M30 84 H370"/>
+      <!-- workstation and person -->
+      <path class="ln" d="M52 196 H152 M60 196 V232 M144 196 V232"/><circle class="solid" cx="70" cy="169" r="7"/><path class="solid" d="M58 196 v-6 a12 12 0 0 1 24 0 v6 z"/><rect class="solid" x="92" y="146" width="54" height="40" rx="4"/><path class="ln" d="M119 186 V196 M109 196 H129"/>
+      <!-- lanes between workstation and the AI server -->
+      <path class="path" d="M154 146 H266 M268 180 H156"/><path class="mutl" d="M261 141 l6 5 l-6 5 M161 175 l-6 5 l6 5"/>
+      <!-- the AI server -->
+      <rect class="solid" x="276" y="118" width="60" height="114" rx="3"/><path class="mutl" d="M284 188 H316"/><circle class="dot" cx="326" cy="188" r="2"/><path class="grid" d="M276 197 H336 M276 215 H336"/><path class="mutl" d="M284 206 H316"/><circle class="dot" cx="326" cy="206" r="2"/><path class="mutl" d="M284 224 H316"/><circle class="dot" cx="326" cy="224" r="2"/><rect class="soft" x="282" y="124" width="48" height="48" rx="9.1"/><g class="lo-h-spark"><path class="spark" d="M306 136 Q306 148 318 148 Q306 148 306 160 Q306 148 294 148 Q306 148 306 136Z"/></g>
+      <g class="lo-h-ifc"><g class="pl sug"><rect x="186" y="134" width="50" height="24" rx="12"/><text x="211" y="151.3">IFC</text></g></g>
+      <g class="lo-h-csv"><g class="pl tok"><rect x="185" y="168" width="52" height="24" rx="12"/><text x="211" y="185.3">CSV</text></g></g>
+      <g class="lo-h-chk"><circle class="okc" cx="119" cy="126" r="10"/><path class="ok" d="M114.6 126.6 l3.3 3.6 l5.8 -7.3"/></g>
+      <!-- the line to outside services, unplugged -->
+      <g class="lo-h-plug"><path class="ln" d="M374 206 H392 M406 202 H413 M406 210 H413"/><rect class="solid" x="392" y="199" width="14" height="14" rx="2"/></g>
+      <g class="lo-h-out"><path class="ln" d="M438 206 H462 V140"/><rect class="solid" x="426" y="197" width="12" height="18" rx="2"/><path class="cloud" d="M440 140 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g>
+      <g class="lo-h-x"><path class="xmark" d="M414 179 L424 189 M424 179 L414 189"/></g>
+    </svg>
+    <figcaption data-i18n>The AI runs on a server inside the firm's building. A file goes from the workstation to the server and a result comes back, and the line to outside services is unplugged.</figcaption></figure>
+
+  <h2 class="hi hi-bulb" data-i18n>The idea in short</h2>
+  <ul>
+    <li data-i18n>Start small: one model on one machine, one task a person can check, such as mapping parameter names to the standard list.</li>
+    <li data-i18n>Give the model the firm's knowledge by letting it search approved documents and quote them. Train a model on the firm's data only for repeated tasks, and never on confidential project data that other projects should not see.</li>
+    <li data-i18n>The machine that runs the model has no internet access. Models and updates are downloaded on another machine, checked, then copied in.</li>
+    <li data-i18n>Every action the AI can take goes through hooks the firm controls: reading is allowed, changing a shared model or sending anything out is blocked or waits for a person.</li>
+    <li data-i18n>Share one model through a server that staff sign in to, with access by project. Pin the model version in the BIM execution plan and test a new version on the firm's own tasks before switching.</li>
+  </ul>
+  <p class="note" data-i18n>OpenBEP names products below only as examples of what exists. It recommends none and has not tested any of them. Read each licence before use.</p>
+  <figure class="ai-ill ai-lo-short">
+    <svg aria-hidden="true" viewBox="0 0 520 104" role="presentation">
+      <!-- one machine -->
+      <g class="lo-s1"><rect class="solid" x="28" y="30" width="56" height="40" rx="4"/><path class="ln" d="M56 70 V80 M46 80 H66"/><path class="spark" d="M56 39 Q56 50 67 50 Q56 50 56 61 Q56 50 45 50 Q56 50 56 39Z"/></g>
+      <!-- search and quote -->
+      <g class="lo-s2"><rect class="solid" x="134" y="26" width="42" height="54" rx="4"/><path class="ln" d="M148 26 V80"/><circle class="solid" cx="141" cy="42.2" r="2.6"/><circle class="solid" cx="141" cy="63.8" r="2.6"/><text x="162" y="58.5"></text><circle class="solid" cx="178" cy="68" r="11"/><path class="ln" d="M186 76 l9 9"/></g>
+      <!-- no internet -->
+      <g class="lo-s3"><rect class="solid" x="238" y="24" width="44" height="60" rx="3"/><path class="mutl" d="M246 72 H262"/><circle class="dot" cx="272" cy="72" r="2"/><rect class="soft" x="246" y="30" width="28" height="28" rx="5.3"/><path class="spark" d="M260 37 Q260 44 267 44 Q260 44 260 51 Q260 44 253 44 Q260 44 260 37Z"/><path class="ln" d="M282 72 H294"/><path class="xmark" d="M299.5 67.5 L308.5 76.5 M308.5 67.5 L299.5 76.5"/></g>
+      <!-- hooks -->
+      <g class="lo-s4"><path class="wall" d="M362 20 V32 M362 58 V68 M362 86 V90"/><path class="route good" d="M334 45 H380"/><circle class="okc" cx="391" cy="45" r="8"/><path class="ok" d="M387.5 45.5 l2.6 2.9 l4.6 -5.8"/><path class="route badr" d="M334 77 H354"/><path class="wallhit" d="M362 68 V86"/><path class="xmark" d="M371.5 72.5 L380.5 81.5 M380.5 72.5 L371.5 81.5"/></g>
+      <!-- one shared server -->
+      <g class="lo-s5"><rect class="solid" x="449" y="20" width="30" height="32" rx="3"/><path class="mutl" d="M455 30 H467 M455 42 H467"/><path class="ln" d="M464 52 V64 H438 V70 M464 64 V70 M464 64 H490 V70"/><rect class="solid" x="428" y="70" width="20" height="15" rx="2"/><rect class="solid" x="454" y="70" width="20" height="15" rx="2"/><rect class="solid" x="480" y="70" width="20" height="15" rx="2"/></g>
+    </svg>
+    <figcaption data-i18n>The five points: one machine to start, answers quoted from approved documents, no internet on the AI machine, hooks on every action, and one shared server.</figcaption></figure>
+
+  <h2 class="hi hi-model" data-i18n>1. Choose a model</h2>
+  <p data-i18n>An open-weight model is one whose publisher lets anyone download the model file and run it. Three recent examples show the range, from a workstation to a data centre:</p>
+  <figure class="ai-ill ai-lo-models">
+    <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
+      <g class="lo-m-b1"><rect class="soft" x="72.0" y="64" width="36" height="36" rx="6.8"/><path class="spark" d="M90 73 Q90 82 99 82 Q90 82 90 91 Q90 82 81 82 Q90 82 90 73Z"/></g>
+      <path class="path" d="M90 104 V122"/>
+      <g class="lo-m-b2"><rect class="soft" x="232.0" y="44" width="56" height="56" rx="10.6"/><path class="spark" d="M260 58 Q260 72 274 72 Q260 72 260 86 Q260 72 246 72 Q260 72 260 58Z"/></g>
+      <path class="path" d="M260 104 V122"/>
+      <g class="lo-m-b3"><rect class="soft" x="388.0" y="16" width="84" height="84" rx="16"/><path class="spark" d="M430 37 Q430 58 451 58 Q430 58 430 79 Q430 58 409 58 Q430 58 430 37Z"/></g>
+      <path class="path" d="M430 104 V122"/>
+      <!-- workstation, one server with one card, a server with several cards -->
+      <rect class="solid" x="62" y="130" width="56" height="38" rx="4"/><path class="solid" d="M50 172 H130 L124 181 H56 Z"/>
+      <rect class="solid" x="220" y="134" width="80" height="46" rx="4"/><rect class="soft" x="230" y="143" width="44" height="12" rx="2"/><circle class="dot" cx="288" cy="149" r="2"/><path class="mutl" d="M230 168 H274"/><circle class="dot" cx="288" cy="168" r="2"/>
+      <rect class="solid" x="390" y="118" width="80" height="66" rx="4"/><g class="lo-m-c1"><rect class="soft" x="400" y="125" width="44" height="10" rx="2"/></g><circle class="dot" cx="458" cy="130" r="2"/><g class="lo-m-c2"><rect class="soft" x="400" y="139" width="44" height="10" rx="2"/></g><circle class="dot" cx="458" cy="144" r="2"/><g class="lo-m-c3"><rect class="soft" x="400" y="153" width="44" height="10" rx="2"/></g><circle class="dot" cx="458" cy="158" r="2"/><g class="lo-m-c4"><rect class="soft" x="400" y="167" width="44" height="10" rx="2"/></g><circle class="dot" cx="458" cy="172" r="2"/>
+      <g class="lo-m-t1"><g class="pl tok"><rect x="53" y="194" width="74" height="28" rx="14"/><text x="90" y="213.3">16 GB</text></g></g>
+      <g class="lo-m-t2"><g class="pl tok"><rect x="223" y="194" width="74" height="28" rx="14"/><text x="260" y="213.3">80 GB</text></g></g>
+      <g class="lo-m-t3"><g class="pl ghost"><rect x="410" y="194" width="40" height="28" rx="14"/><text x="430" y="213.3">?</text></g></g>
+    </svg>
+    <figcaption data-i18n>Three sizes of model and the hardware for each: a workstation with 16 GB of memory, a server with one 80 GB graphics card, and for the largest a server with several cards, with no figure stated.</figcaption></figure>
+  <div class="tbl-wrap">
+  <table class="ai-tasks ai-models">
+    <thead><tr><th data-i18n>Model</th><th data-i18n>Size</th><th data-i18n>Hardware the publisher states</th><th data-i18n>Licence</th></tr></thead>
+    <tbody>
+      <tr><td data-i18n><b>gpt-oss-20b</b> (OpenAI, August 2025)</td><td data-i18n>21 billion parameters, 3.6 billion active per word</td><td data-i18n>Runs within 16 GB of memory.<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
+      <tr><td data-i18n><b>gpt-oss-120b</b> (OpenAI, August 2025)</td><td data-i18n>117 billion parameters, 5.1 billion active</td><td data-i18n>Fits on one 80 GB data-centre graphics card.<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
+      <tr><td data-i18n><b>Amazon Ergo</b> (Amazon, December 2026)</td><td data-i18n>1.1 trillion parameters, 55 billion active</td><td data-i18n>Not stated in the sources we read. At this size it needs a server with several graphics cards.<sup><a href="#s2">2</a></sup></td><td data-i18n>Amazon Ergo-1.0 Open-Weights License: commercial use is allowed, but companies offering it as a hosted service with more than US$20 million in revenue need a separate agreement.<sup><a href="#s2">2</a></sup></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p data-i18n>Other publishers release open-weight models too, such as the DeepSeek and Qwen families used in the studies below. “Active” parameters matter for speed: these models use only part of themselves for each word, so they run faster than their full size suggests, but the whole model still has to fit in memory.</p>
+  <p data-i18n>Pick by the task, not by the ranking. Mapping names, sorting check results and summarizing documents need far less than writing a design report. Try the smallest model that does your task well enough.</p>
+
+  <h2 class="hi hi-check" data-i18n>2. What has been tested on building work</h2>
+  <p data-i18n>We looked for published tests of open-weight models on architecture, engineering and construction tasks. There are a few, and none yet of the gpt-oss models or of Amazon Ergo on building work.</p>
+  <figure class="ai-ill ai-lo-bench">
+    <svg aria-hidden="true" viewBox="0 0 520 234" role="presentation">
+      <!-- terms -->
+      <text class="lo-big" x="92" y="46">Aa</text><rect class="lo-track" x="124" y="32" width="320" height="16" rx="3"/><g class="lo-b-1"><rect class="lo-range" x="124" y="32" width="313.6" height="16" rx="3"/><rect class="lo-fill" x="124" y="32" width="304" height="16" rx="3"/></g><text x="480" y="45.5">95–98</text>
+      <!-- code tables -->
+      <rect class="solid" x="78" y="76" width="28" height="24" rx="2"/><path class="mutl" d="M78 84 H106 M78 92 H106 M92 76 V100"/><rect class="lo-track" x="124" y="80" width="320" height="16" rx="3"/><g class="lo-b-2"><rect class="lo-range" x="124" y="80" width="201.6" height="16" rx="3"/><rect class="lo-fill" x="124" y="80" width="112" height="16" rx="3"/></g><text x="480" y="93.5">35–63</text>
+      <!-- compliance checks -->
+      <rect class="solid" x="78" y="122" width="28" height="28" rx="3"/><path class="ok" d="M87.5 136 l3.1 3.6 l5.9 -7.2"/><rect class="lo-track" x="124" y="128" width="320" height="16" rx="3"/><g class="lo-b-3"><rect class="lo-range" x="124" y="128" width="166.4" height="16" rx="3"/><rect class="lo-fill" x="124" y="128" width="25.6" height="16" rx="3"/></g><text x="480" y="141.5">8–52</text>
+      <path class="grid" d="M16 168 H504"/>
+      <!-- the same tables rewritten as sentences -->
+      <g class="lo-b-hint"><path class="lo-hint" d="M74 88 C40 88 36 130 36 184"/><path class="mutl" d="M31 179 l5 6 l5 -6"/></g>
+      <g class="lo-b-tab"><rect class="solid" x="22" y="192" width="28" height="24" rx="2"/><path class="mutl" d="M22 200 H50 M22 208 H50 M36 192 V216"/></g>
+      <g class="lo-b-txt"><path class="ln" d="M55 204 H71 M66 199 l5 5 l-5 5"/><rect class="solid" x="78" y="190" width="28" height="28" rx="3"/><path class="mutl" d="M84 198 H100 M84 204 H100 M84 210 H95"/></g>
+      <rect class="lo-track" x="124" y="196" width="320" height="16" rx="3"/><g class="lo-b-4"><rect class="lo-goodfill" x="124" y="196" width="316.8" height="16" rx="3"/></g>
+      <g class="lo-b-99"><text class="lo-gtxt" x="480" y="209.5">≈99%</text></g>
+    </svg>
+    <figcaption data-i18n>In the AECBench tests, models scored 95 to 98 out of 100 on terms, 35 to 63 on reading code tables and 8 to 52 on compliance checks. With the tables rewritten as plain sentences by experts, accuracy on reading them rose to about 99%.</figcaption></figure>
+  <ul>
+    <li data-i18n><b>AECBench</b> (Tongji University and partners, September 2025) tested nine models, including the open-weight DeepSeek-R1, DeepSeek-V3 and QwQ-32B, on 23 tasks based on Chinese codes and practice. The paper does not say which models ran on the authors' own hardware. Models recalled terms well (95 to 98 out of 100) but did poorly on reading code tables (35 to 63), compliance checking (8 to 52) and writing professional documents (all under 60). When experts rewrote the code tables as plain sentences, average accuracy on reading them rose from about 45% to about 99%; converting the tables automatically reached about 73%.<sup><a href="#s3">3</a></sup></li>
+    <li data-i18n><b>Qwen-BIM</b> (February 2026) trained a 14-billion-parameter open model on text generated from BIM models. The authors report a 21% gain over the base model on BIM design tasks, and results comparable to general models of 671 billion parameters. The authors' result suggests that a small model trained on good BIM examples can match much larger ones on a narrow task.<sup><a href="#s4">4</a></sup></li>
+    <li data-i18n><b>AEC-Bench</b> (2026) has 196 tasks on real drawings, schedules and specifications, and <b>Buildrix</b> (2026) has building engineering tasks in eight domains, where AI agents scored 78 out of 100 against 84 for engineers. Neither reports open-weight models in the material we read. Buildrix also found that clear, structured task instructions raised the average score from 27 to 75.<sup><a href="#s5">5</a>, <a href="#s6">6</a></sup></li>
+  </ul>
+  <p data-i18n><strong>What to take from this:</strong> current models know the vocabulary but make mistakes with code tables, calculations and compliance. Give them tables as text, give clear step-by-step instructions, and check every result. Before you rely on a model, build a test set of 20 to 50 of your own tasks with known answers, such as names already mapped by hand, and score each model against it. None of these studies tested French, so on Quebec projects test in French on your own documents.</p>
+
+  <h2 class="hi hi-building" data-i18n>3. Hardware</h2>
+  <ul>
+    <li data-i18n><b>One workstation.</b> A computer with 16 GB or more of graphics memory, or a recent computer with enough shared memory, runs a model the size of gpt-oss-20b for one person. Good for trying tasks and for one user's private work.</li>
+    <li data-i18n><b>One server for the firm.</b> A server with one 80 GB data-centre graphics card runs a model the size of gpt-oss-120b for a team that takes turns. How many people it serves depends on the model and the workload; measure it before buying more.</li>
+    <li data-i18n><b>Several cards.</b> The largest open models need a server with several large graphics cards. Few AEC firms need this; check first whether a smaller model does the task.</li>
+  </ul>
+  <p data-i18n>The model must fit in memory; if it does not, it runs very slowly or not at all. Plan for the model file plus room for long documents, which use memory as they are read. Training a model, even lightly, needs more than running it: OpenAI states gpt-oss-120b can be fine-tuned on a single server node with H100 cards.<sup><a href="#s1">1</a></sup></p>
+  <figure class="ai-ill ai-lo-mem">
+    <svg aria-hidden="true" viewBox="0 0 520 214" role="presentation">
+      <!-- the model file and a long document -->
+      <path class="solid" d="M26 28 H68 L78 38 V92 H26 Z"/><path class="ln" d="M68 28 V38 H78"/><path class="spark" d="M52 53 Q52 64 63 64 Q52 64 52 75 Q52 64 41 64 Q52 64 52 53Z"/>
+      <path class="solid" d="M26 124 H68 L78 134 V200 H26 Z"/><path class="ln" d="M68 124 V134 H78"/><path class="mutl" d="M36 146 H68 M36 156 H68 M36 166 H68 M36 176 H68 M36 186 H58"/>
+      <path class="path" d="M82 62 C122 62 118 100 150 100 M82 164 C122 164 118 122 150 122"/>
+      <!-- the graphics card and its memory -->
+      <rect class="solid" x="150" y="36" width="352" height="130" rx="8"/><path class="ln" d="M186 166 v12 H330 v-12"/><path class="mutl" d="M202 169 v6 M218 169 v6 M234 169 v6 M250 169 v6 M266 169 v6 M282 169 v6 M298 169 v6 M314 169 v6"/>
+      <text x="452" y="64">16 GB</text>
+      <rect class="lo-track" x="166" y="76" width="320" height="66" rx="5"/><rect class="ln" x="166" y="76" width="320" height="66" rx="5"/>
+      <g class="lo-g-model"><rect class="soft" x="171" y="81" width="188" height="56" rx="4"/></g>
+      <g class="lo-g-spark"><path class="spark" d="M265 95 Q265 109 279 109 Q265 109 265 123 Q265 109 251 109 Q265 109 265 95Z"/></g>
+      <g class="lo-g-doc"><rect class="solid" x="364" y="81" width="96" height="56" rx="4"/><path class="mutl" d="M374 95 H450 M374 105 H450 M374 115 H450 M374 125 H432"/></g>
+    </svg>
+    <figcaption data-i18n>The model file loads into the graphics memory first. A long document then takes more memory as it is read, so plan room for both.</figcaption></figure>
+
+  <h2 class="hi hi-steps" data-i18n>4. Software to run the model</h2>
+  <p data-i18n>A model file needs a program to run it. The gpt-oss model card lists, among others, desktop apps such as Ollama and LM Studio, which are easy to install on one computer, and server engines such as vLLM and SGLang, which serve many users at once.<sup><a href="#s1">1</a></sup> Most of them offer the same kind of interface as the large hosted services, so tools written for one usually work with the other.</p>
+  <figure class="ai-ill ai-lo-run">
+    <svg aria-hidden="true" viewBox="0 0 520 212" role="presentation">
+      <!-- the model file -->
+      <path class="solid" d="M20 72 H62 L72 82 V138 H20 Z"/><path class="ln" d="M62 72 V82 H72"/><path class="spark" d="M46 99 Q46 110 57 110 Q46 110 46 121 Q46 110 35 110 Q46 110 46 99Z"/>
+      <path class="path" d="M76 104 H150"/>
+      <g class="lo-r-dot"><circle class="dot" cx="150" cy="104" r="5"/></g>
+      <!-- one computer: the program that runs the model, and the tool that asks it -->
+      <rect class="solid" x="136" y="28" width="240" height="152" rx="8"/><path class="ln" d="M256 180 V198 M222 198 H290"/>
+      <rect class="solid" x="156" y="66" width="76" height="76" rx="8"/><g class="lo-r-ai"><rect class="soft" x="170" y="80" width="48" height="48" rx="9.1"/><path class="spark" d="M194 92 Q194 104 206 104 Q194 104 194 116 Q194 104 182 104 Q194 104 194 92Z"/></g>
+      <rect class="solid" x="296" y="72" width="62" height="60" rx="6"/><path class="grid" d="M296 86 H358"/><path class="mutl" d="M306 100 H346 M306 112 H334"/>
+      <path class="loopbg" d="M296 92 H232 M232 116 H296"/><path class="loop lo-r-loop" d="M296 92 H232 M232 116 H296"/>
+      <g class="pl tok"><rect x="202" y="147" width="108" height="26" rx="13"/><text x="256" y="165.3">127.0.0.1</text></g>
+      <!-- the option that reaches an outside service is switched off -->
+      <g class="lo-r-out"><path class="lo-hint" d="M376 96 H388 M424 96 H438"/><path class="cloud" d="M454 122 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g>
+      <rect class="lo-sw" x="388" y="86" width="36" height="20" rx="10"/><g class="lo-r-knob"><circle class="lo-knob" cx="398" cy="96" r="6.5"/></g>
+      <g class="lo-r-x"><path class="xmark" d="M401 63 L411 73 M411 63 L401 73"/></g>
+    </svg>
+    <figcaption data-i18n>The program that runs the model file answers only requests from the same computer, at address 127.0.0.1. Its option to reach an outside service is switched off.</figcaption></figure>
+  <ul>
+    <li data-i18n>Check what the program listens to. Ollama, for example, accepts requests only from the same computer by default, on port 11434, until someone changes a setting.<sup><a href="#s7">7</a></sup> Keep it that way on workstations.</li>
+    <li data-i18n>Check what it sends out. Some programs offer cloud models or web search next to local ones. Ollama has a local-only mode that removes both.<sup><a href="#s7">7</a></sup> Turn such options off, and block the machine's internet access anyway.</li>
+    <li data-i18n>Prefer model files in a format that holds only numbers, not code, such as safetensors or GGUF. A model file is software from outside the firm; OWASP lists the supply chain among the top risks.<sup><a href="#s8">8</a></sup></li>
+  </ul>
+
+  <h2 class="hi hi-firm" data-i18n>5. Giving the model the firm's own knowledge</h2>
+  <p data-i18n>There are two ways, and the order matters.</p>
+  <h3 data-i18n>First: let it search and quote (retrieval)</h3>
+  <figure class="ai-ill ai-lo-rag">
+    <svg aria-hidden="true" viewBox="0 0 520 262" role="presentation">
+      <!-- the user, on project A, asks a question -->
+      <circle class="solid" cx="46" cy="123" r="7"/><path class="solid" d="M34 150 v-6 a12 12 0 0 1 24 0 v6 z"/><g class="pl tok"><rect x="30" y="158" width="32" height="24" rx="12"/><text x="46" y="175.3">A</text></g>
+      <g class="lo-q-q"><path class="solid" d="M71 62 H99 a9 9 0 0 1 9 9 V89 a9 9 0 0 1 -9 9 H80 l-12 10 v-10 H71 a9 9 0 0 1 -9 -9 V71 a9 9 0 0 1 9 -9 z"/><text class="lo-big" x="85" y="86">?</text></g>
+      <path class="path" d="M110 84 C150 84 150 120 180 124"/>
+      <rect class="soft" x="182" y="102" width="56" height="56" rx="10.6"/><path class="spark" d="M210 116 Q210 130 224 130 Q210 130 210 144 Q210 130 196 130 Q210 130 210 116Z"/>
+      <!-- another project's index stays locked -->
+      <g class="lo-q-rb"><path class="lo-hint" d="M238 116 C300 116 310 64 368 64"/></g>
+      <g class="lo-dim"><rect class="solid" x="384" y="24" width="64" height="80" rx="4"/><path class="ln" d="M398 24 V104"/><circle class="solid" cx="391" cy="48" r="2.6"/><circle class="solid" cx="391" cy="80" r="2.6"/><text x="423" y="69.5">B</text></g>
+      <g class="lo-q-lock"><circle class="lockc" cx="384" cy="64" r="12"/><rect class="lockb" x="378.5" y="62.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M380.5 62.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g>
+      <!-- the user's project index opens: a passage comes out -->
+      <path class="route acc lo-q-ra" pathLength="100" d="M238 142 C280 142 286 176 318 176"/>
+      <g class="lo-q-page"><rect class="solid" x="322" y="146" width="52" height="68" rx="3"/><path class="mutl" d="M330 158 H366 M330 168 H358"/><rect class="lo-hl" x="330" y="176" width="36" height="10" rx="2"/><text x="348" y="206">[1]</text></g>
+      <rect class="solid" x="384" y="140" width="64" height="80" rx="4"/><path class="ln" d="M398 140 V220"/><circle class="solid" cx="391" cy="164" r="2.6"/><circle class="solid" cx="391" cy="196" r="2.6"/><text x="423" y="185.5">A</text>
+      <!-- the answer cites the passage -->
+      <g class="lo-q-ans"><path class="solid" d="M93 192 H188 l12 -10 v10 H207 a9 9 0 0 1 9 9 V233 a9 9 0 0 1 -9 9 H93 a9 9 0 0 1 -9 -9 V201 a9 9 0 0 1 9 -9 z"/><path class="mutl" d="M98 210 H166 M98 224 H150"/></g>
+      <g class="lo-q-ref"><g class="pl tok"><rect x="172" y="210" width="36" height="24" rx="12"/><text x="190" y="227.3">[1]</text></g></g>
+      <g class="lo-q-cite"><path class="lo-cite" d="M220 228 C262 252 338 254 348 222"/><path class="ln acc" d="M341 229 l7 -8 l6 9"/></g>
+    </svg>
+    <figcaption data-i18n>A question goes to a search of the firm's documents, with one index per project. Only the user's project opens, and the answer points to the passage it used so a person can check it.</figcaption></figure>
+  <p data-i18n>The firm's approved documents, such as standards, details, past specifications and the naming rules, are indexed on the firm's server. When someone asks a question, the system finds the relevant passages and gives them to the model, which answers and cites them. Nothing is changed inside the model.</p>
+  <ul>
+    <li data-i18n>Each answer points to a document a person can open and check.</li>
+    <li data-i18n>Access follows the documents: build one index per project, so a user only gets passages from projects they are allowed to see.</li>
+    <li data-i18n>Updating is easy: replace the document and rebuild the index. Removing a document removes it from the answers.</li>
+    <li data-i18n>The search runs locally too. Indexing uses a second, smaller model that turns text into numbers; run it on the firm's server, or the documents leave the firm during indexing.</li>
+    <li data-i18n>Scanned PDFs and drawings need text recognition first, done locally. The models above are described for text.</li>
+  </ul>
+  <h3 data-i18n>Second, only for repeated tasks: train it (fine-tuning)</h3>
+  <p data-i18n>Fine-tuning adjusts the model itself with examples, such as hundreds of messy parameter names and the standard name each maps to. It helps when the same task comes back every day and needs a fixed format, as Qwen-BIM shows.<sup><a href="#s4">4</a></sup> It has costs that retrieval does not:</p>
+  <ul>
+    <li data-i18n>A trained model can repeat parts of what it was trained on, word for word. Researchers extracted hundreds of verbatim passages from a public model's training data.<sup><a href="#s9">9</a></sup> Treat a model trained on a project's data as being as confidential as that data.</li>
+    <li data-i18n>A model has no per-project access rights. Anyone who can use it can draw on everything it learned. Do not train one model on several clients' confidential projects.</li>
+    <li data-i18n>Removing something means training again from the start without it.</li>
+  </ul>
+  <figure class="ai-ill ai-lo-train">
+    <svg aria-hidden="true" viewBox="0 0 520 212" role="presentation">
+      <!-- two projects' data -->
+      <rect class="solid" x="20" y="20" width="60" height="72" rx="4"/><path class="ln" d="M34 20 V92"/><circle class="solid" cx="27" cy="41.6" r="2.6"/><circle class="solid" cx="27" cy="70.4" r="2.6"/><text x="57" y="61.5">A</text><circle class="dot" cx="57" cy="78" r="4.5"/>
+      <rect class="solid" x="20" y="120" width="60" height="72" rx="4"/><path class="ln" d="M34 120 V192"/><circle class="solid" cx="27" cy="141.6" r="2.6"/><circle class="solid" cx="27" cy="170.4" r="2.6"/><text x="57" y="161.5">B</text><rect class="lo-sq" x="53" y="174" width="8" height="8"/>
+      <path class="route acc" d="M80 56 C124 56 130 92 176 92 M80 156 C124 156 130 120 176 120"/>
+      <g class="lo-t-a"><circle class="dot" cx="176" cy="92" r="4.5"/></g>
+      <g class="lo-t-b"><rect class="lo-sq" x="172" y="116" width="8" height="8"/></g>
+      <!-- training puts both inside the model, mixed -->
+      <rect class="soft" x="178" y="40" width="128" height="130" rx="18"/><path class="spark" d="M242 55 Q242 70 257 70 Q242 70 242 85 Q242 70 227 70 Q242 70 242 55Z"/>
+      <g class="lo-t-m1"><circle class="dot" cx="200" cy="106" r="4.5"/><circle class="dot" cx="263" cy="106" r="4.5"/><circle class="dot" cx="221" cy="126" r="4.5"/><circle class="dot" cx="284" cy="126" r="4.5"/><circle class="dot" cx="242" cy="146" r="4.5"/></g>
+      <g class="lo-t-m2"><rect class="lo-sq" x="217" y="102" width="8" height="8"/><rect class="lo-sq" x="280" y="102" width="8" height="8"/><circle class="dot" cx="242" cy="126" r="4.5"/><circle class="dot" cx="200" cy="146" r="4.5"/><rect class="lo-sq" x="259" y="142" width="8" height="8"/></g>
+      <g class="lo-t-m3"><rect class="lo-sq" x="238" y="102" width="8" height="8"/><rect class="lo-sq" x="196" y="122" width="8" height="8"/><rect class="lo-sq" x="259" y="122" width="8" height="8"/><rect class="lo-sq" x="217" y="142" width="8" height="8"/><rect class="lo-sq" x="280" y="142" width="8" height="8"/></g>
+      <!-- a user from project A gets text that came from project B -->
+      <path class="route acc lo-t-out" pathLength="100" d="M306 106 H346"/>
+      <g class="lo-t-page"><path class="solid" d="M350 50 H418 L428 60 V162 H350 Z"/><path class="ln" d="M418 50 V60 H428"/><circle class="dot" cx="366" cy="82" r="4.5"/><path class="mutl" d="M378 82 H412"/><circle class="dot" cx="366" cy="140" r="4.5"/><path class="mutl" d="M378 140 H406"/></g>
+      <g class="lo-t-leak"><rect class="strip" x="358" y="98" width="62" height="26" rx="3"/><rect class="lo-sqb" x="364" y="107" width="8" height="8"/><text class="lo-btxt" x="396" y="116.5">B</text></g>
+      <circle class="solid" cx="474" cy="77" r="7"/><path class="solid" d="M462 104 v-6 a12 12 0 0 1 24 0 v6 z"/><g class="pl tok"><rect x="458" y="112" width="32" height="24" rx="12"/><text x="474" y="129.3">A</text></g>
+    </svg>
+    <figcaption data-i18n>Training puts the data inside the model itself, where it cannot be separated by project. A user from project A can then get text that came from project B.</figcaption></figure>
+  <p data-i18n><strong>A safe rule:</strong> train only on the firm's own standards and on examples cleaned of client information, such as name mappings. Use retrieval, with one index per project, for everything specific to a project. Under the OpenBEP clauses, training on project data needs the owner's written approval.</p>
+
+  <h2 class="hi hi-lock" data-nofold data-i18n>6. Hooks and limits</h2>
+  <p data-i18n>A model on its own only writes text. It becomes risky when it is connected to tools: the file server, the model, email. Put a harness between the model and every tool, and run checks, often called hooks, before and after each action.</p>
+  <ul>
+    <li data-i18n><b>An allowed list, not a blocked list.</b> The harness offers only the actions a task needs, such as “read this export” and “write a proposal table”. Anything else does not exist for the model.</li>
+    <li data-i18n><b>Checks before each action.</b> Block any path outside the project folder, any write to the central model, any outgoing message, and any delete. Changes to shared data wait for a named person to approve them.</li>
+    <li data-i18n><b>Checks after each action.</b> Run the plan's rule check on what the AI produced, scan it for personal information, and add a line to the change table: element, old and new value, source, tool and version, date, approver.</li>
+    <li data-i18n><b>Limits.</b> A maximum number of steps, files and minutes per task, so a confused agent stops instead of looping.</li>
+    <li data-i18n><b>Read outside files as data.</b> A specification or manufacturer's PDF can carry hidden instructions. The harness, not the model, decides what is allowed, so a hidden sentence cannot add an action.<sup><a href="#s8">8</a></sup></li>
+  </ul>
+
+  <figure class="ai-ill ai-lo-hooks">
+    <svg aria-hidden="true" viewBox="0 0 520 202" role="presentation">
+      <!-- the harness around the AI -->
+      <rect class="harness" x="10" y="10" width="340" height="182" rx="14"/>
+      <rect class="soft" x="22" y="80" width="52" height="52" rx="9.9"/><path class="spark" d="M48 93 Q48 106 61 106 Q48 106 48 119 Q48 106 35 106 Q48 106 48 93Z"/>
+      <path class="mutl" d="M74 94 C90 94 86 46 102 46 M74 106 H100 M74 118 C90 118 84 160 96 160"/>
+      <!-- three requests: read, change the shared model, delete or send -->
+      <path class="ln" d="M108 46 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="118" cy="46" r="2.8"/>
+      <path class="solid" d="M118 93 L131 99.5 V112.5 L118 119 L105 112.5 V99.5 Z"/><path class="ln" d="M105 99.5 L118 106 L131 99.5 M118 106 V119"/>
+      <path class="ln" d="M101 152 H121 M107 152 v-3.5 h8 v3.5 M103.5 152 l1.5 17 h12 l1.5 -17"/><rect class="solid" x="130" y="151" width="24" height="17" rx="2"/><path class="ln" d="M130 153 L142 161 L154 153"/>
+      <!-- the check before each action -->
+      <path class="wall" d="M176 10 V32 M176 60 V92 M176 120 V192"/>
+      <path class="route good lo-k-1" pathLength="100" d="M134 46 H226 C256 46 258 78 286 78"/>
+      <path class="route acc lo-k-2a" pathLength="100" d="M136 106 H171"/>
+      <path class="route good lo-k-2b" pathLength="100" d="M181 106 H226 C256 106 258 78 286 78"/>
+      <g class="lo-k-bar"><path class="bar" d="M176 94 V118"/></g>
+      <circle class="solid" cx="206" cy="67" r="7"/><path class="solid" d="M194 94 v-6 a12 12 0 0 1 24 0 v6 z"/>
+      <g class="lo-k-ap"><circle class="okc" cx="233" cy="77" r="9"/><path class="ok" d="M229 77.5 l3 3.2 l5.2 -6.6"/></g>
+      <path class="route badr lo-k-3" pathLength="100" d="M158 160 H169"/>
+      <g class="lo-k-hit"><path class="wallhit" d="M176 148 V172"/></g>
+      <g class="lo-k-x"><path class="xmark" d="M188 155 L198 165 M198 155 L188 165"/></g>
+      <!-- the check after: rules, then a line in the log -->
+      <rect class="solid" x="286" y="56" width="42" height="44" rx="6"/><path class="mutl" d="M294 70 H306 M294 86 H306"/><g class="lo-k-c1"><path class="ok" d="M312 69 l2.8 3.2 l5.2 -6.4"/></g><g class="lo-k-c2"><path class="ok" d="M312 85 l2.8 3.2 l5.2 -6.4"/></g>
+      <path class="route good" d="M328 78 H390"/><path class="ok" d="M383 72 l7 6 l-7 6"/>
+      <rect class="solid" x="394" y="30" width="114" height="124" rx="4"/><rect class="room" x="395" y="31" width="112" height="23"/><g class="lo-k-r3"><rect class="lo-new" x="395" y="121" width="112" height="32"/></g><path class="grid" d="M394 54 H508 M394 87 H508 M394 120 H508 M478 30 V154"/><path class="mutl" d="M404 42 H440 M404 70.5 H464"/><path class="ok" d="M489.2 70.5 l2.6 3 l4.9 -6"/>
+      <g class="lo-k-r2"><path class="mutl" d="M404 103.5 H464"/><path class="ok" d="M489.2 103.5 l2.6 3 l4.9 -6"/></g>
+      <g class="lo-k-r3"><path class="mutl" d="M404 137 H464"/><path class="ok" d="M489.2 137 l2.6 3 l4.9 -6"/></g>
+    </svg>
+    <figcaption data-i18n>Each action is checked before and after. Reading passes, a change to the shared model waits for a person to approve it, and deleting or sending is blocked. What passes is checked against the rules and gets a line in the log.</figcaption></figure>
+
+  <h2 class="hi hi-globe" data-i18n>7. How much internet access</h2>
+  <ol class="steps">
+    <li data-i18n><b>None, for the machine that runs the model.</b> This is the setting for sensitive projects and the simplest to check: if the machine cannot reach the internet, it cannot send project data there.</li>
+    <li data-i18n><b>An allowed list through the firm's proxy, during maintenance only.</b> If the machine must fetch updates itself, allow only the model publisher and the software's update site, only during a maintenance window, and log every connection.</li>
+    <li data-i18n><b>Open access.</b> Not for a machine that handles project data.</li>
+  </ol>
+  <p data-i18n>The usual pattern: download the model and the software on a separate machine, compare the file's checksum with the one the publisher shows, scan it, then copy it to the AI server. Turn off web search tools, cloud fallbacks and usage reporting in the software, even with the network blocked, so nothing tries.</p>
+  <figure class="ai-ill ai-lo-gap">
+    <svg aria-hidden="true" viewBox="0 0 520 224" role="presentation">
+      <line class="ground" x1="12" y1="212" x2="508" y2="212"/>
+      <!-- a separate machine downloads the model file -->
+      <path class="cloud lit" d="M40 64 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/>
+      <path class="ln" d="M62 64 V110"/>
+      <g class="lo-a-dl"><circle class="dot" cx="62" cy="106" r="5"/></g>
+      <rect class="solid" x="30" y="110" width="64" height="46" rx="4"/><path class="solid" d="M18 160 H106 L100 169 H24 Z"/><path class="ln" d="M14 169 H112 M22 169 V212 M104 169 V212"/>
+      <g class="lo-a-file"><rect class="soft" x="50" y="120" width="26" height="26" rx="4.9"/><path class="spark" d="M63 126.5 Q63 133 69.5 133 Q63 133 63 139.5 Q63 133 56.5 133 Q63 133 63 126.5Z"/></g>
+      <!-- its checksum is compared with the publisher's -->
+      <path class="mutl" d="M94 42 H122"/><g class="pl sug"><rect x="123" y="29" width="66" height="26" rx="13"/><text x="156" y="47.3">a3f9</text></g>
+      <g class="lo-a-h2"><path class="mutl" d="M96 132 H122"/><g class="pl sug"><rect x="123" y="119" width="66" height="26" rx="13"/><text x="156" y="137.3">a3f9</text></g></g>
+      <g class="lo-a-eq"><path class="mutl" d="M156 57 V74 M156 100 V117"/></g>
+      <g class="lo-a-ok"><circle class="okc" cx="156" cy="87" r="11"/><path class="ok" d="M151.2 87.7 l3.6 4 l6.4 -8"/></g>
+      <!-- the gap, and the file carried across -->
+      <path class="border" d="M256 14 V206"/>
+      <path class="path" d="M120 190 H388"/>
+      <g class="lo-a-usb"><rect class="solid" x="330" y="180" width="38" height="20" rx="3"/><rect class="solid" x="368" y="184" width="11" height="12"/><path class="spark" d="M349 183 Q349 190 356 190 Q349 190 349 197 Q349 190 342 190 Q349 190 349 183Z"/></g>
+      <!-- the AI server: no network line -->
+      <path class="ln" d="M426 84 V66"/><path class="xmark" d="M421 49 L431 59 M431 49 L421 59"/>
+      <g class="lo-dim"><path class="cloud" d="M450 58 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g>
+      <rect class="solid" x="392" y="84" width="68" height="128" rx="3"/><path class="mutl" d="M400 164 H440"/><circle class="dot" cx="450" cy="164" r="2"/><path class="grid" d="M392 174 H460 M392 193 H460"/><path class="mutl" d="M400 184 H440"/><circle class="dot" cx="450" cy="184" r="2"/><path class="mutl" d="M400 203 H440"/><circle class="dot" cx="450" cy="203" r="2"/><rect class="soft" x="400" y="92" width="52" height="52" rx="9.9"/><g class="lo-a-spark"><path class="spark" d="M426 105 Q426 118 439 118 Q426 118 426 131 Q426 118 413 118 Q426 118 426 105Z"/></g>
+    </svg>
+    <figcaption data-i18n>The model file is downloaded on a separate machine and its checksum is compared with the publisher's. The file is then carried to the AI server, which has no network line.</figcaption></figure>
+
+  <h2 class="hi hi-info" data-i18n>8. Security</h2>
+  <ul>
+    <li data-i18n><b>Sign-in.</b> Some programs that run models have no sign-in of their own; Ollama's documentation, for example, points to a proxy server for network access.<sup><a href="#s7">7</a></sup> Put the shared model behind a proxy that uses the firm's accounts, and give access by project.</li>
+    <li data-i18n><b>Logs are project data.</b> Questions and answers contain project information. Store logs on the firm's server, protect them like the models, and delete them on the plan's schedule.</li>
+    <li data-i18n><b>Privacy law still applies.</b> Personal information in logs and indexes is covered by the same privacy rules as anywhere else, even when nothing leaves the building.</li>
+    <li data-i18n><b>The usual server care.</b> Encrypted disks, updates, backups of the configuration and the indexes, and a named person responsible.</li>
+    <li data-i18n><b>Sensitive projects.</b> Put the AI server in the security management plan under ISO 19650-5, with the same access rules as people.<sup><a href="#s10">10</a></sup></li>
+  </ul>
+  <figure class="ai-ill ai-lo-sec">
+    <svg aria-hidden="true" viewBox="0 0 520 236" role="presentation">
+      <!-- a member of staff on project A signs in with the firm account -->
+      <circle class="solid" cx="40" cy="101" r="7"/><path class="solid" d="M28 128 v-6 a12 12 0 0 1 24 0 v6 z"/><g class="pl tok"><rect x="24" y="136" width="32" height="24" rx="12"/><text x="40" y="153.3">A</text></g>
+      <path class="route acc lo-c-in" pathLength="100" d="M68 120 H150"/>
+      <path class="wall" d="M112 14 V92 M112 148 V222"/>
+      <g class="lo-c-bar1"><path class="bar" d="M112 95 V145"/></g>
+      <rect class="solid" x="97" y="160" width="30" height="30" rx="6"/><g class="lo-c-ok"><path class="ok" d="M107.5 175 l3.1 3.6 l5.9 -7.2"/></g>
+      <!-- one door per project -->
+      <path class="route good lo-c-a" pathLength="100" d="M150 120 C192 120 190 70 228 70 H262"/>
+      <path class="route badr lo-c-b" pathLength="100" d="M150 120 C192 120 190 170 210 170"/>
+      <path class="wall" d="M236 14 V44 M236 96 V144 M236 196 V222"/>
+      <g class="lo-c-bar2"><path class="bar" d="M236 47 V93"/></g>
+      <path class="wallhit" d="M236 147 V193"/>
+      <g class="lo-c-x"><path class="xmark" d="M217 165 L227 175 M227 165 L217 175"/></g>
+      <rect class="solid" x="262" y="36" width="58" height="68" rx="4"/><path class="ln" d="M276 36 V104"/><circle class="solid" cx="269" cy="56.4" r="2.6"/><circle class="solid" cx="269" cy="83.6" r="2.6"/><text x="298" y="75.5">A</text>
+      <g class="lo-dim"><rect class="solid" x="262" y="136" width="58" height="68" rx="4"/><path class="ln" d="M276 136 V204"/><circle class="solid" cx="269" cy="156.4" r="2.6"/><circle class="solid" cx="269" cy="183.6" r="2.6"/><text x="298" y="175.5">B</text></g>
+      <!-- the AI server: encrypted disk, and a log of every question -->
+      <path class="route acc lo-c-s" pathLength="100" d="M320 70 H396"/>
+      <rect class="solid" x="396" y="22" width="72" height="122" rx="3"/><path class="mutl" d="M404 100 H448"/><circle class="dot" cx="458" cy="100" r="2"/><path class="grid" d="M396 109 H468 M396 126 H468"/><path class="mutl" d="M404 117 H448"/><circle class="dot" cx="458" cy="117" r="2"/><rect class="soft" x="408" y="30" width="48" height="48" rx="9.1"/><g class="lo-c-spark"><path class="spark" d="M432 42 Q432 54 444 54 Q432 54 432 66 Q432 54 420 54 Q432 54 432 42Z"/></g>
+      <circle class="solid" cx="466" cy="138" r="15"/><rect class="eyep" x="459" y="136" width="14" height="10.5" rx="2"/><path class="ln" d="M461.5 136 v-3 a4.5 4.5 0 0 1 9 0 v3"/>
+      <path class="lo-hint" d="M424 144 V174"/>
+      <path class="solid" d="M434 184 C420 176 402 176 388 182 V224 C402 218 420 218 434 226 Z"/><path class="solid" d="M434 184 C448 176 466 176 480 182 V224 C466 218 448 218 434 226 Z"/><path class="mutl" d="M396 192 C406 189 416 189 426 192 M396 202 C406 199 416 199 426 202 M442 192 C452 189 462 189 472 192"/>
+      <g class="lo-c-log"><path class="ln acc" d="M442 202 C452 199 462 199 472 202"/></g>
+    </svg>
+    <figcaption data-i18n>Staff sign in with the firm's accounts and reach only the projects they are allowed. The server's disk is encrypted, and each question and answer is written to a log kept on the firm's server.</figcaption></figure>
+
+  <h2 class="hi hi-dashboard" data-i18n>9. Sharing one model across the firm</h2>
+  <div class="tbl-wrap">
+  <table class="ai-tasks ai-share">
+    <thead><tr><th data-i18n>Setup</th><th data-i18n>Good for</th><th data-i18n>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td data-i18n><b>One shared server</b></td><td data-i18n>A larger model for everyone, one place to secure, update and log, access by project.</td><td data-i18n>It needs someone to run it, and everyone waits when it is busy.</td></tr>
+      <tr><td data-i18n><b>A model on each workstation</b></td><td data-i18n>Private work, trials, laptops on site with no connection.</td><td data-i18n>Smaller models, different versions on different machines, logs scattered, harder to prove what ran where.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li data-i18n><b>How staff reach it.</b> Usually a chat page on the firm's network, plus plug-ins in the tools staff already use, all pointing to the same server and the same sign-in.</li>
+    <li data-i18n><b>Who runs it.</b> Name a person responsible for the server, the model versions, the indexes and the logs, as for any other firm system.</li>
+    <li data-i18n><b>Pin the version.</b> The BIM execution plan names the model and its version for each AI task, like any other software.</li>
+    <li data-i18n><b>Test before switching.</b> Run a new model or version on the firm's test set, compare the scores, and keep the previous version until the new one has been used on a real project.</li>
+    <li data-i18n><b>Announce changes.</b> Tell users when the model changes, since its answers will change too.</li>
+  </ul>
+
+  <figure class="ai-ill ai-lo-share">
+    <svg aria-hidden="true" viewBox="0 0 520 250" role="presentation">
+      <!-- one server, three workstations with access by project -->
+      <path class="loopbg" d="M185 148 V196 M185 172 H70 V196 M185 172 H300 V196"/><path class="loop lo-r-loop" d="M185 148 V196 M185 172 H70 V196 M185 172 H300 V196"/>
+      <rect class="solid" x="150" y="56" width="70" height="92" rx="3"/><path class="mutl" d="M158 124 H200"/><circle class="dot" cx="210" cy="124" r="2"/><path class="mutl" d="M158 138 H200"/><circle class="dot" cx="210" cy="138" r="2"/><rect class="soft" x="161" y="62" width="48" height="48" rx="9.1"/><path class="spark" d="M185 74 Q185 86 197 86 Q185 86 185 98 Q185 86 173 86 Q185 86 185 74Z"/><path class="ln" d="M185 56 V44"/>
+      <rect class="solid" x="42" y="196" width="56" height="38" rx="4"/><path class="ln" d="M70 234 V244 M60 244 H80"/><text x="70" y="220.5">A</text>
+      <rect class="solid" x="157" y="196" width="56" height="38" rx="4"/><path class="ln" d="M185 234 V244 M175 244 H195"/><text x="185" y="220.5">A</text>
+      <rect class="solid" x="272" y="196" width="56" height="38" rx="4"/><path class="ln" d="M300 234 V244 M290 244 H310"/><text x="300" y="220.5">B</text>
+      <!-- the firm's test set -->
+      <rect class="solid" x="392" y="18" width="86" height="112" rx="4"/><path class="mutl" d="M402 38 H440"/><g class="lo-v-t1"><path class="ok" d="M455 38 l2.8 3.2 l5.2 -6.4"/></g><path class="mutl" d="M402 62 H440"/><g class="lo-v-t2"><path class="ok" d="M455 62 l2.8 3.2 l5.2 -6.4"/></g><path class="mutl" d="M402 86 H440"/><g class="lo-v-t3"><path class="ok" d="M455 86 l2.8 3.2 l5.2 -6.4"/></g><path class="mutl" d="M402 110 H440"/><g class="lo-v-t4"><path class="ok" d="M455 110 l2.8 3.2 l5.2 -6.4"/></g>
+      <path class="path" d="M388 30 H224"/><path class="mutl" d="M231 25 l-7 5 l7 5"/>
+      <!-- the shelf where the previous version is kept -->
+      <path class="ln" d="M378 228 H502 M390 228 v10 M490 228 v10"/>
+      <g class="lo-v-old"><g class="pl ver"><rect x="411" y="199" width="58" height="26" rx="13"/><text x="440" y="217.3">v1.2</text></g></g>
+      <g class="lo-v-new"><g class="pl ver ai"><rect x="156" y="17" width="58" height="26" rx="13"/><text x="185" y="35.3">v1.3</text></g></g>
+    </svg>
+    <figcaption data-i18n>One server answers every workstation, with access by project. A new version is run on the firm's test set before it takes over, and the previous version is kept.</figcaption></figure>
+
+  <h2 class="hi hi-milestone" data-i18n>A first project, step by step</h2>
+  <ol class="steps">
+    <li data-i18n>Pick one task a person can check fast, such as mapping 500 parameter names to the standard list.</li>
+    <li data-i18n>Build a test set of 30 names already mapped by hand.</li>
+    <li data-i18n>Install a small open-weight model on one workstation with no internet access, from a file whose checksum you compared.</li>
+    <li data-i18n>Score it on the test set. If it gets most right and marks the rest as unsure, use it; if not, try another model or give it clearer instructions.</li>
+    <li data-i18n>Run it on the real export. A person reviews the table line by line before anything is renamed.</li>
+    <li data-i18n>Write the tool, its version, the task and the reviewer in the BIM execution plan's list of AI tools.</li>
+  </ol>
+  <figure class="ai-ill ai-lo-first">
+    <svg aria-hidden="true" viewBox="0 0 520 180" role="presentation">
+      <path class="path" d="M48 150 H473"/>
+      <g class="lo-f1"><rect class="solid" x="26" y="50" width="44" height="36" rx="2"/><rect class="lo-hl" x="48" y="50" width="22" height="36"/><path class="mutl" d="M26 62 H70 M26 74 H70 M48 50 V86"/><text x="48" y="112">500</text></g>
+      <circle class="solid" cx="48" cy="150" r="13"/><text class="num" x="48" y="155.3">1</text>
+      <g class="lo-f2"><rect class="solid" x="113" y="42" width="40" height="50" rx="3"/><path class="mutl" d="M120 54 H132"/><path class="ok" d="M140 54 l2.1 2.4 l3.9 -4.8"/><path class="mutl" d="M120 67 H132"/><path class="ok" d="M140 67 l2.1 2.4 l3.9 -4.8"/><path class="mutl" d="M120 80 H132"/><path class="ok" d="M140 80 l2.1 2.4 l3.9 -4.8"/><text x="133" y="112">30</text></g>
+      <circle class="solid" cx="133" cy="150" r="13"/><text class="num" x="133" y="155.3">2</text>
+      <g class="lo-f3"><rect class="solid" x="184" y="48" width="52" height="38" rx="4"/><path class="ln" d="M210 86 V96 M200 96 H220"/><path class="spark" d="M210 57 Q210 67 220 67 Q210 67 210 77 Q210 67 200 67 Q210 67 210 57Z"/><path class="ln" d="M236 78 H243"/><path class="xmark" d="M246.5 73.5 L255.5 82.5 M255.5 73.5 L246.5 82.5"/></g>
+      <circle class="solid" cx="218" cy="150" r="13"/><text class="num" x="218" y="155.3">3</text>
+      <g class="lo-f4"><rect class="solid" x="270" y="54" width="66" height="30" rx="4"/><path class="ok" d="M279.8 69 l2.3 2.6 l4.2 -5.2"/><path class="ok" d="M294.8 69 l2.3 2.6 l4.2 -5.2"/><path class="ok" d="M309.8 69 l2.3 2.6 l4.2 -5.2"/><text class="lo-mtxt" x="326" y="74.5">?</text></g>
+      <circle class="solid" cx="303" cy="150" r="13"/><text class="num" x="303" y="155.3">4</text>
+      <g class="lo-f5"><circle class="solid" cx="374" cy="65" r="7"/><path class="solid" d="M362 92 v-6 a12 12 0 0 1 24 0 v6 z"/><rect class="solid" x="392" y="62" width="30" height="30" rx="2"/><path class="mutl" d="M392 72 H422 M392 82 H422 M407 62 V92"/><circle class="okc" cx="422" cy="58" r="8"/><path class="ok" d="M418.5 58.5 l2.6 2.9 l4.6 -5.8"/></g>
+      <circle class="solid" cx="388" cy="150" r="13"/><text class="num" x="388" y="155.3">5</text>
+      <g class="lo-f6"><path class="solid" d="M450 36 H486 L496 46 V98 H450 Z"/><path class="ln" d="M486 36 V46 H496"/><text x="473" y="60">BEP</text><path class="mutl" d="M458 70 H488 M458 79 H488"/><path class="ln acc lo-f-line" pathLength="100" d="M458 88 H488"/></g>
+      <circle class="solid" cx="473" cy="150" r="13"/><text class="num" x="473" y="155.3">6</text>
+      <g class="lo-f-ring"><circle class="ring" cx="48" cy="150" r="17.5"/></g>
+    </svg>
+    <figcaption data-i18n>The six steps: pick a task a person can check, build a test set, install a small model with no internet access, score it, have a person review the real run, and record the tool in the BIM execution plan.</figcaption></figure>
+
+  <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
+  <p class="note" data-i18n>Every link below was opened and checked on December 9, 2026. Quotes are word for word.</p>
+  <ol class="sources">
+    <li id="s1">OpenAI, <a href="https://huggingface.co/openai/gpt-oss-120b"><cite>gpt-oss-120b model card</cite></a>, <span data-i18n>Hugging Face: 117B parameters with 5.1B active, fits “into a single 80GB GPU”; gpt-oss-20b runs “within 16GB of memory”; Apache 2.0; lists Transformers, vLLM, Ollama, LM Studio and SGLang among ways to run it; “can be fine-tuned on a single H100 node”.</span></li>
+    <li id="s2">Amazon, <a href="https://www.aboutamazon.com/amazon-ergo"><cite>Introducing Amazon Ergo</cite></a>, <span data-i18n>December 1, 2026: releasing Ergo “as a fully open-weights model”. The figures and licence terms come from</span> <a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">The Register</a>, <span data-i18n>December 2, 2026: 1.1 trillion parameters, 55 billion active; Amazon Ergo-1.0 Open-Weights License and its revenue condition; weights on Hugging Face.</span></li>
+    <li id="s3"><span data-i18n>Liang et al.,</span> <a href="https://arxiv.org/abs/2509.18776"><cite>AECBench: A Hierarchical Benchmark for Knowledge Evaluation of Large Language Models in the AEC Field</cite></a>, <span data-i18n>arXiv, September 2025.</span></li>
+    <li id="s4"><span data-i18n>Lin et al.,</span> <a href="https://arxiv.org/abs/2602.20812"><cite>Qwen-BIM: developing large language model for BIM-based design with domain-specific benchmark and dataset</cite></a>, <span data-i18n>arXiv, February 2026.</span></li>
+    <li id="s5">Nomic, <a href="https://github.com/nomic-ai/aec-bench"><cite>AEC-Bench</cite></a>, <span data-i18n>benchmark repository and paper arXiv:2603.29199, 2026.</span></li>
+    <li id="s6"><span data-i18n>Jiang et al.,</span> <a href="https://arxiv.org/abs/2606.25139"><cite>Buildrix: An Open Agentic AI Benchmark for Building Engineering</cite></a>, <span data-i18n>arXiv, June 2026, revised November 2026.</span></li>
+    <li id="s7">Ollama, <a href="https://docs.ollama.com/faq"><cite>FAQ</cite></a>, <span data-i18n>documentation: binds to 127.0.0.1 port 11434 by default; local-only mode turns off cloud models and web search; proxy servers for network access.</span></li>
+    <li id="s8">OWASP, <a href="https://genai.owasp.org/llm-top-10/"><cite>Top 10 for LLM Applications 2025</cite></a>, <span data-i18n>LLM01 Prompt Injection, LLM03 Supply Chain, LLM06 Excessive Agency.</span></li>
+    <li id="s9"><span data-i18n>Carlini et al.,</span> <a href="https://arxiv.org/abs/2012.07805"><cite>Extracting Training Data from Large Language Models</cite></a>, <span data-i18n>2020, revised 2021: the authors “are able to extract hundreds of verbatim text sequences from the model's training data.”</span></li>
+    <li id="s10">ISO, <a href="https://www.iso.org/standard/74206.html"><cite>ISO 19650-5:2020, Security-minded approach to information management</cite></a>, <span data-i18n>adopted in Canada as CAN/CGSB/CSA-ISO 19650-5:24.</span></li>
+  </ol>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n>Disclosure: OpenBEP's founder works at VIM, which makes BIM software. This page names no preferred tool.</p>
+    <p data-i18n>OpenBEP is an independent open project. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under Apache 2.0. Source on <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
+  </div>
+</footer>
+<script src="../../assets/langlinks.js" defer></script>
+<script src="../../assets/essay.js" defer></script>
+</body>
+</html>
