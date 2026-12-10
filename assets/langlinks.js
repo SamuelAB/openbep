@@ -32,9 +32,9 @@
     'compliance/':{q:['en','fr','ja']},
     'compliance/model/':{q:['en','fr','ja']},
     'training/':{f:['en','fr','ja']},
-    'one-model/':{f:['en']},
+    'one-model/':{f:['en','fr']},
     'model-ownership/':{f:['en','fr','ja']},
-    'ai/':{f:['en']},'ai/local/':{f:['en']},
+    'ai/':{f:['en','fr']},'ai/local/':{f:['en','fr']},
     'fr/gouvernement/':{o:['fr']}
   };
   var NOTE={fr:' (en anglais)',ja:'（英語）'};

@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TABLE = os.path.join(HERE, 'canbim_strings.csv')  # the one dictionary, shared with the app
 # English masters (relative to the repository root) and the where label of their rows
-PAGES = {'why/index.html': 'Why OpenBEP', 'formats/index.html': 'Formats page', 'names/index.html': 'Names page', 'training/index.html': 'Training page', 'model-ownership/index.html': 'Model ownership page'}
+PAGES = {'why/index.html': 'Why OpenBEP', 'formats/index.html': 'Formats page', 'names/index.html': 'Names page', 'training/index.html': 'Training page', 'model-ownership/index.html': 'Model ownership page', 'one-model/index.html': 'One model page', 'ai/index.html': 'AI guide page', 'ai/local/index.html': 'Local AI page'}
 # Pages whose language copies another script writes (it adds the French for the lists' data): names/build_names.py
 BUILT_ELSEWHERE = {'names/index.html'}
 
@@ -247,8 +247,9 @@ def main():
         master = open(os.path.join(ROOT, p), encoding='utf-8').read()
         for lang in langs:
             table = {norm(r['en']): r[lang] for r in rows if r.get(lang)}
-            if not any(k in table for k in units(master)):
-                continue  # language column not started for this page
+            us = [k for k in units(master) if k]
+            if sum(k in table for k in us) * 2 < len(us):
+                continue  # language column not started for this page (a few strings shared with other pages don't count)
             missing = set()
             out = translate(master, lang, table, missing, p)
             if lang == 'fr':  # French brand (Sam, 2026-12-08): PGB ouvert

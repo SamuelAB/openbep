@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n>Une maquette commune du monde</title>
+<meta name="description" data-i18n-attr content="L’objectif à long terme de PGB ouvert : les bâtiments financés par des fonds publics remettent leur maquette BIM, une partie publique sans risque de chaque maquette rejoint une maquette commune, d’abord d’une ville, puis d’une province, d’un pays et du monde, et elle converge vers une seule norme avec le temps. Ce qui existe, ce qui manque, et les étapes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" data-i18n-attr content="Une maquette commune du monde">
+<meta property="og:description" data-i18n-attr content="L’objectif à long terme de PGB ouvert : les bâtiments financés par des fonds publics remettent leur maquette BIM, une partie publique sans risque de chaque maquette rejoint une maquette commune, d’abord d’une ville, puis d’une province, d’un pays et du monde, et elle converge vers une seule norme avec le temps. Ce qui existe, ce qui manque, et les étapes.">
+<meta property="og:url" content="https://openbep.com/one-model/fr/">
+<meta property="og:image" content="https://openbep.com/assets/og/one-model-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_CA">
+<link rel="alternate" hreflang="en" href="https://openbep.com/one-model/">
+<link rel="alternate" hreflang="fr" href="https://openbep.com/one-model/fr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../why/why.css?v=a6230e49">
+<style>
+  ol.steps li{margin:10px 0}
+  .layers{display:grid;gap:10px;margin:16px 0}
+  .layers div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px}
+  .layers b{display:block;font-family:var(--f-display)}
+  .om-ill{margin:20px auto 24px;max-width:680px}
+  .om-ill.om-small{max-width:560px;margin:8px auto 12px}
+  .om-ill svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+  .om-ill .grid{stroke:var(--line);stroke-width:.6;fill:none}
+  .om-ill .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .om-ill .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.75}
+  .om-ill .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+  .om-ill .glass{fill:var(--accent-soft);stroke:var(--ink);stroke-width:.8}
+  .om-ill .ground{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+  .om-ill .tree{fill:var(--good-soft);stroke:var(--good);stroke-width:1.2}
+  .om-ill .tag rect{fill:var(--accent)}
+  .om-ill .tag text{fill:#fff;font:600 10px var(--f-body)}
+  .om-ill .tag line{stroke:var(--accent);stroke-width:1.2}
+  .om-ill .tag circle{fill:var(--accent)}
+  .om-ill .num{fill:var(--muted);font:600 13px var(--f-body);text-anchor:middle}
+  .om-ill .link{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8}
+  .om-ill .pub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .mass{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+  .om-ill .lens-fill{fill:var(--accent-soft);opacity:.5}
+  .om-ill .lens{fill:none;stroke:var(--accent);stroke-width:1.4}
+  .om-ill .geo{fill:none;stroke:var(--accent);stroke-width:1;opacity:.4}
+  .om-ill .land{fill:var(--surface);stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+  .om-ill .border{fill:none;stroke:var(--muted);stroke-width:.9;stroke-dasharray:3 3}
+  .om-ill .wire{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+  .om-ill .off{fill:var(--surface);stroke:var(--muted);stroke-width:1.1}
+  .om-ill .dot{fill:var(--accent)}
+  .om-ill .halo{fill:none;stroke:var(--accent);stroke-width:1;opacity:.4}
+  .om-ill .pip{fill:var(--line)}
+  .om-ill .pip-on{fill:var(--accent)}
+  .om-ill .duct{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .lock{fill:var(--surface);stroke:var(--muted);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .sA,.om-ill .sB,.om-ill .sC{transform-origin:470px 132px}
+  .om-ill .sA,.om-ill .sB,.om-ill .chip,.om-ill .pA,.om-ill .pB{opacity:0}
+  .om-ill .mer{transform-origin:470px 132px;transform:scaleX(var(--s))}
+  .om-ill .spin{transform:translateX(calc(var(--a)*var(--p)))}
+  .om-ill text.tok{fill:var(--muted);font:600 12px var(--f-body);text-anchor:middle}
+  .om-ill text.tok.ink{fill:var(--ink)}
+  .om-ill text.tok.acc{fill:var(--accent)}
+  .om-ill text.tok.sm{font-size:8.5px}
+  .om-ill .stc{fill:var(--good-soft);stroke:var(--good);stroke-width:1.3}
+  .om-ill .stk{fill:none;stroke:var(--good);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .om-ill .a-use{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+  .om-ill .a-lk{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.7;stroke-dasharray:1;stroke-dashoffset:0}
+  .om-ill .a-sofa{fill:var(--surface);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+  .om-ill .a-dim{fill:none;stroke:var(--accent);stroke-width:1}
+  .om-ill .a-gh{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 2;opacity:.7}
+  .om-ill .a-row{fill:var(--muted);opacity:.5}
+  .om-ill .a-x{opacity:0}
+  .om-ill .a-on,.om-ill .a-on2{fill:var(--accent)}
+  .om-ill .a-arr{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+  .om-ill .b-scr{fill:none;stroke:var(--muted);stroke-width:1.1;stroke-linecap:round;opacity:.8}
+  .om-ill .b-box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+  .om-ill .b-spark{fill:var(--accent)}
+  .om-ill .b-cv{fill:var(--surface);stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 3}
+  .om-ill .b-cvl{fill:none;stroke:var(--muted);stroke-width:.9;stroke-dasharray:2 3}
+  .om-ill .b-tc{fill:var(--surface);stroke:var(--muted);stroke-width:1.1;stroke-dasharray:2.5 2}
+  .om-ill .b-tl{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round}
+  .om-ill .b-c1{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;opacity:0}
+  .om-ill .b-c2{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 2;opacity:0}
+  .om-ill .c-cont{fill:none;stroke:var(--muted);stroke-width:.9;opacity:.8}
+  .om-ill .c-ico{fill:var(--surface);stroke:var(--line);stroke-width:1}
+  .om-ill .c-gov{stroke-width:1.3}
+  .om-ill .c-slot{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3}
+  .om-ill .c-frame{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+  .om-ill .c-tb{fill:var(--surface)}
+  .om-ill .c-te{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .c-hill{fill:var(--surface);stroke:var(--accent);stroke-width:1.3}
+  .om-ill .c-fl{fill:none;stroke:var(--accent);stroke-width:1;opacity:.7}
+  .om-ill .c-mound{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+  .om-ill .d-doc{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+  .om-ill .d-no{fill:var(--surface);stroke:var(--line);stroke-width:1.4}
+  .om-ill .d-own{fill:var(--surface);stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2.5 2}
+  .om-ill .d-plus{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .om-ill .tag text{fill:#0B1020}}
+  :root[data-theme="dark"] .om-ill .tag text{fill:#0B1020}
+  @media (prefers-reduced-motion: no-preference){
+    .om-ill .sA{animation:om-a 18s ease-in-out infinite}
+    .om-ill .sB{animation:om-b 18s ease-in-out infinite}
+    .om-ill .sC{animation:om-c 18s ease-in-out infinite}
+    .om-ill .chip{animation:om-chip 18s ease-in-out infinite}
+    .om-ill .ours{animation:om-ours 18s ease-in-out infinite}
+    .om-ill .join{animation:om-join 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.22s)}
+    .om-ill .city{animation:om-city 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.55s)}
+    .om-ill .sB .wire{animation:om-wire 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.55s)}
+    .om-ill .pt{animation:om-pt 18s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.32s)}
+    .om-ill .pA{animation:om-pa 18s ease-in-out infinite}
+    .om-ill .pB{animation:om-pb 18s ease-in-out infinite}
+    .om-ill .pC{animation:om-pc 18s ease-in-out infinite}
+    .om-ill .mer{animation:om-mer 20s cubic-bezier(.37,0,.63,1) infinite alternate}
+    .om-ill .spin{animation:om-spin 40s linear infinite}
+    .om-ill .lv1{animation:om-l1 14s ease-in-out infinite}
+    .om-ill .lv2{animation:om-l2 14s ease-in-out infinite}
+    .om-ill .lv3{animation:om-l3 14s ease-in-out infinite}
+    .om-ill .lv4{animation:om-l4 14s ease-in-out infinite}
+    .om-ill .a-lk{animation:om-alk 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-on{animation:om-aon 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-st{animation:om-ast 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .a-x{animation:om-ax 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.2s)}
+    .om-ill .a-mv{animation:om-amv 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.4s)}
+    .om-ill .b-c1{animation:om-bc1 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-c2{animation:om-bc2 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-bd{animation:om-bbd 14s ease-in-out infinite backwards;animation-delay:calc(var(--i)*.3s)}
+    .om-ill .b-new{animation:om-bnew 14s ease-in-out infinite}
+    .om-ill .b-st{animation:om-bst 14s ease-in-out infinite}
+    .om-ill .c-t1{animation:om-ct1 14s ease-in-out infinite}
+    .om-ill .c-mod{animation:om-cmod 14s ease-in-out infinite}
+    .om-ill .c-t2{animation:om-ct2 14s ease-in-out infinite}
+  }
+  @keyframes om-a{0%{opacity:0;transform:scale(1.35)}7%,33%{opacity:1;transform:none}41%,100%{opacity:0;transform:scale(.55)}}
+  @keyframes om-b{0%,33%{opacity:0;transform:scale(1.5)}41%,57%{opacity:1;transform:none}65%,100%{opacity:0;transform:scale(.55)}}
+  @keyframes om-c{0%,57%{opacity:0;transform:scale(1.5)}65%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-chip{0%,5%{opacity:0;transform:none}8%{opacity:1;transform:none}17%{opacity:1;transform:translate(166px,-14px)}20%,100%{opacity:0;transform:translate(166px,-14px)}}
+  @keyframes om-ours{0%,16%{opacity:0;transform:translateY(-8px)}22%,100%{opacity:1;transform:none}}
+  @keyframes om-join{0%,21%{opacity:0}27%,88%{opacity:1}90%,100%{opacity:0}}
+  @keyframes om-city{0%,42%{opacity:0}47%,88%{opacity:1}90%,100%{opacity:0}}
+  @keyframes om-wire{0%,42%{stroke-dashoffset:1}49%,88%{stroke-dashoffset:0}90%,100%{stroke-dashoffset:1}}
+  @keyframes om-pt{0%,64%{opacity:0}69%,100%{opacity:1}}
+  @keyframes om-pa{0%,37%{opacity:1}39%,100%{opacity:0}}
+  @keyframes om-pb{0%,37%{opacity:0}39%,61%{opacity:1}63%,100%{opacity:0}}
+  @keyframes om-pc{0%,61%{opacity:0}63%,97%{opacity:1}100%{opacity:0}}
+  @keyframes om-mer{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+  @keyframes om-spin{0%{transform:translateX(calc(var(--a)*-1));opacity:0;animation-timing-function:cubic-bezier(.37,0,.63,1)}5%,45%{opacity:1}50%,100%{transform:translateX(var(--a));opacity:0}}
+  @keyframes om-l1{0%{opacity:0;transform:translateY(6px)}10%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l2{0%,14%{opacity:0;transform:translateY(6px)}24%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l3{0%,28%{opacity:0;transform:translateY(6px)}38%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-l4{0%,42%{opacity:0;transform:translateY(6px)}52%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-alk{0%,5%{stroke-dashoffset:1;opacity:.7}14%,94%{stroke-dashoffset:0;opacity:.7}97%,100%{stroke-dashoffset:0;opacity:0}}
+  @keyframes om-aon{0%,13%{opacity:0}19%,94%{opacity:1}97%,100%{opacity:0}}
+  @keyframes om-ast{0%,24%{opacity:0;transform:scale(1.5)}31%,94%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-ax{0%,40%{opacity:1;transform:none}50%,96%{opacity:0;transform:translateY(5px)}97%{opacity:0;transform:none}100%{opacity:1;transform:none}}
+  @keyframes om-amv{0%,57%{opacity:0;transform:translate(-268px,var(--dy))}61%{opacity:1;transform:translate(-268px,var(--dy))}76%,94%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-bc1{0%,3%{opacity:0;transform:translate(108px,118px)}6%{opacity:1;transform:translate(108px,118px)}16%{opacity:1;transform:translate(221px,118px)}19%,100%{opacity:0;transform:translate(221px,118px)}}
+  @keyframes om-bc2{0%,17%{opacity:0;transform:translate(221px,118px)}20%{opacity:1;transform:translate(221px,118px)}32%{opacity:1;transform:translate(var(--x),160px)}36%,100%{opacity:0;transform:translate(var(--x),160px)}}
+  @keyframes om-bbd{0%,30%{opacity:0}37%,93%{opacity:1}96%,100%{opacity:0}}
+  @keyframes om-bnew{0%,50%{opacity:0;transform:translateY(-12px)}61%,93%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes om-bst{0%,63%{opacity:0;transform:scale(1.5)}70%,93%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+  @keyframes om-ct1{0%,2%{opacity:0;transform:translateY(-116px)}6%,9%{opacity:1;transform:translateY(-116px)}24%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+  @keyframes om-cmod{0%,31%{opacity:0}44%,93%{opacity:1}97%,100%{opacity:0}}
+  @keyframes om-ct2{0%,54%{opacity:0;transform:translateY(116px)}58%,60%{opacity:1;transform:translateY(116px)}76%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+</style>
+<link rel="stylesheet" href="../../assets/icons.css?v=a8208fb5">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../fr/">PGB ouvert</a>
+    <nav class="top-links">
+      <a href="../../why/fr/" data-i18n>Pourquoi PGB ouvert</a>
+      <a href="../../app/bep-builder.html?lang=fr" data-i18n>Ouvrir le générateur de PGB</a>
+      <ul class="lang">
+        <li><a href=".././" hreflang="en" lang="en">English</a></li>
+        <li><a href=".././fr/" hreflang="fr" lang="fr">Français</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n>Une maquette commune du monde</h1>
+  <p class="lede" data-i18n><strong>Les bâtiments payés avec des fonds publics devraient remettre leur maquette, et les parties qui peuvent être partagées sans risque devraient rejoindre une maquette commune : d’abord celle de la ville, puis celle de la province et du pays, et celle du monde à mesure que d’autres pays adoptent la même norme ouverte. Bâtie un bâtiment à la fois, sur une seule norme, cette maquette devient lisible, réutilisable et presque à jour en continu. C’est l’objectif à long terme de PGB ouvert.</strong></p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 270" aria-hidden="true" focusable="false">
+    <defs><pattern id="omg" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern><clipPath id="omc"><circle cx="470" cy="132" r="112"/></clipPath></defs>
+    <rect width="640" height="270" fill="url(#omg)"/>
+    <rect class="solid" x="60" y="96" width="120" height="130"/>
+    <line class="thin" x1="60" y1="140" x2="180" y2="140"/><line class="thin" x1="60" y1="183" x2="180" y2="183"/>
+    <g class="glass"><rect x="74" y="106" width="16" height="22"/><rect x="100" y="106" width="16" height="22"/><rect x="126" y="106" width="16" height="22"/><rect x="152" y="106" width="16" height="22"/><rect x="74" y="149" width="16" height="22"/><rect x="100" y="149" width="16" height="22"/><rect x="126" y="149" width="16" height="22"/><rect x="152" y="149" width="16" height="22"/><rect x="74" y="193" width="16" height="20"/><rect x="152" y="193" width="16" height="20"/><rect x="109" y="193" width="22" height="33"/></g>
+    <circle class="tree" cx="208" cy="208" r="11"/><line class="ln" x1="208" y1="219" x2="208" y2="226"/>
+    <line class="ground" x1="26" y1="226" x2="246" y2="226"/>
+    <g class="tag"><line x1="120" y1="96" x2="120" y2="72"/><circle cx="120" cy="96" r="3"/><rect x="98" y="54" width="44" height="19" rx="4"/><text x="120" y="67" text-anchor="middle">.rvt</text></g>
+    <line class="link" x1="188" y1="148" x2="354" y2="134"/>
+    <rect class="pub chip" x="182" y="139" width="14" height="18" rx="1"/>
+    <circle class="lens-fill" cx="470" cy="132" r="112"/>
+    <g clip-path="url(#omc)">
+      <g class="sA">
+        <g class="mass"><rect x="388" y="142" width="26" height="48"/><rect x="418" y="104" width="24" height="86"/><rect x="482" y="84" width="26" height="106"/><rect x="512" y="148" width="32" height="42"/><rect x="548" y="120" width="22" height="70"/></g>
+        <rect class="pub join" style="--i:0" x="388" y="142" width="26" height="48"/><rect class="pub join" style="--i:1" x="418" y="104" width="24" height="86"/><rect class="pub join" style="--i:2" x="482" y="84" width="26" height="106"/><rect class="pub join" style="--i:3" x="512" y="148" width="32" height="42"/><rect class="pub join" style="--i:4" x="548" y="120" width="22" height="70"/>
+        <rect class="pub ours" x="446" y="128" width="32" height="62"/>
+        <line class="ground" x1="350" y1="190" x2="590" y2="190"/>
+      </g>
+      <g class="sB">
+        <path class="land" d="M392 118 L410 84 L452 66 L498 72 L540 92 L556 130 L538 172 L500 196 L452 190 L412 170Z"/>
+        <path class="border" d="M452 66 L470 128 L452 190M470 128 L556 130"/>
+        <path class="wire" style="--i:1" pathLength="1" d="M424 128 L486 98"/>
+        <path class="wire" style="--i:2" pathLength="1" d="M486 98 L520 152"/>
+        <path class="wire" style="--i:3" pathLength="1" d="M424 128 L476 166"/>
+        <path class="wire" style="--i:4" pathLength="1" d="M424 128 L440 92"/>
+        <path class="wire" style="--i:3" pathLength="1" d="M476 166 L520 152"/>
+        <g class="off"><circle cx="486" cy="98" r="4"/><circle cx="520" cy="152" r="4"/><circle cx="476" cy="166" r="4"/><circle cx="440" cy="92" r="4"/></g>
+        <circle class="halo" cx="424" cy="128" r="9"/><circle class="dot" cx="424" cy="128" r="5"/>
+        <g class="city" style="--i:1"><circle class="halo" cx="486" cy="98" r="9"/><circle class="dot" cx="486" cy="98" r="5"/></g>
+        <g class="city" style="--i:2"><circle class="halo" cx="520" cy="152" r="9"/><circle class="dot" cx="520" cy="152" r="5"/></g>
+        <g class="city" style="--i:3"><circle class="halo" cx="476" cy="166" r="9"/><circle class="dot" cx="476" cy="166" r="5"/></g>
+        <g class="city" style="--i:4"><circle class="halo" cx="440" cy="92" r="9"/><circle class="dot" cx="440" cy="92" r="5"/></g>
+      </g>
+      <g class="sC">
+        <g class="geo"><line x1="358" y1="132" x2="582" y2="132"/><line x1="373" y1="76" x2="567" y2="76"/><line x1="373" y1="188" x2="567" y2="188"/><line x1="412" y1="36" x2="528" y2="36"/><line x1="412" y1="228" x2="528" y2="228"/><ellipse class="mer" style="--s:.92;animation-delay:-2s" cx="470" cy="132" rx="112" ry="112"/><ellipse class="mer" style="--s:.62;animation-delay:-8.7s" cx="470" cy="132" rx="112" ry="112"/><ellipse class="mer" style="--s:.22;animation-delay:-15.3s" cx="470" cy="132" rx="112" ry="112"/></g>
+        <g class="pt" style="--i:0"><circle class="dot spin" style="--a:91px;--p:-0.55;animation-delay:-0.8s" cx="470" cy="74" r="5"/></g>
+        <g class="pt" style="--i:1"><circle class="dot spin" style="--a:101px;--p:0.1;animation-delay:-12.0s" cx="470" cy="96" r="4"/></g>
+        <g class="pt" style="--i:2"><circle class="dot spin" style="--a:86px;--p:0.5;animation-delay:-24.8s" cx="470" cy="66" r="4"/></g>
+        <g class="pt" style="--i:3"><circle class="dot spin" style="--a:106px;--p:-0.75;animation-delay:-35.2s" cx="470" cy="118" r="4"/></g>
+        <g class="pt" style="--i:4"><circle class="dot spin" style="--a:106px;--p:0.62;animation-delay:-17.6s" cx="470" cy="124" r="4"/></g>
+        <g class="pt" style="--i:5"><circle class="dot spin" style="--a:104px;--p:-0.2;animation-delay:-5.6s" cx="470" cy="154" r="4"/></g>
+        <g class="pt" style="--i:6"><circle class="dot spin" style="--a:99px;--p:0.45;animation-delay:-28.8s" cx="470" cy="172" r="4"/></g>
+        <g class="pt" style="--i:7"><circle class="dot spin" style="--a:91px;--p:-0.5;animation-delay:-21.6s" cx="470" cy="190" r="4"/></g>
+        <g class="pt" style="--i:8"><circle class="dot spin" style="--a:106px;--p:0.05;animation-delay:-38.0s" cx="470" cy="140" r="4"/></g>
+        <g class="pt" style="--i:9"><circle class="dot spin" style="--a:103px;--p:-0.35;animation-delay:-32.0s" cx="470" cy="102" r="4"/></g>
+        <g class="pt" style="--i:10"><circle class="dot spin" style="--a:103px;--p:0.85;animation-delay:-8.8s" cx="470" cy="162" r="4"/></g>
+        <g class="pt" style="--i:11"><circle class="dot spin" style="--a:87px;--p:0.15;animation-delay:-15.2s" cx="470" cy="196" r="4"/></g>
+      </g>
+    </g>
+    <circle class="lens" cx="470" cy="132" r="112"/>
+    <g class="pip"><circle cx="456" cy="257" r="3"/><circle cx="470" cy="257" r="3"/><circle cx="484" cy="257" r="3"/></g>
+    <g class="pip-on"><circle class="pA" cx="456" cy="257" r="3"/><circle class="pB" cx="470" cy="257" r="3"/><circle class="pC" cx="484" cy="257" r="3"/></g>
+  </svg>
+  </figure>
+
+  <p data-i18n>Aujourd’hui, une ville qui construit une école, une bibliothèque et une caserne de pompiers reçoit trois lots de fichiers BIM. Chacun a été produit selon un plan différent, avec des noms différents pour la même information, des codes de classification différents et une idée différente du niveau de détail exigé à chaque étape. Chaque lot est utile pour son propre bâtiment. Mais on ne peut pas chercher dans les trois à la fois : il n’existe pas de moyen simple de poser la même question aux trois maquettes.</p>
+  <p data-i18n>Imaginez plutôt que chaque projet livré par la ville, et plus tard chaque projet de la province et du pays, suive un même ensemble de règles. Une ville pourrait alors interroger tous ses bâtiments d’un coup : quelles toitures arrivent en fin de durée de vie prévue avant 2030, combien de portes coupe-feu ont un degré de résistance de 90 minutes, combien de carbone intrinsèque les bâtiments livrés l’an dernier ont exigé. La norme est ouverte, donc d’autres pays peuvent l’adopter aussi, et le Canada peut ouvrir la voie. Pas à pas, d’un bâtiment à une ville, une province, un pays, puis d’autres pays, elle devient une maquette commune du monde.</p>
+  <p data-i18n>C’est un objectif sur des décennies, pas pour l’an prochain. Mais chaque bâtiment livré selon la même norme nous en rapproche, et l’autre choix, c’est ce qu’on a maintenant : des milliers de normes qui ne se parlent pas, et une porte, un degré de résistance au feu ou un matériau modélisés d’une manière différente sur chaque projet.</p>
+
+  <h2 class="hi hi-model" data-i18n>Comment ça fonctionnerait</h2>
+  <ol class="steps">
+    <li data-i18n><strong>La maquette originale est remise.</strong> Chaque bâtiment payé avec des fonds publics livre sa maquette native, dans Revit ou dans le logiciel qui l’a produite, au donneur d’ouvrage public, qui la conserve comme archive.</li>
+    <li data-i18n><strong>Une couche publique est partagée.</strong> Une copie plus légère, en lecture seule, contient seulement ce qui peut être partagé sans risque et qui est utile, par niveaux (voir plus bas). Pour la plupart des bâtiments, c’est l’enveloppe extérieure, pas l’intérieur, même si le gouvernement garde la maquette complète. Les couches publiques de tous les bâtiments sont réunies en une seule maquette de la ville.</li>
+    <li data-i18n><strong>La responsabilité suit le bâtiment.</strong> Quand le bâtiment est vendu, rénové ou change de propriétaire, le nouveau propriétaire reçoit la maquette originale et devient responsable de garder sa couche publique à jour. Il peut continuer de travailler dans le même logiciel ou passer la maquette dans le sien, tant que la couche publique respecte toujours la norme commune.</li>
+    <li data-i18n><strong>La ville la réutilise.</strong> Une seule archive et une seule vue d’exploitation pour tous ses bâtiments. La conformité dans le temps, bâtiment par bâtiment (<a href="../../compliance/?lang=fr">voir la page sur la conformité</a>). Des liens avec la consommation d’eau et d’électricité et avec le zonage. Des études de percées visuelles et d’ombrage. Et un nouveau projet part avec les bâtiments voisins déjà modélisés, au lieu de remodéliser le contexte ou de le décalquer à partir de cartes en ligne.</li>
+    <li data-i18n><strong>Elle converge.</strong> Chaque nouveau bâtiment s’ajoute selon la même norme : une seule façon de consigner une porte, une seule façon de consigner un degré de résistance au feu (PGB ouvert utilise déjà des minutes entières, comme 60, et non du texte libre comme « 1 h »), un seul nom pour un même matériau. Plus il y a de bâtiments qui la suivent, plus l’ensemble de la maquette devient lisible.</li>
+  </ol>
+  <h3 data-i18n>Qui voit quoi</h3>
+  <figure class="om-ill om-small">
+  <svg viewBox="0 0 560 150" aria-hidden="true" focusable="false">
+    <line class="ground" x1="20" y1="112" x2="540" y2="112"/>
+    <g class="lv1"><rect class="pub" x="40" y="46" width="84" height="66"/><text class="num" x="82" y="134">1</text></g>
+    <g class="lv2"><rect class="solid" x="172" y="46" width="84" height="66"/><g class="glass"><rect x="182" y="54" width="11" height="14"/><rect x="201" y="54" width="11" height="14"/><rect x="220" y="54" width="11" height="14"/><rect x="239" y="54" width="11" height="14"/><rect x="182" y="78" width="11" height="14"/><rect x="201" y="78" width="11" height="14"/><rect x="220" y="78" width="11" height="14"/><rect x="239" y="78" width="11" height="14"/><rect x="182" y="98" width="11" height="10"/><rect x="239" y="98" width="11" height="10"/><rect x="207" y="96" width="14" height="16"/></g><text class="num" x="214" y="134">2</text></g>
+    <g class="lv3"><rect class="solid" x="304" y="46" width="84" height="66"/><path class="thin" d="M304 68H388M304 90H388M334 46V68M360 68V90M328 90V112M364 90V112M360 46V68"/><path class="thin" d="M338 90l4 -5.5h4l4 -5.5h4l4 -5.5h4"/><g class="lock" transform="translate(346 30)"><path d="M-4 0v-5a4 4 0 0 1 8 0"/><rect x="-7" y="0" width="14" height="10" rx="2"/></g><text class="num" x="346" y="134">3</text></g>
+    <g class="lv4"><rect class="solid" x="436" y="46" width="84" height="66"/><path class="thin" d="M436 68H520M436 90H520M466 46V68M492 68V90M460 90V112M496 90V112M492 46V68"/><path class="thin" d="M470 90l4 -5.5h4l4 -5.5h4l4 -5.5h4"/><path class="duct" d="M442 52H514M506 52V106M442 74H486M442 96H454"/><g class="dot"><circle cx="452" cy="60" r="2.5"/><circle cx="478" cy="82" r="2.5"/><circle cx="512" cy="100" r="2.5"/><circle cx="444" cy="104" r="2.5"/></g><g class="lock" transform="translate(478 30)"><path d="M-4 0v-5a4 4 0 0 1 8 0v5"/><rect x="-7" y="0" width="14" height="10" rx="2"/></g><text class="num" x="478" y="134">4</text></g>
+  </svg>
+  </figure>
+  <ol class="steps">
+    <li data-i18n><strong>La volumétrie, pour tout le monde.</strong> Le niveau le plus bas est un volume approximatif du bâtiment, même une simple boîte avec la bonne emprise au sol et la bonne hauteur. Assez pour les études de percées visuelles et d’ombrage et pour le contexte d’un nouveau projet. Pour les bâtiments sensibles, c’est peut-être tout ce qui sera partagé.</li>
+    <li data-i18n><strong>L’enveloppe, pour tout le monde.</strong> Les éléments extérieurs, sans aucun paramètre : murs, fenêtres et toitures, seulement leur forme.</li>
+    <li data-i18n><strong>Les intérieurs et les systèmes, seulement avec une raison.</strong> Les espaces intérieurs ou les principaux systèmes mécaniques sont partagés seulement quand il y a une raison publique claire, comme le plan d’étage d’une bibliothèque publique.</li>
+    <li data-i18n><strong>La maquette complète, seulement pour ceux qui en ont besoin.</strong> Le propriétaire du bâtiment, un acheteur et une équipe qui conçoit activement une rénovation reçoivent la maquette originale complète. Personne d’autre.</li>
+  </ol>
+
+  <h2 class="hi hi-check" data-i18n>Quelles données sont officielles</h2>
+  <p data-i18n>Beaucoup de concepteurs craignent que leurs maquettes servent à des fins qu’ils n’ont jamais acceptées, et ils hésitent à se porter garants des valeurs de leurs paramètres. C’est compréhensible : la plupart des maquettes d’aujourd’hui n’ont été faites selon aucun plan commun, donc leurs données n’ont jamais été pensées pour qu’on s’y fie. Une maquette commune fonctionne seulement si tout le monde sait à quelles valeurs se fier et qui en répond.</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 236" aria-hidden="true" focusable="false">
+    <rect width="640" height="236" fill="url(#omg)"/>
+    <path class="solid" d="M30 74h44l16 16v62H30z"/><path class="thin" d="M74 74v16h16"/><text class="tok ink" x="56" y="108">BEP</text>
+    <path class="a-use" d="M40 120h40M40 130h40M40 140h40"/>
+    <path class="a-lk" pathLength="1" style="--i:0" d="M90 120C134 120 132 96 176 96"/>
+    <path class="a-lk" pathLength="1" style="--i:1" d="M90 130C134 130 132 141 176 141"/>
+    <path class="a-lk" pathLength="1" style="--i:2" d="M90 140C134 140 132 171 176 171"/>
+    <rect class="solid" x="176" y="20" width="194" height="196" rx="5"/><line class="thin" x1="176" y1="82" x2="370" y2="82"/>
+    <g class="a-sofa"><rect x="245" y="34" width="56" height="22" rx="4"/><rect x="247" y="51" width="26" height="13" rx="2"/><rect x="273" y="51" width="26" height="13" rx="2"/><rect x="237" y="45" width="10" height="21" rx="3"/><rect x="299" y="45" width="10" height="21" rx="3"/><path d="M242 66v4M304 66v4"/></g>
+    <path class="a-dim" d="M237 76h72M237 73v6M309 73v6M318 34v32M315 34h6M315 66h6"/>
+    <path class="a-gh" d="M190 107h8v8h-8zM206 108h74v6h-74zM294 108h22v6h-22zM190 122h8v8h-8zM206 123h48v6h-48zM294 123h36v6h-36zM190 152h8v8h-8zM206 153h80v6h-80zM294 153h18v6h-18zM190 182h8v8h-8zM206 183h70v6h-70zM294 183h26v6h-26zM190 197h8v8h-8zM206 198h58v6h-58zM294 198h32v6h-32z"/>
+    <path class="a-row a-x" style="--i:0" d="M190 107h8v8h-8zM206 108h74v6h-74zM294 108h22v6h-22z"/>
+    <path class="a-row a-x" style="--i:1" d="M190 122h8v8h-8zM206 123h48v6h-48zM294 123h36v6h-36z"/>
+    <path class="a-row a-x" style="--i:2" d="M190 152h8v8h-8zM206 153h80v6h-80zM294 153h18v6h-18z"/>
+    <path class="a-row a-x" style="--i:3" d="M190 182h8v8h-8zM206 183h70v6h-70zM294 183h26v6h-26z"/>
+    <path class="a-row a-x" style="--i:4" d="M190 197h8v8h-8zM206 198h58v6h-58zM294 198h32v6h-32z"/>
+    <path class="a-row" d="M190 92h8v8h-8zM206 93h62v6h-62zM294 93h30v6h-30z"/><path class="a-on" style="--i:0" d="M190 92h8v8h-8zM206 93h62v6h-62zM294 93h30v6h-30z"/><g transform="translate(350 96)"><g class="a-st" style="--i:0"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="a-row" d="M190 137h8v8h-8zM206 138h56v6h-56zM294 138h28v6h-28z"/><path class="a-on" style="--i:1" d="M190 137h8v8h-8zM206 138h56v6h-56zM294 138h28v6h-28z"/><g transform="translate(350 141)"><g class="a-st" style="--i:1"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="a-row" d="M190 167h8v8h-8zM206 168h44v6h-44zM294 168h34v6h-34z"/><path class="a-on" style="--i:2" d="M190 167h8v8h-8zM206 168h44v6h-44zM294 168h34v6h-34z"/><g transform="translate(350 171)"><g class="a-st" style="--i:2"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <path class="border" d="M409 24V212"/><path class="a-arr" d="M396 44h26M416 38l6 6-6 6"/>
+    <rect class="solid" x="448" y="74" width="180" height="104" rx="5"/>
+    <g class="tag"><line x1="538" y1="74" x2="538" y2="54"/><circle cx="538" cy="74" r="3"/><rect x="516" y="36" width="44" height="19" rx="4"/><text x="538" y="49" text-anchor="middle">.rvt</text></g>
+    <g class="a-mv" style="--i:0;--dy:-4px"><path class="a-on2" d="M458 96h8v8h-8zM474 97h62v6h-62zM562 97h30v6h-30z"/><g transform="translate(618 100)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <g class="a-mv" style="--i:1;--dy:15px"><path class="a-on2" d="M458 122h8v8h-8zM474 123h56v6h-56zM562 123h28v6h-28z"/><g transform="translate(618 126)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <g class="a-mv" style="--i:2;--dy:19px"><path class="a-on2" d="M458 148h8v8h-8zM474 149h44v6h-44zM562 149h34v6h-34z"/><g transform="translate(618 152)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+  </svg>
+  </figure>
+  <ul>
+    <li data-i18n><strong>Les usages BIM approuvés rendent les données officielles.</strong> Le plan énumère les usages BIM que le donneur d’ouvrage a approuvés. Les paramètres dont ces usages ont besoin sont officiels : le concepteur responsable les approuve et les scelle, et il en répond s’ils sont faux. La section contractuelle du générateur de PGB précise déjà que les maquettes conviennent seulement aux usages BIM du plan et que tout autre usage se fait aux risques de l’utilisateur.</li>
+    <li data-i18n><strong>Ce qui sort des usages approuvés reste hors de la maquette.</strong> Une famille de canapé n’a pas besoin de la longueur de chaque coussin; elle a besoin de ses dimensions hors tout. Beaucoup de familles de fabricants arrivent avec des centaines de paramètres qu’aucun usage approuvé ne demande. On les retire avant la remise, pour qu’il ne reste que des données dont quelqu’un répond.</li>
+    <li data-i18n><strong>Une seule liste officielle de paramètres par type d’équipement.</strong> Pour les ascenseurs, les luminaires, les refroidisseurs et le reste, la liste nationale dit quels paramètres sont nécessaires. Une famille qui ne s’y conforme pas est refaite, par son fabricant ou par le concepteur qui l’a choisie.</li>
+  </ul>
+  <p class="note" data-i18n>Deux outils aideraient, et ils sont prévus comme travaux distincts : un module d’extension Revit qui retire des familles les types et les paramètres inutilisés, et une bibliothèque de familles normalisée qui donne une seule bonne façon de modéliser les portes, les murs, les planchers, les toitures et leurs couches de matériaux, tout en laissant place à des produits et à des usages BIM différents.</p>
+
+  <h2 class="hi hi-export" data-i18n>Faire passer les maquettes existantes</h2>
+  <p data-i18n>Beaucoup de maquettes existent déjà, faites selon toutes sortes de normes, ou aucune. On ne peut pas toutes les refaire à la main. Le passage se ferait de deux façons à la fois, et chaque valeur indiquerait d’où elle vient.</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 230" aria-hidden="true" focusable="false">
+    <rect width="640" height="230" fill="url(#omg)"/>
+    <g transform="rotate(-5 66 66)"><rect class="mass" x="36" y="42" width="60" height="48" rx="2"/><path class="b-scr" d="M44 54h44M44 64h30M44 74h38"/></g>
+    <g transform="rotate(4 78 118)"><rect class="mass" x="48" y="94" width="60" height="48" rx="8"/><path class="b-scr" d="M58 104h10v10h-10zM74 104h10v10h-10zM90 104h8v10h-8zM58 122h10v10h-10zM74 122h10v10h-10z"/></g>
+    <g transform="rotate(-3 62 170)"><rect class="mass" x="32" y="146" width="60" height="48"/><path class="b-scr" d="M40 186l14-32M54 186l14-32M68 186l14-32"/></g>
+    <path class="link" d="M122 118H184M258 118H318"/><path class="a-arr" d="M310 112l6 6-6 6"/>
+    <rect class="b-box" x="190" y="87" width="62" height="62" rx="12"/><path class="b-spark" d="M218 100c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17zM238 98c1 4 2 5 6 6-4 1-5 2-6 6-1-4-2-5-6-6 4-1 5-2 6-6z"/>
+    <line class="ground" x1="322" y1="192" x2="616" y2="192"/>
+    <g class="b-bd" style="--i:0"><rect class="b-cv" x="338" y="120" width="58" height="72"/><path class="b-cvl" d="M338 142h58M338 164h58M338 186h58"/><g transform="translate(367 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-bd" style="--i:1"><rect class="b-cv" x="424" y="132" width="76" height="60"/><path class="b-cvl" d="M424 154h76M424 176h76"/><g transform="translate(462 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-bd" style="--i:2"><rect class="b-cv" x="528" y="104" width="70" height="88"/><path class="b-cvl" d="M528 126h70M528 148h70M528 170h70"/><g transform="translate(563 210)"><circle class="b-tc" r="7.5"/><path class="b-tl" d="M-4 .6q2-3.4 4-.6t4-.6"/></g></g>
+    <g class="b-new"><rect class="solid" x="424" y="96" width="76" height="36"/><g class="glass"><rect x="433" y="105" width="9" height="16"/><rect x="450" y="105" width="9" height="16"/><rect x="467" y="105" width="9" height="16"/><rect x="484" y="105" width="9" height="16"/></g></g><g transform="translate(462 80)"><g class="b-st"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
+    <rect class="b-c1" style="--i:0" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:0;--x:367px" x="-6" y="-7" width="12" height="14" rx="1"/>
+    <rect class="b-c1" style="--i:1" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:1;--x:462px" x="-6" y="-7" width="12" height="14" rx="1"/>
+    <rect class="b-c1" style="--i:2" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:2;--x:563px" x="-6" y="-7" width="12" height="14" rx="1"/>
+  </svg>
+  </figure>
+  <ol class="steps">
+    <li data-i18n><strong>Le nouveau travail est scellé.</strong> Quand un bâtiment est rénové, tout ce que le projet crée ou modifie suit la norme commune et est approuvé et scellé par ses concepteurs. Ces valeurs deviennent officielles.</li>
+    <li data-i18n><strong>L’ancien travail est converti, et marqué comme converti.</strong> Les maquettes existantes peuvent être arrimées en lot à la norme commune, fort probablement avec l’aide de l’IA. Les valeurs converties sont utiles, mais pas officielles : elles portent la mention « converti, non scellé » jusqu’à ce qu’un projet ultérieur les vérifie et les scelle.</li>
+    <li data-i18n><strong>Tout le monde voit la différence.</strong> Quiconque consulte la maquette commune peut distinguer une valeur scellée d’une valeur convertie, et décider jusqu’où s’y fier.</li>
+  </ol>
+
+  <h2 class="hi hi-terrain" data-i18n>Le terrain aussi : une maquette commune du sol</h2>
+  <p data-i18n>La même idée vaut pour le sol sur lequel reposent les bâtiments. Aujourd’hui, chaque projet refait le relevé de son terrain, et le relevé finit dans un tiroir à la fin du projet.</p>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 236" aria-hidden="true" focusable="false">
+    <defs><path id="omt" d="M30 28C120 16 180 40 250 30S400 12 470 28 570 40 610 24M30 46C110 32 170 62 250 48S400 28 470 46 570 58 610 40M30 64C100 52 180 80 260 66S410 46 480 64 560 76 610 60M30 82C110 70 190 98 270 84S420 64 490 82 570 94 610 80"/><clipPath id="omm"><rect x="30" y="20" width="580" height="80" rx="6"/></clipPath><clipPath id="oms"><rect x="190" y="30" width="90" height="60"/></clipPath></defs>
+    <rect width="640" height="236" fill="url(#omg)"/>
+    <rect class="land" x="30" y="20" width="580" height="80" rx="6"/><g class="c-cont" clip-path="url(#omm)"><use href="#omt"/></g>
+    <rect class="c-ico" x="40" y="29" width="36" height="34" rx="4"/><path class="ln c-gov" d="M47 43l11-8 11 8zM50 46v9M55.3 46v9M60.7 46v9M66 46v9M46 58h24"/>
+    <rect class="c-slot" x="190" y="30" width="90" height="60"/>
+    <path class="a-arr" d="M172 108v28M166 130l6 6 6-6M298 138v-28M292 116l6-6 6 6"/>
+    <line class="ground" x1="344" y1="204" x2="604" y2="204"/><circle class="tree" cx="372" cy="186" r="11"/><line class="ln" x1="372" y1="197" x2="372" y2="204"/>
+    <g class="c-mod"><rect class="pub" x="416" y="152" width="74" height="52"/><path class="c-fl" d="M416 178h74"/><path class="c-mound" d="M510 204q38-44 76 0z"/></g>
+    <rect class="c-frame" x="190" y="146" width="90" height="60"/>
+    <g transform="translate(0 116)"><g class="c-t1"><rect class="c-tb" x="190" y="30" width="90" height="60"/><g class="c-cont" clip-path="url(#oms)"><use href="#omt"/></g><g class="c-mod"><rect class="pub" x="204" y="42" width="30" height="26"/><ellipse class="c-hill" cx="256" cy="68" rx="15" ry="10"/><ellipse class="c-hill" cx="256" cy="68" rx="7" ry="4.5"/></g><rect class="c-te" x="190" y="30" width="90" height="60"/></g></g>
+    <g class="c-t2"><rect class="c-tb" x="190" y="30" width="90" height="60"/><g class="c-cont" clip-path="url(#oms)"><use href="#omt"/></g><rect class="pub" x="204" y="42" width="30" height="26"/><ellipse class="c-hill" cx="256" cy="68" rx="15" ry="10"/><ellipse class="c-hill" cx="256" cy="68" rx="7" ry="4.5"/><rect class="c-te" x="190" y="30" width="90" height="60"/></g>
+  </svg>
+  </figure>
+  <ul>
+    <li data-i18n><strong>Le gouvernement détient la version centrale.</strong> Une maquette du terrain presque à jour en continu, tenue par un organisme public selon une seule norme.</li>
+    <li data-i18n><strong>Un projet reçoit sa part.</strong> Au départ, l’équipe de conception reçoit le terrain de son site et des environs, au lieu de les relever ou de les décalquer de nouveau.</li>
+    <li data-i18n><strong>Qui modifie le sol le met à jour.</strong> Un concepteur ou un entrepreneur qui nivelle un site, ajoute une butte ou déplace une conduite remet sa part, mise à jour selon la norme. Quand le gouvernement fait les travaux lui-même, ce sont ses propres entrepreneurs qui mettent leur part à jour. Personne ne répond de tout le terrain, seulement des changements que ses propres travaux ont causés.</li>
+  </ul>
+  <p data-i18n>Le Canada part déjà avec une bonne longueur d’avance. La stratégie d’élévation de Ressources naturelles Canada a intégré des données lidar aéroportées <q>couvrant 99 des 100 plus grandes villes du Canada</q>, dans des zones où <q>vit plus de 96 % de la population du Canada</q>, et les publie sous forme de modèles de terrain ouverts à une résolution de 1 à 2 mètres.<sup><a href="#s17">17</a></sup> Ce qui manque, c’est le trajet du retour : un relevé fait aux quelques années est un instantané, et rien ne renvoie encore les changements de chaque projet dans ce relevé.</p>
+
+  <div class="box key">
+    <h2 class="hi hi-bulb" data-i18n>L’idée en bref</h2>
+    <ul>
+      <li data-i18n><strong>Argent public, maquette publique.</strong> Un bâtiment payé avec les taxes remet sa maquette originale, et une couche publique sans risque de celle-ci rejoint la maquette de la ville.</li>
+      <li data-i18n><strong>L’obligation suit le bâtiment.</strong> Quiconque en devient propriétaire ou le rénove ensuite garde la couche publique à jour.</li>
+      <li data-i18n><strong>Les données officielles ont un répondant.</strong> Les valeurs exigées par les usages BIM approuvés sont scellées par les concepteurs, qui en répondent. Tout le reste est exclu, et les anciennes données converties en lot sont marquées comme non encore scellées.</li>
+      <li data-i18n><strong>Un seul ensemble de noms.</strong> Le même paramètre, avec le même identifiant, veut dire la même chose sur chaque projet et pour chaque firme.</li>
+      <li data-i18n><strong>Des couches, pas un seul règlement.</strong> Les normes internationales à la base, un dictionnaire national au milieu, et le plan de chaque donneur d’ouvrage au-dessus, qui choisit les usages BIM et les niveaux de développement dont il a besoin.</li>
+      <li data-i18n><strong>Une grande maquette, faite de plusieurs.</strong> Chaque bâtiment garde sa propre maquette native comme référence. La maquette commune, ce sont leurs couches publiques, réunies par des noms, des identifiants et des coordonnées d’arpentage communs.</li>
+      <li data-i18n><strong>Bien des outils existent déjà. Le contenu convenu, non.</strong> Personne ne s’est encore entendu sur la liste réelle des paramètres (les champs de données nommés que porte une maquette) que tous les donneurs d’ouvrage demandent.</li>
+      <li data-i18n><strong>PGB ouvert écrit les règles; il n’héberge pas la base de données.</strong> Les donneurs d’ouvrage, les villes et les plateformes qu’ils choisissent stockeraient et vérifieraient la maquette réunie.</li>
+    </ul>
+  </div>
+
+  <h2 class="hi hi-issue" data-i18n>Pourquoi ça ne se fait pas aujourd’hui</h2>
+  <p data-i18n>Ce n’est l’échec de personne. C’est ainsi que l’industrie s’est développée. Chaque donneur d’ouvrage rédige ses propres exigences BIM, donc chacun a tendance à nommer les choses à sa façon. Les firmes se bâtissent ensuite leurs propres gabarits pour chaque donneur d’ouvrage, et les données qui reviennent à la remise ne collent qu’au chiffrier de ce donneur d’ouvrage.</p>
+  <p data-i18n>Au Canada, il y a une deuxième raison : la construction relève des provinces et des territoires. Le Conseil national de recherches rappelle que les codes modèles nationaux du Canada <q>n’ont pas force de loi tant qu’ils ne sont pas adoptés par les provinces et les territoires</q>.<sup><a href="#s1">1</a></sup> Un ensemble commun de données BIM grandirait probablement de la même façon, par des donneurs d’ouvrage qui choisissent de l’adopter. C’est plus difficile qu’il n’y paraît : le rapport national de 2024 de buildingSMART Canada et du Conseil national de recherches note que les pays de tête y sont arrivés par des <q>obligations réglementaires</q>, et Singapour et le Japon, plus bas, en sont des exemples.<sup><a href="#s15">15</a></sup></p>
+  <p data-i18n>Les normes dont on dispose décrivent surtout comment échanger et gérer l’information, pas ce qu’est cette information. La partie 2 de l’ISO 19650, publiée comme norme canadienne en novembre 2024, établit comment l’information est gérée pendant la réalisation d’un projet; son domaine d’application ne comprend pas de liste de paramètres.<sup><a href="#s2">2</a></sup> L’ISO 23386 établit comment définir des propriétés et tenir des dictionnaires de données liés, et dit clairement que fournir leur contenu <q>ne fait pas partie du domaine d’application</q> de la norme.<sup><a href="#s3">3</a></sup></p>
+  <p data-i18n>La base de données nationale ouverte sur les bâtiments que nous avons trouvée, ce sont surtout des contours sur une carte. La Base de données ouvertes sur les immeubles de Statistique Canada est une collection harmonisée de données ouvertes sur les bâtiments qui contient <q>principalement des empreintes de bâtiments</q>; sa version actuelle compte environ 4,4 millions d’empreintes de sept provinces et d’un territoire.<sup><a href="#s4">4</a></sup> C’est un bon début, et ça montre à quel point on est loin d’un registre national de ce qu’il y a à l’intérieur de ces empreintes.</p>
+
+  <h2 class="hi hi-firm" data-i18n>Qui y travaille déjà</h2>
+  <p data-i18n>L’idée de réunir les données des bâtiments à l’échelle d’une ville ou d’un pays n’est pas nouvelle. Plusieurs pays ont des programmes publics en ce sens, chacun à sa façon.</p>
+  <ul class="evidence">
+    <li data-i18n><strong>Royaume-Uni.</strong> En décembre 2018, le Centre for Digital Built Britain a publié les Gemini Principles pour orienter un jumeau numérique national, qu’il décrivait comme <q>un écosystème de jumeaux numériques reliés par des données partagées de façon sécuritaire</q>.<sup><a href="#s5">5</a></sup> Le centre a terminé sa mission de cinq ans et a fermé à la fin de septembre 2022; ses principes restent une liste de vérification utile.<sup><a href="#s5">5</a></sup></li>
+    <li data-i18n><strong>Singapour.</strong> CORENET X est <q>un guichet numérique intégré unique pour l’approbation des travaux de construction</q>, et ses dépôts BIM utilisent IFC+SG, une version singapourienne du format ouvert IFC, que l’autorité de planification appelle <q>le format de dépôt openBIM</q>.<sup><a href="#s6">6</a></sup> Le dépôt obligatoire a commencé le 1<sup>er</sup> octobre 2025 pour les nouveaux projets de 30 000 m² et plus, et depuis le 1<sup>er</sup> octobre 2026, il vise les nouveaux projets de 5 000 m² et plus; les projets plus petits n’y sont pas tenus pour l’instant.<sup><a href="#s6">6</a></sup><sup><a href="#s7">7</a></sup> C’est un système de permis, pas une maquette réunie de la ville, mais les grands bâtiments neufs arrivent maintenant au gouvernement dans le même format ouvert.</li>
+    <li data-i18n><strong>Japon.</strong> Depuis avril 2026, une demande de permis de construire peut s’appuyer sur le BIM : les dessins PDF tirés de la maquette sont examinés, et un fichier IFC de la même maquette est fourni pour référence. L’examen des données BIM elles-mêmes est prévu pour le printemps 2029.<sup><a href="#s8">8</a></sup> Par ailleurs, le projet PLATEAU du ministère publie en données ouvertes des maquettes 3D de quelque 250 villes, dans un format fondé sur CityGML.<sup><a href="#s9">9</a></sup> Son manuel BIM, rendu à la version 4.0, explique comment convertir une maquette BIM en bâtiment PLATEAU au moyen de l’IFC et l’intégrer à la maquette de la ville, avec des notes sur l’exportation depuis Revit et Archicad.<sup><a href="#s10">10</a></sup> C’est la procédure publiée la plus proche que nous ayons trouvée pour ajouter un bâtiment BIM à une maquette de ville.</li>
+    <li data-i18n><strong>Finlande.</strong> Ryhti, le système national d’information sur l’environnement bâti, <q>réunit en un seul endroit les données sur l’aménagement du territoire et la construction</q> provenant des systèmes municipaux et de l’administration centrale. Ses services de stockage de données ont ouvert en 2024, et les municipalités et les conseils régionaux commenceront à fournir des données au plus tard à la fin de 2028.<sup><a href="#s11">11</a></sup></li>
+    <li data-i18n><strong>buildingSMART.</strong> Le buildingSMART Data Dictionary (bSDD) est <q>une collection de dictionnaires de données interreliés, avec des définitions de termes pour décrire l’environnement bâti</q>, offerte gratuitement. Son contenu <q>est publié par des organismes indépendants et couvre des classifications internationales, des normes nationales et des ententes propres à des entreprises</q>, et un module d’extension Revit est offert.<sup><a href="#s12">12</a></sup> L’IFC (ISO 16739-1) est le format de fichier ouvert pour échanger des maquettes entre logiciels,<sup><a href="#s13">13</a></sup> même si sa prochaine version, IFC 5, en est encore à la version alpha,<sup><a href="#s18">18</a></sup> et l’IDS est la <q>norme fondée sur XML, interprétable par ordinateur</q> de buildingSMART pour énoncer ce qu’un fichier IFC doit contenir, afin que des logiciels puissent le vérifier.<sup><a href="#s14">14</a></sup></li>
+    <li data-i18n><strong>Canada.</strong> Le rapport de 2024 de buildingSMART Canada et du Conseil national de recherches indique qu’<q>un dictionnaire de données canadien</q> pourrait être <q>arrimé aux normes mondiales</q>, pour que les firmes qui travaillent de part et d’autre des frontières <q>rencontrent un minimum de friction</q>.<sup><a href="#s15">15</a></sup> Il ajoute qu’avec <q>un dictionnaire de données arrimé à l’échelle mondiale, le Canada peut harmoniser les classifications, les définitions et les terminologies dans de multiples secteurs et industries</q>.<sup><a href="#s15">15</a></sup> Sur les obligations, il suggère que le Canada <q>pourrait envisager</q> de les imposer pour les projets publics.<sup><a href="#s15">15</a></sup> Nous n’avons trouvé encore aucun dictionnaire canadien public de ce genre.</li>
+  </ul>
+
+  <h2 class="hi hi-milestone" data-i18n>Le Canada peut mener au lieu d’attendre</h2>
+  <p data-i18n>Jusqu’ici, les documents nationaux du Canada recommandent et envisagent; ils ne décident pas. C’est ainsi que fonctionnent les organismes de consensus, et c’est lent. Singapour et le Japon n’ont pas attendu une entente mondiale : chacun a écrit ses propres règles nationales et les a mises en pratique sur de vrais permis.<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup></p>
+  <p data-i18n>Le Canada peut faire de même. Rédiger le dictionnaire, l’utiliser sur les projets publics, le publier ouvertement, et inviter les autres provinces et les autres pays à le commenter, à le réutiliser ou à y arrimer le leur. Une norme qui fonctionne et que d’autres peuvent améliorer avance plus vite qu’une norme parfaite encore en discussion. Chaque pays qui adopte la même norme ouverte ajoute ses bâtiments à la même maquette commune, et c’est ainsi que la maquette d’une ville peut devenir celle du monde. Les paramètres partagés, les règles de plan et les profils de pays de PGB ouvert sont une première ébauche que n’importe qui peut mettre à l’essai dès aujourd’hui.</p>
+
+  <h2 class="hi hi-layers" data-i18n>Comment les couches s’emboîtent</h2>
+  <p data-i18n>Un « plan de gestion BIM international unifié » ne veut pas dire que Tokyo et Montréal signent le même document. Ça veut dire qu’elles bâtissent sur les mêmes couches et n’écrivent leurs propres règles que là où elles diffèrent vraiment.</p>
+  <div class="layers">
+    <div data-i18n><b>1. International</b> Ce qui fonctionne vaut la peine d’être réutilisé : l’IDS pour des exigences que les logiciels peuvent vérifier, le BCF pour les problèmes, le bSDD pour les définitions publiées et l’ISO 19650 pour la gestion de l’information. Le format d’échange, lui, n’est pas réglé. L’IFC est la norme ouverte d’aujourd’hui, mais il est difficile à implanter et difficile à lire, et buildingSMART qualifie encore les exemples de sa prochaine version de <q>non adaptés à un usage en production</q>.<sup><a href="#s18">18</a></sup> Le Canada ne devrait pas le voir comme la réponse définitive (<a href="../../formats/fr/">voir pourquoi un format de fichier ne réglera pas le BIM flou</a>).</div>
+    <div data-i18n><b>2. National</b> Un seul dictionnaire de paramètres, dans les langues du pays, avec des identifiants fixes, arrimé à l’IFC et publié dans le bSDD. Il contient aussi les codes de classification et les règles du pays : le système de coordonnées des relevés de terrain, les jours fériés, les étapes d’examen des permis. Certaines tables de classification sont sous licence de leur éditeur, ce qu’un dictionnaire national ouvert doit respecter. Dans PGB ouvert, ces règles sont des profils de pays (Canada, Japon).</div>
+    <div data-i18n><b>3. Donneur d’ouvrage</b> Le plan de chaque donneur d’ouvrage choisit les usages BIM dont il a besoin, les éléments, le niveau de développement à chaque étape, et qui fait quoi. Deux donneurs d’ouvrage peuvent demander des quantités de données différentes et quand même utiliser les mêmes noms pour ce qu’ils demandent.</div>
+  </div>
+  <figure class="om-ill">
+  <svg viewBox="0 0 640 250" aria-hidden="true" focusable="false">
+    <rect width="640" height="250" fill="url(#omg)"/>
+    <g class="lv1"><rect class="solid" x="70" y="190" width="530" height="43" rx="5"/><rect class="off" x="96" y="201" width="56" height="21" rx="4"/><text class="tok" x="124" y="215.5">IDS</text><rect class="off" x="162" y="201" width="56" height="21" rx="4"/><text class="tok" x="190" y="215.5">BCF</text><rect class="off" x="228" y="201" width="64" height="21" rx="4"/><text class="tok" x="260" y="215.5">bSDD</text><rect class="off" x="302" y="201" width="96" height="21" rx="4"/><text class="tok" x="350" y="215.5">ISO 19650</text><text class="num" x="44" y="216">1</text></g>
+    <g class="lv2"><rect class="pub" x="70" y="124" width="530" height="52" rx="5"/><text class="tok acc" x="106" y="154.5">OB_</text><g class="dot"><rect x="146" y="141" width="28" height="18" rx="3"/><rect x="186" y="141" width="28" height="18" rx="3"/><rect x="226" y="141" width="28" height="18" rx="3"/><rect x="266" y="141" width="28" height="18" rx="3"/><rect x="306" y="141" width="28" height="18" rx="3"/><rect x="346" y="141" width="28" height="18" rx="3"/><rect x="386" y="141" width="28" height="18" rx="3"/><rect x="426" y="141" width="28" height="18" rx="3"/><rect x="466" y="141" width="28" height="18" rx="3"/><rect x="506" y="141" width="28" height="18" rx="3"/></g><text class="num" x="44" y="155">2</text></g>
+    <g class="lv3"><rect class="solid" x="70" y="68" width="530" height="36" rx="5"/><path class="d-doc" d="M82 73h22l8 8v18H82z"/><text class="tok ink sm" x="97" y="95">BEP</text><path class="geo" d="M160 141V86M200 141V86M240 141V86M280 141V86M320 141V86M360 141V86M400 141V86M440 141V86M480 141V86M520 141V86"/><circle class="d-no" cx="160" cy="86" r="6"/><circle class="pip-on" cx="200" cy="86" r="6"/><circle class="pip-on" cx="240" cy="86" r="6"/><circle class="pip-on" cx="280" cy="86" r="6"/><circle class="d-no" cx="320" cy="86" r="6"/><circle class="d-no" cx="360" cy="86" r="6"/><circle class="d-no" cx="400" cy="86" r="6"/><circle class="pip-on" cx="440" cy="86" r="6"/><circle class="pip-on" cx="480" cy="86" r="6"/><circle class="pip-on" cx="520" cy="86" r="6"/><rect class="d-own" x="553" y="79" width="14" height="14" rx="3"/><path class="d-plus" d="M556.5 86h7M560 82.5v7"/></g>
+    <g class="lv4"><rect class="solid" x="70" y="20" width="530" height="36" rx="5"/><path class="d-doc" d="M82 25h22l8 8v18H82z"/><text class="tok ink sm" x="97" y="47">BEP</text><path class="geo" d="M160 80V38M200 80V38M240 80V38M280 80V38M320 80V38M360 80V38M400 80V38M440 80V38M480 80V38M520 80V38"/><circle class="pip-on" cx="160" cy="38" r="6"/><circle class="pip-on" cx="200" cy="38" r="6"/><circle class="pip-on" cx="240" cy="38" r="6"/><circle class="d-no" cx="280" cy="38" r="6"/><circle class="pip-on" cx="320" cy="38" r="6"/><circle class="d-no" cx="360" cy="38" r="6"/><circle class="d-no" cx="400" cy="38" r="6"/><circle class="pip-on" cx="440" cy="38" r="6"/><circle class="d-no" cx="480" cy="38" r="6"/><circle class="d-no" cx="520" cy="38" r="6"/><text class="num" x="44" y="67">3</text></g>
+  </svg>
+  </figure>
+  <p data-i18n>La règle qui rend la réunion possible est simple : un donneur d’ouvrage peut demander moins, ou ajouter ses propres paramètres, mais il ne peut pas renommer un paramètre commun ni donner un nouveau sens à un ancien nom.</p>
+
+  <h2 class="hi hi-plan" data-i18n>Ce que PGB ouvert a déjà</h2>
+  <p data-i18n>PGB ouvert a commencé comme outil de rédaction de plans, mais il contient déjà l’amorce de la couche nationale. Tout ce qui suit se trouve dans le dépôt public.</p>
+  <ul>
+    <li data-i18n><strong>Une liste de paramètres partagés avec des identifiants fixes.</strong> 397 paramètres partagés Revit avec le préfixe OB_, en version 0.1. Chacun a un seul nom et un seul GUID fixe (un code unique que Revit utilise pour reconnaître le paramètre), avec des libellés en anglais et en français. Le GUID découle du nom d’origine du paramètre et ne change pas quand on corrige un nom : le préfixe est passé de CA_ à OB_ en octobre 2026 et aucun GUID n’a changé.<sup><a href="#s16">16</a></sup></li>
+    <li data-i18n><strong>Un verrou sur ces noms.</strong> Chaque paramètre publié est inscrit avec son GUID et son type de données, et une vérification automatique refuse tout changement qui en renomme un, en supprime un ou lui donne un autre GUID. Un paramètre dont on ne veut plus est retiré du service, jamais supprimé. <a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">Les règles, et comment demander un changement (en anglais).</a></li>
+    <li data-i18n><strong>La couche publique, écrite dans le plan.</strong> Dans le générateur de PGB, le donneur d’ouvrage choisit ce que montre la couche publique : rien, une volumétrie approximative, l’enveloppe du bâtiment sans paramètres, ou davantage avec une raison écrite. Le plan dit aussi qui peut ouvrir la maquette complète.</li>
+    <li data-i18n><strong>Un identifiant de bâtiment, un identifiant de site et le terrain, dans chaque plan.</strong> Le plan consigne le numéro du bâtiment et le registre d’où il vient, le numéro de lot du site, la maquette de terrain que l’équipe reçoit et la partie qu’elle remet.</li>
+    <li data-i18n><strong>Un statut sur les données de chaque élément.</strong> Quatre paramètres facultatifs indiquent si les données d’un élément ont été scellées par son concepteur, converties d’une maquette plus ancienne ou sont d’origine inconnue, par qui et quand.</li>
+    <li data-i18n><strong>Une spécification du niveau de développement</strong> qui dit, par type d’élément, quelle géométrie et quels paramètres chaque niveau doit porter. <a href="../../lod/?lang=fr">Voir la page LOD.</a></li>
+    <li data-i18n><strong>Des codes de classification nord-américains.</strong> UniFormat II, MasterFormat 2012 et OmniClass Table 23, vérifiés par rapport aux tables publiées.</li>
+    <li data-i18n><strong>Des fichiers que tout outil peut lire.</strong> Le générateur de PGB exporte un fichier IDS, une table de correspondance des jeux de propriétés IFC pour l’exportateur de Revit et un fichier d’exigences, pour que les mêmes règles puissent être vérifiées dans Revit, dans l’IFC ou dans toute plateforme que le donneur d’ouvrage choisit. PGB ouvert ne vérifie pas lui-même les maquettes, et la voie IFC n’a pas encore été mise à l’essai sur une vraie exportation Revit.<sup><a href="#s16">16</a></sup></li>
+    <li data-i18n><strong>Des règles de nommage</strong> pour les vues, les niveaux, les matériaux et les familles. <a href="../../names/fr/">Voir les listes de noms.</a></li>
+    <li data-i18n><strong>Un réglage de pays</strong> qui modifie déjà le plan pour le Japon, pour vérifier qu’un seul ensemble de noms peut servir plus d’un pays.</li>
+  </ul>
+  <p data-i18n>Nous misons sur Revit d’abord, et c’est voulu : la maquette native reste la référence contractuelle, et c’est là que les données sont produites et tenues à jour. Les paramètres partagés sont la façon dont Revit porte le même champ dans tous les projets. Les copies IFC en sont tirées quand un usage en a besoin, et elles portent les mêmes noms dans leurs jeux de propriétés.</p>
+
+  <h2 class="hi hi-uses" data-i18n>Ce qui manque</h2>
+  <ul>
+    <li data-i18n><strong>Un registre des identifiants de bâtiment.</strong> Le plan consigne maintenant un identifiant de bâtiment et le registre d’où il vient. Reste à savoir quel registre une ville et une province reconnaîtraient toutes les deux; d’ici là, chaque donneur d’ouvrage utilise le sien.</li>
+    <li data-i18n><strong>Un dictionnaire publié.</strong> Les paramètres OB_ sont écrits dans le format d’importation du bSDD, en anglais et en français, mais pas encore téléversés dans le bSDD, donc les autres logiciels n’ont toujours pas d’endroit normalisé où les trouver.</li>
+    <li data-i18n><strong>Une version 1.0.</strong> Les noms et les GUID sont maintenant verrouillés, mais la liste porte encore le numéro de version 0.1 et elle grandit encore. La version 1.0 sera la première sur laquelle on demandera aux donneurs d’ouvrage de s’appuyer dans leurs contrats.</li>
+    <li data-i18n><strong>Une vraie réunion.</strong> Personne n’a encore réuni deux projets PGB ouvert de firmes différentes en un seul ensemble de données. C’est le premier essai qui compte.</li>
+    <li data-i18n><strong>La gouvernance.</strong> Un dictionnaire commun a besoin d’un organisme qui reçoit les demandes, les examine et publie les versions. L’ISO 23386 explique comment; nous n’avons trouvé personne au Canada qui le fait déjà pour une liste de paramètres comme celle-ci. PGB ouvert a écrit ses propres règles pour l’instant.<sup><a href="#s3">3</a></sup></li>
+  </ul>
+
+  <h2 class="hi hi-steps" data-i18n>Les étapes, dans l’ordre</h2>
+  <ol class="steps">
+    <li data-i18n><strong>Figer les noms.</strong> Le verrou est en place; il reste à publier la version 1.0 de la liste OB_. Dès lors, un nom et son GUID ne sont jamais réutilisés pour autre chose; les changements ne font qu’ajouter de nouveaux paramètres ou retirer d’anciens.</li>
+    <li data-i18n><strong>Écrire la couche publique dans le plan.</strong> Fait : le générateur de PGB permet au donneur d’ouvrage de régler ce que montre la couche publique, jusqu’à chaque type d’élément et chaque paramètre, pour que chaque firme sache dès le premier jour ce qui sera partagé.</li>
+    <li data-i18n><strong>Ajouter un identifiant de bâtiment et de site</strong> à chaque plan, à côté du système de coordonnées et du point de levé que le plan demande déjà, pour qu’une remise puisse être placée sur la carte et rapprochée des propres registres de la ville. Fait.</li>
+    <li data-i18n><strong>Publier le dictionnaire dans le bSDD</strong>, arrimé aux propriétés IFC, en anglais et en français, pour que d’autres logiciels et d’autres pays puissent le trouver et le réutiliser. Les fichiers sont prêts; le téléversement n’est pas fait.</li>
+    <li data-i18n><strong>Un projet pilote dans une ville.</strong> Une ville exige le même jeu de paramètres PGB ouvert sur ses propres projets pendant quelques années. À chaque remise, elle garde la maquette originale, publie la couche publique et vérifie que deux bâtiments de deux firmes répondent de la même façon à la même question.</li>
+    <li data-i18n><strong>La tenir à jour.</strong> Chaque rénovation et chaque changement de propriétaire part de la maquette d’archives (la maquette mise à jour pour correspondre à ce qui a été construit) et remet une couche publique à jour. Sinon, la maquette commune devient périmée dès la première rénovation, comme n’importe quelle exportation.</li>
+    <li data-i18n><strong>Remettre le terrain et le récupérer.</strong> Chaque plan nomme la portion de terrain que le projet reçoit et la zone qu’il doit remettre à jour, dans le système de coordonnées que le plan fixe déjà. Fait.</li>
+    <li data-i18n><strong>Marquer chaque valeur.</strong> Ajouter un statut que la maquette commune peut lire, pour qu’une valeur scellée, une valeur convertie et une valeur inconnue ne soient jamais confondues. Fait par élément; un statut par valeur reste à venir.</li>
+    <li data-i18n><strong>Grandir par l’adoption.</strong> D’autres donneurs d’ouvrage de la province, puis d’autres provinces, adoptent la même couche nationale. Un organisme comme buildingSMART Canada, ou un organisme public, prend en charge son entretien.</li>
+    <li data-i18n><strong>Publier d’abord, inviter les autres.</strong> Mettre le dictionnaire canadien dans le bSDD et inviter d’autres pays à s’y arrimer ou à l’améliorer, pour qu’une firme qui travaille au Canada et au Japon remplisse les mêmes champs une seule fois.</li>
+    <li data-i18n><strong>Garder le format d’échange ouvert au changement.</strong> Demander la maquette native, plus le format d’échange dont un usage BIM a vraiment besoin. Si un meilleur format ouvert que l’IFC apparaît, les noms communs suivent sans changement.</li>
+  </ol>
+
+  <h2 class="hi hi-lock" data-i18n>Les problèmes difficiles</h2>
+  <ul>
+    <li data-i18n><strong>La sécurité.</strong> Une maquette réunie des prisons, des hôpitaux et des usines de traitement d’eau d’une ville est une chose sensible. Le plan doit dire qui voit quelles couches, et certaines données ne devraient jamais quitter le donneur d’ouvrage. Même la définition britannique d’un jumeau numérique national parle de <q>données partagées de façon sécuritaire</q>.<sup><a href="#s5">5</a></sup></li>
+    <li data-i18n><strong>Transmettre l’obligation au prochain propriétaire.</strong> Un contrat de construction lie ceux qui l’ont signé, pas un futur acheteur. Obliger chaque nouveau propriétaire à garder la couche publique à jour exigerait probablement une règle publique, comme un règlement municipal ou une condition rattachée aux permis. C’est aux villes et aux provinces d’en décider.</li>
+    <li data-i18n><strong>Sceller des données.</strong> Les concepteurs scellent déjà des dessins. Se porter garant des valeurs de paramètres est nouveau pour la plupart des firmes et pour leurs assureurs, et ça demande des limites claires : les usages approuvés et le niveau de développement inscrits au plan.</li>
+    <li data-i18n><strong>La conversion en lot peut se tromper.</strong> L’IA peut associer rapidement d’anciens paramètres à de nouveaux noms, mais elle fera des erreurs. C’est pourquoi les valeurs converties restent marquées jusqu’à ce qu’un concepteur les vérifie.</li>
+    <li data-i18n><strong>Ce qui est public.</strong> Même une enveloppe ou un système mécanique peut être sensible pour certains bâtiments. Chaque donneur d’ouvrage, avec la ville, doit tracer la ligne, type de bâtiment par type de bâtiment.</li>
+    <li data-i18n><strong>À qui appartiennent les données.</strong> Les maquettes sont produites par des firmes sous contrat. Le donneur d’ouvrage a besoin d’une licence pour les réutiliser et les réunir; la section contractuelle du générateur de PGB couvre déjà les licences, la confidentialité et les renseignements personnels.</li>
+    <li data-i18n><strong>Les firmes qui n’utilisent pas Revit.</strong> La liste est écrite sous forme de paramètres partagés Revit. Les firmes qui utilisent d’autres logiciels livreraient les mêmes noms au moyen de jeux de propriétés IFC (des groupes nommés de données dans un fichier IFC), et cette voie n’est pas encore mise à l’essai.</li>
+    <li data-i18n><strong>Les bâtiments plus anciens.</strong> La plupart des bâtiments n’ont aucune maquette. Ils rejoindraient l’ensemble commun lentement, au fil des rénovations ou des relevés.</li>
+    <li data-i18n><strong>Les langues.</strong> Le Canada a besoin de chaque libellé en anglais et en français, et un ensemble international en demande davantage. PGB ouvert garde un seul identifiant et ne traduit que les libellés.</li>
+    <li data-i18n><strong>Le coût et la patience.</strong> Un dictionnaire commun ne rapporte qu’une fois que beaucoup de projets l’utilisent. Les premiers donneurs d’ouvrage assument le coût d’ouvrir la voie.</li>
+  </ul>
+
+  <h2 class="hi hi-info" data-i18n>Ce que nous ne disons pas</h2>
+  <ul>
+    <li data-i18n>Nous ne disons pas que tout devrait se trouver dans un seul fichier Revit. La maquette commune, ce sont de nombreuses maquettes réunies par des noms communs.</li>
+    <li data-i18n>Nous ne disons pas que chaque détail d’un bâtiment devrait être public. Seule une couche publique sans risque est partagée; la maquette complète reste chez le donneur d’ouvrage.</li>
+    <li data-i18n>Nous ne disons pas que l’IFC est l’aboutissement. Les noms communs comptent plus que le fichier qui les porte.</li>
+    <li data-i18n>Nous ne disons pas qu’un format de fichier règle ça. Un format transporte des données; il ne décide pas lesquelles. <a href="../../formats/fr/">Voir pourquoi un format de fichier ne réglera pas le BIM flou.</a></li>
+    <li data-i18n>Nous ne disons pas que PGB ouvert gérera la base de données nationale. PGB ouvert rédige des plans que d’autres plateformes peuvent vérifier et stocker.</li>
+    <li data-i18n>Nous ne disons pas qu’un seul organisme détiendrait une maquette du monde. Chaque donneur d’ouvrage, chaque ville et chaque pays garde ses propres maquettes; ce qu’ils partagent, c’est la norme et les couches publiques.</li>
+    <li data-i18n>Nous ne disons pas qu’un pays a terminé ce travail. Chacun des exemples ci-dessus est en cours.</li>
+  </ul>
+
+  <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
+  <p class="note" data-i18n>Chaque lien ci-dessous a été ouvert et vérifié le 6 décembre 2026. Les numéros de page sont ceux du PDF. Les citations sont traduites de l’original.</p>
+  <ol class="sources">
+    <li id="s1">National Research Council Canada, <a href="https://nrc.canada.ca/en/corporate/planning-reporting/evaluation-nrcs-codes-canada"><cite>Evaluation of NRC's Codes Canada</cite></a>, <span data-i18n>page datée du 2021-02-23</span>.</li>
+    <li id="s2">Standards Council of Canada, <a href="https://scc-ccn.ca/standardsdb/standards/4033466">CAN/CGSB/CSA-ISO 19650-2:24</a>, 2024-11-30.</li>
+    <li id="s3">ISO, <a href="https://www.iso.org/standard/75401.html">ISO 23386:2020</a>, <cite>Methodology to describe, author and maintain properties in interconnected data dictionaries</cite>, <span data-i18n>résumé; confirmé en 2025</span>.</li>
+    <li id="s4">Statistics Canada, <a href="https://www150.statcan.gc.ca/n1/en/catalogue/34260001"><cite>The Open Database of Buildings</cite></a>, 34-26-0001, <span data-i18n>description du catalogue, diffusion du 15 avril 2025</span>.</li>
+    <li id="s5">Centre for Digital Built Britain, <a href="https://www.cdbb.cam.ac.uk/DFTG/GeminiPrinciples"><cite>The Gemini Principles</cite></a>, December 2018, <span data-i18n>et l’avis de fermeture du site</span>.</li>
+    <li id="s6">Urban Redevelopment Authority, Singapore, <a href="https://www.ura.gov.sg/Corporate/Guidelines/Circulars/dc25-07"><cite>CORENET X: mandatory submissions starting from 1 October 2025</cite></a>, DC25-07, 2025-09-10.</li>
+    <li id="s7">Building and Construction Authority and Urban Redevelopment Authority, Singapore, <a href="https://www.ura.gov.sg/guidelines/circulars/dc26-08/"><cite>Updates to CORENET X implementation plan</cite></a>, DC26-08, 2026-07-23.</li>
+    <li id="s8"><span data-i18n>ministère de l’Aménagement du territoire, des Infrastructures, des Transports et du Tourisme (MLIT), Japon,</span> <a href="https://www.mlit.go.jp/jutakukentiku/content/001990524.pdf"><cite lang="ja">BIM図面審査 申請・審査マニュアル</cite></a> <span data-i18n>(examen des dessins BIM : manuel de demande et d’examen), première édition, 24 mars 2026, pages 3, 17 et 86 du PDF</span>.</li>
+    <li id="s9">MLIT, <a href="https://www.mlit.go.jp/plateau/en/"><cite>Project PLATEAU</cite></a>, <span data-i18n>page d’accueil en anglais (consultée le 6 décembre 2026)</span>.</li>
+    <li id="s10">MLIT, <a href="https://www.mlit.go.jp/plateau/file/libraries/doc/plateau_doc_0003_ver04.pdf"><cite lang="ja">3D都市モデル整備のためのBIM活用マニュアル 第4.0版</cite></a> <span data-i18n>(manuel BIM pour construire des maquettes 3D de villes, version 4.0), 24 mars 2025, pages 2 à 4 du PDF (historique des révisions et table des matières)</span>.</li>
+    <li id="s11">Finnish Environment Institute (Syke), <a href="https://ryhti.syke.fi/en/about-the-system/"><cite>About the system</cite></a>, Ryhti <span data-i18n>(consulté le 6 décembre 2026)</span>.</li>
+    <li id="s12">buildingSMART International, <a href="https://www.buildingsmart.org/users/services/buildingsmart-data-dictionary/"><cite>buildingSMART Data Dictionary (bSDD)</cite></a> <span data-i18n>(consulté le 6 décembre 2026)</span>.</li>
+    <li id="s13">ISO, <a href="https://www.iso.org/standard/84123.html">ISO 16739-1:2024</a>, <span data-i18n>Industry Foundation Classes (IFC)</span>.</li>
+    <li id="s14">buildingSMART International, <a href="https://github.com/buildingSMART/IDS">IDS</a>, <span data-i18n>README sur GitHub (consulté le 6 décembre 2026)</span>.</li>
+    <li id="s15">C. Cozzitorto, F. Jalaei, Y. Sultan, S. Davari, D. Bhonde, <a href="https://doi.org/10.4224/40003364"><cite>openBIM implementations for a Canadian roadmap</cite></a>, National Research Council Canada and buildingSMART Canada, 2024-03-01, <span data-i18n>pages 56, 58 et 60 du PDF</span>.</li>
+    <li id="s16">OpenBEP, <a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/README.md"><cite>OpenBEP universal Revit parameter list</cite></a>, <span data-i18n>dossier shared-parameters, GitHub</span>.</li>
+    <li id="s17">Natural Resources Canada, <a href="https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/national-elevation-data-strategy"><cite>National Elevation Data Strategy</cite></a>, <span data-i18n>faits saillants sur la couverture des données en date d’octobre 2026 (page modifiée le 24 novembre 2026)</span>.</li>
+    <li id="s18">buildingSMART International, <a href="https://github.com/buildingSMART/IFC5-development"><cite>IFC 5 development repository</cite></a>, <span data-i18n>README sur GitHub (consulté le 6 décembre 2026)</span>.</li>
+  </ol>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-i18n>PGB ouvert est un projet libre et indépendant. Textes sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, code sous licence Apache 2.0. Code source sur <a href="https://github.com/SamuelAB/openbep">GitHub</a>.</p>
+  </div>
+</footer>
+<script src="../../assets/langlinks.js" defer></script>
+<script src="../../assets/essay.js" defer></script>
+</body>
+</html>
