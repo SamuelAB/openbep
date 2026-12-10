@@ -20,7 +20,7 @@
     '':{f:['en','fr','ja']},
     'why/':{f:['en','fr','ja']},
     'formats/':{f:['en','fr','ja']},
-    'names/':{f:['en','fr']},
+    'names/':{f:['en','fr','ja']},
     'examples/':{f:['en','fr','ja']},
     'examples/*/':{f:['en','fr','ja']},
     'montreal/':{f:['en','fr']},

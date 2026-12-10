@@ -16,6 +16,10 @@ Writes:
 - names/fr/index.html: the French page, built from the master with translations/build_pages.py, plus the French
   for the English text in the lists (block /*T*/), all from translations/canbim_strings.csv. A string with no
   French is listed, and --check fails on it.
+- names/ja/index.html and names/ja/openbep-naming-rules.csv: the Japanese edition. Japanese from the ja column of
+  translations/canbim_strings.csv, plus names/japan.json: what Japan does differently (MLIT level codes 1F, B1F, RF,
+  P1F, the example building, labels for list items whose French lives in docs/, text adapted to Japanese practice).
+  Codes stay English. --check fails on a string with no Japanese too.
 - names/openbep-naming-rules.csv, openbep-parameters.csv, openbep-materials.csv, openbep-lines.csv, openbep-text.csv, openbep-families.csv
 
 Run `python3 names/build_names.py` after changing a source, or `--check` (CI) to fail when out of date.
@@ -292,13 +296,75 @@ def french(P, G, F, N, page):
     return out, sorted(missing)
 
 
-def build():
-    P, G, F, N = parameters(), graphics(), families(), naming()
-    C = compositions()
-    EC = categories()
-    files = {
-        'openbep-naming-rules.csv': csv_text(
-            ['List', 'Code or rule', 'Meaning or example', 'Not', 'Label (FR)'],
+def japanese(P, G, F, N, C, page):
+    """The Japanese edition: page, naming-rules CSV rows, and the strings it still lacks."""
+    J = json.loads((OUT / 'japan.json').read_text(encoding='utf-8'))
+    with open(ROOT / 'translations' / 'canbim_strings.csv', encoding='utf-8-sig', newline='') as fh:
+        rows = list(csv.DictReader(fh))
+    table = {build_pages.norm(r['en']): r['ja'] for r in rows if r.get('ja')}
+    for d in (J['labels'], J['text']):
+        table.update({build_pages.norm(k): v for k, v in d.items()})
+    ja = lambda en: table.get(build_pages.norm(en or ''), '')
+    codes = sorted(J['levelCodes'].items(), key=lambda x: -len(x[0]))
+    def recode(o):
+        if isinstance(o, str):
+            for a, b in codes:
+                o = re.sub(r'(?<![A-Z0-9.-])' + re.escape(a) + r'(?![A-Z0-9])', b, o)
+            return o
+        if isinstance(o, list):
+            return [recode(x) for x in o]
+        if isinstance(o, dict):
+            return {k: recode(v) for k, v in o.items()}
+        return o
+    for k, v in J['text'].items():  # list text the level codes were swapped in (the room numbers rule)
+        table.setdefault(build_pages.norm(recode(k)), v)
+    # Lists: Japanese labels go where the French ones sit (the page shows .fr on every page but English).
+    Nj = recode({k: v for k, v in N.items() if k not in ('levels', 'building')})
+    Nj['levels'] = [{'code': x['code'], 'en': x['en'], 'story': x['story'], 'fr': x['ja']} for x in J['levels']]
+    Nj['building'] = J['building']
+    Nj['fileEx'] = J['fileEx']
+    for k, f in (('rules', 'rule'), ('builtins', 'job'), ('disc', 'en'), ('phases', 'en'), ('vtypes', 'en'),
+                 ('letters', 'en'), ('series', 'en')):
+        for x in Nj[k]:
+            x['fr'] = ja(x[f])
+    for x in Nj['sets']:
+        x['fr'] = J['sets'].get(x['en'], '')
+    Pj = [dict(p, fr=ja(p['en']), frn=p['name'] if p.get('frn') else p.get('frn'), frg=p['guid'] if p.get('frn') else p.get('frg'))
+          for p in P]
+    Gj = dict(G, materials=[dict(m, fr='') for m in G['materials']], patterns=[dict(x, fr='') for x in G['patterns']],
+              pens=[dict(x, fr=ja(x['use'])) for x in G['pens']], text=[dict(x, fr=ja(x['use'])) for x in G['text']])
+    Fj = [dict(f, fr='') for f in F]
+    Cj = [dict(c, fr='', layers=[dict(l, fr='') for l in c['layers']]) for c in C]
+    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'C': Cj}, ensure_ascii=False, separators=(',', ':'))
+    a, b = '/*NAMES*/', '/*/NAMES*/'
+    i, j = page.index(a) + len(a), page.index(b)
+    page = page[:i] + 'const D=' + data + ';' + page[j:]
+    missing, T = set(), {}
+    for en in shown_in_english(Pj, Gj, Fj, Nj, page):
+        t = ja(en)
+        if t:
+            T[en] = t
+        else:
+            missing.add(en)
+    out = build_pages.translate(page, 'ja', table, missing, 'names/index.html')
+    a, b = '/*T*/', '/*/T*/'
+    i, j = out.index(a) + len(a), out.index(b)
+    out = out[:i] + json.dumps(T, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + out[j:]
+    # 計画 mark beside the wordmark, as on every Japanese page; the drawing's sample names in Japanese practice.
+    out = re.sub(r'(<a class="home"[^>]*>)OpenBEP(</a>)', lambda m: m.group(1) + build_pages.KANJI_MARK + 'OpenBEP' + m.group(2), out, count=1)
+    k, e = out.index('<figure class="nm-ill">'), out.index('</figure>')
+    fig = recode(out[k:e])
+    for x, y in J['illustration']:
+        fig = fig.replace(x, y)
+    out = out[:k] + fig + out[e:]
+    # The naming-rules CSV of this edition sits beside the page.
+    out = out.replace('href="../openbep-naming-rules.csv"', 'href="openbep-naming-rules.csv"')
+    return out, naming_csv(Nj, 'Label (JA)'), sorted(missing)
+
+
+def naming_csv(N, label='Label (FR)'):
+    return csv_text(
+            ['List', 'Code or rule', 'Meaning or example', 'Not', label],
             [['Rule for every name', r['rule'], r['yes'], r['no'], r['fr']] for r in N['rules']] +
             [['Model file name', N['file'], N['fileEx'], '', '']] +
             [['Discipline code', d['code'], d['en'], '', d['fr']] for d in N['disc']] +
@@ -320,7 +386,15 @@ def build():
             [['Sheet series', x['code'], x['en'], '', x['fr']] for x in N['series']] +
             [['Room number', 'Storey number + three digits', N['room'], '', '']] +
             [['Built-in parameter', b['name'], b['job'] + (' (' + b['ex'] + ')' if b['ex'] else ''), '', b['fr']]
-             for b in N['builtins']]),
+             for b in N['builtins']])
+
+
+def build():
+    P, G, F, N = parameters(), graphics(), families(), naming()
+    C = compositions()
+    EC = categories()
+    files = {
+        'openbep-naming-rules.csv': naming_csv(N),
         'openbep-parameters.csv': csv_text(
             ['Revit name', 'Shared or built-in', 'GUID', 'Data type', 'Unit', 'Instance or type', 'Group', 'Label (EN)',
              'Label (FR)', 'French name (Quebec list)', 'French GUID', 'Element types', 'Revit categories', 'First required at LOD', 'LOD per element type',
@@ -353,13 +427,14 @@ def build():
     i, j = page.index(a) + len(a), page.index(b)
     files['index.html'] = page[:i] + 'const D=' + data + ';' + page[j:]
     files['fr/index.html'], missing = french(P, G, F, N, files['index.html'])
-    return files, missing
+    files['ja/index.html'], files['ja/openbep-naming-rules.csv'], missing_ja = japanese(P, G, F, N, C, files['index.html'])
+    return files, missing, missing_ja
 
 
 def main():
     check = '--check' in sys.argv
     stale = []
-    files, missing = build()
+    files, missing, missing_ja = build()
     for name, text in files.items():
         path = OUT / name
         path.parent.mkdir(exist_ok=True)
@@ -370,6 +445,10 @@ def main():
                 path.write_text(text, encoding='utf-8', newline='')
     for m in missing:
         print('  no French in translations/canbim_strings.csv: ' + m[:120])
+    for m in missing_ja:
+        print('  no Japanese in translations/canbim_strings.csv or names/japan.json: ' + m[:120])
+    if check and missing_ja:
+        sys.exit('%d strings of the naming lists have no Japanese' % len(missing_ja))
     if check and stale:
         sys.exit('names/ is out of date, run python3 names/build_names.py: ' + ', '.join(stale))
     if check and missing:
