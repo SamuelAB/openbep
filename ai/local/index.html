@@ -87,7 +87,7 @@
     <figcaption data-i18n>The five points: one machine to start, answers quoted from approved documents, no internet on the AI machine, hooks on every action, and one shared server.</figcaption></figure>
 
   <h2 class="hi hi-model" data-i18n>1. Choose a model</h2>
-  <p data-i18n>An open-weight model is one whose publisher lets anyone download the model file and run it. Three recent examples show the range, from a workstation to a data centre:</p>
+  <p data-i18n>An open-weight model is one whose publisher lets anyone download the model file and run it. The examples below show the range, from a workstation to a data centre. They come from several publishers, and none is a default:</p>
   <figure class="ai-ill ai-lo-models">
     <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
       <g class="lo-m-b1"><rect class="soft" x="72.0" y="64" width="36" height="36" rx="6.8"/><path class="spark" d="M90 73 Q90 82 99 82 Q90 82 90 91 Q90 82 81 82 Q90 82 90 73Z"/></g>
@@ -112,10 +112,13 @@
       <tr><td data-i18n><b>gpt-oss-20b</b> (OpenAI, August 2025)</td><td data-i18n>21 billion parameters, 3.6 billion active per word</td><td data-i18n>Runs within 16 GB of memory.<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
       <tr><td data-i18n><b>gpt-oss-120b</b> (OpenAI, August 2025)</td><td data-i18n>117 billion parameters, 5.1 billion active</td><td data-i18n>Fits on one 80 GB data-centre graphics card.<sup><a href="#s1">1</a></sup></td><td data-i18n>Apache 2.0</td></tr>
       <tr><td data-i18n><b>Amazon Ergo</b> (Amazon, December 2026)</td><td data-i18n>1.1 trillion parameters, 55 billion active</td><td data-i18n>Not stated in the sources we read. At this size it needs a server with several graphics cards.<sup><a href="#s2">2</a></sup></td><td data-i18n>Amazon Ergo-1.0 Open-Weights License: commercial use is allowed, but companies offering it as a hosted service with more than US$20 million in revenue need a separate agreement.<sup><a href="#s2">2</a></sup></td></tr>
+      <tr><td data-i18n><b>Qwen3.8-27B</b> (Alibaba's Qwen team, August 2026)</td><td data-i18n>27 billion parameters, all active</td><td data-i18n>Not stated on the model card.<sup><a href="#s11">11</a></sup></td><td data-i18n>Apache 2.0</td></tr>
+      <tr><td data-i18n><b>Qwen4-35B-A3B</b> (Alibaba's Qwen team, December 2026)</td><td data-i18n>35 billion parameters, 3 billion active, plus 22 billion in extra lookup layers; also reads images</td><td data-i18n>Not stated on the model card.<sup><a href="#s12">12</a></sup></td><td data-i18n>Apache 2.0</td></tr>
     </tbody>
   </table>
   </div>
-  <p data-i18n>Other publishers release open-weight models too, such as the DeepSeek and Qwen families used in the studies below. “Active” parameters matter for speed: these models use only part of themselves for each word, so they run faster than their full size suggests, but the whole model still has to fit in memory.</p>
+  <p data-i18n>Other publishers release open-weight models too, such as DeepSeek, used in the studies below. Not every model a publisher makes is open, and licences can differ from one version to the next. Check the licence on the model card of the exact file you download. “Active” parameters matter for speed: these models use only part of themselves for each word, so they run faster than their full size suggests, but the whole model still has to fit in memory.</p>
+  <p data-i18n>The publisher's country does not change where your data goes: a model running on your own computer sends nothing back to its publisher. Some public owners still have rules on software by origin or supplier, so check the owner's policy before choosing.</p>
   <p data-i18n>Pick by the task, not by the ranking. Mapping names, sorting check results and summarizing documents need far less than writing a design report. Try the smallest model that does your task well enough.</p>
 
   <h2 class="hi hi-check" data-i18n>2. What has been tested on building work</h2>
@@ -191,6 +194,7 @@
     <li data-i18n>Check what the program listens to. Ollama, for example, accepts requests only from the same computer by default, on port 11434, until someone changes a setting.<sup><a href="#s7">7</a></sup> Keep it that way on workstations.</li>
     <li data-i18n>Check what it sends out. Some programs offer cloud models or web search next to local ones. Ollama has a local-only mode that removes both.<sup><a href="#s7">7</a></sup> Turn such options off, and block the machine's internet access anyway.</li>
     <li data-i18n>Prefer model files in a format that holds only numbers, not code, such as safetensors or GGUF. A model file is software from outside the firm; OWASP lists the supply chain among the top risks.<sup><a href="#s8">8</a></sup></li>
+    <li data-i18n>Some models ask the program that runs them to also run code shipped with the model. The Qwen4 model card, for example, says its recommended text reader needs <code>trust_remote_code=True</code>.<sup><a href="#s12">12</a></sup> Have someone read that code, or use a ready-made GGUF file that does not need it.</li>
   </ul>
 
   <h2 class="hi hi-firm" data-i18n>5. Giving the model the firm's own knowledge</h2>
@@ -438,6 +442,8 @@
     <li id="s8">OWASP, <a href="https://genai.owasp.org/llm-top-10/"><cite>Top 10 for LLM Applications 2025</cite></a>, <span data-i18n>LLM01 Prompt Injection, LLM03 Supply Chain, LLM06 Excessive Agency.</span></li>
     <li id="s9"><span data-i18n>Carlini et al.,</span> <a href="https://arxiv.org/abs/2012.07805"><cite>Extracting Training Data from Large Language Models</cite></a>, <span data-i18n>2020, revised 2021: the authors “are able to extract hundreds of verbatim text sequences from the model's training data.”</span></li>
     <li id="s10">ISO, <a href="https://www.iso.org/standard/74206.html"><cite>ISO 19650-5:2020, Security-minded approach to information management</cite></a>, <span data-i18n>adopted in Canada as CAN/CGSB/CSA-ISO 19650-5:24.</span></li>
+    <li id="s11">Qwen, <a href="https://huggingface.co/Qwen/Qwen3.8-27B"><cite>Qwen3.8-27B model card</cite></a>, <span data-i18n>Hugging Face, published August 5, 2026: 27B parameters; Apache 2.0.</span></li>
+    <li id="s12">Qwen, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B"><cite>Qwen4-35B-A3B model card</cite></a>, <span data-i18n>Hugging Face, published December 3, 2026: “35B with 3B activated, plus 20B n-gram embedding and 2B MTP”; Apache 2.0; the tokenizer needs “trust_remote_code=True”; runs on vLLM, SGLang, llama.cpp and Ollama, among others.</span></li>
   </ol>
 </main>
 <footer>
