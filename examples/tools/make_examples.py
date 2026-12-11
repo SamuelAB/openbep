@@ -140,6 +140,9 @@ def generic_fr(P):
     ud(P, 'vr', qa='Les utilisateurs et le personnel d’entretien signent le compte rendu de la séance')
     ud(P, 'interfaces', tool='Registre des interfaces avec la municipalité, le distributeur d’électricité et les réseaux de télécommunications, vérifié dans la maquette à chaque cycle')
     ud(P, 'handover', tool='Données d’actifs selon le gabarit du donneur d’ouvrage, importées dans son système d’entretien; actifs nommés selon sa convention de nommage')
+    # Renovations: the two required existing-conditions uses always have someone responsible and a due milestone.
+    ud(P, 'existinfo', tool='Revue des plans et des documents existants, comparés au relevé', by='lead', chk='owner', due='exist')
+    ud(P, 'exist', tool='Relevé ou balayage laser des parties conservées, puis maquette des conditions existantes', by='surveyor', chk='owner', due='exist')
     coord_fr(P, 1, proof='Coordination BIM en structure, 4 bâtiments institutionnels')
     coord_fr(P, 3, proof='Coordination BIM en génie civil et travaux de site')
     return P
@@ -222,10 +225,10 @@ def example(**meta):
 # Montréal belongs to the Montréal case study (montreal/): the gallery links to its plan file, never a second copy.
 EXAMPLES.append(dict(id='montreal', lang='fr', group='public', named=True, plan='/montreal/plan/montreal-aquatic-centre.openbep.json',
     title='Ville de Montréal : l’étude de cas',
-    who='Le plan de l’étude de cas de Montréal, tenu à jour avec elle. Conception-soumission-construction, plusieurs firmes de conception, puis l’entrepreneur à l’adjudication.',
+    who='Le plan simulé de l’étude de cas de Montréal, préparé par PGB ouvert sans la participation de la Ville. Conception-soumission-construction, plusieurs firmes de conception, puis l’entrepreneur à l’adjudication.',
     story='Ouvrez le tableau de bord, puis changez une valeur dans le générateur de plan (un responsable BIM, un délai de révision du donneur d’ouvrage) : le tableau de bord suit.',
     en_title='City of Montréal: the case study',
-    en_who='The plan from the Montréal case study, kept in step with it. Design-bid-build, several design firms, then the contractor at award.',
+    en_who='The simulated plan from the Montréal case study, prepared by OpenBEP without the City’s involvement. Design-bid-build, several design firms, then the contractor at award.',
     en_story='Open the dashboard, then change a value in the Builder (a BIM lead, the owner’s review time): the dashboard follows.', make=None))
 
 
@@ -282,7 +285,7 @@ def transports():
     P['owner']['air']['system'] = 'Système de gestion des structures du Ministère (inventaire et inspections); le Ministère en fixe les champs avant l’appel d’offres'
     P['owner']['air']['classes'] = {'civil': True, 'elec': True}
     team_fr(P, ['Firme de génie en structures d’ouvrages d’art (à inscrire)', 'Firme de génie routier (à inscrire)', 'Firme de génie électrique et éclairage routier (à inscrire)', 'Firme de géotechnique (à inscrire)', None, None, 'Ministère, direction des structures (exemple)'])
-    firm(P, 0, code='STRUCT', role='Ingénieur en structures', disc='Pont, culées, piles, appareils d’appui; responsable BIM de l’équipe de conception', auth='openroads')
+    firm(P, 0, code='STRUCT', role='Ingénieur en structures', disc='Pont, culées, piles, appareils d’appui; responsable BIM de l’équipe de conception', auth='openbridge')
     firm(P, 1, code='ROUTE', role='Ingénieur routier', disc='Tracé, profils, chaussées, drainage, signalisation', auth='civil3d')
     firm(P, 2, code='ELEC', role='Ingénieur électricien', disc='Éclairage routier, feux de circulation, systèmes de transport intelligents', auth='civil3d')
     firm(P, 3, code='GEO', role='Géotechnicien', disc='Forages, profils stratigraphiques, fondations', auth='other', authOther='Tableurs et rapports de forage')
@@ -451,6 +454,8 @@ def sante():
     ud(P, 'interfaces', tool='Registre des interfaces avec les zones qui restent ouvertes : coupures de gaz médicaux, de ventilation et d’électricité planifiées avec les soins, mesures de prévention des infections par phase')
     P['contract']['form'] = 'Contrats de services professionnels et de gérance de construction de l’établissement, avec les clauses BIM du présent plan et le devis de prévention des infections'
     P['msName'] = {'subst': 'Réception avec réserve'}
+    ud(P, 'existinfo', tool='Revue des plans et des documents existants, comparés au relevé', by='lead', chk='owner', due='exist')
+    ud(P, 'exist', tool='Relevé ou balayage laser des parties conservées, puis maquette des conditions existantes', by='surveyor', chk='owner', due='exist')
     return P
 
 
@@ -605,7 +610,7 @@ def japon():
     for x, t in zip(P['people'], ptxt):
         x['proof'] = t
     P['comm']['cdeName'] = '設計施工者の共通データ環境（クラウド、例）'
-    P['info'].update(bldgReg='発注者の物流拠点台帳', siteId='東京都内の地番（例）', terIn='基盤地図情報（国土地理院）による敷地周辺の地形データ')
+    P['info'].update(crs='jgd', datum='JGD2011 平面直角座標系 第IX系、標高は東京湾平均海面（T.P.）', bldgReg='発注者の物流拠点台帳', siteId='東京都内の地番（例）', terIn='基盤地図情報（国土地理院）による敷地周辺の地形データ')
     P['contract']['form'] = '発注者との設計施工一括請負契約に、本計画のBIM条項を添付'
     # Yen amounts, no holdback (not used in Japanese private contracts), private funding
     P['contract'].update(fund='capital', hold=0, coLimit=3000000, pl=200000000, plAgg=400000000)
@@ -638,7 +643,7 @@ def us_retail():
     for x, t in zip(P['people'], ptxt):
         x['proof'] = t
     P['comm']['cdeName'] = "Owner's cloud project platform, one folder set per store (example)"
-    P['info'].update(bldgReg="Owner's store number register", siteId='County appraisal district parcel ID (example)', terIn='Public terrain data (USGS 3D Elevation Program) for the site and 100 m around')
+    P['info'].update(crs='other', datum='NAD83(2011) / Texas State Plane, zone set by the surveyor; heights in NAVD88', bldgReg="Owner's store number register", siteId='County appraisal district parcel ID (example)', terIn='Public terrain data (USGS 3D Elevation Program) for the site and 100 m around')
     P['contract']['form'] = "Owner's standard architect agreement and construction contract, with this plan's BIM terms attached"
     ud(P, 'program', tool="The owner's prototype standard P-45, with a site adaptation sheet for each store")
     ud(P, 'handover', tool="Asset data to the owner's facilities template, loaded into its maintenance system before opening day")
@@ -684,6 +689,8 @@ def transport_station():
     ud(P, 'interfaces', tool='Registre des interfaces avec l’exploitation : fermetures de voie, coupures électriques et travaux de nuit planifiés avec le centre de contrôle')
     ud(P, 'handover', tool='Données d’actifs selon la nomenclature d’actifs de la société, importées dans son système de gestion de l’entretien')
     P['msName'] = {'prelim100': 'Dossier préliminaire approuvé', 'final100': 'Plans et devis définitifs pour appel d’offres', 'subst': 'Mise en service des ascenseurs'}
+    ud(P, 'existinfo', tool='Revue des plans de 1976 et des mises à jour de 2009 et 2014, comparés au nuage de points', by='f0', chk='owner', due='exist')
+    ud(P, 'exist', tool='Balayage laser de nuit de la station complète, puis maquette des conditions existantes', by='surveyor', chk='owner', due='exist')
     return P
 
 
@@ -786,6 +793,10 @@ def stade():
     P['comm']['cdeName'] = 'Plateforme de collaboration du projet, administrée par la société d’État; le consortium y publie à chaque jalon'
     P['contract']['form'] = 'Entente de conception-construction progressive de la société d’État (phase de développement, puis prix cible convenu), avec les clauses BIM du présent plan'
     P['msName'] = {'start': 'Entente de développement signée', 'final100': 'Prix cible convenu', 'subst': 'Toiture hors d’eau et réception provisoire'}
+    P['mea'].pop('str.1', None)   # the structure engineer models the roof structure from concept
+    ud(P, 'existinfo', tool='Revue des plans de 1976 et des modifications de la toiture, comparés au nuage de points', by='f1', chk='owner', due='exist')
+    ud(P, 'survey', by='f3')   # one survey firm does the survey, the scan and the existing model
+    ud(P, 'exist', tool='Balayage laser du stade complet, puis maquette des conditions existantes de la toiture, des câbles, du mât et de l’anneau', by='f3', chk='owner', due='exist')
     return P
 
 
@@ -1528,7 +1539,7 @@ def page(L):
 f.hidden=false;S.forEach(function(s){{var v=q.get(s.dataset.f);if(v&&[].some.call(s.options,function(o){{return o.value===v}}))s.value=v}});
 function go(){{var k=0;[].forEach.call(document.querySelectorAll('.ex'),function(c){{var ok=S.every(function(s){{return !s.value||c.dataset[s.dataset.f]===s.value}});c.hidden=!ok;if(ok)k++}});
 [].forEach.call(document.querySelectorAll('.grp'),function(g){{g.hidden=!g.querySelector('.ex:not([hidden])')}});n.textContent=k+' '+(k===1?'{P['f_n1']}':'{P['f_n']}');none.hidden=k>0;
-var p=S.filter(function(s){{return s.value}}).map(function(s){{return s.dataset.f+'='+s.value}}).join('&');history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}}
+var p=S.filter(function(s){{return s.value}}).map(function(s){{return s.dataset.f+'='+s.value}}).join('&');if(/[?&]lang=/.test(location.search)) return;history.replaceState(null,'',location.pathname+(p?'?'+p:'')+location.hash)}}
 S.forEach(function(s){{s.addEventListener('change',go)}});go();
 var B=[].slice.call(f.querySelectorAll('.vw button'));function view(v){{document.body.classList.toggle('exlist',v==='list');B.forEach(function(b){{b.setAttribute('aria-pressed',String(b.dataset.v===v))}});try{{localStorage.setItem('openbep-ex-view',v)}}catch(e){{}}}}
 B.forEach(function(b){{b.addEventListener('click',function(){{view(b.dataset.v)}})}});try{{if(localStorage.getItem('openbep-ex-view')==='list')view('list')}}catch(e){{}}}})();

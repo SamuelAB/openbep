@@ -88,6 +88,9 @@
   ['click','auxclick','contextmenu','focusin','mouseover','touchstart'].forEach(function(t){
     document.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]'); if(a) fix(a,lang())},true)});
   function start(){busy=true; all(); busy=false; new MutationObserver(function(){if(!busy) soon()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['lang','href']})}
+  // ?lang=fr on a page that has its own French or Japanese folder (/examples/?lang=fr): go to that folder.
+  (function(){try{var u=new URL(location.href), w=u.searchParams.get('lang'); if(!w||w===lang()) return; var p=page(u); if(!p) return; var P=info(p[0]); if(!P||!P.f||P.f.indexOf(w)<0) return;
+    var n=new URL(p[0]+(w!=='en'?w+'/':''),ROOT); u.searchParams.forEach(function(v,k){if(k!=='lang') n.searchParams.append(k,v)}); n.hash=u.hash; if(n.href!==location.href) location.replace(n.href)}catch(e){}})();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
   window.openbepLangLinks={pages:PAGES,target:target,fix:all};
 })();
