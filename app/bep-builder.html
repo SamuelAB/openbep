@@ -1527,7 +1527,8 @@ function firmName(v){return v==='c'?(conF().name||tr_(conLab())):v===''||v==null
 function msClean(v){return String(v==null?'':v).replace(/[<>"'`]/g,'').trim()}
 // Without a construction tender (design-build, IPD, P3), the default names do not speak of tenders or a contract award.
 const MS_NOBID={final100:['Final design 100% (issued for construction)','Signed sheets from the models, construction model'],award:['Construction phase starts','The building team confirms its construction part of the BEP']};
-function msSync(){const n=S.msName||{}, nb=['db','ccp','ipd','ppp','pppm'].includes((S.project||{}).deliv); MS.forEach(m=>{if(m[4]==null){m[4]=m[1]; m[5]=m[3]} const x=nb&&MS_NOBID[m[0]]; m[1]=msClean(n[m[0]])||(x?x[0]:m[4]); m[3]=x?x[1]:m[5]})}
+const msNoBid=()=>['db','ccp','ipd','ppp','pppm'].includes((S.project||{}).deliv);
+function msSync(){const n=S.msName||{}, nb=msNoBid(); MS.forEach(m=>{if(m[4]==null){m[4]=m[1]; m[5]=m[3]} const x=nb&&MS_NOBID[m[0]]; m[1]=msClean(n[m[0]])||(x?x[0]:m[4]); m[3]=x?x[1]:m[5]})}
 function msOn(){return MS.filter(([id,n,st])=>S.project.stages[st]&&(id!=='exist'||S.project.renovation))}
 function msFlags(){const F=[], on=msOn(), m=S.ms||{}; const miss=on.filter(x=>!m[x[0]]);
   if(miss.length) F.push({s:miss.length===on.length?'bad':'warn',t:`${miss.length} of ${on.length} milestones have no date`,d:'Even rough dates let everyone see when information is late.'});
@@ -3348,7 +3349,7 @@ function vProject(){
   <div class="sec"><h3>Milestones and dates</h3><p class="sub">Rough dates are fine; they can move. Without dates, nobody can tell whether information is late. Each milestone says what information is due.</p>
   <div class="mss">${msOn().map(([id,n,st,due])=>`<div class="ms"><label for="ms-${id}"><b>${n}</b><small>${due}</small></label><input id="ms-${id}" type="date" data-ms="${id}" data-rr="1" value="${esc((S.ms||{})[id])}"></div>`).join('')}</div>
   <details class="msn"${Object.keys(S.msName||{}).length?' open':''}><summary>Use the owner's own names for milestones</summary><p class="hint">If your contracts call a milestone something else, type that name here. The plan, the payment schedule and the exports then use it.</p>
-  <div class="mss">${msOn().map(m=>`<div class="ms"><label for="msn-${m[0]}">${m[4]||m[1]}</label><input id="msn-${m[0]}" type="text" data-msn="${m[0]}" data-rr="1" value="${esc((S.msName||{})[m[0]]||'')}" placeholder="Same name"></div>`).join('')}</div></details></div>
+  <div class="mss">${msOn().map(m=>`<div class="ms"><label for="msn-${m[0]}">${(msNoBid()&&MS_NOBID[m[0]]||[])[0]||m[4]||m[1]}</label><input id="msn-${m[0]}" type="text" data-msn="${m[0]}" data-rr="1" value="${esc((S.msName||{})[m[0]]||'')}" placeholder="Same name"></div>`).join('')}</div></details></div>
   ${navBtns()}`;
 }
 function vOwner(){
