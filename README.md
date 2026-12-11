@@ -1,6 +1,6 @@
 # OpenBEP
 
-OpenBEP is an open toolkit for writing BIM Execution Plans (BEPs) in Canada, for every province and asset type, in English and French.
+OpenBEP is an open toolkit for writing BIM Execution Plans (BEPs) for any asset type. It was written for Canadian owners and also adapts plans to Japan, the United States, the United Kingdom and Australia. It works in English, French and Japanese.
 
 Vague BIM is useless BIM. When an owner only asks for "the BIM", with no uses, no plan and no deliverables, every firm models its own way and the models don't talk to each other. OpenBEP starts from the uses the owner actually needs and builds everything else from them: the plan, the level of development per element, the parameters each element must carry, and the checks at each milestone.
 
@@ -13,7 +13,7 @@ Why it matters, with the evidence and every source: [openbep.com/why](https://op
 | Folder | What it is | Status |
 |---|---|---|
 | [`app/`](app/) | **BEP Builder**: a single-page web app that builds a BEP from a menu of BIM uses across all phases, with an LOD/LOI builder, a model checker for Revit schedule exports, and English/French output. **Project Scorecard**: tracks each party's performance against the plan. Open either file in a browser. | Prototype |
-| [`lod/`](lod/) | **LOD specification**: for each of 63 element types, what must be drawn in 3D and which Revit parameters it must carry at LOD 100 to 500 (built-in, OpenBEP shared or family, with the IFC export as an option), and which BIM uses need each requirement. Each element type links to its row in the BEP Builder's LOD matrix. One data file ([`spec.json`](lod/spec.json)) feeds both this page and the BEP Builder; run `python3 lod/build_lod.py` after changing it. Live at [openbep.com/lod/](https://openbep.com/lod/). | Draft v0.2 |
+| [`lod/`](lod/) | **LOD specification**: for each of 77 element types, what must be drawn in 3D and which Revit parameters it must carry at LOD 100 to 500 (built-in, OpenBEP shared or family, with the IFC export as an option), and which BIM uses need each requirement. Each element type links to its row in the BEP Builder's LOD matrix. One data file ([`spec.json`](lod/spec.json)) feeds both this page and the BEP Builder; run `python3 lod/build_lod.py` after changing it. Live at [openbep.com/lod/](https://openbep.com/lod/). | Draft v0.2 |
 | [`names/`](names/) | **Naming lists**: every OpenBEP name on one page with search and CSV downloads: the rules every name follows, model file and view names, shared and built-in parameters, materials, line patterns and styles, text and dimension types, and families. Built from [`docs/naming-rules.md`](docs/naming-rules.md), the graphics standard, `shared-parameters/` and `library/` by `python3 names/build_names.py`. Live at [openbep.com/names/](https://openbep.com/names/). | Draft v0.1 |
 | [`shared-parameters/`](shared-parameters/) | One universal list of Revit shared parameters (`OB_*`, fixed GUIDs) tied to LODs and BIM uses, plus the full manifest and validation rules. | Draft v0.1, not yet loaded in Revit |
 | [`docs/parameter-dictionary.md`](docs/parameter-dictionary.md) | The parameter dictionary: every parameter with English and French labels, data type, accepted values, categories, uses and LOD. | Draft v0.1 |

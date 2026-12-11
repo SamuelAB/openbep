@@ -58,7 +58,7 @@ FR = {
  'City of Montréal, buildings service (simulated)': 'Ville de Montréal, service des immeubles (simulé)',
  'Owner BIM representative, asset data, security': 'Représentant BIM du donneur d\'ouvrage, données d\'actifs, sécurité',
  'Reviews and checks the models; does not author': 'Révise et vérifie les maquettes; ne modélise pas',
- "City's Microsoft 365 project site (SharePoint and Teams), structured by ISO 19650 states (simulated)": 'Site Microsoft 365 du projet de la Ville (SharePoint et Teams), structuré selon les états ISO 19650 (simulé)',
+ "City's Microsoft 365 project site (SharePoint and Teams), structured by ISO 19650 states (simulated)": 'Site Microsoft 365 du projet de la Ville (SharePoint et Teams), avec les quatre états ISO 19650 (travail en cours, partagé, publié, archivé) comme dossiers et statuts; site simulé pour l’étude de cas',
  'Quebec construction holiday': 'Vacances de la construction', 'Christmas and New Year shutdown': 'Fermeture des Fêtes',
  'Quebec construction holiday (expected dates)': 'Vacances de la construction (dates prévues)',
  'One per discipline; site and civil in their own model': 'Une maquette par discipline; le site et le génie civil dans leur propre maquette',
