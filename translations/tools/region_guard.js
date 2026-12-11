@@ -26,7 +26,7 @@ const CASES = [
     for (const [ctry, lang, ex, step, bad, why] of CASES) {
       const p = await b.newPage(); p.on('dialog', d => d.dismiss());
       await p.goto(base + '/app/bep-builder.html'); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(300);
-      await p.selectOption('#ctrySel', ctry); await p.selectOption('#langSel', lang); await p.waitForTimeout(150);
+      await p.selectOption('#ctrySel', ctry); await p.selectOption('#langSel', lang, { force: true }); await p.waitForTimeout(150);
       await p.locator(`[data-ex="${ex}"]`).first().click(); await p.waitForTimeout(300);
       await p.locator(`#steps [data-step="${step}"]`).click(); await p.waitForTimeout(400);
       await p.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
