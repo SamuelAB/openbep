@@ -320,7 +320,8 @@ function init(d){const e=validate(d);if(e.length) return fail(e);
   S.forEach(tk);d.checks.forEach(c=>{tk(c.label);tk(c.parameter)});Object.values(LV).forEach(l=>tk(l.blank));tk(d.project&&d.project.name);tk(d.model&&d.model.name);tk(d.version&&d.version.label);
   const n=$('#exNote');n.hidden=!d.example;n.innerHTML=d.example?`<b>Example.</b> ${esc(String(d.note||'').replace(/^SIMULATED\.\s*/,''))}${/build_residence/.test(d.note||'')?' The other compliance page shows a different, invented project; the two examples are not the same building.':''}`:'';
   $('#title').textContent=(d.project&&d.project.name)||'Model';
-  $('#sub').textContent=[d.model&&d.model.name,d.version&&d.version.label,d.version&&d.version.date].filter(Boolean).join(' · ');
+  // One span per part, so the version label is translated on its own; a model name keeps its file code, and a "(simulated, no 3D file)" note is translated.
+  {const mn=(d.model&&d.model.name)||'', m=/^(.*?)\s*(\([^)]*\))$/.exec(mn); $('#sub').innerHTML=[mn&&(m?`<span data-notr>${esc(m[1])}</span> <span>${esc(m[2])}</span>`:`<span data-notr>${esc(mn)}</span>`),d.version&&d.version.label&&`<span>${esc(d.version.label)}</span>`,d.version&&d.version.date&&`<span data-notr>${esc(d.version.date)}</span>`].filter(Boolean).join(' · ')}
   $('#by').innerHTML=Object.entries(ORDERS).map(([k,o])=>`<button class="btn" type="button" data-by="${k}">${esc(o.label)}</button>`).join('');
   read();render();ph()}
 
