@@ -617,6 +617,10 @@ def japon():
     P['msName'] = {'final100': '実施設計完了', 'award': '施工段階への移行', 'cstart': '着工', 'subst': '竣工（完成検査）', 'handover': '引渡し'}
     ud(P, 'program', tool='発注者の要求水準書（庫内レイアウト、荷捌き、トラックバース）をスプレッドシートの室データシートで管理')
     ud(P, 'handover', tool='発注者の施設管理システム用テンプレート（スプレッドシート）')
+    # Japan rules the page names are ticked, and the plan is written by the design-builder (Fable review 2026-12-11).
+    P['jp'] = {'mlit': True, 'qs': True, 'ot': True}
+    P['cls'] = {'est': {'sys': 'jpqs'}}
+    P['project'].update(juris='private', view='db')
     return P
 
 
