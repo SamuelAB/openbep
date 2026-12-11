@@ -7,7 +7,7 @@ OpenBEP is two plain web pages (`app/bep-builder.html` and `app/scorecard.html`)
 ## What leaves your computer
 
 - **Project data:** nothing. The pages never send your project anywhere.
-- **Fonts:** the pages load three fonts from Google Fonts, which tells Google your IP address but nothing about the project. To stop it, delete the two `fonts.googleapis.com` lines at the top of each page. The pages then use the computer's own fonts.
+- **Fonts:** nothing. The fonts (Archivo, IBM Plex, Roboto) are stored in `assets/fonts/` and served with the pages, so no page asks Google or any other font service for them. Japanese text uses the computer's own fonts.
 
 ## Option 1: one computer
 

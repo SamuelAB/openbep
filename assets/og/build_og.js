@@ -66,11 +66,17 @@ function serve() {
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/* The site's own font files (assets/fonts), never Google Fonts. Japanese titles use a font
+   installed on the computer (fonts-noto-cjk or fonts-ipafont), checked by hasGlyphs below. */
+let FONT_BASE = '';
+const fontFaces = () => fs.readFileSync(path.join(ROOT, 'assets/fonts/fonts.css'), 'utf8')
+  .replace(/url\(([^)]+)\)/g, (m, f) => 'url(' + FONT_BASE + 'assets/fonts/' + f + ')');
+
 /* The card. Same palette and type as the site (why/why.css, light theme). */
 function template(c, title, img, ratio) {
   const ja = c.lang === 'ja';
   return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600${ja ? '&family=Noto+Sans+JP:wght@500;700' : ''}&display=swap">
+<style>${fontFaces()}</style>
 <style>
 :root{--bg:#F3F5F2;--surface:#FFFFFF;--ink:#14201D;--muted:#5A6662;--line:#D5DBD5;--accent:#1C55C9;--accent-soft:#E3EBFB}
 *{box-sizing:border-box}
@@ -83,7 +89,7 @@ body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui
 .brand{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
 .brand i{width:14px;height:14px;border-radius:3px;background:var(--accent);display:block}
 .mid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-h1{margin:0;font-family:"Archivo","Noto Sans JP","IPAPGothic","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",sans-serif;font-weight:700;
+h1{margin:0;font-family:"Archivo","Noto Sans CJK JP","IPAPGothic","Hiragino Sans","Yu Gothic",sans-serif;font-weight:700;
   font-size:60px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
 html[lang=ja] h1{line-height:1.28;letter-spacing:0;line-break:strict}
 h1 span{display:inline-block}
@@ -143,6 +149,7 @@ function shrink(file) {
   const only = process.argv.slice(2);
   const todo = CARDS.filter(c => !only.length || only.some(o => c.name.startsWith(o)));
   const srv = await serve(), base = 'http://127.0.0.1:' + srv.address().port + '/';
+  FONT_BASE = base;
   const browser = await chromium.launch();
   const shot = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light', reducedMotion: 'reduce' });
   const card = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, colorScheme: 'light' });

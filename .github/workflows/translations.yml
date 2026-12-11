@@ -26,6 +26,8 @@ jobs:
         run: python3 shared-parameters/bsdd/build_bsdd.py --check
       - name: Naming lists page built from its sources
         run: python3 names/build_names.py --check
+      - name: No page loads fonts from Google (the site serves its own from assets/fonts)
+        run: python3 translations/tools/no_google_fonts.py
       - name: Stylesheet links carry the current version (no stale CSS after a release)
         run: python3 translations/tools/css_version.py --check
       - name: Family library list
