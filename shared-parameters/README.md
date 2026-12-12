@@ -249,5 +249,5 @@ Rules start switched off, except those the plan already fixes elsewhere: one set
 
 - **Not yet loaded in Revit.** The file follows the format of Autodesk's own file, but it should be tested in Revit 2025 to 2027.
 - **Built-in parameter names vary.** Some vary by Revit version and are marked "verify" in the manifest.
-- **Coverage.** The list covers the 63 element types in the BEP Builder, not every Revit category.
+- **Coverage.** The list covers the 77 element types in the BEP Builder, not every Revit category.
 - **Wording.** Labels and descriptions are OpenBEP's own. IFC targets are IFC 4.3 property sets.

@@ -3,7 +3,7 @@
    with a CSS mask before the text, so no page text changes and every language keeps its own words.
    Menu links are matched by where they go; buttons by their id or attribute. A link or button that
    already carries an inline icon (<svg>) is left alone. Pages link this file just before </head>. */
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:not(:has(svg)):not([hidden]),
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:not(:has(svg)):not([hidden]),
 :is(button,label.btn,a.btn):not(:has(svg)):not([hidden]):is(
   #printBtn,#print,#reportBtn,
   #saveBtn,#onSaveFile,#csvEl,#csvAll,#spTxtBtn,#spCsvBtn,#idsBtn,#idsRvBtn,#idsPsetBtn,#reqBtn,#bidSave,#bidLetters,#htmlBtn,#mdBtn,#mckCsv,#i18nCsv,[data-psave],[data-wipe="save"],
@@ -16,7 +16,7 @@
   #showBtn,#firmsBtn,#onPort,#liveBtn,#verIssue,#verIssueTop,#planBtn,#sgBtn,
   [href*="maturity/"],[href*="bep-builder.html"]
 ){display:inline-flex;align-items:center;gap:.42em}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:not(:has(svg))::before,
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:not(:has(svg))::before,
 :is(button,label.btn,a.btn):not(:has(svg)):is(
   #printBtn,#print,#reportBtn,
   #saveBtn,#onSaveFile,#csvEl,#csvAll,#spTxtBtn,#spCsvBtn,#idsBtn,#idsRvBtn,#idsPsetBtn,#reqBtn,#bidSave,#bidLetters,#htmlBtn,#mdBtn,#mckCsv,#i18nCsv,[data-psave],[data-wipe="save"],
@@ -30,38 +30,38 @@
   [href*="maturity/"],[href*="bep-builder.html"]
 )::before{content:'';display:inline-block;width:1.15em;height:1.15em;margin-right:.42em;vertical-align:-.2em;flex:none;
   margin-right:0;background:currentColor;-webkit-mask:var(--ic,url(icons/plan.svg)) center/contain no-repeat;mask:var(--ic,url(icons/plan.svg)) center/contain no-repeat}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:not(:has(svg))::before{background:var(--accent,#1C55C9)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:not(:has(svg))::before{background:var(--accent,#1C55C9)}
 
 /* Top menu: one icon per page, the same as on the home page */
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="../"],[href="../../"],[href="../../../"],[href="/"]){--ic:url(icons/home.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="bep-builder.html"]{--ic:url(icons/plan.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="lod/"]{--ic:url(icons/lod.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="names/"]{--ic:url(icons/label.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="training/"]{--ic:url(icons/training.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="maturity/"]{--ic:url(icons/firm.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="scorecard.html"]{--ic:url(icons/dashboard.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="compliance/"]{--ic:url(icons/trend.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="requirements/"]{--ic:url(icons/check.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="formats/"]{--ic:url(icons/model.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="why/"]{--ic:url(icons/bulb.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="one-model/"]{--ic:url(icons/globe.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="model-ownership/"]{--ic:url(icons/owner.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="examples/"]{--ic:url(icons/layers.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="montreal/"]:not([href*="requirements/"]){--ic:url(icons/building.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href*="github.com"]{--ic:url(icons/export.svg)}
-:is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[hreflang]{--ic:url(icons/globe.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="../"],[href="../../"],[href="../../../"],[href="/"]){--ic:url(icons/home.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="bep-builder.html"]{--ic:url(icons/plan.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="lod/"]{--ic:url(icons/lod.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="names/"]{--ic:url(icons/label.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="training/"]{--ic:url(icons/training.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="maturity/"]{--ic:url(icons/firm.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="scorecard.html"]{--ic:url(icons/dashboard.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="compliance/"]{--ic:url(icons/trend.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="requirements/"]{--ic:url(icons/check.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="formats/"]{--ic:url(icons/model.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="why/"]{--ic:url(icons/bulb.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="one-model/"]{--ic:url(icons/globe.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="model-ownership/"]{--ic:url(icons/owner.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="examples/"]{--ic:url(icons/layers.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="montreal/"]:not([href*="requirements/"]){--ic:url(icons/building.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href*="github.com"]{--ic:url(icons/export.svg)}
+:is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[hreflang]{--ic:url(icons/globe.svg)}
 
 /* The link to the page you are on is "./": its icon follows the page's own address (og:url) */
-html:has(meta[property="og:url"][content$="/app/bep-builder.html"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/plan.svg)}
-html:has(meta[property="og:url"][content$="/lod/"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/lod.svg)}
-html:has(meta[property="og:url"][content$="/names/"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/label.svg)}
-html:has(meta[property="og:url"][content$="/names/fr/"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/label.svg)}
-html:has(meta[property="og:url"][content$="/training/"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/training.svg)}
-html:has(meta[property="og:url"][content$="/maturity/"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/firm.svg)}
-html:has(meta[property="og:url"][content$="/app/scorecard.html"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/dashboard.svg)}
-html:has(meta[property="og:url"][content$="/compliance/"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/trend.svg)}
-html:has(meta[property="og:url"][content$="/compliance/model/"]) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/model.svg)}
-html:has(#planBtn) :is(.sitenav,.top-links,nav[aria-label="OpenBEP pages"]) a[href="./"]{--ic:url(icons/firm.svg)}
+html:has(meta[property="og:url"][content$="/app/bep-builder.html"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/plan.svg)}
+html:has(meta[property="og:url"][content$="/lod/"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/lod.svg)}
+html:has(meta[property="og:url"][content$="/names/"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/label.svg)}
+html:has(meta[property="og:url"][content$="/names/fr/"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/label.svg)}
+html:has(meta[property="og:url"][content$="/training/"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/training.svg)}
+html:has(meta[property="og:url"][content$="/maturity/"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/firm.svg)}
+html:has(meta[property="og:url"][content$="/app/scorecard.html"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/dashboard.svg)}
+html:has(meta[property="og:url"][content$="/compliance/"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/trend.svg)}
+html:has(meta[property="og:url"][content$="/compliance/model/"]) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a:is([href="./"],[aria-current="page"]){--ic:url(icons/model.svg)}
+html:has(#planBtn) :is(.sitenav,.top-links,.ob-site,nav[aria-label="OpenBEP pages"]) a[href="./"]{--ic:url(icons/firm.svg)}
 
 /* Action buttons: what the button does */
 :is(#printBtn,#print){--ic:url(icons/print.svg)}
@@ -95,3 +95,25 @@ a.btn[href*="bep-builder.html"]{--ic:url(icons/plan.svg)}
 .km .k{fill:var(--ink)}
 .km .dim{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-linecap:round}
 .brand .km-sm{width:46px;height:24px;vertical-align:-5px;margin-right:.4em}
+
+/* One site menu on every page (assets/langlinks.js builds it as .ob-site). */
+.ob-site{background:var(--surface,var(--card,#fff));border-bottom:1px solid var(--line,#d9dee7);font:500 .95rem/1.35 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:60}
+.ob-site .ob-in{max-width:80rem;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.ob-site .ob-brand{font:700 1.15rem "Archivo",system-ui,sans-serif;color:var(--ink,#16202c);text-decoration:none;margin-right:auto}
+.ob-site .ob-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.ob-site a{color:var(--accent,#1C55C9);text-decoration:none}
+.ob-site a:hover{text-decoration:underline}
+.ob-site .ob-links a[aria-current]{color:var(--ink,#16202c);font-weight:600}
+.ob-site .ob-lang{display:flex;align-items:center;gap:12px;padding-left:16px;border-left:1px solid var(--line,#d9dee7)}
+.ob-site .ob-lang a::before,.ob-site .ob-brand::before{display:none!important}
+.ob-site .ob-lang::before{content:'';width:1.1em;height:1.1em;background:var(--accent,#1C55C9);-webkit-mask:url(icons/globe.svg) center/contain no-repeat;mask:url(icons/globe.svg) center/contain no-repeat}
+.ob-site .ob-lang a[aria-current]{color:var(--ink,#16202c);font-weight:600}
+[data-ob-dup],[data-ob-empty]{display:none!important}
+html.ob-on header h1::before{content:none!important}
+.ob-site{box-sizing:border-box;max-width:none}
+@media (max-width:760px){
+  .ob-site .ob-in{padding:8px 14px;gap:6px 14px;min-width:0;width:100%;box-sizing:border-box}
+  .ob-site .ob-links{order:3;width:100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .ob-site .ob-links a{white-space:nowrap}
+  .ob-site .ob-lang{padding-left:0;border-left:0}}
+@media print{.ob-site{display:none!important}}

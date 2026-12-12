@@ -92,7 +92,76 @@
   (function(){try{var u=new URL(location.href), w=u.searchParams.get('lang'); if(!w||w===lang()) return; var p=page(u); if(!p) return; var P=info(p[0]); if(!P||!P.f||P.f.indexOf(w)<0) return;
     var n=new URL(p[0]+(w!=='en'?w+'/':''),ROOT); u.searchParams.forEach(function(v,k){if(k!=='lang') n.searchParams.append(k,v)}); n.hash=u.hash; if(n.href!==location.href) location.replace(n.href)}catch(e){}})();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
-  window.openbepLangLinks={pages:PAGES,target:target,fix:all};
+  window.openbepLangLinks={pages:PAGES,target:target,fix:all,page:page,info:info,root:ROOT,lang:lang};
+})();
+
+/* One site menu on every page. The pages grew four kinds of header (home, essays, apps, dashboards),
+   each with its own links and its own language switch, so the menu changed from page to page.
+   This bar is the same everywhere: the brand, the six main pages, then the languages.
+   The page's own header keeps what is particular to it (its title, its own links, the Builder's
+   country and glossary); links it repeated from this bar are hidden. In the apps (Builder, LOD,
+   Scorecard...) a language link sets the app's own language switch instead of reloading. */
+(function(){
+  if(typeof document==='undefined'||!window.openbepLangLinks) return;
+  var LL=window.openbepLangLinks;
+  var MENU=[
+    ['app/bep-builder.html',{en:'BEP Builder',fr:'Générateur de plan',ja:'BEP Builder'}],
+    ['examples/',{en:'Examples',fr:'Exemples',ja:'計画例'}],
+    ['lod/',{en:'LOD specification',fr:'Spécification LOD',ja:'詳細度仕様'}],
+    ['names/',{en:'Naming lists',fr:'Listes de noms',ja:'命名リスト'}],
+    ['training/',{en:'Owner training',fr:'Formation',ja:'発注者向け研修'}],
+    ['app/scorecard.html',{en:'Project scorecard',fr:'Suivi du projet',ja:'プロジェクト・スコアカード'}]];
+  var KEYS=MENU.map(function(m){return m[0]}).concat(['']);
+  var LANGS=[['en','English'],['fr','Français'],['ja','日本語']];
+  var ARIA={en:'OpenBEP pages',fr:'Pages de PGB ouvert',ja:'OpenBEPのページ'};
+  var BRAND={en:'OpenBEP',fr:'PGB ouvert',ja:'OpenBEP'};
+  function here(){var p=LL.page(new URL(location.href)); return p?p[0]:null}
+  function langSel(){return document.querySelector('select[data-i18n-lang],select#langSel')}
+  function langHref(key,l){
+    if(key===null) return new URL(l==='en'?'':l+'/',LL.root).href;
+    var P=LL.info(key), have=P&&(P.f||P.q||P.o)||[];
+    if(have.indexOf(l)<0) return new URL(l==='en'?'':l+'/',LL.root).href;
+    var u=new URL(location.href), n;
+    if(P.q){n=new URL(u.href); n.searchParams.set('lang',l); return n.href}
+    n=new URL(key+(l!=='en'?l+'/':''),LL.root); n.hash=u.hash; return n.href}
+  function a(href,text,cls){var e=document.createElement('a'); e.href=href; e.textContent=text; if(cls) e.className=cls; return e}
+  var bar=null, built='';
+  function build(){
+    var l=LL.lang(), key=here(), sig=l+'|'+key; if(bar&&built===sig) return; built=sig;
+    var nav=bar||document.createElement('nav'); nav.className='ob-site'; nav.setAttribute('data-notr','1'); nav.setAttribute('aria-label',ARIA[l]); nav.innerHTML='';
+    var inn=document.createElement('div'); inn.className='ob-in'; nav.appendChild(inn);
+    var b=a(new URL(l==='en'?'':l+'/',LL.root).href,BRAND[l],'ob-brand'); b.setAttribute('hreflang',l); inn.appendChild(b);
+    var links=document.createElement('div'); links.className='ob-links'; inn.appendChild(links);
+    MENU.forEach(function(m){var t=LL.target(new URL(m[0],LL.root).href,l), e=a(t?t.href:new URL(m[0],LL.root).href,m[1][l]);
+      if(key===m[0]) e.setAttribute('aria-current','page'); links.appendChild(e)});
+    var lg=document.createElement('div'); lg.className='ob-lang'; inn.appendChild(lg);
+    LANGS.forEach(function(x){var e=a(langHref(key,x[0]),x[1]); e.setAttribute('hreflang',x[0]); e.setAttribute('lang',x[0]);
+      if(x[0]===l) e.setAttribute('aria-current','true');
+      e.addEventListener('click',function(ev){var s=langSel(); if(!s||![].some.call(s.options,function(o){return o.value===x[0]})) return;
+        ev.preventDefault(); s.value=x[0]; s.dispatchEvent(new Event('change',{bubbles:true})); setTimeout(build,50)});
+      lg.appendChild(e)});
+    if(!bar){bar=nav; document.body.insertBefore(nav,document.body.firstChild)}
+    tidy()}
+  // Hide what the page's own header repeats from the bar; hide that header when nothing of its own is left.
+  function tidy(){
+    document.documentElement.classList.add('ob-on');
+    var hs=[].slice.call(document.querySelectorAll('body > header, body > .page > header, header.top, nav.sitenav:not(.ob-site), nav[aria-label="OpenBEP pages"]:not(.ob-site)'));
+    [].forEach.call(hs,function(h){if(h.closest('.ob-site')||h.closest('main')&&!h.classList.contains('top')) return;
+      [].forEach.call(h.querySelectorAll('a[href]'),function(e){
+        if(e.classList.contains('brand')||e.classList.contains('home')||e.classList.contains('lg')||e.hasAttribute('hreflang')){e.setAttribute('data-ob-dup',''); return}
+        var p=null; try{p=LL.page(new URL(e.getAttribute('href'),location.href))}catch(er){}
+        if(p&&KEYS.indexOf(p[0])>=0&&!/\bplan=/.test(e.getAttribute('href'))) e.setAttribute('data-ob-dup','')});
+      [].forEach.call(h.querySelectorAll('[data-lang-switcher],select[data-i18n-lang],select#langSel'),function(e){e.setAttribute('data-ob-dup','');
+        if(e.id){var lb=document.querySelector('label[for="'+e.id+'"]'); if(lb) lb.setAttribute('data-ob-dup','')}});
+      var left=[].some.call(h.querySelectorAll('h1,.tag,a,button,select,input,span,p'),function(e){return !e.closest('[data-ob-dup]')&&e.offsetParent!==null&&!e.querySelector('a,button,select')&&(e.textContent.trim()||/^(SELECT|INPUT|BUTTON)$/.test(e.tagName))});
+      if(!left) h.setAttribute('data-ob-empty',''); else h.removeAttribute('data-ob-empty')});
+    bleed()}
+  // The bar spans the window even when the page's body has padding or a maximum width.
+  function bleed(){if(!bar) return; bar.style.marginLeft=bar.style.marginRight='0'; bar.style.width='';
+    var r=bar.getBoundingClientRect(), W=document.documentElement.clientWidth; if(r.left||Math.round(r.width)!==W){bar.style.marginLeft=(-r.left)+'px'; bar.style.width=W+'px'}}
+  window.addEventListener('resize',function(){bleed()});
+  function start(){build(); new MutationObserver(function(){build()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 
 /* Animated drawings open on their finished picture (every page loads this file).

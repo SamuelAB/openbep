@@ -45,7 +45,7 @@ await walk();
 { const g = async i => { await page.locator(`#steps [data-step="${i}"]`).click(); await page.waitForTimeout(150); await openAll(); await page.waitForTimeout(150); };
   for (const l of ['', 'none', 'site', 'changed']) { await g(8); await page.selectOption('#i-tout', l); await page.waitForTimeout(150); await openAll(); await g(13); } }
 for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
-await page.selectOption('#langSel', 'fr');
+await page.selectOption('#langSel', 'fr', { force: true });
 await walk();
 // Outside Canada the app swaps Canadian references for neutral wording; record that wording too.
 if (await page.locator('#ctrySel').count()) {
@@ -73,7 +73,7 @@ if (await page.locator('#ctrySel').count()) {
 for (const lang of ['en']) {
   await page.evaluate(() => { localStorage.clear(); }); await page.reload();
   if (await page.locator('#ctrySel').count()) await page.selectOption('#ctrySel', 'ca');
-  await page.selectOption('#langSel', lang);
+  await page.selectOption('#langSel', lang, { force: true });
   await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
   await page.locator('#steps [data-step="5"]').click(); await openAll();
   // The element-type view under a matrix row (one with a 2D and a "not modelled" stage).
@@ -92,7 +92,7 @@ for (const lang of ['en']) {
 for (const lang of ['en']) {
   await page.evaluate(() => { localStorage.clear(); }); await page.reload();
   if (await page.locator('#ctrySel').count()) await page.selectOption('#ctrySel', 'ca');
-  await page.selectOption('#langSel', lang);
+  await page.selectOption('#langSel', lang, { force: true });
   await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
   await page.locator('#steps [data-step="1"]').click(); await page.selectOption('#p-asset', 'airportb'); await page.waitForTimeout(150);
   await page.locator('#steps [data-step="5"]').click(); await openAll();
@@ -107,7 +107,7 @@ for (const lang of ['en']) {
 {
   await page.evaluate(() => { localStorage.clear(); }); await page.reload();
   if (await page.locator('#ctrySel').count()) await page.selectOption('#ctrySel', 'ca');
-  await page.selectOption('#langSel', 'en');
+  await page.selectOption('#langSel', 'en', { force: true });
   await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
   await page.locator('#steps [data-step="8"]').click(); await page.waitForTimeout(150); await openAll();
   await page.evaluate(() => document.querySelectorAll('[data-mr][data-k="on"]').forEach(x => { if (!x.checked) x.click(); }));
@@ -125,7 +125,7 @@ for (const lang of ['en']) {
 {
   await page.evaluate(() => { localStorage.clear(); }); await page.reload();
   if (await page.locator('#ctrySel').count()) await page.selectOption('#ctrySel', 'ca');
-  await page.selectOption('#langSel', 'en');
+  await page.selectOption('#langSel', 'en', { force: true });
   await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200);
   const grab = async () => { for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]); };
   await page.locator('#steps [data-step="5"]').click(); await page.waitForTimeout(150); await openAll(); await grab();
@@ -171,7 +171,7 @@ for (const rel of ['app/scorecard.html', 'lod/index.html', 'maturity/index.html'
     await p2.locator('#planBtn').click(); await p2.waitForTimeout(100); await record(p2, rel);
   }
   await record(p2, rel);
-  await p2.selectOption('select[data-i18n-lang]', 'fr');
+  await p2.selectOption('select[data-i18n-lang]', 'fr', { force: true });
   await p2.waitForTimeout(200);
   await p2.close();
 }
