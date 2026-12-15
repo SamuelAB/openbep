@@ -108,6 +108,7 @@ def check():
         else: errors.append(f'{r["Name"]}: status must be active or retired')
     for n, p in params.items():
         if n in locked: continue
+        if not re.fullmatch(r'OB_[A-Z][A-Za-z0-9]*_[A-Z][A-Za-z0-9]*', n): errors.append(f'{n}: a new parameter is named subject first, then property: OB_<Subject>_<Property> in PascalCase, e.g. OB_SmokeAlarm_Interconnected (see README, Names)')
         if p['guid'] in by_guid: errors.append(f'{n} uses the GUID of the locked parameter {by_guid[p["guid"]]}. A rename is a new parameter with a new GUID')
         elif p['guid'] != guid_for(n): errors.append(f'{n}: a new parameter takes the GUID hashed from its name, {guid_for(n)}')
         else: errors.append(f'{n} is new and not locked yet: run freeze.py --add <list version>')

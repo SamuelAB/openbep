@@ -172,7 +172,13 @@ if (require.main === module) (async () => {
 
     const school = await exportFile();
     assert.strictEqual(school.format, 'openbep-requirements');
-    assert.strictEqual(school.formatVersion, '1.7');
+    assert.strictEqual(school.formatVersion, '1.8');
+    // Format 1.8: each milestone carries its stage and its date from the plan; the plan carries its last released version.
+    {
+      const st = JSON.parse(await page.evaluate(() => localStorage.getItem('canbim-bep-builder-v4')));
+      for (const m of school.milestones) { assert.strictEqual(m.date, (st.ms || {})[m.id] || null, 'milestone date ' + m.id); assert.ok(['prelim', 'final', 'ops'].includes(m.stage), 'milestone stage ' + m.id); }
+      assert.ok('lastReleased' in school.plan, 'plan.lastReleased');
+    }
     const sortId = a => [...a].sort((x, y) => x.id.localeCompare(y.id));
     const same = (a, b, where) => { assert.deepStrictEqual(b.map(x => x.id), a.map(x => x.id), where + ': element types found');
       a.forEach((x, i) => { const y = b[i], w = `${where}, ${x.id}`; assert.strictEqual(y.lod, x.lod, w + ': level'); assert.strictEqual(y.n, x.n, w + ': elements');
@@ -660,6 +666,29 @@ if (require.main === module) (async () => {
       for (const bad of ['Heat Transfer Coefficient', 'Load Bearing', 'Lumens', 'Moment Connection', 'Maximum Slope']) assert.ok(!ids.includes(bad) && !JSON.stringify(F).includes(bad), 'absent name present: ' + bad);
       const LF = rq('light_fixture', 'lf_luminous_flux');
       console.log(`VERIFIED NAMES OK: ${NAMES.length} requirements carry the Revit 2027 names in the file and the IDS for Revit; luminous flux left as "${LF.revitParameter}" (not in the IDS)`);
+    }
+    // BUILDING CODE REVIEW (PART 9): the option adds the code review parameters by element type and switches Project Information on;
+    // a plan without the operations stage has no handover milestone.
+    {
+      const st = JSON.parse(await page.evaluate(() => localStorage.getItem('canbim-bep-builder-v4')));
+      st.opts['code.part9'] = true; st.project.stages.ops = false; st.ms = { ...(st.ms || {}), final90: '2027-07-16' };
+      await page.evaluate(p => localStorage.setItem('canbim-bep-builder-v4', p), JSON.stringify(st)); await page.reload(); await page.waitForTimeout(200);
+      const F = await exportFile(), T9 = id => F.elementTypes.find(x => x.id === id);
+      assert.deepStrictEqual(F.milestones.map(m => m.id), ['prelim100', 'final50', 'final90', 'final100'], 'operations off: no handover milestone');
+      assert.strictEqual(F.milestones.find(m => m.id === 'final90').date, '2027-07-16', 'final90 date');
+      const want = { project: ['applicable_code', 'province_territory', 'municipality', 'zone_code', 'zoning_bylaw', 'height_max', 'storeys_max', 'setback_front', 'setback_side', 'setback_rear', 'lot_coverage_max', 'dwelling_units', 'storeys_above_grade', 'building_area', 'spc_sprinklered'],
+        space: ['room_use', 'sleeping_room', 'suite_id', 'spc_occupancy'], window: ['egress_window', 'clear_opening_area', 'clear_opening_min'], door: ['door_clear_width'], fire_alarm_device: ['interconnected'], railing: ['infill_max_opening'] };
+      assert.ok(T9('project').on, 'Project information on');
+      assert.deepStrictEqual(T9('project').revitCategories.map(c => c.id), ['OST_ProjectInformation'], 'Project information category');
+      for (const [t, ids] of Object.entries(want)) for (const id of ids) assert.ok(T9(t).requiredAt.final100.includes(id), `${t}: ${id} required at final100`);
+      for (const id of ['room_use', 'sleeping_room', 'suite_id', 'spc_occupancy']) assert.ok(T9('space').requiredAt.prelim100.includes(id), 'space: ' + id + ' at prelim100');
+      const ru = T9('space').requirements.find(q => q.id === 'room_use');
+      assert.ok(ru.valueRule.allowed.includes('Public corridor') && ru.valueRule.allowed.includes('Exit stair'), 'OB_RoomUse: exit values');
+      assert.ok(!T9('space').requiredAt.final100.includes('room_clear_width'), 'rooms: clear width stays optional');
+      // the IDS for Revit reads the last milestone, which is final100 when there is no handover
+      const [, rx] = await Promise.all([page.waitForEvent('download'), page.locator('#idsRvBtn').click()]).then(async ([d]) => [d, fs.readFileSync(await d.path(), 'utf8')]);
+      assert.ok(rx.includes('OB_SmokeAlarm_Interconnected') && rx.includes('OB_Zoning_Bylaw'), 'IDS for Revit carries the Part 9 parameters');
+      console.log(`PART 9 OK: ${Object.values(want).flat().length} code review requirements on ${Object.keys(want).length} element types; milestones ${F.milestones.map(m => m.id).join(', ')}`);
     }
     if (errors.length) throw new Error('Page errors: ' + errors.join(' | '));
     console.log(`REQFILE-PARITY OK milestones=${school.milestones.length} types=${types}`);

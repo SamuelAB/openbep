@@ -48,6 +48,15 @@ OVERRIDES = {
     'OB_SupplyInstallResponsibility': 'OB_FourniInstallePar', 'OB_DriveConnectionType': 'OB_TypeRaccordementEntrainement',
     'OB_IIC': 'OB_IIC', 'OB_Construction': 'OB_Construction', 'OB_Impedance': 'OB_Impedance',
     'OB_TactileBraille': 'OB_TactileBraille', 'OB_Type': 'OB_Type',
+    'OB_Room_Use': 'OB_Local_Usage', 'OB_Room_Sleeping': 'OB_Local_Sommeil', 'OB_Room_Suite': 'OB_Local_Suite', 'OB_Room_ClearWidth': 'OB_Local_LargeurLibre',
+    'OB_Door_ClearWidth': 'OB_Porte_LargeurLibre', 'OB_Window_Egress': 'OB_Fenetre_Evacuation', 'OB_Window_ClearOpeningArea': 'OB_Fenetre_SurfaceOuvertureLibre',
+    'OB_Window_ClearOpeningMinDimension': 'OB_Fenetre_OuvertureLibreCoteMin', 'OB_SmokeAlarm_Interconnected': 'OB_AvertisseurFumee_Interconnecte',
+    'OB_Guard_InfillMaxOpening': 'OB_GardeCorps_OuvertureMaxRemplissage', 'OB_Code_Applicable': 'OB_Code_Applicable',
+    'OB_Site_ProvinceTerritory': 'OB_Site_ProvinceTerritoire', 'OB_Site_Municipality': 'OB_Site_Municipalite',
+    'OB_Zoning_Zone': 'OB_Zonage_Zone', 'OB_Zoning_Bylaw': 'OB_Zonage_Reglement', 'OB_Zoning_HeightMax': 'OB_Zonage_HauteurMax',
+    'OB_Zoning_StoreysMax': 'OB_Zonage_EtagesMax', 'OB_Zoning_SetbackFront': 'OB_Zonage_MargeAvant', 'OB_Zoning_SetbackSide': 'OB_Zonage_MargeLaterale',
+    'OB_Zoning_SetbackRear': 'OB_Zonage_MargeArriere', 'OB_Zoning_LotCoverageMax': 'OB_Zonage_TauxImplantationMax',
+    'OB_Building_DwellingUnits': 'OB_Batiment_NombreLogements', 'OB_Building_StoreysAboveGrade': 'OB_Batiment_EtagesHorsSol', 'OB_Building_Area': 'OB_Batiment_Aire',
 }
 
 

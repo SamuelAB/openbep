@@ -23,7 +23,7 @@ Parameter names are code, not text for people. They stay in English everywhere i
 
 | Rule | Why | Règle |
 | --- | --- | --- |
-| Names start with `OB_`, then PascalCase English, no spaces or accents: `OB_FireResistanceRating` | Scripts, exports and IFC mapping break on accents, spaces and "FR \| EN" names | Les noms commencent par `OB_`, en anglais, sans espaces ni accents |
+| Names start with `OB_`, then the subject, then the property, each in PascalCase English, no spaces or accents: `OB_SmokeAlarm_Interconnected`, `OB_Window_ClearOpeningArea`. Names published before December 2026 keep their older form (`OB_FireResistanceRating`) | Scripts, exports and IFC mapping break on accents, spaces and "FR \| EN" names | Les noms commencent par `OB_`, puis le sujet, puis la propriété, en anglais, sans espaces ni accents |
 | Numbers carry their unit in the name when Revit has no unit type: `OB_DesignFlow_Ls` | The value is unreadable without the unit | Le nom d'un nombre sans type d'unité Revit inclut l'unité |
 | Each parameter has a fixed GUID made from its name (UUID v5) and never changes | Same GUID = same data on every project | Chaque paramètre a un GUID fixe qui ne change jamais |
 | If Revit has a built-in parameter, use it (Mark, Assembly Code; fire ratings are minutes on a shared parameter) | Avoids two fields for the same fact | Si Revit a déjà le paramètre, on l'utilise |

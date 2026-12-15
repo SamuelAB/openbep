@@ -1,6 +1,6 @@
 {
   "format": "openbep-requirements",
-  "formatVersion": "1.7",
+  "formatVersion": "1.8",
   "publicLayer": {
     "level": "skin",
     "reason": null,
@@ -42,9 +42,10 @@
     },
     "fingerprint": "B57E0392BB5F",
     "version": null,
+    "lastReleased": null,
     "listVersion": "0.1",
     "builderVersion": "0.84",
-    "generated": "2026-12-09T22:56:19.811Z"
+    "generated": "2026-12-15T22:41:15.383Z"
   },
   "scoreRule": {
     "perElementType": "mean of each required parameter real-value percentage",
@@ -100,30 +101,40 @@
     {
       "id": "prelim100",
       "name": "Preliminary design 100%",
+      "stage": "prelim",
+      "date": "2027-08-27",
       "targetPercent": 100,
       "lodFrom": "fixed:200"
     },
     {
       "id": "final50",
       "name": "Final design 50%",
+      "stage": "final",
+      "date": "2027-11-05",
       "targetPercent": 50,
       "lodFrom": "final"
     },
     {
       "id": "final90",
       "name": "Final design 90%",
+      "stage": "final",
+      "date": "2028-01-28",
       "targetPercent": 90,
       "lodFrom": "final"
     },
     {
       "id": "final100",
       "name": "Final design 100%",
+      "stage": "final",
+      "date": "2028-03-10",
       "targetPercent": 100,
       "lodFrom": "final"
     },
     {
       "id": "handover",
       "name": "Asset information handover",
+      "stage": "ops",
+      "date": "2029-08-24",
       "targetPercent": 100,
       "lodFrom": "handover"
     }
@@ -608,7 +619,8 @@
             "lfcri",
             "colourrenderingindex",
             "colorrenderingindex",
-            "obcolourrenderingindex"
+            "obcolourrenderingindex",
+            "obindicerenducouleurs"
           ]
         },
         {
@@ -791,7 +803,8 @@
             "lfmountingtype",
             "lightfixturemountingtype",
             "mountingtype",
-            "obmountingtype"
+            "obmountingtype",
+            "obtypemontage"
           ]
         },
         {
@@ -882,7 +895,8 @@
             "lfplacingtype",
             "lightfixtureplacingtype",
             "placing(ceiling/wall/floor...",
-            "obplacing"
+            "obplacing",
+            "obemplacement"
           ]
         },
         {
@@ -1492,6 +1506,7 @@
             "doorframematerial",
             "framematerial",
             "obframematerial",
+            "obmateriaucadre",
             "familyparameter,notbuiltin"
           ]
         },
@@ -1534,7 +1549,8 @@
           "columnNames": [
             "doorhardwareset",
             "hardwareset",
-            "obhardwareset"
+            "obhardwareset",
+            "obgroupequincaillerie"
           ]
         },
         {
@@ -1575,7 +1591,8 @@
           "columnNames": [
             "doorleafmaterial",
             "leafmaterial",
-            "obleafmaterial"
+            "obleafmaterial",
+            "obmateriauporte"
           ]
         },
         {
@@ -1616,7 +1633,8 @@
           "columnNames": [
             "dooroperation",
             "operationtype",
-            "oboperationtype"
+            "oboperationtype",
+            "obmodeouverture"
           ]
         },
         {
@@ -1656,7 +1674,8 @@
           "columnNames": [
             "stc",
             "obstc",
-            "soundtransmissionclass(stc"
+            "soundtransmissionclass(stc",
+            "obits"
           ]
         }
       ]
@@ -2203,7 +2222,8 @@
           "columnNames": [
             "astc",
             "obastc",
-            "apparentsoundtransmissionclass(astc"
+            "apparentsoundtransmissionclass(astc",
+            "obitsa"
           ]
         },
         {
@@ -2246,7 +2266,8 @@
             "wallextendtostructure",
             "extendtostructure",
             "extendstostructure",
-            "obextendstostructure"
+            "obextendstostructure",
+            "objusquastructure"
           ]
         },
         {
@@ -2297,7 +2318,8 @@
           "columnNames": [
             "fireresistancemin",
             "obfireresistanceratingmin",
-            "fireresistancerating(min"
+            "fireresistancerating(min",
+            "obdegreresistancefeumin"
           ]
         },
         {
@@ -2478,7 +2500,8 @@
           "columnNames": [
             "stc",
             "obstc",
-            "soundtransmissionclass(stc"
+            "soundtransmissionclass(stc",
+            "obits"
           ]
         }
       ]
@@ -3025,7 +3048,8 @@
           "columnNames": [
             "fireresistancemin",
             "obfireresistanceratingmin",
-            "fireresistancerating(min"
+            "fireresistancerating(min",
+            "obdegreresistancefeumin"
           ]
         },
         {
@@ -3656,7 +3680,8 @@
           "columnNames": [
             "atfacetype",
             "facetype",
-            "obfacetype"
+            "obfacetype",
+            "obtypeface"
           ]
         },
         {
@@ -3698,7 +3723,8 @@
             "atfinishcolor",
             "finishcolour",
             "finishcolor",
-            "obfinishcolour"
+            "obfinishcolour",
+            "obcouleurfinition"
           ]
         },
         {
@@ -3786,7 +3812,8 @@
             "atmountingtype",
             "airterminalmountingtype",
             "mountingtype",
-            "obmountingtype"
+            "obmountingtype",
+            "obtypemontage"
           ]
         },
         {
@@ -3875,7 +3902,8 @@
           "columnNames": [
             "atnoisecriterion",
             "noisecriterion(nc",
-            "obnoisecriterionatdesignflow"
+            "obnoisecriterionatdesignflow",
+            "obcriterebruit"
           ]
         },
         {
@@ -3925,7 +3953,8 @@
             "atshape",
             "airterminalshape",
             "shape",
-            "obshape"
+            "obshape",
+            "obforme"
           ]
         },
         {
@@ -3966,7 +3995,8 @@
           "columnNames": [
             "atthrow",
             "throwlength",
-            "obthrowlength"
+            "obthrowlength",
+            "obporteejet"
           ]
         }
       ]
@@ -4274,7 +4304,8 @@
             "ahusupplyairflow",
             "nominalairflowrate",
             "designsupplyairflow",
-            "obdesignsupplyairflow"
+            "obdesignsupplyairflow",
+            "obdebitairsouffle"
           ]
         },
         {
@@ -4591,7 +4622,8 @@
             "ahufanarrangement",
             "airhandlerfancoilarrangement",
             "fanarrangement",
-            "obfanarrangement"
+            "obfanarrangement",
+            "obdispositionventilateur"
           ]
         },
         {
@@ -4633,7 +4665,8 @@
             "ahufanpower",
             "nominalpowerrate",
             "fanmotorpower",
-            "obfanmotorpower"
+            "obfanmotorpower",
+            "obpuissancemoteurventilateur"
           ]
         },
         {
@@ -4674,7 +4707,8 @@
           "columnNames": [
             "ahufilterrating",
             "filterrating(merv",
-            "obfilterrating"
+            "obfilterrating",
+            "obcotefiltre"
           ]
         },
         {
@@ -5316,7 +5350,8 @@
             "colexposureclass",
             "exposureclass",
             "concreteexposureclass",
-            "obconcreteexposureclass"
+            "obconcreteexposureclass",
+            "obclasseexposition"
           ],
           "when": {
             "structuralMaterialClass": [
@@ -5452,7 +5487,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ],
           "when": {
             "structuralMaterialClass": [
@@ -5893,7 +5929,8 @@
             "pfcolor",
             "colour",
             "color",
-            "obfinishcolour"
+            "obfinishcolour",
+            "obcouleurfinition"
           ]
         },
         {
@@ -6071,7 +6108,8 @@
             "pfmounting",
             "mounting",
             "panmounting",
-            "obmountingtype"
+            "obmountingtype",
+            "obtypemontage"
           ]
         },
         {
@@ -6114,7 +6152,8 @@
             "pfnominallength",
             "nominallength",
             "type.nominallength",
-            "obnominallength"
+            "obnominallength",
+            "oblongueurnominale"
           ]
         },
         {
@@ -6157,7 +6196,8 @@
             "pfnominalwidth",
             "nominalwidth",
             "type.nominalwidth",
-            "obnominalwidth"
+            "obnominalwidth",
+            "oblargeurnominale"
           ]
         }
       ]
@@ -6564,7 +6604,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ]
         },
         {
@@ -6904,7 +6945,8 @@
             "concretecover",
             "concretecoveratmainbars",
             "concretecoveratlinks",
-            "obconcretecover"
+            "obconcretecover",
+            "obenrobage"
           ]
         },
         {
@@ -6946,7 +6988,8 @@
             "colexposureclass",
             "exposureclass",
             "concreteexposureclass",
-            "obconcreteexposureclass"
+            "obconcreteexposureclass",
+            "obclasseexposition"
           ]
         },
         {
@@ -6988,7 +7031,8 @@
             "ftgbearingcapacity",
             "loadbearingcapacity",
             "designbearingresistance",
-            "obdesignbearingresistance"
+            "obdesignbearingresistance",
+            "obresistancepondereesol"
           ]
         },
         {
@@ -7029,7 +7073,8 @@
           "columnNames": [
             "ftgfrostcover",
             "frostprotectiondepth",
-            "obfrostprotectiondepth"
+            "obfrostprotectiondepth",
+            "obprofondeurprotectioncontregel"
           ]
         },
         {
@@ -7430,7 +7475,8 @@
             "pilesize",
             "crosssectionarea",
             "diameter/section",
-            "obdiametersection"
+            "obdiametersection",
+            "obdiametresection"
           ]
         },
         {
@@ -7769,7 +7815,8 @@
           "columnNames": [
             "pilecapacity",
             "designaxialresistance",
-            "obdesignaxialresistance"
+            "obdesignaxialresistance",
+            "obresistanceaxialeponderee"
           ]
         },
         {
@@ -8279,7 +8326,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ]
         },
         {
@@ -8362,7 +8410,8 @@
           "columnNames": [
             "rwsystem",
             "wallsystem",
-            "obwallsystem"
+            "obwallsystem",
+            "obtypemursoutenement"
           ]
         },
         {
@@ -8579,7 +8628,8 @@
             "concretecover",
             "concretecoveratmainbars",
             "concretecoveratlinks",
-            "obconcretecover"
+            "obconcretecover",
+            "obenrobage"
           ]
         },
         {
@@ -8621,7 +8671,8 @@
             "colexposureclass",
             "exposureclass",
             "concreteexposureclass",
-            "obconcreteexposureclass"
+            "obconcreteexposureclass",
+            "obclasseexposition"
           ]
         },
         {
@@ -8662,7 +8713,8 @@
           "columnNames": [
             "rwdrainage",
             "drainageprovisions",
-            "obdrainageprovisions"
+            "obdrainageprovisions",
+            "obdispositifdrainage"
           ]
         },
         {
@@ -9295,7 +9347,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ],
           "when": {
             "structuralMaterialClass": [
@@ -9471,7 +9524,8 @@
           "columnNames": [
             "astc",
             "obastc",
-            "apparentsoundtransmissionclass(astc"
+            "apparentsoundtransmissionclass(astc",
+            "obitsa"
           ]
         },
         {
@@ -9514,7 +9568,8 @@
             "concretecover",
             "concretecoveratmainbars",
             "concretecoveratlinks",
-            "obconcretecover"
+            "obconcretecover",
+            "obenrobage"
           ],
           "when": {
             "structuralMaterialClass": [
@@ -9561,7 +9616,8 @@
             "colexposureclass",
             "exposureclass",
             "concreteexposureclass",
-            "obconcreteexposureclass"
+            "obconcreteexposureclass",
+            "obclasseexposition"
           ],
           "when": {
             "structuralMaterialClass": [
@@ -9608,7 +9664,8 @@
           "columnNames": [
             "slabliveload",
             "designliveload",
-            "obdesignliveload"
+            "obdesignliveload",
+            "obsurchargeutilisation"
           ]
         },
         {
@@ -9825,7 +9882,8 @@
           "columnNames": [
             "stc",
             "obstc",
-            "soundtransmissionclass(stc"
+            "soundtransmissionclass(stc",
+            "obits"
           ]
         }
       ]
@@ -10380,7 +10438,8 @@
           "columnNames": [
             "roofmembrane",
             "roofingmembranesystem",
-            "obroofingmembranesystem"
+            "obroofingmembranesystem",
+            "obsystememembranetoiture"
           ]
         },
         {
@@ -10462,7 +10521,8 @@
           "columnNames": [
             "roofsri",
             "solarreflectanceindex(sri",
-            "obsolarreflectanceindex"
+            "obsolarreflectanceindex",
+            "obindicereflectancesolaire"
           ]
         }
       ]
@@ -11035,7 +11095,8 @@
             "stlcoating",
             "corrosiontreatment",
             "coating/corrosionprotection",
-            "obcoatingcorrosionprotection"
+            "obcoatingcorrosionprotection",
+            "obrevetementprotectionanticorrosion"
           ]
         },
         {
@@ -11072,7 +11133,8 @@
           "columnNames": [
             "memdelegateddesign",
             "delegated(supplier",
-            "obdelegateddesign"
+            "obdelegateddesign",
+            "obconceptiondeleguee"
           ]
         },
         {
@@ -11113,7 +11175,8 @@
           "columnNames": [
             "stlfireprotection",
             "fireprotection",
-            "obfireprotection"
+            "obfireprotection",
+            "obprotectionincendie"
           ]
         },
         {
@@ -11241,7 +11304,8 @@
           "columnNames": [
             "bmspan",
             "span",
-            "obspan"
+            "obspan",
+            "obportee"
           ]
         }
       ]
@@ -11727,7 +11791,8 @@
             "stlcoating",
             "corrosiontreatment",
             "coating/corrosionprotection",
-            "obcoatingcorrosionprotection"
+            "obcoatingcorrosionprotection",
+            "obrevetementprotectionanticorrosion"
           ]
         },
         {
@@ -11765,7 +11830,8 @@
           "columnNames": [
             "memdelegateddesign",
             "delegated(supplier",
-            "obdelegateddesign"
+            "obdelegateddesign",
+            "obconceptiondeleguee"
           ]
         },
         {
@@ -12068,7 +12134,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ]
         }
       ]
@@ -12563,7 +12630,8 @@
           "columnNames": [
             "glzbirdfriendly",
             "birdfriendlyglazing",
-            "obbirdfriendlyglazing"
+            "obbirdfriendlyglazing",
+            "obvitragesecuritairepouroiseaux"
           ]
         },
         {
@@ -12604,7 +12672,8 @@
           "columnNames": [
             "cwsystem",
             "curtainwallsystem",
-            "obcurtainwallsystem"
+            "obcurtainwallsystem",
+            "obsystememurrideau"
           ]
         },
         {
@@ -12654,7 +12723,8 @@
           "columnNames": [
             "fireresistancemin",
             "obfireresistanceratingmin",
-            "fireresistancerating(min"
+            "fireresistancerating(min",
+            "obdegreresistancefeumin"
           ]
         },
         {
@@ -12701,7 +12771,8 @@
             "istempered",
             "islaminated",
             "glazingmakeup",
-            "obglazingmakeup"
+            "obglazingmakeup",
+            "obcompositionvitrage"
           ]
         },
         {
@@ -12745,7 +12816,8 @@
             "watertightnessrating",
             "mechanicalloadrating",
             "performanceclass(nafs",
-            "obperformanceclass"
+            "obperformanceclass",
+            "obclasseperformance"
           ]
         },
         {
@@ -12785,7 +12857,8 @@
           "columnNames": [
             "stc",
             "obstc",
-            "soundtransmissionclass(stc"
+            "soundtransmissionclass(stc",
+            "obits"
           ]
         },
         {
@@ -13401,7 +13474,8 @@
           "columnNames": [
             "glzbirdfriendly",
             "birdfriendlyglazing",
-            "obbirdfriendlyglazing"
+            "obbirdfriendlyglazing",
+            "obvitragesecuritairepouroiseaux"
           ]
         },
         {
@@ -13442,7 +13516,8 @@
           "columnNames": [
             "winframematerial",
             "framematerial",
-            "obframematerial"
+            "obframematerial",
+            "obmateriaucadre"
           ]
         },
         {
@@ -13489,7 +13564,8 @@
             "istempered",
             "islaminated",
             "glazingmakeup",
-            "obglazingmakeup"
+            "obglazingmakeup",
+            "obcompositionvitrage"
           ]
         },
         {
@@ -13532,7 +13608,8 @@
             "partitioningtype",
             "operationtype",
             "operation/partitioning",
-            "oboperationpartitioning"
+            "oboperationpartitioning",
+            "obmodeouverturecloison"
           ]
         },
         {
@@ -13576,7 +13653,8 @@
             "watertightnessrating",
             "mechanicalloadrating",
             "performanceclass(nafs",
-            "obperformanceclass"
+            "obperformanceclass",
+            "obclasseperformance"
           ]
         },
         {
@@ -13656,7 +13734,8 @@
           "columnNames": [
             "stc",
             "obstc",
-            "soundtransmissionclass(stc"
+            "soundtransmissionclass(stc",
+            "obits"
           ]
         },
         {
@@ -14205,7 +14284,8 @@
           "columnNames": [
             "clgaccessible",
             "accessible(demountable",
-            "obaccessibleceiling"
+            "obaccessibleceiling",
+            "obplafonddemontable"
           ]
         },
         {
@@ -14247,7 +14327,8 @@
           "columnNames": [
             "clgsystem",
             "ceilingsystem",
-            "obceilingsystem"
+            "obceilingsystem",
+            "obsystemeplafond"
           ]
         },
         {
@@ -14288,7 +14369,8 @@
           "columnNames": [
             "clgfinish",
             "finish",
-            "obfinish"
+            "obfinish",
+            "obfini"
           ]
         },
         {
@@ -14329,7 +14411,8 @@
             "clgnrc",
             "acousticrating",
             "soundabsorption(nrc",
-            "obsoundabsorption"
+            "obsoundabsorption",
+            "obcoefficientreductionbruit"
           ]
         }
       ]
@@ -15803,7 +15886,8 @@
           "columnNames": [
             "rlgdesignload",
             "designload",
-            "obdesignlineload"
+            "obdesignlineload",
+            "obchargecalcul"
           ]
         },
         {
@@ -15845,7 +15929,8 @@
           "columnNames": [
             "rlginfill",
             "infilltype",
-            "obinfilltype"
+            "obinfilltype",
+            "obtyperemplissage"
           ]
         },
         {
@@ -16223,7 +16308,8 @@
             "depth",
             "height",
             "nominaldimensions",
-            "obnominaldimensions"
+            "obnominaldimensions",
+            "obdimensionsnominales"
           ]
         },
         {
@@ -16269,7 +16355,8 @@
           "columnNames": [
             "fferesponsibility",
             "supply/installresponsibility",
-            "obsupplyinstallresponsibility"
+            "obsupplyinstallresponsibility",
+            "obfourniinstallepar"
           ]
         }
       ]
@@ -16555,7 +16642,8 @@
           "columnNames": [
             "fferesponsibility",
             "supply/installresponsibility",
-            "obsupplyinstallresponsibility"
+            "obsupplyinstallresponsibility",
+            "obfourniinstallepar"
           ]
         }
       ]
@@ -16885,7 +16973,8 @@
             "elvload",
             "capacityweight",
             "ratedload",
-            "obratedload"
+            "obratedload",
+            "obchargenominale"
           ]
         },
         {
@@ -17101,7 +17190,8 @@
             "elvcardepth",
             "cleardepth",
             "carcleardepth",
-            "obcarcleardepth"
+            "obcarcleardepth",
+            "obprofondeurlibrecabine"
           ]
         },
         {
@@ -17143,7 +17233,8 @@
             "elvcarheight",
             "clearheight",
             "carclearheight",
-            "obcarclearheight"
+            "obcarclearheight",
+            "obhauteurlibrecabine"
           ]
         },
         {
@@ -17185,7 +17276,8 @@
             "elvcarwidth",
             "clearwidth",
             "carclearwidth",
-            "obcarclearwidth"
+            "obcarclearwidth",
+            "oblargeurlibrecabine"
           ]
         },
         {
@@ -17281,7 +17373,8 @@
           "columnNames": [
             "elvdrive",
             "drivetype",
-            "obdrivetype"
+            "obdrivetype",
+            "obtypeentrainement"
           ]
         },
         {
@@ -17405,7 +17498,8 @@
             "elvpeople",
             "capacitypeople",
             "ratedpassengers",
-            "obratedpassengers"
+            "obratedpassengers",
+            "obnombrepassagers"
           ]
         },
         {
@@ -17447,7 +17541,8 @@
             "elvspeed",
             "maximumconstantspeed",
             "ratedspeed",
-            "obratedspeed"
+            "obratedspeed",
+            "obvitessenominale"
           ]
         },
         {
@@ -17487,7 +17582,8 @@
           "columnNames": [
             "elvstops",
             "stops/openings",
-            "obstopsopenings"
+            "obstopsopenings",
+            "obarretsouvertures"
           ]
         }
       ]
@@ -17799,7 +17895,8 @@
           "columnNames": [
             "dctshape",
             "crosssectionshape",
-            "obcrosssectionshape"
+            "obcrosssectionshape",
+            "obformesection"
           ]
         },
         {
@@ -18152,7 +18249,8 @@
             "dctpressureclass",
             "workingpressure",
             "pressureclass",
-            "obpressureclass"
+            "obpressureclass",
+            "obclassepression"
           ]
         },
         {
@@ -19231,7 +19329,8 @@
           "columnNames": [
             "ppjoint",
             "jointtype",
-            "objointtype"
+            "objointtype",
+            "obtypejoint"
           ]
         },
         {
@@ -19395,7 +19494,8 @@
             "workingpressure",
             "pressureclass",
             "workingpressurerating",
-            "obworkingpressurerating"
+            "obworkingpressurerating",
+            "obpressionservice"
           ]
         }
       ]
@@ -19898,7 +19998,8 @@
             "vlvmechanism",
             "valvemechanism",
             "valvepattern",
-            "obvalvemechanism"
+            "obvalvemechanism",
+            "obmecanismerobinet"
           ]
         },
         {
@@ -19940,7 +20041,8 @@
             "workingpressure",
             "testpressure",
             "working/testpressure",
-            "obworkingtestpressure"
+            "obworkingtestpressure",
+            "obpressionserviceessai"
           ]
         }
       ]
@@ -20306,7 +20408,8 @@
           "columnNames": [
             "pmphead",
             "designhead",
-            "obdesignhead"
+            "obdesignhead",
+            "obhauteurmanometrique"
           ]
         },
         {
@@ -20529,7 +20632,8 @@
           "columnNames": [
             "pmpbasetype",
             "basetype",
-            "obbasetype"
+            "obbasetype",
+            "obtypesocle"
           ]
         },
         {
@@ -20569,7 +20673,8 @@
           "columnNames": [
             "pmpconnectionsize",
             "connectionsize",
-            "obconnectionsize"
+            "obconnectionsize",
+            "obdiametreraccordement"
           ]
         },
         {
@@ -20618,7 +20723,8 @@
             "pmpdrive",
             "driveconnectiontype",
             "driveconnection",
-            "obdriveconnectiontype"
+            "obdriveconnectiontype",
+            "obtyperaccordemententrainement"
           ]
         },
         {
@@ -20789,7 +20895,8 @@
             "power",
             "maximumpoweroutput",
             "motornameplatepower",
-            "obmotornameplatepower"
+            "obmotornameplatepower",
+            "obpuissancenominalemoteur"
           ]
         },
         {
@@ -21151,7 +21258,8 @@
             "energysource",
             "energysourcelabel",
             "energysource/fuel",
-            "obenergysourcefuel"
+            "obenergysourcefuel",
+            "obsourceenergie"
           ]
         },
         {
@@ -21192,7 +21300,8 @@
           "columnNames": [
             "blroutput",
             "heatingoutput",
-            "obheatingoutput"
+            "obheatingoutput",
+            "obpuissanceutile"
           ]
         },
         {
@@ -21535,7 +21644,8 @@
           "columnNames": [
             "blrpressure",
             "pressurerating",
-            "obpressurerating"
+            "obpressurerating",
+            "obpressionnominale"
           ]
         },
         {
@@ -21881,7 +21991,8 @@
             "chlcapacity",
             "chillercapacity",
             "coolingcapacity",
-            "obcoolingcapacity"
+            "obcoolingcapacity",
+            "obpuissancefrigorifique"
           ]
         },
         {
@@ -22143,7 +22254,8 @@
             "chlpower",
             "nominalpowerconsumption",
             "inputpower",
-            "obinputpower"
+            "obinputpower",
+            "obpuissanceabsorbee"
           ]
         },
         {
@@ -22267,7 +22379,8 @@
           "columnNames": [
             "eqrefrigerant",
             "refrigerant",
-            "obrefrigerant"
+            "obrefrigerant",
+            "obfrigorigene"
           ]
         },
         {
@@ -22617,7 +22730,8 @@
             "ctcapacity",
             "nominalcapacity",
             "heatrejectioncapacity",
-            "obheatrejectioncapacity"
+            "obheatrejectioncapacity",
+            "obpuissancerefroidissement"
           ]
         },
         {
@@ -22841,7 +22955,8 @@
             "ctcircuit",
             "circuittype",
             "flowarrangement",
-            "obcircuittype"
+            "obcircuittype",
+            "obtypecircuit"
           ]
         },
         {
@@ -22928,7 +23043,8 @@
             "ctmakeupwater",
             "waterrequirement",
             "makeupwaterrequirement",
-            "obmakeupwaterrequirement"
+            "obmakeupwaterrequirement",
+            "obbesoineauappoint"
           ]
         },
         {
@@ -23050,7 +23166,8 @@
           "columnNames": [
             "ctcells",
             "numberofcells",
-            "obnumberofcells"
+            "obnumberofcells",
+            "obnombrecellules"
           ]
         },
         {
@@ -23658,7 +23775,8 @@
             "ahufanpower",
             "nominalpowerrate",
             "fanmotorpower",
-            "obfanmotorpower"
+            "obfanmotorpower",
+            "obpuissancemoteurventilateur"
           ]
         },
         {
@@ -23791,7 +23909,8 @@
             "fanmounting",
             "fanmountingtype",
             "mounting",
-            "obmountingtype"
+            "obmountingtype",
+            "obtypemontage"
           ]
         },
         {
@@ -24352,7 +24471,8 @@
             "vavinletsize",
             "nominaldamperdiameter",
             "inletsize",
-            "obinletsize"
+            "obinletsize",
+            "obdiametreentree"
           ]
         },
         {
@@ -24778,7 +24898,8 @@
           "columnNames": [
             "hxcapacity",
             "heattransfercapacity",
-            "obheattransfercapacity"
+            "obheattransfercapacity",
+            "obpuissanceechange"
           ]
         },
         {
@@ -25000,7 +25121,8 @@
           "columnNames": [
             "hxflowarrangement",
             "flowarrangement",
-            "obflowarrangement"
+            "obflowarrangement",
+            "obdispositionecoulements"
           ]
         },
         {
@@ -25432,7 +25554,8 @@
             "waterstoragecapacity",
             "tanknominalcapacity",
             "storagecapacity",
-            "obstoragecapacity"
+            "obstoragecapacity",
+            "obvolumestockage"
           ]
         },
         {
@@ -25729,7 +25852,8 @@
           "columnNames": [
             "dhwrecovery",
             "recoveryrate",
-            "obrecoveryrate"
+            "obrecoveryrate",
+            "obtauxrecuperation"
           ]
         },
         {
@@ -26058,7 +26182,8 @@
           "columnNames": [
             "spktype",
             "sprinklertype",
-            "obsprinklertype"
+            "obsprinklertype",
+            "obtypegicleur"
           ]
         },
         {
@@ -26184,7 +26309,8 @@
           "columnNames": [
             "spkhazard",
             "hazardclassification",
-            "obhazardclassification"
+            "obhazardclassification",
+            "obclasserisque"
           ]
         },
         {
@@ -26226,7 +26352,8 @@
             "spkkfactor",
             "dischargecoefficient",
             "kfactor",
-            "obkfactor"
+            "obkfactor",
+            "obfacteurk"
           ]
         },
         {
@@ -27205,7 +27332,8 @@
             "pnlismain",
             "ismain",
             "mainboard",
-            "obmainboard"
+            "obmainboard",
+            "obtableauprincipal"
           ]
         },
         {
@@ -27368,7 +27496,8 @@
           "columnNames": [
             "pnlmounting",
             "mounting",
-            "obmountingtype"
+            "obmountingtype",
+            "obtypemontage"
           ]
         },
         {
@@ -27798,7 +27927,8 @@
             "maximumapparentpower",
             "primaryapparentpower",
             "ratedpower",
-            "obratedapparentpower"
+            "obratedapparentpower",
+            "obpuissanceapparenteassignee"
           ]
         },
         {
@@ -28094,7 +28224,8 @@
           "columnNames": [
             "txprimaryv",
             "primaryvoltage",
-            "obprimaryvoltage"
+            "obprimaryvoltage",
+            "obtensionprimaire"
           ]
         },
         {
@@ -28134,7 +28265,8 @@
           "columnNames": [
             "txsecondaryv",
             "secondaryvoltage",
-            "obsecondaryvoltage"
+            "obsecondaryvoltage",
+            "obtensionsecondaire"
           ]
         },
         {
@@ -28177,7 +28309,8 @@
             "shortcircuitvoltage",
             "realimpedanceratio",
             "shortcircuitimpedance",
-            "obshortcircuitimpedance"
+            "obshortcircuitimpedance",
+            "obimpedancecourtcircuit"
           ]
         },
         {
@@ -28259,7 +28392,8 @@
             "txvectorgroup",
             "transformervectorgroup",
             "vectorgroup",
-            "obvectorgroup"
+            "obvectorgroup",
+            "obcouplage"
           ]
         }
       ]
@@ -28577,7 +28711,8 @@
             "energysource",
             "energysourcelabel",
             "energysource/fuel",
-            "obenergysourcefuel"
+            "obenergysourcefuel",
+            "obsourceenergie"
           ]
         },
         {
@@ -28618,7 +28753,8 @@
             "genkw",
             "maximumpoweroutput",
             "ratedoutput",
-            "obratedoutput"
+            "obratedoutput",
+            "obpuissanceassignee"
           ]
         },
         {
@@ -28876,7 +29012,8 @@
             "gentank",
             "tanknominalcapacity",
             "fueltankcapacity",
-            "obfueltankcapacity"
+            "obfueltankcapacity",
+            "obcapacitereservoir"
           ]
         },
         {
@@ -29402,7 +29539,8 @@
           "columnNames": [
             "cchascover",
             "hascover",
-            "obhascover"
+            "obhascover",
+            "obaveccouvercle"
           ]
         },
         {
@@ -29564,7 +29702,8 @@
             "conduitshapetype",
             "isrigid",
             "tray/conduittype",
-            "obtrayconduittype"
+            "obtrayconduittype",
+            "obtypechemincablesconduit"
           ]
         }
       ]
@@ -29927,7 +30066,8 @@
           "columnNames": [
             "wdconfiguration",
             "csaconfiguration",
-            "obcsaconfiguration"
+            "obcsaconfiguration",
+            "obconfigurationcsa"
           ]
         },
         {
@@ -30009,7 +30149,8 @@
           "columnNames": [
             "wdgangs",
             "numberofgangs",
-            "obnumberofgangs"
+            "obnumberofgangs",
+            "obnombremodules"
           ]
         },
         {
@@ -30049,7 +30190,8 @@
           "columnNames": [
             "wdsockets",
             "numberofsockets",
-            "obnumberofsockets"
+            "obnumberofsockets",
+            "obnombreprises"
           ]
         },
         {
@@ -30180,7 +30322,8 @@
           "columnNames": [
             "wdswitchfunction",
             "switchfunction",
-            "obswitchfunction"
+            "obswitchfunction",
+            "obfonctioninterrupteur"
           ]
         }
       ]
@@ -30649,7 +30792,8 @@
           "columnNames": [
             "cspowersource",
             "powersource",
-            "obpowersource"
+            "obpowersource",
+            "obsourcealimentation"
           ]
         },
         {
@@ -30690,7 +30834,8 @@
           "columnNames": [
             "cssecurityzone",
             "securityzone",
-            "obsecurityzone"
+            "obsecurityzone",
+            "obzonesecurite"
           ]
         },
         {
@@ -30732,10 +30877,57 @@
             "videoresolutionwidth",
             "videoresolutionheight",
             "videoresolution",
-            "obvideoresolution"
+            "obvideoresolution",
+            "obresolutionvideo"
           ]
         }
       ]
+    },
+    {
+      "id": "project",
+      "name": "Project information",
+      "on": false,
+      "revitCategories": [
+        {
+          "name": "Project Information",
+          "id": "OST_ProjectInformation",
+          "role": "element"
+        }
+      ],
+      "categoryNotes": [],
+      "categoryNames": [
+        "projectinformation"
+      ],
+      "ifc": [
+        {
+          "class": "IFCBUILDING",
+          "predefinedType": null,
+          "only4x3": false,
+          "where": null
+        }
+      ],
+      "revitWhere": null,
+      "classification": {
+        "uniformat": [],
+        "masterformat": [],
+        "omniclass": [],
+        "omniclassRevit": []
+      },
+      "lod": {
+        "prelim100": "200",
+        "final50": "200",
+        "final90": "200",
+        "final100": "200",
+        "handover": "200"
+      },
+      "requiredAt": {
+        "prelim100": [],
+        "final50": [],
+        "final90": [],
+        "final100": [],
+        "handover": []
+      },
+      "requirements": []
     },
     {
       "id": "space",
@@ -30957,7 +31149,8 @@
             "netplannedarea",
             "grossplannedarea",
             "programarea",
-            "obprogramarea"
+            "obprogramarea",
+            "obsuperficieprogramme"
           ]
         },
         {
@@ -31271,7 +31464,8 @@
             "objecttype",
             "zonetype",
             "zone.category",
-            "obzonetype"
+            "obzonetype",
+            "obtypezone"
           ]
         }
       ]
@@ -31517,7 +31711,8 @@
             "mapprojection",
             "mapzone",
             "coordinatereferencesystem",
-            "obcoordinatereferencesystem"
+            "obcoordinatereferencesystem",
+            "obsystemereferencecoordonnees"
           ]
         },
         {
@@ -31558,7 +31753,8 @@
           "columnNames": [
             "sitegeotechref",
             "geotechnicalreport",
-            "obgeotechnicalreport"
+            "obgeotechnicalreport",
+            "obetudegeotechnique"
           ]
         },
         {
@@ -31602,7 +31798,8 @@
             "verticaltolerance",
             "tolerancebasis",
             "positionalaccuracy(asbuilt",
-            "obpositionalaccuracy"
+            "obpositionalaccuracy",
+            "obexactitudeposition"
           ]
         },
         {
@@ -31644,7 +31841,8 @@
             "sitearea",
             "totalarea",
             "grossarea",
-            "obsitearea"
+            "obsitearea",
+            "obsuperficieterrain"
           ]
         },
         {
@@ -31684,7 +31882,8 @@
           "columnNames": [
             "sitesurveysource",
             "surveysourceanddate",
-            "obsurveysourceanddate"
+            "obsurveysourceanddate",
+            "obsourcedatereleve"
           ]
         },
         {
@@ -31728,7 +31927,8 @@
             "loosevolume",
             "compactedvolume",
             "cut/fillvolumes",
-            "obcutfillvolumes"
+            "obcutfillvolumes",
+            "obvolumesdeblairemblai"
           ]
         }
       ]
@@ -32084,7 +32284,8 @@
             "pavtype",
             "predefinedtype",
             "pavementtype",
-            "obpavementtype"
+            "obpavementtype",
+            "obtyperevetement"
           ]
         },
         {
@@ -32171,7 +32372,8 @@
             "structuralslope",
             "crossfall",
             "crossslope",
-            "obcrossslopepercent"
+            "obcrossslopepercent",
+            "obpentetransversale"
           ]
         },
         {
@@ -32215,7 +32417,8 @@
             "mountable",
             "combinedkerbgutter",
             "curbtype",
-            "obcurbtype"
+            "obcurbtype",
+            "obtypebordure"
           ]
         },
         {
@@ -32301,7 +32504,8 @@
             "pavstalls",
             "parkingunits",
             "parkingstalls",
-            "obparkingstalls"
+            "obparkingstalls",
+            "obplacesstationnement"
           ]
         },
         {
@@ -32344,7 +32548,8 @@
             "materialcolour",
             "nominalwidth",
             "pavementmarking",
-            "obpavementmarking"
+            "obpavementmarking",
+            "obmarquagechaussee"
           ]
         },
         {
@@ -32387,7 +32592,8 @@
             "nominalthickness",
             "depth",
             "pavementthickness",
-            "obpavementthickness"
+            "obpavementthickness",
+            "obepaisseurchaussee"
           ]
         }
       ]
@@ -32750,7 +32956,8 @@
           "columnNames": [
             "utservice",
             "utilityservice",
-            "obutilityservice"
+            "obutilityservice",
+            "obtypereseau"
           ]
         },
         {
@@ -32834,7 +33041,8 @@
           "columnNames": [
             "utbedding",
             "beddingclass",
-            "obbeddingclass"
+            "obbeddingclass",
+            "obclasselitpose"
           ]
         },
         {
@@ -32875,7 +33083,8 @@
             "utculvertdepth",
             "cleardepth",
             "culvertcleardepth",
-            "obculvertcleardepth"
+            "obculvertcleardepth",
+            "obhauteurlibreponceau"
           ]
         },
         {
@@ -32916,7 +33125,8 @@
             "utculvertwidth",
             "internalwidth",
             "culvertinternalwidth",
-            "obculvertinternalwidth"
+            "obculvertinternalwidth",
+            "oblargeurinterieureponceau"
           ]
         },
         {
@@ -32957,7 +33167,8 @@
           "columnNames": [
             "utcover",
             "depthofcover",
-            "obdepthofcover"
+            "obdepthofcover",
+            "obprofondeurrecouvrement"
           ]
         },
         {
@@ -32998,7 +33209,8 @@
           "columnNames": [
             "utfromto",
             "from/tostructure",
-            "obfromtostructure"
+            "obfromtostructure",
+            "obregardamontaval"
           ]
         },
         {
@@ -33119,7 +33331,8 @@
           "columnNames": [
             "utpipeclass",
             "pipeclass",
-            "obpipeclass"
+            "obpipeclass",
+            "obclassetuyau"
           ]
         },
         {
@@ -33568,7 +33781,8 @@
             "mhlength",
             "chamberlengthorradius",
             "chamberlengthordiameter",
-            "obchamberlength"
+            "obchamberlength",
+            "oblongueurdiametrechambre"
           ]
         },
         {
@@ -33608,7 +33822,8 @@
           "columnNames": [
             "mhwidth",
             "chamberwidth",
-            "obchamberwidth"
+            "obchamberwidth",
+            "oblargeurchambre"
           ]
         },
         {
@@ -33648,7 +33863,8 @@
           "columnNames": [
             "utservice",
             "utilityservice",
-            "obutilityservice"
+            "obutilityservice",
+            "obtypereseau"
           ]
         },
         {
@@ -33822,7 +34038,8 @@
             "accesscoverloadrating",
             "accesslengthorradius",
             "cover/frame",
-            "obcoverframe"
+            "obcoverframe",
+            "obcouverclecadre"
           ]
         },
         {
@@ -33863,7 +34080,8 @@
           "columnNames": [
             "mhdepth",
             "depth",
-            "obdepth"
+            "obdepth",
+            "obprofondeur"
           ]
         },
         {
@@ -33901,7 +34119,8 @@
             "mhbackdrop",
             "withbackdrop",
             "dropstructure",
-            "obdropstructure"
+            "obdropstructure",
+            "obregardchute"
           ]
         },
         {
@@ -33944,7 +34163,8 @@
             "invertlevel",
             "inspectionchamberinvertlevel",
             "invertelevation(s",
-            "obinvertelevation"
+            "obinvertelevation",
+            "obelevationradier"
           ]
         },
         {
@@ -34025,7 +34245,8 @@
           "columnNames": [
             "mhrimelev",
             "rim/coverelevation",
-            "obrimcoverelevation"
+            "obrimcoverelevation",
+            "obelevationcouvercle"
           ]
         }
       ]
@@ -34336,7 +34557,8 @@
           "columnNames": [
             "rddesignspeed",
             "designspeed",
-            "obdesignspeed"
+            "obdesignspeed",
+            "obvitessebase"
           ]
         },
         {
@@ -34384,7 +34606,8 @@
             "crslayer",
             "predefinedtype",
             "layerfunction",
-            "oblayerfunction"
+            "oblayerfunction",
+            "obfonctioncouche"
           ]
         },
         {
@@ -34427,7 +34650,8 @@
             "nominalthickness",
             "thickness",
             "layerthickness",
-            "oblayerthickness"
+            "oblayerthickness",
+            "obepaisseurcouche"
           ]
         },
         {
@@ -34474,7 +34698,8 @@
             "pavtype",
             "predefinedtype",
             "pavementtype",
-            "obpavementtype"
+            "obpavementtype",
+            "obtyperevetement"
           ]
         },
         {
@@ -34515,7 +34740,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -34558,7 +34784,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -34645,7 +34872,8 @@
             "structuralslope",
             "crossfall",
             "crossslope",
-            "obcrossslopepercent"
+            "obcrossslopepercent",
+            "obpentetransversale"
           ]
         },
         {
@@ -34689,7 +34917,8 @@
             "mountable",
             "combinedkerbgutter",
             "curbtype",
-            "obcurbtype"
+            "obcurbtype",
+            "obtypebordure"
           ]
         },
         {
@@ -34731,7 +34960,8 @@
             "rdlanewidth",
             "lanewidth",
             "numberofthroughlanes",
-            "oblanewidth"
+            "oblanewidth",
+            "oblargeurvoie"
           ]
         },
         {
@@ -34773,7 +35003,8 @@
             "crsmass",
             "weight",
             "layermass",
-            "oblayermass"
+            "oblayermass",
+            "obmassecouche"
           ]
         },
         {
@@ -34817,7 +35048,8 @@
             "grossvolume",
             "netvolume",
             "layervolume",
-            "oblayervolume"
+            "oblayervolume",
+            "obvolumecouche"
           ]
         },
         {
@@ -34857,7 +35089,8 @@
           "columnNames": [
             "crsmaterial",
             "mix/materialspecification",
-            "obmixmaterialspecification"
+            "obmixmaterialspecification",
+            "obenrobemateriau"
           ]
         },
         {
@@ -34943,7 +35176,8 @@
             "materialcolour",
             "nominalwidth",
             "pavementmarking",
-            "obpavementmarking"
+            "obpavementmarking",
+            "obmarquagechaussee"
           ]
         }
       ]
@@ -35232,7 +35466,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -35275,7 +35510,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -35360,7 +35596,8 @@
           "columnNames": [
             "brrsystem",
             "barriersystem/testlevel",
-            "obbarriersystemtestlevel"
+            "obbarriersystemtestlevel",
+            "obsystemeglissiereniveauessai"
           ]
         },
         {
@@ -35403,7 +35640,8 @@
             "isterminal",
             "terminaltype",
             "endterminal",
-            "obendterminal"
+            "obendterminal",
+            "obtypeextremite"
           ]
         },
         {
@@ -35481,7 +35719,8 @@
             "brrmoveable",
             "ismoveable",
             "moveable/temporary",
-            "obmoveabletemporary"
+            "obmoveabletemporary",
+            "obamovible"
           ]
         },
         {
@@ -35521,7 +35760,8 @@
           "columnNames": [
             "brrpostspacing",
             "postspacing",
-            "obpostspacing"
+            "obpostspacing",
+            "obespacementpoteaux"
           ]
         },
         {
@@ -35599,7 +35839,8 @@
             "brrtransition",
             "istransition",
             "transitionsection",
-            "obtransitionsection"
+            "obtransitionsection",
+            "obsectiontransition"
           ]
         }
       ]
@@ -35869,7 +36110,8 @@
             "sgncategory",
             "category",
             "signcategory",
-            "obsigncategory"
+            "obsigncategory",
+            "obcategoriepanneau"
           ]
         }
       ]
@@ -36182,7 +36424,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -36222,7 +36465,8 @@
             "hasballasttrack",
             "tracksupportingstructure",
             "ballastedtrack",
-            "obballastedtrack"
+            "obballastedtrack",
+            "obvoieballastee"
           ]
         },
         {
@@ -36262,7 +36506,8 @@
           "columnNames": [
             "trkspeed",
             "linespeed",
-            "oblinespeed"
+            "oblinespeed",
+            "obvitesseligne"
           ]
         },
         {
@@ -36305,7 +36550,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -36346,7 +36592,8 @@
             "trkgauge",
             "trackgaugelength",
             "trackgauge",
-            "obtrackgauge"
+            "obtrackgauge",
+            "obecartementvoie"
           ]
         },
         {
@@ -36389,7 +36636,8 @@
             "trackid",
             "tracknumber",
             "trackidentifier",
-            "obtrackidentifier"
+            "obtrackidentifier",
+            "obidentifiantvoie"
           ]
         },
         {
@@ -36431,7 +36679,8 @@
             "trkballastdepth",
             "nominalthickness",
             "ballastdepth",
-            "obballastdepth"
+            "obballastdepth",
+            "obepaisseurballast"
           ]
         },
         {
@@ -36471,7 +36720,8 @@
           "columnNames": [
             "trkcant",
             "cant(superelevation",
-            "obcant"
+            "obcant",
+            "obdevers"
           ]
         },
         {
@@ -36509,7 +36759,8 @@
             "trkcwr",
             "hascwr",
             "continuousweldedrail",
-            "obcontinuousweldedrail"
+            "obcontinuousweldedrail",
+            "oblongsrailssoudes"
           ]
         },
         {
@@ -36552,7 +36803,8 @@
             "trackfasteningelasticitytype",
             "technicalstandard",
             "fasteningsystem",
-            "obfasteningsystem"
+            "obfasteningsystem",
+            "obsystemeattache"
           ]
         },
         {
@@ -36675,7 +36927,8 @@
             "profilename",
             "technicalstandard",
             "railsection",
-            "obrailsection"
+            "obrailsection",
+            "obprofilrail"
           ]
         },
         {
@@ -36717,7 +36970,8 @@
             "sleepertype",
             "fasteningtype",
             "tie/sleepertype",
-            "obtiesleepertype"
+            "obtiesleepertype",
+            "obtypetraverse"
           ]
         },
         {
@@ -36758,7 +37012,8 @@
           "columnNames": [
             "trksleeperspacing",
             "tiespacing",
-            "obtiespacing"
+            "obtiespacing",
+            "obespacementtraverses"
           ]
         }
       ]
@@ -37125,7 +37380,8 @@
             "tohand",
             "branchlinedirection",
             "hand",
-            "obhand"
+            "obhand",
+            "obsensdeviation"
           ]
         },
         {
@@ -37165,7 +37421,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -37208,7 +37465,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -37251,7 +37509,8 @@
             "typeofturnout",
             "typeofjunction",
             "turnouttype",
-            "obturnouttype"
+            "obturnouttype",
+            "obtypeaiguillage"
           ]
         },
         {
@@ -37422,7 +37681,8 @@
             "toradius",
             "turnoutcurvedradius",
             "divergingradius",
-            "obdivergingradius"
+            "obdivergingradius",
+            "obrayonvoiedeviee"
           ]
         },
         {
@@ -37463,7 +37723,8 @@
             "todivergingspeed",
             "maximumspeedlimitofdivergingline",
             "divergingspeed",
-            "obdivergingspeed"
+            "obdivergingspeed",
+            "obvitessevoiedeviee"
           ]
         },
         {
@@ -37588,7 +37849,8 @@
             "turnoutpointmachinecount",
             "typeofdrivingdevice",
             "pointmachines",
-            "obpointmachines"
+            "obpointmachines",
+            "obmoteursaiguille"
           ]
         },
         {
@@ -37630,7 +37892,8 @@
             "toheater",
             "turnoutheatertype",
             "switchheater",
-            "obswitchheater"
+            "obswitchheater",
+            "obrechauffeuraiguillage"
           ]
         },
         {
@@ -37671,7 +37934,8 @@
             "trkgauge",
             "trackgaugelength",
             "trackgauge",
-            "obtrackgauge"
+            "obtrackgauge",
+            "obecartementvoie"
           ]
         }
       ]
@@ -38017,7 +38281,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -38059,7 +38324,8 @@
             "railwaysignaltype",
             "signalindicatortype",
             "signaltype",
-            "obsignaltype"
+            "obsignaltype",
+            "obtypesignal"
           ]
         },
         {
@@ -38102,7 +38368,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -38272,7 +38539,8 @@
           "columnNames": [
             "sigapproachspeed",
             "approachspeed",
-            "obapproachspeed"
+            "obapproachspeed",
+            "obvitesseapproche"
           ]
         },
         {
@@ -38406,7 +38674,8 @@
             "signalframetype",
             "backboardtype",
             "mounting",
-            "obmountingtype"
+            "obmountingtype",
+            "obtypemontage"
           ]
         },
         {
@@ -38448,7 +38717,8 @@
             "siglamps",
             "numberoflamps",
             "numberoflamps/aspects",
-            "obnumberoflampsaspects"
+            "obnumberoflampsaspects",
+            "obnombrefeux"
           ]
         },
         {
@@ -38491,7 +38761,8 @@
             "requireddisplaydistance",
             "maximumdisplaydistance",
             "requiredsightingdistance",
-            "obrequiredsightingdistance"
+            "obrequiredsightingdistance",
+            "obdistancevisibiliterequise"
           ]
         }
       ]
@@ -38853,7 +39124,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -38896,7 +39168,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -38940,7 +39213,8 @@
             "numberofcantilevers",
             "cantilevertype",
             "supporttype",
-            "obsupporttype"
+            "obsupporttype",
+            "obtypesupport"
           ]
         },
         {
@@ -39112,7 +39386,8 @@
             "stlcoating",
             "corrosiontreatment",
             "coating/corrosionprotection",
-            "obcoatingcorrosionprotection"
+            "obcoatingcorrosionprotection",
+            "obrevetementprotectionanticorrosion"
           ]
         },
         {
@@ -39154,7 +39429,8 @@
             "ocswireheight",
             "contactwirenominalheight",
             "contactwireheight",
-            "obcontactwireheight"
+            "obcontactwireheight",
+            "obhauteurfilcontact"
           ]
         },
         {
@@ -39195,7 +39471,8 @@
           "columnNames": [
             "ocsclearance",
             "electricalclearance",
-            "obelectricalclearance"
+            "obelectricalclearance",
+            "obdistanceisolement"
           ]
         },
         {
@@ -39237,7 +39514,8 @@
             "ocspoleheight",
             "nominalheight",
             "poleheight",
-            "obpoleheight"
+            "obpoleheight",
+            "obhauteurpoteau"
           ]
         },
         {
@@ -39281,7 +39559,8 @@
             "windloadrating",
             "loadbearingcapacity",
             "polestrength",
-            "obpolestrength"
+            "obpolestrength",
+            "obresistancepoteau"
           ]
         },
         {
@@ -39362,7 +39641,8 @@
             "ocsspan",
             "spannominallength",
             "spanlength",
-            "obspanlength"
+            "obspanlength",
+            "oblongueurportee"
           ]
         },
         {
@@ -39403,7 +39683,8 @@
             "ocsstagger",
             "contactwirestagger",
             "stagger",
-            "obstagger"
+            "obstagger",
+            "obdesaxement"
           ]
         },
         {
@@ -39443,7 +39724,8 @@
           "columnNames": [
             "ocssystemheight",
             "systemheight",
-            "obsystemheight"
+            "obsystemheight",
+            "obhauteursysteme"
           ]
         }
       ]
@@ -39850,7 +40132,8 @@
             "pltlength",
             "length",
             "platformlength",
-            "obplatformlength"
+            "obplatformlength",
+            "oblongueurquai"
           ]
         },
         {
@@ -39890,7 +40173,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -39933,7 +40217,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -40105,7 +40390,8 @@
           "columnNames": [
             "pltedgeoffset",
             "edgeoffsetfromtrack",
-            "obedgeoffsetfromtrack"
+            "obedgeoffsetfromtrack",
+            "obdistancebordaxevoie"
           ]
         },
         {
@@ -40235,7 +40521,8 @@
           "columnNames": [
             "pltheight",
             "platformheightaboverail",
-            "obplatformheightaboverail"
+            "obplatformheightaboverail",
+            "obhauteurquaidessusrail"
           ]
         },
         {
@@ -40672,7 +40959,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -40713,7 +41001,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ]
         },
         {
@@ -40799,7 +41088,8 @@
           "columnNames": [
             "bmspan",
             "span",
-            "obspan"
+            "obspan",
+            "obportee"
           ]
         },
         {
@@ -40842,7 +41132,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -40883,7 +41174,8 @@
           "columnNames": [
             "bristructureid",
             "structurenumber",
-            "obstructurenumber"
+            "obstructurenumber",
+            "obnumerostructure"
           ]
         },
         {
@@ -41099,7 +41391,8 @@
             "concretecover",
             "concretecoveratmainbars",
             "concretecoveratlinks",
-            "obconcretecover"
+            "obconcretecover",
+            "obenrobage"
           ]
         },
         {
@@ -41140,7 +41433,8 @@
             "colexposureclass",
             "exposureclass",
             "concreteexposureclass",
-            "obconcreteexposureclass"
+            "obconcreteexposureclass",
+            "obclasseexposition"
           ]
         },
         {
@@ -41181,7 +41475,8 @@
           "columnNames": [
             "bridesigncode",
             "designcodeandliveload",
-            "obdesigncodeandliveload"
+            "obdesigncodeandliveload",
+            "obnormecalculchargeroutiere"
           ]
         },
         {
@@ -41399,7 +41694,8 @@
             "initialtension",
             "tendonrelaxation",
             "prestressing",
-            "obprestressing"
+            "obprestressing",
+            "obprecontrainte"
           ]
         },
         {
@@ -41440,7 +41736,8 @@
           "columnNames": [
             "briwearingsurface",
             "wearingsurface/waterproofing",
-            "obwearingsurfacewaterproofing"
+            "obwearingsurfacewaterproofing",
+            "obcoucheroulementimpermeabilisation"
           ]
         }
       ]
@@ -41829,7 +42126,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ]
         },
         {
@@ -41872,7 +42170,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -41913,7 +42212,8 @@
           "columnNames": [
             "bristructureid",
             "structurenumber",
-            "obstructurenumber"
+            "obstructurenumber",
+            "obnumerostructure"
           ]
         },
         {
@@ -42171,7 +42471,8 @@
             "concretecover",
             "concretecoveratmainbars",
             "concretecoveratlinks",
-            "obconcretecover"
+            "obconcretecover",
+            "obenrobage"
           ]
         },
         {
@@ -42213,7 +42514,8 @@
             "colexposureclass",
             "exposureclass",
             "concreteexposureclass",
-            "obconcreteexposureclass"
+            "obconcreteexposureclass",
+            "obclasseexposition"
           ]
         },
         {
@@ -42254,7 +42556,8 @@
           "columnNames": [
             "bridesigncode",
             "designcodeandliveload",
-            "obdesigncodeandliveload"
+            "obdesigncodeandliveload",
+            "obnormecalculchargeroutiere"
           ]
         },
         {
@@ -42424,7 +42727,8 @@
           "columnNames": [
             "briscour",
             "scourprotection",
-            "obscourprotection"
+            "obscourprotection",
+            "obprotectioncontreaffouillement"
           ]
         }
       ]
@@ -42732,7 +43036,8 @@
           "columnNames": [
             "bristructureid",
             "structurenumber",
-            "obstructurenumber"
+            "obstructurenumber",
+            "obnumerostructure"
           ]
         },
         {
@@ -42948,7 +43253,8 @@
           "columnNames": [
             "brgbmovelong",
             "designmovement,longitudinal",
-            "obmovementrangelongitudinal"
+            "obmovementrangelongitudinal",
+            "obdeplacementcalcullongitudinal"
           ]
         },
         {
@@ -42989,7 +43295,8 @@
           "columnNames": [
             "brgbmovetrans",
             "designmovement,transverse",
-            "obmovementrangetransverse"
+            "obmovementrangetransverse",
+            "obdeplacementcalcultransversal"
           ]
         },
         {
@@ -43026,7 +43333,8 @@
           "columnNames": [
             "brgbdisplacement",
             "displacementaccommodated",
-            "obdisplacementaccommodated"
+            "obdisplacementaccommodated",
+            "obdeplacementpermis"
           ]
         },
         {
@@ -43145,7 +43453,8 @@
           "columnNames": [
             "brgbrotation",
             "rotationaccommodated",
-            "obrotationaccommodated"
+            "obrotationaccommodated",
+            "obrotationpermise"
           ]
         },
         {
@@ -43185,7 +43494,8 @@
           "columnNames": [
             "brgbverticalcapacity",
             "verticalloadcapacity",
-            "obverticalloadcapacity"
+            "obverticalloadcapacity",
+            "obcapaciteverticale"
           ]
         }
       ]
@@ -43474,7 +43784,8 @@
           "columnNames": [
             "tnlinternaldia",
             "internaldiameter",
-            "obinternaldiameter"
+            "obinternaldiameter",
+            "obdiametreinterieur"
           ]
         },
         {
@@ -43515,7 +43826,8 @@
           "columnNames": [
             "tnlthickness",
             "liningthickness",
-            "obliningthickness"
+            "obliningthickness",
+            "obepaisseurrevetement"
           ]
         },
         {
@@ -43555,7 +43867,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -43598,7 +43911,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -43639,7 +43953,8 @@
             "colexposureclass",
             "exposureclass",
             "concreteexposureclass",
-            "obconcreteexposureclass"
+            "obconcreteexposureclass",
+            "obclasseexposition"
           ]
         },
         {
@@ -43680,7 +43995,8 @@
           "columnNames": [
             "tnlgasket",
             "gasket/waterproofing",
-            "obgasketwaterproofing"
+            "obgasketwaterproofing",
+            "objointetancheite"
           ]
         },
         {
@@ -43808,7 +44124,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ]
         },
         {
@@ -43849,7 +44166,8 @@
           "columnNames": [
             "tnlringtype",
             "ring/segmenttype",
-            "obringsegmenttype"
+            "obringsegmenttype",
+            "obtypeanneauvoussoir"
           ]
         }
       ]
@@ -44164,7 +44482,8 @@
           "columnNames": [
             "bhsfunction",
             "baggagesystemfunction",
-            "obbaggagesystemfunction"
+            "obbaggagesystemfunction",
+            "obfonctionsystemebagages"
           ]
         },
         {
@@ -44379,7 +44698,8 @@
           "columnNames": [
             "bhsbeltwidth",
             "beltwidth",
-            "obbeltwidth"
+            "obbeltwidth",
+            "oblargeurcourroie"
           ]
         },
         {
@@ -44467,7 +44787,8 @@
           "columnNames": [
             "bhssection",
             "conveyorsectionid",
-            "obconveyorsectionid"
+            "obconveyorsectionid",
+            "obidentifiantsectionconvoyeur"
           ]
         },
         {
@@ -44508,7 +44829,8 @@
           "columnNames": [
             "bhsspeed",
             "conveyorspeed",
-            "obconveyorspeed"
+            "obconveyorspeed",
+            "obvitesseconvoyeur"
           ]
         },
         {
@@ -44548,7 +44870,8 @@
           "columnNames": [
             "bhsrate",
             "designthroughput",
-            "obdesignthroughput"
+            "obdesignthroughput",
+            "obdebitconception"
           ]
         },
         {
@@ -44671,7 +44994,8 @@
           "columnNames": [
             "bhstob",
             "topofbeltheight",
-            "obtopofbeltheight"
+            "obtopofbeltheight",
+            "obhauteurdessuscourroie"
           ]
         }
       ]
@@ -44988,7 +45312,8 @@
           "columnNames": [
             "pbbaircraft",
             "aircraftserved",
-            "obaircraftserved"
+            "obaircraftserved",
+            "obaeronefsdesservis"
           ]
         },
         {
@@ -45029,7 +45354,8 @@
           "columnNames": [
             "pbbtype",
             "boardingbridgetype",
-            "obboardingbridgetype"
+            "obboardingbridgetype",
+            "obtypepasserelle"
           ]
         },
         {
@@ -45244,7 +45570,8 @@
           "columnNames": [
             "pbbgpu",
             "400hzgroundpowerunit",
-            "obgroundpower400hz"
+            "obgroundpower400hz",
+            "obgroupepuissancesol400hz"
           ]
         },
         {
@@ -45284,7 +45611,8 @@
           "columnNames": [
             "pbbcabrange",
             "cabfloorheightrange",
-            "obcabfloorheightrange"
+            "obcabfloorheightrange",
+            "obplagehauteurplanchercabine"
           ]
         },
         {
@@ -45371,7 +45699,8 @@
           "columnNames": [
             "pbblenmax",
             "extendedlength",
-            "obextendedlength"
+            "obextendedlength",
+            "oblongueurdeployee"
           ]
         },
         {
@@ -45413,7 +45742,8 @@
           "columnNames": [
             "pbbgate",
             "gatenumber",
-            "obgatenumber"
+            "obgatenumber",
+            "obnumeroporte"
           ]
         },
         {
@@ -45536,7 +45866,8 @@
           "columnNames": [
             "pbbpca",
             "preconditionedairunit",
-            "obpreconditionedairunit"
+            "obpreconditionedairunit",
+            "obuniteairpreconditionne"
           ]
         },
         {
@@ -45577,7 +45908,8 @@
           "columnNames": [
             "pbblenmin",
             "retractedlength",
-            "obretractedlength"
+            "obretractedlength",
+            "oblongueurretractee"
           ]
         }
       ]
@@ -45914,7 +46246,8 @@
           "columnNames": [
             "hvbay",
             "baydesignation",
-            "obbaydesignation"
+            "obbaydesignation",
+            "obdesignationtravee"
           ]
         },
         {
@@ -45955,7 +46288,8 @@
           "columnNames": [
             "hvratedvoltage",
             "nominalsystemvoltage",
-            "obnominalsystemvoltage"
+            "obnominalsystemvoltage",
+            "obtensionnominalereseau"
           ]
         },
         {
@@ -45996,7 +46330,8 @@
           "columnNames": [
             "hvratedpower",
             "ratedpowerbycoolingmode",
-            "obratedpowerbycoolingmode"
+            "obratedpowerbycoolingmode",
+            "obpuissanceassigneeparmoderefroidissement"
           ]
         },
         {
@@ -46211,7 +46546,8 @@
           "columnNames": [
             "hvbil",
             "basicinsulationlevel(bil",
-            "obbasicinsulationlevel"
+            "obbasicinsulationlevel",
+            "obniveauisolement"
           ]
         },
         {
@@ -46252,7 +46588,8 @@
           "columnNames": [
             "hvcoolingclass",
             "coolingclass",
-            "obcoolingclass"
+            "obcoolingclass",
+            "obmoderefroidissement"
           ]
         },
         {
@@ -46293,7 +46630,8 @@
           "columnNames": [
             "hvoilvolume",
             "insulatingliquidvolume",
-            "obinsulatingliquidvolume"
+            "obinsulatingliquidvolume",
+            "obvolumeliquideisolant"
           ]
         },
         {
@@ -46334,7 +46672,8 @@
           "columnNames": [
             "hvinsulatingmedium",
             "insulatingmedium",
-            "obinsulatingmedium"
+            "obinsulatingmedium",
+            "obmilieuisolant"
           ]
         },
         {
@@ -46375,7 +46714,8 @@
           "columnNames": [
             "hvclearanceground",
             "phasetogroundclearance",
-            "obphasetogroundclearance"
+            "obphasetogroundclearance",
+            "obdistanceisolementphaseterre"
           ]
         },
         {
@@ -46416,7 +46756,8 @@
           "columnNames": [
             "hvmaxvoltage",
             "ratedmaximumvoltage",
-            "obratedmaximumvoltage"
+            "obratedmaximumvoltage",
+            "obtensionassigneemaximale"
           ]
         },
         {
@@ -46458,7 +46799,8 @@
             "shortcircuitvoltage",
             "realimpedanceratio",
             "shortcircuitimpedance",
-            "obshortcircuitimpedance"
+            "obshortcircuitimpedance",
+            "obimpedancecourtcircuit"
           ]
         },
         {
@@ -46499,7 +46841,8 @@
           "columnNames": [
             "hvsldref",
             "singlelinediagramreference",
-            "obsinglelinediagramreference"
+            "obsinglelinediagramreference",
+            "obreferenceschemaunifilaire"
           ]
         },
         {
@@ -46540,7 +46883,8 @@
           "columnNames": [
             "hvsil",
             "switchingimpulselevel",
-            "obswitchingimpulselevel"
+            "obswitchingimpulselevel",
+            "obtenuechocsmanoeuvre"
           ]
         },
         {
@@ -46580,7 +46924,8 @@
           "columnNames": [
             "hvtapchanger",
             "tapchanger",
-            "obtapchanger"
+            "obtapchanger",
+            "obchangeurprises"
           ]
         },
         {
@@ -46621,7 +46966,8 @@
             "txvectorgroup",
             "transformervectorgroup",
             "vectorgroup",
-            "obvectorgroup"
+            "obvectorgroup",
+            "obcouplage"
           ]
         },
         {
@@ -46661,7 +47007,8 @@
           "columnNames": [
             "hvwindingvoltages",
             "windingvoltages",
-            "obwindingvoltages"
+            "obwindingvoltages",
+            "obtensionsenroulements"
           ]
         }
       ]
@@ -46994,7 +47341,8 @@
           "columnNames": [
             "hvbay",
             "baydesignation",
-            "obbaydesignation"
+            "obbaydesignation",
+            "obdesignationtravee"
           ]
         },
         {
@@ -47035,7 +47383,8 @@
           "columnNames": [
             "hvratedvoltage",
             "nominalsystemvoltage",
-            "obnominalsystemvoltage"
+            "obnominalsystemvoltage",
+            "obtensionnominalereseau"
           ]
         },
         {
@@ -47250,7 +47599,8 @@
           "columnNames": [
             "hvbil",
             "basicinsulationlevel(bil",
-            "obbasicinsulationlevel"
+            "obbasicinsulationlevel",
+            "obniveauisolement"
           ]
         },
         {
@@ -47290,7 +47640,8 @@
           "columnNames": [
             "hvcontrolvoltage",
             "controlvoltage",
-            "obcontrolvoltage"
+            "obcontrolvoltage",
+            "obtensioncommande"
           ]
         },
         {
@@ -47331,7 +47682,8 @@
           "columnNames": [
             "hvinsulatingmedium",
             "insulatingmedium",
-            "obinsulatingmedium"
+            "obinsulatingmedium",
+            "obmilieuisolant"
           ]
         },
         {
@@ -47372,7 +47724,8 @@
           "columnNames": [
             "hvoperatingmechanism",
             "operatingmechanism",
-            "oboperatingmechanism"
+            "oboperatingmechanism",
+            "obmecanismecommande"
           ]
         },
         {
@@ -47413,7 +47766,8 @@
           "columnNames": [
             "hvphasespacing",
             "phasespacing",
-            "obphasespacing"
+            "obphasespacing",
+            "obecartemententrephases"
           ]
         },
         {
@@ -47454,7 +47808,8 @@
           "columnNames": [
             "hvclearanceground",
             "phasetogroundclearance",
-            "obphasetogroundclearance"
+            "obphasetogroundclearance",
+            "obdistanceisolementphaseterre"
           ]
         },
         {
@@ -47494,7 +47849,8 @@
           "columnNames": [
             "hvratedcurrent",
             "ratedcontinuouscurrent",
-            "obratedcontinuouscurrent"
+            "obratedcontinuouscurrent",
+            "obcourantassigneservicecontinu"
           ]
         },
         {
@@ -47535,7 +47891,8 @@
           "columnNames": [
             "hvmaxvoltage",
             "ratedmaximumvoltage",
-            "obratedmaximumvoltage"
+            "obratedmaximumvoltage",
+            "obtensionassigneemaximale"
           ]
         },
         {
@@ -47576,7 +47933,8 @@
           "columnNames": [
             "hvbreakingcurrent",
             "ratedshortcircuitbreakingcurrent",
-            "obshortcircuitbreakingcurrent"
+            "obshortcircuitbreakingcurrent",
+            "obpouvoircoupureassignecourtcircuit"
           ]
         },
         {
@@ -47617,7 +47975,8 @@
           "columnNames": [
             "hvshorttimecurrent",
             "ratedshorttimewithstandcurrent",
-            "obshorttimewithstandcurrent"
+            "obshorttimewithstandcurrent",
+            "obcourantcourtedureeadmissibleassigne"
           ]
         },
         {
@@ -47658,7 +48017,8 @@
           "columnNames": [
             "hvsldref",
             "singlelinediagramreference",
-            "obsinglelinediagramreference"
+            "obsinglelinediagramreference",
+            "obreferenceschemaunifilaire"
           ]
         }
       ]
@@ -47973,7 +48333,8 @@
           "columnNames": [
             "hvbay",
             "baydesignation",
-            "obbaydesignation"
+            "obbaydesignation",
+            "obdesignationtravee"
           ]
         },
         {
@@ -48014,7 +48375,8 @@
           "columnNames": [
             "hvratedvoltage",
             "nominalsystemvoltage",
-            "obnominalsystemvoltage"
+            "obnominalsystemvoltage",
+            "obtensionnominalereseau"
           ]
         },
         {
@@ -48229,7 +48591,8 @@
           "columnNames": [
             "hvbil",
             "basicinsulationlevel(bil",
-            "obbasicinsulationlevel"
+            "obbasicinsulationlevel",
+            "obniveauisolement"
           ]
         },
         {
@@ -48269,7 +48632,8 @@
           "columnNames": [
             "hvcontrolvoltage",
             "controlvoltage",
-            "obcontrolvoltage"
+            "obcontrolvoltage",
+            "obtensioncommande"
           ]
         },
         {
@@ -48310,7 +48674,8 @@
           "columnNames": [
             "hvinsulatingmedium",
             "insulatingmedium",
-            "obinsulatingmedium"
+            "obinsulatingmedium",
+            "obmilieuisolant"
           ]
         },
         {
@@ -48350,7 +48715,8 @@
           "columnNames": [
             "hvratedcurrent",
             "ratedcontinuouscurrent",
-            "obratedcontinuouscurrent"
+            "obratedcontinuouscurrent",
+            "obcourantassigneservicecontinu"
           ]
         },
         {
@@ -48391,7 +48757,8 @@
           "columnNames": [
             "hvmaxvoltage",
             "ratedmaximumvoltage",
-            "obratedmaximumvoltage"
+            "obratedmaximumvoltage",
+            "obtensionassigneemaximale"
           ]
         },
         {
@@ -48432,7 +48799,8 @@
           "columnNames": [
             "hvbreakingcurrent",
             "ratedshortcircuitbreakingcurrent",
-            "obshortcircuitbreakingcurrent"
+            "obshortcircuitbreakingcurrent",
+            "obpouvoircoupureassignecourtcircuit"
           ]
         },
         {
@@ -48473,7 +48841,8 @@
           "columnNames": [
             "hvshorttimecurrent",
             "ratedshorttimewithstandcurrent",
-            "obshorttimewithstandcurrent"
+            "obshorttimewithstandcurrent",
+            "obcourantcourtedureeadmissibleassigne"
           ]
         },
         {
@@ -48514,7 +48883,8 @@
           "columnNames": [
             "hvsldref",
             "singlelinediagramreference",
-            "obsinglelinediagramreference"
+            "obsinglelinediagramreference",
+            "obreferenceschemaunifilaire"
           ]
         }
       ]
@@ -48846,7 +49216,8 @@
           "columnNames": [
             "hvbay",
             "baydesignation",
-            "obbaydesignation"
+            "obbaydesignation",
+            "obdesignationtravee"
           ]
         },
         {
@@ -48887,7 +49258,8 @@
           "columnNames": [
             "hvratedvoltage",
             "nominalsystemvoltage",
-            "obnominalsystemvoltage"
+            "obnominalsystemvoltage",
+            "obtensionnominalereseau"
           ]
         },
         {
@@ -49102,7 +49474,8 @@
           "columnNames": [
             "hvaccuracyclass",
             "accuracyclass",
-            "obaccuracyclass"
+            "obaccuracyclass",
+            "obclasseprecision"
           ]
         },
         {
@@ -49143,7 +49516,8 @@
           "columnNames": [
             "hvbil",
             "basicinsulationlevel(bil",
-            "obbasicinsulationlevel"
+            "obbasicinsulationlevel",
+            "obniveauisolement"
           ]
         },
         {
@@ -49184,7 +49558,8 @@
           "columnNames": [
             "hvphase",
             "electricalphase",
-            "obelectricalphase"
+            "obelectricalphase",
+            "obphaseelectrique"
           ]
         },
         {
@@ -49225,7 +49600,8 @@
           "columnNames": [
             "hvinsulatingmedium",
             "insulatingmedium",
-            "obinsulatingmedium"
+            "obinsulatingmedium",
+            "obmilieuisolant"
           ]
         },
         {
@@ -49265,7 +49641,8 @@
           "columnNames": [
             "hvmcov",
             "maximumcontinuousoperatingvoltage",
-            "obmaximumcontinuousoperatingvoltage"
+            "obmaximumcontinuousoperatingvoltage",
+            "obtensionmaximaleregimepermanent"
           ]
         },
         {
@@ -49306,7 +49683,8 @@
           "columnNames": [
             "hvclearanceground",
             "phasetogroundclearance",
-            "obphasetogroundclearance"
+            "obphasetogroundclearance",
+            "obdistanceisolementphaseterre"
           ]
         },
         {
@@ -49347,7 +49725,8 @@
           "columnNames": [
             "hvmaxvoltage",
             "ratedmaximumvoltage",
-            "obratedmaximumvoltage"
+            "obratedmaximumvoltage",
+            "obtensionassigneemaximale"
           ]
         },
         {
@@ -49388,7 +49767,8 @@
           "columnNames": [
             "hvshorttimecurrent",
             "ratedshorttimewithstandcurrent",
-            "obshorttimewithstandcurrent"
+            "obshorttimewithstandcurrent",
+            "obcourantcourtedureeadmissibleassigne"
           ]
         },
         {
@@ -49429,7 +49809,8 @@
           "columnNames": [
             "hvsldref",
             "singlelinediagramreference",
-            "obsinglelinediagramreference"
+            "obsinglelinediagramreference",
+            "obreferenceschemaunifilaire"
           ]
         },
         {
@@ -49470,7 +49851,8 @@
           "columnNames": [
             "hvratio",
             "transformationratio",
-            "obtransformationratio"
+            "obtransformationratio",
+            "obrapporttransformation"
           ]
         }
       ]
@@ -49798,7 +50180,8 @@
           "columnNames": [
             "hvbay",
             "baydesignation",
-            "obbaydesignation"
+            "obbaydesignation",
+            "obdesignationtravee"
           ]
         },
         {
@@ -49839,7 +50222,8 @@
           "columnNames": [
             "hvratedvoltage",
             "nominalsystemvoltage",
-            "obnominalsystemvoltage"
+            "obnominalsystemvoltage",
+            "obtensionnominalereseau"
           ]
         },
         {
@@ -50053,7 +50437,8 @@
           "columnNames": [
             "hvampacity",
             "ampacity",
-            "obampacity"
+            "obampacity",
+            "obcourantadmissible"
           ]
         },
         {
@@ -50095,7 +50480,8 @@
             "stlcoating",
             "corrosiontreatment",
             "coating/corrosionprotection",
-            "obcoatingcorrosionprotection"
+            "obcoatingcorrosionprotection",
+            "obrevetementprotectionanticorrosion"
           ]
         },
         {
@@ -50137,7 +50523,8 @@
           "columnNames": [
             "hvconductor",
             "conductortypeandsize",
-            "obconductortypeandsize"
+            "obconductortypeandsize",
+            "obtypecalibreconducteur"
           ]
         },
         {
@@ -50178,7 +50565,8 @@
           "columnNames": [
             "hvphase",
             "electricalphase",
-            "obelectricalphase"
+            "obelectricalphase",
+            "obphaseelectrique"
           ]
         },
         {
@@ -50219,7 +50607,8 @@
           "columnNames": [
             "hvphasespacing",
             "phasespacing",
-            "obphasespacing"
+            "obphasespacing",
+            "obecartemententrephases"
           ]
         },
         {
@@ -50260,7 +50649,8 @@
           "columnNames": [
             "hvclearanceground",
             "phasetogroundclearance",
-            "obphasetogroundclearance"
+            "obphasetogroundclearance",
+            "obdistanceisolementphaseterre"
           ]
         },
         {
@@ -50341,7 +50731,8 @@
           "columnNames": [
             "hvshorttimecurrent",
             "ratedshorttimewithstandcurrent",
-            "obshorttimewithstandcurrent"
+            "obshorttimewithstandcurrent",
+            "obcourantcourtedureeadmissibleassigne"
           ]
         }
       ]
@@ -50631,7 +51022,8 @@
           "columnNames": [
             "hvpcfunction",
             "protectionorcontrolfunction",
-            "obprotectionorcontrolfunction"
+            "obprotectionorcontrolfunction",
+            "obfonctionprotectioncommande"
           ]
         },
         {
@@ -50845,7 +51237,8 @@
           "columnNames": [
             "hvbatterycapacity",
             "batterycapacity",
-            "obbatterycapacity"
+            "obbatterycapacity",
+            "obcapacitebatterie"
           ]
         },
         {
@@ -50886,7 +51279,8 @@
           "columnNames": [
             "hvbay",
             "baydesignation",
-            "obbaydesignation"
+            "obbaydesignation",
+            "obdesignationtravee"
           ]
         },
         {
@@ -50926,7 +51320,8 @@
           "columnNames": [
             "hvcontrolvoltage",
             "controlvoltage",
-            "obcontrolvoltage"
+            "obcontrolvoltage",
+            "obtensioncommande"
           ]
         }
       ]
@@ -51343,7 +51738,8 @@
           "columnNames": [
             "hvburialdepth",
             "burialdepth",
-            "obburialdepth"
+            "obburialdepth",
+            "obprofondeurenfouissement"
           ]
         },
         {
@@ -51385,7 +51781,8 @@
           "columnNames": [
             "hvconductor",
             "conductortypeandsize",
-            "obconductortypeandsize"
+            "obconductortypeandsize",
+            "obtypecalibreconducteur"
           ]
         },
         {
@@ -51793,7 +52190,8 @@
           "columnNames": [
             "hvcircuit",
             "circuitdesignation",
-            "obcircuitdesignation"
+            "obcircuitdesignation",
+            "obdesignationcircuit"
           ]
         },
         {
@@ -52008,7 +52406,8 @@
           "columnNames": [
             "hvburialdepth",
             "burialdepth",
-            "obburialdepth"
+            "obburialdepth",
+            "obprofondeurenfouissement"
           ]
         },
         {
@@ -52050,7 +52449,8 @@
             "mhlength",
             "chamberlengthorradius",
             "chamberlengthordiameter",
-            "obchamberlength"
+            "obchamberlength",
+            "oblongueurdiametrechambre"
           ]
         },
         {
@@ -52091,7 +52491,8 @@
           "columnNames": [
             "mhwidth",
             "chamberwidth",
-            "obchamberwidth"
+            "obchamberwidth",
+            "oblargeurchambre"
           ]
         },
         {
@@ -52133,7 +52534,8 @@
           "columnNames": [
             "hvductarrangement",
             "ductarrangement",
-            "obductarrangement"
+            "obductarrangement",
+            "obdispositionconduits"
           ]
         },
         {
@@ -52253,7 +52655,8 @@
           "columnNames": [
             "mhrimelev",
             "rim/coverelevation",
-            "obrimcoverelevation"
+            "obrimcoverelevation",
+            "obelevationcouvercle"
           ]
         },
         {
@@ -52294,7 +52697,8 @@
           "columnNames": [
             "hvspareducts",
             "spareducts",
-            "obspareducts"
+            "obspareducts",
+            "obconduitsreserve"
           ]
         }
       ]
@@ -52602,7 +53006,8 @@
           "columnNames": [
             "hvcircuit",
             "circuitdesignation",
-            "obcircuitdesignation"
+            "obcircuitdesignation",
+            "obdesignationcircuit"
           ]
         },
         {
@@ -52643,7 +53048,8 @@
           "columnNames": [
             "hvratedvoltage",
             "nominalsystemvoltage",
-            "obnominalsystemvoltage"
+            "obnominalsystemvoltage",
+            "obtensionnominalereseau"
           ]
         },
         {
@@ -52813,7 +53219,8 @@
           "columnNames": [
             "hvampacity",
             "ampacity",
-            "obampacity"
+            "obampacity",
+            "obcourantadmissible"
           ]
         },
         {
@@ -52854,7 +53261,8 @@
           "columnNames": [
             "hvcableinsulation",
             "cableinsulation",
-            "obcableinsulation"
+            "obcableinsulation",
+            "obisolationcable"
           ]
         },
         {
@@ -52896,7 +53304,8 @@
           "columnNames": [
             "hvconductor",
             "conductortypeandsize",
-            "obconductortypeandsize"
+            "obconductortypeandsize",
+            "obtypecalibreconducteur"
           ]
         },
         {
@@ -52937,7 +53346,8 @@
           "columnNames": [
             "hvphase",
             "electricalphase",
-            "obelectricalphase"
+            "obelectricalphase",
+            "obphaseelectrique"
           ]
         },
         {
@@ -53337,7 +53747,8 @@
           "columnNames": [
             "hvcircuit",
             "circuitdesignation",
-            "obcircuitdesignation"
+            "obcircuitdesignation",
+            "obdesignationcircuit"
           ]
         },
         {
@@ -53378,7 +53789,8 @@
           "columnNames": [
             "tlstructuretype",
             "linestructuretype",
-            "oblinestructuretype"
+            "oblinestructuretype",
+            "obtypesupportligne"
           ]
         },
         {
@@ -53419,7 +53831,8 @@
           "columnNames": [
             "hvratedvoltage",
             "nominalsystemvoltage",
-            "obnominalsystemvoltage"
+            "obnominalsystemvoltage",
+            "obtensionnominalereseau"
           ]
         },
         {
@@ -53459,7 +53872,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -53502,7 +53916,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -53674,7 +54089,8 @@
             "stlcoating",
             "corrosiontreatment",
             "coating/corrosionprotection",
-            "obcoatingcorrosionprotection"
+            "obcoatingcorrosionprotection",
+            "obrevetementprotectionanticorrosion"
           ]
         },
         {
@@ -53719,7 +54135,8 @@
             "mapprojection",
             "mapzone",
             "coordinatereferencesystem",
-            "obcoordinatereferencesystem"
+            "obcoordinatereferencesystem",
+            "obsystemereferencecoordonnees"
           ]
         },
         {
@@ -53759,7 +54176,8 @@
           "columnNames": [
             "tllineangle",
             "lineangle",
-            "oblineangle"
+            "oblineangle",
+            "obangleligne"
           ]
         },
         {
@@ -53800,7 +54218,8 @@
           "columnNames": [
             "tlfoundationtype",
             "linefoundationtype",
-            "oblinefoundationtype"
+            "oblinefoundationtype",
+            "obtypefondationsupport"
           ]
         },
         {
@@ -53840,7 +54259,8 @@
           "columnNames": [
             "rowlot",
             "lotnumber",
-            "oblotnumber"
+            "oblotnumber",
+            "obnumerolot"
           ]
         },
         {
@@ -53921,7 +54341,8 @@
           "columnNames": [
             "tlstructureheight",
             "structureheight",
-            "obstructureheight"
+            "obstructureheight",
+            "obhauteursupport"
           ]
         }
       ]
@@ -54233,7 +54654,8 @@
           "columnNames": [
             "hvcircuit",
             "circuitdesignation",
-            "obcircuitdesignation"
+            "obcircuitdesignation",
+            "obdesignationcircuit"
           ]
         },
         {
@@ -54274,7 +54696,8 @@
           "columnNames": [
             "hvratedvoltage",
             "nominalsystemvoltage",
-            "obnominalsystemvoltage"
+            "obnominalsystemvoltage",
+            "obtensionnominalereseau"
           ]
         },
         {
@@ -54314,7 +54737,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -54357,7 +54781,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -54527,7 +54952,8 @@
           "columnNames": [
             "hvampacity",
             "ampacity",
-            "obampacity"
+            "obampacity",
+            "obcourantadmissible"
           ]
         },
         {
@@ -54569,7 +54995,8 @@
           "columnNames": [
             "hvconductor",
             "conductortypeandsize",
-            "obconductortypeandsize"
+            "obconductortypeandsize",
+            "obtypecalibreconducteur"
           ]
         },
         {
@@ -54610,7 +55037,8 @@
           "columnNames": [
             "tlbundle",
             "conductorsperphase",
-            "obconductorsperphase"
+            "obconductorsperphase",
+            "obconducteursparphase"
           ]
         },
         {
@@ -54651,7 +55079,8 @@
           "columnNames": [
             "tlsag",
             "designsag",
-            "obdesignsag"
+            "obdesignsag",
+            "obflechecalcul"
           ]
         },
         {
@@ -54691,7 +55120,8 @@
           "columnNames": [
             "tltension",
             "designtension",
-            "obdesigntension"
+            "obdesigntension",
+            "obtensionmecaniquecalcul"
           ]
         },
         {
@@ -54732,7 +55162,8 @@
           "columnNames": [
             "hvphase",
             "electricalphase",
-            "obelectricalphase"
+            "obelectricalphase",
+            "obphaseelectrique"
           ]
         },
         {
@@ -54773,7 +55204,8 @@
           "columnNames": [
             "tlinsulator",
             "insulatorstring",
-            "obinsulatorstring"
+            "obinsulatorstring",
+            "obchaineisolateurs"
           ]
         },
         {
@@ -54814,7 +55246,8 @@
           "columnNames": [
             "tlgroundclearance",
             "minimumclearancetoground",
-            "obminimumclearancetoground"
+            "obminimumclearancetoground",
+            "obdegagementminimalsol"
           ]
         },
         {
@@ -54856,7 +55289,8 @@
             "ocsspan",
             "spannominallength",
             "spanlength",
-            "obspanlength"
+            "obspanlength",
+            "oblongueurportee"
           ]
         }
       ]
@@ -55071,7 +55505,8 @@
           "columnNames": [
             "hvcircuit",
             "circuitdesignation",
-            "obcircuitdesignation"
+            "obcircuitdesignation",
+            "obdesignationcircuit"
           ]
         },
         {
@@ -55111,7 +55546,8 @@
           "columnNames": [
             "linalignmentref",
             "referencealignment",
-            "obreferencealignment"
+            "obreferencealignment",
+            "obalignementreference"
           ]
         },
         {
@@ -55152,7 +55588,8 @@
           "columnNames": [
             "rowwidth",
             "rightofwaywidth",
-            "obrightofwaywidth"
+            "obrightofwaywidth",
+            "oblargeuremprise"
           ]
         },
         {
@@ -55195,7 +55632,8 @@
             "station",
             "incomingstation",
             "station/chainagerange",
-            "obstationchainagerange"
+            "obstationchainagerange",
+            "obchainage"
           ]
         },
         {
@@ -55282,7 +55720,8 @@
             "mapprojection",
             "mapzone",
             "coordinatereferencesystem",
-            "obcoordinatereferencesystem"
+            "obcoordinatereferencesystem",
+            "obsystemereferencecoordonnees"
           ]
         },
         {
@@ -55323,7 +55762,8 @@
           "columnNames": [
             "rowlandright",
             "landright",
-            "oblandright"
+            "oblandright",
+            "obdroitfoncier"
           ]
         },
         {
@@ -55363,7 +55803,8 @@
           "columnNames": [
             "rowlot",
             "lotnumber",
-            "oblotnumber"
+            "oblotnumber",
+            "obnumerolot"
           ]
         }
       ]
@@ -55602,7 +56043,8 @@
             "colexposureclass",
             "exposureclass",
             "concreteexposureclass",
-            "obconcreteexposureclass"
+            "obconcreteexposureclass",
+            "obclasseexposition"
           ],
           "when": {
             "structuralMaterialClass": [
@@ -55649,7 +56091,8 @@
             "colrebarratio",
             "reinforcementvolumeratio",
             "reinforcementratio",
-            "obreinforcementratio"
+            "obreinforcementratio",
+            "obtauxarmature"
           ],
           "when": {
             "structuralMaterialClass": [

@@ -12107,5 +12107,722 @@
     "rule_en": "Information status (stamped / converted / unknown): exactly one of the values in the allowed list, e.g. STAMPED.",
     "rule_fr": "Statut de l’information (scellée / convertie / inconnue) : exactement une des valeurs de la liste permise, p. ex. STAMPED.",
     "source": "OpenBEP list (lod/spec.json); IFC 4.3 values where IFC has a list"
+  },
+  "OB_Room_Use": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "enum",
+    "unit": null,
+    "allowed": [
+      "Bathroom",
+      "Bedroom",
+      "Closet",
+      "Dining",
+      "Exit stair",
+      "Garage",
+      "Hallway",
+      "Kitchen",
+      "Laundry",
+      "Living",
+      "Mechanical",
+      "Office",
+      "Other",
+      "Public corridor",
+      "Stair",
+      "Storage"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>",
+      "Generic"
+    ],
+    "valid_examples": [
+      "Bedroom",
+      "Public corridor"
+    ],
+    "invalid_examples": [
+      "Chambre",
+      "Corridor"
+    ],
+    "rule_en": "Room use: exactly one of the values in the allowed list, in English as listed, e.g. Bedroom or Exit stair.",
+    "rule_fr": "Usage du local : exactement une des valeurs de la liste permise, en anglais comme dans la liste, p. ex. Bedroom ou Exit stair.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Room_Sleeping": {
+    "revit_data_type": "YESNO",
+    "shared_or_builtin": "Shared",
+    "type": "boolean",
+    "unit": null,
+    "allowed": [
+      "Yes",
+      "No"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "Yes",
+      "No"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "Maybe"
+    ],
+    "rule_en": "Sleeping room: Yes or No (Revit Yes/No parameter); an empty value is rejected.",
+    "rule_fr": "Local où l’on dort : oui ou non (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Room_Suite": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "identifier",
+    "unit": null,
+    "allowed": null,
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>",
+      "Generic"
+    ],
+    "valid_examples": [
+      "U101",
+      "COMMON"
+    ],
+    "invalid_examples": [
+      "TBD",
+      ""
+    ],
+    "rule_en": "Suite: the same text on every room of a suite, e.g. U101; COMMON for rooms shared by several suites.",
+    "rule_fr": "Suite : le même texte dans chaque local d’une suite, p. ex. U101; COMMON pour les locaux partagés par plusieurs suites.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Room_ClearWidth": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "length",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "860",
+      "1100"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "34 in"
+    ],
+    "rule_en": "Clear width (corridor): a length in mm greater than 0, entered without the unit.",
+    "rule_fr": "Largeur libre (corridor) : une longueur en mm supérieure à 0, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Door_ClearWidth": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "length",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "810",
+      "860"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "32 in"
+    ],
+    "rule_en": "Clear width (door): a length in mm greater than 0, entered without the unit.",
+    "rule_fr": "Largeur libre (porte) : une longueur en mm supérieure à 0, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Window_ClearOpeningArea": {
+    "revit_data_type": "AREA",
+    "shared_or_builtin": "Shared",
+    "type": "area",
+    "unit": "m²",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "0.38",
+      "0.5"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "4 sq ft"
+    ],
+    "rule_en": "Clear opening area: an area in m² greater than 0, entered without the unit.",
+    "rule_fr": "Surface d’ouverture libre : une superficie en m² supérieure à 0, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Window_ClearOpeningMinDimension": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "length",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "380",
+      "450"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "15 in"
+    ],
+    "rule_en": "Clear opening, smallest side: a length in mm greater than 0, entered without the unit.",
+    "rule_fr": "Ouverture libre, plus petit côté : une longueur en mm supérieure à 0, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Window_Egress": {
+    "revit_data_type": "YESNO",
+    "shared_or_builtin": "Shared",
+    "type": "boolean",
+    "unit": null,
+    "allowed": [
+      "Yes",
+      "No"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "Yes",
+      "No"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "Maybe"
+    ],
+    "rule_en": "Escape window: Yes or No on every window; an empty value is rejected.",
+    "rule_fr": "Fenêtre d’évacuation : oui ou non sur chaque fenêtre; une valeur vide est refusée.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_SmokeAlarm_Interconnected": {
+    "revit_data_type": "YESNO",
+    "shared_or_builtin": "Shared",
+    "type": "boolean",
+    "unit": null,
+    "allowed": [
+      "Yes",
+      "No"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "Yes",
+      "No"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "Maybe"
+    ],
+    "rule_en": "Interconnected: Yes or No; an empty value is rejected.",
+    "rule_fr": "Interconnecté : oui ou non; une valeur vide est refusée.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Guard_InfillMaxOpening": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "length",
+    "unit": "mm",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "95",
+      "99"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "4 in"
+    ],
+    "rule_en": "Largest opening through the infill: a length in mm greater than 0, entered without the unit.",
+    "rule_fr": "Plus grande ouverture du remplissage : une longueur en mm supérieure à 0, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Code_Applicable": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "text",
+    "unit": null,
+    "allowed": null,
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>",
+      "Generic"
+    ],
+    "valid_examples": [
+      "NBC 2020 as adopted by Quebec"
+    ],
+    "invalid_examples": [
+      "TBD"
+    ],
+    "rule_en": "Applicable code: the code edition and who adopted it, as text.",
+    "rule_fr": "Code applicable : l’édition du code et qui l’a adoptée, en texte.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Site_ProvinceTerritory": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "enum",
+    "unit": null,
+    "allowed": [
+      "AB",
+      "BC",
+      "MB",
+      "NB",
+      "NL",
+      "NS",
+      "NT",
+      "NU",
+      "ON",
+      "PE",
+      "QC",
+      "SK",
+      "YT"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>",
+      "Generic"
+    ],
+    "valid_examples": [
+      "QC",
+      "ON"
+    ],
+    "invalid_examples": [
+      "Quebec",
+      "PQ"
+    ],
+    "rule_en": "Province or territory: exactly one of the two-letter codes in the allowed list, e.g. QC.",
+    "rule_fr": "Province ou territoire : exactement un des codes à deux lettres de la liste permise, p. ex. QC.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Site_Municipality": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "text",
+    "unit": null,
+    "allowed": null,
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>",
+      "Generic"
+    ],
+    "valid_examples": [
+      "Montréal"
+    ],
+    "invalid_examples": [
+      "TBD"
+    ],
+    "rule_en": "Municipality: the name of the municipality, as text.",
+    "rule_fr": "Municipalité : le nom de la municipalité, en texte.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Zoning_Zone": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "identifier",
+    "unit": null,
+    "allowed": null,
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>",
+      "Generic"
+    ],
+    "valid_examples": [
+      "0443",
+      "RS-1"
+    ],
+    "invalid_examples": [
+      "TBD"
+    ],
+    "rule_en": "Zoning zone: the zone as written on the zoning map.",
+    "rule_fr": "Zone de zonage : la zone telle qu’écrite sur le plan de zonage.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Zoning_Bylaw": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "text",
+    "unit": null,
+    "allowed": null,
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>",
+      "Generic"
+    ],
+    "valid_examples": [
+      "01-277"
+    ],
+    "invalid_examples": [
+      "TBD"
+    ],
+    "rule_en": "Zoning by-law: its name or number, as text.",
+    "rule_fr": "Règlement de zonage : son nom ou son numéro, en texte.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Zoning_HeightMax": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "length",
+    "unit": "m",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "12.5"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "40 ft"
+    ],
+    "rule_en": "Maximum building height (zoning): a length in m greater than 0, entered without the unit.",
+    "rule_fr": "Hauteur maximale (zonage) : une longueur en m supérieure à 0, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Zoning_StoreysMax": {
+    "revit_data_type": "INTEGER",
+    "shared_or_builtin": "Shared",
+    "type": "integer",
+    "unit": null,
+    "allowed": null,
+    "pattern": null,
+    "min": 1,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "3"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "0"
+    ],
+    "rule_en": "Maximum storeys (zoning): a whole number of at least 1.",
+    "rule_fr": "Nombre maximal d’étages (zonage) : un nombre entier d’au moins 1.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Zoning_SetbackFront": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "length",
+    "unit": "m",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "0",
+      "3"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "10 ft"
+    ],
+    "rule_en": "Front setback (zoning): a length in m of 0 or more, entered without the unit.",
+    "rule_fr": "Marge avant (zonage) : une longueur en m de 0 ou plus, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Zoning_SetbackSide": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "length",
+    "unit": "m",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "0",
+      "3"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "10 ft"
+    ],
+    "rule_en": "Side setback (zoning): a length in m of 0 or more, entered without the unit.",
+    "rule_fr": "Marge latérale (zonage) : une longueur en m de 0 ou plus, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Zoning_SetbackRear": {
+    "revit_data_type": "LENGTH",
+    "shared_or_builtin": "Shared",
+    "type": "length",
+    "unit": "m",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "0",
+      "3"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "10 ft"
+    ],
+    "rule_en": "Rear setback (zoning): a length in m of 0 or more, entered without the unit.",
+    "rule_fr": "Marge arrière (zonage) : une longueur en m de 0 ou plus, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Zoning_LotCoverageMax": {
+    "revit_data_type": "NUMBER",
+    "shared_or_builtin": "Shared",
+    "type": "number",
+    "unit": "%",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": 100,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "70"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "0.7"
+    ],
+    "rule_en": "Maximum lot coverage (zoning): a percentage greater than 0 and at most 100, entered without the % sign.",
+    "rule_fr": "Taux d’implantation maximal (zonage) : un pourcentage supérieur à 0 et d’au plus 100, saisi sans le signe %.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Building_DwellingUnits": {
+    "revit_data_type": "INTEGER",
+    "shared_or_builtin": "Shared",
+    "type": "integer",
+    "unit": null,
+    "allowed": null,
+    "pattern": null,
+    "min": 1,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "3"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "0"
+    ],
+    "rule_en": "Dwelling units: a whole number of at least 1.",
+    "rule_fr": "Nombre de logements : un nombre entier d’au moins 1.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Building_StoreysAboveGrade": {
+    "revit_data_type": "INTEGER",
+    "shared_or_builtin": "Shared",
+    "type": "integer",
+    "unit": null,
+    "allowed": null,
+    "pattern": null,
+    "min": 1,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "3"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "0"
+    ],
+    "rule_en": "Storeys above grade: a whole number of at least 1.",
+    "rule_fr": "Étages hors sol : un nombre entier d’au moins 1.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+  },
+  "OB_Building_Area": {
+    "revit_data_type": "AREA",
+    "shared_or_builtin": "Shared",
+    "type": "area",
+    "unit": "m²",
+    "allowed": null,
+    "pattern": null,
+    "min": 0,
+    "max": null,
+    "min_exclusive": true,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "0",
+      "Default",
+      "<By Category>"
+    ],
+    "valid_examples": [
+      "182"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "2000 sq ft"
+    ],
+    "rule_en": "Building area: an area in m² greater than 0, entered without the unit.",
+    "rule_fr": "Aire de bâtiment : une superficie en m² supérieure à 0, saisie sans l’unité.",
+    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
   }
 }
