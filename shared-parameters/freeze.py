@@ -106,6 +106,15 @@ def check():
         elif r['Status'] == 'retired':
             if p: errors.append(f'{r["Name"]} is retired: its name is never used again')
         else: errors.append(f'{r["Name"]}: status must be active or retired')
+    # Major-Medium-Minor inside the property too (Sam, December 2026): the base property first, then what qualifies it, so that
+    # every width sorts together (OB_Door_WidthClear, never OB_Door_ClearWidth) and Max or Min comes last (OB_Zoning_HeightMax).
+    QUAL = r'(Clear|Design|Required|Measured|Nominal|Gross|Net|Total|Overall|Rated|Actual|Inside|Outside|Inner|Outer|Upper|Lower|Average|Mean|Peak|Max|Maximum|Min|Minimum)(?=[A-Z0-9])'
+    for n in params:
+        if n in locked and locked[n]['Status'] != 'active': continue
+        m = re.fullmatch(r'OB_([A-Z][A-Za-z0-9]*)_([A-Z][A-Za-z0-9]*)', n)
+        prop = m.group(2) if m else n[3:]  # an older name without a subject is checked as one property
+        if re.match(QUAL, prop): errors.append(f'{n}: put the base property first and its qualifier after it, e.g. OB_Door_WidthClear, not OB_Door_ClearWidth (see README, Names)')
+        elif re.search(r'(Max|Maximum|Min|Minimum)(?=[A-Z0-9])', prop): errors.append(f'{n}: Max or Min comes last in the property, e.g. OB_Guard_InfillOpeningMax (see README, Names)')
     for n, p in params.items():
         if n in locked: continue
         if not re.fullmatch(r'OB_[A-Z][A-Za-z0-9]*_[A-Z][A-Za-z0-9]*', n): errors.append(f'{n}: a new parameter is named subject first, then property: OB_<Subject>_<Property> in PascalCase, e.g. OB_SmokeAlarm_Interconnected (see README, Names)')
