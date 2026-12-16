@@ -19,6 +19,7 @@ PARAM	7c5a7a0d-f50e-5e88-be15-bbc806fe4be5	OB_BuildingAutomationReference	TEXT		
 PARAM	550abd64-b586-5744-975c-8ec497eeaf6e	OB_BuildingIdentifier	TEXT		1	1	Building identifier. The number a city or province would recognize for this building, from the register the BIM execution plan names. Project Information.	1
 PARAM	9e8080e1-1027-5bbb-abe8-69a1c8e7db04	OB_Building_Area	AREA		1	1	Building area (m2). Building area as the building code defines it: the greatest horizontal area of the building above grade, within the outside walls. Decides Part 3 or Part 9 and many fire rules.	1
 PARAM	9106e294-46ec-56d1-87f6-7507a612f76f	OB_Building_DwellingUnits	INTEGER		1	1	Dwelling units. Number of dwelling units in the building. Changes exits, separations, alarms and sound rules.	1
+PARAM	efdc099f-82b9-5dd1-b59b-5becb1bc1b58	OB_Building_Height	LENGTH		1	1	Building height (m). Height of the building as the zoning by-law measures it, to compare with the maximum height of the zone. Not the number of storeys.	1
 PARAM	b897fd06-63d8-51cb-9d3e-84c1841c487c	OB_Building_StoreysAboveGrade	INTEGER		1	1	Storeys above grade. Building height in storeys as the building code counts it (NBC 1.4.1.2). Not Pset_BuildingCommon.NumberOfStoreys, which counts every level.	1
 PARAM	b0170734-14f3-53e3-bb95-621e567fb086	OB_Code_Applicable	TEXT		1	1	Applicable code. The building code edition the design follows, as adopted where the building stands, for example NBC 2020 as adopted by New Brunswick.	1
 PARAM	8433cb04-5219-577a-b742-86283b2140d1	OB_EPDReference	TEXT		1	1	Environmental product declaration. Product declaration used for the certification credits (OpenBEP addition).	1
@@ -40,6 +41,7 @@ PARAM	05716e4a-921c-57f0-8d72-56eb44d5ef3f	OB_Prefabricated	YESNO		1	1	Prefabric
 PARAM	f7d24471-2d9b-57c2-b514-d303a031502a	OB_RecycledContent	NUMBER		1	1	Recycled content (%). Share of recycled material by mass (OpenBEP addition).	1
 PARAM	48d2210c-6ef9-5d20-8fa7-10426a5c5b9c	OB_SerialNumber	TEXT		1	1	Serial number. Serial number of the installed unit.	1
 PARAM	7445348a-88aa-5b50-bf7f-ac169193cc37	OB_SiteIdentifier	TEXT		1	1	Site identifier. The lot number of the site in the land register, as written in the BIM execution plan. Project Information.	1
+PARAM	775843fc-63ca-551d-b4b4-73ebcbbd3425	OB_Site_FireStationDriveTime	NUMBER		1	1	Drive time from the nearest fire station (min). Road time in minutes from the nearest fire station that serves the site. Decides whether the fire department response counts as slow in the spatial separation rules (NBC 9.10.14.3 and 9.10.15.3).	1
 PARAM	a2c0077c-b581-5ccc-844f-4e2feb65ecce	OB_Site_Municipality	TEXT		1	1	Municipality. The municipality that grants the building permit. Picks the local by-laws. In IFC it is also IfcPostalAddress.Town.	1
 PARAM	168b94b3-684d-5cae-b5f8-010d0970da96	OB_Site_ProvinceTerritory	TEXT		1	1	Province or territory. Province or territory of the site, as its two-letter code. Picks the provincial code. In IFC it is also IfcPostalAddress.Region.	1
 PARAM	770602c2-0cf0-59df-9734-9abc2cb36792	OB_SpecificationSection	TEXT		1	1	Specification section. Specification section the type follows (OpenBEP addition).	1
@@ -51,12 +53,17 @@ PARAM	95e6bfc7-8c87-5e71-86a6-4462c834c30c	OB_ViewType	TEXT		1	1	View type. Numb
 PARAM	229e7714-b5b0-51ba-8f0a-7944202fa9d8	OB_WarrantyDuration	TEXT		1	1	Warranty duration (ISO 8601 duration). Warranty duration for parts.	1
 PARAM	6f27fa46-6071-5f42-9d59-cbddd971ce53	OB_WarrantyStartDate	TEXT		1	1	Warranty start date. Start of the manufacturer warranty.	1
 PARAM	64bde90a-07cb-5cac-b299-7479ddbaa26d	OB_Zoning_Bylaw	TEXT		1	1	Zoning by-law. Name or number of the zoning by-law that applies to the lot.	1
+PARAM	d3705a05-2dbc-5d36-b65a-c739e75cdb76	OB_Zoning_DwellingUnitsMax	INTEGER		1	1	Maximum dwelling units (zoning). Most dwelling units the zone allows in one building.	1
+PARAM	317c555f-b482-5f8d-8815-199c694c819c	OB_Zoning_DwellingUnitsMin	INTEGER		1	1	Minimum dwelling units (zoning). Fewest dwelling units the zone allows in one building.	1
 PARAM	1a114675-e719-57a3-af98-76d93d07015d	OB_Zoning_HeightMax	LENGTH		1	1	Maximum building height (zoning) (m). Building height the zone allows.	1
 PARAM	ab177485-c2bc-5a24-81c7-6abc901df5ce	OB_Zoning_LotCoverageMax	NUMBER		1	1	Maximum lot coverage (zoning) (%). Share of the lot the building may cover, in percent.	1
+PARAM	6f1b85d4-d01f-5fa9-b075-8c7353dce0f0	OB_Zoning_LotCoverageMin	NUMBER		1	1	Minimum lot coverage (zoning) (%). Share of the lot the building must cover at least, in percent.	1
 PARAM	e1c7fde0-d6b1-55e4-9175-891db314c509	OB_Zoning_SetbackFront	LENGTH		1	1	Front setback (zoning) (m). Minimum distance the zone keeps between the building and the front lot line.	1
 PARAM	ef96513d-2616-51b7-991c-4cdf2a0a494b	OB_Zoning_SetbackRear	LENGTH		1	1	Rear setback (zoning) (m). Minimum distance the zone keeps between the building and the rear lot line.	1
 PARAM	4494f986-230a-54dc-80db-078428f6a8ad	OB_Zoning_SetbackSide	LENGTH		1	1	Side setback (zoning) (m). Minimum distance the zone keeps between the building and each side lot line. 0 is a real value where the zone allows building on the lot line.	1
 PARAM	043b1311-60d6-51bc-adaa-0918e472f794	OB_Zoning_StoreysMax	INTEGER		1	1	Maximum storeys (zoning). Number of storeys the zone allows.	1
+PARAM	10c30cc7-e1f4-5a2e-a7b8-702f2db7aafb	OB_Zoning_StoreysMin	INTEGER		1	1	Minimum storeys (zoning). Fewest storeys the zone allows. Some zones set a minimum as well as a maximum.	1
+PARAM	d27f7825-ddfb-5e8c-92c0-8da7540d75cb	OB_Zoning_Uses	TEXT		1	1	Uses the zone allows. The use classes the zone allows, as the zoning by-law writes them, for example H.2-4 in a Montreal borough. Kept as written so a reviewer can read it against the zone sheet.	1
 PARAM	5889a901-aa3e-5564-8885-365fd9248292	OB_Zoning_Zone	TEXT		1	1	Zoning zone. The zone of the lot on the municipality s zoning map. Not OB_ZoneType, which is for fire and HVAC zones inside the building.	1
 PARAM	d1ffbccf-01e0-503c-b2ae-3eb461d7140d	OB_ASTC	INTEGER		2	1	Apparent sound transmission class (ASTC). Apparent sound transmission class of the separation between occupancies, flanking paths included, a whole number from 20 to 80.	1
 PARAM	9de341f9-dcfc-5921-ba65-82e5ee7025da	OB_AccessibleCeiling	YESNO		2	1	Accessible (demountable) ceiling. Ceiling allows access to the plenum (lay-in tiles or access panels).	1
@@ -92,6 +99,7 @@ PARAM	31b2daf8-f3ec-546c-90dd-134917396b66	OB_FireRatingFromOutside_min	INTEGER	
 PARAM	9b900f8c-f350-59af-817c-bbd907a0f3e6	OB_FireRatingHeadJoint_min	INTEGER		2	1	Head joint fire rating (min). Fire rating of the joint at the top of a rated wall, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Optional: asked only when the owner switches it on.	1
 PARAM	3cb29c9e-e276-5ea7-a404-b803a59f7b46	OB_FirefightersElevator	YESNO		2	1	Firefighters' elevator. Elevator is designated for firefighter use.	1
 PARAM	ea6f5c28-a77e-5e3b-b738-b5bbfcae54b4	OB_Floor_GypsumType	TEXT		2	1	Gypsum board type (floor, ceiling side). Type of gypsum board in the assembly, from a closed list (Type X and Type C are fire-rated). None when the assembly has no gypsum board. Coded values stay in English in every language.	1
+PARAM	41b9c9fc-dd7c-5054-b6ad-51dd38150c81	OB_Floor_SeparatesSuites	TEXT		2	1	Spaces the floor separates. What a fire separation stands between, as two names joined by a slash: the suite of each side (Suite on the rooms), or the room use of a shared space, for example U101 / U201 or U201 / Public corridor. The rating a separat	1
 PARAM	fcedcd18-9d58-5920-a5bd-c2612a8e7ef9	OB_FrameMaterial	TEXT		2	1	Frame material. Material of the frame.	1
 PARAM	fe453757-3caa-5f51-a145-373dbc1c84c0	OB_Furniture_DimensionsNominal	TEXT		2	1	Nominal dimensions (mm). Length x depth x height.	1
 PARAM	27e8f099-c062-55ec-b2d5-f6d8986fb157	OB_GlazingMakeUp	TEXT		2	1	Glazing make-up. Glass layers, coatings, gas fill and treatment.	1
@@ -142,6 +150,7 @@ PARAM	04405714-aa0d-50d2-9707-2d5523352390	OB_SurfaceFlameSpreadRating	TEXT		2	1
 PARAM	3f4aa3e5-e7bc-560b-a94f-df543adbb0ac	OB_TactileBraille	YESNO		2	1	Tactile / braille. Sign has tactile characters or braille.	1
 PARAM	0b0fb34c-7091-5851-a2eb-bfcd85a3dcad	OB_UtilityConnections	MULTILINETEXT		2	1	Utility connections. Services the equipment needs.	1
 PARAM	3a920274-c557-592f-b22a-f7cd3f9a1adf	OB_Wall_GypsumType	TEXT		2	1	Gypsum board type (wall). Type of gypsum board in the assembly, from a closed list (Type X and Type C are fire-rated). None when the assembly has no gypsum board. Coded values stay in English in every language.	1
+PARAM	fe57fcff-f47c-5f45-9c10-ec7e6050b2e8	OB_Wall_SeparatesSuites	TEXT		2	1	Spaces the wall separates. What a fire separation stands between, as two names joined by a slash: the suite of each side (Suite on the rooms), or the room use of a shared space, for example U201 / U202 or U201 / Public corridor. The rating a separati	1
 PARAM	1297f645-f4e7-5384-8619-065ab257fc3d	OB_Window_Egress	YESNO		2	1	Escape window. This window is the way out a room relies on in a fire (NBC 9.9.10.1), so it gets the opening size and sill height checks.	1
 PARAM	0a5b18d5-1dd3-5fee-b222-1284f59d0a3a	OB_Window_OpeningClearArea	AREA		2	1	Clear opening area (m2). Unobstructed area of the opening when the sash is fully open, not the nominal window size. An escape window from a bedroom needs at least 0.35 m2 (NBC 9.9.10.1).	1
 PARAM	b12b81b3-7c8c-53d8-9561-62b1df6a3772	OB_Window_OpeningClearDimensionMin	LENGTH		2	1	Clear opening, smallest side (mm). Smallest side of the unobstructed opening when the sash is fully open. An escape window needs no side smaller than 380 mm (NBC 9.9.10.1).	1
