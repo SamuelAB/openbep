@@ -22,6 +22,8 @@ jobs:
         run: python3 shared-parameters/freeze.py --check
       - name: French shared parameter list (own names and GUIDs, mapped to English)
         run: python3 shared-parameters/build_fr.py --check
+      - name: Open Building Code name map matches the locks
+        run: python3 shared-parameters/sync/check_sync.py
       - name: bSDD dictionary files built from the list
         run: python3 shared-parameters/bsdd/build_bsdd.py --check
       - name: Naming lists page built from its sources

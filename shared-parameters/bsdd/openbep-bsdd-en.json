@@ -423,6 +423,12 @@
      "Description": "Asked from LOD 400 when a BIM use of the plan needs it."
     },
     {
+     "Code": "wall_interior-OB_Wall_SeparatesSuites",
+     "PropertyCode": "OB_Wall_SeparatesSuites",
+     "PropertySet": "OpenBEP",
+     "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
      "Code": "wall_interior-OB_SpecificationSection",
      "PropertyCode": "OB_SpecificationSection",
      "PropertySet": "OpenBEP",
@@ -1584,6 +1590,12 @@
      "PropertySet": "OpenBEP",
      "Description": "Asked from LOD 500 when a BIM use of the plan needs it.",
      "Unit": "mm"
+    },
+    {
+     "Code": "slab-OB_Floor_SeparatesSuites",
+     "PropertyCode": "OB_Floor_SeparatesSuites",
+     "PropertySet": "OpenBEP",
+     "Description": "Optional: asked only when the owner switches it on."
     },
     {
      "Code": "slab-OB_SpecificationSection",
@@ -6041,6 +6053,12 @@
      "Description": "Asked from LOD 200 when a BIM use of the plan needs it."
     },
     {
+     "Code": "project-OB_Zoning_Uses",
+     "PropertyCode": "OB_Zoning_Uses",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 200 when a BIM use of the plan needs it."
+    },
+    {
      "Code": "project-OB_Zoning_HeightMax",
      "PropertyCode": "OB_Zoning_HeightMax",
      "PropertySet": "OpenBEP",
@@ -6052,6 +6070,12 @@
      "PropertyCode": "OB_Zoning_StoreysMax",
      "PropertySet": "OpenBEP",
      "Description": "Asked from LOD 200 when a BIM use of the plan needs it."
+    },
+    {
+     "Code": "project-OB_Zoning_StoreysMin",
+     "PropertyCode": "OB_Zoning_StoreysMin",
+     "PropertySet": "OpenBEP",
+     "Description": "Optional: asked only when the owner switches it on."
     },
     {
      "Code": "project-OB_Zoning_SetbackFront",
@@ -6082,6 +6106,25 @@
      "Unit": "%"
     },
     {
+     "Code": "project-OB_Zoning_LotCoverageMin",
+     "PropertyCode": "OB_Zoning_LotCoverageMin",
+     "PropertySet": "OpenBEP",
+     "Description": "Optional: asked only when the owner switches it on.",
+     "Unit": "%"
+    },
+    {
+     "Code": "project-OB_Zoning_DwellingUnitsMin",
+     "PropertyCode": "OB_Zoning_DwellingUnitsMin",
+     "PropertySet": "OpenBEP",
+     "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
+     "Code": "project-OB_Zoning_DwellingUnitsMax",
+     "PropertyCode": "OB_Zoning_DwellingUnitsMax",
+     "PropertySet": "OpenBEP",
+     "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
      "Code": "project-OB_Building_DwellingUnits",
      "PropertyCode": "OB_Building_DwellingUnits",
      "PropertySet": "OpenBEP",
@@ -6099,6 +6142,20 @@
      "PropertySet": "OpenBEP",
      "Description": "Asked from LOD 200 when a BIM use of the plan needs it.",
      "Unit": "m²"
+    },
+    {
+     "Code": "project-OB_Building_Height",
+     "PropertyCode": "OB_Building_Height",
+     "PropertySet": "OpenBEP",
+     "Description": "Optional: asked only when the owner switches it on.",
+     "Unit": "m"
+    },
+    {
+     "Code": "project-OB_Site_FireStationDriveTime",
+     "PropertyCode": "OB_Site_FireStationDriveTime",
+     "PropertySet": "OpenBEP",
+     "Description": "Optional: asked only when the owner switches it on.",
+     "Unit": "min"
     },
     {
      "Code": "project-OB_Sprinklered",
@@ -11492,6 +11549,21 @@
    "Example": "3"
   },
   {
+   "Code": "OB_Building_Height",
+   "Name": "Building height",
+   "Definition": "Height of the building as the zoning by-law measures it, to compare with the maximum height of the zone. Not the number of storeys.",
+   "DataType": "Real",
+   "Uid": "efdc099f-82b9-5dd1-b59b-5becb1bc1b58",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Units": [
+    "m"
+   ],
+   "Dimension": "1 0 0 0 0 0 0",
+   "Example": "11.2"
+  },
+  {
    "Code": "OB_Building_StoreysAboveGrade",
    "Name": "Storeys above grade",
    "Definition": "Building height in storeys as the building code counts it (NBC 1.4.1.2). Not Pset_BuildingCommon.NumberOfStoreys, which counts every level.",
@@ -14013,6 +14085,17 @@
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
    "Example": "5.7"
+  },
+  {
+   "Code": "OB_Floor_SeparatesSuites",
+   "Name": "Spaces the floor separates",
+   "Definition": "What a fire separation stands between, as two names joined by a slash: the suite of each side (Suite on the rooms), or the room use of a shared space, for example U101 / U201 or U201 / Public corridor. The rating a separation needs depends on what it separates, which its own rating does not say.",
+   "DataType": "String",
+   "Uid": "41b9c9fc-dd7c-5054-b6ad-51dd38150c81",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "U101 / U201"
   },
   {
    "Code": "OB_FlowArrangement",
@@ -17627,6 +17710,20 @@
    "Example": "52-3"
   },
   {
+   "Code": "OB_Site_FireStationDriveTime",
+   "Name": "Drive time from the nearest fire station",
+   "Definition": "Road time in minutes from the nearest fire station that serves the site. Decides whether the fire department response counts as slow in the spatial separation rules (NBC 9.10.14.3 and 9.10.15.3).",
+   "DataType": "Real",
+   "Uid": "775843fc-63ca-551d-b4b4-73ebcbbd3425",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Units": [
+    "min"
+   ],
+   "Example": "8"
+  },
+  {
    "Code": "OB_Site_Municipality",
    "Name": "Municipality",
    "Definition": "The municipality that grants the building permit. Picks the local by-laws. In IFC it is also IfcPostalAddress.Town.",
@@ -18761,6 +18858,17 @@
    "Example": "75"
   },
   {
+   "Code": "OB_Wall_SeparatesSuites",
+   "Name": "Spaces the wall separates",
+   "Definition": "What a fire separation stands between, as two names joined by a slash: the suite of each side (Suite on the rooms), or the room use of a shared space, for example U201 / U202 or U201 / Public corridor. The rating a separation needs depends on what it separates, which its own rating does not say.",
+   "DataType": "String",
+   "Uid": "fe57fcff-f47c-5f45-9c10-ec7e6050b2e8",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "U201 / Public corridor"
+  },
+  {
    "Code": "OB_WallSystem",
    "Name": "Wall system",
    "Definition": "Retaining system (cantilever, MSE, gabion, soldier pile ...).",
@@ -19016,6 +19124,28 @@
    "Example": "01-277"
   },
   {
+   "Code": "OB_Zoning_DwellingUnitsMax",
+   "Name": "Maximum dwelling units (zoning)",
+   "Definition": "Most dwelling units the zone allows in one building.",
+   "DataType": "Integer",
+   "Uid": "d3705a05-2dbc-5d36-b65a-c739e75cdb76",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "4"
+  },
+  {
+   "Code": "OB_Zoning_DwellingUnitsMin",
+   "Name": "Minimum dwelling units (zoning)",
+   "Definition": "Fewest dwelling units the zone allows in one building.",
+   "DataType": "Integer",
+   "Uid": "317c555f-b482-5f8d-8815-199c694c819c",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "2"
+  },
+  {
    "Code": "OB_Zoning_HeightMax",
    "Name": "Maximum building height",
    "Definition": "Building height the zone allows.",
@@ -19043,6 +19173,20 @@
     "%"
    ],
    "Example": "70"
+  },
+  {
+   "Code": "OB_Zoning_LotCoverageMin",
+   "Name": "Minimum lot coverage",
+   "Definition": "Share of the lot the building must cover at least, in percent.",
+   "DataType": "Real",
+   "Uid": "6f1b85d4-d01f-5fa9-b075-8c7353dce0f0",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Units": [
+    "%"
+   ],
+   "Example": "30"
   },
   {
    "Code": "OB_Zoning_SetbackFront",
@@ -19099,6 +19243,28 @@
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
    "Example": "3"
+  },
+  {
+   "Code": "OB_Zoning_StoreysMin",
+   "Name": "Minimum storeys (zoning)",
+   "Definition": "Fewest storeys the zone allows. Some zones set a minimum as well as a maximum.",
+   "DataType": "Integer",
+   "Uid": "10c30cc7-e1f4-5a2e-a7b8-702f2db7aafb",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "2"
+  },
+  {
+   "Code": "OB_Zoning_Uses",
+   "Name": "Uses the zone allows",
+   "Definition": "The use classes the zone allows, as the zoning by-law writes them, for example H.2-4 in a Montréal borough. Kept as written so a reviewer can read it against the zone sheet.",
+   "DataType": "String",
+   "Uid": "d27f7825-ddfb-5e8c-92c0-8da7540d75cb",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "H.2-4"
   },
   {
    "Code": "OB_Zoning_Zone",
