@@ -11,7 +11,7 @@
  "counts": {
   "shared": 421,
   "builtIn": 88,
-  "retired": 93,
+  "retired": 151,
   "requested": 24
  },
  "parameters": [
@@ -187,9 +187,11 @@
    "labelEn": "Building identifier",
    "labelFr": "Identifiant du bâtiment",
    "elementTypes": [
+    "Project information"
+   ],
+   "revitCategories": [
     "Project Information"
    ],
-   "revitCategories": [],
    "firstRequiredAtLod": null,
    "since": "0.1"
   },
@@ -212,6 +214,57 @@
     "Project Information"
    ],
    "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Element_WeightGross",
+   "kind": "shared",
+   "guid": "08ef7bf2-c79a-532b-9063-f7ec8033113f",
+   "frenchName": "OB_PoidsBrut",
+   "frenchGuid": "3c02ce03-0f57-5c28-8ffa-05cd09170ef2",
+   "dataType": "NUMBER",
+   "unit": "kg",
+   "instanceOrType": "type",
+   "group": "01 Identity and asset",
+   "labelEn": "Gross weight",
+   "labelFr": "Poids brut",
+   "elementTypes": [
+    "Light fixtures",
+    "Mechanical equipment - air handling unit",
+    "Structural columns",
+    "Beams and girders (building)",
+    "Bracing, joists, trusses and secondary framing",
+    "Specialty and owner equipment",
+    "Pumps",
+    "Boilers",
+    "Chillers",
+    "Cooling towers and fluid coolers",
+    "Fans",
+    "Heat exchangers",
+    "Domestic water heaters",
+    "Transformers",
+    "Generators and emergency power",
+    "Bridge superstructure (girders, deck, barriers)",
+    "Power transformers and shunt reactors",
+    "High-voltage circuit breakers and disconnect switches",
+    "Gas-insulated and metal-enclosed switchgear",
+    "Protection, control and telecom panels, station batteries"
+   ],
+   "revitCategories": [
+    "Communication Devices",
+    "Electrical Equipment",
+    "Floors",
+    "Food Service Equipment",
+    "Lighting Fixtures",
+    "Mechanical Equipment",
+    "Medical Equipment",
+    "Plumbing Equipment",
+    "Specialty Equipment",
+    "Structural Columns",
+    "Structural Framing",
+    "Structural Trusses"
+   ],
+   "firstRequiredAtLod": "350",
    "since": "0.1"
   },
   {
@@ -758,57 +811,6 @@
     "Walls"
    ],
    "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_GrossWeight",
-   "kind": "shared",
-   "guid": "b75408ba-6a9b-5c84-935d-bffbe4de3f56",
-   "frenchName": "OB_PoidsBrut",
-   "frenchGuid": "3c02ce03-0f57-5c28-8ffa-05cd09170ef2",
-   "dataType": "NUMBER",
-   "unit": "kg",
-   "instanceOrType": "type",
-   "group": "01 Identity and asset",
-   "labelEn": "Gross weight",
-   "labelFr": "Poids brut",
-   "elementTypes": [
-    "Light fixtures",
-    "Mechanical equipment - air handling unit",
-    "Structural columns",
-    "Beams and girders (building)",
-    "Bracing, joists, trusses and secondary framing",
-    "Specialty and owner equipment",
-    "Pumps",
-    "Boilers",
-    "Chillers",
-    "Cooling towers and fluid coolers",
-    "Fans",
-    "Heat exchangers",
-    "Domestic water heaters",
-    "Transformers",
-    "Generators and emergency power",
-    "Bridge superstructure (girders, deck, barriers)",
-    "Power transformers and shunt reactors",
-    "High-voltage circuit breakers and disconnect switches",
-    "Gas-insulated and metal-enclosed switchgear",
-    "Protection, control and telecom panels, station batteries"
-   ],
-   "revitCategories": [
-    "Communication Devices",
-    "Electrical Equipment",
-    "Floors",
-    "Food Service Equipment",
-    "Lighting Fixtures",
-    "Mechanical Equipment",
-    "Medical Equipment",
-    "Plumbing Equipment",
-    "Specialty Equipment",
-    "Structural Columns",
-    "Structural Framing",
-    "Structural Trusses"
-   ],
-   "firstRequiredAtLod": "350",
    "since": "0.1"
   },
   {
@@ -1859,9 +1861,11 @@
    "labelEn": "Site identifier",
    "labelFr": "Identifiant du site",
    "elementTypes": [
+    "Project information"
+   ],
+   "revitCategories": [
     "Project Information"
    ],
-   "revitCategories": [],
    "firstRequiredAtLod": null,
    "since": "0.1"
   },
@@ -2967,72 +2971,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_CarClearDepth",
-   "kind": "shared",
-   "guid": "2deaffd5-4106-56e3-9d7c-39f858cf0e84",
-   "frenchName": "OB_ProfondeurLibreCabine",
-   "frenchGuid": "7cdaef51-b538-5100-9d8f-81cfaf45ba1e",
-   "dataType": "LENGTH",
-   "unit": "mm",
-   "instanceOrType": "type",
-   "group": "02 Architecture",
-   "labelEn": "Car clear depth",
-   "labelFr": "Profondeur libre de la cabine",
-   "elementTypes": [
-    "Elevators, escalators and moving walks"
-   ],
-   "revitCategories": [
-    "Specialty Equipment",
-    "Vertical Circulation"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_CarClearHeight",
-   "kind": "shared",
-   "guid": "2b9dd5e0-10b0-52a5-87ed-5ec4d077543d",
-   "frenchName": "OB_HauteurLibreCabine",
-   "frenchGuid": "a4983bef-258c-5669-8cc8-1fab4529bd7d",
-   "dataType": "LENGTH",
-   "unit": "mm",
-   "instanceOrType": "type",
-   "group": "02 Architecture",
-   "labelEn": "Car clear height",
-   "labelFr": "Hauteur libre de la cabine",
-   "elementTypes": [
-    "Elevators, escalators and moving walks"
-   ],
-   "revitCategories": [
-    "Specialty Equipment",
-    "Vertical Circulation"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_CarClearWidth",
-   "kind": "shared",
-   "guid": "acc61791-ae38-558b-a572-6b789cdd6fae",
-   "frenchName": "OB_LargeurLibreCabine",
-   "frenchGuid": "a108b80b-e34d-5982-86a2-cc8a5d8f6a94",
-   "dataType": "LENGTH",
-   "unit": "mm",
-   "instanceOrType": "type",
-   "group": "02 Architecture",
-   "labelEn": "Car clear width",
-   "labelFr": "Largeur libre de la cabine",
-   "elementTypes": [
-    "Elevators, escalators and moving walks"
-   ],
-   "revitCategories": [
-    "Specialty Equipment",
-    "Vertical Circulation"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
    "name": "OB_CeilingSystem",
    "kind": "shared",
    "guid": "9ac0e317-e51c-5a35-888e-0efa17d7d0c6",
@@ -3124,30 +3062,9 @@
    "since": "0.1"
   },
   {
-   "name": "OB_DesignLineLoad",
+   "name": "OB_Door_WidthClear",
    "kind": "shared",
-   "guid": "4383848e-72c8-5d6f-927b-b89302efa7ba",
-   "frenchName": "OB_ChargeCalcul",
-   "frenchGuid": "8e3b1ddb-6880-5a72-b976-dc17271ad613",
-   "dataType": "NUMBER",
-   "unit": "kN/m",
-   "instanceOrType": "type",
-   "group": "02 Architecture",
-   "labelEn": "Design load",
-   "labelFr": "Charge de calcul",
-   "elementTypes": [
-    "Railings, guards and handrails"
-   ],
-   "revitCategories": [
-    "Railings"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_Door_ClearWidth",
-   "kind": "shared",
-   "guid": "58170171-d2c7-5404-8968-b39848e2629a",
+   "guid": "53d0e935-29c2-5c81-9b68-d3ce787865f5",
    "frenchName": "OB_Porte_LargeurLibre",
    "frenchGuid": "f2a6da4d-3717-57df-820b-78c594631f3f",
    "dataType": "LENGTH",
@@ -3163,6 +3080,138 @@
     "Doors"
    ],
    "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Elevator_CarDepthClear",
+   "kind": "shared",
+   "guid": "f5bbfd41-7588-589d-b2cd-38bf1d97da43",
+   "frenchName": "OB_ProfondeurLibreCabine",
+   "frenchGuid": "7cdaef51-b538-5100-9d8f-81cfaf45ba1e",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Car clear depth",
+   "labelFr": "Profondeur libre de la cabine",
+   "elementTypes": [
+    "Elevators, escalators and moving walks"
+   ],
+   "revitCategories": [
+    "Specialty Equipment",
+    "Vertical Circulation"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Elevator_CarHeightClear",
+   "kind": "shared",
+   "guid": "e9874fb5-2959-5250-8ee9-ddfbe2952d53",
+   "frenchName": "OB_HauteurLibreCabine",
+   "frenchGuid": "a4983bef-258c-5669-8cc8-1fab4529bd7d",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Car clear height",
+   "labelFr": "Hauteur libre de la cabine",
+   "elementTypes": [
+    "Elevators, escalators and moving walks"
+   ],
+   "revitCategories": [
+    "Specialty Equipment",
+    "Vertical Circulation"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Elevator_CarWidthClear",
+   "kind": "shared",
+   "guid": "ea8cbb13-211f-5a02-95c6-c32915739595",
+   "frenchName": "OB_LargeurLibreCabine",
+   "frenchGuid": "a108b80b-e34d-5982-86a2-cc8a5d8f6a94",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Car clear width",
+   "labelFr": "Largeur libre de la cabine",
+   "elementTypes": [
+    "Elevators, escalators and moving walks"
+   ],
+   "revitCategories": [
+    "Specialty Equipment",
+    "Vertical Circulation"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Elevator_LoadRated",
+   "kind": "shared",
+   "guid": "2fdefe71-86bf-5bf0-ab8a-38da97216a78",
+   "frenchName": "OB_ChargeNominale",
+   "frenchGuid": "97e4fd63-ab5a-586b-a6f6-c01fe9b2a911",
+   "dataType": "NUMBER",
+   "unit": "kg",
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Rated load",
+   "labelFr": "Charge nominale",
+   "elementTypes": [
+    "Elevators, escalators and moving walks"
+   ],
+   "revitCategories": [
+    "Specialty Equipment",
+    "Vertical Circulation"
+   ],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Elevator_PassengersRated",
+   "kind": "shared",
+   "guid": "4155e959-5e7b-5118-9b83-bf0b2b8e1607",
+   "frenchName": "OB_NombrePassagers",
+   "frenchGuid": "b64e1712-c242-52a3-bb58-eee0fdd813bd",
+   "dataType": "NUMBER",
+   "unit": null,
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Rated passengers",
+   "labelFr": "Nombre de passagers",
+   "elementTypes": [
+    "Elevators, escalators and moving walks"
+   ],
+   "revitCategories": [
+    "Specialty Equipment",
+    "Vertical Circulation"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Elevator_SpeedRated",
+   "kind": "shared",
+   "guid": "d5e151bd-d7df-5858-a1d3-b445088ccdd5",
+   "frenchName": "OB_VitesseNominale",
+   "frenchGuid": "dc6fe411-76c2-5e5a-8f21-d9d311e02780",
+   "dataType": "NUMBER",
+   "unit": "m/s",
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Rated speed",
+   "labelFr": "Vitesse nominale",
+   "elementTypes": [
+    "Elevators, escalators and moving walks"
+   ],
+   "revitCategories": [
+    "Specialty Equipment",
+    "Vertical Circulation"
+   ],
+   "firstRequiredAtLod": "300",
    "since": "0.1"
   },
   {
@@ -3467,6 +3516,29 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Furniture_DimensionsNominal",
+   "kind": "shared",
+   "guid": "fe453757-3caa-5f51-a145-373dbc1c84c0",
+   "frenchName": "OB_DimensionsNominales",
+   "frenchGuid": "32db1af7-9561-5740-9a43-3b268a122b22",
+   "dataType": "TEXT",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Nominal dimensions",
+   "labelFr": "Dimensions nominales",
+   "elementTypes": [
+    "Furniture and casework"
+   ],
+   "revitCategories": [
+    "Casework",
+    "Furniture",
+    "Furniture Systems"
+   ],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
    "name": "OB_GlazingMakeUp",
    "kind": "shared",
    "guid": "27e8f099-c062-55ec-b2d5-f6d8986fb157",
@@ -3492,34 +3564,11 @@
    "since": "0.1"
   },
   {
-   "name": "OB_GrossFloorArea",
+   "name": "OB_Guard_InfillOpeningMax",
    "kind": "shared",
-   "guid": "14a8700d-899b-5be2-9e42-4b1e08332a96",
-   "frenchName": "OB_SuperficieBrute",
-   "frenchGuid": "a0193cdc-b78f-5726-941c-09f07b52c7da",
-   "dataType": "AREA",
-   "unit": "m²",
-   "instanceOrType": "instance",
-   "group": "02 Architecture",
-   "labelEn": "Gross floor area",
-   "labelFr": "Superficie brute",
-   "elementTypes": [
-    "Rooms and spaces"
-   ],
-   "revitCategories": [
-    "Areas",
-    "Rooms",
-    "Spaces"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_Guard_InfillMaxOpening",
-   "kind": "shared",
-   "guid": "d979c8be-18cc-5fc9-946b-55ddb2f74839",
-   "frenchName": "OB_GardeCorps_OuvertureMaxRemplissage",
-   "frenchGuid": "0e0e723f-70d0-5db2-b23d-5aa93842144f",
+   "guid": "6a1b3bd9-7964-5c0c-9679-07b4a0d3041d",
+   "frenchName": "OB_GardeCorps_RemplissageOuvertureMax",
+   "frenchGuid": "d965d5c5-baa0-51ca-b42f-1d485503174a",
    "dataType": "LENGTH",
    "unit": "mm",
    "instanceOrType": "type",
@@ -3533,6 +3582,27 @@
     "Railings"
    ],
    "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Guard_LoadLineDesign",
+   "kind": "shared",
+   "guid": "39668d6f-941c-578e-889e-0d56029188ad",
+   "frenchName": "OB_ChargeCalcul",
+   "frenchGuid": "8e3b1ddb-6880-5a72-b976-dc17271ad613",
+   "dataType": "NUMBER",
+   "unit": "kN/m",
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Design load",
+   "labelFr": "Charge de calcul",
+   "elementTypes": [
+    "Railings, guards and handrails"
+   ],
+   "revitCategories": [
+    "Railings"
+   ],
+   "firstRequiredAtLod": "300",
    "since": "0.1"
   },
   {
@@ -3703,14 +3773,16 @@
    "labelEn": "Major occupancy (NBC group)",
    "labelFr": "Usage principal (groupe du CNB)",
    "elementTypes": [
-    "Rooms and spaces"
+    "Rooms and spaces",
+    "Project information"
    ],
    "revitCategories": [
     "Areas",
+    "Project Information",
     "Rooms",
     "Spaces"
    ],
-   "firstRequiredAtLod": "300",
+   "firstRequiredAtLod": "200",
    "since": "0.1"
   },
   {
@@ -3734,29 +3806,6 @@
     "Rooms"
    ],
    "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_NominalDimensions",
-   "kind": "shared",
-   "guid": "21d184ec-8a94-529f-840f-6f81b3f00a9a",
-   "frenchName": "OB_DimensionsNominales",
-   "frenchGuid": "32db1af7-9561-5740-9a43-3b268a122b22",
-   "dataType": "TEXT",
-   "unit": "mm",
-   "instanceOrType": "type",
-   "group": "02 Architecture",
-   "labelEn": "Nominal dimensions",
-   "labelFr": "Dimensions nominales",
-   "elementTypes": [
-    "Furniture and casework"
-   ],
-   "revitCategories": [
-    "Casework",
-    "Furniture",
-    "Furniture Systems"
-   ],
-   "firstRequiredAtLod": "200",
    "since": "0.1"
   },
   {
@@ -3946,72 +3995,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_RatedLoad",
-   "kind": "shared",
-   "guid": "acdf2e4a-9ea8-50d7-ad71-bbdd53c33d53",
-   "frenchName": "OB_ChargeNominale",
-   "frenchGuid": "97e4fd63-ab5a-586b-a6f6-c01fe9b2a911",
-   "dataType": "NUMBER",
-   "unit": "kg",
-   "instanceOrType": "type",
-   "group": "02 Architecture",
-   "labelEn": "Rated load",
-   "labelFr": "Charge nominale",
-   "elementTypes": [
-    "Elevators, escalators and moving walks"
-   ],
-   "revitCategories": [
-    "Specialty Equipment",
-    "Vertical Circulation"
-   ],
-   "firstRequiredAtLod": "200",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_RatedPassengers",
-   "kind": "shared",
-   "guid": "8d688d71-ce91-5c2c-ba65-7f37ff120b43",
-   "frenchName": "OB_NombrePassagers",
-   "frenchGuid": "b64e1712-c242-52a3-bb58-eee0fdd813bd",
-   "dataType": "NUMBER",
-   "unit": null,
-   "instanceOrType": "type",
-   "group": "02 Architecture",
-   "labelEn": "Rated passengers",
-   "labelFr": "Nombre de passagers",
-   "elementTypes": [
-    "Elevators, escalators and moving walks"
-   ],
-   "revitCategories": [
-    "Specialty Equipment",
-    "Vertical Circulation"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_RatedSpeed",
-   "kind": "shared",
-   "guid": "7d0a0c0b-bc52-5e70-91a2-cb9dd2f5960c",
-   "frenchName": "OB_VitesseNominale",
-   "frenchGuid": "dc6fe411-76c2-5e5a-8f21-d9d311e02780",
-   "dataType": "NUMBER",
-   "unit": "m/s",
-   "instanceOrType": "type",
-   "group": "02 Architecture",
-   "labelEn": "Rated speed",
-   "labelFr": "Vitesse nominale",
-   "elementTypes": [
-    "Elevators, escalators and moving walks"
-   ],
-   "revitCategories": [
-    "Specialty Equipment",
-    "Vertical Circulation"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
    "name": "OB_RegulatorDeviceNumber",
    "kind": "shared",
    "guid": "129a675e-9bc5-5b54-a477-afe1a0ae1c98",
@@ -4031,29 +4014,6 @@
     "Vertical Circulation"
    ],
    "firstRequiredAtLod": "500",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_RequiredIlluminance",
-   "kind": "shared",
-   "guid": "9426eb84-b319-5402-bddc-0fe14e776f6b",
-   "frenchName": "OB_EclairementRequis",
-   "frenchGuid": "999dde6b-f312-566a-a270-1f28082340ee",
-   "dataType": "NUMBER",
-   "unit": "lx",
-   "instanceOrType": "instance",
-   "group": "02 Architecture",
-   "labelEn": "Required illuminance (space)",
-   "labelFr": "Éclairement requis (local)",
-   "elementTypes": [
-    "Rooms and spaces"
-   ],
-   "revitCategories": [
-    "Areas",
-    "Rooms",
-    "Spaces"
-   ],
-   "firstRequiredAtLod": "300",
    "since": "0.1"
   },
   {
@@ -4101,17 +4061,40 @@
    "since": "0.1"
   },
   {
-   "name": "OB_Room_ClearWidth",
+   "name": "OB_Room_AreaFloorGross",
    "kind": "shared",
-   "guid": "1afbc92e-9e7b-5b1d-bb9b-51de9536a8c4",
-   "frenchName": "OB_Local_LargeurLibre",
-   "frenchGuid": "99eac421-2bec-5924-aac4-9b07793a6d91",
-   "dataType": "LENGTH",
-   "unit": "mm",
+   "guid": "90894531-c866-5ff6-8829-a9b4b055d92d",
+   "frenchName": "OB_SuperficieBrute",
+   "frenchGuid": "a0193cdc-b78f-5726-941c-09f07b52c7da",
+   "dataType": "AREA",
+   "unit": "m²",
    "instanceOrType": "instance",
    "group": "02 Architecture",
-   "labelEn": "Clear width (corridor)",
-   "labelFr": "Largeur libre (code)",
+   "labelEn": "Gross floor area",
+   "labelFr": "Superficie brute",
+   "elementTypes": [
+    "Rooms and spaces"
+   ],
+   "revitCategories": [
+    "Areas",
+    "Rooms",
+    "Spaces"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Room_IlluminanceRequired",
+   "kind": "shared",
+   "guid": "98c18fa0-2a6c-5b5c-bde6-5d4446922ca7",
+   "frenchName": "OB_EclairementRequis",
+   "frenchGuid": "999dde6b-f312-566a-a270-1f28082340ee",
+   "dataType": "NUMBER",
+   "unit": "lx",
+   "instanceOrType": "instance",
+   "group": "02 Architecture",
+   "labelEn": "Required illuminance (space)",
+   "labelFr": "Éclairement requis (local)",
    "elementTypes": [
     "Rooms and spaces"
    ],
@@ -4190,6 +4173,29 @@
     "Spaces"
    ],
    "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Room_WidthClear",
+   "kind": "shared",
+   "guid": "867533a3-4534-5905-961b-9f1046eac876",
+   "frenchName": "OB_Local_LargeurLibre",
+   "frenchGuid": "99eac421-2bec-5924-aac4-9b07793a6d91",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "instance",
+   "group": "02 Architecture",
+   "labelEn": "Clear width (corridor)",
+   "labelFr": "Largeur libre (code)",
+   "elementTypes": [
+    "Rooms and spaces"
+   ],
+   "revitCategories": [
+    "Areas",
+    "Rooms",
+    "Spaces"
+   ],
+   "firstRequiredAtLod": "300",
    "since": "0.1"
   },
   {
@@ -4612,11 +4618,32 @@
    "since": "0.1"
   },
   {
-   "name": "OB_Window_ClearOpeningArea",
+   "name": "OB_Window_Egress",
    "kind": "shared",
-   "guid": "5e858e90-bf64-5931-b5fe-ca18a3c41647",
-   "frenchName": "OB_Fenetre_SurfaceOuvertureLibre",
-   "frenchGuid": "90de98c0-a07f-5e97-aeee-fb38221b4761",
+   "guid": "1297f645-f4e7-5384-8619-065ab257fc3d",
+   "frenchName": "OB_Fenetre_Evacuation",
+   "frenchGuid": "61d1f558-bf2c-5775-a14b-1d16c8989d20",
+   "dataType": "YESNO",
+   "unit": null,
+   "instanceOrType": "instance",
+   "group": "02 Architecture",
+   "labelEn": "Escape window",
+   "labelFr": "Fenêtre d’évacuation",
+   "elementTypes": [
+    "Windows and skylights"
+   ],
+   "revitCategories": [
+    "Windows"
+   ],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Window_OpeningClearArea",
+   "kind": "shared",
+   "guid": "0a5b18d5-1dd3-5fee-b222-1284f59d0a3a",
+   "frenchName": "OB_Fenetre_OuvertureLibreSurface",
+   "frenchGuid": "84c461f8-1cdb-543d-b879-e69391679f2f",
    "dataType": "AREA",
    "unit": "m²",
    "instanceOrType": "type",
@@ -4633,9 +4660,9 @@
    "since": "0.1"
   },
   {
-   "name": "OB_Window_ClearOpeningMinDimension",
+   "name": "OB_Window_OpeningClearDimensionMin",
    "kind": "shared",
-   "guid": "d5ab6cc1-27b2-591c-8761-5bf442059568",
+   "guid": "b12b81b3-7c8c-53d8-9561-62b1df6a3772",
    "frenchName": "OB_Fenetre_OuvertureLibreCoteMin",
    "frenchGuid": "44a12b96-7ea5-5ca2-b9fd-8ea211e3a4f1",
    "dataType": "LENGTH",
@@ -4644,27 +4671,6 @@
    "group": "02 Architecture",
    "labelEn": "Clear opening, smallest side",
    "labelFr": "Ouverture libre, plus petit côté",
-   "elementTypes": [
-    "Windows and skylights"
-   ],
-   "revitCategories": [
-    "Windows"
-   ],
-   "firstRequiredAtLod": "200",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_Window_Egress",
-   "kind": "shared",
-   "guid": "1297f645-f4e7-5384-8619-065ab257fc3d",
-   "frenchName": "OB_Fenetre_Evacuation",
-   "frenchGuid": "61d1f558-bf2c-5775-a14b-1d16c8989d20",
-   "dataType": "YESNO",
-   "unit": null,
-   "instanceOrType": "instance",
-   "group": "02 Architecture",
-   "labelEn": "Escape window",
-   "labelFr": "Fenêtre d’évacuation",
    "elementTypes": [
     "Windows and skylights"
    ],
@@ -4860,70 +4866,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_DesignAxialResistance",
-   "kind": "shared",
-   "guid": "64014356-7498-5321-9015-34a3b1d2bd95",
-   "frenchName": "OB_ResistanceAxialePonderee",
-   "frenchGuid": "05bdee12-6035-5dc0-a25c-883c8a8bde48",
-   "dataType": "FORCE",
-   "unit": "kN",
-   "instanceOrType": "type",
-   "group": "03 Structure",
-   "labelEn": "Design axial resistance",
-   "labelFr": "Résistance axiale pondérée",
-   "elementTypes": [
-    "Foundations - piles and caissons"
-   ],
-   "revitCategories": [
-    "Structural Foundations"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignBearingResistance",
-   "kind": "shared",
-   "guid": "40b48da4-5e7d-5e9c-9be6-a9fa5eb9ed9d",
-   "frenchName": "OB_ResistancePondereeSol",
-   "frenchGuid": "cc55593c-bb1a-5b9d-b509-055d4cf978f2",
-   "dataType": "NUMBER",
-   "unit": "kPa",
-   "instanceOrType": "instance",
-   "group": "03 Structure",
-   "labelEn": "Design bearing resistance",
-   "labelFr": "Résistance pondérée du sol",
-   "elementTypes": [
-    "Foundations - footings and pile caps"
-   ],
-   "revitCategories": [
-    "Structural Foundations"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignLiveLoad",
-   "kind": "shared",
-   "guid": "426745f1-bff5-5ab5-b815-200055347310",
-   "frenchName": "OB_SurchargeUtilisation",
-   "frenchGuid": "8c4f9918-634a-5884-9da4-056a20cdccf5",
-   "dataType": "NUMBER",
-   "unit": "kPa",
-   "instanceOrType": "instance",
-   "group": "03 Structure",
-   "labelEn": "Design live load",
-   "labelFr": "Surcharge d'utilisation",
-   "elementTypes": [
-    "Floors and structural slabs"
-   ],
-   "revitCategories": [
-    "Floors",
-    "Structural Foundations"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
    "name": "OB_DiameterSection",
    "kind": "shared",
    "guid": "cc1f2cd3-2e4f-5b8d-a750-f1648c442d5c",
@@ -4982,6 +4924,49 @@
    ],
    "revitCategories": [
     "Structural Framing"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Floor_LoadLiveDesign",
+   "kind": "shared",
+   "guid": "4184e3e5-7ae3-5822-960b-2217fc11208f",
+   "frenchName": "OB_SurchargeUtilisation",
+   "frenchGuid": "8c4f9918-634a-5884-9da4-056a20cdccf5",
+   "dataType": "NUMBER",
+   "unit": "kPa",
+   "instanceOrType": "instance",
+   "group": "03 Structure",
+   "labelEn": "Design live load",
+   "labelFr": "Surcharge d'utilisation",
+   "elementTypes": [
+    "Floors and structural slabs"
+   ],
+   "revitCategories": [
+    "Floors",
+    "Structural Foundations"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Footing_ResistanceBearingDesign",
+   "kind": "shared",
+   "guid": "b6390b17-cc67-5d5c-afd1-1dab02b87cfd",
+   "frenchName": "OB_ResistancePondereeSol",
+   "frenchGuid": "cc55593c-bb1a-5b9d-b509-055d4cf978f2",
+   "dataType": "NUMBER",
+   "unit": "kPa",
+   "instanceOrType": "instance",
+   "group": "03 Structure",
+   "labelEn": "Design bearing resistance",
+   "labelFr": "Résistance pondérée du sol",
+   "elementTypes": [
+    "Foundations - footings and pile caps"
+   ],
+   "revitCategories": [
+    "Structural Foundations"
    ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
@@ -5048,6 +5033,50 @@
     "Structural Foundations"
    ],
    "firstRequiredAtLod": "500",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Pile_ResistanceAxialDesign",
+   "kind": "shared",
+   "guid": "3d23269b-b4ab-51ae-9f44-eee054baad64",
+   "frenchName": "OB_ResistanceAxialePonderee",
+   "frenchGuid": "05bdee12-6035-5dc0-a25c-883c8a8bde48",
+   "dataType": "FORCE",
+   "unit": "kN",
+   "instanceOrType": "type",
+   "group": "03 Structure",
+   "labelEn": "Design axial resistance",
+   "labelFr": "Résistance axiale pondérée",
+   "elementTypes": [
+    "Foundations - piles and caissons"
+   ],
+   "revitCategories": [
+    "Structural Foundations"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Rebar_MassTotal",
+   "kind": "shared",
+   "guid": "2074b832-f060-5a80-ab49-3d786ae1d317",
+   "frenchName": "OB_MasseTotale",
+   "frenchGuid": "cd44a9b3-b0de-5cd2-8274-1ccec723b775",
+   "dataType": "NUMBER",
+   "unit": "kg",
+   "instanceOrType": "instance",
+   "group": "03 Structure",
+   "labelEn": "Total mass",
+   "labelFr": "Masse totale",
+   "elementTypes": [
+    "Concrete reinforcement (summary level)"
+   ],
+   "revitCategories": [
+    "Structural Area Reinforcement",
+    "Structural Fabric Reinforcement",
+    "Structural Rebar"
+   ],
+   "firstRequiredAtLod": "350",
    "since": "0.1"
   },
   {
@@ -5132,29 +5161,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_TotalMass",
-   "kind": "shared",
-   "guid": "994e16dd-f01a-5bf0-9ecc-f4b76295f6e6",
-   "frenchName": "OB_MasseTotale",
-   "frenchGuid": "cd44a9b3-b0de-5cd2-8274-1ccec723b775",
-   "dataType": "NUMBER",
-   "unit": "kg",
-   "instanceOrType": "instance",
-   "group": "03 Structure",
-   "labelEn": "Total mass",
-   "labelFr": "Masse totale",
-   "elementTypes": [
-    "Concrete reinforcement (summary level)"
-   ],
-   "revitCategories": [
-    "Structural Area Reinforcement",
-    "Structural Fabric Reinforcement",
-    "Structural Rebar"
-   ],
-   "firstRequiredAtLod": "350",
-   "since": "0.1"
-  },
-  {
    "name": "OB_WallSystem",
    "kind": "shared",
    "guid": "2bae5797-bbc2-544c-8196-f9e3a186c193",
@@ -5213,6 +5219,132 @@
    ],
    "revitCategories": [
     "Duct Accessories"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_AirHandler_AirflowOutdoorMin",
+   "kind": "shared",
+   "guid": "3afcaac9-6b56-5198-8fd9-f31ee158379c",
+   "frenchName": "OB_DebitAirNeufMinimal",
+   "frenchGuid": "5b0639fa-2fc2-55ab-836d-7ad2df81b44a",
+   "dataType": "HVAC_AIR_FLOW",
+   "unit": "L/s",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Minimum outdoor airflow",
+   "labelFr": "Débit d'air neuf minimal",
+   "elementTypes": [
+    "Mechanical equipment - air handling unit"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_AirHandler_AirflowSupplyDesign",
+   "kind": "shared",
+   "guid": "0957db01-785a-5510-95c6-a1b43c68d249",
+   "frenchName": "OB_DebitAirSouffle",
+   "frenchGuid": "b107fe79-f689-5026-a899-4db0800db940",
+   "dataType": "HVAC_AIR_FLOW",
+   "unit": "L/s",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Design supply airflow",
+   "labelFr": "Débit d'air soufflé",
+   "elementTypes": [
+    "Mechanical equipment - air handling unit"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
+   ],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_AirHandler_CapacityCoolingTotal",
+   "kind": "shared",
+   "guid": "9dfe3445-a500-5302-9abd-e7e27bc959be",
+   "frenchName": "OB_PuissanceFrigorifiqueTotale",
+   "frenchGuid": "59446a17-025f-5756-8a49-582e1b23958f",
+   "dataType": "HVAC_COOLING_LOAD",
+   "unit": "kW",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Total cooling capacity",
+   "labelFr": "Puissance frigorifique",
+   "elementTypes": [
+    "Mechanical equipment - air handling unit"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
+   ],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_AirHandler_PressureStaticExternal",
+   "kind": "shared",
+   "guid": "555a1135-843b-548f-ba36-de37edc4cf4c",
+   "frenchName": "OB_PressionStatiqueExterne",
+   "frenchGuid": "676fa216-1686-5feb-b2da-5e611b463b5b",
+   "dataType": "HVAC_PRESSURE",
+   "unit": "Pa",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "External static pressure",
+   "labelFr": "Pression statique externe",
+   "elementTypes": [
+    "Mechanical equipment - air handling unit"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_AirTerminal_NoiseCriterion",
+   "kind": "shared",
+   "guid": "545ea1c7-77d8-5e61-b3e9-a8a781f20076",
+   "frenchName": "OB_CritereBruit",
+   "frenchGuid": "fe3d3a22-9fd2-5376-83f5-4f9678ea9af9",
+   "dataType": "TEXT",
+   "unit": null,
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Noise criterion (NC) at design flow",
+   "labelFr": "Critère de bruit (NC)",
+   "elementTypes": [
+    "Air terminals (diffusers, grilles, registers)"
+   ],
+   "revitCategories": [
+    "Air Terminals"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Boiler_TemperatureSupplyDesign",
+   "kind": "shared",
+   "guid": "72dd73af-019a-5937-b7bc-e6c807ea9142",
+   "frenchName": "OB_TemperatureAlimentationConception",
+   "frenchGuid": "0a3da54c-3077-5358-a12a-e43d9edd5b70",
+   "dataType": "PIPING_TEMPERATURE",
+   "unit": "°C",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Design supply temperature",
+   "labelFr": "Température d'alimentation de conception",
+   "elementTypes": [
+    "Boilers"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
    ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
@@ -5302,6 +5434,27 @@
    "since": "0.1"
   },
   {
+   "name": "OB_CoolingTower_TemperatureWetBulbDesign",
+   "kind": "shared",
+   "guid": "6e93e2c1-0279-5bb1-b25f-df8d8c1e150b",
+   "frenchName": "OB_TemperatureHumideCalcul",
+   "frenchGuid": "fed57e1f-4f7c-54be-bf4a-f6edb79473a0",
+   "dataType": "HVAC_TEMPERATURE",
+   "unit": "°C",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Design wet-bulb temperature",
+   "labelFr": "Température humide de calcul",
+   "elementTypes": [
+    "Cooling towers and fluid coolers"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_CrossSectionShape",
    "kind": "shared",
    "guid": "5fe0cccc-7554-5302-8bf2-2e450847463c",
@@ -5325,106 +5478,43 @@
    "since": "0.1"
   },
   {
-   "name": "OB_DesignFlowPrimary",
+   "name": "OB_Damper_AirflowNominal",
    "kind": "shared",
-   "guid": "81fb10cd-9faf-5881-b90c-4a438ca755d2",
-   "frenchName": "OB_DebitConceptionCotePrimaire",
-   "frenchGuid": "598325fd-fae9-5b10-8f8f-4340b70a9fd6",
-   "dataType": "PIPING_FLOW",
-   "unit": "L/s",
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "Design flow, primary side",
-   "labelFr": "Débit de conception, côté primaire",
-   "elementTypes": [
-    "Heat exchangers"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignFlowSecondary",
-   "kind": "shared",
-   "guid": "b8ffefc0-d72b-5c31-99bb-31f1c39339fd",
-   "frenchName": "OB_DebitConceptionCoteSecondaire",
-   "frenchGuid": "34d7b17a-01c9-5875-8732-8e1fea69a56d",
-   "dataType": "PIPING_FLOW",
-   "unit": "L/s",
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "Design flow, secondary side",
-   "labelFr": "Débit de conception, côté secondaire",
-   "elementTypes": [
-    "Heat exchangers"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignSupplyAirflow",
-   "kind": "shared",
-   "guid": "9b0f2be8-c0e4-5424-ae97-05b4160e2cdd",
-   "frenchName": "OB_DebitAirSouffle",
-   "frenchGuid": "b107fe79-f689-5026-a899-4db0800db940",
+   "guid": "2ccdb17d-7506-5069-afdd-6807f7181b82",
+   "frenchName": "OB_DebitAirNominal",
+   "frenchGuid": "e53dea3b-f053-5a79-83d4-0560ae22a928",
    "dataType": "HVAC_AIR_FLOW",
    "unit": "L/s",
    "instanceOrType": "type",
    "group": "04 Mechanical",
-   "labelEn": "Design supply airflow",
-   "labelFr": "Débit d'air soufflé",
+   "labelEn": "Nominal airflow",
+   "labelFr": "Débit d'air nominal",
    "elementTypes": [
-    "Mechanical equipment - air handling unit"
+    "Dampers (fire, smoke, control, balancing)"
    ],
    "revitCategories": [
-    "Mechanical Equipment"
-   ],
-   "firstRequiredAtLod": "200",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignSupplyTemperature",
-   "kind": "shared",
-   "guid": "b5bf8732-38ca-5ffe-8d77-e16a270cba36",
-   "frenchName": "OB_TemperatureAlimentationConception",
-   "frenchGuid": "0a3da54c-3077-5358-a12a-e43d9edd5b70",
-   "dataType": "PIPING_TEMPERATURE",
-   "unit": "°C",
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "Design supply temperature",
-   "labelFr": "Température d'alimentation de conception",
-   "elementTypes": [
-    "Boilers"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment"
+    "Duct Accessories"
    ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
   },
   {
-   "name": "OB_DesignWetBulbTemperature",
+   "name": "OB_Damper_RatingDynamicStatic",
    "kind": "shared",
-   "guid": "20c9dbe9-46be-55fc-872f-55a2e563e1a0",
-   "frenchName": "OB_TemperatureHumideCalcul",
-   "frenchGuid": "fed57e1f-4f7c-54be-bf4a-f6edb79473a0",
-   "dataType": "HVAC_TEMPERATURE",
-   "unit": "°C",
+   "guid": "f71498f8-99bc-50f3-bb25-ed6befbbe494",
+   "frenchName": "OB_HomologationDynamiqueStatique",
+   "frenchGuid": "a634be24-1ffa-5ba9-ae10-27425a32c1cb",
+   "dataType": "TEXT",
+   "unit": null,
    "instanceOrType": "type",
    "group": "04 Mechanical",
-   "labelEn": "Design wet-bulb temperature",
-   "labelFr": "Température humide de calcul",
+   "labelEn": "Dynamic / static rating",
+   "labelFr": "Homologation dynamique / statique",
    "elementTypes": [
-    "Cooling towers and fluid coolers"
+    "Dampers (fire, smoke, control, balancing)"
    ],
    "revitCategories": [
-    "Mechanical Equipment"
+    "Duct Accessories"
    ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
@@ -5454,48 +5544,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_DynamicStaticRating",
-   "kind": "shared",
-   "guid": "63359bc0-18be-5351-a176-1dad46ef0fbc",
-   "frenchName": "OB_HomologationDynamiqueStatique",
-   "frenchGuid": "a634be24-1ffa-5ba9-ae10-27425a32c1cb",
-   "dataType": "TEXT",
-   "unit": null,
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "Dynamic / static rating",
-   "labelFr": "Homologation dynamique / statique",
-   "elementTypes": [
-    "Dampers (fire, smoke, control, balancing)"
-   ],
-   "revitCategories": [
-    "Duct Accessories"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_ExternalStaticPressure",
-   "kind": "shared",
-   "guid": "1d716693-c666-5755-8180-d3f832329f95",
-   "frenchName": "OB_PressionStatiqueExterne",
-   "frenchGuid": "676fa216-1686-5feb-b2da-5e611b463b5b",
-   "dataType": "HVAC_PRESSURE",
-   "unit": "Pa",
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "External static pressure",
-   "labelFr": "Pression statique externe",
-   "elementTypes": [
-    "Mechanical equipment - air handling unit"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
    "name": "OB_FaceType",
    "kind": "shared",
    "guid": "9a49326b-fb8c-5413-95d7-5099316e4de0",
@@ -5512,6 +5560,27 @@
    ],
    "revitCategories": [
     "Air Terminals"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Fan_PressureStatic",
+   "kind": "shared",
+   "guid": "e38c8ae4-13ba-523a-889c-a6a140bcdba3",
+   "frenchName": "OB_PressionStatique",
+   "frenchGuid": "676f04f6-1b92-5380-a6f2-271f521f13eb",
+   "dataType": "HVAC_PRESSURE",
+   "unit": "Pa",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Static pressure",
+   "labelFr": "Pression statique",
+   "elementTypes": [
+    "Fans"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
    ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
@@ -5684,6 +5753,48 @@
     "Air Terminals"
    ],
    "firstRequiredAtLod": "350",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_HeatExchanger_FlowPrimaryDesign",
+   "kind": "shared",
+   "guid": "6d4e8e52-26f5-5312-b74c-9092d1d3c889",
+   "frenchName": "OB_DebitConceptionCotePrimaire",
+   "frenchGuid": "598325fd-fae9-5b10-8f8f-4340b70a9fd6",
+   "dataType": "PIPING_FLOW",
+   "unit": "L/s",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Design flow, primary side",
+   "labelFr": "Débit de conception, côté primaire",
+   "elementTypes": [
+    "Heat exchangers"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_HeatExchanger_FlowSecondaryDesign",
+   "kind": "shared",
+   "guid": "861d7788-ad78-5ea3-b489-c508be8284f7",
+   "frenchName": "OB_DebitConceptionCoteSecondaire",
+   "frenchGuid": "34d7b17a-01c9-5875-8732-8e1fea69a56d",
+   "dataType": "PIPING_FLOW",
+   "unit": "L/s",
+   "instanceOrType": "type",
+   "group": "04 Mechanical",
+   "labelEn": "Design flow, secondary side",
+   "labelFr": "Débit de conception, côté secondaire",
+   "elementTypes": [
+    "Heat exchangers"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment"
+   ],
+   "firstRequiredAtLod": "300",
    "since": "0.1"
   },
   {
@@ -5921,91 +6032,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_MinimumMaximumAirflow",
-   "kind": "shared",
-   "guid": "08569577-4ae7-5580-82ff-86b8b41641ad",
-   "frenchName": "OB_DebitAirMinimalMaximal",
-   "frenchGuid": "2e82b8f4-7f6a-515b-896b-0094a703858b",
-   "dataType": "HVAC_AIR_FLOW",
-   "unit": "L/s",
-   "instanceOrType": "instance",
-   "group": "04 Mechanical",
-   "labelEn": "Minimum / maximum airflow",
-   "labelFr": "Débit d'air minimal / maximal",
-   "elementTypes": [
-    "VAV and terminal units"
-   ],
-   "revitCategories": [
-    "Duct Accessories",
-    "Mechanical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_MinimumOutdoorAirflow",
-   "kind": "shared",
-   "guid": "41cf5fde-01ba-537d-b089-4c6f16d7f593",
-   "frenchName": "OB_DebitAirNeufMinimal",
-   "frenchGuid": "5b0639fa-2fc2-55ab-836d-7ad2df81b44a",
-   "dataType": "HVAC_AIR_FLOW",
-   "unit": "L/s",
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "Minimum outdoor airflow",
-   "labelFr": "Débit d'air neuf minimal",
-   "elementTypes": [
-    "Mechanical equipment - air handling unit"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_NoiseCriterionAtDesignFlow",
-   "kind": "shared",
-   "guid": "c522b3fc-16fc-5796-9e01-90383cc4e2c0",
-   "frenchName": "OB_CritereBruit",
-   "frenchGuid": "fe3d3a22-9fd2-5376-83f5-4f9678ea9af9",
-   "dataType": "TEXT",
-   "unit": null,
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "Noise criterion (NC) at design flow",
-   "labelFr": "Critère de bruit (NC)",
-   "elementTypes": [
-    "Air terminals (diffusers, grilles, registers)"
-   ],
-   "revitCategories": [
-    "Air Terminals"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_NominalAirflow",
-   "kind": "shared",
-   "guid": "b59a6bd3-ee67-5775-8938-b54c5580284a",
-   "frenchName": "OB_DebitAirNominal",
-   "frenchGuid": "e53dea3b-f053-5a79-83d4-0560ae22a928",
-   "dataType": "HVAC_AIR_FLOW",
-   "unit": "L/s",
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "Nominal airflow",
-   "labelFr": "Débit d'air nominal",
-   "elementTypes": [
-    "Dampers (fire, smoke, control, balancing)"
-   ],
-   "revitCategories": [
-    "Duct Accessories"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
    "name": "OB_NumberOfCells",
    "kind": "shared",
    "guid": "7ffd681a-57b4-512b-a05f-da746eb4215e",
@@ -6221,21 +6247,22 @@
    "since": "0.1"
   },
   {
-   "name": "OB_StaticPressure",
+   "name": "OB_TerminalUnit_AirflowRange",
    "kind": "shared",
-   "guid": "e8699ce9-c1b6-5fd3-b724-cbaca5f64003",
-   "frenchName": "OB_PressionStatique",
-   "frenchGuid": "676f04f6-1b92-5380-a6f2-271f521f13eb",
-   "dataType": "HVAC_PRESSURE",
-   "unit": "Pa",
-   "instanceOrType": "type",
+   "guid": "bd06419c-b4fc-5e87-b011-c758f6c169a8",
+   "frenchName": "OB_DebitAirPlage",
+   "frenchGuid": "d896f3b6-d617-5144-8342-b7ca3210628d",
+   "dataType": "HVAC_AIR_FLOW",
+   "unit": "L/s",
+   "instanceOrType": "instance",
    "group": "04 Mechanical",
-   "labelEn": "Static pressure",
-   "labelFr": "Pression statique",
+   "labelEn": "Minimum / maximum airflow",
+   "labelFr": "Débit d'air minimal / maximal",
    "elementTypes": [
-    "Fans"
+    "VAV and terminal units"
    ],
    "revitCategories": [
+    "Duct Accessories",
     "Mechanical Equipment"
    ],
    "firstRequiredAtLod": "300",
@@ -6283,27 +6310,6 @@
     "Air Terminals"
    ],
    "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_TotalCoolingCapacity",
-   "kind": "shared",
-   "guid": "b1484bdc-b367-5a1d-b2ed-4cad8f6fe7ec",
-   "frenchName": "OB_PuissanceFrigorifiqueTotale",
-   "frenchGuid": "59446a17-025f-5756-8a49-582e1b23958f",
-   "dataType": "HVAC_COOLING_LOAD",
-   "unit": "kW",
-   "instanceOrType": "type",
-   "group": "04 Mechanical",
-   "labelEn": "Total cooling capacity",
-   "labelFr": "Puissance frigorifique",
-   "elementTypes": [
-    "Mechanical equipment - air handling unit"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment"
-   ],
-   "firstRequiredAtLod": "200",
    "since": "0.1"
   },
   {
@@ -6395,28 +6401,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_DesignHead",
-   "kind": "shared",
-   "guid": "51e5804d-eb64-5478-8711-2d5aa2d022a3",
-   "frenchName": "OB_HauteurManometrique",
-   "frenchGuid": "80417b0a-1883-5ec6-b020-27046d525a95",
-   "dataType": "PIPING_PRESSURE",
-   "unit": "kPa",
-   "instanceOrType": "type",
-   "group": "05 Plumbing and fire protection",
-   "labelEn": "Design head",
-   "labelFr": "Hauteur manométrique",
-   "elementTypes": [
-    "Pumps"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment",
-    "Plumbing Equipment"
-   ],
-   "firstRequiredAtLod": "200",
-   "since": "0.1"
-  },
-  {
    "name": "OB_DriveConnectionType",
    "kind": "shared",
    "guid": "41afb5f2-9c28-5d03-a57d-f26580395a5a",
@@ -6430,6 +6414,29 @@
    "labelFr": "Type d’entraînement",
    "elementTypes": [
     "Pumps"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment",
+    "Plumbing Equipment"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Fan_SpeedNominal",
+   "kind": "shared",
+   "guid": "0980a024-e9be-53c4-b457-0b6eb9db8b3d",
+   "frenchName": "OB_VitesseRotation",
+   "frenchGuid": "ab5ac7a8-60ea-50fd-972e-f7e6a0a6e50c",
+   "dataType": "NUMBER",
+   "unit": "rpm",
+   "instanceOrType": "type",
+   "group": "05 Plumbing and fire protection",
+   "labelEn": "Nominal speed",
+   "labelFr": "Vitesse de rotation",
+   "elementTypes": [
+    "Pumps",
+    "Fans"
    ],
    "revitCategories": [
     "Mechanical Equipment",
@@ -6590,71 +6597,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_NominalLength",
-   "kind": "shared",
-   "guid": "8ff84c9e-83f1-5990-b4ef-9f3d145cb049",
-   "frenchName": "OB_LongueurNominale",
-   "frenchGuid": "cc032db2-0395-5d1a-bbc3-0ee84d0342ec",
-   "dataType": "LENGTH",
-   "unit": "mm",
-   "instanceOrType": "type",
-   "group": "05 Plumbing and fire protection",
-   "labelEn": "Nominal length",
-   "labelFr": "Longueur nominale",
-   "elementTypes": [
-    "Plumbing fixtures"
-   ],
-   "revitCategories": [
-    "Plumbing Fixtures"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_NominalSpeedRpm",
-   "kind": "shared",
-   "guid": "d8400f18-0b7c-5552-ab3d-7f0dadd9956f",
-   "frenchName": "OB_VitesseRotation",
-   "frenchGuid": "ab5ac7a8-60ea-50fd-972e-f7e6a0a6e50c",
-   "dataType": "NUMBER",
-   "unit": "rpm",
-   "instanceOrType": "type",
-   "group": "05 Plumbing and fire protection",
-   "labelEn": "Nominal speed",
-   "labelFr": "Vitesse de rotation",
-   "elementTypes": [
-    "Pumps",
-    "Fans"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment",
-    "Plumbing Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_NominalWidth",
-   "kind": "shared",
-   "guid": "0ef0bba7-62fa-5fa9-a699-d0cdc06f5e07",
-   "frenchName": "OB_LargeurNominale",
-   "frenchGuid": "5cafead0-b9c3-59ac-a242-cf70ba745237",
-   "dataType": "LENGTH",
-   "unit": "mm",
-   "instanceOrType": "type",
-   "group": "05 Plumbing and fire protection",
-   "labelEn": "Nominal width",
-   "labelFr": "Largeur nominale",
-   "elementTypes": [
-    "Plumbing fixtures"
-   ],
-   "revitCategories": [
-    "Plumbing Fixtures"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
    "name": "OB_NormallyOpen",
    "kind": "shared",
    "guid": "e1692a30-c5cd-52f7-9ef1-8676d56a2b84",
@@ -6694,6 +6636,70 @@
     "Pipe Accessories"
    ],
    "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_PlumbingFixture_LengthNominal",
+   "kind": "shared",
+   "guid": "bf428641-a317-5ab6-a48e-72344d67503e",
+   "frenchName": "OB_LongueurNominale",
+   "frenchGuid": "cc032db2-0395-5d1a-bbc3-0ee84d0342ec",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "05 Plumbing and fire protection",
+   "labelEn": "Nominal length",
+   "labelFr": "Longueur nominale",
+   "elementTypes": [
+    "Plumbing fixtures"
+   ],
+   "revitCategories": [
+    "Plumbing Fixtures"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_PlumbingFixture_WidthNominal",
+   "kind": "shared",
+   "guid": "0c946f8f-2466-574a-a431-757d8128ed93",
+   "frenchName": "OB_LargeurNominale",
+   "frenchGuid": "5cafead0-b9c3-59ac-a242-cf70ba745237",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "05 Plumbing and fire protection",
+   "labelEn": "Nominal width",
+   "labelFr": "Largeur nominale",
+   "elementTypes": [
+    "Plumbing fixtures"
+   ],
+   "revitCategories": [
+    "Plumbing Fixtures"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Pump_HeadDesign",
+   "kind": "shared",
+   "guid": "2084ddf4-4b0e-513d-89d1-58e086161f93",
+   "frenchName": "OB_HauteurManometrique",
+   "frenchGuid": "80417b0a-1883-5ec6-b020-27046d525a95",
+   "dataType": "PIPING_PRESSURE",
+   "unit": "kPa",
+   "instanceOrType": "type",
+   "group": "05 Plumbing and fire protection",
+   "labelEn": "Design head",
+   "labelFr": "Hauteur manométrique",
+   "elementTypes": [
+    "Pumps"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment",
+    "Plumbing Equipment"
+   ],
+   "firstRequiredAtLod": "200",
    "since": "0.1"
   },
   {
@@ -7127,6 +7133,27 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Generator_OutputRated",
+   "kind": "shared",
+   "guid": "62a1b751-ba3a-54f9-a89f-84a772eae8df",
+   "frenchName": "OB_PuissanceAssignee",
+   "frenchGuid": "ea9bd263-c683-594b-8da1-3fcbc1a75e48",
+   "dataType": "ELECTRICAL_POWER",
+   "unit": "kW",
+   "instanceOrType": "type",
+   "group": "06 Electrical and communications",
+   "labelEn": "Rated output",
+   "labelFr": "Puissance assignée",
+   "elementTypes": [
+    "Generators and emergency power"
+   ],
+   "revitCategories": [
+    "Electrical Equipment"
+   ],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
    "name": "OB_GeneratorEfficiencyPercent",
    "kind": "shared",
    "guid": "8a0f1e92-4135-5f7b-9ab6-b288159aeffa",
@@ -7491,48 +7518,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_RatedApparentPower",
-   "kind": "shared",
-   "guid": "3b09cad1-c083-517b-89fa-f794d9b589b9",
-   "frenchName": "OB_PuissanceApparenteAssignee",
-   "frenchGuid": "f78953aa-e308-580c-a30d-90d757b162cb",
-   "dataType": "ELECTRICAL_APPARENT_POWER",
-   "unit": "kVA",
-   "instanceOrType": "type",
-   "group": "06 Electrical and communications",
-   "labelEn": "Rated power",
-   "labelFr": "Puissance assignée",
-   "elementTypes": [
-    "Transformers"
-   ],
-   "revitCategories": [
-    "Electrical Equipment"
-   ],
-   "firstRequiredAtLod": "200",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_RatedOutput",
-   "kind": "shared",
-   "guid": "90803070-11cf-5e4e-a5c1-f15b0586a2fe",
-   "frenchName": "OB_PuissanceAssignee",
-   "frenchGuid": "ea9bd263-c683-594b-8da1-3fcbc1a75e48",
-   "dataType": "ELECTRICAL_POWER",
-   "unit": "kW",
-   "instanceOrType": "type",
-   "group": "06 Electrical and communications",
-   "labelEn": "Rated output",
-   "labelFr": "Puissance assignée",
-   "elementTypes": [
-    "Generators and emergency power"
-   ],
-   "revitCategories": [
-    "Electrical Equipment"
-   ],
-   "firstRequiredAtLod": "200",
-   "since": "0.1"
-  },
-  {
    "name": "OB_SecondaryVoltage",
    "kind": "shared",
    "guid": "c85e628c-7857-51f0-b6c7-36fc97bdc96c",
@@ -7641,6 +7626,27 @@
     "Lighting Devices"
    ],
    "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Transformer_PowerApparentRated",
+   "kind": "shared",
+   "guid": "7de326a5-e5c1-5c80-895a-7b931ad0ef04",
+   "frenchName": "OB_PuissanceApparenteAssignee",
+   "frenchGuid": "f78953aa-e308-580c-a30d-90d757b162cb",
+   "dataType": "ELECTRICAL_APPARENT_POWER",
+   "unit": "kVA",
+   "instanceOrType": "type",
+   "group": "06 Electrical and communications",
+   "labelEn": "Rated power",
+   "labelFr": "Puissance assignée",
+   "elementTypes": [
+    "Transformers"
+   ],
+   "revitCategories": [
+    "Electrical Equipment"
+   ],
+   "firstRequiredAtLod": "200",
    "since": "0.1"
   },
   {
@@ -7918,9 +7924,9 @@
    "since": "0.1"
   },
   {
-   "name": "OB_CulvertClearDepth",
+   "name": "OB_Culvert_DepthClear",
    "kind": "shared",
-   "guid": "9de9ec83-90f4-5c09-b884-68fd2c2e0116",
+   "guid": "db1591ad-e1bb-50ac-b174-1341e0a6d02c",
    "frenchName": "OB_HauteurLibrePonceau",
    "frenchGuid": "6465ca80-6a4e-5676-939c-d821c8757c1b",
    "dataType": "LENGTH",
@@ -8047,25 +8053,6 @@
     "Pipes"
    ],
    "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignSpeed",
-   "kind": "shared",
-   "guid": "167c6fe0-4f4a-5de9-902b-33b3ed7bcaa4",
-   "frenchName": "OB_VitesseBase",
-   "frenchGuid": "1ab673bf-e3b3-5113-89a0-2882b8581309",
-   "dataType": "NUMBER",
-   "unit": "km/h",
-   "instanceOrType": "instance",
-   "group": "07 Site and civil",
-   "labelEn": "Design speed",
-   "labelFr": "Vitesse de base",
-   "elementTypes": [
-    "Road pavement structure and layers"
-   ],
-   "revitCategories": [],
-   "firstRequiredAtLod": "200",
    "since": "0.1"
   },
   {
@@ -8513,6 +8500,25 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Road_SpeedDesign",
+   "kind": "shared",
+   "guid": "23ffc6f2-f68a-548d-b73e-3a56fdb4f58d",
+   "frenchName": "OB_VitesseBase",
+   "frenchGuid": "1ab673bf-e3b3-5113-89a0-2882b8581309",
+   "dataType": "NUMBER",
+   "unit": "km/h",
+   "instanceOrType": "instance",
+   "group": "07 Site and civil",
+   "labelEn": "Design speed",
+   "labelFr": "Vitesse de base",
+   "elementTypes": [
+    "Road pavement structure and layers"
+   ],
+   "revitCategories": [],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
    "name": "OB_RoughnessIRIAtHandover",
    "kind": "shared",
    "guid": "9fdcc4cb-a70e-5dc6-8183-2e836d6dfb03",
@@ -8678,6 +8684,32 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Bridge_LoadLiveDesignCode",
+   "kind": "shared",
+   "guid": "77f01710-d9e0-518a-9633-abe6ac758e7d",
+   "frenchName": "OB_NormeCalculChargeRoutiere",
+   "frenchGuid": "4a9601b0-1216-5598-b1f6-1120246fb4b2",
+   "dataType": "TEXT",
+   "unit": null,
+   "instanceOrType": "type",
+   "group": "08 Rail, bridges and tunnels",
+   "labelEn": "Design code and live load",
+   "labelFr": "Norme de calcul et charge routière",
+   "elementTypes": [
+    "Bridge superstructure (girders, deck, barriers)",
+    "Bridge substructure (piers, abutments)"
+   ],
+   "revitCategories": [
+    "Floors",
+    "Structural Columns",
+    "Structural Foundations",
+    "Structural Framing",
+    "Walls"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_Cant",
    "kind": "shared",
    "guid": "49097711-ebf9-57f8-b2a3-e57f73b9a8db",
@@ -8731,32 +8763,6 @@
     "Railway track (rails, ties, ballast, track slab)"
    ],
    "revitCategories": [],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignCodeAndLiveLoad",
-   "kind": "shared",
-   "guid": "88df1f47-eb32-5364-8a98-edf4a963eb15",
-   "frenchName": "OB_NormeCalculChargeRoutiere",
-   "frenchGuid": "4a9601b0-1216-5598-b1f6-1120246fb4b2",
-   "dataType": "TEXT",
-   "unit": null,
-   "instanceOrType": "type",
-   "group": "08 Rail, bridges and tunnels",
-   "labelEn": "Design code and live load",
-   "labelFr": "Norme de calcul et charge routière",
-   "elementTypes": [
-    "Bridge superstructure (girders, deck, barriers)",
-    "Bridge substructure (piers, abutments)"
-   ],
-   "revitCategories": [
-    "Floors",
-    "Structural Columns",
-    "Structural Foundations",
-    "Structural Framing",
-    "Walls"
-   ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
   },
@@ -9210,6 +9216,25 @@
    "since": "0.1"
   },
   {
+   "name": "OB_RailSignal_DistanceSightingRequired",
+   "kind": "shared",
+   "guid": "494fdf11-367b-5c03-b8a5-2bbfd5d8fbe0",
+   "frenchName": "OB_DistanceVisibiliteRequise",
+   "frenchGuid": "1d4f9b23-35f2-5cf1-aece-f713debdf37a",
+   "dataType": "LENGTH",
+   "unit": "m",
+   "instanceOrType": "type",
+   "group": "08 Rail, bridges and tunnels",
+   "labelEn": "Required sighting distance",
+   "labelFr": "Distance de visibilité requise",
+   "elementTypes": [
+    "Railway signals"
+   ],
+   "revitCategories": [],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_ReferenceAlignment",
    "kind": "shared",
    "guid": "57c90d7b-4f7d-5d95-892a-b446ec10c93f",
@@ -9241,25 +9266,6 @@
     "Structural Framing"
    ],
    "firstRequiredAtLod": "100",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_RequiredSightingDistance",
-   "kind": "shared",
-   "guid": "ff6e8196-f8d0-5ae9-b093-196b648aec47",
-   "frenchName": "OB_DistanceVisibiliteRequise",
-   "frenchGuid": "1d4f9b23-35f2-5cf1-aece-f713debdf37a",
-   "dataType": "LENGTH",
-   "unit": "m",
-   "instanceOrType": "type",
-   "group": "08 Rail, bridges and tunnels",
-   "labelEn": "Required sighting distance",
-   "labelFr": "Distance de visibilité requise",
-   "elementTypes": [
-    "Railway signals"
-   ],
-   "revitCategories": [],
-   "firstRequiredAtLod": "300",
    "since": "0.1"
   },
   {
@@ -9677,6 +9683,28 @@
    "since": "0.1"
   },
   {
+   "name": "OB_BaggageSystem_ThroughputDesign",
+   "kind": "shared",
+   "guid": "22352da4-5c95-5e5f-a56a-c613c94dda2f",
+   "frenchName": "OB_DebitConception",
+   "frenchGuid": "3da0d149-2aad-53d9-870e-386f7fca1851",
+   "dataType": "NUMBER",
+   "unit": "bags/h",
+   "instanceOrType": "instance",
+   "group": "09 Specialty systems",
+   "labelEn": "Design throughput",
+   "labelFr": "Débit de conception",
+   "elementTypes": [
+    "Baggage handling system"
+   ],
+   "revitCategories": [
+    "Mechanical Equipment",
+    "Specialty Equipment"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_BaggageSystemFunction",
    "kind": "shared",
    "guid": "db066e0e-5a05-57ef-9d18-7309f40f9cc3",
@@ -9818,28 +9846,6 @@
    "group": "09 Specialty systems",
    "labelEn": "Conveyor speed",
    "labelFr": "Vitesse du convoyeur",
-   "elementTypes": [
-    "Baggage handling system"
-   ],
-   "revitCategories": [
-    "Mechanical Equipment",
-    "Specialty Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignThroughput",
-   "kind": "shared",
-   "guid": "2e0d728f-2487-51b9-9598-7348eda45c61",
-   "frenchName": "OB_DebitConception",
-   "frenchGuid": "3da0d149-2aad-53d9-870e-386f7fca1851",
-   "dataType": "NUMBER",
-   "unit": "bags/h",
-   "instanceOrType": "instance",
-   "group": "09 Specialty systems",
-   "labelEn": "Design throughput",
-   "labelFr": "Débit de conception",
    "elementTypes": [
     "Baggage handling system"
    ],
@@ -10174,6 +10180,63 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Conductor_ClearanceGroundMin",
+   "kind": "shared",
+   "guid": "451c6090-9a4d-51b4-8a7d-fedf0caa6e9b",
+   "frenchName": "OB_DegagementSolMinimal",
+   "frenchGuid": "233f6be8-eda7-5e52-afae-a8c68a0e32b2",
+   "dataType": "LENGTH",
+   "unit": "m",
+   "instanceOrType": "instance",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Minimum clearance to ground",
+   "labelFr": "Dégagement minimal au sol",
+   "elementTypes": [
+    "Overhead conductors, ground wires and insulator strings"
+   ],
+   "revitCategories": [],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Conductor_SagDesign",
+   "kind": "shared",
+   "guid": "af936f23-1418-5262-be23-9eba60aa4241",
+   "frenchName": "OB_FlecheCalcul",
+   "frenchGuid": "ce4cca41-b0ba-5cb4-9035-f7f7645d86a7",
+   "dataType": "LENGTH",
+   "unit": "m",
+   "instanceOrType": "instance",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Design sag",
+   "labelFr": "Flèche de calcul",
+   "elementTypes": [
+    "Overhead conductors, ground wires and insulator strings"
+   ],
+   "revitCategories": [],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Conductor_TensionDesign",
+   "kind": "shared",
+   "guid": "12a41f31-7e60-5a9d-abe9-612ff2d95776",
+   "frenchName": "OB_TensionMecaniqueCalcul",
+   "frenchGuid": "2312080c-2ea3-5bf9-819f-799ab962f560",
+   "dataType": "FORCE",
+   "unit": "kN",
+   "instanceOrType": "type",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Design tension",
+   "labelFr": "Tension mécanique de calcul",
+   "elementTypes": [
+    "Overhead conductors, ground wires and insulator strings"
+   ],
+   "revitCategories": [],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_ConductorsPerPhase",
    "kind": "shared",
    "guid": "d18982e0-83ed-5241-820c-042987c0ac41",
@@ -10265,44 +10328,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_DesignSag",
-   "kind": "shared",
-   "guid": "2fa83447-ebe8-5cc9-b97e-0c3c505a3781",
-   "frenchName": "OB_FlecheCalcul",
-   "frenchGuid": "ce4cca41-b0ba-5cb4-9035-f7f7645d86a7",
-   "dataType": "LENGTH",
-   "unit": "m",
-   "instanceOrType": "instance",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Design sag",
-   "labelFr": "Flèche de calcul",
-   "elementTypes": [
-    "Overhead conductors, ground wires and insulator strings"
-   ],
-   "revitCategories": [],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_DesignTension",
-   "kind": "shared",
-   "guid": "fc958e2c-0482-5844-b26c-18435e7b9a67",
-   "frenchName": "OB_TensionMecaniqueCalcul",
-   "frenchGuid": "2312080c-2ea3-5bf9-819f-799ab962f560",
-   "dataType": "FORCE",
-   "unit": "kN",
-   "instanceOrType": "type",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Design tension",
-   "labelFr": "Tension mécanique de calcul",
-   "elementTypes": [
-    "Overhead conductors, ground wires and insulator strings"
-   ],
-   "revitCategories": [],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
    "name": "OB_DuctArrangement",
    "kind": "shared",
    "guid": "b468acd1-ed85-56bd-9a29-e592610e056a",
@@ -10354,6 +10379,62 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Element_VoltageRatedMax",
+   "kind": "shared",
+   "guid": "d70735b1-913f-57a7-b927-848d609e094d",
+   "frenchName": "OB_TensionAssigneeMaximale",
+   "frenchGuid": "1893a251-f12c-524b-a36f-064c89735c6a",
+   "dataType": "ELECTRICAL_POTENTIAL",
+   "unit": "kV",
+   "instanceOrType": "type",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Rated maximum voltage",
+   "labelFr": "Tension assignée maximale",
+   "elementTypes": [
+    "Power transformers and shunt reactors",
+    "High-voltage circuit breakers and disconnect switches",
+    "Gas-insulated and metal-enclosed switchgear",
+    "Instrument transformers and surge arresters"
+   ],
+   "revitCategories": [
+    "Electrical Equipment"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Element_VoltageSystemNominal",
+   "kind": "shared",
+   "guid": "fcfcbc40-1b09-51de-b272-08dcdc5e044f",
+   "frenchName": "OB_TensionNominaleReseau",
+   "frenchGuid": "8bd99a76-7950-56b6-8cf8-fbd8be6d4ccf",
+   "dataType": "ELECTRICAL_POTENTIAL",
+   "unit": "kV",
+   "instanceOrType": "type",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Nominal system voltage",
+   "labelFr": "Tension nominale du réseau",
+   "elementTypes": [
+    "Power transformers and shunt reactors",
+    "High-voltage circuit breakers and disconnect switches",
+    "Gas-insulated and metal-enclosed switchgear",
+    "Instrument transformers and surge arresters",
+    "Substation buses, insulators and support structures",
+    "High-voltage and medium-voltage cables and terminations",
+    "Transmission line towers, poles and foundations",
+    "Overhead conductors, ground wires and insulator strings"
+   ],
+   "revitCategories": [
+    "Conduits",
+    "Electrical Equipment",
+    "Generic Models",
+    "Structural Columns",
+    "Structural Framing"
+   ],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
    "name": "OB_GISFeatureIdentifier",
    "kind": "shared",
    "guid": "f7821599-7d08-5413-bbb5-f3e4e6738f5f",
@@ -10387,6 +10468,28 @@
     "Structural Columns",
     "Structural Foundations",
     "Structural Framing"
+   ],
+   "firstRequiredAtLod": "500",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Grounding_ResistanceMeasured",
+   "kind": "shared",
+   "guid": "a38ab021-be54-52fb-8f47-9fdcdc36a2c7",
+   "frenchName": "OB_ResistanceTerreMesuree",
+   "frenchGuid": "877dbed4-93c5-5a43-a69c-7c6bbfa66e92",
+   "dataType": "NUMBER",
+   "unit": "Ω",
+   "instanceOrType": "instance",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Measured ground resistance",
+   "labelFr": "Résistance de terre mesurée",
+   "elementTypes": [
+    "Grounding grid and lightning protection"
+   ],
+   "revitCategories": [
+    "Conduits",
+    "Generic Models"
    ],
    "firstRequiredAtLod": "500",
    "since": "0.1"
@@ -10575,100 +10678,6 @@
    "since": "0.1"
   },
   {
-   "name": "OB_MaximumContinuousOperatingVoltage",
-   "kind": "shared",
-   "guid": "c4d3a967-b9ed-57fa-8ace-771d3701e3b0",
-   "frenchName": "OB_TensionMaximaleRegimePermanent",
-   "frenchGuid": "a20fde2d-f8c0-59a0-bd15-11b603cddc7d",
-   "dataType": "ELECTRICAL_POTENTIAL",
-   "unit": "kV",
-   "instanceOrType": "type",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Maximum continuous operating voltage",
-   "labelFr": "Tension maximale de régime permanent (MCOV)",
-   "elementTypes": [
-    "Instrument transformers and surge arresters"
-   ],
-   "revitCategories": [
-    "Electrical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_MeasuredGroundResistance",
-   "kind": "shared",
-   "guid": "02b29525-923e-538e-94e4-e0f10ad2bd9a",
-   "frenchName": "OB_ResistanceTerreMesuree",
-   "frenchGuid": "877dbed4-93c5-5a43-a69c-7c6bbfa66e92",
-   "dataType": "NUMBER",
-   "unit": "Ω",
-   "instanceOrType": "instance",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Measured ground resistance",
-   "labelFr": "Résistance de terre mesurée",
-   "elementTypes": [
-    "Grounding grid and lightning protection"
-   ],
-   "revitCategories": [
-    "Conduits",
-    "Generic Models"
-   ],
-   "firstRequiredAtLod": "500",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_MinimumClearanceToGround",
-   "kind": "shared",
-   "guid": "2a696146-68ea-598c-81b5-cc2286b0089c",
-   "frenchName": "OB_DegagementMinimalSol",
-   "frenchGuid": "e4046fbf-f4a7-51fc-82d9-665971a9b2b5",
-   "dataType": "LENGTH",
-   "unit": "m",
-   "instanceOrType": "instance",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Minimum clearance to ground",
-   "labelFr": "Dégagement minimal au sol",
-   "elementTypes": [
-    "Overhead conductors, ground wires and insulator strings"
-   ],
-   "revitCategories": [],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_NominalSystemVoltage",
-   "kind": "shared",
-   "guid": "db2a8027-478d-5f18-a700-282f42929e9d",
-   "frenchName": "OB_TensionNominaleReseau",
-   "frenchGuid": "8bd99a76-7950-56b6-8cf8-fbd8be6d4ccf",
-   "dataType": "ELECTRICAL_POTENTIAL",
-   "unit": "kV",
-   "instanceOrType": "type",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Nominal system voltage",
-   "labelFr": "Tension nominale du réseau",
-   "elementTypes": [
-    "Power transformers and shunt reactors",
-    "High-voltage circuit breakers and disconnect switches",
-    "Gas-insulated and metal-enclosed switchgear",
-    "Instrument transformers and surge arresters",
-    "Substation buses, insulators and support structures",
-    "High-voltage and medium-voltage cables and terminations",
-    "Transmission line towers, poles and foundations",
-    "Overhead conductors, ground wires and insulator strings"
-   ],
-   "revitCategories": [
-    "Conduits",
-    "Electrical Equipment",
-    "Generic Models",
-    "Structural Columns",
-    "Structural Framing"
-   ],
-   "firstRequiredAtLod": "200",
-   "since": "0.1"
-  },
-  {
    "name": "OB_OperatingMechanism",
    "kind": "shared",
    "guid": "0aeb59a4-b83c-57db-857d-a58dfdee5edc",
@@ -10742,6 +10751,27 @@
    "since": "0.1"
   },
   {
+   "name": "OB_PowerTransformer_PowerRatedByCoolingMode",
+   "kind": "shared",
+   "guid": "70e866d5-342c-5eb9-a890-7cdc3304246b",
+   "frenchName": "OB_PuissanceAssigneeParModeRefroidissement",
+   "frenchGuid": "f2ebfbc0-5249-572a-915f-fe6d14c0bd2c",
+   "dataType": "TEXT",
+   "unit": null,
+   "instanceOrType": "type",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Rated power by cooling mode",
+   "labelFr": "Puissance assignée par mode de refroidissement",
+   "elementTypes": [
+    "Power transformers and shunt reactors"
+   ],
+   "revitCategories": [
+    "Electrical Equipment"
+   ],
+   "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
    "name": "OB_ProtectionOrControlFunction",
    "kind": "shared",
    "guid": "7f6ac95a-1a9c-5a04-bd91-ba0a0750880e",
@@ -10758,73 +10788,6 @@
    ],
    "revitCategories": [
     "Communication Devices",
-    "Electrical Equipment"
-   ],
-   "firstRequiredAtLod": "200",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_RatedContinuousCurrent",
-   "kind": "shared",
-   "guid": "b10e4dc7-04e0-5473-8759-c44d7c0e9136",
-   "frenchName": "OB_CourantAssigneServiceContinu",
-   "frenchGuid": "b1bb383a-f328-5297-b37d-c2304474ef50",
-   "dataType": "ELECTRICAL_CURRENT",
-   "unit": "A",
-   "instanceOrType": "type",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Rated continuous current",
-   "labelFr": "Courant assigné en service continu",
-   "elementTypes": [
-    "High-voltage circuit breakers and disconnect switches",
-    "Gas-insulated and metal-enclosed switchgear"
-   ],
-   "revitCategories": [
-    "Electrical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_RatedMaximumVoltage",
-   "kind": "shared",
-   "guid": "8d1a62dc-3a11-5b65-a7b4-a509be7a0954",
-   "frenchName": "OB_TensionAssigneeMaximale",
-   "frenchGuid": "1893a251-f12c-524b-a36f-064c89735c6a",
-   "dataType": "ELECTRICAL_POTENTIAL",
-   "unit": "kV",
-   "instanceOrType": "type",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Rated maximum voltage",
-   "labelFr": "Tension assignée maximale",
-   "elementTypes": [
-    "Power transformers and shunt reactors",
-    "High-voltage circuit breakers and disconnect switches",
-    "Gas-insulated and metal-enclosed switchgear",
-    "Instrument transformers and surge arresters"
-   ],
-   "revitCategories": [
-    "Electrical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_RatedPowerByCoolingMode",
-   "kind": "shared",
-   "guid": "96338657-bf78-5b56-91e6-dfa6f1f22d6d",
-   "frenchName": "OB_PuissanceAssigneeParModeRefroidissement",
-   "frenchGuid": "f2ebfbc0-5249-572a-915f-fe6d14c0bd2c",
-   "dataType": "TEXT",
-   "unit": null,
-   "instanceOrType": "type",
-   "group": "10 Power transmission and substations",
-   "labelEn": "Rated power by cooling mode",
-   "labelFr": "Puissance assignée par mode de refroidissement",
-   "elementTypes": [
-    "Power transformers and shunt reactors"
-   ],
-   "revitCategories": [
     "Electrical Equipment"
    ],
    "firstRequiredAtLod": "200",
@@ -10982,6 +10945,49 @@
     "Transmission line towers, poles and foundations"
    ],
    "revitCategories": [],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_SurgeArrester_VoltageOperatingContinuousMax",
+   "kind": "shared",
+   "guid": "ddef036b-c86b-5c18-a1d1-86f9abaf76ae",
+   "frenchName": "OB_TensionRegimePermanentMaximale",
+   "frenchGuid": "edcc1d68-bc57-5626-9032-50197cf162fa",
+   "dataType": "ELECTRICAL_POTENTIAL",
+   "unit": "kV",
+   "instanceOrType": "type",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Maximum continuous operating voltage",
+   "labelFr": "Tension maximale de régime permanent (MCOV)",
+   "elementTypes": [
+    "Instrument transformers and surge arresters"
+   ],
+   "revitCategories": [
+    "Electrical Equipment"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Switchgear_CurrentContinuousRated",
+   "kind": "shared",
+   "guid": "3e2187de-ae51-5adf-a55d-012e6af9185d",
+   "frenchName": "OB_CourantAssigneServiceContinu",
+   "frenchGuid": "b1bb383a-f328-5297-b37d-c2304474ef50",
+   "dataType": "ELECTRICAL_CURRENT",
+   "unit": "A",
+   "instanceOrType": "type",
+   "group": "10 Power transmission and substations",
+   "labelEn": "Rated continuous current",
+   "labelFr": "Courant assigné en service continu",
+   "elementTypes": [
+    "High-voltage circuit breakers and disconnect switches",
+    "Gas-insulated and metal-enclosed switchgear"
+   ],
+   "revitCategories": [
+    "Electrical Equipment"
+   ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
   },
@@ -14577,6 +14583,30 @@
    ]
   },
   {
+   "name": "OB_CarClearDepth",
+   "language": "en",
+   "guid": "2deaffd5-4106-56e3-9d7c-39f858cf0e84",
+   "replacedBy": [
+    "OB_Elevator_CarDepthClear"
+   ]
+  },
+  {
+   "name": "OB_CarClearHeight",
+   "language": "en",
+   "guid": "2b9dd5e0-10b0-52a5-87ed-5ec4d077543d",
+   "replacedBy": [
+    "OB_Elevator_CarHeightClear"
+   ]
+  },
+  {
+   "name": "OB_CarClearWidth",
+   "language": "en",
+   "guid": "acc61791-ae38-558b-a572-6b789cdd6fae",
+   "replacedBy": [
+    "OB_Elevator_CarWidthClear"
+   ]
+  },
+  {
    "name": "OB_CarInsideDimensions",
    "language": "en",
    "guid": "3ca1e9af-c985-51f3-a09d-816c7e0aef41",
@@ -14628,12 +14658,28 @@
    ]
   },
   {
+   "name": "OB_CulvertClearDepth",
+   "language": "en",
+   "guid": "9de9ec83-90f4-5c09-b884-68fd2c2e0116",
+   "replacedBy": [
+    "OB_Culvert_DepthClear"
+   ]
+  },
+  {
    "name": "OB_CulvertOpening",
    "language": "en",
    "guid": "4265a600-5010-558a-bac6-66508dc24e18",
    "replacedBy": [
     "OB_CulvertInternalWidth",
     "OB_CulvertClearDepth"
+   ]
+  },
+  {
+   "name": "OB_DesignAxialResistance",
+   "language": "en",
+   "guid": "64014356-7498-5321-9015-34a3b1d2bd95",
+   "replacedBy": [
+    "OB_Pile_ResistanceAxialDesign"
    ]
   },
   {
@@ -14645,11 +14691,43 @@
    ]
   },
   {
+   "name": "OB_DesignBearingResistance",
+   "language": "en",
+   "guid": "40b48da4-5e7d-5e9c-9be6-a9fa5eb9ed9d",
+   "replacedBy": [
+    "OB_Footing_ResistanceBearingDesign"
+   ]
+  },
+  {
    "name": "OB_DesignBearingResistance_kPa",
    "language": "en",
    "guid": "1ab8b906-9922-5e61-89be-f4a84f587a01",
    "replacedBy": [
     "OB_DesignBearingResistance"
+   ]
+  },
+  {
+   "name": "OB_DesignCodeAndLiveLoad",
+   "language": "en",
+   "guid": "88df1f47-eb32-5364-8a98-edf4a963eb15",
+   "replacedBy": [
+    "OB_Bridge_LoadLiveDesignCode"
+   ]
+  },
+  {
+   "name": "OB_DesignFlowPrimary",
+   "language": "en",
+   "guid": "81fb10cd-9faf-5881-b90c-4a438ca755d2",
+   "replacedBy": [
+    "OB_HeatExchanger_FlowPrimaryDesign"
+   ]
+  },
+  {
+   "name": "OB_DesignFlowSecondary",
+   "language": "en",
+   "guid": "b8ffefc0-d72b-5c31-99bb-31f1c39339fd",
+   "replacedBy": [
+    "OB_HeatExchanger_FlowSecondaryDesign"
    ]
   },
   {
@@ -14662,11 +14740,35 @@
    ]
   },
   {
+   "name": "OB_DesignHead",
+   "language": "en",
+   "guid": "51e5804d-eb64-5478-8711-2d5aa2d022a3",
+   "replacedBy": [
+    "OB_Pump_HeadDesign"
+   ]
+  },
+  {
    "name": "OB_DesignHead_kPa",
    "language": "en",
    "guid": "4ae2c484-1ae6-50d1-b21b-ebb35d2716c4",
    "replacedBy": [
     "OB_DesignHead"
+   ]
+  },
+  {
+   "name": "OB_DesignLineLoad",
+   "language": "en",
+   "guid": "4383848e-72c8-5d6f-927b-b89302efa7ba",
+   "replacedBy": [
+    "OB_Guard_LoadLineDesign"
+   ]
+  },
+  {
+   "name": "OB_DesignLiveLoad",
+   "language": "en",
+   "guid": "426745f1-bff5-5ab5-b815-200055347310",
+   "replacedBy": [
+    "OB_Floor_LoadLiveDesign"
    ]
   },
   {
@@ -14695,6 +14797,22 @@
    ]
   },
   {
+   "name": "OB_DesignSag",
+   "language": "en",
+   "guid": "2fa83447-ebe8-5cc9-b97e-0c3c505a3781",
+   "replacedBy": [
+    "OB_Conductor_SagDesign"
+   ]
+  },
+  {
+   "name": "OB_DesignSpeed",
+   "language": "en",
+   "guid": "167c6fe0-4f4a-5de9-902b-33b3ed7bcaa4",
+   "replacedBy": [
+    "OB_Road_SpeedDesign"
+   ]
+  },
+  {
    "name": "OB_DesignSpeed_kmh",
    "language": "en",
    "guid": "c229d5fa-5fe9-584f-ab9a-10092d5b3810",
@@ -14703,11 +14821,27 @@
    ]
   },
   {
+   "name": "OB_DesignSupplyAirflow",
+   "language": "en",
+   "guid": "9b0f2be8-c0e4-5424-ae97-05b4160e2cdd",
+   "replacedBy": [
+    "OB_AirHandler_AirflowSupplyDesign"
+   ]
+  },
+  {
    "name": "OB_DesignSupplyAirflow_Ls",
    "language": "en",
    "guid": "3eb5d3fe-0a32-56e6-ac33-1ebb8fe4f687",
    "replacedBy": [
     "OB_DesignSupplyAirflow"
+   ]
+  },
+  {
+   "name": "OB_DesignSupplyTemperature",
+   "language": "en",
+   "guid": "b5bf8732-38ca-5ffe-8d77-e16a270cba36",
+   "replacedBy": [
+    "OB_Boiler_TemperatureSupplyDesign"
    ]
   },
   {
@@ -14728,11 +14862,35 @@
    ]
   },
   {
+   "name": "OB_DesignTension",
+   "language": "en",
+   "guid": "fc958e2c-0482-5844-b26c-18435e7b9a67",
+   "replacedBy": [
+    "OB_Conductor_TensionDesign"
+   ]
+  },
+  {
    "name": "OB_DesignTension_kN",
    "language": "en",
    "guid": "54fbd66a-a61d-5806-b743-7efb3a3c6a38",
    "replacedBy": [
     "OB_DesignTension"
+   ]
+  },
+  {
+   "name": "OB_DesignThroughput",
+   "language": "en",
+   "guid": "2e0d728f-2487-51b9-9598-7348eda45c61",
+   "replacedBy": [
+    "OB_BaggageSystem_ThroughputDesign"
+   ]
+  },
+  {
+   "name": "OB_DesignWetBulbTemperature",
+   "language": "en",
+   "guid": "20c9dbe9-46be-55fc-872f-55a2e563e1a0",
+   "replacedBy": [
+    "OB_CoolingTower_TemperatureWetBulbDesign"
    ]
   },
   {
@@ -14752,11 +14910,35 @@
    ]
   },
   {
+   "name": "OB_Door_ClearWidth",
+   "language": "en",
+   "guid": "58170171-d2c7-5404-8968-b39848e2629a",
+   "replacedBy": [
+    "OB_Door_WidthClear"
+   ]
+  },
+  {
+   "name": "OB_DynamicStaticRating",
+   "language": "en",
+   "guid": "63359bc0-18be-5351-a176-1dad46ef0fbc",
+   "replacedBy": [
+    "OB_Damper_RatingDynamicStatic"
+   ]
+  },
+  {
    "name": "OB_Efficiency_pct",
    "language": "en",
    "guid": "7cb6a881-e868-5a9f-9dfc-db597a90e0e0",
    "replacedBy": [
     "OB_EfficiencyPercent"
+   ]
+  },
+  {
+   "name": "OB_ExternalStaticPressure",
+   "language": "en",
+   "guid": "1d716693-c666-5755-8180-d3f832329f95",
+   "replacedBy": [
+    "OB_AirHandler_PressureStaticExternal"
    ]
   },
   {
@@ -14817,11 +14999,35 @@
    ]
   },
   {
+   "name": "OB_GrossFloorArea",
+   "language": "en",
+   "guid": "14a8700d-899b-5be2-9e42-4b1e08332a96",
+   "replacedBy": [
+    "OB_Room_AreaFloorGross"
+   ]
+  },
+  {
+   "name": "OB_GrossWeight",
+   "language": "en",
+   "guid": "b75408ba-6a9b-5c84-935d-bffbe4de3f56",
+   "replacedBy": [
+    "OB_Element_WeightGross"
+   ]
+  },
+  {
    "name": "OB_GrossWeight_kg",
    "language": "en",
    "guid": "8865cf1b-81e7-502f-a627-478cf20f3508",
    "replacedBy": [
     "OB_GrossWeight"
+   ]
+  },
+  {
+   "name": "OB_Guard_InfillMaxOpening",
+   "language": "en",
+   "guid": "d979c8be-18cc-5fc9-946b-55ddb2f74839",
+   "replacedBy": [
+    "OB_Guard_InfillOpeningMax"
    ]
   },
   {
@@ -14961,11 +15167,27 @@
    ]
   },
   {
+   "name": "OB_MaximumContinuousOperatingVoltage",
+   "language": "en",
+   "guid": "c4d3a967-b9ed-57fa-8ace-771d3701e3b0",
+   "replacedBy": [
+    "OB_SurgeArrester_VoltageOperatingContinuousMax"
+   ]
+  },
+  {
    "name": "OB_MaximumContinuousOperatingVoltage_kV",
    "language": "en",
    "guid": "4d8f27ed-112c-5664-a9b0-0cddbf4e8a28",
    "replacedBy": [
     "OB_MaximumContinuousOperatingVoltage"
+   ]
+  },
+  {
+   "name": "OB_MeasuredGroundResistance",
+   "language": "en",
+   "guid": "02b29525-923e-538e-94e4-e0f10ad2bd9a",
+   "replacedBy": [
+    "OB_Grounding_ResistanceMeasured"
    ]
   },
   {
@@ -14977,11 +15199,35 @@
    ]
   },
   {
+   "name": "OB_MinimumClearanceToGround",
+   "language": "en",
+   "guid": "2a696146-68ea-598c-81b5-cc2286b0089c",
+   "replacedBy": [
+    "OB_Conductor_ClearanceGroundMin"
+   ]
+  },
+  {
+   "name": "OB_MinimumMaximumAirflow",
+   "language": "en",
+   "guid": "08569577-4ae7-5580-82ff-86b8b41641ad",
+   "replacedBy": [
+    "OB_TerminalUnit_AirflowRange"
+   ]
+  },
+  {
    "name": "OB_MinimumMaximumAirflow_Ls",
    "language": "en",
    "guid": "473dd2ba-d916-59de-add2-47d8c6d78a32",
    "replacedBy": [
     "OB_MinimumMaximumAirflow"
+   ]
+  },
+  {
+   "name": "OB_MinimumOutdoorAirflow",
+   "language": "en",
+   "guid": "41cf5fde-01ba-537d-b089-4c6f16d7f593",
+   "replacedBy": [
+    "OB_AirHandler_AirflowOutdoorMin"
    ]
   },
   {
@@ -15001,11 +15247,51 @@
    ]
   },
   {
+   "name": "OB_NoiseCriterionAtDesignFlow",
+   "language": "en",
+   "guid": "c522b3fc-16fc-5796-9e01-90383cc4e2c0",
+   "replacedBy": [
+    "OB_AirTerminal_NoiseCriterion"
+   ]
+  },
+  {
+   "name": "OB_NominalAirflow",
+   "language": "en",
+   "guid": "b59a6bd3-ee67-5775-8938-b54c5580284a",
+   "replacedBy": [
+    "OB_Damper_AirflowNominal"
+   ]
+  },
+  {
    "name": "OB_NominalAirflow_Ls",
    "language": "en",
    "guid": "d054aca8-250a-5799-97d1-c83fe374fe57",
    "replacedBy": [
     "OB_NominalAirflow"
+   ]
+  },
+  {
+   "name": "OB_NominalDimensions",
+   "language": "en",
+   "guid": "21d184ec-8a94-529f-840f-6f81b3f00a9a",
+   "replacedBy": [
+    "OB_Furniture_DimensionsNominal"
+   ]
+  },
+  {
+   "name": "OB_NominalLength",
+   "language": "en",
+   "guid": "8ff84c9e-83f1-5990-b4ef-9f3d145cb049",
+   "replacedBy": [
+    "OB_PlumbingFixture_LengthNominal"
+   ]
+  },
+  {
+   "name": "OB_NominalSpeedRpm",
+   "language": "en",
+   "guid": "d8400f18-0b7c-5552-ab3d-7f0dadd9956f",
+   "replacedBy": [
+    "OB_Fan_SpeedNominal"
    ]
   },
   {
@@ -15017,11 +15303,27 @@
    ]
   },
   {
+   "name": "OB_NominalSystemVoltage",
+   "language": "en",
+   "guid": "db2a8027-478d-5f18-a700-282f42929e9d",
+   "replacedBy": [
+    "OB_Element_VoltageSystemNominal"
+   ]
+  },
+  {
    "name": "OB_NominalSystemVoltage_kV",
    "language": "en",
    "guid": "c6c92208-c994-5228-95b2-0a6de19365e8",
    "replacedBy": [
     "OB_NominalSystemVoltage"
+   ]
+  },
+  {
+   "name": "OB_NominalWidth",
+   "language": "en",
+   "guid": "0ef0bba7-62fa-5fa9-a699-d0cdc06f5e07",
+   "replacedBy": [
+    "OB_PlumbingFixture_WidthNominal"
    ]
   },
   {
@@ -15057,11 +15359,35 @@
    ]
   },
   {
+   "name": "OB_RatedApparentPower",
+   "language": "en",
+   "guid": "3b09cad1-c083-517b-89fa-f794d9b589b9",
+   "replacedBy": [
+    "OB_Transformer_PowerApparentRated"
+   ]
+  },
+  {
+   "name": "OB_RatedContinuousCurrent",
+   "language": "en",
+   "guid": "b10e4dc7-04e0-5473-8759-c44d7c0e9136",
+   "replacedBy": [
+    "OB_Switchgear_CurrentContinuousRated"
+   ]
+  },
+  {
    "name": "OB_RatedContinuousCurrent_A",
    "language": "en",
    "guid": "1293bdaa-7b31-5050-b091-6b1105a7f9f0",
    "replacedBy": [
     "OB_RatedContinuousCurrent"
+   ]
+  },
+  {
+   "name": "OB_RatedLoad",
+   "language": "en",
+   "guid": "acdf2e4a-9ea8-50d7-ad71-bbdd53c33d53",
+   "replacedBy": [
+    "OB_Elevator_LoadRated"
    ]
   },
   {
@@ -15073,11 +15399,27 @@
    ]
   },
   {
+   "name": "OB_RatedMaximumVoltage",
+   "language": "en",
+   "guid": "8d1a62dc-3a11-5b65-a7b4-a509be7a0954",
+   "replacedBy": [
+    "OB_Element_VoltageRatedMax"
+   ]
+  },
+  {
    "name": "OB_RatedMaximumVoltage_kV",
    "language": "en",
    "guid": "d4d7593b-b8cd-5518-bba6-8cd29a89d7ca",
    "replacedBy": [
     "OB_RatedMaximumVoltage"
+   ]
+  },
+  {
+   "name": "OB_RatedOutput",
+   "language": "en",
+   "guid": "90803070-11cf-5e4e-a5c1-f15b0586a2fe",
+   "replacedBy": [
+    "OB_Generator_OutputRated"
    ]
   },
   {
@@ -15089,11 +15431,35 @@
    ]
   },
   {
+   "name": "OB_RatedPassengers",
+   "language": "en",
+   "guid": "8d688d71-ce91-5c2c-ba65-7f37ff120b43",
+   "replacedBy": [
+    "OB_Elevator_PassengersRated"
+   ]
+  },
+  {
+   "name": "OB_RatedPowerByCoolingMode",
+   "language": "en",
+   "guid": "96338657-bf78-5b56-91e6-dfa6f1f22d6d",
+   "replacedBy": [
+    "OB_PowerTransformer_PowerRatedByCoolingMode"
+   ]
+  },
+  {
    "name": "OB_RatedPower_kVA",
    "language": "en",
    "guid": "752f0555-9312-557f-b9e6-1496ea9c326f",
    "replacedBy": [
     "OB_RatedApparentPower"
+   ]
+  },
+  {
+   "name": "OB_RatedSpeed",
+   "language": "en",
+   "guid": "7d0a0c0b-bc52-5e70-91a2-cb9dd2f5960c",
+   "replacedBy": [
+    "OB_Elevator_SpeedRated"
    ]
   },
   {
@@ -15129,11 +15495,35 @@
    ]
   },
   {
+   "name": "OB_RequiredIlluminance",
+   "language": "en",
+   "guid": "9426eb84-b319-5402-bddc-0fe14e776f6b",
+   "replacedBy": [
+    "OB_Room_IlluminanceRequired"
+   ]
+  },
+  {
    "name": "OB_RequiredIlluminance_lx",
    "language": "en",
    "guid": "25521c22-a285-51c2-af98-816f6e5d1dde",
    "replacedBy": [
     "OB_RequiredIlluminance"
+   ]
+  },
+  {
+   "name": "OB_RequiredSightingDistance",
+   "language": "en",
+   "guid": "ff6e8196-f8d0-5ae9-b093-196b648aec47",
+   "replacedBy": [
+    "OB_RailSignal_DistanceSightingRequired"
+   ]
+  },
+  {
+   "name": "OB_Room_ClearWidth",
+   "language": "en",
+   "guid": "1afbc92e-9e7b-5b1d-bb9b-51de9536a8c4",
+   "replacedBy": [
+    "OB_Room_WidthClear"
    ]
   },
   {
@@ -15186,6 +15576,14 @@
    ]
   },
   {
+   "name": "OB_StaticPressure",
+   "language": "en",
+   "guid": "e8699ce9-c1b6-5fd3-b724-cbaca5f64003",
+   "replacedBy": [
+    "OB_Fan_PressureStatic"
+   ]
+  },
+  {
    "name": "OB_StaticPressure_Pa",
    "language": "en",
    "guid": "59f54f77-8ffb-5d53-9312-faf47d529410",
@@ -15234,11 +15632,27 @@
    ]
   },
   {
+   "name": "OB_TotalCoolingCapacity",
+   "language": "en",
+   "guid": "b1484bdc-b367-5a1d-b2ed-4cad8f6fe7ec",
+   "replacedBy": [
+    "OB_AirHandler_CapacityCoolingTotal"
+   ]
+  },
+  {
    "name": "OB_TotalCoolingCapacity_kW",
    "language": "en",
    "guid": "2482afeb-2e72-51a1-87ac-7b500d206924",
    "replacedBy": [
     "OB_TotalCoolingCapacity"
+   ]
+  },
+  {
+   "name": "OB_TotalMass",
+   "language": "en",
+   "guid": "994e16dd-f01a-5bf0-9ecc-f4b76295f6e6",
+   "replacedBy": [
+    "OB_Rebar_MassTotal"
    ]
   },
   {
@@ -15266,6 +15680,22 @@
    ]
   },
   {
+   "name": "OB_Window_ClearOpeningArea",
+   "language": "en",
+   "guid": "5e858e90-bf64-5931-b5fe-ca18a3c41647",
+   "replacedBy": [
+    "OB_Window_OpeningClearArea"
+   ]
+  },
+  {
+   "name": "OB_Window_ClearOpeningMinDimension",
+   "language": "en",
+   "guid": "d5ab6cc1-27b2-591c-8761-5bf442059568",
+   "replacedBy": [
+    "OB_Window_OpeningClearDimensionMin"
+   ]
+  },
+  {
    "name": "OB_WorkingPressureRating_kPa",
    "language": "en",
    "guid": "55a21ab7-a531-5e97-9a45-ccf26a1d695d",
@@ -15279,6 +15709,46 @@
    "guid": "0202c9d2-c9a5-5e5a-9dbb-f78d5934f3e9",
    "replacedBy": [
     "OB_WorkingTestPressure"
+   ]
+  },
+  {
+   "name": "OB_DebitAirMinimalMaximal",
+   "language": "fr",
+   "guid": "2e82b8f4-7f6a-515b-896b-0094a703858b",
+   "replacedBy": [
+    "OB_DebitAirPlage"
+   ]
+  },
+  {
+   "name": "OB_DegagementMinimalSol",
+   "language": "fr",
+   "guid": "e4046fbf-f4a7-51fc-82d9-665971a9b2b5",
+   "replacedBy": [
+    "OB_DegagementSolMinimal"
+   ]
+  },
+  {
+   "name": "OB_Fenetre_SurfaceOuvertureLibre",
+   "language": "fr",
+   "guid": "90de98c0-a07f-5e97-aeee-fb38221b4761",
+   "replacedBy": [
+    "OB_Fenetre_OuvertureLibreSurface"
+   ]
+  },
+  {
+   "name": "OB_GardeCorps_OuvertureMaxRemplissage",
+   "language": "fr",
+   "guid": "0e0e723f-70d0-5db2-b23d-5aa93842144f",
+   "replacedBy": [
+    "OB_GardeCorps_RemplissageOuvertureMax"
+   ]
+  },
+  {
+   "name": "OB_TensionMaximaleRegimePermanent",
+   "language": "fr",
+   "guid": "a20fde2d-f8c0-59a0-bd15-11b603cddc7d",
+   "replacedBy": [
+    "OB_TensionRegimePermanentMaximale"
    ]
   }
  ],
@@ -15296,7 +15766,7 @@
    "theirFrenchName": "OB_DegagementMateriauxCombustibles"
   },
   {
-   "name": "OB_Appliance_SurfaceTemperatureMax",
+   "name": "OB_Appliance_TemperatureSurfaceMax",
    "frenchName": "OB_Appareil_TemperatureSurfaceMax",
    "elementTypes": [
     "Boilers",
@@ -15318,16 +15788,6 @@
    "theirFrenchName": "OB_RenouvellementsAir50Pa"
   },
   {
-   "name": "OB_Building_SecondarySuite",
-   "frenchName": "OB_Batiment_LogementAccessoire",
-   "elementTypes": [
-    "Project Information"
-   ],
-   "requestedBy": "Open Building Code",
-   "theirName": "OB_SecondarySuite",
-   "theirFrenchName": "OB_LogementAccessoire"
-  },
-  {
    "name": "OB_Building_SmokeAlarmsModelled",
    "frenchName": "OB_Batiment_AvertisseursModelises",
    "elementTypes": [
@@ -15336,6 +15796,16 @@
    "requestedBy": "Open Building Code",
    "theirName": "OB_SmokeAlarmsModelled",
    "theirFrenchName": "OB_AvertisseursModelises"
+  },
+  {
+   "name": "OB_Building_SuiteSecondary",
+   "frenchName": "OB_Batiment_LogementAccessoire",
+   "elementTypes": [
+    "Project Information"
+   ],
+   "requestedBy": "Open Building Code",
+   "theirName": "OB_SecondarySuite",
+   "theirFrenchName": "OB_LogementAccessoire"
   },
   {
    "name": "OB_Code_Part",
@@ -15389,7 +15859,7 @@
    "theirFrenchName": "OB_CoupeFroid"
   },
   {
-   "name": "OB_ExteriorWall_CombustibleCladding",
+   "name": "OB_ExteriorWall_CladdingCombustible",
    "frenchName": "OB_MurExterieur_RevetementCombustible",
    "elementTypes": [
     "Exterior walls"
@@ -15399,7 +15869,7 @@
    "theirFrenchName": "OB_RevetementCombustible"
   },
   {
-   "name": "OB_ExteriorWall_LimitingDistance",
+   "name": "OB_ExteriorWall_DistanceLimiting",
    "frenchName": "OB_MurExterieur_DistanceLimitative",
    "elementTypes": [
     "Exterior walls"
@@ -15407,16 +15877,6 @@
    "requestedBy": "Open Building Code",
    "theirName": "OB_LimitingDistance",
    "theirFrenchName": "OB_DistanceLimitative"
-  },
-  {
-   "name": "OB_FireAlarmDevice_AudibleSignalPattern",
-   "frenchName": "OB_DispositifAlarme_SignalSonore",
-   "elementTypes": [
-    "Fire alarm devices"
-   ],
-   "requestedBy": "Open Building Code",
-   "theirName": "OB_AudibleSignalPattern",
-   "theirFrenchName": "OB_SignalSonoreType"
   },
   {
    "name": "OB_FireAlarmDevice_DetectorType",
@@ -15429,7 +15889,17 @@
    "theirFrenchName": "OB_TypeDetecteur"
   },
   {
-   "name": "OB_Floor_SlipResistance; OB_Stair_SlipResistance; OB_Ramp_SlipResistance",
+   "name": "OB_FireAlarmDevice_SignalAudiblePattern",
+   "frenchName": "OB_DispositifAlarme_SignalSonore",
+   "elementTypes": [
+    "Fire alarm devices"
+   ],
+   "requestedBy": "Open Building Code",
+   "theirName": "OB_AudibleSignalPattern",
+   "theirFrenchName": "OB_SignalSonoreType"
+  },
+  {
+   "name": "OB_Floor_ResistanceSlip; OB_Stair_ResistanceSlip; OB_Ramp_ResistanceSlip",
    "frenchName": "OB_Plancher_ResistanceGlissance; OB_Escalier_ResistanceGlissance; OB_Rampe_ResistanceGlissance",
    "elementTypes": [
     "Floors and structural slabs",
@@ -15461,7 +15931,7 @@
    "theirFrenchName": "OB_Escaladable"
   },
   {
-   "name": "OB_Material_VapourPermeance",
+   "name": "OB_Material_PermeanceVapour",
    "frenchName": "OB_Materiau_PermeanceVapeur",
    "elementTypes": [
     "Materials"
@@ -15469,6 +15939,17 @@
    "requestedBy": "Open Building Code",
    "theirName": "OB_VapourPermeance",
    "theirFrenchName": "OB_PermeanceVapeur"
+  },
+  {
+   "name": "OB_Room_DepthWater; OB_Equipment_DepthWater",
+   "frenchName": "OB_Local_ProfondeurEau; OB_Equipement_ProfondeurEau",
+   "elementTypes": [
+    "Rooms and spaces",
+    "Specialty and owner equipment"
+   ],
+   "requestedBy": "Open Building Code",
+   "theirName": "OB_WaterDepth",
+   "theirFrenchName": "OB_ProfondeurEau"
   },
   {
    "name": "OB_Room_FireGrowthRate",
@@ -15491,18 +15972,7 @@
    "theirFrenchName": "OB_DensiteChargeCombustible"
   },
   {
-   "name": "OB_Room_WaterDepth; OB_Equipment_WaterDepth",
-   "frenchName": "OB_Local_ProfondeurEau; OB_Equipement_ProfondeurEau",
-   "elementTypes": [
-    "Rooms and spaces",
-    "Specialty and owner equipment"
-   ],
-   "requestedBy": "Open Building Code",
-   "theirName": "OB_WaterDepth",
-   "theirFrenchName": "OB_ProfondeurEau"
-  },
-  {
-   "name": "OB_Site_GradeElevation",
+   "name": "OB_Site_ElevationGrade",
    "frenchName": "OB_Site_ElevationSol",
    "elementTypes": [
     "Project Information"
@@ -15567,25 +16037,25 @@
    "name": "OB_ClearOpeningArea",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Window_ClearOpeningArea"
+   "openbepName": "OB_Window_OpeningClearArea"
   },
   {
    "name": "OB_ClearOpeningMinDimension",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Window_ClearOpeningMinDimension"
+   "openbepName": "OB_Window_OpeningClearDimensionMin"
   },
   {
    "name": "OB_ClearOpeningWidth",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Door_ClearWidth"
+   "openbepName": "OB_Door_WidthClear"
   },
   {
    "name": "OB_ClearWidth",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Door_ClearWidth; OB_Room_ClearWidth"
+   "openbepName": "OB_Door_WidthClear; OB_Room_WidthClear"
   },
   {
    "name": "OB_CodeApplicable",
@@ -15603,7 +16073,7 @@
    "name": "OB_DesignLoad_kNm",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_DesignLineLoad"
+   "openbepName": "OB_Guard_LoadLineDesign"
   },
   {
    "name": "OB_DetectorListing",
@@ -15651,7 +16121,7 @@
    "name": "OB_GradeElevation_mm",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Site_GradeElevation"
+   "openbepName": "OB_Site_ElevationGrade"
   },
   {
    "name": "OB_HauteurMax",
@@ -15669,7 +16139,7 @@
    "name": "OB_InfillMaxOpening",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Guard_InfillMaxOpening"
+   "openbepName": "OB_Guard_InfillOpeningMax"
   },
   {
    "name": "OB_Interconnecte",
@@ -15699,7 +16169,7 @@
    "name": "OB_LimitingDistance_m",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_ExteriorWall_LimitingDistance"
+   "openbepName": "OB_ExteriorWall_DistanceLimiting"
   },
   {
    "name": "OB_LocalSommeil",
@@ -15789,7 +16259,7 @@
    "name": "OB_OuvertureMaxRemplissage",
    "language": "fr",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_GardeCorps_OuvertureMaxRemplissage"
+   "openbepName": "OB_GardeCorps_RemplissageOuvertureMax"
   },
   {
    "name": "OB_ProvinceTerritoire",
@@ -15879,7 +16349,7 @@
    "name": "OB_SurfaceOuvertureLibre",
    "language": "fr",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Fenetre_SurfaceOuvertureLibre"
+   "openbepName": "OB_Fenetre_OuvertureLibreSurface"
   },
   {
    "name": "OB_UsageLocal",
