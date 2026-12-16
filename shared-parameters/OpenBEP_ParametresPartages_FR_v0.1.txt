@@ -16,6 +16,7 @@ GROUP	10	OpenBEP FR 10 Transport et postes electriques
 *PARAM	GUID	NAME	DATATYPE	DATACATEGORY	GROUP	VISIBLE	DESCRIPTION	USERMODIFIABLE
 PARAM	bd159b57-6bee-5839-9820-5559093c4aa7	OB_Batiment_Aire	AREA		1	1	Aire de batiment. Equivalent anglais : OB_Building_Area.	1
 PARAM	c52d45fc-42ad-5246-b7ce-145f14f7ed0d	OB_Batiment_EtagesHorsSol	INTEGER		1	1	Etages hors sol. Equivalent anglais : OB_Building_StoreysAboveGrade.	1
+PARAM	aae68bd8-2c9c-59a7-abf7-95f015234dab	OB_Batiment_Hauteur	LENGTH		1	1	Hauteur du batiment. Equivalent anglais : OB_Building_Height.	1
 PARAM	58e0edac-e8e8-545f-a15a-3aaadb6752c2	OB_Batiment_NombreLogements	INTEGER		1	1	Nombre de logements. Equivalent anglais : OB_Building_DwellingUnits.	1
 PARAM	8547c14f-82de-542d-987b-8e428a84f90e	OB_CarboneIntrinseque	NUMBER		1	1	Carbone intrinseque. Equivalent anglais : OB_EmbodiedCarbon.	1
 PARAM	70da89f5-6101-5889-9a54-6c3cff0f8aee	OB_Chainage	LENGTH		1	1	Chainage (debut - fin). Equivalent anglais : OB_StationChainageRange.	1
@@ -43,6 +44,7 @@ PARAM	66dbeb8a-d6f0-503c-ae07-4904e0d39585	OB_ScellePar	TEXT		1	1	Scelle par. Eq
 PARAM	3263279e-21fa-5ac9-a126-677e446755cc	OB_SectionDevis	TEXT		1	1	Section du devis. Equivalent anglais : OB_SpecificationSection.	1
 PARAM	ab093ce1-3c57-51d2-8a9e-b9268bd5f37e	OB_Site_Municipalite	TEXT		1	1	Municipalite. Equivalent anglais : OB_Site_Municipality.	1
 PARAM	a5f65bd7-0a47-56a8-89de-bac42222e451	OB_Site_ProvinceTerritoire	TEXT		1	1	Province ou territoire. Equivalent anglais : OB_Site_ProvinceTerritory.	1
+PARAM	cd9cb7b0-1c8c-53ef-bfe4-82d468444374	OB_Site_TempsRouteCaserne	NUMBER		1	1	Temps de route depuis la caserne la plus proche. Equivalent anglais : OB_Site_FireStationDriveTime.	1
 PARAM	e9ad2fa4-16db-5ee2-824c-463153c681f2	OB_SourceEnergie	TEXT		1	1	Source d'energie. Equivalent anglais : OB_EnergySourceFuel.	1
 PARAM	a94f803b-d076-570d-b9c3-59dee3227fed	OB_SourceInformation	TEXT		1	1	Source de l information. Equivalent anglais : OB_InfoSource.	1
 PARAM	04d2d6dd-d03b-5049-bcdc-6ced70db25ed	OB_StatutInformation	TEXT		1	1	Statut de l information (scellee / convertie / inconnue). Equivalent anglais : OB_InfoStatus.	1
@@ -50,12 +52,17 @@ PARAM	1e165dd6-344e-5c3b-92f0-21fdbebf5a1e	OB_StatutPrefabrication	YESNO		1	1	St
 PARAM	d520dcf2-e80b-5f92-9cf7-be7964a5e3c8	OB_TypeMontage	TEXT		1	1	Type de montage. Equivalent anglais : OB_MountingType.	1
 PARAM	12a1f44c-6f58-5f10-98ca-cf9f4471ee02	OB_TypeVue	TEXT		1	1	Type de vue. Equivalent anglais : OB_ViewType.	1
 PARAM	693ffcdd-b86e-50d0-88fc-0edc19335d31	OB_Zonage_EtagesMax	INTEGER		1	1	Nombre maximal d etages (zonage). Equivalent anglais : OB_Zoning_StoreysMax.	1
+PARAM	23b2ea29-5572-56bb-9980-e3d934191ee8	OB_Zonage_EtagesMin	INTEGER		1	1	Nombre minimal d etages (zonage). Equivalent anglais : OB_Zoning_StoreysMin.	1
 PARAM	6692f8a7-ce24-5ed4-b01a-b6a58a82d75a	OB_Zonage_HauteurMax	LENGTH		1	1	Hauteur maximale (zonage). Equivalent anglais : OB_Zoning_HeightMax.	1
+PARAM	010e58cb-3c8c-5d6b-9a08-31567f100234	OB_Zonage_LogementsMax	INTEGER		1	1	Nombre maximal de logements (zonage). Equivalent anglais : OB_Zoning_DwellingUnitsMax.	1
+PARAM	e0febcbf-eec2-5ae0-acad-60fadecec392	OB_Zonage_LogementsMin	INTEGER		1	1	Nombre minimal de logements (zonage). Equivalent anglais : OB_Zoning_DwellingUnitsMin.	1
 PARAM	904a065d-fc91-564e-906c-ad3e87efc5e4	OB_Zonage_MargeArriere	LENGTH		1	1	Marge arriere (zonage). Equivalent anglais : OB_Zoning_SetbackRear.	1
 PARAM	38fb18ed-044b-564c-9198-344b0ac35f5a	OB_Zonage_MargeAvant	LENGTH		1	1	Marge avant (zonage). Equivalent anglais : OB_Zoning_SetbackFront.	1
 PARAM	6e2001c2-427f-583f-86aa-8010d3227556	OB_Zonage_MargeLaterale	LENGTH		1	1	Marge laterale (zonage). Equivalent anglais : OB_Zoning_SetbackSide.	1
 PARAM	a392e94a-eaa4-562c-a0fd-4d4f7dc677b3	OB_Zonage_Reglement	TEXT		1	1	Reglement de zonage. Equivalent anglais : OB_Zoning_Bylaw.	1
 PARAM	96902daf-c499-5295-b6f6-5345e465e19d	OB_Zonage_TauxImplantationMax	NUMBER		1	1	Taux d implantation maximal (zonage). Equivalent anglais : OB_Zoning_LotCoverageMax.	1
+PARAM	5b23a684-38f7-5f5e-bceb-51f4f931fdde	OB_Zonage_TauxImplantationMin	NUMBER		1	1	Taux d implantation minimal (zonage). Equivalent anglais : OB_Zoning_LotCoverageMin.	1
+PARAM	3ce87fcd-f5a1-5bb1-99c3-0e279233cd4a	OB_Zonage_Usages	TEXT		1	1	Usages permis par le zonage. Equivalent anglais : OB_Zoning_Uses.	1
 PARAM	908e63dc-a3f0-5165-be14-d567c2beea8c	OB_Zonage_Zone	TEXT		1	1	Zone de zonage. Equivalent anglais : OB_Zoning_Zone.	1
 PARAM	f32322a3-26f9-57b5-9edf-df9bb24896b8	OB_AncrageParasismique	YESNO		2	1	Ancrage parasismique. Equivalent anglais : OB_SeismicRestraint.	1
 PARAM	9539a98e-2ae3-50b6-81f3-4bd1a239ab7f	OB_ArretsOuvertures	TEXT		2	1	Arrets / ouvertures. Equivalent anglais : OB_StopsOpenings.	1
@@ -118,6 +125,7 @@ PARAM	0f4f243a-f883-5b3e-9be1-bff55bed1d5d	OB_MessagePanneau	MULTILINETEXT		2	1	
 PARAM	82214933-f385-534f-85ba-442ac98c02b2	OB_ModeOuverture	TEXT		2	1	Mode d'ouverture. Equivalent anglais : OB_OperationType.	1
 PARAM	247c693e-357c-542d-b438-45253ebdf4f8	OB_ModeOuvertureCloison	TEXT		2	1	Mode d'ouverture. Equivalent anglais : OB_OperationPartitioning.	1
 PARAM	c32f756c-0ecb-5dac-adee-c47fe7f470f5	OB_Mur_PlaquePlatreType	TEXT		2	1	Type de plaque de platre (mur). Equivalent anglais : OB_Wall_GypsumType.	1
+PARAM	5738cdef-0346-5d50-9ead-7ddf08221a17	OB_Mur_SepareSuites	TEXT		2	1	Espaces que le mur separe. Equivalent anglais : OB_Wall_SeparatesSuites.	1
 PARAM	b64e1712-c242-52a3-bb58-eee0fdd813bd	OB_NombrePassagers	NUMBER		2	1	Nombre de passagers. Equivalent anglais : OB_Elevator_PassengersRated.	1
 PARAM	98798586-ef0b-566a-beb2-c474986a180f	OB_NombrePersonnes	NUMBER		2	1	Nombre de personnes. Equivalent anglais : OB_OccupantLoad.	1
 PARAM	22900eb5-f367-5534-a9bf-e57c36db74e5	OB_NumeroEnregistrementAppareil	TEXT		2	1	Numero d'enregistrement de l'appareil. Equivalent anglais : OB_RegulatorDeviceNumber.	1
@@ -125,6 +133,7 @@ PARAM	f221c701-3c10-5d36-b54c-e0b9783956b1	OB_PelliculeRetroreflechissante	TEXT	
 PARAM	0524b3a3-a67e-5245-8464-71f21bc5b012	OB_PlafondDemontable	YESNO		2	1	Plafond demontable. Equivalent anglais : OB_AccessibleCeiling.	1
 PARAM	ac7f1913-a8b8-5355-b4ea-1eb70edf4702	OB_Plafond_PlaquePlatreType	TEXT		2	1	Type de plaque de platre (plafond). Equivalent anglais : OB_Ceiling_GypsumType.	1
 PARAM	24a7c39a-e06c-5a11-9c05-577995ffdfa7	OB_Plancher_PlaquePlatreType	TEXT		2	1	Type de plaque de platre (plancher, cote plafond). Equivalent anglais : OB_Floor_GypsumType.	1
+PARAM	d5502991-f106-5e33-9406-7c1107b8b6cf	OB_Plancher_SepareSuites	TEXT		2	1	Espaces que le plancher separe. Equivalent anglais : OB_Floor_SeparatesSuites.	1
 PARAM	f2a6da4d-3717-57df-820b-78c594631f3f	OB_Porte_LargeurLibre	LENGTH		2	1	Largeur libre (code). Equivalent anglais : OB_Door_WidthClear.	1
 PARAM	b7e19398-65a1-5fa8-ba11-04dd121c5595	OB_Porte_VitrageSurface	AREA		2	1	Surface vitree (porte). Equivalent anglais : OB_Door_GlazingArea.	1
 PARAM	7cdaef51-b538-5100-9d8f-81cfaf45ba1e	OB_ProfondeurLibreCabine	LENGTH		2	1	Profondeur libre de la cabine. Equivalent anglais : OB_Elevator_CarDepthClear.	1
