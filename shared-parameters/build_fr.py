@@ -61,6 +61,8 @@ OVERRIDES = {
     'OB_Zoning_StoreysMax': 'OB_Zonage_EtagesMax', 'OB_Zoning_SetbackFront': 'OB_Zonage_MargeAvant', 'OB_Zoning_SetbackSide': 'OB_Zonage_MargeLaterale',
     'OB_Zoning_SetbackRear': 'OB_Zonage_MargeArriere', 'OB_Zoning_LotCoverageMax': 'OB_Zonage_TauxImplantationMax',
     'OB_Building_DwellingUnits': 'OB_Batiment_NombreLogements', 'OB_Building_StoreysAboveGrade': 'OB_Batiment_EtagesHorsSol', 'OB_Building_Area': 'OB_Batiment_Aire',
+    'OB_Zoning_Uses': 'OB_Zonage_Usages', 'OB_Zoning_DwellingUnitsMin': 'OB_Zonage_LogementsMin', 'OB_Zoning_DwellingUnitsMax': 'OB_Zonage_LogementsMax', 'OB_Zoning_StoreysMin': 'OB_Zonage_EtagesMin',
+    'OB_Zoning_LotCoverageMin': 'OB_Zonage_TauxImplantationMin', 'OB_Building_Height': 'OB_Batiment_Hauteur', 'OB_Site_FireStationDriveTime': 'OB_Site_TempsRouteCaserne', 'OB_Wall_SeparatesSuites': 'OB_Mur_SepareSuites', 'OB_Floor_SeparatesSuites': 'OB_Plancher_SepareSuites',
 }
 
 

@@ -16,6 +16,7 @@ OB_AvecVentilateur,ec0d3008-a752-5f0c-a30d-0b7516b2914b,YESNO,0.1,active,,OB_Fan
 OB_AvertisseurFumee_Interconnecte,cd001c50-096d-5eb3-a043-3552840fcf26,YESNO,0.1,active,,OB_SmokeAlarm_Interconnected
 OB_Batiment_Aire,bd159b57-6bee-5839-9820-5559093c4aa7,AREA,0.1,active,,OB_Building_Area
 OB_Batiment_EtagesHorsSol,c52d45fc-42ad-5246-b7ce-145f14f7ed0d,INTEGER,0.1,active,,OB_Building_StoreysAboveGrade
+OB_Batiment_Hauteur,aae68bd8-2c9c-59a7-abf7-95f015234dab,LENGTH,0.1,active,,OB_Building_Height
 OB_Batiment_NombreLogements,58e0edac-e8e8-545f-a15a-3aaadb6752c2,INTEGER,0.1,active,,OB_Building_DwellingUnits
 OB_BesoinEauAppoint,38cf2d4e-b53e-54fd-929e-675f49cebd28,PIPING_FLOW,0.1,active,,OB_MakeUpWaterRequirement
 OB_CapaciteBatterie,d4f9ee61-c065-5b0b-9ada-5c2e37455de2,NUMBER,0.1,active,,OB_BatteryCapacity
@@ -230,6 +231,7 @@ OB_ModeRefroidissement,c263d343-4c87-54c6-b082-8275f18ee371,TEXT,0.1,active,,OB_
 OB_MoteursAiguille,f5ac01ad-b529-5442-bfa3-17b3a5cea6fd,NUMBER,0.1,active,,OB_PointMachines
 OB_Mur_OssatureEspacement,74cda796-0534-5884-915d-752d3fb135ab,LENGTH,0.1,active,,OB_Wall_FramingSpacing
 OB_Mur_PlaquePlatreType,c32f756c-0ecb-5dac-adee-c47fe7f470f5,TEXT,0.1,active,,OB_Wall_GypsumType
+OB_Mur_SepareSuites,5738cdef-0346-5d50-9ead-7ddf08221a17,TEXT,0.1,active,,OB_Wall_SeparatesSuites
 OB_NiveauIsolement,36bf3420-377b-5e05-85d6-0d1868bc7067,ELECTRICAL_POTENTIAL,0.1,active,,OB_BasicInsulationLevel
 OB_NiveauPressionAcoustique,589a4c93-70bf-5470-ac61-48a430f681f9,NUMBER,0.1,active,,OB_SoundPressureLevelDBA
 OB_NombreCellules,cdb555bd-7227-5e9b-82e1-4e8cf7cdc698,NUMBER,0.1,active,,OB_NumberOfCells
@@ -258,6 +260,7 @@ OB_Plafond_PlaquePlatreType,ac7f1913-a8b8-5355-b4ea-1eb70edf4702,TEXT,0.1,active
 OB_PlageHauteurPlancherCabine,685dc6b6-e536-5ace-af12-7cfba9a06d71,TEXT,0.1,active,,OB_CabFloorHeightRange
 OB_Plancher_OssatureEspacement,c140d4ad-1db3-5a49-beb3-07b544387c4b,LENGTH,0.1,active,,OB_Floor_FramingSpacing
 OB_Plancher_PlaquePlatreType,24a7c39a-e06c-5a11-9c05-577995ffdfa7,TEXT,0.1,active,,OB_Floor_GypsumType
+OB_Plancher_SepareSuites,d5502991-f106-5e33-9406-7c1107b8b6cf,TEXT,0.1,active,,OB_Floor_SeparatesSuites
 OB_PoidsBrut,3c02ce03-0f57-5c28-8ffa-05cd09170ef2,NUMBER,0.1,active,,OB_Element_WeightGross
 OB_PorteAccesPrevue,3f3e6f88-d769-5c49-a809-059f0b05cf6f,YESNO,0.1,active,,OB_AccessDoorProvided
 OB_Porte_LargeurLibre,f2a6da4d-3717-57df-820b-78c594631f3f,LENGTH,0.1,active,,OB_Door_WidthClear
@@ -327,6 +330,7 @@ OB_SeparationCoupeFeu,86acbbb8-e9c0-5b66-ba19-f35dcd79abcf,YESNO,0.1,active,,OB_
 OB_SeuilDetection,bb6af497-932b-5728-b12f-e4b6869ecfc8,TEXT,0.1,active,,OB_DetectionSetPoint
 OB_Site_Municipalite,ab093ce1-3c57-51d2-8a9e-b9268bd5f37e,TEXT,0.1,active,,OB_Site_Municipality
 OB_Site_ProvinceTerritoire,a5f65bd7-0a47-56a8-89de-bac42222e451,TEXT,0.1,active,,OB_Site_ProvinceTerritory
+OB_Site_TempsRouteCaserne,cd9cb7b0-1c8c-53ef-bfe4-82d468444374,NUMBER,0.1,active,,OB_Site_FireStationDriveTime
 OB_SourceAlimentation,3ec753a8-93f2-55cc-a112-866c5098bb8e,TEXT,0.1,active,,OB_PowerSource
 OB_SourceDateReleve,81f2a801-e3e9-582d-97ac-d981de655570,TEXT,0.1,active,,OB_SurveySourceAndDate
 OB_SourceEnergie,e9ad2fa4-16db-5ee2-824c-463153c681f2,TEXT,0.1,active,,OB_EnergySourceFuel
@@ -419,12 +423,17 @@ OB_VolumeLiquideIsolant,3af291c8-8652-59f4-a4df-98428e2ec2ba,VOLUME,0.1,active,,
 OB_VolumeStockage,2d4694de-6599-5814-94d8-ed7dc1f76556,VOLUME,0.1,active,,OB_StorageCapacity
 OB_VolumesDeblaiRemblai,02623d72-318d-5348-8731-649b596a15ec,VOLUME,0.1,active,,OB_CutFillVolumes
 OB_Zonage_EtagesMax,693ffcdd-b86e-50d0-88fc-0edc19335d31,INTEGER,0.1,active,,OB_Zoning_StoreysMax
+OB_Zonage_EtagesMin,23b2ea29-5572-56bb-9980-e3d934191ee8,INTEGER,0.1,active,,OB_Zoning_StoreysMin
 OB_Zonage_HauteurMax,6692f8a7-ce24-5ed4-b01a-b6a58a82d75a,LENGTH,0.1,active,,OB_Zoning_HeightMax
+OB_Zonage_LogementsMax,010e58cb-3c8c-5d6b-9a08-31567f100234,INTEGER,0.1,active,,OB_Zoning_DwellingUnitsMax
+OB_Zonage_LogementsMin,e0febcbf-eec2-5ae0-acad-60fadecec392,INTEGER,0.1,active,,OB_Zoning_DwellingUnitsMin
 OB_Zonage_MargeArriere,904a065d-fc91-564e-906c-ad3e87efc5e4,LENGTH,0.1,active,,OB_Zoning_SetbackRear
 OB_Zonage_MargeAvant,38fb18ed-044b-564c-9198-344b0ac35f5a,LENGTH,0.1,active,,OB_Zoning_SetbackFront
 OB_Zonage_MargeLaterale,6e2001c2-427f-583f-86aa-8010d3227556,LENGTH,0.1,active,,OB_Zoning_SetbackSide
 OB_Zonage_Reglement,a392e94a-eaa4-562c-a0fd-4d4f7dc677b3,TEXT,0.1,active,,OB_Zoning_Bylaw
 OB_Zonage_TauxImplantationMax,96902daf-c499-5295-b6f6-5345e465e19d,NUMBER,0.1,active,,OB_Zoning_LotCoverageMax
+OB_Zonage_TauxImplantationMin,5b23a684-38f7-5f5e-bceb-51f4f931fdde,NUMBER,0.1,active,,OB_Zoning_LotCoverageMin
+OB_Zonage_Usages,3ce87fcd-f5a1-5bb1-99c3-0e279233cd4a,TEXT,0.1,active,,OB_Zoning_Uses
 OB_Zonage_Zone,908e63dc-a3f0-5165-be14-d567c2beea8c,TEXT,0.1,active,,OB_Zoning_Zone
 OB_ZoneCommande,f354d49b-af53-59ba-b4c1-769929710ed0,TEXT,0.1,active,,OB_ControlZone
 OB_ZoneSecurite,14d7725e-e06b-5ab1-9150-606cc493dad6,TEXT,0.1,active,,OB_SecurityZone

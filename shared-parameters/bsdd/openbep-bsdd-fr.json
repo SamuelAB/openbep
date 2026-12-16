@@ -507,6 +507,11 @@
    "Definition": "Nombre de logements dans le bâtiment. Il change les exigences sur les issues, les séparations, les avertisseurs et l’insonorisation."
   },
   {
+   "Code": "OB_Building_Height",
+   "Name": "Hauteur du bâtiment",
+   "Definition": "Hauteur du bâtiment mesurée comme le fait le règlement de zonage, à comparer avec la hauteur maximale de la zone. Ce n’est pas le nombre d’étages."
+  },
+  {
    "Code": "OB_Building_StoreysAboveGrade",
    "Name": "Étages hors sol",
    "Definition": "Hauteur de bâtiment en étages, comptée comme le fait le code (CNB 1.4.1.2). Ce n’est pas Pset_BuildingCommon.NumberOfStoreys, qui compte tous les niveaux."
@@ -1080,6 +1085,11 @@
    "Code": "OB_Floor_LoadLiveDesign",
    "Name": "Surcharge d'utilisation",
    "Definition": "Surcharge prescrite utilisée pour la conception (CNB, partie 4). Jeu de propriétés du donneur d’ouvrage."
+  },
+  {
+   "Code": "OB_Floor_SeparatesSuites",
+   "Name": "Espaces que le plancher sépare",
+   "Definition": "Ce qu’une séparation coupe-feu sépare, en deux noms joints par une barre oblique : la suite de chaque côté (Suite sur les locaux), ou l’usage d’un espace partagé, par exemple U101 / U201 ou U201 / Public corridor. Le degré qu’exige une séparation dépend de ce qu’elle sépare, ce que son propre degré ne dit pas."
   },
   {
    "Code": "OB_FlowArrangement",
@@ -1987,6 +1997,11 @@
    "Definition": "Désignation de l’appareil sur le schéma unifilaire, pour que la maquette et le schéma nomment la même chose."
   },
   {
+   "Code": "OB_Site_FireStationDriveTime",
+   "Name": "Temps de route depuis la caserne la plus proche",
+   "Definition": "Temps de route, en minutes, depuis la caserne la plus proche qui dessert le site. Il décide si l’intervention du service d’incendie compte comme lente dans les règles de séparation spatiale (CNB 9.10.14.3 et 9.10.15.3)."
+  },
+  {
    "Code": "OB_Site_Municipality",
    "Name": "Municipalité",
    "Definition": "La municipalité qui délivre le permis de construire. Elle détermine les règlements locaux. En IFC, c’est aussi IfcPostalAddress.Town."
@@ -2302,6 +2317,11 @@
    "Definition": "Type de plaque de plâtre de l’assemblage, choisi dans une liste fermée (Type X et Type C sont résistantes au feu). None quand l’assemblage n’a pas de plaque de plâtre. Les valeurs codées restent en anglais dans toutes les langues."
   },
   {
+   "Code": "OB_Wall_SeparatesSuites",
+   "Name": "Espaces que le mur sépare",
+   "Definition": "Ce qu’une séparation coupe-feu sépare, en deux noms joints par une barre oblique : la suite de chaque côté (Suite sur les locaux), ou l’usage d’un espace partagé, par exemple U201 / U202 ou U201 / Public corridor. Le degré qu’exige une séparation dépend de ce qu’elle sépare, ce que son propre degré ne dit pas."
+  },
+  {
    "Code": "OB_WallSystem",
    "Name": "Type de mur de soutènement",
    "Definition": "Système de soutènement (en porte-à-faux, MSE, gabions, pieux et palplanches ...)."
@@ -2367,6 +2387,16 @@
    "Definition": "Nom ou numéro du règlement de zonage qui s’applique au lot."
   },
   {
+   "Code": "OB_Zoning_DwellingUnitsMax",
+   "Name": "Nombre maximal de logements (zonage)",
+   "Definition": "Nombre maximal de logements que la zone permet dans un bâtiment."
+  },
+  {
+   "Code": "OB_Zoning_DwellingUnitsMin",
+   "Name": "Nombre minimal de logements (zonage)",
+   "Definition": "Nombre minimal de logements que la zone permet dans un bâtiment."
+  },
+  {
    "Code": "OB_Zoning_HeightMax",
    "Name": "Hauteur maximale",
    "Definition": "Hauteur de bâtiment permise par le zonage."
@@ -2375,6 +2405,11 @@
    "Code": "OB_Zoning_LotCoverageMax",
    "Name": "Taux d’implantation maximal",
    "Definition": "Part du lot que le bâtiment peut occuper, en pourcentage."
+  },
+  {
+   "Code": "OB_Zoning_LotCoverageMin",
+   "Name": "Taux d’implantation minimal",
+   "Definition": "Part minimale du lot que le bâtiment doit occuper, en pourcentage."
   },
   {
    "Code": "OB_Zoning_SetbackFront",
@@ -2395,6 +2430,16 @@
    "Code": "OB_Zoning_StoreysMax",
    "Name": "Nombre maximal d’étages (zonage)",
    "Definition": "Nombre d’étages permis par le zonage."
+  },
+  {
+   "Code": "OB_Zoning_StoreysMin",
+   "Name": "Nombre minimal d’étages (zonage)",
+   "Definition": "Nombre minimal d’étages permis par le zonage. Certaines zones fixent un minimum en plus d’un maximum."
+  },
+  {
+   "Code": "OB_Zoning_Uses",
+   "Name": "Usages permis par le zonage",
+   "Definition": "Les classes d’usages que la zone permet, telles qu’écrites dans le règlement de zonage, par exemple H.2-4 dans un arrondissement de Montréal. Gardées telles quelles pour qu’un examinateur puisse les comparer à la grille de la zone."
   },
   {
    "Code": "OB_Zoning_Zone",
