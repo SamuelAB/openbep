@@ -188,6 +188,10 @@
    "Name": "Appareils de communication, de données et de sécurité"
   },
   {
+   "Code": "project",
+   "Name": "Informations sur le projet"
+  },
+  {
    "Code": "space",
    "Name": "Locaux et espaces"
   },
@@ -453,6 +457,21 @@
    "Definition": "Genre de passerelle (autopropulsée, à chargement par le nez, fixe, au-dessus de l’aile) et nombre de sections de tunnel."
   },
   {
+   "Code": "OB_Building_Area",
+   "Name": "Aire de bâtiment",
+   "Definition": "Aire de bâtiment au sens du code : la plus grande surface horizontale du bâtiment au-dessus du niveau moyen du sol, à l’intérieur des murs extérieurs. Elle détermine si la partie 3 ou la partie 9 s’applique, et de nombreuses exigences en sécurité incendie."
+  },
+  {
+   "Code": "OB_Building_DwellingUnits",
+   "Name": "Nombre de logements",
+   "Definition": "Nombre de logements dans le bâtiment. Il change les exigences sur les issues, les séparations, les avertisseurs et l’insonorisation."
+  },
+  {
+   "Code": "OB_Building_StoreysAboveGrade",
+   "Name": "Étages hors sol",
+   "Definition": "Hauteur de bâtiment en étages, comptée comme le fait le code (CNB 1.4.1.2). Ce n’est pas Pset_BuildingCommon.NumberOfStoreys, qui compte tous les niveaux."
+  },
+  {
    "Code": "OB_BuildingAutomationReference",
    "Name": "Référence GTB (gestion technique du bâtiment)",
    "Definition": "Préfixe du contrôleur / du nom de point qui relie l’élément au système de gestion technique du bâtiment. Jeu de propriétés du donneur d’ouvrage."
@@ -536,6 +555,11 @@
    "Code": "OB_CoatingCorrosionProtection",
    "Name": "Revêtement / protection anticorrosion",
    "Definition": "Traitement de surface des éléments en acier."
+  },
+  {
+   "Code": "OB_Code_Applicable",
+   "Name": "Code applicable",
+   "Definition": "L’édition du code du bâtiment que suit la conception, telle qu’adoptée là où se trouve le bâtiment, par exemple le CNB 2020 tel qu’adopté par le Nouveau-Brunswick."
   },
   {
    "Code": "OB_ColourRenderingIndex",
@@ -786,6 +810,11 @@
    "Code": "OB_DivergingSpeed",
    "Name": "Vitesse en voie déviée",
    "Definition": "Vitesse maximale sur la voie déviée."
+  },
+  {
+   "Code": "OB_Door_ClearWidth",
+   "Name": "Largeur libre",
+   "Definition": "Largeur libre d’une porte au sens du code : l’ouverture libre porte ouverte (de la butée au vantail), et non la largeur nominale du vantail."
   },
   {
    "Code": "OB_DrainageProvisions",
@@ -1091,6 +1120,11 @@
    "Code": "OB_GroundPower400Hz",
    "Name": "Groupe de puissance au sol 400 Hz",
    "Definition": "La passerelle porte un groupe de parc 400 Hz pour l’avion stationné."
+  },
+  {
+   "Code": "OB_Guard_InfillMaxOpening",
+   "Name": "Plus grande ouverture du remplissage",
+   "Definition": "Plus grande ouverture entre les barreaux ou à travers le remplissage. Un garde-corps doit arrêter une sphère de 100 mm (CNB 9.8.8.5)."
   },
   {
    "Code": "OB_Hand",
@@ -1808,6 +1842,26 @@
    "Definition": "Type de membrane de la toiture."
   },
   {
+   "Code": "OB_Room_ClearWidth",
+   "Name": "Largeur libre",
+   "Definition": "Plus petite largeur libre d’un corridor, d’un couloir ou d’un escalier d’issue entre les surfaces finies, mesurée comme le prévoit le code."
+  },
+  {
+   "Code": "OB_Room_Sleeping",
+   "Name": "Local où l’on dort",
+   "Definition": "Des personnes dorment dans ce local. Les avertisseurs de fumée, les fenêtres d’évacuation et les parcours d’évacuation dépendent des lieux où l’on dort, ce qui va au-delà des chambres (chambres d’hôtel, chambres de soins, dortoirs)."
+  },
+  {
+   "Code": "OB_Room_Suite",
+   "Name": "Suite",
+   "Definition": "La suite (logement ou local loué) à laquelle appartient le local, avec le même texte dans chaque local de cette suite. Les locaux partagés par plusieurs suites (corridors communs, escaliers d’issue, buanderie commune) prennent COMMON. Un outil de vérification s’en sert pour trouver les corridors communs, les portes des suites et les séparations entre suites."
+  },
+  {
+   "Code": "OB_Room_Use",
+   "Name": "Usage du local",
+   "Definition": "L’usage du local, choisi dans une liste fermée, pour qu’un outil de vérification du code sache quel local est une chambre, une cuisine, un garage, un corridor commun ou un escalier d’issue sans le deviner à partir du nom du local. Les valeurs codées restent en anglais dans toutes les langues."
+  },
+  {
    "Code": "OB_RotationAccommodated",
    "Name": "Rotation permise",
    "Definition": "L’appareil d’appui permet la rotation."
@@ -1908,9 +1962,24 @@
    "Definition": "Désignation de l’appareil sur le schéma unifilaire, pour que la maquette et le schéma nomment la même chose."
   },
   {
+   "Code": "OB_Site_Municipality",
+   "Name": "Municipalité",
+   "Definition": "La municipalité qui délivre le permis de construire. Elle détermine les règlements locaux. En IFC, c’est aussi IfcPostalAddress.Town."
+  },
+  {
+   "Code": "OB_Site_ProvinceTerritory",
+   "Name": "Province ou territoire",
+   "Definition": "Province ou territoire du site, sous forme de code à deux lettres. Il détermine le code provincial. En IFC, c’est aussi IfcPostalAddress.Region."
+  },
+  {
    "Code": "OB_SiteArea",
    "Name": "Superficie du terrain",
    "Definition": "Superficie totale du terrain."
+  },
+  {
+   "Code": "OB_SmokeAlarm_Interconnected",
+   "Name": "Interconnecté",
+   "Definition": "Quand un avertisseur de fumée se déclenche, tous les avertisseurs de fumée du logement se déclenchent (CNB 9.10.19.5)."
   },
   {
    "Code": "OB_SmokeStop",
@@ -1960,7 +2029,7 @@
   {
    "Code": "OB_Sprinklered",
    "Name": "Protégé par gicleurs",
-   "Definition": "L’espace est protégé par des gicleurs."
+   "Definition": "Le local ou le bâtiment est protégé par un système de gicleurs automatiques."
   },
   {
    "Code": "OB_SprinklerType",
@@ -2218,6 +2287,21 @@
    "Definition": "Tension assignée de chaque enroulement, la haute tension en premier, avec le tertiaire s’il y en a un."
   },
   {
+   "Code": "OB_Window_ClearOpeningArea",
+   "Name": "Surface d’ouverture libre",
+   "Definition": "Surface dégagée de l’ouverture lorsque le châssis est complètement ouvert, et non la dimension nominale de la fenêtre. Une fenêtre d’évacuation de chambre doit offrir au moins 0,35 m² (CNB 9,9.10.1)."
+  },
+  {
+   "Code": "OB_Window_ClearOpeningMinDimension",
+   "Name": "Ouverture libre, plus petit côté",
+   "Definition": "Plus petit côté de l’ouverture dégagée lorsque le châssis est complètement ouvert. Une fenêtre d’évacuation ne doit avoir aucun côté de moins de 380 mm (CNB 9.9.10.1)."
+  },
+  {
+   "Code": "OB_Window_Egress",
+   "Name": "Fenêtre d’évacuation",
+   "Definition": "Cette fenêtre est l’issue sur laquelle compte un local en cas d’incendie (CNB 9.9.10.1); elle fait donc l’objet des vérifications de dimension d’ouverture et de hauteur d’allège."
+  },
+  {
    "Code": "OB_WorkingPressureRating",
    "Name": "Pression de service",
    "Definition": "Pression de service nominale des tuyaux et raccords."
@@ -2236,6 +2320,46 @@
    "Code": "OB_ZoneType",
    "Name": "Type de zone",
    "Definition": "Incendie, CVCA, sécurité, éclairage, location..."
+  },
+  {
+   "Code": "OB_Zoning_Bylaw",
+   "Name": "Règlement de zonage",
+   "Definition": "Nom ou numéro du règlement de zonage qui s’applique au lot."
+  },
+  {
+   "Code": "OB_Zoning_HeightMax",
+   "Name": "Hauteur maximale",
+   "Definition": "Hauteur de bâtiment permise par le zonage."
+  },
+  {
+   "Code": "OB_Zoning_LotCoverageMax",
+   "Name": "Taux d’implantation maximal",
+   "Definition": "Part du lot que le bâtiment peut occuper, en pourcentage."
+  },
+  {
+   "Code": "OB_Zoning_SetbackFront",
+   "Name": "Marge avant",
+   "Definition": "Distance minimale que le zonage impose entre le bâtiment et la ligne avant du lot."
+  },
+  {
+   "Code": "OB_Zoning_SetbackRear",
+   "Name": "Marge arrière",
+   "Definition": "Distance minimale que le zonage impose entre le bâtiment et la ligne arrière du lot."
+  },
+  {
+   "Code": "OB_Zoning_SetbackSide",
+   "Name": "Marge latérale",
+   "Definition": "Distance minimale que le zonage impose entre le bâtiment et chaque ligne latérale du lot. 0 est une vraie valeur là où le zonage permet de construire sur la ligne de lot."
+  },
+  {
+   "Code": "OB_Zoning_StoreysMax",
+   "Name": "Nombre maximal d’étages (zonage)",
+   "Definition": "Nombre d’étages permis par le zonage."
+  },
+  {
+   "Code": "OB_Zoning_Zone",
+   "Name": "Zone de zonage",
+   "Definition": "La zone du lot sur le plan de zonage de la municipalité. Ce n’est pas OB_ZoneType, qui sert aux zones incendie et CVCA à l’intérieur du bâtiment."
   }
  ]
 }

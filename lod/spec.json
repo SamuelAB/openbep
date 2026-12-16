@@ -28,7 +28,8 @@
   "existing": "Existing conditions modelling / renovation",
   "asset_reg": "Asset register",
   "spec": "Specification link",
-  "sustain": "Sustainability certification"
+  "sustain": "Sustainability certification",
+  "code_part9": "Building code review (Part 9)"
  },
  "groups": [
   "01 Identity and asset",
@@ -9859,7 +9860,7 @@
    "t": "IfcBoolean",
    "u": null,
    "ex": "true",
-   "d": "Space is protected by sprinklers.",
+   "d": "Space or building is protected by an automatic sprinkler system.",
    "ifc": "Pset_SpaceFireSafetyRequirements.SprinklerProtection / Pset_SpaceFireSafetyRequirements.SprinklerProtectionAutomatic",
    "rv": [
     "shared",
@@ -15276,6 +15277,685 @@
    "rk": "shared",
    "rn": "OB_StampedDate",
    "guid": "10147f3b-10f7-5716-b717-8326d608d440"
+  },
+  "room_use": {
+   "l": "Room use",
+   "lf": "Usage du local",
+   "t": "IfcLabel (enum)",
+   "u": null,
+   "ex": "Bedroom",
+   "d": "What the room is used for, from a closed list, so a code checker knows which room is a bedroom, kitchen, garage, public corridor or exit stair without guessing from the room name. Coded values stay in English in every language.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Room_Use",
+   "guid": "c32e9b13-cd74-515b-900c-bdac99ecd9c5",
+   "vr": {
+    "allowed": [
+     "Bathroom",
+     "Bedroom",
+     "Closet",
+     "Dining",
+     "Exit stair",
+     "Garage",
+     "Hallway",
+     "Kitchen",
+     "Laundry",
+     "Living",
+     "Mechanical",
+     "Office",
+     "Other",
+     "Public corridor",
+     "Stair",
+     "Storage"
+    ]
+   }
+  },
+  "sleeping_room": {
+   "l": "Sleeping room",
+   "lf": "Local où l’on dort",
+   "t": "IfcBoolean",
+   "u": null,
+   "ex": "true",
+   "d": "People sleep in this room. Smoke alarms, escape windows and escape routes depend on where people sleep, which is wider than bedrooms (hotel rooms, care rooms, dormitories).",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Room_Sleeping",
+   "guid": "783b8e76-15c0-5509-a3a1-33211796bdce"
+  },
+  "suite_id": {
+   "l": "Suite",
+   "lf": "Suite",
+   "t": "IfcIdentifier",
+   "u": null,
+   "ex": "U101",
+   "d": "The suite (dwelling unit or tenancy) the room belongs to, the same text on every room of that suite. Rooms shared by several suites (public corridors, exit stairs, common laundry) take COMMON. A checker reads it to find shared corridors, suite doors and the separations between suites.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Room_Suite",
+   "guid": "a82ef122-0ca0-5fa2-8151-357512b54f8e"
+  },
+  "clear_opening_area": {
+   "l": "Clear opening area",
+   "lf": "Surface d’ouverture libre",
+   "t": "IfcAreaMeasure",
+   "u": "m²",
+   "ex": "0.38",
+   "d": "Unobstructed area of the opening when the sash is fully open, not the nominal window size. An escape window from a bedroom needs at least 0.35 m² (NBC 9.9.10.1).",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Window_ClearOpeningArea",
+   "guid": "5e858e90-bf64-5931-b5fe-ca18a3c41647"
+  },
+  "clear_opening_min": {
+   "l": "Clear opening, smallest side",
+   "lf": "Ouverture libre, plus petit côté",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "420",
+   "d": "Smallest side of the unobstructed opening when the sash is fully open. An escape window needs no side smaller than 380 mm (NBC 9.9.10.1).",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Window_ClearOpeningMinDimension",
+   "guid": "d5ab6cc1-27b2-591c-8761-5bf442059568"
+  },
+  "egress_window": {
+   "l": "Escape window",
+   "lf": "Fenêtre d’évacuation",
+   "t": "IfcBoolean",
+   "u": null,
+   "ex": "true",
+   "d": "This window is the way out a room relies on in a fire (NBC 9.9.10.1), so it gets the opening size and sill height checks.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Window_Egress",
+   "guid": "1297f645-f4e7-5384-8619-065ab257fc3d"
+  },
+  "interconnected": {
+   "l": "Interconnected",
+   "lf": "Interconnecté",
+   "t": "IfcBoolean",
+   "u": null,
+   "ex": "true",
+   "d": "When one smoke alarm sounds, all the smoke alarms of the dwelling sound (NBC 9.10.19.5).",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_SmokeAlarm_Interconnected",
+   "guid": "689d8300-0f37-5f56-b4ae-cafc9afa42e9"
+  },
+  "infill_max_opening": {
+   "l": "Largest opening through the infill",
+   "lf": "Plus grande ouverture du remplissage",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "95",
+   "d": "Largest opening between balusters or through the infill. A guard must stop a 100 mm sphere (NBC 9.8.8.5).",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "type",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Guard_InfillMaxOpening",
+   "guid": "d979c8be-18cc-5fc9-946b-55ddb2f74839"
+  },
+  "applicable_code": {
+   "l": "Applicable code",
+   "lf": "Code applicable",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "NBC 2020 as adopted by Quebec",
+   "d": "The building code edition the design follows, as adopted where the building stands, for example NBC 2020 as adopted by New Brunswick.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Code_Applicable",
+   "guid": "b0170734-14f3-53e3-bb95-621e567fb086"
+  },
+  "province_territory": {
+   "l": "Province or territory",
+   "lf": "Province ou territoire",
+   "t": "IfcLabel (enum)",
+   "u": null,
+   "ex": "QC",
+   "d": "Province or territory of the site, as its two-letter code. Picks the provincial code. In IFC it is also IfcPostalAddress.Region.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Site_ProvinceTerritory",
+   "guid": "168b94b3-684d-5cae-b5f8-010d0970da96",
+   "vr": {
+    "allowed": [
+     "AB",
+     "BC",
+     "MB",
+     "NB",
+     "NL",
+     "NS",
+     "NT",
+     "NU",
+     "ON",
+     "PE",
+     "QC",
+     "SK",
+     "YT"
+    ]
+   }
+  },
+  "municipality": {
+   "l": "Municipality",
+   "lf": "Municipalité",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "Montréal",
+   "d": "The municipality that grants the building permit. Picks the local by-laws. In IFC it is also IfcPostalAddress.Town.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Site_Municipality",
+   "guid": "a2c0077c-b581-5ccc-844f-4e2feb65ecce"
+  },
+  "zone_code": {
+   "l": "Zoning zone",
+   "lf": "Zone de zonage",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "0443",
+   "d": "The zone of the lot on the municipality’s zoning map. Not OB_ZoneType, which is for fire and HVAC zones inside the building.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Zoning_Zone",
+   "guid": "5889a901-aa3e-5564-8885-365fd9248292"
+  },
+  "zoning_bylaw": {
+   "l": "Zoning by-law",
+   "lf": "Règlement de zonage",
+   "t": "IfcLabel",
+   "u": null,
+   "ex": "01-277",
+   "d": "Name or number of the zoning by-law that applies to the lot.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>",
+    "Generic"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Zoning_Bylaw",
+   "guid": "64bde90a-07cb-5cac-b299-7479ddbaa26d"
+  },
+  "height_max": {
+   "l": "Maximum building height (zoning)",
+   "lf": "Hauteur maximale (zonage)",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "m",
+   "ex": "12.5",
+   "d": "Building height the zone allows.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Zoning_HeightMax",
+   "guid": "1a114675-e719-57a3-af98-76d93d07015d"
+  },
+  "storeys_max": {
+   "l": "Maximum storeys (zoning)",
+   "lf": "Nombre maximal d’étages (zonage)",
+   "t": "IfcInteger",
+   "u": null,
+   "ex": "3",
+   "d": "Number of storeys the zone allows.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Zoning_StoreysMax",
+   "guid": "043b1311-60d6-51bc-adaa-0918e472f794"
+  },
+  "setback_front": {
+   "l": "Front setback (zoning)",
+   "lf": "Marge avant (zonage)",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "m",
+   "ex": "3",
+   "d": "Minimum distance the zone keeps between the building and the front lot line.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Zoning_SetbackFront",
+   "guid": "e1c7fde0-d6b1-55e4-9175-891db314c509"
+  },
+  "setback_side": {
+   "l": "Side setback (zoning)",
+   "lf": "Marge latérale (zonage)",
+   "t": "IfcLengthMeasure",
+   "u": "m",
+   "ex": "1.5",
+   "d": "Minimum distance the zone keeps between the building and each side lot line. 0 is a real value where the zone allows building on the lot line.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Zoning_SetbackSide",
+   "guid": "4494f986-230a-54dc-80db-078428f6a8ad"
+  },
+  "setback_rear": {
+   "l": "Rear setback (zoning)",
+   "lf": "Marge arrière (zonage)",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "m",
+   "ex": "3",
+   "d": "Minimum distance the zone keeps between the building and the rear lot line.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Zoning_SetbackRear",
+   "guid": "ef96513d-2616-51b7-991c-4cdf2a0a494b"
+  },
+  "lot_coverage_max": {
+   "l": "Maximum lot coverage (zoning)",
+   "lf": "Taux d’implantation maximal (zonage)",
+   "t": "IfcPositiveRatioMeasure",
+   "u": "%",
+   "ex": "70",
+   "d": "Share of the lot the building may cover, in percent.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Zoning_LotCoverageMax",
+   "guid": "ab177485-c2bc-5a24-81c7-6abc901df5ce"
+  },
+  "dwelling_units": {
+   "l": "Dwelling units",
+   "lf": "Nombre de logements",
+   "t": "IfcInteger",
+   "u": null,
+   "ex": "3",
+   "d": "Number of dwelling units in the building. Changes exits, separations, alarms and sound rules.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Building_DwellingUnits",
+   "guid": "9106e294-46ec-56d1-87f6-7507a612f76f"
+  },
+  "storeys_above_grade": {
+   "l": "Storeys above grade",
+   "lf": "Étages hors sol",
+   "t": "IfcInteger",
+   "u": null,
+   "ex": "3",
+   "d": "Building height in storeys as the building code counts it (NBC 1.4.1.2). Not Pset_BuildingCommon.NumberOfStoreys, which counts every level.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Building_StoreysAboveGrade",
+   "guid": "b897fd06-63d8-51cb-9d3e-84c1841c487c"
+  },
+  "building_area": {
+   "l": "Building area",
+   "lf": "Aire de bâtiment",
+   "t": "IfcAreaMeasure",
+   "u": "m²",
+   "ex": "182",
+   "d": "Building area as the building code defines it: the greatest horizontal area of the building above grade, within the outside walls. Decides Part 3 or Part 9 and many fire rules.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Building_Area",
+   "guid": "9e8080e1-1027-5bbb-abe8-69a1c8e7db04"
+  },
+  "door_clear_width": {
+   "l": "Clear width (door)",
+   "lf": "Largeur libre (code)",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "860",
+   "d": "Clear width the building code measures for a door: the clear opening with the door open (stop to leaf), not the nominal leaf width.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Door_ClearWidth",
+   "guid": "58170171-d2c7-5404-8968-b39848e2629a"
+  },
+  "room_clear_width": {
+   "l": "Clear width (corridor)",
+   "lf": "Largeur libre (code)",
+   "t": "IfcPositiveLengthMeasure",
+   "u": "mm",
+   "ex": "860",
+   "d": "Narrowest clear width of a corridor, hallway or exit stair between finished surfaces, as the building code measures it.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "0",
+    "Default",
+    "<By Category>"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Room_ClearWidth",
+   "guid": "1afbc92e-9e7b-5b1d-bb9b-51de9536a8c4"
   }
  },
  "C": [
@@ -16229,6 +16909,14 @@
      ""
     ],
     [
+     "door_clear_width",
+     "200",
+     [
+      "code_part9"
+     ],
+     "Door open, stop to leaf"
+    ],
+    [
      "spec_section",
      "300",
      [
@@ -16324,7 +17012,8 @@
      "k": "place",
      "u": [
       "design_review",
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -16333,7 +17022,8 @@
      "k": "shape",
      "u": [
       "quantities",
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -16350,7 +17040,8 @@
      "f": "300",
      "k": "open",
      "u": [
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -16368,7 +17059,8 @@
      "k": "zone",
      "u": [
       "code_check",
-      "coordination"
+      "coordination",
+      "code_part9"
      ]
     },
     {
@@ -16376,7 +17068,8 @@
      "f": "300",
      "k": "zone",
      "u": [
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -23576,6 +24269,30 @@
      ""
     ],
     [
+     "egress_window",
+     "200",
+     [
+      "code_part9"
+     ],
+     "Yes or No on every window"
+    ],
+    [
+     "clear_opening_area",
+     "200",
+     [
+      "code_part9"
+     ],
+     "Fully open sash"
+    ],
+    [
+     "clear_opening_min",
+     "200",
+     [
+      "code_part9"
+     ],
+     "Fully open sash"
+    ],
+    [
      "spec_section",
      "300",
      [
@@ -23699,7 +24416,8 @@
      "k": "place",
      "u": [
       "design_review",
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -23717,7 +24435,8 @@
      "k": "zone",
      "u": [
       "coordination",
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -25181,6 +25900,14 @@
      ""
     ],
     [
+     "infill_max_opening",
+     "200",
+     [
+      "code_part9"
+     ],
+     "Guards"
+    ],
+    [
      "spec_section",
      "300",
      [
@@ -25284,7 +26011,8 @@
      "k": "shape",
      "u": [
       "code_check",
-      "design_review"
+      "design_review",
+      "code_part9"
      ]
     },
     {
@@ -25301,7 +26029,8 @@
      "f": "300",
      "k": "place",
      "u": [
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -25309,7 +26038,8 @@
      "f": "300",
      "k": "zone",
      "u": [
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -33234,6 +33964,14 @@
      ""
     ],
     [
+     "interconnected",
+     "200",
+     [
+      "code_part9"
+     ],
+     "Smoke and CO alarms"
+    ],
+    [
      "spec_section",
      "300",
      [
@@ -33329,7 +34067,8 @@
      "k": "place",
      "u": [
       "coordination",
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
@@ -33347,7 +34086,8 @@
      "k": "zone",
      "u": [
       "code_check",
-      "design_review"
+      "design_review",
+      "code_part9"
      ]
     },
     {
@@ -36126,6 +36866,175 @@
    ]
   },
   {
+   "id": "project",
+   "n": "Project information",
+   "nf": "Informations sur le projet",
+   "uf": [],
+   "mf": [],
+   "oc": [],
+   "rc": [
+    "Project Information (OST_ProjectInformation)"
+   ],
+   "ifc": "IfcBuilding (Revit writes Project Information parameters on the building); IfcProject",
+   "sqi": "",
+   "g": {
+    "100": "No geometry. Project Information is one set of project-wide values, not an object.",
+    "200": "No geometry. The project facts a code or zoning review starts from are filled in.",
+    "300": "No geometry; same values as 200, kept up to date.",
+    "350": "No geometry; same values as 200, kept up to date.",
+    "400": "No geometry; same values as 200, kept up to date.",
+    "500": "No geometry. Values updated to the building as built."
+   },
+   "r": [
+    [
+     "applicable_code",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "province_territory",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "municipality",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "zone_code",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "zoning_bylaw",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "height_max",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "storeys_max",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "setback_front",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "setback_side",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "setback_rear",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "lot_coverage_max",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "dwelling_units",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "storeys_above_grade",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "building_area",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "spc_sprinklered",
+     "200",
+     [
+      "code_part9"
+     ],
+     "Whole building"
+    ],
+    [
+     "info_status",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "info_source",
+     "200",
+     [],
+     ""
+    ]
+   ],
+   "notes": [
+    "Project Information carries no LOD in the geometric sense; the LOD columns state when each value must be reliable. It follows the Rooms and spaces row of the LOD matrix."
+   ],
+   "grp": "01",
+   "gx": [],
+   "nx": [
+    {
+     "t": "The site plan, lot lines and survey are not Project Information; they are in the site model or the survey."
+    },
+    {
+     "t": "Zoning limits are copied from the by-law for the review; the by-law itself stays the reference."
+    }
+   ],
+   "m": "arch.4"
+  },
+  {
    "id": "space",
    "n": "Rooms and spaces",
    "nf": "Locaux et espaces",
@@ -36343,6 +37252,44 @@
      "As-built measured area"
     ],
     [
+     "room_use",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "sleeping_room",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "suite_id",
+     "200",
+     [
+      "code_part9"
+     ],
+     "COMMON for rooms shared by several suites"
+    ],
+    [
+     "spc_occupancy",
+     "200",
+     [
+      "code_part9"
+     ],
+     ""
+    ],
+    [
+     "room_clear_width",
+     "300",
+     [],
+     "Corridors, hallways and exit stairs"
+    ],
+    [
      "spec_section",
      "300",
      [
@@ -36467,7 +37414,8 @@
      "k": "place",
      "u": [
       "quantities",
-      "code_check"
+      "code_check",
+      "code_part9"
      ]
     },
     {
