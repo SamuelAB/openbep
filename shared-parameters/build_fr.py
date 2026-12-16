@@ -5,7 +5,7 @@ Each French parameter is a real Revit shared parameter: its own name, its own GU
 type as the English parameter it maps to. Names follow the scheme in GOVERNANCE.md ("French names"):
 OB_ then the key words of the French label, each capitalised, no accents, little words dropped, units in
 the Revit data type (only whole-minute ratings keep _min). When the French name would be the same as the
-English one (OB_IIC), there is no French copy: the French list uses the English parameter.
+English one (OB_Construction), there is no French copy: the French list uses the English parameter.
 
 The French lock (OpenBEP_Parameters_Lock_FR.csv) works like the English one: once a French name is in
 it, its name, GUID and data type never change and it is never deleted. This script only adds names for
@@ -33,6 +33,8 @@ STOP = set("de du des la le les l d au aux a et en un une ou dans".split())
 
 # Names chosen by hand where the rule gives a name that is unclear or already taken.
 OVERRIDES = {
+    'OB_Wall_FramingSpacing': 'OB_Mur_OssatureEspacement', 'OB_Floor_FramingSpacing': 'OB_Plancher_OssatureEspacement', 'OB_Roof_FramingSpacing': 'OB_Toit_OssatureEspacement',
+    'OB_Door_GlazingArea': 'OB_Porte_VitrageSurface', 'OB_Wall_GypsumType': 'OB_Mur_PlaquePlatreType', 'OB_Ceiling_GypsumType': 'OB_Plafond_PlaquePlatreType', 'OB_Floor_GypsumType': 'OB_Plancher_PlaquePlatreType',
     'OB_Conductor_ClearanceGroundMin': 'OB_DegagementSolMinimal', 'OB_SurgeArrester_VoltageOperatingContinuousMax': 'OB_TensionRegimePermanentMaximale',
     'OB_TerminalUnit_AirflowRange': 'OB_DebitAirPlage',
     'OB_STC': 'OB_ITS', 'OB_ASTC': 'OB_ITSA', 'OB_AcousticRating': 'OB_IndiceAcoustique',
@@ -48,7 +50,7 @@ OVERRIDES = {
     'OB_Response': 'OB_TypeReponse', 'OB_UtilityService': 'OB_TypeReseau', 'OB_LegendMessage': 'OB_MessagePanneau',
     'OB_DropStructure': 'OB_RegardChute', 'OB_EndTerminal': 'OB_TypeExtremite',
     'OB_SupplyInstallResponsibility': 'OB_FourniInstallePar', 'OB_DriveConnectionType': 'OB_TypeRaccordementEntrainement',
-    'OB_IIC': 'OB_IIC', 'OB_Construction': 'OB_Construction', 'OB_Impedance': 'OB_Impedance',
+    'OB_IIC': 'OB_IIB', 'OB_Construction': 'OB_Construction', 'OB_Impedance': 'OB_Impedance',
     'OB_TactileBraille': 'OB_TactileBraille', 'OB_Type': 'OB_Type',
     'OB_Room_Use': 'OB_Local_Usage', 'OB_Room_Sleeping': 'OB_Local_Sommeil', 'OB_Room_Suite': 'OB_Local_Suite', 'OB_Room_WidthClear': 'OB_Local_LargeurLibre',
     'OB_Door_WidthClear': 'OB_Porte_LargeurLibre', 'OB_Window_Egress': 'OB_Fenetre_Evacuation', 'OB_Window_OpeningClearArea': 'OB_Fenetre_OuvertureLibreSurface',

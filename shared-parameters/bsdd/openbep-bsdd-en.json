@@ -341,6 +341,13 @@
      "PropertyCode": "OB_StampedDate",
      "PropertySet": "OpenBEP",
      "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
+     "Code": "door-OB_Door_GlazingArea",
+     "PropertyCode": "OB_Door_GlazingArea",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it.",
+     "Unit": "m²"
     }
    ],
    "RelatedIfcEntityNamesList": [
@@ -470,6 +477,19 @@
      "PropertyCode": "OB_StampedDate",
      "PropertySet": "OpenBEP",
      "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
+     "Code": "wall_interior-OB_Wall_FramingSpacing",
+     "PropertyCode": "OB_Wall_FramingSpacing",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it.",
+     "Unit": "mm"
+    },
+    {
+     "Code": "wall_interior-OB_Wall_GypsumType",
+     "PropertyCode": "OB_Wall_GypsumType",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it."
     }
    ],
    "RelatedIfcEntityNamesList": [
@@ -599,6 +619,19 @@
      "PropertyCode": "OB_StampedDate",
      "PropertySet": "OpenBEP",
      "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
+     "Code": "wall_exterior-OB_Wall_FramingSpacing",
+     "PropertyCode": "OB_Wall_FramingSpacing",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it.",
+     "Unit": "mm"
+    },
+    {
+     "Code": "wall_exterior-OB_Wall_GypsumType",
+     "PropertyCode": "OB_Wall_GypsumType",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it."
     }
    ],
    "RelatedIfcEntityNamesList": [
@@ -1633,6 +1666,19 @@
      "PropertyCode": "OB_StampedDate",
      "PropertySet": "OpenBEP",
      "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
+     "Code": "slab-OB_Floor_FramingSpacing",
+     "PropertyCode": "OB_Floor_FramingSpacing",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it.",
+     "Unit": "mm"
+    },
+    {
+     "Code": "slab-OB_Floor_GypsumType",
+     "PropertyCode": "OB_Floor_GypsumType",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it."
     }
    ],
    "RelatedIfcEntityNamesList": [
@@ -1758,6 +1804,13 @@
      "PropertyCode": "OB_StampedDate",
      "PropertySet": "OpenBEP",
      "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
+     "Code": "roof-OB_Roof_FramingSpacing",
+     "PropertyCode": "OB_Roof_FramingSpacing",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it.",
+     "Unit": "mm"
     }
    ],
    "RelatedIfcEntityNamesList": [
@@ -2530,6 +2583,12 @@
      "PropertyCode": "OB_StampedDate",
      "PropertySet": "OpenBEP",
      "Description": "Optional: asked only when the owner switches it on."
+    },
+    {
+     "Code": "ceiling-OB_Ceiling_GypsumType",
+     "PropertyCode": "OB_Ceiling_GypsumType",
+     "PropertySet": "OpenBEP",
+     "Description": "Asked from LOD 300 when a BIM use of the plan needs it."
     }
    ],
    "RelatedIfcEntityNamesList": [
@@ -11806,6 +11865,43 @@
    ]
   },
   {
+   "Code": "OB_Ceiling_GypsumType",
+   "Name": "Gypsum board type (ceiling)",
+   "Definition": "Type of gypsum board in the assembly, from a closed list (Type X and Type C are fire-rated). None when the assembly has no gypsum board. Coded values stay in English in every language.",
+   "DataType": "String",
+   "Uid": "3c49e149-0769-5c3a-8471-53cdd652b2f8",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "Type X",
+   "AllowedValues": [
+    {
+     "Code": "Regular",
+     "Value": "Regular"
+    },
+    {
+     "Code": "Type X",
+     "Value": "Type X"
+    },
+    {
+     "Code": "Type C",
+     "Value": "Type C"
+    },
+    {
+     "Code": "Moisture resistant",
+     "Value": "Moisture resistant"
+    },
+    {
+     "Code": "Abuse resistant",
+     "Value": "Abuse resistant"
+    },
+    {
+     "Code": "None",
+     "Value": "None"
+    }
+   ]
+  },
+  {
    "Code": "OB_CeilingSystem",
    "Name": "Ceiling system",
    "Definition": "Ceiling system, tile and suspension type.",
@@ -12720,6 +12816,21 @@
      "RelationType": "IsSimilarTo"
     }
    ]
+  },
+  {
+   "Code": "OB_Door_GlazingArea",
+   "Name": "Glazing area",
+   "Definition": "Area of glass in the door leaf and sidelights; 0 for a door with no glass. A glazed door counts as an unprotected opening in the exposing building face (NBC 9.10.15).",
+   "DataType": "Real",
+   "Uid": "9b4189fd-f081-5a41-b772-d1913288c481",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Units": [
+    "m²"
+   ],
+   "Dimension": "2 0 0 0 0 0 0",
+   "Example": "0.45"
   },
   {
    "Code": "OB_Door_WidthClear",
@@ -14128,6 +14239,58 @@
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
    "Example": "5.7"
+  },
+  {
+   "Code": "OB_Floor_FramingSpacing",
+   "Name": "Framing spacing",
+   "Definition": "Centre-to-centre spacing of the studs, joists or rafters of the assembly (400, 600 mm). The fire-resistance and structural tables of the building code depend on it (NBC 9.10.3).",
+   "DataType": "Real",
+   "Uid": "f0bb0831-882f-57f1-a0cc-f1d589732a0b",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Units": [
+    "mm"
+   ],
+   "Dimension": "1 0 0 0 0 0 0",
+   "Example": "400"
+  },
+  {
+   "Code": "OB_Floor_GypsumType",
+   "Name": "Gypsum board type (floor, ceiling side)",
+   "Definition": "Type of gypsum board in the assembly, from a closed list (Type X and Type C are fire-rated). None when the assembly has no gypsum board. Coded values stay in English in every language.",
+   "DataType": "String",
+   "Uid": "ea6f5c28-a77e-5e3b-b738-b5bbfcae54b4",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "Type X",
+   "AllowedValues": [
+    {
+     "Code": "Regular",
+     "Value": "Regular"
+    },
+    {
+     "Code": "Type X",
+     "Value": "Type X"
+    },
+    {
+     "Code": "Type C",
+     "Value": "Type C"
+    },
+    {
+     "Code": "Moisture resistant",
+     "Value": "Moisture resistant"
+    },
+    {
+     "Code": "Abuse resistant",
+     "Value": "Abuse resistant"
+    },
+    {
+     "Code": "None",
+     "Value": "None"
+    }
+   ]
   },
   {
    "Code": "OB_Floor_LoadLiveDesign",
@@ -17105,6 +17268,21 @@
    ]
   },
   {
+   "Code": "OB_Roof_FramingSpacing",
+   "Name": "Framing spacing",
+   "Definition": "Centre-to-centre spacing of the studs, joists or rafters of the assembly (400, 600 mm). The fire-resistance and structural tables of the building code depend on it (NBC 9.10.3).",
+   "DataType": "Real",
+   "Uid": "69de4083-c60d-587a-8a17-14aa460136e4",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Units": [
+    "mm"
+   ],
+   "Dimension": "1 0 0 0 0 0 0",
+   "Example": "600"
+  },
+  {
    "Code": "OB_RoofingMembraneSystem",
    "Name": "Roofing membrane system",
    "Definition": "Membrane type of the roof assembly.",
@@ -18783,6 +18961,58 @@
    ],
    "Dimension": "0 0 0 0 0 0 1",
    "Example": "75"
+  },
+  {
+   "Code": "OB_Wall_FramingSpacing",
+   "Name": "Framing spacing",
+   "Definition": "Centre-to-centre spacing of the studs, joists or rafters of the assembly (400, 600 mm). The fire-resistance and structural tables of the building code depend on it (NBC 9.10.3).",
+   "DataType": "Real",
+   "Uid": "68d905b1-ae02-5012-a82d-d39effcee98b",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Units": [
+    "mm"
+   ],
+   "Dimension": "1 0 0 0 0 0 0",
+   "Example": "400"
+  },
+  {
+   "Code": "OB_Wall_GypsumType",
+   "Name": "Gypsum board type (wall)",
+   "Definition": "Type of gypsum board in the assembly, from a closed list (Type X and Type C are fire-rated). None when the assembly has no gypsum board. Coded values stay in English in every language.",
+   "DataType": "String",
+   "Uid": "3a920274-c557-592f-b22a-f7cd3f9a1adf",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "Type X",
+   "AllowedValues": [
+    {
+     "Code": "Regular",
+     "Value": "Regular"
+    },
+    {
+     "Code": "Type X",
+     "Value": "Type X"
+    },
+    {
+     "Code": "Type C",
+     "Value": "Type C"
+    },
+    {
+     "Code": "Moisture resistant",
+     "Value": "Moisture resistant"
+    },
+    {
+     "Code": "Abuse resistant",
+     "Value": "Abuse resistant"
+    },
+    {
+     "Code": "None",
+     "Value": "None"
+    }
+   ]
   },
   {
    "Code": "OB_WallSystem",

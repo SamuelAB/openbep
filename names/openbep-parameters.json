@@ -9,7 +9,7 @@
   "requests": "Ask for a new parameter with an issue on https://github.com/SamuelAB/openbep/issues/new?template=parameter-request.yml"
  },
  "counts": {
-  "shared": 421,
+  "shared": 428,
   "builtIn": 88,
   "retired": 151,
   "requested": 24
@@ -2971,6 +2971,27 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Ceiling_GypsumType",
+   "kind": "shared",
+   "guid": "3c49e149-0769-5c3a-8471-53cdd652b2f8",
+   "frenchName": "OB_Plafond_PlaquePlatreType",
+   "frenchGuid": "ac7f1913-a8b8-5355-b4ea-1eb70edf4702",
+   "dataType": "TEXT",
+   "unit": null,
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Gypsum board type (ceiling)",
+   "labelFr": "Type de plaque de plâtre (plafond)",
+   "elementTypes": [
+    "Ceilings"
+   ],
+   "revitCategories": [
+    "Ceilings"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_CeilingSystem",
    "kind": "shared",
    "guid": "9ac0e317-e51c-5a35-888e-0efa17d7d0c6",
@@ -3057,6 +3078,27 @@
     "Curtain Panels",
     "Curtain Wall Mullions",
     "Walls"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Door_GlazingArea",
+   "kind": "shared",
+   "guid": "9b4189fd-f081-5a41-b772-d1913288c481",
+   "frenchName": "OB_Porte_VitrageSurface",
+   "frenchGuid": "b7e19398-65a1-5fa8-ba11-04dd121c5595",
+   "dataType": "AREA",
+   "unit": "m²",
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Glazing area (door)",
+   "labelFr": "Surface vitrée (porte)",
+   "elementTypes": [
+    "Doors"
+   ],
+   "revitCategories": [
+    "Doors"
    ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
@@ -3488,6 +3530,28 @@
    ],
    "revitCategories": [
     "Walls"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Floor_GypsumType",
+   "kind": "shared",
+   "guid": "ea6f5c28-a77e-5e3b-b738-b5bbfcae54b4",
+   "frenchName": "OB_Plancher_PlaquePlatreType",
+   "frenchGuid": "24a7c39a-e06c-5a11-9c05-577995ffdfa7",
+   "dataType": "TEXT",
+   "unit": null,
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Gypsum board type (floor, ceiling side)",
+   "labelFr": "Type de plaque de plâtre (plancher, côté plafond)",
+   "elementTypes": [
+    "Floors and structural slabs"
+   ],
+   "revitCategories": [
+    "Floors",
+    "Structural Foundations"
    ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
@@ -4618,6 +4682,28 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Wall_GypsumType",
+   "kind": "shared",
+   "guid": "3a920274-c557-592f-b22a-f7cd3f9a1adf",
+   "frenchName": "OB_Mur_PlaquePlatreType",
+   "frenchGuid": "c32f756c-0ecb-5dac-adee-c47fe7f470f5",
+   "dataType": "TEXT",
+   "unit": null,
+   "instanceOrType": "type",
+   "group": "02 Architecture",
+   "labelEn": "Gypsum board type (wall)",
+   "labelFr": "Type de plaque de plâtre (mur)",
+   "elementTypes": [
+    "Interior walls / partitions",
+    "Exterior walls"
+   ],
+   "revitCategories": [
+    "Walls"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_Window_Egress",
    "kind": "shared",
    "guid": "1297f645-f4e7-5384-8619-065ab257fc3d",
@@ -4929,6 +5015,28 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Floor_FramingSpacing",
+   "kind": "shared",
+   "guid": "f0bb0831-882f-57f1-a0cc-f1d589732a0b",
+   "frenchName": "OB_Plancher_OssatureEspacement",
+   "frenchGuid": "c140d4ad-1db3-5a49-beb3-07b544387c4b",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "03 Structure",
+   "labelEn": "Framing spacing (floor)",
+   "labelFr": "Espacement de l’ossature (plancher)",
+   "elementTypes": [
+    "Floors and structural slabs"
+   ],
+   "revitCategories": [
+    "Floors",
+    "Structural Foundations"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_Floor_LoadLiveDesign",
    "kind": "shared",
    "guid": "4184e3e5-7ae3-5822-960b-2217fc11208f",
@@ -4996,8 +5104,8 @@
    "name": "OB_IIC",
    "kind": "shared",
    "guid": "a0e15cf3-6a6b-5534-a353-137b3ec58afc",
-   "frenchName": "OB_IIC",
-   "frenchGuid": "a0e15cf3-6a6b-5534-a353-137b3ec58afc",
+   "frenchName": "OB_IIB",
+   "frenchGuid": "9f28ecfd-6d0a-5c4d-8365-b03cffdadb05",
    "dataType": "INTEGER",
    "unit": null,
    "instanceOrType": "type",
@@ -5138,6 +5246,27 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Roof_FramingSpacing",
+   "kind": "shared",
+   "guid": "69de4083-c60d-587a-8a17-14aa460136e4",
+   "frenchName": "OB_Toit_OssatureEspacement",
+   "frenchGuid": "55f0c078-342a-59e7-9f3f-eccb521ee358",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "03 Structure",
+   "labelEn": "Framing spacing (roof)",
+   "labelFr": "Espacement de l’ossature (toit)",
+   "elementTypes": [
+    "Roofs"
+   ],
+   "revitCategories": [
+    "Roofs"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_Span",
    "kind": "shared",
    "guid": "82f59833-01b7-5c30-a602-dc5676f2f269",
@@ -5158,6 +5287,28 @@
     "Structural Framing"
    ],
    "firstRequiredAtLod": "200",
+   "since": "0.1"
+  },
+  {
+   "name": "OB_Wall_FramingSpacing",
+   "kind": "shared",
+   "guid": "68d905b1-ae02-5012-a82d-d39effcee98b",
+   "frenchName": "OB_Mur_OssatureEspacement",
+   "frenchGuid": "74cda796-0534-5884-915d-752d3fb135ab",
+   "dataType": "LENGTH",
+   "unit": "mm",
+   "instanceOrType": "type",
+   "group": "03 Structure",
+   "labelEn": "Framing spacing (wall)",
+   "labelFr": "Espacement de l’ossature (mur)",
+   "elementTypes": [
+    "Interior walls / partitions",
+    "Exterior walls"
+   ],
+   "revitCategories": [
+    "Walls"
+   ],
+   "firstRequiredAtLod": "300",
    "since": "0.1"
   },
   {
@@ -16112,16 +16263,34 @@
    "openbepName": "OB_Fenetre_Evacuation"
   },
   {
+   "name": "OB_FramingSpacing",
+   "language": "en",
+   "usedBy": "Open Building Code",
+   "openbepName": "OB_Wall_FramingSpacing; OB_Floor_FramingSpacing; OB_Roof_FramingSpacing"
+  },
+  {
    "name": "OB_FrontSetback_m",
    "language": "en",
    "usedBy": "Open Building Code",
    "openbepName": "OB_Zoning_SetbackFront"
   },
   {
+   "name": "OB_GlazedArea",
+   "language": "en",
+   "usedBy": "Open Building Code",
+   "openbepName": "OB_Door_GlazingArea"
+  },
+  {
    "name": "OB_GradeElevation_mm",
    "language": "en",
    "usedBy": "Open Building Code",
    "openbepName": "OB_Site_ElevationGrade"
+  },
+  {
+   "name": "OB_GypsumType",
+   "language": "en",
+   "usedBy": "Open Building Code",
+   "openbepName": "OB_Wall_GypsumType; OB_Ceiling_GypsumType; OB_Floor_GypsumType"
   },
   {
    "name": "OB_HauteurMax",
@@ -16134,6 +16303,12 @@
    "language": "en",
    "usedBy": "Open Building Code",
    "openbepName": "OB_Zoning_HeightMax"
+  },
+  {
+   "name": "OB_IIB",
+   "language": "en",
+   "usedBy": "Open Building Code",
+   "openbepName": "OB_IIC"
   },
   {
    "name": "OB_InfillMaxOpening",
@@ -16170,6 +16345,12 @@
    "language": "en",
    "usedBy": "Open Building Code",
    "openbepName": "OB_ExteriorWall_DistanceLimiting"
+  },
+  {
+   "name": "OB_LoadBearing",
+   "language": "en",
+   "usedBy": "Open Building Code",
+   "openbepName": ""
   },
   {
    "name": "OB_LocalSommeil",

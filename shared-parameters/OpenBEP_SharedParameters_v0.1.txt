@@ -67,9 +67,11 @@ PARAM	4e542bbf-e07e-5371-a871-b9e235bfe630	OB_BarrierFreeFeatures	YESNO		2	1	Bar
 PARAM	257502ba-a35d-5cc1-8d44-1767ddfc361b	OB_BirdFriendlyGlazing	YESNO		2	1	Bird-friendly glazing. Glazing treated to reduce bird collisions (CSA A460). Owner property set.	1
 PARAM	07d20136-f20d-54bb-b1e0-620df8a602c8	OB_BuiltIn	YESNO		2	1	Built-in. Item is fixed to the building (casework) rather than loose.	1
 PARAM	9ac0e317-e51c-5a35-888e-0efa17d7d0c6	OB_CeilingSystem	TEXT		2	1	Ceiling system. Ceiling system, tile and suspension type.	1
+PARAM	3c49e149-0769-5c3a-8471-53cdd652b2f8	OB_Ceiling_GypsumType	TEXT		2	1	Gypsum board type (ceiling). Type of gypsum board in the assembly, from a closed list (Type X and Type C are fire-rated). None when the assembly has no gypsum board. Coded values stay in English in every language.	1
 PARAM	1e1420df-eddd-5289-a06e-d65008387d16	OB_CombustibleConstruction	YESNO		2	1	Combustible construction. Assembly contains combustible materials.	1
 PARAM	1e976238-58ba-54b6-9254-119aba553788	OB_CoolingSetPoint	HVAC_TEMPERATURE		2	1	Cooling set-point ( C). Design room temperature in cooling season.	1
 PARAM	9ebf5765-6427-5136-87ea-ea412dc34fb3	OB_CurtainWallSystem	TEXT		2	1	Curtain wall system. Framing system type and depth.	1
+PARAM	9b4189fd-f081-5a41-b772-d1913288c481	OB_Door_GlazingArea	AREA		2	1	Glazing area (door) (m2). Area of glass in the door leaf and sidelights; 0 for a door with no glass. A glazed door counts as an unprotected opening in the exposing building face (NBC 9.10.15).	1
 PARAM	53d0e935-29c2-5c81-9b68-d3ce787865f5	OB_Door_WidthClear	LENGTH		2	1	Clear width (door) (mm). Clear width the building code measures for a door: the clear opening with the door open (stop to leaf), not the nominal leaf width.	1
 PARAM	f5bbfd41-7588-589d-b2cd-38bf1d97da43	OB_Elevator_CarDepthClear	LENGTH		2	1	Car clear depth (mm). Clear depth inside the car.	1
 PARAM	e9874fb5-2959-5250-8ee9-ddfbe2952d53	OB_Elevator_CarHeightClear	LENGTH		2	1	Car clear height (mm). Clear height inside the car.	1
@@ -89,6 +91,7 @@ PARAM	2a9aa623-1d7c-502c-b1af-6bf2dd72c8ef	OB_FireRatingFromInside_min	INTEGER		
 PARAM	31b2daf8-f3ec-546c-90dd-134917396b66	OB_FireRatingFromOutside_min	INTEGER		2	1	Fire-resistance rating, fire from outside (min). Fire-resistance rating with the fire outside the building, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Optional: asked only when the owner switches it on.	1
 PARAM	9b900f8c-f350-59af-817c-bbd907a0f3e6	OB_FireRatingHeadJoint_min	INTEGER		2	1	Head joint fire rating (min). Fire rating of the joint at the top of a rated wall, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Optional: asked only when the owner switches it on.	1
 PARAM	3cb29c9e-e276-5ea7-a404-b803a59f7b46	OB_FirefightersElevator	YESNO		2	1	Firefighters' elevator. Elevator is designated for firefighter use.	1
+PARAM	ea6f5c28-a77e-5e3b-b738-b5bbfcae54b4	OB_Floor_GypsumType	TEXT		2	1	Gypsum board type (floor, ceiling side). Type of gypsum board in the assembly, from a closed list (Type X and Type C are fire-rated). None when the assembly has no gypsum board. Coded values stay in English in every language.	1
 PARAM	fcedcd18-9d58-5920-a5bd-c2612a8e7ef9	OB_FrameMaterial	TEXT		2	1	Frame material. Material of the frame.	1
 PARAM	fe453757-3caa-5f51-a145-373dbc1c84c0	OB_Furniture_DimensionsNominal	TEXT		2	1	Nominal dimensions (mm). Length x depth x height.	1
 PARAM	27e8f099-c062-55ec-b2d5-f6d8986fb157	OB_GlazingMakeUp	TEXT		2	1	Glazing make-up. Glass layers, coatings, gas fill and treatment.	1
@@ -138,6 +141,7 @@ PARAM	50832367-e4e9-5f59-a50e-9ce7dbe8dc95	OB_SupplyInstallResponsibility	TEXT		
 PARAM	04405714-aa0d-50d2-9707-2d5523352390	OB_SurfaceFlameSpreadRating	TEXT		2	1	Surface flame-spread rating. Flame-spread rating of the exposed surface.	1
 PARAM	3f4aa3e5-e7bc-560b-a94f-df543adbb0ac	OB_TactileBraille	YESNO		2	1	Tactile / braille. Sign has tactile characters or braille.	1
 PARAM	0b0fb34c-7091-5851-a2eb-bfcd85a3dcad	OB_UtilityConnections	MULTILINETEXT		2	1	Utility connections. Services the equipment needs.	1
+PARAM	3a920274-c557-592f-b22a-f7cd3f9a1adf	OB_Wall_GypsumType	TEXT		2	1	Gypsum board type (wall). Type of gypsum board in the assembly, from a closed list (Type X and Type C are fire-rated). None when the assembly has no gypsum board. Coded values stay in English in every language.	1
 PARAM	1297f645-f4e7-5384-8619-065ab257fc3d	OB_Window_Egress	YESNO		2	1	Escape window. This window is the way out a room relies on in a fire (NBC 9.9.10.1), so it gets the opening size and sill height checks.	1
 PARAM	0a5b18d5-1dd3-5fee-b222-1284f59d0a3a	OB_Window_OpeningClearArea	AREA		2	1	Clear opening area (m2). Unobstructed area of the opening when the sash is fully open, not the nominal window size. An escape window from a bedroom needs at least 0.35 m2 (NBC 9.9.10.1).	1
 PARAM	b12b81b3-7c8c-53d8-9561-62b1df6a3772	OB_Window_OpeningClearDimensionMin	LENGTH		2	1	Clear opening, smallest side (mm). Smallest side of the unobstructed opening when the sash is fully open. An escape window needs no side smaller than 380 mm (NBC 9.9.10.1).	1
@@ -151,6 +155,7 @@ PARAM	5de5af45-2dc9-5ef6-9964-f3893b5b0bfc	OB_DelegatedDesign	YESNO		3	1	Delegat
 PARAM	cc1f2cd3-2e4f-5b8d-a750-f1648c442d5c	OB_DiameterSection	TEXT		3	1	Diameter / section. Pile diameter or section size.	1
 PARAM	97d9e3d4-3cec-548a-9032-afcd28c95300	OB_DrainageProvisions	MULTILINETEXT		3	1	Drainage provisions. Drainage behind the wall.	1
 PARAM	c3533fc8-a506-5e8a-9fe3-879ef8d3799b	OB_FireProtection	TEXT		3	1	Fire protection. Applied fire protection (spray, board, intumescent) and rating.	1
+PARAM	f0bb0831-882f-57f1-a0cc-f1d589732a0b	OB_Floor_FramingSpacing	LENGTH		3	1	Framing spacing (floor) (mm). Centre-to-centre spacing of the studs, joists or rafters of the assembly (400, 600 mm). The fire-resistance and structural tables of the building code depend on it (NBC 9.10.3).	1
 PARAM	4184e3e5-7ae3-5822-960b-2217fc11208f	OB_Floor_LoadLiveDesign	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
 PARAM	b6390b17-cc67-5d5c-afd1-1dab02b87cfd	OB_Footing_ResistanceBearingDesign	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
 PARAM	5d9fd607-f83c-528a-836c-66c4ab77a011	OB_FrostProtectionDepth	LENGTH		3	1	Frost protection depth (mm). Minimum soil cover or insulation for frost protection. Owner property set.	1
@@ -160,8 +165,10 @@ PARAM	3d23269b-b4ab-51ae-9f44-eee054baad64	OB_Pile_ResistanceAxialDesign	FORCE		
 PARAM	2074b832-f060-5a80-ab49-3d786ae1d317	OB_Rebar_MassTotal	NUMBER		3	1	Total mass (kg). Total mass of reinforcement for take-off.	1
 PARAM	c0c53cb9-79ee-5b97-90d6-fb9f1e6a0024	OB_ReinforcementGrade	TEXT		3	1	Reinforcement grade. Grade of reinforcing steel.	1
 PARAM	eb9df147-79e4-5ff4-a1a3-de4d0b36e8e8	OB_ReinforcementRatio	MASS_DENSITY		3	1	Reinforcement ratio (kg/m3). Reinforcement mass per concrete volume (for cost before detailing).	1
+PARAM	69de4083-c60d-587a-8a17-14aa460136e4	OB_Roof_FramingSpacing	LENGTH		3	1	Framing spacing (roof) (mm). Centre-to-centre spacing of the studs, joists or rafters of the assembly (400, 600 mm). The fire-resistance and structural tables of the building code depend on it (NBC 9.10.3).	1
 PARAM	82f59833-01b7-5c30-a602-dc5676f2f269	OB_Span	LENGTH		3	1	Span (mm). Clear or design span between supports.	1
 PARAM	2bae5797-bbc2-544c-8196-f9e3a186c193	OB_WallSystem	TEXT		3	1	Wall system. Retaining system (cantilever, MSE, gabion, soldier pile ...).	1
+PARAM	68d905b1-ae02-5012-a82d-d39effcee98b	OB_Wall_FramingSpacing	LENGTH		3	1	Framing spacing (wall) (mm). Centre-to-centre spacing of the studs, joists or rafters of the assembly (400, 600 mm). The fire-resistance and structural tables of the building code depend on it (NBC 9.10.3).	1
 PARAM	7ff90dd6-70dc-5fd7-97c3-55b470cb9da4	OB_AccessDoorProvided	YESNO		4	1	Access door provided. Duct access door is provided for inspection and reset. Owner property set.	1
 PARAM	0260cd90-ef56-59c2-a1dd-ad5f936da798	OB_ActuationOperation	TEXT		4	1	Actuation / operation. How the damper is operated (gravity, spring, motorized ...).	1
 PARAM	3afcaac9-6b56-5198-8fd9-f31ee158379c	OB_AirHandler_AirflowOutdoorMin	HVAC_AIR_FLOW		4	1	Minimum outdoor airflow (L/s). Minimum outdoor air (ventilation) rate.	1
