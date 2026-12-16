@@ -1,0 +1,49 @@
+name: Parameter request
+description: Ask OpenBEP for a new shared parameter, or a change to one (Open Building Code and other tools that read OpenBEP's list).
+title: "Parameter request: "
+labels: ["parameter request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OpenBEP names the parameter, gives it a GUID and locks it. It then shows up in
+        https://openbep.com/names/openbep-parameters.json, which your tool reads.
+        Names are subject first, then property: `OB_SmokeAlarm_Interconnected`, not `OB_Interconnected`.
+  - type: input
+    id: proposed
+    attributes:
+      label: Name you'd like (English)
+      placeholder: OB_SmokeAlarm_Interconnected
+    validations:
+      required: true
+  - type: input
+    id: proposed_fr
+    attributes:
+      label: French name, if you have one
+      placeholder: OB_AvertisseurFumee_Interconnecte
+  - type: input
+    id: element_types
+    attributes:
+      label: Element types it goes on
+      placeholder: Smoke alarms; Project information
+    validations:
+      required: true
+  - type: dropdown
+    id: data_type
+    attributes:
+      label: Revit data type
+      options: [YESNO, TEXT, INTEGER, NUMBER, LENGTH, AREA, VOLUME, ANGLE, other (say below)]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What checks or reads it, and why
+      description: The code clause, check or report that needs it, with a link.
+    validations:
+      required: true
+  - type: input
+    id: requested_by
+    attributes:
+      label: Project asking
+      placeholder: Open Building Code
