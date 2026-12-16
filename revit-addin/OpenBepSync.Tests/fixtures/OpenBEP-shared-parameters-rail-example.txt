@@ -12,7 +12,7 @@ GROUP	7	OpenBEP 07 Site and civil
 GROUP	8	OpenBEP 08 Rail, bridges and tunnels
 *PARAM	GUID	NAME	DATATYPE	DATACATEGORY	GROUP	VISIBLE	DESCRIPTION	USERMODIFIABLE
 PARAM	93a71903-5b8d-5f70-9e56-11483977b131	OB_EnergySourceFuel	TEXT		1	1	Energy source / fuel. Fuel or energy source used by the equipment.	1
-PARAM	b75408ba-6a9b-5c84-935d-bffbe4de3f56	OB_GrossWeight	NUMBER		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
+PARAM	08ef7bf2-c79a-532b-9063-f7ec8033113f	OB_Element_WeightGross	NUMBER		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
 PARAM	d39a36f7-38c6-5545-ae7a-0cb680643510	OB_MountingType	TEXT		1	1	Mounting type. How the luminaire is mounted.	1
 PARAM	b112bce4-20a8-5737-9319-51c3f16e05dd	OB_PositionalAccuracy	LENGTH		1	1	Positional accuracy (as-built) (mm). Stated accuracy of the recorded position at LOD 500 (see USIBD LOA).	1
 PARAM	2772f4e1-c7a5-5534-acfd-12cac31cb5ec	OB_StationChainageRange	LENGTH		1	1	Station / chainage range (m). Start and end stations along the reference alignment.	1
@@ -21,9 +21,9 @@ PARAM	3e9e7f2b-992a-5f0e-822f-a121424eb597	OB_CoatingCorrosionProtection	TEXT		3
 PARAM	1fca5d77-2a21-5e17-9fb1-fea6e92270d8	OB_ConcreteCover	LENGTH		3	1	Concrete cover (mm). Nominal concrete cover to reinforcement.	1
 PARAM	fe94060a-4d36-5faf-8a21-5989a403643d	OB_ConcreteExposureClass	TEXT		3	1	Concrete exposure class. Exposure class (CSA A23.1 in Canada).	1
 PARAM	5de5af45-2dc9-5ef6-9964-f3893b5b0bfc	OB_DelegatedDesign	YESNO		3	1	Delegated (supplier) design. Element is designed by the supplier's engineer (joists, trusses, connections, precast).	1
-PARAM	64014356-7498-5321-9015-34a3b1d2bd95	OB_DesignAxialResistance	FORCE		3	1	Design axial resistance (kN). Factored axial resistance per pile.	1
-PARAM	40b48da4-5e7d-5e9c-9be6-a9fa5eb9ed9d	OB_DesignBearingResistance	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
-PARAM	426745f1-bff5-5ab5-b815-200055347310	OB_DesignLiveLoad	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
+PARAM	3d23269b-b4ab-51ae-9f44-eee054baad64	OB_Pile_ResistanceAxialDesign	FORCE		3	1	Design axial resistance (kN). Factored axial resistance per pile.	1
+PARAM	b6390b17-cc67-5d5c-afd1-1dab02b87cfd	OB_Footing_ResistanceBearingDesign	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
+PARAM	4184e3e5-7ae3-5822-960b-2217fc11208f	OB_Floor_LoadLiveDesign	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
 PARAM	cc1f2cd3-2e4f-5b8d-a750-f1648c442d5c	OB_DiameterSection	TEXT		3	1	Diameter / section. Pile diameter or section size.	1
 PARAM	97d9e3d4-3cec-548a-9032-afcd28c95300	OB_DrainageProvisions	MULTILINETEXT		3	1	Drainage provisions. Drainage behind the wall.	1
 PARAM	c3533fc8-a506-5e8a-9fe3-879ef8d3799b	OB_FireProtection	TEXT		3	1	Fire protection. Applied fire protection (spray, board, intumescent) and rating.	1
@@ -45,8 +45,8 @@ PARAM	0137d767-d4eb-582f-9513-235f0e5c5099	OB_NumberOfSockets	NUMBER		6	1	Number
 PARAM	fe104e4d-70e4-554e-b596-afeea8ebfd04	OB_Placing	TEXT		6	1	Placing (ceiling / wall / floor ...). Where the luminaire is placed.	1
 PARAM	d05f6ea2-5e2e-524f-bb23-ef01f5f93c44	OB_PowerSource	TEXT		6	1	Power source. PoE, 24 V or line voltage.	1
 PARAM	bcc1634f-11ae-5e76-b296-ae077b1fd9a7	OB_PrimaryVoltage	ELECTRICAL_POTENTIAL		6	1	Primary voltage (V). Primary voltage.	1
-PARAM	90803070-11cf-5e4e-a5c1-f15b0586a2fe	OB_RatedOutput	ELECTRICAL_POWER		6	1	Rated output (kW). Standby (or prime) rated output.	1
-PARAM	3b09cad1-c083-517b-89fa-f794d9b589b9	OB_RatedApparentPower	ELECTRICAL_APPARENT_POWER		6	1	Rated power (kVA). Rated apparent power.	1
+PARAM	62a1b751-ba3a-54f9-a89f-84a772eae8df	OB_Generator_OutputRated	ELECTRICAL_POWER		6	1	Rated output (kW). Standby (or prime) rated output.	1
+PARAM	7de326a5-e5c1-5c80-895a-7b931ad0ef04	OB_Transformer_PowerApparentRated	ELECTRICAL_APPARENT_POWER		6	1	Rated power (kVA). Rated apparent power.	1
 PARAM	c85e628c-7857-51f0-b6c7-36fc97bdc96c	OB_SecondaryVoltage	ELECTRICAL_POTENTIAL		6	1	Secondary voltage (V). Secondary voltage.	1
 PARAM	4f2e244a-91aa-58d0-afca-c8a5b7b3eaa2	OB_SecurityZone	TEXT		6	1	Security zone. Security zone the device controls or monitors. Owner property set.	1
 PARAM	51ba43d1-70c1-52df-93e9-9f102a6048d8	OB_SwitchFunction	TEXT		6	1	Switch function. On/off, two-way, dimmer ...	1
@@ -65,7 +65,7 @@ PARAM	3603e3f5-adca-57bc-9f19-748f3b17a6f7	OB_CurbType	TEXT		7	1	Curb type. Curb
 PARAM	8db7bbb6-3076-5b03-9d3d-df5ba1e64e51	OB_CutFillVolumes	VOLUME		7	1	Cut / fill volumes (m3). Earthworks quantities.	1
 PARAM	948a50cd-76f9-5c2f-a607-9a9b6932ec5b	OB_Depth	LENGTH		7	1	Depth (m). Rim to invert depth.	1
 PARAM	c0b770e1-db00-5c40-9836-54a111b63ebe	OB_DepthOfCover	LENGTH		7	1	Depth of cover (mm). Minimum cover over the crown.	1
-PARAM	167c6fe0-4f4a-5de9-902b-33b3ed7bcaa4	OB_DesignSpeed	NUMBER		7	1	Design speed (km/h). Design speed of the road segment.	1
+PARAM	23ffc6f2-f68a-548d-b73e-3a56fdb4f58d	OB_Road_SpeedDesign	NUMBER		7	1	Design speed (km/h). Design speed of the road segment.	1
 PARAM	5a52b401-ac2a-528d-b25c-c14c62950f96	OB_DropStructure	YESNO		7	1	Drop structure. Chamber includes a backdrop / drop pipe.	1
 PARAM	d1a0f61c-00b8-536c-ba1f-4edb5166e2b3	OB_EndTerminal	TEXT		7	1	End terminal. Terminal type (if element is a terminal).	1
 PARAM	77dade24-dfc8-5159-877f-51f4a828386a	OB_FromToStructure	TEXT		7	1	From / to structure. Upstream and downstream structures (network topology).	1
@@ -95,7 +95,7 @@ PARAM	48dff494-d3cb-5aae-aa05-cf8eb7c8c406	OB_BallastedTrack	YESNO		8	1	Ballaste
 PARAM	49097711-ebf9-57f8-b2a3-e57f73b9a8db	OB_Cant	LENGTH		8	1	Cant (superelevation) (mm). Applied cant on curves (from the cant alignment).	1
 PARAM	c5fd7195-4641-5fc4-9954-63d2cdb6dbf3	OB_ContactWireHeight	LENGTH		8	1	Contact wire height (mm). Nominal contact wire height above top of rail.	1
 PARAM	bc2f7199-cd10-53dc-8807-850eae7db354	OB_ContinuousWeldedRail	YESNO		8	1	Continuous welded rail. Track uses continuous welded rail.	1
-PARAM	88df1f47-eb32-5364-8a98-edf4a963eb15	OB_DesignCodeAndLiveLoad	TEXT		8	1	Design code and live load. Design code edition and live-load model.	1
+PARAM	77f01710-d9e0-518a-9633-abe6ac758e7d	OB_Bridge_LoadLiveDesignCode	TEXT		8	1	Design code and live load. Design code edition and live-load model.	1
 PARAM	ddcfe105-f96d-5a54-8df1-33acf7027dbe	OB_DesignMovementRange	TEXT		8	1	Design movement range (mm). Longitudinal and transverse movement range.	1
 PARAM	f0d18794-bda0-5b99-aa15-7eb484d81612	OB_DisplacementAccommodated	YESNO		8	1	Displacement accommodated. Bearing allows translation.	1
 PARAM	572fafe0-1704-56f9-9dcf-16fa998abaf3	OB_DivergingRadius	LENGTH		8	1	Diverging radius (m). Radius of the diverging route.	1
@@ -117,7 +117,7 @@ PARAM	b1dd2b48-52e7-513c-9dd5-366fe01064b1	OB_PoleStrength	TEXT		8	1	Pole streng
 PARAM	8b88a052-e171-561d-98ae-8629ec706603	OB_Prestressing	TEXT		8	1	Prestressing. Prestressing method, strand and jacking stress.	1
 PARAM	983152be-b726-5167-a42b-236f39c0701f	OB_RailSection	TEXT		8	1	Rail section. Rail profile designation.	1
 PARAM	57c90d7b-4f7d-5d95-892a-b446ec10c93f	OB_ReferenceAlignment	TEXT		8	1	Reference alignment. Name of the alignment the element is positioned along.	1
-PARAM	ff6e8196-f8d0-5ae9-b093-196b648aec47	OB_RequiredSightingDistance	LENGTH		8	1	Required sighting distance (m). Distance from which the aspect must be visible.	1
+PARAM	494fdf11-367b-5c03-b8a5-2bbfd5d8fbe0	OB_RailSignal_DistanceSightingRequired	LENGTH		8	1	Required sighting distance (m). Distance from which the aspect must be visible.	1
 PARAM	871e1351-24f2-56fc-abd7-ea7065eaec28	OB_RingSegmentType	TEXT		8	1	Ring / segment type. Ring layout and segment designation.	1
 PARAM	9149a6a4-04ae-5402-91de-19afba4936ba	OB_RotationAccommodated	YESNO		8	1	Rotation accommodated. Bearing allows rotation.	1
 PARAM	b353d336-87a9-5331-b5dd-89ff6ff2e12b	OB_ScourProtection	TEXT		8	1	Scour protection. Scour countermeasure and design scour depth.	1

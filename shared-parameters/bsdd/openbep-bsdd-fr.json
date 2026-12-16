@@ -352,9 +352,34 @@
    "Definition": "Gamme d’aéronefs que la passerelle doit atteindre, par lettre de code de référence d’aérodrome ou par type d’aéronef."
   },
   {
+   "Code": "OB_AirHandler_AirflowOutdoorMin",
+   "Name": "Débit d'air neuf minimal",
+   "Definition": "Débit minimal d’air extérieur (ventilation)."
+  },
+  {
+   "Code": "OB_AirHandler_AirflowSupplyDesign",
+   "Name": "Débit d'air soufflé",
+   "Definition": "Débit d’air d’alimentation de conception. IFC n’a pas de propriété de débit au niveau de l’UTA; utilisez un jeu de propriétés du donneur d’ouvrage ou le ventilateur d’alimentation (Pset_FanTypeCommon.NominalAirFlowRate)."
+  },
+  {
+   "Code": "OB_AirHandler_CapacityCoolingTotal",
+   "Name": "Puissance frigorifique",
+   "Definition": "Puissance frigorifique totale de conception."
+  },
+  {
+   "Code": "OB_AirHandler_PressureStaticExternal",
+   "Name": "Pression statique externe",
+   "Definition": "Pression statique externe de conception."
+  },
+  {
    "Code": "OB_AirLeakageRate",
    "Name": "Taux d'infiltration d'air",
    "Definition": "Infiltration d’air mesurée à l’essai pour l’ensemble."
+  },
+  {
+   "Code": "OB_AirTerminal_NoiseCriterion",
+   "Name": "Critère de bruit (NC)",
+   "Definition": "NC du fabricant au débit d’air de conception. Aucune propriété IFC standard - jeu de propriétés du donneur d’ouvrage."
   },
   {
    "Code": "OB_Ampacity",
@@ -370,6 +395,11 @@
    "Code": "OB_ASTC",
    "Name": "Indice de transmission du son apparent (ITSA)",
    "Definition": "Indice de transmission du son apparent de la séparation entre usages, transmissions latérales comprises, un nombre entier de 20 à 80."
+  },
+  {
+   "Code": "OB_BaggageSystem_ThroughputDesign",
+   "Name": "Débit de conception",
+   "Definition": "Nombre de bagages par heure que la section est conçue pour transporter."
   },
   {
    "Code": "OB_BaggageSystemFunction",
@@ -457,6 +487,16 @@
    "Definition": "Genre de passerelle (autopropulsée, à chargement par le nez, fixe, au-dessus de l’aile) et nombre de sections de tunnel."
   },
   {
+   "Code": "OB_Boiler_TemperatureSupplyDesign",
+   "Name": "Température d'alimentation de conception",
+   "Definition": "Température de l’eau de sortie de calcul."
+  },
+  {
+   "Code": "OB_Bridge_LoadLiveDesignCode",
+   "Name": "Norme de calcul et charge routière",
+   "Definition": "Édition de la norme de calcul et modèle de charge vive."
+  },
+  {
    "Code": "OB_Building_Area",
    "Name": "Aire de bâtiment",
    "Definition": "Aire de bâtiment au sens du code : la plus grande surface horizontale du bâtiment au-dessus du niveau moyen du sol, à l’intérieur des murs extérieurs. Elle détermine si la partie 3 ou la partie 9 s’applique, et de nombreuses exigences en sécurité incendie."
@@ -507,24 +547,14 @@
    "Definition": "Mode de régulation du débit du ventilateur."
   },
   {
-   "Code": "OB_CarClearDepth",
-   "Name": "Profondeur libre de la cabine",
-   "Definition": "Profondeur libre à l’intérieur de la cabine."
-  },
-  {
-   "Code": "OB_CarClearHeight",
-   "Name": "Hauteur libre de la cabine",
-   "Definition": "Hauteur libre à l’intérieur de la cabine."
-  },
-  {
-   "Code": "OB_CarClearWidth",
-   "Name": "Largeur libre de la cabine",
-   "Definition": "Largeur libre à l’intérieur de la cabine."
-  },
-  {
    "Code": "OB_CatalogueArticleNumber",
    "Name": "Numéro d'article",
    "Definition": "Code de commande complet du produit."
+  },
+  {
+   "Code": "OB_Ceiling_GypsumType",
+   "Name": "Type de plaque de plâtre (plafond)",
+   "Definition": "Type de plaque de plâtre de l’assemblage, choisi dans une liste fermée (Type X et Type C sont résistantes au feu). None quand l’assemblage n’a pas de plaque de plâtre. Les valeurs codées restent en anglais dans toutes les langues."
   },
   {
    "Code": "OB_CeilingSystem",
@@ -580,6 +610,21 @@
    "Code": "OB_ConcreteExposureClass",
    "Name": "Classe d'exposition",
    "Definition": "Classe d’exposition (CSA A23.1 au Canada)."
+  },
+  {
+   "Code": "OB_Conductor_ClearanceGroundMin",
+   "Name": "Dégagement minimal au sol",
+   "Definition": "Hauteur de calcul la plus basse du conducteur au-dessus du sol ou de l’objet croisé dans la portée."
+  },
+  {
+   "Code": "OB_Conductor_SagDesign",
+   "Name": "Flèche de calcul",
+   "Definition": "Flèche de la portée dans le cas de charge qui détermine le dégagement : température maximale du conducteur ou verglas."
+  },
+  {
+   "Code": "OB_Conductor_TensionDesign",
+   "Name": "Tension mécanique de calcul",
+   "Definition": "Tension mécanique maximale de calcul du conducteur, dans le cas de charge déterminant."
   },
   {
    "Code": "OB_ConductorsPerPhase",
@@ -647,6 +692,11 @@
    "Definition": "Température de calcul de la pièce en saison de climatisation."
   },
   {
+   "Code": "OB_CoolingTower_TemperatureWetBulbDesign",
+   "Name": "Température humide de calcul",
+   "Definition": "Température humide de calcul de l’air ambiant."
+  },
+  {
    "Code": "OB_CoordinateReferenceSystem",
    "Name": "Système de référence de coordonnées",
    "Definition": "Système de référence horizontal et projection, et système de référence vertical."
@@ -672,7 +722,7 @@
    "Definition": "Configuration de la prise de courant (CSA C22.2 No. 42)."
   },
   {
-   "Code": "OB_CulvertClearDepth",
+   "Code": "OB_Culvert_DepthClear",
    "Name": "Hauteur libre du ponceau",
    "Definition": "Hauteur libre d’un ponceau."
   },
@@ -697,6 +747,16 @@
    "Definition": "Quantités de terrassement."
   },
   {
+   "Code": "OB_Damper_AirflowNominal",
+   "Name": "Débit d'air nominal",
+   "Definition": "Débit d’air nominal traversant le volet."
+  },
+  {
+   "Code": "OB_Damper_RatingDynamicStatic",
+   "Name": "Homologation dynamique / statique",
+   "Definition": "Indique si le volet coupe-feu est homologué pour se fermer contre l’écoulement d’air."
+  },
+  {
    "Code": "OB_DelegatedDesign",
    "Name": "Conception déléguée",
    "Definition": "L’élément est conçu par l’ingénieur du fournisseur (poutrelles, fermes, assemblages, préfabriqué)."
@@ -710,81 +770,6 @@
    "Code": "OB_DepthOfCover",
    "Name": "Profondeur de recouvrement",
    "Definition": "Recouvrement minimal au-dessus de la couronne."
-  },
-  {
-   "Code": "OB_DesignAxialResistance",
-   "Name": "Résistance axiale pondérée",
-   "Definition": "Résistance axiale pondérée par pieu."
-  },
-  {
-   "Code": "OB_DesignBearingResistance",
-   "Name": "Résistance pondérée du sol",
-   "Definition": "Capacité portante du sol selon le rapport géotechnique."
-  },
-  {
-   "Code": "OB_DesignCodeAndLiveLoad",
-   "Name": "Norme de calcul et charge routière",
-   "Definition": "Édition de la norme de calcul et modèle de charge vive."
-  },
-  {
-   "Code": "OB_DesignFlowPrimary",
-   "Name": "Débit de conception, côté primaire",
-   "Definition": "Débit de calcul du côté primaire. Aucune propriété IFC commune."
-  },
-  {
-   "Code": "OB_DesignFlowSecondary",
-   "Name": "Débit de conception, côté secondaire",
-   "Definition": "Débit de calcul du côté secondaire. Aucune propriété IFC commune."
-  },
-  {
-   "Code": "OB_DesignHead",
-   "Name": "Hauteur manométrique",
-   "Definition": "Hauteur manométrique totale au débit de calcul. Aucune propriété IFC commune."
-  },
-  {
-   "Code": "OB_DesignLineLoad",
-   "Name": "Charge de calcul",
-   "Definition": "Charge horizontale de calcul sur le garde-corps. Jeu de propriétés du donneur d’ouvrage."
-  },
-  {
-   "Code": "OB_DesignLiveLoad",
-   "Name": "Surcharge d'utilisation",
-   "Definition": "Surcharge prescrite utilisée pour la conception (CNB, partie 4). Jeu de propriétés du donneur d’ouvrage."
-  },
-  {
-   "Code": "OB_DesignSag",
-   "Name": "Flèche de calcul",
-   "Definition": "Flèche de la portée dans le cas de charge qui détermine le dégagement : température maximale du conducteur ou verglas."
-  },
-  {
-   "Code": "OB_DesignSpeed",
-   "Name": "Vitesse de base",
-   "Definition": "Vitesse de conception du tronçon de route."
-  },
-  {
-   "Code": "OB_DesignSupplyAirflow",
-   "Name": "Débit d'air soufflé",
-   "Definition": "Débit d’air d’alimentation de conception. IFC n’a pas de propriété de débit au niveau de l’UTA; utilisez un jeu de propriétés du donneur d’ouvrage ou le ventilateur d’alimentation (Pset_FanTypeCommon.NominalAirFlowRate)."
-  },
-  {
-   "Code": "OB_DesignSupplyTemperature",
-   "Name": "Température d'alimentation de conception",
-   "Definition": "Température de l’eau de sortie de calcul."
-  },
-  {
-   "Code": "OB_DesignTension",
-   "Name": "Tension mécanique de calcul",
-   "Definition": "Tension mécanique maximale de calcul du conducteur, dans le cas de charge déterminant."
-  },
-  {
-   "Code": "OB_DesignThroughput",
-   "Name": "Débit de conception",
-   "Definition": "Nombre de bagages par heure que la section est conçue pour transporter."
-  },
-  {
-   "Code": "OB_DesignWetBulbTemperature",
-   "Name": "Température humide de calcul",
-   "Definition": "Température humide de calcul de l’air ambiant."
   },
   {
    "Code": "OB_DetectionSetPoint",
@@ -812,7 +797,12 @@
    "Definition": "Vitesse maximale sur la voie déviée."
   },
   {
-   "Code": "OB_Door_ClearWidth",
+   "Code": "OB_Door_GlazingArea",
+   "Name": "Surface vitrée",
+   "Definition": "Surface de verre du vantail et des panneaux latéraux; 0 pour une porte sans verre. Une porte vitrée compte comme une baie non protégée dans la façade de rayonnement (CNB 9.10.15)."
+  },
+  {
+   "Code": "OB_Door_WidthClear",
    "Name": "Largeur libre",
    "Definition": "Largeur libre d’une porte au sens du code : l’ouverture libre porte ouverte (de la butée au vantail), et non la largeur nominale du vantail."
   },
@@ -842,11 +832,6 @@
    "Definition": "Nombre, diamètre et enrobage des conduits du massif."
   },
   {
-   "Code": "OB_DynamicStaticRating",
-   "Name": "Homologation dynamique / statique",
-   "Definition": "Indique si le volet coupe-feu est homologué pour se fermer contre l’écoulement d’air."
-  },
-  {
    "Code": "OB_EdgeOffsetFromTrack",
    "Name": "Distance du bord à l'axe de la voie",
    "Definition": "Distance horizontale entre l’axe de la voie et la bordure du quai. Jeu de propriétés du donneur d’ouvrage."
@@ -865,6 +850,51 @@
    "Code": "OB_ElectricalPhase",
    "Name": "Phase électrique",
    "Definition": "Phase à laquelle appartient l’appareil monophasé (A, B ou C), ou 3 pour un appareil triphasé."
+  },
+  {
+   "Code": "OB_Element_VoltageRatedMax",
+   "Name": "Tension assignée maximale",
+   "Definition": "Tension de réseau la plus élevée pour laquelle l’équipement est assigné."
+  },
+  {
+   "Code": "OB_Element_VoltageSystemNominal",
+   "Name": "Tension nominale du réseau",
+   "Definition": "Tension nominale du réseau auquel l’équipement est raccordé."
+  },
+  {
+   "Code": "OB_Element_WeightGross",
+   "Name": "Poids brut",
+   "Definition": "Poids d’expédition / en service utilisé pour la structure, le levage et la logistique de préfabrication."
+  },
+  {
+   "Code": "OB_Elevator_CarDepthClear",
+   "Name": "Profondeur libre de la cabine",
+   "Definition": "Profondeur libre à l’intérieur de la cabine."
+  },
+  {
+   "Code": "OB_Elevator_CarHeightClear",
+   "Name": "Hauteur libre de la cabine",
+   "Definition": "Hauteur libre à l’intérieur de la cabine."
+  },
+  {
+   "Code": "OB_Elevator_CarWidthClear",
+   "Name": "Largeur libre de la cabine",
+   "Definition": "Largeur libre à l’intérieur de la cabine."
+  },
+  {
+   "Code": "OB_Elevator_LoadRated",
+   "Name": "Charge nominale",
+   "Definition": "Charge nominale de la cabine."
+  },
+  {
+   "Code": "OB_Elevator_PassengersRated",
+   "Name": "Nombre de passagers",
+   "Definition": "Nombre nominal de passagers."
+  },
+  {
+   "Code": "OB_Elevator_SpeedRated",
+   "Name": "Vitesse nominale",
+   "Definition": "Vitesse nominale de la cabine ou des marches."
   },
   {
    "Code": "OB_EmbodiedCarbon",
@@ -907,14 +937,19 @@
    "Definition": "Le mur se prolonge jusqu’à la sous-face de la structure au-dessus."
   },
   {
-   "Code": "OB_ExternalStaticPressure",
-   "Name": "Pression statique externe",
-   "Definition": "Pression statique externe de conception."
-  },
-  {
    "Code": "OB_FaceType",
    "Name": "Type de face",
    "Definition": "Type de face du diffuseur / de la grille."
+  },
+  {
+   "Code": "OB_Fan_PressureStatic",
+   "Name": "Pression statique",
+   "Definition": "Pression statique de calcul."
+  },
+  {
+   "Code": "OB_Fan_SpeedNominal",
+   "Name": "Vitesse de rotation nominale",
+   "Definition": "Vitesse nominale de l’arbre."
   },
   {
    "Code": "OB_FanArrangement",
@@ -1032,6 +1067,21 @@
    "Definition": "Débit d’eau d’un robinet, d’une douche ou d’un autre appareil à écoulement (crédits d’efficacité hydrique et énergétique). Inscrire 0 pour un appareil qui ne fait que chasser."
   },
   {
+   "Code": "OB_Floor_FramingSpacing",
+   "Name": "Espacement de l’ossature",
+   "Definition": "Entraxe des montants, solives ou chevrons de l’assemblage (400, 600 mm). Les tableaux de résistance au feu et de structure du code du bâtiment en dépendent (CNB 9.10.3)."
+  },
+  {
+   "Code": "OB_Floor_GypsumType",
+   "Name": "Type de plaque de plâtre (plancher, côté plafond)",
+   "Definition": "Type de plaque de plâtre de l’assemblage, choisi dans une liste fermée (Type X et Type C sont résistantes au feu). None quand l’assemblage n’a pas de plaque de plâtre. Les valeurs codées restent en anglais dans toutes les langues."
+  },
+  {
+   "Code": "OB_Floor_LoadLiveDesign",
+   "Name": "Surcharge d'utilisation",
+   "Definition": "Surcharge prescrite utilisée pour la conception (CNB, partie 4). Jeu de propriétés du donneur d’ouvrage."
+  },
+  {
    "Code": "OB_FlowArrangement",
    "Name": "Disposition des écoulements",
    "Definition": "Contre-courant, courant croisé ou courant parallèle."
@@ -1045,6 +1095,11 @@
    "Code": "OB_FlushVolume",
    "Name": "Volume de chasse",
    "Definition": "Eau utilisée par chasse (crédits d’efficacité hydrique). Inscrire 0 pour un appareil sans chasse."
+  },
+  {
+   "Code": "OB_Footing_ResistanceBearingDesign",
+   "Name": "Résistance pondérée du sol",
+   "Definition": "Capacité portante du sol selon le rapport géotechnique."
   },
   {
    "Code": "OB_FromToStructure",
@@ -1072,6 +1127,11 @@
    "Definition": "Coefficient de performance nominal."
   },
   {
+   "Code": "OB_Furniture_DimensionsNominal",
+   "Name": "Dimensions nominales",
+   "Definition": "Longueur x profondeur x hauteur."
+  },
+  {
    "Code": "OB_GasketWaterproofing",
    "Name": "Joint / étanchéité",
    "Definition": "Système d’étanchéité entre voussoirs."
@@ -1080,6 +1140,11 @@
    "Code": "OB_GateNumber",
    "Name": "Numéro de porte",
    "Definition": "Porte desservie par la passerelle."
+  },
+  {
+   "Code": "OB_Generator_OutputRated",
+   "Name": "Puissance assignée",
+   "Definition": "Puissance assignée en secours (ou en service principal)."
   },
   {
    "Code": "OB_GeneratorEfficiencyPercent",
@@ -1102,19 +1167,14 @@
    "Definition": "Couches de verre, revêtements, gaz de remplissage et traitement."
   },
   {
-   "Code": "OB_GrossFloorArea",
-   "Name": "Superficie brute",
-   "Definition": "Superficie brute mesurée."
-  },
-  {
-   "Code": "OB_GrossWeight",
-   "Name": "Poids brut",
-   "Definition": "Poids d’expédition / en service utilisé pour la structure, le levage et la logistique de préfabrication."
-  },
-  {
    "Code": "OB_GroundFaultProtected",
    "Name": "Protégé par DDFT",
    "Definition": "L’appareil est un disjoncteur différentiel de fuite à la terre ou est protégé par un tel dispositif."
+  },
+  {
+   "Code": "OB_Grounding_ResistanceMeasured",
+   "Name": "Résistance de terre mesurée",
+   "Definition": "Résistance de la grille de mise à la terre mesurée après l’installation."
   },
   {
    "Code": "OB_GroundPower400Hz",
@@ -1122,9 +1182,14 @@
    "Definition": "La passerelle porte un groupe de parc 400 Hz pour l’avion stationné."
   },
   {
-   "Code": "OB_Guard_InfillMaxOpening",
+   "Code": "OB_Guard_InfillOpeningMax",
    "Name": "Plus grande ouverture du remplissage",
    "Definition": "Plus grande ouverture entre les barreaux ou à travers le remplissage. Un garde-corps doit arrêter une sphère de 100 mm (CNB 9.8.8.5)."
+  },
+  {
+   "Code": "OB_Guard_LoadLineDesign",
+   "Name": "Charge de calcul",
+   "Definition": "Charge horizontale de calcul sur le garde-corps. Jeu de propriétés du donneur d’ouvrage."
   },
   {
    "Code": "OB_Hand",
@@ -1165,6 +1230,16 @@
    "Code": "OB_Headroom",
    "Name": "Échappée",
    "Definition": "Échappée libre au-dessus de la surface de circulation."
+  },
+  {
+   "Code": "OB_HeatExchanger_FlowPrimaryDesign",
+   "Name": "Débit de conception, côté primaire",
+   "Definition": "Débit de calcul du côté primaire. Aucune propriété IFC commune."
+  },
+  {
+   "Code": "OB_HeatExchanger_FlowSecondaryDesign",
+   "Name": "Débit de conception, côté secondaire",
+   "Definition": "Débit de calcul du côté secondaire. Aucune propriété IFC commune."
   },
   {
    "Code": "OB_HeatGainToSpace",
@@ -1397,34 +1472,9 @@
    "Definition": "Débit d’eau d’appoint."
   },
   {
-   "Code": "OB_MaximumContinuousOperatingVoltage",
-   "Name": "Tension maximale de régime permanent",
-   "Definition": "Tension la plus élevée qu’un parafoudre supporte en continu."
-  },
-  {
-   "Code": "OB_MeasuredGroundResistance",
-   "Name": "Résistance de terre mesurée",
-   "Definition": "Résistance de la grille de mise à la terre mesurée après l’installation."
-  },
-  {
    "Code": "OB_MemberSpaces",
    "Name": "Locaux membres",
    "Definition": "Espaces regroupés dans la zone (IfcRelAssignsToGroup)."
-  },
-  {
-   "Code": "OB_MinimumClearanceToGround",
-   "Name": "Dégagement minimal au sol",
-   "Definition": "Hauteur de calcul la plus basse du conducteur au-dessus du sol ou de l’objet croisé dans la portée."
-  },
-  {
-   "Code": "OB_MinimumMaximumAirflow",
-   "Name": "Débit d'air minimal / maximal",
-   "Definition": "Plage de débit d’air réglée lors de la mise en service."
-  },
-  {
-   "Code": "OB_MinimumOutdoorAirflow",
-   "Name": "Débit d'air neuf minimal",
-   "Definition": "Débit minimal d’air extérieur (ventilation)."
   },
   {
    "Code": "OB_MixMaterialSpecification",
@@ -1460,36 +1510,6 @@
    "Code": "OB_NetworkHeadEndReference",
    "Name": "Référence réseau / centrale",
    "Definition": "Port de commutateur, adresse IP ou centrale à laquelle l’appareil est relié. Jeu de propriétés du donneur d’ouvrage."
-  },
-  {
-   "Code": "OB_NoiseCriterionAtDesignFlow",
-   "Name": "Critère de bruit (NC)",
-   "Definition": "NC du fabricant au débit d’air de conception. Aucune propriété IFC standard - jeu de propriétés du donneur d’ouvrage."
-  },
-  {
-   "Code": "OB_NominalAirflow",
-   "Name": "Débit d'air nominal",
-   "Definition": "Débit d’air nominal traversant le volet."
-  },
-  {
-   "Code": "OB_NominalLength",
-   "Name": "Longueur nominale",
-   "Definition": "Longueur nominale."
-  },
-  {
-   "Code": "OB_NominalSpeedRpm",
-   "Name": "Vitesse de rotation nominale",
-   "Definition": "Vitesse nominale de l’arbre."
-  },
-  {
-   "Code": "OB_NominalSystemVoltage",
-   "Name": "Tension nominale du réseau",
-   "Definition": "Tension nominale du réseau auquel l’équipement est raccordé."
-  },
-  {
-   "Code": "OB_NominalWidth",
-   "Name": "Largeur nominale",
-   "Definition": "Largeur nominale."
   },
   {
    "Code": "OB_NonSlipSurface",
@@ -1617,6 +1637,11 @@
    "Definition": "Marque de pièce du fabricant."
   },
   {
+   "Code": "OB_Pile_ResistanceAxialDesign",
+   "Name": "Résistance axiale pondérée",
+   "Definition": "Résistance axiale pondérée par pieu."
+  },
+  {
    "Code": "OB_PipeClass",
    "Name": "Classe de tuyau",
    "Definition": "Classe de tuyau, DR / SDR ou classe de résistance."
@@ -1635,6 +1660,16 @@
    "Code": "OB_PlatformLength",
    "Name": "Longueur du quai",
    "Definition": "Longueur utile du quai."
+  },
+  {
+   "Code": "OB_PlumbingFixture_LengthNominal",
+   "Name": "Longueur nominale",
+   "Definition": "Longueur nominale."
+  },
+  {
+   "Code": "OB_PlumbingFixture_WidthNominal",
+   "Name": "Largeur nominale",
+   "Definition": "Largeur nominale."
   },
   {
    "Code": "OB_PointMachines",
@@ -1665,6 +1700,11 @@
    "Code": "OB_PowerSource",
    "Name": "Source d'alimentation",
    "Definition": "PoE, 24 V ou tension secteur."
+  },
+  {
+   "Code": "OB_PowerTransformer_PowerRatedByCoolingMode",
+   "Name": "Puissance assignée par mode de refroidissement",
+   "Definition": "Puissance assignée du transformateur ou de l’inductance dans chaque mode de refroidissement."
   },
   {
    "Code": "OB_PreconditionedAirUnit",
@@ -1707,49 +1747,24 @@
    "Definition": "Rôle de l’armoire ou de l’appareil dans le système de protection et de commande."
   },
   {
+   "Code": "OB_Pump_HeadDesign",
+   "Name": "Hauteur manométrique",
+   "Definition": "Hauteur manométrique totale au débit de calcul. Aucune propriété IFC commune."
+  },
+  {
    "Code": "OB_RailSection",
    "Name": "Profil de rail",
    "Definition": "Désignation du profil de rail."
   },
   {
-   "Code": "OB_RatedApparentPower",
-   "Name": "Puissance assignée",
-   "Definition": "Puissance apparente assignée."
+   "Code": "OB_RailSignal_DistanceSightingRequired",
+   "Name": "Distance de visibilité requise",
+   "Definition": "Distance à partir de laquelle l’indication du signal doit être visible."
   },
   {
-   "Code": "OB_RatedContinuousCurrent",
-   "Name": "Courant assigné en service continu",
-   "Definition": "Courant que l’équipement transporte en continu."
-  },
-  {
-   "Code": "OB_RatedLoad",
-   "Name": "Charge nominale",
-   "Definition": "Charge nominale de la cabine."
-  },
-  {
-   "Code": "OB_RatedMaximumVoltage",
-   "Name": "Tension assignée maximale",
-   "Definition": "Tension de réseau la plus élevée pour laquelle l’équipement est assigné."
-  },
-  {
-   "Code": "OB_RatedOutput",
-   "Name": "Puissance assignée",
-   "Definition": "Puissance assignée en secours (ou en service principal)."
-  },
-  {
-   "Code": "OB_RatedPassengers",
-   "Name": "Nombre de passagers",
-   "Definition": "Nombre nominal de passagers."
-  },
-  {
-   "Code": "OB_RatedPowerByCoolingMode",
-   "Name": "Puissance assignée par mode de refroidissement",
-   "Definition": "Puissance assignée du transformateur ou de l’inductance dans chaque mode de refroidissement."
-  },
-  {
-   "Code": "OB_RatedSpeed",
-   "Name": "Vitesse nominale",
-   "Definition": "Vitesse nominale de la cabine ou des marches."
+   "Code": "OB_Rebar_MassTotal",
+   "Name": "Masse totale",
+   "Definition": "Masse totale d’armature pour le métré."
   },
   {
    "Code": "OB_RecoveryRate",
@@ -1797,16 +1812,6 @@
    "Definition": "Température de déclenchement du fusible thermique ou du capteur."
   },
   {
-   "Code": "OB_RequiredIlluminance",
-   "Name": "Éclairement requis",
-   "Definition": "Éclairement à maintenir visé. Appartient à l’ESPACE, pas au luminaire (le GRD de la SQI place « Nombre de LUX » sur l’appareil)."
-  },
-  {
-   "Code": "OB_RequiredSightingDistance",
-   "Name": "Distance de visibilité requise",
-   "Definition": "Distance à partir de laquelle l’indication du signal doit être visible."
-  },
-  {
    "Code": "OB_Response",
    "Name": "Réponse",
    "Definition": "Réponse normale ou rapide."
@@ -1837,14 +1842,29 @@
    "Definition": "Disposition de l’anneau et désignation des voussoirs."
   },
   {
+   "Code": "OB_Road_SpeedDesign",
+   "Name": "Vitesse de base",
+   "Definition": "Vitesse de conception du tronçon de route."
+  },
+  {
+   "Code": "OB_Roof_FramingSpacing",
+   "Name": "Espacement de l’ossature",
+   "Definition": "Entraxe des montants, solives ou chevrons de l’assemblage (400, 600 mm). Les tableaux de résistance au feu et de structure du code du bâtiment en dépendent (CNB 9.10.3)."
+  },
+  {
    "Code": "OB_RoofingMembraneSystem",
    "Name": "Système de membrane de toiture",
    "Definition": "Type de membrane de la toiture."
   },
   {
-   "Code": "OB_Room_ClearWidth",
-   "Name": "Largeur libre",
-   "Definition": "Plus petite largeur libre d’un corridor, d’un couloir ou d’un escalier d’issue entre les surfaces finies, mesurée comme le prévoit le code."
+   "Code": "OB_Room_AreaFloorGross",
+   "Name": "Superficie brute",
+   "Definition": "Superficie brute mesurée."
+  },
+  {
+   "Code": "OB_Room_IlluminanceRequired",
+   "Name": "Éclairement requis",
+   "Definition": "Éclairement à maintenir visé. Appartient à l’ESPACE, pas au luminaire (le GRD de la SQI place « Nombre de LUX » sur l’appareil)."
   },
   {
    "Code": "OB_Room_Sleeping",
@@ -1860,6 +1880,11 @@
    "Code": "OB_Room_Use",
    "Name": "Usage du local",
    "Definition": "L’usage du local, choisi dans une liste fermée, pour qu’un outil de vérification du code sache quel local est une chambre, une cuisine, un garage, un corridor commun ou un escalier d’issue sans le deviner à partir du nom du local. Les valeurs codées restent en anglais dans toutes les langues."
+  },
+  {
+   "Code": "OB_Room_WidthClear",
+   "Name": "Largeur libre",
+   "Definition": "Plus petite largeur libre d’un corridor, d’un couloir ou d’un escalier d’issue entre les surfaces finies, mesurée comme le prévoit le code."
   },
   {
    "Code": "OB_RotationAccommodated",
@@ -2057,11 +2082,6 @@
    "Definition": "Désignation dans le manuel de signalisation applicable ou dans la norme de signalisation du donneur d’ouvrage."
   },
   {
-   "Code": "OB_StaticPressure",
-   "Name": "Pression statique",
-   "Definition": "Pression statique de calcul."
-  },
-  {
    "Code": "OB_StationChainageRange",
    "Name": "Chaînage",
    "Definition": "Chaînages de début et de fin le long de l’alignement de référence."
@@ -2112,6 +2132,11 @@
    "Definition": "Indice de propagation de la flamme de la surface exposée."
   },
   {
+   "Code": "OB_SurgeArrester_VoltageOperatingContinuousMax",
+   "Name": "Tension maximale de régime permanent",
+   "Definition": "Tension la plus élevée qu’un parafoudre supporte en continu."
+  },
+  {
    "Code": "OB_SurveySourceAndDate",
    "Name": "Source et date du relevé",
    "Definition": "Source et date des données topographiques."
@@ -2120,6 +2145,11 @@
    "Code": "OB_SwitchFunction",
    "Name": "Fonction de l'interrupteur",
    "Definition": "Marche/arrêt, va-et-vient, gradateur ..."
+  },
+  {
+   "Code": "OB_Switchgear_CurrentContinuousRated",
+   "Name": "Courant assigné en service continu",
+   "Definition": "Courant que l’équipement transporte en continu."
   },
   {
    "Code": "OB_SwitchHeater",
@@ -2157,6 +2187,11 @@
    "Definition": "Température d’activation."
   },
   {
+   "Code": "OB_TerminalUnit_AirflowRange",
+   "Name": "Débit d'air minimal / maximal",
+   "Definition": "Plage de débit d’air réglée lors de la mise en service."
+  },
+  {
    "Code": "OB_ThermalEfficiencyPercent",
    "Name": "Rendement thermique",
    "Definition": "Rendement thermique ou saisonnier nominal utilisé pour la modélisation énergétique."
@@ -2182,16 +2217,6 @@
    "Definition": "Hauteur de la surface de transport au-dessus du plancher fini, utilisée pour vérifier les dégagements par rapport à la structure, aux plafonds, aux portes et aux autres services."
   },
   {
-   "Code": "OB_TotalCoolingCapacity",
-   "Name": "Puissance frigorifique",
-   "Definition": "Puissance frigorifique totale de conception."
-  },
-  {
-   "Code": "OB_TotalMass",
-   "Name": "Masse totale",
-   "Definition": "Masse totale d’armature pour le métré."
-  },
-  {
    "Code": "OB_TrackGauge",
    "Name": "Écartement de la voie",
    "Definition": "Écartement nominal."
@@ -2205,6 +2230,11 @@
    "Code": "OB_TransformationRatio",
    "Name": "Rapport de transformation",
    "Definition": "Rapport d’un transformateur de mesure."
+  },
+  {
+   "Code": "OB_Transformer_PowerApparentRated",
+   "Name": "Puissance assignée",
+   "Definition": "Puissance apparente assignée."
   },
   {
    "Code": "OB_TransitionSection",
@@ -2262,6 +2292,16 @@
    "Definition": "Intensité lumineuse des stroboscopes des avertisseurs visuels."
   },
   {
+   "Code": "OB_Wall_FramingSpacing",
+   "Name": "Espacement de l’ossature",
+   "Definition": "Entraxe des montants, solives ou chevrons de l’assemblage (400, 600 mm). Les tableaux de résistance au feu et de structure du code du bâtiment en dépendent (CNB 9.10.3)."
+  },
+  {
+   "Code": "OB_Wall_GypsumType",
+   "Name": "Type de plaque de plâtre (mur)",
+   "Definition": "Type de plaque de plâtre de l’assemblage, choisi dans une liste fermée (Type X et Type C sont résistantes au feu). None quand l’assemblage n’a pas de plaque de plâtre. Les valeurs codées restent en anglais dans toutes les langues."
+  },
+  {
    "Code": "OB_WallSystem",
    "Name": "Type de mur de soutènement",
    "Definition": "Système de soutènement (en porte-à-faux, MSE, gabions, pieux et palplanches ...)."
@@ -2287,19 +2327,19 @@
    "Definition": "Tension assignée de chaque enroulement, la haute tension en premier, avec le tertiaire s’il y en a un."
   },
   {
-   "Code": "OB_Window_ClearOpeningArea",
+   "Code": "OB_Window_Egress",
+   "Name": "Fenêtre d’évacuation",
+   "Definition": "Cette fenêtre est l’issue sur laquelle compte un local en cas d’incendie (CNB 9.9.10.1); elle fait donc l’objet des vérifications de dimension d’ouverture et de hauteur d’allège."
+  },
+  {
+   "Code": "OB_Window_OpeningClearArea",
    "Name": "Surface d’ouverture libre",
    "Definition": "Surface dégagée de l’ouverture lorsque le châssis est complètement ouvert, et non la dimension nominale de la fenêtre. Une fenêtre d’évacuation de chambre doit offrir au moins 0,35 m² (CNB 9,9.10.1)."
   },
   {
-   "Code": "OB_Window_ClearOpeningMinDimension",
+   "Code": "OB_Window_OpeningClearDimensionMin",
    "Name": "Ouverture libre, plus petit côté",
    "Definition": "Plus petit côté de l’ouverture dégagée lorsque le châssis est complètement ouvert. Une fenêtre d’évacuation ne doit avoir aucun côté de moins de 380 mm (CNB 9.9.10.1)."
-  },
-  {
-   "Code": "OB_Window_Egress",
-   "Name": "Fenêtre d’évacuation",
-   "Definition": "Cette fenêtre est l’issue sur laquelle compte un local en cas d’incendie (CNB 9.9.10.1); elle fait donc l’objet des vérifications de dimension d’ouverture et de hauteur d’allège."
   },
   {
    "Code": "OB_WorkingPressureRating",
