@@ -21,6 +21,7 @@
     'why/':{f:['en','fr','ja']},
     'formats/':{f:['en','fr','ja']},
     'names/':{f:['en','fr','ja']},
+    'parameters/':{f:['en','fr','ja']},
     'examples/':{f:['en','fr','ja']},
     'examples/*/':{f:['en','fr','ja']},
     'montreal/':{f:['en','fr']},
@@ -97,7 +98,7 @@
 
 /* One site menu on every page. The pages grew four kinds of header (home, essays, apps, dashboards),
    each with its own links and its own language switch, so the menu changed from page to page.
-   This bar is the same everywhere: the brand, the six main pages, then the languages.
+   This bar is the same everywhere: the brand, the main pages, then the languages.
    The page's own header keeps what is particular to it (its title, its own links, the Builder's
    country and glossary); links it repeated from this bar are hidden. In the apps (Builder, LOD,
    Scorecard...) a language link sets the app's own language switch instead of reloading. */
@@ -108,7 +109,8 @@
     ['app/bep-builder.html',{en:'BEP Builder',fr:'Générateur de plan',ja:'BEP Builder'}],
     ['examples/',{en:'Examples',fr:'Exemples',ja:'計画例'}],
     ['lod/',{en:'LOD specification',fr:'Spécification LOD',ja:'詳細度仕様'}],
-    ['names/',{en:'Naming lists',fr:'Listes de noms',ja:'命名リスト'}],
+    ['names/',{en:'Naming standards',fr:'Normes de nommage',ja:'命名基準'}],
+    ['parameters/',{en:'Parameters',fr:'Paramètres',ja:'パラメータ'}],
     ['training/',{en:'Owner training',fr:'Formation',ja:'発注者向け研修'}],
     ['app/scorecard.html',{en:'Project scorecard',fr:'Suivi du projet',ja:'プロジェクト・スコアカード'}]];
   var KEYS=MENU.map(function(m){return m[0]}).concat(['']);

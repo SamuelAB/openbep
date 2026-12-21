@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-page="names">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n>Listes de noms PGB ouvert</title>
+<title data-i18n>Normes de nommage PGB ouvert</title>
 <meta name="description" data-i18n-attr content="Tous les noms PGB ouvert au même endroit : paramètres partagés Revit, matériaux, motifs et styles de ligne, types de texte et de cote, et familles, avec téléchargements.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenBEP">
-<meta property="og:title" data-i18n-attr content="Listes de noms PGB ouvert">
+<meta property="og:title" data-i18n-attr content="Normes de nommage PGB ouvert">
 <meta property="og:description" data-i18n-attr content="Tous les noms PGB ouvert au même endroit : paramètres partagés Revit, matériaux, motifs et styles de ligne, types de texte et de cote, et familles, avec téléchargements.">
 <meta property="og:url" content="https://openbep.com/names/fr/">
 <meta property="og:image" content="https://openbep.com/assets/og/names-fr.png">
@@ -342,6 +342,7 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--fh,64px) + 12px)}
 .phs{width:100%;height:auto;display:block}
 .phs .ph-bg{fill:var(--bg);stroke:var(--line)}
 .ph-ghost{stroke:var(--line);stroke-width:1;stroke-dasharray:1 3;fill:none}
+.phs .op{stroke-width:1.1;stroke-linecap:butt}.phs .ph-ghost .op{stroke-width:.8}.phs .ph-dm .op,.phs .ph-tm .op{stroke-dasharray:2 2}
 .ph-cat{stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:square}
 .ph-ex{stroke:var(--ink);stroke-width:4;opacity:.35;fill:none;stroke-linecap:square}
 .ph-dm{stroke:var(--ink);stroke-width:2.4;stroke-dasharray:4 4;fill:none}
@@ -391,26 +392,33 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 .sr-grid{--cw:260px}
 @media (max-width:560px){.tiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.tiles .pic{width:42px;height:42px}.tiles .pic .ic{width:30px;height:30px}}
 @media print{.side,.tiles,.chips{display:none}.layout{display:block}.card.hide{display:flex}}
+/* names/ and parameters/ are one template: each page shows its own sections. The parameter list uses the whole screen,
+   and on a wide screen its filters stay in the frozen bar with the search, above the frozen table header. */
+[data-page="names"] #parameters,[data-page="parameters"] main>section:not(#parameters),[data-page="parameters"] #tiles{display:none}
+[data-page="parameters"] #parameters{padding-top:6px}
+@media (min-width:1100px){.wrap{max-width:none}[data-page="parameters"] .layout{display:block}[data-page="parameters"] .side{display:none}}
+.find .filters{flex:1 1 100%;margin:0}.find .jump{flex:1 1 100%;margin:0}
 </style>
 <link rel="stylesheet" href="../../assets/param-drawings.css?v=9f04beec">
-<link rel="stylesheet" href="../../assets/icons.css?v=0268a575">
+<link rel="stylesheet" href="../../assets/icons.css?v=7f586a5b">
 </head>
 <body>
 <!-- English is the master. names/fr/ is generated from it by names/build_names.py, with the French from translations/canbim_strings.csv:
      edit the dictionary, not the generated page. -->
 <div class="wrap">
 <header class="top">
-  <div class="brand"><a class="home" href="../../fr/" title="OpenBEP home">OpenBEP</a><span class="tag" data-i18n>Listes de noms</span></div>
+  <div class="brand"><a class="home" href="../../fr/" title="OpenBEP home">OpenBEP</a><span class="tag" data-i18n>Normes de nommage</span></div>
   <span class="hr"><a class="lg" href=".././" hreflang="en" lang="en">English</a> <a class="lg" href="../ja/" hreflang="ja" lang="ja">日本語</a>
 <a class="btn" href="../../app/bep-builder.html?lang=fr" data-i18n data-i18n>Ouvrir le générateur de PGB</a></span>
 </header>
-<nav class="sitenav" aria-label="OpenBEP pages"><a href="../../fr/" data-i18n>Accueil</a><a href="../../app/bep-builder.html?lang=fr" data-i18n>Générateur de PGB</a><a href="../../lod/?lang=fr" data-i18n>Spécification LOD</a><a href="./" aria-current="page" data-i18n>Listes de noms</a><a href="../../training/fr/" data-i18n>Formation des donneurs d’ouvrage</a><a href="../../app/scorecard.html?lang=fr" data-i18n>Fiche de suivi de projet</a></nav>
+<nav class="sitenav" aria-label="OpenBEP pages"><a href="../../fr/" data-i18n>Accueil</a><a href="../../app/bep-builder.html?lang=fr" data-i18n>Générateur de PGB</a><a href="../../lod/?lang=fr" data-i18n>Spécification LOD</a><a href="./" aria-current="page" data-i18n>Normes de nommage</a><a href="../../training/fr/" data-i18n>Formation des donneurs d’ouvrage</a><a href="../../app/scorecard.html?lang=fr" data-i18n>Fiche de suivi de projet</a></nav>
 
 <div class="layout">
 <nav class="side" id="side" aria-label="Contents"><h2 data-i18n>Dans cette page</h2><ol id="sidelist"></ol><a class="top-link" href="#top" data-i18n>Haut de la page</a></nav>
 <main id="top">
 <div class="intro">
-  <h1 data-i18n>Listes de noms</h1>
+
+  <h1 data-i18n>Normes de nommage</h1>
   <p class="lead" data-i18n>Tous les noms que fixe PGB ouvert, au même endroit : les règles que suit chaque nom, les fichiers de maquette, les niveaux et les vues, les paramètres partagés Revit, les matériaux, les motifs et styles de ligne, les types de texte et de cote, et les familles. Utilisez ces noms tels quels, pour qu’une même chose porte le même nom dans chaque maquette et chez chaque firme.</p>
   <p class="note" data-i18n>Les noms sont du code : en anglais, sans accents, et commencent par <code>OB_</code>. On les garde tels quels dans une maquette en français; cette page en donne le sens en français. Chaque liste se télécharge en CSV, qui s’ouvre dans Excel.</p>
 <figure class="nm-ill">
@@ -451,6 +459,7 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
     </g>
   </svg>
 </figure>
+
 </div>
 
 <p class="note" data-i18n>Choisissez une liste pour y aller.</p>
@@ -459,7 +468,7 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 <div class="find">
   <input type="search" id="q" placeholder="Chercher dans toutes les listes : un nom, un libellé, un GUID…" aria-label="Chercher dans toutes les listes" data-i18n-attr autocomplete="off">
   <span class="note" id="qn"></span>
-  <nav class="toc" aria-label="On this page"><a href="#rules" data-i18n>Règles</a><a href="#files" data-i18n>Fichiers de maquette</a><a href="#levels" data-i18n>Niveaux</a><a href="#views" data-i18n>Vues</a><a href="#sheets" data-i18n>Feuillets</a><a href="#parameters" data-i18n>Paramètres</a><a href="#materials" data-i18n>Matériaux</a><a href="#lines" data-i18n>Lignes</a><a href="#text" data-i18n>Texte</a><a href="#families" data-i18n>Familles</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#rules" data-i18n>Règles</a><a href="#files" data-i18n>Fichiers de maquette</a><a href="#levels" data-i18n>Niveaux</a><a href="#views" data-i18n>Vues</a><a href="#sheets" data-i18n>Feuillets</a><a href="../../parameters/fr/" data-i18n>Paramètres</a><a href="#materials" data-i18n>Matériaux</a><a href="#lines" data-i18n>Lignes</a><a href="#text" data-i18n>Texte</a><a href="#families" data-i18n>Familles</a></nav>
 </div>
 
 <section id="rules" data-ico="RULES">
@@ -689,7 +698,7 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 
 <script>
 /*ART*/
-// Drawings for the naming lists. Every picture is inline SVG built here, in the page colours, with no words in it
+// Drawings for the naming standards. Every picture is inline SVG built here, in the page colours, with no words in it
 // (only codes such as 1:100 or A-101 that read the same in every language), so the French page reuses them as is.
 const ART=(()=>{
 const svg=(vb,body,cls)=>'<svg viewBox="'+vb+'" class="'+(cls||'ic')+'" aria-hidden="true" focusable="false">'+body+'</svg>';
@@ -843,13 +852,16 @@ const window_=(name,code,scale,template)=>svg('0 0 300 216',DEFS+
   '<path class="win-bar" d="M1 200H299"/><text class="win-s" x="10" y="211">'+esc_(scale||'')+'</text><text class="win-s" x="290" y="211" text-anchor="end">'+esc_(template||'')+'</text>','vwin');
 const esc_=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // ---------- Phase filters: a small renovation plan ----------
-// Existing walls that stay (left and top), one existing wall demolished (inside), new walls (extension, right),
-// temporary hoarding (bottom). Each status is drawn the way the filter shows it: by category, overridden, or not at all.
+// A house that stays (existing walls, windows, front door), one interior wall and a piece of the back wall demolished,
+// an extension built in this phase (walls, windows, door), and site hoarding put up and taken down during the work.
+// Walls are thick lines, doors and windows thin ones. Each status is drawn the way the filter shows it.
 const PH={
-  Existing:'M14 64V14H74',
-  Demolished:'M44 14V64',
-  New:'M74 14H126V64H74',
-  Temporary:'M8 74H132'
+  Existing:'<path class="wl" d="M12 12H34M52 12H78M96 12H110V30M110 64V82H56M40 82H12V56M12 36V12"/>'+
+    '<path class="op" d="M34 10.5H52M34 13.5H52M78 10.5H96M78 13.5H96M10.5 36V56M13.5 36V56M40 82V66M56 82A16 16 0 0 0 40 66"/>',
+  Demolished:'<path class="wl" d="M62 12V40M62 54V58M110 30V64"/><path class="op" d="M62 40L50 44"/>',
+  New:'<path class="wl" d="M110 22H180V40M180 58V76H154M140 76H110"/>'+
+    '<path class="op" d="M178.5 40V58M181.5 40V58M154 76V62M140 76A14 14 0 0 1 154 62"/>',
+  Temporary:'<path class="wl" d="M100 104H192V6H120"/><path class="op" d="M120 104V98M140 104V98M160 104V98M180 104V98"/>'
 };
 const phaseStyle=(status,mode)=>{
   if(mode==='Not displayed'||!mode) return '';
@@ -857,8 +869,8 @@ const phaseStyle=(status,mode)=>{
   return {Existing:'ph-ex',Demolished:'ph-dm',New:'ph-cat',Temporary:'ph-tm'}[status];
 };
 const ST=['New','Existing','Demolished','Temporary'];
-const phase=(modes,deleted)=>svg('0 0 140 84','<rect class="ph-bg" x="1" y="1" width="138" height="82" rx="6"/><path class="ph-ghost" d="'+Object.values(PH).join('')+'"/>'+
-  ST.map((s,i)=>{const c=phaseStyle(s,modes[i]); return c?'<path class="'+c+'" d="'+PH[s]+'"/>':''}).join('')+(deleted?'<path class="ph-del" d="M20 20L120 64M120 20L20 64"/>':''),'phs');
+const phase=(modes,deleted)=>svg('0 0 200 112','<rect class="ph-bg" x="1" y="1" width="198" height="110" rx="6"/><g class="ph-ghost">'+Object.values(PH).join('')+'</g>'+
+  ST.map((s,i)=>{const c=phaseStyle(s,modes[i]); return c?'<g class="'+c+'">'+PH[s]+'</g>':''}).join('')+(deleted?'<path class="ph-del" d="M24 20L176 92M176 20L24 92"/>':''),'phs');
 const swatch=(status,mode)=>{ const c=phaseStyle(status,mode); return svg('0 0 34 10',c?'<path class="'+c+'" d="M2 5H32"/>':'<path class="ph-ghost" d="M2 5H32"/>','sw') };
 // When each status exists: two phases, existing then new. Bars from the phase an element is created in to the one it is demolished in.
 const life=status=>svg('0 0 200 22',{
@@ -919,6 +931,10 @@ const t=(s,...a)=>(FR&&T[s]||s).replace(/\{(\d)\}/g,(m,k)=>a[k-1]);   // text fr
 const L=(en,fr)=>FR&&fr?fr:en;                                           // items that carry their own French
 const sub=fr=>FR&&fr?'<small>'+esc(fr)+'</small>':'';                    // French label under a name
 const $=s=>document.querySelector(s);
+// Two pages share this script: the naming standards (names/) and the parameters (parameters/). Each hides the other's sections.
+const PG=document.documentElement.dataset.page||'names';
+const ROOT=new URL('../../',document.querySelector('link[href*="fonts.css"]').href);
+const off=el=>{ const s=el&&el.closest('section'); return !!s&&getComputedStyle(s).display==='none' };
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fold=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const G=D.G, N=D.N;
@@ -927,12 +943,12 @@ document.body.insertAdjacentHTML('afterbegin','<svg class="defs" aria-hidden="tr
 const rows=[];
 function fill(tb,list,cells,extra){
   $(tb).innerHTML=list.map((x,i)=>'<tr data-i="'+i+'">'+cells(x).map(([c,v])=>'<td class="'+c+'">'+v+'</td>').join('')+'</tr>').join('');
-  [...$(tb).rows].forEach((tr,i)=>rows.push({tr,tb,text:fold(tr.textContent+' '+(extra?extra(list[i]):'')),x:list[i]}));
+  const o=off($(tb)); [...$(tb).rows].forEach((tr,i)=>rows.push({tr,tb,off:o,text:fold(tr.textContent+' '+(extra?extra(list[i]):'')),x:list[i]}));
 }
 // Cards: the parts that can be searched and marked carry class "s".
 function cards(box,list,html,extra){
   $(box).innerHTML=list.map((x,i)=>'<div class="card" data-i="'+i+'">'+html(x)+'</div>').join('');
-  [...$(box).children].forEach((el,i)=>rows.push({tr:el,tb:box,text:fold(el.textContent+' '+(extra?extra(list[i]):'')),x:list[i]}));
+  const o=off($(box)); [...$(box).children].forEach((el,i)=>rows.push({tr:el,tb:box,off:o,text:fold(el.textContent+' '+(extra?extra(list[i]):'')),x:list[i]}));
 }
 const types=p=>'<span class="dt" title="'+esc(p.type)+'">'+esc(ART.DT(p.type))+'</span>'+esc(p.type)+(p.unit||p.scope?'<small>'+esc([p.unit,p.scope&&t(p.scope)].filter(Boolean).join(' · '))+'</small>':'');
 // Parameters: each element type that uses one, with the LOD it is first required at (p.req, from lod/spec.json).
@@ -952,7 +968,7 @@ const elCell=items=>{ const by=new Map(); items.forEach(([e,l])=>by.set(l,[...(b
 const pname=p=>!p.frn?esc(p.name)+'<small>'+esc(p.guid||t('Built into Revit'))+'</small>':
   FR?esc(p.frn)+'<small>'+esc(p.frg)+'</small>'+(p.frn!==p.name?'<small class="alt">'+esc(t('In English:'))+' '+esc(p.name)+'</small>':''):
   esc(p.name)+'<small>'+esc(p.guid)+'</small>'+(p.frn!==p.name?'<small class="alt" lang="fr">'+esc(t('In French:'))+' '+esc(p.frn)+'</small>':'');
-fill('#pt',D.P,p=>[['n',pname(p)],['','<span class="pi" data-pi="'+esc(p.name)+'"></span>'+esc(L(p.en,p.fr))+(p.desc?'<small>'+esc(t(p.desc))+'</small>':'')],['pl cl',lodCell(p.items)],['c',types(p)],['cg',esc(t(p.group))],['pe',elCell(p.items)]],
+if(PG==='parameters') fill('#pt',D.P,p=>[['n',pname(p)],['','<span class="pi" data-pi="'+esc(p.name)+'"></span>'+esc(L(p.en,p.fr))+(p.desc?'<small>'+esc(t(p.desc))+'</small>':'')],['pl cl',lodCell(p.items)],['c',types(p)],['cg',esc(t(p.group))],['pe',elCell(p.items)]],
   p=>t(p.kind)+' '+p.els.flatMap(e=>D.EC[e]||[]).join(' '));
 fill('#rt',N.rules,r=>[['',esc(L(r.rule,r.fr))],['n',esc(r.yes)],['n',esc(r.no)]]);
 fill('#bt',N.builtins,b=>[['n',esc(b.name)],['',esc(L(b.job,b.fr))],['',esc(t(b.ex))]]);
@@ -1078,14 +1094,14 @@ $('#tiles').innerHTML=[
   ['#views-filters','PH',t('Phase filters'),t('{1} filters, drawn',N.pfilters.filter(x=>x.keep!=='Deleted').length)],
   ['#views-templates','TPL',t('View templates'),t('{1} templates',N.templates.length)],
   ['#sheets','SHEETS',t('Sheets'),t('{1} letters, {2} series',N.letters.length,N.series.length)],
-  ['#parameters','TAG',t('Parameters'),t('{1} shared, {2} built-in',shared,builtin)],
+  [PG==='names'?new URL('parameters/',ROOT).href:'#parameters','TAG',t('Parameters'),t('{1} shared, {2} built-in',shared,builtin)],
   ['#materials','MATS',t('Materials'),t('{1} materials in {2} classes',G.materials.length,G.classes.length)],
   ['#lines','LINES',t('Lines'),t('{1} patterns, {2} pens',G.patterns.length,G.pens.length)],
   ['#text','TEXT',t('Text and dimensions'),t('{1} text types, {2} dimension types',G.text.length,G.dims.length)],
   ['#families','FAMS',t('Families'),t('{1} families, {2} wall and floor types',D.F.length,D.C.length)]
 ].map(([h,ic,l,s])=>'<a href="../'+h+'"><span class="pic">'+ART.ico(ic)+'</span><b>'+esc(l)+'</b><small>'+esc(s)+'</small></a>').join('');
 // Contents column: every section and its sub-headings, the one on screen highlighted.
-(function(){ const ol=$('#sidelist'), secs=[...document.querySelectorAll('main section')];
+(function(){ const ol=$('#sidelist'), secs=[...document.querySelectorAll('main section')].filter(s=>!off(s.firstElementChild));
   ol.innerHTML=secs.map(s=>{ const h=s.querySelector('h2'), subs=[...s.querySelectorAll('h3[id]')];
     return '<li data-s="'+s.id+'"><a href="#'+s.id+'">'+ART.ico(s.dataset.ico)+'<span>'+h.innerHTML+'</span></a>'+(subs.length?'<ol>'+subs.map(x=>'<li><a href="#'+x.id+'">'+esc(x.textContent.replace(/\s*\(.*\)\s*$/,''))+'</a></li>').join('')+'</ol>':'')+'</li>' }).join('');
   const links=[...ol.querySelectorAll('a')], heads=secs.flatMap(s=>[s,...s.querySelectorAll('h3[id]')]);
@@ -1095,7 +1111,9 @@ $('#tiles').innerHTML=[
     const sec=cur.closest('section');
     ol.querySelectorAll(':scope>li').forEach(li=>li.classList.toggle('open',li.dataset.s===sec.id));
     links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id||a.getAttribute('href')==='#'+sec.id&&cur===sec)) };
-  addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(spy) } },{passive:true}); spy() })();
+  addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(spy) } },{passive:true}); spy();
+  // The parameters have their own page now: the contents column links to it where their section was.
+  if(PG==='names'){ const li=ol.querySelector('li[data-s="materials"]'); if(li) li.insertAdjacentHTML('beforebegin','<li><a href="../'+new URL('parameters/',ROOT).href+'">'+ART.ico('TAG')+'<span>'+esc(t('Parameters'))+'</span></a></li>') } })();
 let mclass='';
 $('#mcls').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; mclass=b.dataset.c;
   $('#mcls').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); filter() });
@@ -1105,6 +1123,7 @@ function filter(){
   let hits=0, pshown=0, mshown=0;
   document.querySelectorAll('#pt tr.gh,#mt tr.gh').forEach(x=>x.remove());
   for(const r of rows){
+    if(r.off) continue;
     let on=words.every(w=>r.text.includes(w));
     if(r.tb==='#pt'){
       // With a category picked, the LOD and element type cells speak for that category only.
@@ -1161,7 +1180,7 @@ const pio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEa
 function piPut(){ if(!PA) return;
   $('#pt').querySelectorAll('tr:not(.hide) .pi:empty').forEach(s=>{ const a=PA[s.dataset.pi]; if(!a){ s.remove(); return } s.innerHTML=a; if(pio) pio.observe(s) }) }
 { const l=document.querySelector('link[href*="param-drawings.css"]');
-  if(l) fetch(new URL('param-drawings.json',l.href.split('?')[0])).then(r=>r.json()).then(a=>{ PA=a; piPut() }).catch(()=>{}) }
+  if(l&&PG==='parameters') fetch(new URL('param-drawings.json',l.href.split('?')[0])).then(r=>r.json()).then(a=>{ PA=a; piPut() }).catch(()=>{}) }
 $('#pt').addEventListener('mouseover',e=>{ const s=e.target.closest('.pi'); if(s&&!s.contains(e.relatedTarget)){ s.classList.remove('go'); void s.offsetWidth; s.classList.add('go') } });
 function mark(el,w){
   const walk=n=>{ for(const c of [...n.childNodes]){ if(c.nodeType===1){ if(c.tagName!=='MARK'&&c.tagName!=='svg') walk(c); continue }
@@ -1173,6 +1192,10 @@ function mark(el,w){
 document.querySelectorAll('.tw').forEach(w=>{const r=w.querySelector('tr'); if(r&&r.cells.length<=3&&!w.closest('.duo')) w.classList.add('slim')});
 if(matchMedia('(max-width:600px)').matches) $('#q').placeholder=t('Search a name, label or GUID…');
 const fh=()=>document.documentElement.style.setProperty('--fh',$('.find').offsetHeight+'px'); fh(); addEventListener('resize',fh);
+// Parameters page on a wide screen: the filters join the frozen search bar, so they stay in reach down the long list.
+if(PG==='parameters'){ const f=$('#parameters .filters'), mark=document.createComment('filters'), mq=matchMedia('(min-width:900px)');
+  f.before(mark); const place=()=>{ if(mq.matches) $('.find').append(f); else mark.after(f); fh() };
+  mq.addEventListener('change',place); place() }
 $('#q').addEventListener('input',filter); ['#pk','#pg','#pcat','#plod','#ps','#muse','#mcnt'].forEach(s=>$(s).addEventListener('change',filter));
 // A search, category, LOD, grouping or material class can come in the address: names/?q=fire, names/?cat=Ceilings&lod=300, names/?by=group, names/?mat=Wood
 const U=new URLSearchParams(location.search), q0=U.get('q'); if(q0) $('#q').value=q0;

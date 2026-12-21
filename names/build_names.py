@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the naming lists page (names/index.html) and its CSV downloads.
+"""Build the naming standards page (names/template.html) and its CSV downloads.
 
 Sources, never edited here:
 - shared-parameters/OpenBEP_SharedParameters_v0.1.txt   (every OB_ shared parameter, GUID, group)
@@ -276,7 +276,7 @@ def shown_in_english(P, G, F, N, page):
     return [x for x in dict.fromkeys(out) if x and re.search(r'[a-z]', x)]
 
 
-def french(P, G, F, N, page):
+def french(P, G, F, N, page, master='names/index.html'):
     """The French page and the strings it still lacks."""
     with open(ROOT / 'translations' / 'canbim_strings.csv', encoding='utf-8-sig', newline='') as fh:
         rows = list(csv.DictReader(fh))
@@ -289,14 +289,14 @@ def french(P, G, F, N, page):
             T[en] = fr
         else:
             missing.add(en)
-    out = build_pages.translate(page, 'fr', table, missing, 'names/index.html')
+    out = build_pages.translate(page, 'fr', table, missing, master)
     a, b = '/*T*/', '/*/T*/'
     i, j = out.index(a) + len(a), out.index(b)
     out = out[:i] + json.dumps(T, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + out[j:]
     return out, sorted(missing)
 
 
-def japanese(P, G, F, N, C, page):
+def japanese(P, G, F, N, C, page, master='names/index.html'):
     """The Japanese edition: page, naming-rules CSV rows, and the strings it still lacks."""
     J = json.loads((OUT / 'japan.json').read_text(encoding='utf-8'))
     with open(ROOT / 'translations' / 'canbim_strings.csv', encoding='utf-8-sig', newline='') as fh:
@@ -346,17 +346,18 @@ def japanese(P, G, F, N, C, page):
             T[en] = t
         else:
             missing.add(en)
-    out = build_pages.translate(page, 'ja', table, missing, 'names/index.html')
+    out = build_pages.translate(page, 'ja', table, missing, master)
     a, b = '/*T*/', '/*/T*/'
     i, j = out.index(a) + len(a), out.index(b)
     out = out[:i] + json.dumps(T, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + out[j:]
     # 計画 mark beside the wordmark, as on every Japanese page; the drawing's sample names in Japanese practice.
     out = re.sub(r'(<a class="home"[^>]*>)OpenBEP(</a>)', lambda m: m.group(1) + build_pages.KANJI_MARK + 'OpenBEP' + m.group(2), out, count=1)
-    k, e = out.index('<figure class="nm-ill">'), out.index('</figure>')
-    fig = recode(out[k:e])
-    for x, y in J['illustration']:
-        fig = fig.replace(x, y)
-    out = out[:k] + fig + out[e:]
+    if '<figure class="nm-ill">' in out:
+        k, e = out.index('<figure class="nm-ill">'), out.index('</figure>')
+        fig = recode(out[k:e])
+        for x, y in J['illustration']:
+            fig = fig.replace(x, y)
+        out = out[:k] + fig + out[e:]
     # The naming-rules CSV of this edition sits beside the page.
     out = out.replace('href="../openbep-naming-rules.csv"', 'href="openbep-naming-rules.csv"')
     return out, naming_csv(Nj, 'Label (JA)'), sorted(missing)
@@ -442,13 +443,35 @@ def build():
             [[f['name'], f['fr'], f['el'], f['tpl'], '; '.join(f['types'])] for f in F]),
     }
     data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
-    page = (OUT / 'index.html').read_bytes().decode('utf-8')
+    page = (OUT / 'template.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
-    files['index.html'] = page[:i] + 'const D=' + data + ';' + page[j:]
-    files['fr/index.html'], missing = french(P, G, F, N, files['index.html'])
-    files['ja/index.html'], files['ja/openbep-naming-rules.csv'], missing_ja = japanese(P, G, F, N, C, files['index.html'])
-    return files, missing, missing_ja
+    page = page[:i] + 'const D=' + data + ';' + page[j:]
+    missing, missing_ja = set(), set()
+    # Two pages from one template: the naming standards (names/) and the parameters (parameters/), each in EN, FR and JA.
+    for key, folder in (('names', ''), ('parameters', '../parameters/')):
+        master = variant(page, key)
+        files[folder + 'index.html'] = master
+        files[folder + 'fr/index.html'], m = french(P, G, F, N, master, key + '/index.html')
+        missing |= set(m)
+        files[folder + 'ja/index.html'], csv_ja, m = japanese(P, G, F, N, C, master, key + '/index.html')
+        missing_ja |= set(m)
+        if key == 'names':
+            files['ja/openbep-naming-rules.csv'] = csv_ja
+    return files, sorted(missing), sorted(missing_ja)
+
+
+def variant(page, key):
+    """One page of the template: blocks <!--page:names-->...<!--/page:names--> and <!--page:parameters-->...<!--/page:parameters-->
+    stay only on their page; <html data-page> lets the stylesheet and script show that page's sections only."""
+    page = re.sub(r'<!--page:(\w+)-->(.*?)<!--/page:\1-->', lambda m: m.group(2) if m.group(1) == key else '', page, flags=re.S)
+    page = page.replace('<html lang="en">', '<html lang="en" data-page="%s">' % key, 1)
+    if key != 'names':
+        nav = '<a href="./" aria-current="page" data-i18n>Naming standards</a>'
+        page = page.replace(nav, '<a href="../names/" data-i18n>Naming standards</a><a href="./" aria-current="page" data-i18n>Parameters</a>', 1)
+        h = page.index('</head>')
+        page = page[:h].replace('https://openbep.com/names/', 'https://openbep.com/%s/' % key) + page[h:]
+    return page
 
 
 def main():
@@ -457,7 +480,7 @@ def main():
     files, missing, missing_ja = build()
     for name, text in files.items():
         path = OUT / name
-        path.parent.mkdir(exist_ok=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
         old = path.read_bytes().decode('utf-8') if path.exists() else None
         if old != text:
             stale.append(name)
@@ -468,11 +491,11 @@ def main():
     for m in missing_ja:
         print('  no Japanese in translations/canbim_strings.csv or names/japan.json: ' + m[:120])
     if check and missing_ja:
-        sys.exit('%d strings of the naming lists have no Japanese' % len(missing_ja))
+        sys.exit('%d strings of the naming standards have no Japanese' % len(missing_ja))
     if check and stale:
         sys.exit('names/ is out of date, run python3 names/build_names.py: ' + ', '.join(stale))
     if check and missing:
-        sys.exit('%d strings of the naming lists have no French (add them to translations/canbim_strings.csv)' % len(missing))
+        sys.exit('%d strings of the naming standards have no French (add them to translations/canbim_strings.csv)' % len(missing))
     print(('Up to date' if not stale else 'Wrote ' + ', '.join(stale)) + ('' if not missing else ', %d strings with no French' % len(missing)))
 
 

@@ -31,7 +31,7 @@ In Quebec, the French parameters are the ones used for now. Each English shared 
 How a French name is made (examples: `OB_FireResistanceRating_min` → `OB_DegreResistanceFeu_min`, `OB_STC` → `OB_ITS`, `OB_AirHandler_AirflowSupplyDesign` → `OB_DebitAirSouffle`):
 
 - `OB_`, then the key words of the French label, each starting with a capital, with little words (de, du, la, au) left out.
-- No accents or ç in the name: an accented name can come out empty in an IFC property set and trips scripts and checkers. The accented French label is in the description and on the naming lists page.
+- No accents or ç in the name: an accented name can come out empty in an IFC property set and trips scripts and checkers. The accented French label is in the description and on the naming standards page.
 - The unit is in the Revit data type, as in English. Only whole-minute fire ratings keep `_min`, because Revit has no minutes type for whole numbers.
 - Quebec code abbreviations where the code uses them (ITS, ITSA).
 - When the French name would be the same as the English one (`OB_IIC`, `OB_Impedance`), there is no French copy: the French file carries the English parameter itself, so it is complete on its own.
