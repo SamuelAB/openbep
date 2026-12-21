@@ -96,7 +96,7 @@ the same as the symbol's.
 | `i-plan-duo` | 0 0 56 56 | BEP Builder card |
 | `i-open-duo` | 0 0 56 56 | Open a saved project file |
 | `i-lod-duo` | 0 0 56 56 | LOD specification card |
-| `i-label-duo` | 0 0 56 56 | Naming lists card |
+| `i-label-duo` | 0 0 56 56 | Naming standards card |
 | `i-training-duo` | 0 0 56 56 | Owner training card |
 | `i-scorecard-duo` | 0 0 56 56 | Project scorecard card |
 | `i-building-duo` | 0 0 48 40 | Buildings |
