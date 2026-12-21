@@ -174,7 +174,7 @@ OB_Conduite_ProfondeurRecouvrement,d2134b39-b7c6-51b3-8088-cd3bccbb6463,LENGTH,0
 OB_Conduite_RegardAmontAval,3192cb32-32c2-5e8d-8d07-6511b89fc855,TEXT,0.1,active,,OB_Utility_StructureFromTo
 OB_Conduite_TypeReseau,9f42d4c3-ff53-5601-9485-87af3106cf87,TEXT,0.1,active,,OB_Utility_ServiceType
 OB_ConduitsReserve,230db489-0fff-5a32-ac93-c2fafaa4499c,INTEGER,0.1,retired,OB_MassifConduits_NombreConduitsReserve,OB_SpareDucts
-OB_ConfigurationCSA,0009b37a-1eb7-5397-8548-cf5df6d9cb27,TEXT,0.1,retired,OB_DispositifCablage_ConfigurationCSA,OB_CSAConfiguration
+OB_ConfigurationCSA,0009b37a-1eb7-5397-8548-cf5df6d9cb27,TEXT,0.1,retired,OB_Prise_Configuration,OB_CSAConfiguration
 OB_ConsigneChauffage,ad5a4128-b139-5165-bd6f-2dff26d2118c,HVAC_TEMPERATURE,0.1,retired,OB_Local_ConsigneChauffage,OB_HeatingSetPoint
 OB_ConsigneClimatisation,e4ad029f-cc30-5791-97b6-7a662fd583e4,HVAC_TEMPERATURE,0.1,retired,OB_Local_ConsigneClimatisation,OB_CoolingSetPoint
 OB_ConstructionCombustible,3befd72e-9da8-5a2c-b262-233bfd8ed7df,YESNO,0.1,retired,OB_Assemblage_ConstructionCombustible,OB_CombustibleConstruction
@@ -233,7 +233,6 @@ OB_DiametreMainCourante,88466225-a208-54e0-aecb-9fa678d9ada3,LENGTH,0.1,retired,
 OB_DiametreRaccordement,356ec666-2b4c-5fac-88a8-290743ec5a21,LENGTH,0.1,retired,OB_Pompe_DiametreRaccordement,OB_ConnectionSize
 OB_DiametreSection,c2affa7f-0f7e-5e46-b204-e0eaefd2c1bd,TEXT,0.1,retired,OB_Pieu_DiametreSection,OB_DiameterSection
 OB_DimensionsNominales,32db1af7-9561-5740-9a43-3b268a122b22,TEXT,0.1,retired,OB_Mobilier_DimensionsNominales,OB_Furniture_DimensionsNominal
-OB_DispositifCablage_ConfigurationCSA,c31907f1-8fd0-5d09-a456-c8982fa5b0f3,TEXT,0.1,active,,OB_WiringDevice_CSAConfiguration
 OB_DispositifCablage_FonctionInterrupteur,8ee74b8b-4051-5152-a199-cc6443c8a7b5,TEXT,0.1,active,,OB_WiringDevice_SwitchFunction
 OB_DispositifCablage_NombreModules,8659d3e4-19c5-5a5a-b72d-a862cd68fedf,NUMBER,0.1,active,,OB_WiringDevice_GangCount
 OB_DispositifCablage_NombrePrises,bc38413d-2ebf-5be8-8d59-dbdf7ac37f01,NUMBER,0.1,active,,OB_WiringDevice_SocketCount
@@ -564,6 +563,7 @@ OB_PressionService,027d1d5b-cf92-5547-9879-0a6f121d4cac,PIPING_PRESSURE,0.1,reti
 OB_PressionServiceEssai,220f07f1-e80e-52cc-903f-2eb1a2ade474,PIPING_PRESSURE,0.1,retired,OB_Robinet_PressionServiceEssai,OB_WorkingTestPressure
 OB_PressionStatique,676f04f6-1b92-5380-a6f2-271f521f13eb,HVAC_PRESSURE,0.1,retired,OB_Ventilateur_PressionStatique,OB_Fan_PressureStatic
 OB_PressionStatiqueExterne,676fa216-1686-5feb-b2da-5e611b463b5b,HVAC_PRESSURE,0.1,retired,OB_CentraleTraitementAir_PressionStatiqueExterne,OB_AirHandler_PressureStaticExternal
+OB_Prise_Configuration,bb2a6ad7-fab9-567d-8878-604877fa97e5,TEXT,0.1,active,,OB_Receptacle_Configuration
 OB_ProfilRail,46029747-ba2c-5f07-a4d7-0eaf6e3c2fc6,TEXT,0.1,retired,OB_VoieFerree_ProfilRail,OB_RailSection
 OB_Profondeur,93ebfd76-514c-5cc0-95f1-7da112ccca6b,LENGTH,0.1,retired,OB_Chambre_Profondeur,OB_Depth
 OB_ProfondeurEnfouissement,b40919e1-b6c1-530d-b326-5a09c4e50b8f,LENGTH,0.1,retired,OB_Element_ProfondeurEnfouissement,OB_BurialDepth
@@ -656,7 +656,7 @@ OB_SignalFerroviaire_VitesseApproche,6885f480-aef5-589d-8817-e6868f20c1f5,NUMBER
 OB_Site_EtudeGeotechnique,64a23084-05ad-58a9-8eaf-38c4b579244b,TEXT,0.1,active,,OB_Site_GeotechnicalReport
 OB_Site_Identifiant,1492622a-e6c5-52c0-af3b-8fbe710cdb3b,TEXT,0.1,active,,OB_Site_Identifier
 OB_Site_Municipalite,ab093ce1-3c57-51d2-8a9e-b9268bd5f37e,TEXT,0.1,active,,OB_Site_Municipality
-OB_Site_ProvinceTerritoire,a5f65bd7-0a47-56a8-89de-bac42222e451,TEXT,0.1,active,,OB_Site_ProvinceTerritory
+OB_Site_ProvinceTerritoire,a5f65bd7-0a47-56a8-89de-bac42222e451,TEXT,0.1,retired,OB_Site_Region,OB_Site_ProvinceTerritory
 OB_Site_SourceDateReleve,a3266ca2-3279-557f-acf2-c8457a6c5edf,TEXT,0.1,active,,OB_Site_SurveySourceDate
 OB_Site_Superficie,bd33ba67-0b61-5a65-8448-82c1b866f62a,AREA,0.1,active,,OB_Site_Area
 OB_Site_SystemeReferenceCoordonnees,2f127219-cfad-5adc-a2cf-bf7eee46cfc1,TEXT,0.1,active,,OB_Site_CoordinateReferenceSystem

@@ -349,7 +349,7 @@
    "lf": "Numéro de série",
    "t": "IfcIdentifier",
    "u": null,
-   "ex": "SN-0049231",
+   "ex": "0049231",
    "d": "Serial number of the installed unit.",
    "ifc": null,
    "rv": [
@@ -3681,7 +3681,7 @@
    "lf": "Alignement de référence",
    "t": "IfcLabel",
    "u": null,
-   "ex": "ML-01 mainline",
+   "ex": "ML-01",
    "d": "Name of the alignment the element is positioned along.",
    "ifc": "IfcAlignment.Name via IfcLinearPlacement / IfcRelPositions",
    "rv": [
@@ -5580,7 +5580,7 @@
    "lf": "Revêtement des barres",
    "t": "IfcLabel",
    "u": null,
-   "ex": "Epoxy coated",
+   "ex": "EPOXY",
    "d": "Black, epoxy, galvanized or stainless.",
    "ifc": null,
    "rv": [
@@ -8010,7 +8010,7 @@
    "lf": "Classe de risque",
    "t": "IfcLabel",
    "u": null,
-   "ex": "Light hazard",
+   "ex": "LIGHT",
    "d": "Occupancy hazard used for design (NFPA 13 as referenced by the NBC). Owner property set.",
    "ifc": null,
    "rv": [
@@ -8803,12 +8803,12 @@
    "guid": "1c8802c2-f495-569a-b5c4-d96a6b414d17"
   },
   "wd_configuration": {
-   "l": "CSA configuration",
-   "lf": "Configuration CSA",
+   "l": "Receptacle configuration",
+   "lf": "Configuration de la prise",
    "t": "IfcLabel",
    "u": null,
    "ex": "5-20R",
-   "d": "Receptacle configuration (CSA C22.2 No. 42).",
+   "d": "The receptacle configuration code, for example 5-20R (CSA C22.2 No. 42, the same numbers as NEMA WD 6 in the US). In Japan, the JIS C 8303 type.",
    "ifc": null,
    "rv": [
     "shared",
@@ -8826,8 +8826,8 @@
    ],
    "ip": [],
    "rk": "shared",
-   "rn": "OB_WiringDevice_CSAConfiguration",
-   "guid": "47390001-2d5d-5c53-8006-654c5f0fab47"
+   "rn": "OB_Receptacle_Configuration",
+   "guid": "a0861b5c-a189-51d8-9a78-8ebea36684ea"
   },
   "wd_gfci": {
    "l": "Ground-fault protected (GFCI)",
@@ -9363,7 +9363,7 @@
    "lf": "Fini / couleur",
    "t": "IfcLabel",
    "u": null,
-   "ex": "Plastic laminate, light oak",
+   "ex": "White RAL 9010",
    "d": "Finish, colour and style.",
    "ifc": "Pset_FurnitureTypeCommon.MainColour / Pset_FurnitureTypeCommon.Style / Pset_SystemFurnitureElementTypeCommon.Finishing",
    "rv": [
@@ -9887,7 +9887,7 @@
    "lf": "Classification du local",
    "t": "IfcClassificationReference",
    "u": null,
-   "ex": "Owner room type code",
+   "ex": "13-55 11 00",
    "d": "Owner or OmniClass space classification.",
    "ifc": "IfcClassificationReference.Identification",
    "rv": [
@@ -10049,7 +10049,7 @@
    "lf": "Système de référence de coordonnées",
    "t": "IfcLabel",
    "u": null,
-   "ex": "NAD83(CSRS) MTM zone 8 / CGVD2013",
+   "ex": "EPSG:2950 + EPSG:6647 (NAD83(CSRS) MTM zone 8 / CGVD2013)",
    "d": "Horizontal datum and projection, and vertical datum.",
    "ifc": "IfcCoordinateReferenceSystem.GeodeticDatum / IfcCoordinateReferenceSystem.VerticalDatum / IfcProjectedCRS.MapProjection / IfcProjectedCRS.MapZone",
    "rv": [
@@ -10354,7 +10354,7 @@
    "lf": "Usage du stationnement",
    "t": "IfcLabel",
    "u": null,
-   "ex": "Accessible / EV charging",
+   "ex": "ACCESSIBLE; EV",
    "d": "Stall use (standard, accessible, EV, visitor).",
    "ifc": "Pset_SpaceParking.ParkingUse",
    "rv": [
@@ -10445,7 +10445,7 @@
    "lf": "Réseau",
    "t": "IfcLabel",
    "u": null,
-   "ex": "Storm sewer",
+   "ex": "STORM",
    "d": "Storm, sanitary, combined, water, gas, electrical duct bank ...",
    "ifc": "IfcDistributionSystem.PredefinedType via IfcRelAssignsToGroup",
    "rv": [
@@ -11244,7 +11244,7 @@
    "lf": "Catégorie de panneau",
    "t": "IfcLabel",
    "u": null,
-   "ex": "Regulatory",
+   "ex": "REGULATORY",
    "d": "Regulatory, warning, guide, wayfinding, room ID ...",
    "ifc": "Pset_SignCommon.Category",
    "rv": [
@@ -11668,7 +11668,7 @@
    "lf": "Identifiant de voie",
    "t": "IfcIdentifier",
    "u": null,
-   "ex": "Track 2",
+   "ex": "2",
    "d": "Track number or ID used by operations.",
    "ifc": "Pset_BuiltSystemRailwayTrack.TrackID / Pset_BuiltSystemRailwayTrack.TrackNumber",
    "rv": [
@@ -15069,7 +15069,7 @@
    "lf": "Droit foncier",
    "t": "IfcLabel",
    "u": null,
-   "ex": "Servitude",
+   "ex": "EASEMENT",
    "d": "Owner's right on the land: owned, servitude (easement), permit or lease.",
    "ifc": null,
    "rv": [
@@ -15540,12 +15540,12 @@
    "guid": "b0170734-14f3-53e3-bb95-621e567fb086"
   },
   "province_territory": {
-   "l": "Province or territory",
-   "lf": "Province ou territoire",
-   "t": "IfcLabel (enum)",
+   "l": "Region (ISO 3166-2)",
+   "lf": "Région (ISO 3166-2)",
+   "t": "IfcLabel",
    "u": null,
-   "ex": "QC",
-   "d": "Province or territory of the site, as its two-letter code. Picks the provincial code. In IFC it is also IfcPostalAddress.Region.",
+   "ex": "CA-QC",
+   "d": "The province, state or prefecture of the site as an ISO 3166-2 code: CA-QC for Quebec, US-NY for New York, JP-13 for Tokyo. The country is the two letters before the dash. In IFC it is also IfcPostalAddress.Region.",
    "ifc": null,
    "rv": [
     "shared",
@@ -15563,25 +15563,8 @@
    ],
    "ip": [],
    "rk": "shared",
-   "rn": "OB_Site_ProvinceTerritory",
-   "guid": "168b94b3-684d-5cae-b5f8-010d0970da96",
-   "vr": {
-    "allowed": [
-     "AB",
-     "BC",
-     "MB",
-     "NB",
-     "NL",
-     "NS",
-     "NT",
-     "NU",
-     "ON",
-     "PE",
-     "QC",
-     "SK",
-     "YT"
-    ]
-   }
+   "rn": "OB_Site_Region",
+   "guid": "ef93dcc7-520e-5975-8aed-a4a50790cce4"
   },
   "municipality": {
    "l": "Municipality",

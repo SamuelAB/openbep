@@ -49,7 +49,7 @@ PARAM	d6932ee8-81ba-5d18-bab1-32e48aa925b7	OB_Equipment_EnergySource	TEXT		1	1	E
 PARAM	775843fc-63ca-551d-b4b4-73ebcbbd3425	OB_Site_FireStationDriveTime	NUMBER		1	1	Drive time from the nearest fire station (min). Road time in minutes from the nearest fire station that serves the site. Decides whether the fire department response counts as slow in the spatial separation rules (NBC 9.10.14.3 and 9.10.15.3).	1
 PARAM	51877f33-09b0-5a62-ab3c-c63c4624722e	OB_Site_Identifier	TEXT		1	1	Site identifier. The lot number of the site in the land register, as written in the BIM execution plan. Project Information.	1
 PARAM	a2c0077c-b581-5ccc-844f-4e2feb65ecce	OB_Site_Municipality	TEXT		1	1	Municipality. The municipality that grants the building permit. Picks the local by-laws. In IFC it is also IfcPostalAddress.Town.	1
-PARAM	168b94b3-684d-5cae-b5f8-010d0970da96	OB_Site_ProvinceTerritory	TEXT		1	1	Province or territory. Province or territory of the site, as its two-letter code. Picks the provincial code. In IFC it is also IfcPostalAddress.Region.	1
+PARAM	ef93dcc7-520e-5975-8aed-a4a50790cce4	OB_Site_Region	TEXT		1	1	Province or territory. Province or territory of the site, as its two-letter code. Picks the provincial code. In IFC it is also IfcPostalAddress.Region.	1
 PARAM	180864d7-8b04-589b-b60e-10625df033ba	OB_View_DrawingSet	TEXT		1	1	Drawing set. Drawing set folder of a view (CONSTRUCTION, WORK...), used to group the project browser (OpenBEP addition).	1
 PARAM	65e19278-00b1-5acf-92d0-9b7dbd9a67f4	OB_View_Type	TEXT		1	1	View type. Numbered view type of a view (010-PLAN, 200-SECT...), used to group the project browser (OpenBEP addition).	1
 PARAM	64bde90a-07cb-5cac-b299-7479ddbaa26d	OB_Zoning_Bylaw	TEXT		1	1	Zoning by-law. Name or number of the zoning by-law that applies to the lot.	1
@@ -284,6 +284,7 @@ PARAM	3b224d44-71e7-5e89-a3b5-d9140e5eaeeb	OB_Panelboard_Main	YESNO		6	1	Main bo
 PARAM	e5c6295e-5c9a-5810-a1ae-d68cb7097530	OB_Raceway_Cover	YESNO		6	1	Has cover. Tray is fitted with a cover.	1
 PARAM	e79df9ee-d089-583e-9291-22297db99894	OB_Raceway_FillRatio	NUMBER		6	1	Fill ratio (%). Cable fill as a share of capacity. Owner property set.	1
 PARAM	d1acce45-7f2b-5647-a285-db987693ee35	OB_Raceway_Type	TEXT		6	1	Tray / conduit type. Ladder, ventilated tray, EMT, RMC, PVC ...	1
+PARAM	a0861b5c-a189-51d8-9a78-8ebea36684ea	OB_Receptacle_Configuration	TEXT		6	1	CSA configuration. Receptacle configuration (CSA C22.2 No. 42).	1
 PARAM	689d8300-0f37-5f56-b4ae-cafc9afa42e9	OB_SmokeAlarm_Interconnected	YESNO		6	1	Interconnected. When one smoke alarm sounds, all the smoke alarms of the dwelling sound (NBC 9.10.19.5).	1
 PARAM	a072e7d6-f906-520a-bdd5-fb206aad807a	OB_Transformer_Efficiency	NUMBER		6	1	Efficiency (%). Rated efficiency (CSA C802 for distribution transformers).	1
 PARAM	6a355067-62f0-5b3a-a1bb-fec7c8013eaf	OB_Transformer_ImpedanceShortCircuit	NUMBER		6	1	Short-circuit impedance (%). Short-circuit impedance, in percent.	1
@@ -292,7 +293,6 @@ PARAM	7b243277-70a6-59ef-9f0c-dc5e480059ad	OB_Transformer_Type	TEXT		6	1	Type (d
 PARAM	50807828-eeea-5694-86f8-30121ad2faa6	OB_Transformer_VectorGroup	TEXT		6	1	Vector group. Winding connection and phase shift.	1
 PARAM	4917b82d-50c3-5c93-9c20-fab20be1addf	OB_Transformer_VoltagePrimary	ELECTRICAL_POTENTIAL		6	1	Primary voltage (V). Primary voltage.	1
 PARAM	e2c4a97d-8ca4-5d80-83ff-23a37615770d	OB_Transformer_VoltageSecondary	ELECTRICAL_POTENTIAL		6	1	Secondary voltage (V). Secondary voltage.	1
-PARAM	47390001-2d5d-5c53-8006-654c5f0fab47	OB_WiringDevice_CSAConfiguration	TEXT		6	1	CSA configuration. Receptacle configuration (CSA C22.2 No. 42).	1
 PARAM	1c8802c2-f495-569a-b5c4-d96a6b414d17	OB_WiringDevice_GangCount	NUMBER		6	1	Number of gangs. Number of gangs.	1
 PARAM	646ec659-fc0d-5b69-bc1a-d214a1b3822c	OB_WiringDevice_GroundFaultProtected	YESNO		6	1	Ground-fault protected (GFCI). Device is or is protected by a ground-fault circuit interrupter.	1
 PARAM	18d2644e-d095-55b6-9fbe-6e34a97899aa	OB_WiringDevice_SocketCount	NUMBER		6	1	Number of sockets. Number of sockets of the receptacle.	1

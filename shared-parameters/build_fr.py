@@ -56,7 +56,7 @@ OVERRIDES = {
     'OB_Door_WidthClear': 'OB_Porte_LargeurLibre', 'OB_Window_Egress': 'OB_Fenetre_Evacuation', 'OB_Window_OpeningClearArea': 'OB_Fenetre_OuvertureLibreSurface',
     'OB_Window_OpeningClearDimensionMin': 'OB_Fenetre_OuvertureLibreCoteMin', 'OB_SmokeAlarm_Interconnected': 'OB_AvertisseurFumee_Interconnecte',
     'OB_Guard_InfillOpeningMax': 'OB_GardeCorps_RemplissageOuvertureMax', 'OB_Code_Applicable': 'OB_Code_Applicable',
-    'OB_Site_ProvinceTerritory': 'OB_Site_ProvinceTerritoire', 'OB_Site_Municipality': 'OB_Site_Municipalite',
+    'OB_Site_Region': 'OB_Site_ProvinceTerritoire', 'OB_Site_Municipality': 'OB_Site_Municipalite',
     'OB_Zoning_Zone': 'OB_Zonage_Zone', 'OB_Zoning_Bylaw': 'OB_Zonage_Reglement', 'OB_Zoning_HeightMax': 'OB_Zonage_HauteurMax',
     'OB_Zoning_StoreysMax': 'OB_Zonage_EtagesMax', 'OB_Zoning_SetbackFront': 'OB_Zonage_MargeAvant', 'OB_Zoning_SetbackSide': 'OB_Zonage_MargeLaterale',
     'OB_Zoning_SetbackRear': 'OB_Zonage_MargeArriere', 'OB_Zoning_LotCoverageMax': 'OB_Zonage_TauxImplantationMax',

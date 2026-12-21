@@ -260,7 +260,7 @@ def shown_in_english(P, G, F, N, page):
     page script's own t('...') strings."""
     out = []
     for p in P:
-        out += [p['kind'], p['scope'], p['desc'], p['group'], p.get('aff', '')] + p['els']
+        out += [p['kind'], p['scope'], p['desc'], p['group'], p.get('aff', '')] + p['els'] + ([p['fmt']] if p.get('fmt') else [])
     out += [x['story'] for x in N['levels']] + [x['by'] for x in N['browser']] + [N['room'], 'Deleted']
     for x in N['pfilters']:
         out += [x['shows'], x['use'], x['keep']] + x['st']
@@ -409,9 +409,31 @@ def affects(P):
         p['aff'] = a[p['name']]
 
 
+REGIONS = ['World', 'CA', 'CA;US', 'US', 'JP']
+
+
+def formats(P):
+    """Exact text formats (shared-parameters/text-formats.csv) and regions (parameter-regions.csv; World when absent)."""
+    sp = ROOT / 'shared-parameters'
+    with open(sp / 'text-formats.csv', encoding='utf-8', newline='') as fh:
+        f = {r['Parameter']: r for r in csv.DictReader(fh)}
+    with open(sp / 'parameter-regions.csv', encoding='utf-8', newline='') as fh:
+        g = {r['Parameter']: r['Region'] for r in csv.DictReader(fh)}
+    names = {p['name'] for p in P}
+    bad = [n for n in list(f) + list(g) if n not in names] + [n for n, v in g.items() if v not in REGIONS]
+    if bad: sys.exit('shared-parameters/text-formats.csv or parameter-regions.csv: unknown parameter or region: ' + ', '.join(bad))
+    for p in P:
+        r = f.get(p['name'])
+        if r:
+            if not re.fullmatch(r['Pattern'], r['Example']): sys.exit(f"{p['name']}: the example {r['Example']} does not match its pattern")
+            p['fmt'], p['pat'], p['ex'] = r['Format rule'], r['Pattern'], r['Example']
+        p['reg'] = g.get(p['name'], 'World')
+
+
 def build():
     P, G, F, N = parameters(), graphics(), families(), naming()
     affects(P)
+    formats(P)
     C = compositions()
     EC = categories()
     files = {
@@ -419,10 +441,10 @@ def build():
         'openbep-parameters.csv': csv_text(
             ['Revit name', 'Shared or built-in', 'GUID', 'Data type', 'Unit', 'Instance or type', 'Group', 'Label (EN)',
              'Label (FR)', 'French name (Quebec list)', 'French GUID', 'Element types', 'Revit categories', 'First required at LOD', 'LOD per element type',
-             'Example value', 'Description', 'Affects'],
+             'Example value', 'Description', 'Affects', 'Region', 'Text format', 'Format pattern'],
             [[p['name'], p['kind'], p['guid'], p['type'], p['unit'], p['scope'], p['group'], p['en'], p['fr'], p.get('frn', ''), p.get('frg', ''),
               '; '.join(p['els']), '; '.join(sorted({c for e in p['els'] for c in EC.get(e, [])})), p['lod'],
-              '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc'], p['aff']] for p in P]),
+              '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc'], p['aff'], p['reg'], p.get('fmt', ''), p.get('pat', '')] for p in P]),
         'openbep-materials.csv': csv_text(
             ['List', 'Name', 'Class', 'Used in', 'Counted in take-offs', 'Label (FR)'],
             [['Class', c, c, '', '', ''] for c in G['classes']] +

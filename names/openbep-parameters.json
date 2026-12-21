@@ -11,7 +11,7 @@
  "counts": {
   "shared": 437,
   "builtIn": 88,
-  "retired": 894,
+  "retired": 896,
   "requested": 24
  },
  "parameters": [
@@ -2583,11 +2583,11 @@
    "since": "0.1"
   },
   {
-   "name": "OB_Site_ProvinceTerritory",
+   "name": "OB_Site_Region",
    "kind": "shared",
-   "guid": "168b94b3-684d-5cae-b5f8-010d0970da96",
-   "frenchName": "OB_Site_ProvinceTerritoire",
-   "frenchGuid": "a5f65bd7-0a47-56a8-89de-bac42222e451",
+   "guid": "ef93dcc7-520e-5975-8aed-a4a50790cce4",
+   "frenchName": "OB_Site_Region",
+   "frenchGuid": "ef93dcc7-520e-5975-8aed-a4a50790cce4",
    "dataType": "TEXT",
    "unit": null,
    "instanceOrType": "instance",
@@ -7824,6 +7824,28 @@
    "since": "0.1"
   },
   {
+   "name": "OB_Receptacle_Configuration",
+   "kind": "shared",
+   "guid": "a0861b5c-a189-51d8-9a78-8ebea36684ea",
+   "frenchName": "OB_Prise_Configuration",
+   "frenchGuid": "bb2a6ad7-fab9-567d-8878-604877fa97e5",
+   "dataType": "TEXT",
+   "unit": null,
+   "instanceOrType": "type",
+   "group": "06 Electrical and communications",
+   "labelEn": "CSA configuration",
+   "labelFr": "Configuration CSA",
+   "elementTypes": [
+    "Receptacles, switches and wiring devices"
+   ],
+   "revitCategories": [
+    "Electrical Fixtures",
+    "Lighting Devices"
+   ],
+   "firstRequiredAtLod": "300",
+   "since": "0.1"
+  },
+  {
    "name": "OB_SmokeAlarm_Interconnected",
    "kind": "shared",
    "guid": "689d8300-0f37-5f56-b4ae-cafc9afa42e9",
@@ -7989,28 +8011,6 @@
    ],
    "revitCategories": [
     "Electrical Equipment"
-   ],
-   "firstRequiredAtLod": "300",
-   "since": "0.1"
-  },
-  {
-   "name": "OB_WiringDevice_CSAConfiguration",
-   "kind": "shared",
-   "guid": "47390001-2d5d-5c53-8006-654c5f0fab47",
-   "frenchName": "OB_DispositifCablage_ConfigurationCSA",
-   "frenchGuid": "c31907f1-8fd0-5d09-a456-c8982fa5b0f3",
-   "dataType": "TEXT",
-   "unit": null,
-   "instanceOrType": "type",
-   "group": "06 Electrical and communications",
-   "labelEn": "CSA configuration",
-   "labelFr": "Configuration CSA",
-   "elementTypes": [
-    "Receptacles, switches and wiring devices"
-   ],
-   "revitCategories": [
-    "Electrical Fixtures",
-    "Lighting Devices"
    ],
    "firstRequiredAtLod": "300",
    "since": "0.1"
@@ -15176,7 +15176,7 @@
    "language": "en",
    "guid": "f7bf608d-5c6d-54f3-95d5-35f9a3df21bd",
    "replacedBy": [
-    "OB_WiringDevice_CSAConfiguration"
+    "OB_Receptacle_Configuration"
    ]
   },
   {
@@ -18181,6 +18181,14 @@
    ]
   },
   {
+   "name": "OB_Site_ProvinceTerritory",
+   "language": "en",
+   "guid": "168b94b3-684d-5cae-b5f8-010d0970da96",
+   "replacedBy": [
+    "OB_Site_Region"
+   ]
+  },
+  {
    "name": "OB_SmokeStop",
    "language": "en",
    "guid": "90dbd9a7-ef10-5672-9c09-5cc351cfaae7",
@@ -19201,7 +19209,7 @@
    "language": "fr",
    "guid": "0009b37a-1eb7-5397-8548-cf5df6d9cb27",
    "replacedBy": [
-    "OB_DispositifCablage_ConfigurationCSA"
+    "OB_Prise_Configuration"
    ]
   },
   {
@@ -21301,6 +21309,14 @@
    ]
   },
   {
+   "name": "OB_Site_ProvinceTerritoire",
+   "language": "fr",
+   "guid": "a5f65bd7-0a47-56a8-89de-bac42222e451",
+   "replacedBy": [
+    "OB_Site_Region"
+   ]
+  },
+  {
    "name": "OB_SourceAlimentation",
    "language": "fr",
    "guid": "3ec753a8-93f2-55cc-a112-866c5098bb8e",
@@ -22652,13 +22668,13 @@
    "name": "OB_ProvinceTerritoire",
    "language": "fr",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Site_ProvinceTerritoire"
+   "openbepName": "OB_Site_Region"
   },
   {
    "name": "OB_ProvinceTerritory",
    "language": "en",
    "usedBy": "Open Building Code",
-   "openbepName": "OB_Site_ProvinceTerritory"
+   "openbepName": "OB_Site_Region"
   },
   {
    "name": "OB_RearSetback_m",

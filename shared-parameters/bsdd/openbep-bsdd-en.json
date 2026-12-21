@@ -5868,8 +5868,8 @@
      "Description": "Asked from LOD 300 when a BIM use of the plan needs it."
     },
     {
-     "Code": "wiring_device-OB_WiringDevice_CSAConfiguration",
-     "PropertyCode": "OB_WiringDevice_CSAConfiguration",
+     "Code": "wiring_device-OB_Receptacle_Configuration",
+     "PropertyCode": "OB_Receptacle_Configuration",
      "PropertySet": "OpenBEP",
      "Description": "Asked from LOD 300 when a BIM use of the plan needs it."
     },
@@ -6095,8 +6095,8 @@
      "Description": "Asked from LOD 100 when a BIM use of the plan needs it."
     },
     {
-     "Code": "project-OB_Site_ProvinceTerritory",
-     "PropertyCode": "OB_Site_ProvinceTerritory",
+     "Code": "project-OB_Site_Region",
+     "PropertyCode": "OB_Site_Region",
      "PropertySet": "OpenBEP",
      "Description": "Asked from LOD 100 when a BIM use of the plan needs it."
     },
@@ -11856,7 +11856,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "SN-0049231",
+   "Example": "0049231",
    "PropertyRelations": [
     {
      "RelatedPropertyName": "SerialNumber",
@@ -13932,7 +13932,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "ML-01 mainline"
+   "Example": "ML-01"
   },
   {
    "Code": "OB_Element_BarrierFree",
@@ -15952,7 +15952,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "Accessible / EV charging",
+   "Example": "ACCESSIBLE; EV",
    "PropertyRelations": [
     {
      "RelatedPropertyName": "ParkingUse",
@@ -16769,7 +16769,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "Epoxy coated"
+   "Example": "EPOXY"
   },
   {
    "Code": "OB_Rebar_Grade",
@@ -16812,6 +16812,17 @@
    ]
   },
   {
+   "Code": "OB_Receptacle_Configuration",
+   "Name": "Receptacle configuration",
+   "Definition": "The receptacle configuration code, for example 5-20R (CSA C22.2 No. 42, the same numbers as NEMA WD 6 in the US). In Japan, the JIS C 8303 type.",
+   "DataType": "String",
+   "Uid": "a0861b5c-a189-51d8-9a78-8ebea36684ea",
+   "CountryOfOrigin": "CA",
+   "CreatorLanguageIsoCode": "en-CA",
+   "Status": "Active",
+   "Example": "5-20R"
+  },
+  {
    "Code": "OB_RetainingWall_Drainage",
    "Name": "Drainage provisions",
    "Definition": "Drainage behind the wall.",
@@ -16842,7 +16853,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "Servitude"
+   "Example": "EASEMENT"
   },
   {
    "Code": "OB_RightOfWay_LotNumber",
@@ -17117,7 +17128,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "Owner room type code",
+   "Example": "13-55 11 00",
    "PropertyRelations": [
     {
      "RelatedPropertyName": "Identification",
@@ -17332,7 +17343,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "Regulatory",
+   "Example": "REGULATORY",
    "PropertyRelations": [
     {
      "RelatedPropertyName": "Category",
@@ -17474,7 +17485,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "NAD83(CSRS) MTM zone 8 / CGVD2013"
+   "Example": "EPSG:2950 + EPSG:6647 (NAD83(CSRS) MTM zone 8 / CGVD2013)"
   },
   {
    "Code": "OB_Site_FireStationDriveTime",
@@ -17523,69 +17534,15 @@
    "Example": "Montréal"
   },
   {
-   "Code": "OB_Site_ProvinceTerritory",
-   "Name": "Province or territory",
-   "Definition": "Province or territory of the site, as its two-letter code. Picks the provincial code. In IFC it is also IfcPostalAddress.Region.",
+   "Code": "OB_Site_Region",
+   "Name": "Region (ISO 3166-2)",
+   "Definition": "The province, state or prefecture of the site as an ISO 3166-2 code: CA-QC for Quebec, US-NY for New York, JP-13 for Tokyo. The country is the two letters before the dash. In IFC it is also IfcPostalAddress.Region.",
    "DataType": "String",
-   "Uid": "168b94b3-684d-5cae-b5f8-010d0970da96",
+   "Uid": "ef93dcc7-520e-5975-8aed-a4a50790cce4",
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "QC",
-   "AllowedValues": [
-    {
-     "Code": "AB",
-     "Value": "AB"
-    },
-    {
-     "Code": "BC",
-     "Value": "BC"
-    },
-    {
-     "Code": "MB",
-     "Value": "MB"
-    },
-    {
-     "Code": "NB",
-     "Value": "NB"
-    },
-    {
-     "Code": "NL",
-     "Value": "NL"
-    },
-    {
-     "Code": "NS",
-     "Value": "NS"
-    },
-    {
-     "Code": "NT",
-     "Value": "NT"
-    },
-    {
-     "Code": "NU",
-     "Value": "NU"
-    },
-    {
-     "Code": "ON",
-     "Value": "ON"
-    },
-    {
-     "Code": "PE",
-     "Value": "PE"
-    },
-    {
-     "Code": "QC",
-     "Value": "QC"
-    },
-    {
-     "Code": "SK",
-     "Value": "SK"
-    },
-    {
-     "Code": "YT",
-     "Value": "YT"
-    }
-   ]
+   "Example": "CA-QC"
   },
   {
    "Code": "OB_Site_SurveySourceDate",
@@ -17618,7 +17575,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "Light hazard"
+   "Example": "LIGHT"
   },
   {
    "Code": "OB_Sprinkler_KFactor",
@@ -18245,7 +18202,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "Track 2",
+   "Example": "2",
    "PropertyRelations": [
     {
      "RelatedPropertyName": "TrackID",
@@ -18705,7 +18662,7 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active",
-   "Example": "Storm sewer"
+   "Example": "STORM"
   },
   {
    "Code": "OB_Utility_StructureFromTo",
@@ -19162,17 +19119,6 @@
    "CountryOfOrigin": "CA",
    "CreatorLanguageIsoCode": "en-CA",
    "Status": "Active"
-  },
-  {
-   "Code": "OB_WiringDevice_CSAConfiguration",
-   "Name": "CSA configuration",
-   "Definition": "Receptacle configuration (CSA C22.2 No. 42).",
-   "DataType": "String",
-   "Uid": "47390001-2d5d-5c53-8006-654c5f0fab47",
-   "CountryOfOrigin": "CA",
-   "CreatorLanguageIsoCode": "en-CA",
-   "Status": "Active",
-   "Example": "5-20R"
   },
   {
    "Code": "OB_WiringDevice_GangCount",

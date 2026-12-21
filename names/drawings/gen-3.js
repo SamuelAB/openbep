@@ -572,7 +572,7 @@ P.Mounting = svg(`
    ===================================================================== */
 const wplate = (x = 54, w = 52, cls = 'wall surf') => re(cls, x, 12, w, 88, null, 4) + ci('thin', x + w / 2, 19, 1.5) + ci('thin', x + w / 2, 93, 1.5);
 const socket = (cx, cy, cls = 'wall surf', d) => `<g class="a-fade"${D(d)}><path class="${cls}" d="M${cx - 9},${cy - 13}H${cx + 9}A14,14 0 0 1 ${cx + 9},${cy + 13}H${cx - 9}A14,14 0 0 1 ${cx - 9},${cy - 13}Z"/><path class="wall" d="M${cx - 6},${cy - 8}v8M${cx + 6},${cy - 7}v6"/><path class="wall" d="M${cx - 3},${cy + 9}v-3a3,3 0 0 1 6,0v3z"/></g>`;
-P.OB_WiringDevice_CSAConfiguration = svg(`
+P.OB_Receptacle_Configuration = svg(`
   ${re('wall surf', 30, 8, 68, 80, null, 5)}
   <path class="thin" d="M50,20H78A30,30 0 0 1 78,76H50A30,30 0 0 1 50,20Z"/>
   <g class="a-pop"${D(.4)}><path class="hl" d="M52,32V52M52,42H44"/><path class="hl" d="M76,34V50"/><path class="hl fill-hl" d="M59,68v-6a5,5 0 0 1 10,0v6z"/></g>

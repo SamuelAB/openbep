@@ -72,7 +72,7 @@ P.OB_Zoning_Bylaw = svg(`${doc(10, 12, 62, 88, '01-277')}${L('ext a-draw', 'M72,
 const prov = 'M20,34L48,12L90,18L126,8L148,40L134,68L142,96L96,102L70,88L40,98L14,70Z';
 const muni = 'M66,42L90,36L106,52L98,72L74,74L60,60Z';
 P.OB_Site_Municipality = svg(`${L('thin', prov)}${L('thin dash', 'M48,12L66,42M106,52L148,40M98,72L96,102M60,60L14,70M74,74L70,88M90,36L90,18')}${L('fill-hl a-pop', muni, D(.2))}${L('hl a-draw', muni, ` pathLength="1"${D(.2)}`)}${pin(84, 62, .9)}`);
-P.OB_Site_ProvinceTerritory = svg(`${L('fill-hl a-fade', prov, D(.2))}${L('hl a-draw slow', prov, ` pathLength="1"${D(.2)}`)}${L('thin dash', 'M20,34L4,22M148,40L158,36M142,96L158,104M14,70L2,78M126,8L130,2')}${pin(98, 74, 1.0)}${tok(62, 52, 'QC', 'hl bare', 1.3)}`);
+P.OB_Site_Region = svg(`${L('fill-hl a-fade', prov, D(.2))}${L('hl a-draw slow', prov, ` pathLength="1"${D(.2)}`)}${L('thin dash', 'M20,34L4,22M148,40L158,36M142,96L158,104M14,70L2,78M126,8L130,2')}${pin(98, 74, 1.0)}${tok(62, 52, 'QC', 'hl bare', 1.3)}`);
 P.OB_Site_FireStationDriveTime = svg(`${L('thin', 'M6,84H154M6,40H154M70,6V106M126,6V106')}
   ${R('cut', 14, 54, 34, 22)}${L('thin', 'M20,76V64H30V76M32,76V64H42V76')}${flame(31, 51, .55, .1)}
   ${R('lot', 104, 10, 44, 24)}${R('cut', 114, 15, 20, 13)}
