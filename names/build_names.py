@@ -335,7 +335,7 @@ def japanese(P, G, F, N, C, page):
               pens=[dict(x, fr=ja(x['use'])) for x in G['pens']], text=[dict(x, fr=ja(x['use'])) for x in G['text']])
     Fj = [dict(f, fr='') for f in F]
     Cj = [dict(c, fr='', layers=[dict(l, fr='') for l in c['layers']]) for c in C]
-    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'C': Cj}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'C': Cj, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
     page = page[:i] + 'const D=' + data + ';' + page[j:]
