@@ -111,10 +111,10 @@ namespace OpenBepSync.Tests
         [Fact]
         public void GuidRule_ObKeepsTheCaGuid()
         {
-            Assert.Equal(new Guid("02e5b750-6caf-56d2-a536-f00799e9338a"), OpenBepNames.Expected("CA_AcousticRating"));
-            Assert.Equal(OpenBepNames.Expected("CA_AcousticRating"), OpenBepNames.Expected("OB_Assembly_AcousticRating"));
+            Assert.Equal(new Guid("783c7406-f04c-5678-99c4-1c7190c1de23"), OpenBepNames.Expected("CA_AcousticRating"));
+            Assert.Equal(OpenBepNames.Expected("CA_AcousticRating"), OpenBepNames.Expected("OB_AcousticRating"));
             Assert.Equal(new Guid("df6a6e8d-c787-58d3-bc75-fda37239a312"), OpenBepNames.Expected("OB_FireRating"));
-            Assert.NotEqual(OpenBepNames.Expected("OB_FireRating"), OpenBepNames.Expected("OB_Assembly_AcousticRating"));
+            Assert.NotEqual(OpenBepNames.Expected("OB_FireRating"), OpenBepNames.Expected("OB_AcousticRating"));
         }
 
         [Fact]
