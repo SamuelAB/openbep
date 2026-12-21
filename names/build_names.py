@@ -260,7 +260,7 @@ def shown_in_english(P, G, F, N, page):
     page script's own t('...') strings."""
     out = []
     for p in P:
-        out += [p['kind'], p['scope'], p['desc'], p['group']] + p['els']
+        out += [p['kind'], p['scope'], p['desc'], p['group'], p.get('aff', '')] + p['els']
     out += [x['story'] for x in N['levels']] + [x['by'] for x in N['browser']] + [N['room'], 'Deleted']
     for x in N['pfilters']:
         out += [x['shows'], x['use'], x['keep']] + x['st']
@@ -389,8 +389,28 @@ def naming_csv(N, label='Label (FR)'):
              for b in N['builtins']])
 
 
+# What each parameter affects: what goes wrong on the project when its value is wrong. Sorted by hand in
+# names/parameter-affects.csv, one row per parameter; the topics come in the order of AFFECTS.
+AFFECTS = ['Zoning and permit', 'Fire safety', 'Exits, access and wayfinding', 'Sound', 'Structure and loads',
+           'Air, heat and energy', 'Water and drainage', 'Power, lighting and communications', 'Roads, rail and airports',
+           'Environment and carbon', 'Quantities, size and cost', 'Asset records and maintenance', 'Model records and trust']
+
+
+def affects(P):
+    with open(OUT / 'parameter-affects.csv', encoding='utf-8-sig', newline='') as fh:
+        a = {r['Revit name']: r['Affects'] for r in csv.DictReader(fh)}
+    bad = [n for n, t in a.items() if t not in AFFECTS]
+    missing = [p['name'] for p in P if not a.get(p['name'])]
+    if bad or missing:
+        sys.exit('names/parameter-affects.csv: give every parameter one of ' + ', '.join(AFFECTS) +
+                 (('. Unknown topic for: ' + ', '.join(bad)) if bad else '') + (('. Missing: ' + ', '.join(missing)) if missing else ''))
+    for p in P:
+        p['aff'] = a[p['name']]
+
+
 def build():
     P, G, F, N = parameters(), graphics(), families(), naming()
+    affects(P)
     C = compositions()
     EC = categories()
     files = {
@@ -398,10 +418,10 @@ def build():
         'openbep-parameters.csv': csv_text(
             ['Revit name', 'Shared or built-in', 'GUID', 'Data type', 'Unit', 'Instance or type', 'Group', 'Label (EN)',
              'Label (FR)', 'French name (Quebec list)', 'French GUID', 'Element types', 'Revit categories', 'First required at LOD', 'LOD per element type',
-             'Example value', 'Description'],
+             'Example value', 'Description', 'Affects'],
             [[p['name'], p['kind'], p['guid'], p['type'], p['unit'], p['scope'], p['group'], p['en'], p['fr'], p.get('frn', ''), p.get('frg', ''),
               '; '.join(p['els']), '; '.join(sorted({c for e in p['els'] for c in EC.get(e, [])})), p['lod'],
-              '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc']] for p in P]),
+              '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc'], p['aff']] for p in P]),
         'openbep-materials.csv': csv_text(
             ['List', 'Name', 'Class', 'Used in', 'Counted in take-offs', 'Label (FR)'],
             [['Class', c, c, '', '', ''] for c in G['classes']] +
@@ -421,7 +441,7 @@ def build():
             ['Family', 'Family (FR)', 'Element type', 'Template', 'Types'],
             [[f['name'], f['fr'], f['el'], f['tpl'], '; '.join(f['types'])] for f in F]),
     }
-    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
     page = (OUT / 'index.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
