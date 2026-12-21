@@ -164,7 +164,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:[^;]+)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -183,8 +183,8 @@
       "TBD",
       "N/A"
     ],
-    "rule_en": "Finish colour: any non-empty text; placeholders such as TBD, N/A, 0, Default or <By Category> are rejected.",
-    "rule_fr": "Couleur de finition : tout texte non vide; les valeurs fictives comme TBD, N/A, 0, Default ou <By Category> sont refusées.",
+    "rule_en": "Finish colour: Colour name; then, when there is one, the system and code (RAL 9010, NCS S 0502-Y, Munsell N9.5).",
+    "rule_fr": "Couleur de finition : Nom de la couleur; puis, s’il y en a un, le système et le code (RAL 9010, NCS S 0502-Y, Munsell N9.5).",
     "source": "OpenBEP proposal"
   },
   "Fire Rating": {
@@ -7840,8 +7840,8 @@
       "5-20",
       "Duplex"
     ],
-    "rule_en": "CSA configuration: the CSA C22.2 No. 42 configuration code, e.g. 5-15R, 5-20R or L5-30R.",
-    "rule_fr": "Configuration CSA : le code de configuration CSA C22.2 no 42, p. ex. 5-15R, 5-20R ou L5-30R.",
+    "rule_en": "Receptacle configuration: the CSA C22.2 No. 42 / NEMA WD 6 code, e.g. 5-15R, 5-20R or L5-30R.",
+    "rule_fr": "Configuration de la prise : le code CSA C22.2 no 42 / NEMA WD 6, p. ex. 5-15R, 5-20R ou L5-30R.",
     "source": "OpenBEP proposal"
   },
   "OB_Luminaire_CatalogueNumber": {
@@ -8332,7 +8332,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:(CAN/ULC|ULC|UL|CSA|NFPA|JIS|IEC|EN)[- ][A-Z]?[0-9][A-Za-z0-9. -]*)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -8351,8 +8351,8 @@
       "TBD",
       "N/A"
     ],
-    "rule_en": "Listing / certification: any non-empty text; placeholders such as TBD, N/A, Default, <By Category> or Generic are rejected.",
-    "rule_fr": "Homologation : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
+    "rule_en": "Listing / certification: Number of the standard only, as the standards body writes it. No \"listed to\", no year.",
+    "rule_fr": "Homologation : Numéro de la norme seulement, comme l’organisme de normalisation l’écrit. Sans « listed to », sans année.",
     "source": "OpenBEP proposal"
   },
   "OB_Panelboard_Main": {
@@ -9474,7 +9474,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:EPSG:\\d{4,6} \\+ EPSG:\\d{4,6}( \\(.+\\))?)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -9486,15 +9486,14 @@
       "Generic"
     ],
     "valid_examples": [
-      "NAD83(CSRS) MTM zone 8 / CGVD2013",
-      "NAD83(CSRS) UTM zone 17N / CGVD2013"
+      "EPSG:2950 + EPSG:6647 (NAD83(CSRS) MTM zone 8 / CGVD2013)"
     ],
     "invalid_examples": [
       "TBD",
       "N/A"
     ],
-    "rule_en": "Coordinate reference system: any non-empty text; placeholders such as TBD, N/A, Default, <By Category> or Generic are rejected.",
-    "rule_fr": "Système de référence de coordonnées : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
+    "rule_en": "Coordinate reference system: EPSG code of the horizontal system, \" + \", EPSG code of the vertical datum; the names may follow in brackets.",
+    "rule_fr": "Système de référence de coordonnées : Code EPSG du système horizontal, « + », code EPSG du système altimétrique; les noms peuvent suivre entre parenthèses.",
     "source": "OpenBEP proposal"
   },
   "OB_Chamber_CoverFrame": {
@@ -9848,7 +9847,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:[A-Z0-9]+(-[A-Z0-9]+)*(; [A-Z0-9]+(-[A-Z0-9]+)*)*)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -9860,15 +9859,14 @@
       "Generic"
     ],
     "valid_examples": [
-      "GEO-2026-014",
-      "GEO-2025-102, BH-01 to BH-06"
+      "GEO-2026-014"
     ],
     "invalid_examples": [
       "TBD",
       "N/A"
     ],
-    "rule_en": "Geotechnical report: any non-empty text; placeholders such as TBD, N/A, Default, <By Category> or Generic are rejected.",
-    "rule_fr": "Étude géotechnique : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
+    "rule_en": "Geotechnical report: Report number as on its cover. Several: join with \"; \".",
+    "rule_fr": "Étude géotechnique : Numéro du rapport comme sur sa page couverture. Plusieurs : les joindre avec un point-virgule et une espace.",
     "source": "OpenBEP proposal"
   },
   "OB_Chamber_Steps": {
@@ -10294,7 +10292,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:[A-Z][A-Za-z0-9-]* [A-Z0-9][A-Za-z0-9 .-]*)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -10313,8 +10311,8 @@
       "TBD",
       "N/A"
     ],
-    "rule_en": "Pipe class: any non-empty text; placeholders such as TBD, N/A, Default, <By Category> or Generic are rejected.",
-    "rule_fr": "Classe de tuyau : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
+    "rule_en": "Pipe class: Material code, space, class as the pipe standard writes it.",
+    "rule_fr": "Classe de tuyau : Code du matériau, espace, classe comme la norme sur les tuyaux l’écrit.",
     "source": "OpenBEP proposal"
   },
   "OB_RoadBarrier_PostSpacing": {
@@ -11453,7 +11451,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:[A-Z0-9]+(-[A-Z0-9]+)*)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -11465,15 +11463,14 @@
       "Generic"
     ],
     "valid_examples": [
-      "ML-01 mainline",
-      "ML-02 eastbound"
+      "ML-01"
     ],
     "invalid_examples": [
       "TBD",
       "N/A"
     ],
-    "rule_en": "Reference alignment: any non-empty text; placeholders such as TBD, N/A, Default, <By Category> or Generic are rejected.",
-    "rule_fr": "Alignement de référence : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
+    "rule_en": "Reference alignment: Alignment name exactly as the alignment object is named in the model; code only, no description after it.",
+    "rule_fr": "Alignement de référence : Nom de l’alignement exactement comme l’objet alignement est nommé dans la maquette; le code seulement, sans description après.",
     "source": "OpenBEP proposal"
   },
   "OB_RailSignal_DistanceSightingRequired": {
@@ -11967,7 +11964,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:[A-Z0-9]+(-[A-Z0-9]+)*)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -11979,15 +11976,14 @@
       "Generic"
     ],
     "valid_examples": [
-      "Track 2",
-      "Track 1"
+      "2"
     ],
     "invalid_examples": [
       "TBD",
       "N/A"
     ],
-    "rule_en": "Track identifier: any non-empty text; placeholders such as TBD, N/A, Default, <By Category> or Generic are rejected.",
-    "rule_fr": "Identifiant de voie : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
+    "rule_en": "Track identifier: Track number or code only, no word \"Track\".",
+    "rule_fr": "Identifiant de voie : Numéro ou code de la voie seulement, sans le mot « Track ».",
     "source": "OpenBEP proposal"
   },
   "OB_Turnout_Type": {
@@ -12191,7 +12187,7 @@
     "type": "identifier",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:(COMMON|[A-Z0-9]+(-[A-Z0-9]+)*))$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -12210,8 +12206,8 @@
       "TBD",
       ""
     ],
-    "rule_en": "Suite: the same text on every room of a suite, e.g. U101; COMMON for rooms shared by several suites.",
-    "rule_fr": "Suite : le même texte dans chaque local d’une suite, p. ex. U101; COMMON pour les locaux partagés par plusieurs suites.",
+    "rule_en": "Suite: Suite number as on the plans, capitals and digits, no spaces; COMMON for rooms shared by several suites. Must be identical on every room of the suite.",
+    "rule_fr": "Suite : Numéro de suite comme sur les plans, majuscules et chiffres, sans espaces; COMMON pour les pièces partagées par plusieurs suites. Identique sur toutes les pièces de la suite.",
     "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
   },
   "OB_Room_WidthClear": {
@@ -12427,7 +12423,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:[A-Z][A-Za-z]* \\d{4}( as adopted by \\S.*)?)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -12444,31 +12440,17 @@
     "invalid_examples": [
       "TBD"
     ],
-    "rule_en": "Applicable code: the code edition and who adopted it, as text.",
-    "rule_fr": "Code applicable : l’édition du code et qui l’a adoptée, en texte.",
+    "rule_en": "Applicable code: Building code and edition year; then \" as adopted by \" and the jurisdiction when a province, state or city adopts a national code. Short code names (NBC, IBC, BSL).",
+    "rule_fr": "Code applicable : Code du bâtiment et année d’édition; puis « as adopted by » et la juridiction quand une province, un État ou une ville adopte un code national. Noms courts (NBC, IBC, BSL).",
     "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
   },
   "OB_Site_Region": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
-    "type": "enum",
+    "type": "identifier",
     "unit": null,
-    "allowed": [
-      "AB",
-      "BC",
-      "MB",
-      "NB",
-      "NL",
-      "NS",
-      "NT",
-      "NU",
-      "ON",
-      "PE",
-      "QC",
-      "SK",
-      "YT"
-    ],
-    "pattern": null,
+    "allowed": null,
+    "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -12480,16 +12462,17 @@
       "Generic"
     ],
     "valid_examples": [
-      "QC",
-      "ON"
+      "CA-QC",
+      "US-NY",
+      "JP-13"
     ],
     "invalid_examples": [
-      "Quebec",
-      "PQ"
+      "QC",
+      "Quebec"
     ],
-    "rule_en": "Province or territory: exactly one of the two-letter codes in the allowed list, e.g. QC.",
-    "rule_fr": "Province ou territoire : exactement un des codes à deux lettres de la liste permise, p. ex. QC.",
-    "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
+    "rule_en": "Region: the ISO 3166-2 code, country, hyphen, subdivision, e.g. CA-QC, US-NY or JP-13.",
+    "rule_fr": "Région : le code ISO 3166-2, pays, trait d’union, subdivision, p. ex. CA-QC, US-NY ou JP-13.",
+    "source": "ISO 3166-2"
   },
   "OB_Site_Municipality": {
     "revit_data_type": "TEXT",
@@ -12497,7 +12480,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:\\S.*\\S)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -12514,8 +12497,8 @@
     "invalid_examples": [
       "TBD"
     ],
-    "rule_en": "Municipality: the name of the municipality, as text.",
-    "rule_fr": "Municipalité : le nom de la municipalité, en texte.",
+    "rule_en": "Municipality: Official name of the municipality as its government writes it, with accents; no province, no borough. Free text otherwise.",
+    "rule_fr": "Municipalité : Nom officiel de la municipalité comme son gouvernement l’écrit, avec les accents; sans province ni arrondissement. Texte libre autrement.",
     "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
   },
   "OB_Zoning_Zone": {
@@ -12552,7 +12535,7 @@
     "type": "text",
     "unit": null,
     "allowed": null,
-    "pattern": null,
+    "pattern": "^(?:\\S+)$",
     "min": null,
     "max": null,
     "min_exclusive": false,
@@ -12569,8 +12552,8 @@
     "invalid_examples": [
       "TBD"
     ],
-    "rule_en": "Zoning by-law: its name or number, as text.",
-    "rule_fr": "Règlement de zonage : son nom ou son numéro, en texte.",
+    "rule_en": "Zoning by-law: By-law number exactly as the municipality writes it; no title.",
+    "rule_fr": "Règlement de zonage : Numéro du règlement exactement comme la municipalité l’écrit; sans titre.",
     "source": "OpenBEP list (lod/spec.json); NBC 2020 Part 9 for the code checks"
   },
   "OB_Zoning_HeightMax": {
