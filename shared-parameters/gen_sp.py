@@ -48,7 +48,7 @@ for key,ks in members.items():
     grp='01 Identity and asset' if len(grps)>=3 or not grps else grps.most_common(1)[0][0]
     nm='OB_'+pascal(p['l'])
     if dt=='NUMBER' and p.get('u') in UNIT: nm+='_'+UNIT[p['u']]
-    if p.get('vr') and p.get('rn'): nm=p['rn']   # whole-number ratings (v0.46) carry their fixed name, unit included: OB_FireResistanceRating_min
+    if p.get('vr') and p.get('rn'): nm=p['rn']   # whole-number ratings (v0.46) carry their fixed name, unit included: OB_Element_FireResistanceRating_min
     if shared_needed:
         if nm in names: nm='OB_'+''.join(x[:1].upper()+x[1:] for x in re.findall(r'[A-Za-z0-9]+',ascii_(p['l'])))
         if nm in names: print('COLLIDE',nm,ks); nm+='_'+ck

@@ -120,37 +120,37 @@ const P = {};
 {
   let x = 84, dd = ''; const pat = [2, 1, 1, 2, 3, 1, 1, 1, 2, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 1, 2, 2, 3, 1, 1, 2, 2, 1, 1, 3, 2, 1, 1, 1, 2, 1];
   pat.forEach((w, i) => { if (i % 2 === 0 && x + w <= 146) dd += `M${x},37h${w}v22h${-w}z`; x += w; });
-  P.OB_BarcodeAssetLabel = svg(`${pump(28, 80)}
+  P.OB_Asset_Barcode = svg(`${pump(28, 80)}
     ${g('a-pop o-l', r('wall surf', 76, 28, 78, 52, null, 2.5), .7)}
     ${p('fill-acc a-growx o-l', dd, 1.0)}
     ${tok(115, 72.5, 'SQI-000123', 'hl bare', 1.5, 'a-fade')}`);
 }
-P.OB_OwnerAssetIdentifier = svg(`${pump(24, 46, false)}
+P.OB_Asset_OwnerIdentifier = svg(`${pump(24, 46, false)}
   ${p('thin', 'M56,58C60,40 70,36 84,35')}
   ${tagShape('wall surf a-pop o-l', 78, 24, 76, 22, .3)}${ci('thin', 85, 35, 1.6)}
   ${r('fill-hl a-growx o-l', 91, 28, 59, 14, .6, 1.5)}${tok(120.5, 38.3, 'AHU-0003', 'hl bare', 1.0, 'a-fade')}
   ${p('hl thin dash a-fade', 'M120,46V66', 1.3)}
   ${at(120, 82, G.db('wall surf'))}${p('hl a-fade', 'M110,88.5h20', 1.5)}`);
-P.OB_SerialNumber = svg(`${pump()}${plate(76, 30, 78, 46, 'SN-0049231', .7)}`);
+P.OB_Asset_SerialNumber = svg(`${pump()}${plate(76, 30, 78, 46, 'SN-0049231', .7)}`);
 P.Model = svg(`${pump(28, 78)}${plate2(72, 28, 84, 1, (y, d) => tok(114, y + 9.3, 'TRX-24-40K-L', 'hl bare', d, 'a-fade'), .7)}`);
 P.Manufacturer = svg(`${pump(28, 78)}${plate2(76, 28, 78, 0, (y, d) => g('a-fade', at(84, y + 10, p('hl thin', 'M0,0V-5L4,-8V-5L8,-8V-5L12,-8V0Z')) + p('hl', `M102,${y + 6}h40`), d), .7)}`);
-P.OB_InstallationDate = svg(`${pump(0, 0, false)}
+P.OB_Asset_InstallationDate = svg(`${pump(0, 0, false)}
   ${p('thin', 'M36,6V16M30,22a6,6 0 1 0 6,-6')}
   ${p('hl a-fade', 'M52,12V38M48,34l4,4.5l4,-4.5', .2)}
   ${calendar(92, 16, .5)}
   ${tok(116, 80, '2027-05-14', 'hl', 1.3)}`);
-P.OB_WarrantyStartDate = svg(`${axis(74)}
+P.OB_Asset_WarrantyStartDate = svg(`${axis(74)}
   ${r('thin dash', 44, 58, 92, 10)}
   ${p('thin', 'M60,74v3M76,74v3M92,74v3M108,74v3M124,74v3')}
   ${p('hl a-draw', 'M44,78V34', .2)}${ci('fill-acc a-pop', 44, 74, 2.6, .2)}
   ${at(44, 24, g('a-pop', G.shield('hl fill-hl') + G.tick('hl thin'), .7), 1)}
   ${tok(46, 94, '2027-06-01', 'hl', 1.2)}`);
-P.OB_WarrantyDuration = svg(`${axis(74)}
+P.OB_Asset_WarrantyDuration = svg(`${axis(74)}
   ${p('thin', 'M44,70v8M60,74v3M76,74v3M92,74v3M108,74v3M124,70v8')}
   ${at(26, 46, G.shield('thin') + G.tick('thin'), .8)}
   ${r('fill-hl a-growx o-l', 44, 58, 80, 10, .2)}
   ${dimH(44, 124, 50, { text: 'P5Y', ty: 42, d: .5 })}`);
-P.OB_ExpectedServiceLife = svg(`${axis(88)}
+P.OB_Asset_ServiceLifeExpected = svg(`${axis(88)}
   ${p('thin', 'M30,84v8M54,88v3M78,88v3M102,88v3M126,84v8')}
   ${unitBox('wall surf', 17, 40)}${unitBox('thin dash', 113, 40)}
   ${arcArrow('thin', 126, 30, 6, 150, 400)}
@@ -158,50 +158,50 @@ P.OB_ExpectedServiceLife = svg(`${axis(88)}
   ${dimH(30, 126, 66, { text: 'P20Y', ty: 56, d: .5 })}`);
 /* -- provenance -- */
 const sheet = () => doc('wall surf', 14, 10, 60, 92) + lines('thin', 22, [24, 31, 38, 45], [36, 44, 30, 40]);
-P.OB_StampedDate = svg(`${sheet()}
+P.OB_Element_StampedDate = svg(`${sheet()}
   ${at(52, 76, G.seal('thin surf', 14) + G.tick('thin'))}
   ${p('ext a-fade', 'M68,76H78', .4)}
   ${calendar(96, 20, .4, 1, 1)}
   ${tok(117, 86, '2027-03-15', 'hl', 1.2)}`);
-P.OB_StampedBy = svg(`${sheet()}
+P.OB_Element_StampedBy = svg(`${sheet()}
   ${at(52, 76, G.seal('thin surf', 14) + G.tick('thin'))}
   ${at(116, 36, g('a-pop', G.person('hl fill-hl'), .3), 1.5)}
   ${p('thin', 'M86,86H148')}
   ${p('hl a-draw slow', 'M88,80c4,-12 8,-14 8,-4c0,8 5,-12 9,-8c3,3 -4,12 2,10c6,-2 6,-10 10,-8c3,2 -1,8 3,8c5,0 6,-8 10,-6c3,1 2,6 6,5l8,-3', .8)}`);
-P.OB_InfoStatus = svg(`${r('wall surf', 56, 6, 48, 24, null, 2)}${lines('thin', 62, [13, 18.5, 24], [30, 36, 22])}
+P.OB_Element_InfoStatus = svg(`${r('wall surf', 56, 6, 48, 24, null, 2)}${lines('thin', 62, [13, 18.5, 24], [30, 36, 22])}
   ${p('thin dash', 'M80,38H128V46M80,38V46')}
   ${p('hl a-draw', 'M80,30V38H32V46', .2)}
   ${at(32, 64, g('a-pop', G.seal('hl fill-hl', 16) + G.tick('hl'), .7))}
   ${ci('thin', 80, 64, 15)}${arcArrow('thin', 80, 64, 7.5, 200, 330)}${arcArrow('thin', 80, 64, 7.5, 20, 150)}
   ${ci('thin', 128, 64, 15)}${tok(128, 67.5, '?', 'mut bare', null, '')}
   ${p('hl a-fade', 'M20,88H44', 1.1)}`);
-P.OB_InfoSource = svg(`
+P.OB_Element_InfoSource = svg(`
   ${g('a-pop', doc('hl fill-hl', 20, 22, 44, 58) + doc('hl fill-hl', 12, 30, 44, 58), .1)}
   ${lines('hl thin a-fade', 19, [44, 50, 56], [24, 30, 20], .4)}
   ${tok(34, 76, '2014', 'hl bare', .5, 'a-fade')}
   ${arrow(68, 58, 98, 58, 'hl', .9)}
   ${at(106, 44, G.cube('wall surf'), 2.2)}
   ${lines('thin', 110, [50, 56, 62], [18, 22, 14])}`);
-P.OB_BuildingAutomationReference = svg(`
+P.OB_Equipment_AutomationReference = svg(`
   ${p('wall', 'M6,70H112M6,92H112')}${p('thin', 'M112,70V92M6,70V92')}
   ${p('wall heavy', 'M40,90L60,72')}${ci('solid', 50, 81, 1.6)}
   ${r('wall surf', 42, 56, 16, 14, null, 1.5)}${p('wall', 'M50,70V81')}
   ${p('hl dash a-draw', 'M50,56V26H92', .3)}${ci('fill-acc a-pop', 50, 56, 2.4, .2)}
   ${g('a-pop', r('hl fill-hl', 92, 10, 58, 32, null, 2.5) + r('hl thin surf', 98, 15, 22, 12, null, 1) + p('hl thin', 'M126,17h18M126,22h12M98,35h4M106,35h4M114,35h4M122,35h4'), .9)}
   ${tok(121, 58, 'AHU3.SAT', 'hl', 1.4)}`);
-P.OB_GISFeatureIdentifier = svg(`
+P.OB_Element_GISFeatureIdentifier = svg(`
   ${p('wall surf', 'M8,18L28,12L48,18L68,12V70L48,76L28,70L8,76Z')}${p('thin', 'M28,12V70M48,18V76M8,40C20,34 30,52 44,46S60,30 68,34M8,60C24,56 36,66 68,54')}
   ${at(38, 46, g('a-pop o-b', G.pin('hl fill-hl'), .2))}
   ${at(128, 40, G.tower('wall'))}${p('wall', 'M112,74H144')}
   ${p('hl thin dash a-draw', 'M50,36H110', .6)}${p('hl a-fade', 'M106,32.5l4,3.5l-4,3.5M54,32.5l-4,3.5l4,3.5', 1.1)}
   ${tok(80, 98, 'LT-3013-0457', 'hl', 1.4)}`);
-P.OB_PieceFabricationMark = svg(`${p('wall', 'M6,84H154')}
+P.OB_Element_FabricationMark = svg(`${p('wall', 'M6,84H154')}
   ${r('wall surf', 30, 76, 10, 8)}${r('wall surf', 118, 76, 10, 8)}
   ${r('wall surf', 14, 44, 130, 32)}${p('thin', 'M14,49H144M14,71H144')}
   ${r('wall surf', 10, 38, 4, 44)}${p('wall', 'M144,40V80')}${p('thin', 'M132,52h.01M132,68h.01M138,52h.01M138,68h.01', null, ' stroke-linecap="round" stroke-width="2"')}
   ${r('fill-hl a-growx o-l', 46, 53, 52, 14, .3, 1.5)}${tok(72, 63.4, 'C12-L2', 'hl bare', .8, 'a-fade')}
   ${p('thin', 'M80,6V14M74,20a6,6 0 1 0 6,-6M80,26L40,44M80,26L120,44')}`);
-P.OB_PositionalAccuracy = svg(`
+P.OB_Element_PositionAccuracy = svg(`
   ${p('thin cl', 'M6,58H154M72,6V106')}
   ${ci('fill-hl a-pop', 72, 58, 34, .2)}${ci('hl thin dash a-fade', 72, 58, 34, .3)}
   ${r('thin dash', 55, 36, 26, 26)}
@@ -210,7 +210,7 @@ P.OB_PositionalAccuracy = svg(`
   ${tok(124, 48, '±25', 'hl', 1.4)}`);
 /* -- sustainability / documents -- */
 const dot = (x, y, rr, d) => `<circle class="fill-acc a-rise" cx="${x}" cy="${y}" r="${rr}"${D(d)}/>`;
-P.OB_EmbodiedCarbon = svg(`
+P.OB_Element_CarbonEmbodied = svg(`
   <rect class="hl thin dash a-fade" x="5" y="40" width="121" height="54" rx="4"${D(.1)}/>
   <path class="thin" d="M9,88H156"/>
   <path class="wall sunk" d="M10,88L20,71L26,77L32,67L42,88Z"/>
@@ -224,19 +224,19 @@ P.OB_EmbodiedCarbon = svg(`
   <g class="a-pop"${D(1.3)}><path class="hl fill-hl" d="M72,31a6.5,6.5 0 0 1 -1,-12.9a9,9 0 0 1 17,-3.6a7.5,7.5 0 0 1 12.5,5.2a5.8,5.8 0 0 1 -1.5,11.3z"/>
   <text class="tok hl bare" x="86" y="27">CO<tspan class="sub" dy="2">2</tspan><tspan dy="-2">e</tspan></text></g>
   ${tok(36, 27, '48.2 kg', 'hl', 1.6)}`);
-P.OB_EPDReference = svg(`
+P.OB_Element_EPDReference = svg(`
   ${at(12, 62, G.cube('wall surf'), 2)}
   ${p('ext a-draw', 'M50,60H70', .2)}
   ${g('a-pop o-l', doc('wall surf', 70, 8, 70, 96) + lines('thin', 78, [40, 47, 54, 61], [40, 52, 46, 34]) + at(122, 54, G.cloud('thin'), .45), .4)}
   ${tok(96, 27, 'EPD', 'hl bare', .9, 'a-fade')}
   ${r('fill-hl a-growx o-l', 76, 74, 58, 14, 1.0, 1.5)}${p('hl a-fade', 'M82,81h4M90,81h26M120,81h8', 1.4)}`);
-P.OB_RecycledContent = svg(`
+P.OB_Element_ContentRecycled = svg(`
   ${r('fill-hl a-growx o-l', 20, 58, 30, 30, .3)}
   ${r('wall', 20, 58, 120, 30)}${p('thin', 'M80,58V88M110,58V88')}
   ${p('hl a-fade', 'M50,52V94', .8)}
   ${recycle(35, 30, 10.5, 'hl', .9)}
   ${tok(35, 104, '25 %', 'hl', 1.5)}${tok(140, 104, '100', 'mut', null, '')}${p('thin', 'M20,92v4M140,92v4')}`);
-P.OB_SpecificationSection = svg(`
+P.OB_Element_SpecificationSection = svg(`
   ${r('wall surf', 14, 14, 66, 86, null, 2)}${p('wall', 'M24,14V100')}${lines('thin', 32, [28, 35, 42], [38, 30, 34])}
   ${[22, 36, 64, 78].map(y => r('thin surf', 80, y, 7, 11)).join('')}
   ${r('hl fill-acc a-growx o-l', 80, 50, 9, 11, .3)}
@@ -319,15 +319,15 @@ P.Department = svg(`
   ${r('sunk', 80, 12, 72, 34)}${r('sunk', 104, 62, 48, 38)}
   ${p('wall', 'M44,12V46M80,12V46M116,12V46M8,46H152M8,62H152M56,62V100M104,62V100')}${p('wall heavy', 'M8,12H152V100H8Z')}
   ${p('hl a-draw', 'M8,12H80V46H8ZM8,62H56V100H8Z', .9)}`);
-P.OB_MemberSpaces = svg(`
+P.OB_Zone_MemberSpaces = svg(`
   ${p('fill-hl a-fade', zoneL(10, 102), .2)}${rooms6(10, 102)}
   ${p('hl dash a-fade', zoneL(10, 102), .4)}
   ${tok(32, 36, '2.010', 'hl bare', .6)}${tok(80, 36, '2.011', 'hl bare', .85)}${tok(80, 82, '2.014', 'hl bare', 1.1)}`);
-P.OB_ZoneArea = svg(`${rooms6(10, 102)}
+P.OB_Zone_Area = svg(`${rooms6(10, 102)}
   ${p('fill-hl a-fade', zoneL(10, 102), .2)}${p('thin', 'M56,10V56M8,56H56')}
   ${p('hl a-draw slow', zoneL(10, 102), .3)}
   ${tok(68, 44, '840 m²', 'hl bare', 1.2)}`);
-P.OB_ZoneType = svg(`${rooms6(8, 70)}
+P.OB_Zone_Type = svg(`${rooms6(8, 70)}
   ${p('fire fill-fire a-fade', zoneL(8, 70), .2)}
   ${p('thin', 'M56,8V39M8,39H56')}
   ${flame(68, 34, .55, .6)}
@@ -364,7 +364,7 @@ P['Height Offset From Level'] = svg(`${shell(6, 94)}
   ${r('hl fill-hl a-growx o-l', 16.6, 34, 126.8, 4.5, .2)}
   ${lvl(34, 93.4, .5)}
   ${dimV(70, 38.5, 93.4, { text: '2700', d: .7 })}`);
-P.OB_AccessibleCeiling = svg(`${cut(8, 6, 144, 8, 6)}
+P.OB_Ceiling_Accessible = svg(`${cut(8, 6, 144, 8, 6)}
   ${p('thin', 'M20,14V60M56,14V60M92,14V60M128,14V60')}
   ${r('thin surf', 102, 24, 42, 18)}${p('thin', 'M108,24V42M138,24V42')}
   ${p('wall', 'M8,62H56M92,62H152M8,66H18M22,66H54M94,66H126M130,66H152')}${p('wall', 'M17,66h6M53,66h6M89,66h6M125,66h6M20,62V66M56,62V66M92,62V66M128,62V66')}
@@ -390,46 +390,46 @@ P.OB_Wall_GypsumType = svg(`
   ${[55, 89].map(y => r('fill-hl a-growx o-l', 8, y, 144, 6, .3) + r('hl a-fade', 8, y, 144, 6, .3) + p('thin', `M62,${y}v6M116,${y}v6`)).join('')}
   ${flame(36, 50, .8, .7)}
   ${p('ext a-fade', 'M104,53V40', 1.0)}${tok(104, 34, 'X', 'hl', 1.1)}`);
-P.OB_CeilingSystem = svg(`
+P.OB_Ceiling_System = svg(`
   ${r('fill-hl a-fade', 44, 30, 24, 24, .2)}
   ${p('wall', 'M20,30H116V102H20ZM44,30V102M68,30V102M92,30V102M20,54H116M20,78H116')}
   ${r('thin', 72, 58, 16, 16)}${p('thin', 'M72,58l16,16M88,58l-16,16')}
   ${r('hl a-draw', 44, 30, 24, 24, .3)}
   ${dimH(44, 68, 19, { ext1: [29, 14], ext2: [29, 14], text: '600', ty: 12, d: .6 })}
   ${dimV(128, 30, 54, { ext1: [117, 133], ext2: [117, 133], text: '600', d: 1.0 })}`);
-P.OB_Finish = svg(`${cut(8, 6, 144, 7, 6)}${p('thin', 'M30,13V30M80,13V30M130,13V30')}
+P.OB_Ceiling_Finish = svg(`${cut(8, 6, 144, 7, 6)}${p('thin', 'M30,13V30M80,13V30M130,13V30')}
   ${r('wall surf', 8, 30, 144, 6)}${p('thin', 'M44,30v6M80,30v6M116,30v6')}
   ${p('hl a-draw', 'M8,36.8H152', .2)}
   ${at(30, 92, G.eye('wall surf'), 1.1)}${p('thin dash', 'M34,82L52,42M38,84L80,42')}
   ${p('ext a-draw', 'M96,37L90,52', .6)}${p('ext a-draw', 'M134,37L140,52', .6)}
   ${g('a-pop', ci('hl fill-hl', 115, 72, 27) + p('hl thin', 'M98,62l7,-2M110,70l5,3M121,58l6,1M102,80l6,-3M118,84l8,-2M128,70l5,2M112,54l3,4M96,72l4,1') + p('hl thin dots', 'M106,66h.01M116,64h.01M124,76h.01M112,90h.01M132,82h.01M103,88h.01M122,66h.01M130,62h.01M108,58h.01M100,68h.01', null, ' stroke-width="1.6"'), .9)}`);
-P.OB_FinishColour = svg(`
+P.OB_Element_FinishColour = svg(`
   ${r('fill-hl a-fade', 12, 26, 60, 60, .2)}${r('hl a-draw slow', 12, 26, 60, 60, .2)}
   ${r('thin', 20, 34, 44, 44)}${r('thin', 28, 42, 28, 28)}${r('thin', 36, 50, 12, 12)}${p('thin', 'M12,26l24,24M72,26l-24,24M12,86l24,-24M72,86l-24,-24')}
   ${p('ext a-draw', 'M72,56H90', .8)}
   ${g('a-pop o-l', r('wall surf', 90, 30, 62, 52, null, 3) + r('hl fill-hl', 96, 36, 50, 24, null, 1.5), 1.0)}
   ${tok(121, 75, 'RAL 9010', 'hl bare', 1.4, 'a-fade')}`);
-P.OB_MountingType = svg(`${cut(6, 30, 12, 9, 5)}${cut(58, 30, 96, 9, 5)}
+P.OB_Element_MountingType = svg(`${cut(6, 30, 12, 9, 5)}${cut(58, 30, 96, 9, 5)}
   ${p('hl fill-hl a-fade', 'M18,39V24H58V39Z', .2)}${p('hl a-draw', 'M18,39V24H58V39', .2)}${p('hl', 'M22,39H54')}
   ${p('hl thin a-fade', 'M26,45l-5,14M38,45v16M50,45l5,14', .8)}
   ${r('thin surf', 74, 39, 28, 7)}
   ${p('thin', 'M118,39V62M142,39V62')}${r('thin surf', 114, 62, 32, 7)}
   ${p('wall', 'M6,100H154')}`);
-P.OB_CurtainWallSystem = svg(`
+P.OB_CurtainWall_System = svg(`
   ${r('thin surf', 8, 30, 62, 9)}${p('thin', 'M8,34.5H70')}${r('thin surf', 90, 30, 62, 9)}${p('thin', 'M90,34.5H152')}
   ${p('hl fill-hl a-growy o-t', 'M66,24H79.4V86H70V42H66Z', .2)}${p('hl fill-hl a-growy o-t', 'M94,24H80.6V86H90V42H94Z', .2)}
   ${p('thin', 'M66,26h28')}${ci('solid', 68, 40.5, 1)}${ci('solid', 92, 40.5, 1)}
   ${dimV(112, 24, 86, { ext1: [97, 117], ext2: [93, 117], text: '150', d: .8 })}`);
-P.OB_RoofingMembraneSystem = svg(`${cut(8, 78, 120, 12, 6)}
+P.OB_Roof_MembraneSystem = svg(`${cut(8, 78, 120, 12, 6)}
   ${r('thin surf', 8, 58, 120, 20)}${p('thin', 'M8,78l7,-20l7,20l7,-20l7,20l7,-20l7,20l7,-20l7,20l7,-20l7,20l7,-20l7,20l7,-20l7,20l7,-20l7,20l7,-20l1,3')}
   ${cut(128, 22, 18, 68, 6)}
   ${p('hl a-draw slow', 'M8,56.4H126.2V20.4H148', .2)}${p('hl a-draw slow', 'M8,52.6H122.6V16.6H148', .6)}
   ${tok(64, 38, '2× SBS', 'hl', 1.4)}`);
 /* -- doors -- */
-P.OB_FrameMaterial = svg(`${doorEl(-24, { frame: true })}
+P.OB_Fenestration_FrameMaterial = svg(`${doorEl(-24, { frame: true })}
   ${p('ext a-draw', 'M76,40L104,34', .6)}${p('ext a-draw', 'M76,44L104,70', .6)}
   ${g('a-pop o-l', ci('wall surf', 124, 52, 24) + p('thin', 'M100,52H112M136,62H148') + p('hl', 'M112,58V40H124V46H130V40H138V66H132V58H126'), .9)}`);
-P.OB_LeafMaterial = svg(`${doorEl(-24, { leaf: true })}
+P.OB_Door_LeafMaterial = svg(`${doorEl(-24, { leaf: true })}
   ${p('ext a-draw', 'M68,40L104,34', .6)}${p('ext a-draw', 'M68,44L104,70', .6)}
   ${g('a-pop o-l', ci('wall surf', 124, 52, 24) + r('hl fill-hl', 106, 45, 36, 14) + p('hl thin', 'M110,52c5,-5 9,5 14,0s9,5 14,0M110,48c5,-4 9,4 14,0s9,3 14,0M110,56c5,-4 9,4 14,0s9,3 14,0'), .9)}`);
 P.OB_Door_GlazingArea = svg(`${doorEl(-34)}
@@ -448,14 +448,14 @@ P['Material / Structural Material / compound structure'] = svg(`
   ${p('ext a-draw', 'M82,56H96', .9)}
   ${tok(100, 59.4, '35 MPa', 'hl start', 1.2)}`);
 /* -- furniture / casework -- */
-P.OB_SupplyInstallResponsibility = svg(`${p('wall', 'M6,84H154')}
+P.OB_Element_SupplyInstallResponsibility = svg(`${p('wall', 'M6,84H154')}
   ${r('wall surf', 14, 54, 32, 30)}${p('thin', 'M14,54l32,30M46,54l-32,30M14,64h32M14,74h32')}
   ${arrow(56, 68, 92, 68, 'hl', .5)}
   ${cut(142, 24, 10, 60, 5)}
   ${r('wall surf', 104, 48, 38, 36)}${p('thin', 'M123,52V80M104,80H142')}${p('wall', 'M100,45H142V48H100Z')}
   ${p('hl a-fade', 'M136,56H148M136,74H148', 1.0)}
   ${tok(30, 100, 'OF', 'hl', .3)}${tok(123, 100, 'CI', 'hl', 1.1)}`);
-P.OB_BuiltIn = svg(`${cut(10, 8, 10, 88, 5)}${p('wall', 'M6,96H154')}
+P.OB_Furniture_BuiltIn = svg(`${cut(10, 8, 10, 88, 5)}${p('wall', 'M6,96H154')}
   ${r('wall surf', 20, 60, 44, 36)}${p('thin', 'M42,62V90M20,90H64')}${p('wall', 'M20,56H68V60H20Z')}
   ${r('wall surf', 20, 14, 30, 24)}${p('thin', 'M35,16V36')}
   ${p('hl a-draw', 'M12,20H27', .3)}${p('hl a-draw', 'M12,32H27', .45)}${p('hl a-draw', 'M12,68H27', .6)}${p('hl a-draw', 'M12,84H27', .75)}
@@ -475,7 +475,7 @@ P.Cost = svg(`${p('wall', 'M6,94H96')}
   ${tagShape('wall surf a-pop o-l', 90, 28, 64, 26, .3)}${ci('thin', 98, 41, 1.6)}
   ${r('fill-hl a-growx o-l', 103, 33, 47, 16, .6, 1.5)}${tok(126.5, 44.4, '1450 CAD', 'hl bare sm', 1.0, 'a-fade')}`);
 /* -- envelope / yes-no -- */
-P.OB_BirdFriendlyGlazing = svg(`${p('wall', 'M62,102H154')}
+P.OB_Fenestration_GlazingBirdFriendly = svg(`${p('wall', 'M62,102H154')}
   ${r('wall surf', 70, 10, 76, 92)}${p('wall', 'M108,10V102')}
   ${p('hl dots a-fade', [18, 28, 38, 48, 58, 68, 78, 88, 98].slice(0, 9).map(y => [76, 85, 94, 103, 113, 122, 131, 140].map(x => `M${x},${y - 1}h.01`).join('')).join(''), .2, ' stroke-width="2.3"')}
   ${p('hl thin dash a-draw', 'M6,74C40,74 62,62 60,46C58,32 46,27 36,27', .6)}
@@ -487,7 +487,7 @@ P['Function (walls) or shared'] = svg(`
   ${ci('thin', 136, 22, 6)}${p('thin', 'M136,10v3M136,31v3M124,22h3M145,22h3M127.5,13.5l2,2M142.5,28.5l2,2M144.5,13.5l-2,2M129.5,28.5l-2,2')}
   ${p('thin', 'M122,48l-4,8M130,52l-4,8M124,66l-4,8')}
   ${check(138, 86, 1.0)}`);
-P.OB_Prefabricated = svg(`${p('wall', 'M6,90H154')}
+P.OB_Element_Prefabricated = svg(`${p('wall', 'M6,90H154')}
   ${at(8, 90, G.factory('wall surf'))}
   ${p('thin dash', 'M44,80H58')}
   ${at(60, 76.2, G.truck('wall surf'), 1)}${r('hl fill-hl a-slide', 58, 62, 22, 14, .3)}${p('hl thin a-slide', 'M65,62v14M72,62v14', .3)}
@@ -512,14 +512,14 @@ P['Total Bar Length'] = svg(`${bars('hl a-draw', .1)}
   ${p('hl thin a-fade', 'M112,36V90M108,36h4M108,90h4', .9)}
   ${tok(134, 66.4, '612 m', 'hl', 1.3)}${tok(134, 52, 'Σ', 'hl', 1.2)}`);
 /* -- site / civil -- */
-P.OB_CoordinateReferenceSystem = svg(`
+P.OB_Site_CoordinateReferenceSystem = svg(`
   ${ci('wall surf', 36, 50, 28)}${p('thin', 'M36,22V78M8,50H64M12,36Q36,44 60,36M12,64Q36,56 60,64M36,22C20,34 20,66 36,78M36,22C52,34 52,66 36,78')}
   ${p('hl fill-hl a-pop', 'M36.5,40.5Q43,40 47.5,38.5Q49,44 49,50H36.5Z', .2)}
   ${p('ext a-draw', 'M47.5,38.5L92,20', .5)}${p('ext a-draw', 'M49,50L92,74', .5)}
   ${g('a-pop o-l', r('hl fill-hl', 92, 20, 54, 54) + p('hl thin', 'M110,20V74M128,20V74M92,38H146M92,56H146'), .8)}
   ${p('hl a-fade', 'M92,74V8M88.5,12l3.5,-4l3.5,4M92,74H158M154,70.5l4,3.5l-4,3.5', 1.2)}
   ${tok(119, 96, 'MTM 8', 'hl', 1.5)}`);
-P.OB_CutFillVolumes = svg(`
+P.OB_Earthworks_VolumeCutFill = svg(`
   ${p('fill-hl a-fade', 'M6,40C36,28 58,36 80,60H6Z', .2)}${p('hl a-fade', 'M6,40C36,28 58,36 80,60', .2)}
   ${p('fill-hl weak a-fade', 'M80,60C100,82 128,86 154,78V60Z', .9)}${g('a-fade', hatch(84, 60, 70, 24, 5).replace('class="hatch"', 'class="hl thin"'), .9)}
   ${p('surf', 'M80,60.6C100,82.6 128,86.6 154,78.6V90H80Z')}
@@ -527,34 +527,34 @@ P.OB_CutFillVolumes = svg(`
   ${p('wall', 'M6,60H154')}
   ${p('hl a-rise', 'M36,56V30M32,34l4,-4.5l4,4.5', .4)}${tok(38, 20, '3200 m³', 'hl', .6)}
   ${p('hl a-fade', 'M120,34V56M116,52l4,4.5l4,-4.5', 1.1)}${tok(118, 104, '2750 m³', 'hl', 1.3)}`);
-P.OB_SurveySourceAndDate = svg(`
+P.OB_Site_SurveySourceDate = svg(`
   ${p('wall', 'M6,82C30,78 50,86 80,82S130,76 154,80')}${p('thin', 'M6,90C30,86 50,94 80,90S130,84 154,88')}
   ${p('wall', 'M30,56L18,82M30,56L42,81M30,56V80')}${r('wall surf', 23, 44, 14, 12, null, 2)}${p('wall', 'M37,48h6v4h-6')}
   ${p('wall', 'M124,80V34')}${p('hl fill-hl a-pop', 'M124,24l5,6l-5,6l-5,-6z', .9)}
   ${p('hl thin dash a-draw', 'M44,50L118,31', .3)}
   ${at(64, 22, g('a-pop', G.person('hl fill-hl'), 1.1), 1)}
   ${tok(80, 104, '2026-04-12', 'hl', 1.4)}`);
-P.OB_GeotechnicalReport = svg(`
+P.OB_Site_GeotechnicalReport = svg(`
   ${doc('wall surf', 10, 6, 22, 28, 6)}${lines('thin', 14, [16, 21, 26], [12, 14, 9])}
   ${tok(40, 24, 'GEO-2026-014', 'hl start', 1.2)}
   ${hatch(6, 46, 148, 5, 6)}${p('wall', 'M6,46H154')}
   ${p('thin', 'M6,66C40,62 70,70 100,66S140,62 154,66M6,86C40,90 70,82 100,86S140,90 154,86')}
   ${p('thin dots', 'M20,76h.01M60,78h.01M88,74h.01M120,78h.01M146,74h.01M30,98h.01M70,96h.01M112,98h.01M140,96h.01')}
   ${[44, 104, 134].map((x, i) => r('hl fill-hl a-growy o-t', x - 3, 46, 6, [56, 44, 50][i], .2 + i * .25) + g('a-pop', ci('hl surf', x, 46, 4.5) + p('fill-acc', `M${x},41.5A4.5,4.5 0 0 1 ${x},50.5Z`), .2 + i * .25)).join('')}`);
-P.OB_LayerThickness = svg(`${pav([0, 1])}
+P.OB_PavementLayer_Thickness = svg(`${pav([0, 1])}
   ${dimV(27, 40, 52, { ext1: [34, 22], ext2: [34, 22], d: .7 })}${tok(13, 49.4, '50', 'hl', 1.3)}`);
-P.OB_PavementThickness = svg(`${pav([0, 3])}
+P.OB_Pavement_Thickness = svg(`${pav([0, 3])}
   ${dimV(27, 40, 96, { ext1: [34, 22], ext2: [34, 22], d: .7 })}${tok(13, 71.4, '450', 'hl', 1.3)}`);
-P.OB_LayerVolume = svg(`${pav([0, 1])}
+P.OB_PavementLayer_Volume = svg(`${pav([0, 1])}
   ${tok(92, 16, '420 m³', 'hl', 1.2)}${p('ext a-fade', 'M92,20V30', 1.1)}`);
-P.OB_LayerMass = svg(`${pav([0, 1])}
+P.OB_PavementLayer_Mass = svg(`${pav([0, 1])}
   ${at(17, 60, g('a-pop o-b', G.weight('hl fill-hl'), .9), 1.2)}
   ${tok(17, 88, '985 t', 'hl sm', 1.3)}`);
-P.OB_InspectionElementReference = svg(`${bridge()}
+P.OB_Bridge_InspectionElementReference = svg(`${bridge()}
   ${g('a-fade', r('hl fill-hl', 97, 47, 14, 5) + r('hl fill-hl', 100, 52, 8, 40), .3)}
   ${p('ext a-draw', 'M108,66L122,60', .7)}
   ${r('hl fill-hl a-pop o-l', 120, 52, 34, 16, .9, 3)}${p('hl a-fade', 'M126,60h6M136,60h12', 1.2)}`);
-P.OB_StructureNumber = svg(`${bridge('hl fill-hl a-fade')}
+P.OB_Bridge_StructureNumber = svg(`${bridge('hl fill-hl a-fade')}
   ${p('wall', 'M24,29V16')}${r('hl fill-hl a-pop o-b', 10, 2, 46, 16, .6, 2)}${tok(19, 13.4, '#', 'hl bare', .9, 'a-fade')}${p('hl a-fade', 'M27,10h8M39,10h11', .9)}`);
 /* -- thicknesses / lengths / heights -- */
 P['Default Thickness'] = svg(`
@@ -618,14 +618,14 @@ P['System Name'] = svg(`
   ${[72, 102, 132].map((x, i) => g('a-pop', r('hl fill-hl', x - 8, 28, 16, 16) + p('hl thin', `M${x - 8},28l16,16M${x + 8},28l-16,16`), .8 + i * .2)).join('')}
   ${tok(34, 54, 'AHU-3', 'hl', 1.5)}`);
 /* -- views -- */
-P.OB_ViewSet = svg(`
+P.OB_View_DrawingSet = svg(`
   ${p('thin', 'M16,8V84H24M16,20H24M16,52H24')}
   ${at(24, 12, G.folder('thin surf'))}${p('thin', 'M50,20h30')}
   ${at(24, 76, G.folder('thin surf'))}${p('thin', 'M50,84h38')}
   ${at(24, 44, g('a-pop', G.folder('hl fill-hl'), .2))}
   ${p('ext a-draw', 'M46,52H58', .5)}
   ${[60, 92, 124].map((x, i) => g('a-pop', doc('wall surf', x, 34, 26, 36, 6) + p('thin', [`M${x + 5},48h16v14h-16zM${x + 13},48v14`, `M${x + 5},46h16M${x + 5},56h16M${x + 5},64h16M${x + 8},46v18M${x + 18},46v18`, `M${x + 5},64h16M${x + 7},64v-14h12v14`][i]), .7 + i * .2)).join('')}`);
-P.OB_ViewType = svg(`
+P.OB_View_Type = svg(`
   ${r('hl fill-hl a-pop', 8, 16, 44, 44, .2, 2)}${ring('hl thin', 15, 23, 45, 53, 3)}${p('hl thin', 'M30,26V38H18M40,50A8,8 0 0 0 32,42')}
   ${r('thin', 58, 16, 44, 44, null, 2)}${p('thin', 'M64,26H96M64,29H96M64,48H96M64,51H96M68,29V48M92,29V48')}
   ${r('thin', 108, 16, 44, 44, null, 2)}${p('thin', 'M114,52H146M118,52V26H142V52M123,31h5v5h-5zM132,31h5v5h-5zM123,41h5v5h-5zM132,41h5v11')}

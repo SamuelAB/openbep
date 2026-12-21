@@ -28,7 +28,7 @@
     "rule_fr": "Code d’assemblage : un code Uniformat II (lettre A à G suivie de 2, 4 chiffres ou plus, p. ex. C1020 ou B2010.10) tiré du fichier de classification du projet.",
     "source": "OpenBEP proposal"
   },
-  "OB_BarcodeAssetLabel": {
+  "OB_Asset_Barcode": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -57,7 +57,7 @@
     "rule_fr": "Étiquette code-barres ou QR : 4 à 40 lettres majuscules, chiffres ou traits d’union, exactement comme encodé sur l’étiquette.",
     "source": "OpenBEP proposal"
   },
-  "OB_BuildingAutomationReference": {
+  "OB_Equipment_AutomationReference": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -86,7 +86,7 @@
     "rule_fr": "Référence d’automatisation du bâtiment : nom de point ou de contrôleur fait de lettres, chiffres, traits d’union ou soulignés, avec des points entre les niveaux et sans espace.",
     "source": "OpenBEP proposal"
   },
-  "OB_EnergySourceFuel": {
+  "OB_Equipment_EnergySource": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -129,7 +129,7 @@
     "rule_fr": "Source d’énergie : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_EnergySource), écrite en majuscules comme dans la liste, p. ex. GAS.",
     "source": "IFC 4.3 PEnum_EnergySource"
   },
-  "OB_ExpectedServiceLife": {
+  "OB_Asset_ServiceLifeExpected": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "duration",
@@ -158,7 +158,7 @@
     "rule_fr": "Durée de vie prévue : une durée ISO 8601 en années entières de 1 à 99, p. ex. P25Y.",
     "source": "OpenBEP proposal"
   },
-  "OB_FinishColour": {
+  "OB_Element_FinishColour": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -216,7 +216,7 @@
     "rule_fr": "Degré de résistance au feu : une des valeurs 20 min, 30 min, 45 min, 1 h, 1.5 h, 2 h, 3 h ou 4 h, écrite exactement ainsi (minutes sous une heure, heures à partir d’une heure).",
     "source": "OpenBEP proposal"
   },
-  "OB_FireResistanceRating": {
+  "OB_Damper_FireResistanceRating": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -274,7 +274,7 @@
     "rule_fr": "Poids brut : un nombre en kg supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_InstallationDate": {
+  "OB_Asset_InstallationDate": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "date",
@@ -303,7 +303,7 @@
     "rule_fr": "Date d’installation : une date ISO 8601 au format AAAA-MM-JJ.",
     "source": "OpenBEP proposal"
   },
-  "OB_MountingType": {
+  "OB_Element_MountingType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -462,7 +462,7 @@
     "rule_fr": "Type de montage : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. SURFACE.",
     "source": "OpenBEP proposal"
   },
-  "OB_OwnerAssetIdentifier": {
+  "OB_Asset_OwnerIdentifier": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -491,7 +491,7 @@
     "rule_fr": "Identifiant d’actif du propriétaire : lettres majuscules et chiffres en groupes séparés par des traits d’union, terminés par un numéro de 3 à 6 chiffres, p. ex. AHU-0003 (selon le format du registre du propriétaire).",
     "source": "OpenBEP proposal"
   },
-  "OB_PieceFabricationMark": {
+  "OB_Element_FabricationMark": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -520,7 +520,7 @@
     "rule_fr": "Marque de pièce de fabrication : lettres, chiffres, points, barres obliques ou traits d’union, sans espace, comme sur les dessins d’atelier.",
     "source": "OpenBEP proposal"
   },
-  "OB_PositionalAccuracy": {
+  "OB_Element_PositionAccuracy": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -549,7 +549,7 @@
     "rule_fr": "Exactitude de position (tel que construit) : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Prefabricated": {
+  "OB_Element_Prefabricated": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -581,7 +581,7 @@
     "rule_fr": "Statut de préfabrication : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_SerialNumber": {
+  "OB_Asset_SerialNumber": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -610,7 +610,7 @@
     "rule_fr": "Numéro de série : 3 à 40 lettres, chiffres, points, barres obliques ou traits d’union, copiés de la plaque signalétique.",
     "source": "OpenBEP proposal"
   },
-  "OB_StationChainageRange": {
+  "OB_Element_ChainageRange": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -638,7 +638,7 @@
     "rule_fr": "Chaînage (début - fin) : une longueur en m positive ou nulle, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_WarrantyDuration": {
+  "OB_Asset_WarrantyDuration": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "duration",
@@ -667,7 +667,7 @@
     "rule_fr": "Durée de la garantie : une durée ISO 8601 en années, mois, semaines ou jours, p. ex. P5Y ou P18M.",
     "source": "OpenBEP proposal"
   },
-  "OB_WarrantyStartDate": {
+  "OB_Asset_WarrantyStartDate": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "date",
@@ -1402,7 +1402,7 @@
     "rule_fr": "Surface nette : une superficie en m² supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_AccessibleCeiling": {
+  "OB_Ceiling_Accessible": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1431,7 +1431,7 @@
     "rule_fr": "Plafond démontable : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_AcousticRating": {
+  "OB_Assembly_AcousticRating": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -1460,7 +1460,7 @@
     "rule_fr": "Indice acoustique : STC, une espace, puis un indice de transmission du son à 2 chiffres, p. ex. STC 50.",
     "source": "OpenBEP proposal"
   },
-  "OB_AirLeakageRate": {
+  "OB_Fenestration_AirLeakageRate": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -1489,7 +1489,7 @@
     "rule_fr": "Taux d’infiltration d’air : un nombre en L/(s·m²) supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_BarrierFree": {
+  "OB_Door_BarrierFree": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1521,7 +1521,7 @@
     "rule_fr": "Sans obstacles : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_BarrierFreeFeatures": {
+  "OB_Element_BarrierFree": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1550,7 +1550,7 @@
     "rule_fr": "Conception sans obstacles : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_BirdFriendlyGlazing": {
+  "OB_Fenestration_GlazingBirdFriendly": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1579,7 +1579,7 @@
     "rule_fr": "Vitrage sécuritaire pour les oiseaux : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_BuiltIn": {
+  "OB_Furniture_BuiltIn": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1692,7 +1692,7 @@
     "rule_fr": "Hauteur libre de la cabine : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CeilingSystem": {
+  "OB_Ceiling_System": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -1721,7 +1721,7 @@
     "rule_fr": "Système de plafond : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_CombustibleConstruction": {
+  "OB_Assembly_CombustibleConstruction": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1753,7 +1753,7 @@
     "rule_fr": "Construction combustible : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_CurtainWallSystem": {
+  "OB_CurtainWall_System": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -1811,7 +1811,7 @@
     "rule_fr": "Charge de calcul : un nombre en kN/m supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HeatingSetPoint": {
+  "OB_Room_SetPointHeating": {
     "revit_data_type": "HVAC_TEMPERATURE",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -1839,7 +1839,7 @@
     "rule_fr": "Consigne de chauffage : un nombre en °C supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CoolingSetPoint": {
+  "OB_Room_SetPointCooling": {
     "revit_data_type": "HVAC_TEMPERATURE",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -1867,7 +1867,7 @@
     "rule_fr": "Consigne de climatisation : un nombre en °C supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ExtendsToStructure": {
+  "OB_Wall_ExtendsToStructure": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1899,7 +1899,7 @@
     "rule_fr": "Jusqu’à la structure : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_Finish": {
+  "OB_Ceiling_Finish": {
     "revit_data_type": "MULTILINETEXT",
     "shared_or_builtin": "Shared",
     "type": "multiline",
@@ -1928,7 +1928,7 @@
     "rule_fr": "Fini : tout texte non vide (sauts de ligne permis); les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_FireCompartmentBoundary": {
+  "OB_Assembly_FireCompartmentBoundary": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1960,7 +1960,7 @@
     "rule_fr": "Séparation coupe-feu : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_FireExit": {
+  "OB_Door_FireExit": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -1992,7 +1992,7 @@
     "rule_fr": "Issue : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_FirefightersElevator": {
+  "OB_Elevator_FirefighterUse": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -2021,7 +2021,7 @@
     "rule_fr": "Ascenseur pour pompiers : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_FrameMaterial": {
+  "OB_Fenestration_FrameMaterial": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2050,7 +2050,7 @@
     "rule_fr": "Matériau du cadre : tout texte non vide; les valeurs fictives comme TBD, N/A, 0, Default ou <By Category> sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_GlazingMakeUp": {
+  "OB_Fenestration_GlazingMakeUp": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2108,7 +2108,7 @@
     "rule_fr": "Superficie brute : une superficie en m² supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HandrailDiameter": {
+  "OB_Handrail_Diameter": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -2137,7 +2137,7 @@
     "rule_fr": "Diamètre de la main courante : une longueur en mm supérieure à 0 et d’au plus 100, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HardwareSet": {
+  "OB_Door_HardwareSet": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -2166,7 +2166,7 @@
     "rule_fr": "Groupe de quincaillerie : HW- suivi de 2 ou 3 chiffres et d’une lettre facultative, p. ex. HW-07.",
     "source": "OpenBEP proposal"
   },
-  "OB_Headroom": {
+  "OB_Stair_Headroom": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -2195,7 +2195,7 @@
     "rule_fr": "Échappée : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_InfillType": {
+  "OB_Guard_InfillType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2224,7 +2224,7 @@
     "rule_fr": "Type de remplissage : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_LeafMaterial": {
+  "OB_Door_LeafMaterial": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2253,7 +2253,7 @@
     "rule_fr": "Matériau de la porte : tout texte non vide; les valeurs fictives comme TBD, N/A, 0, Default ou <By Category> sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_LegendMessage": {
+  "OB_Sign_Message": {
     "revit_data_type": "MULTILINETEXT",
     "shared_or_builtin": "Shared",
     "type": "multiline",
@@ -2282,7 +2282,7 @@
     "rule_fr": "Message : tout texte non vide (sauts de ligne permis); les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_MajorOccupancy": {
+  "OB_Code_MajorOccupancy": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -2325,7 +2325,7 @@
     "rule_fr": "Usage principal (groupe du CNB) : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. A-2.",
     "source": "OpenBEP proposal"
   },
-  "OB_MemberSpaces": {
+  "OB_Zone_MemberSpaces": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2383,7 +2383,7 @@
     "rule_fr": "Dimensions nominales : longueur x profondeur x hauteur en millimètres entiers, séparées par « x ».",
     "source": "OpenBEP proposal"
   },
-  "OB_NonSlipSurface": {
+  "OB_Stair_NonSlipSurface": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -2412,7 +2412,7 @@
     "rule_fr": "Surface antidérapante : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_OccupantLoad": {
+  "OB_Room_OccupantLoad": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -2440,7 +2440,7 @@
     "rule_fr": "Nombre de personnes : un nombre entier positif ou nul.",
     "source": "OpenBEP proposal"
   },
-  "OB_OperationPartitioning": {
+  "OB_Window_OperationPartitioning": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -2481,7 +2481,7 @@
     "rule_fr": "Mode d’ouverture : exactement une des valeurs IFC 4.3 de la liste permise (IfcWindowTypePartitioningEnum), écrite en majuscules comme dans la liste, p. ex. DOUBLE_PANEL_VERTICAL.",
     "source": "IFC 4.3 IfcWindowTypePartitioningEnum"
   },
-  "OB_OperationType": {
+  "OB_Door_OperationType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -2536,7 +2536,7 @@
     "rule_fr": "Mode d’ouverture : exactement une des valeurs IFC 4.3 de la liste permise (IfcDoorTypeOperationEnum), écrite en majuscules comme dans la liste, p. ex. SINGLE_SWING_LEFT.",
     "source": "IFC 4.3 IfcDoorTypeOperationEnum"
   },
-  "OB_OutdoorAirVentilation": {
+  "OB_Room_AirflowOutdoor": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -2565,7 +2565,7 @@
     "rule_fr": "Débit d’air neuf : un nombre en L/s supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_PartOfAnExit": {
+  "OB_Stair_PartOfExit": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -2594,7 +2594,7 @@
     "rule_fr": "Fait partie d’une issue : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_PerformanceClass": {
+  "OB_Fenestration_PerformanceClass": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2623,7 +2623,7 @@
     "rule_fr": "Classe de performance : la classe NAFS (R, LC, CW ou AW), -PG, puis la cote de performance, p. ex. CW-PG50.",
     "source": "OpenBEP proposal"
   },
-  "OB_ProgramArea": {
+  "OB_Room_AreaProgram": {
     "revit_data_type": "AREA",
     "shared_or_builtin": "Shared",
     "type": "area",
@@ -2739,7 +2739,7 @@
     "rule_fr": "Vitesse nominale : un nombre en m/s supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_RegulatorDeviceNumber": {
+  "OB_Elevator_RegulatorNumber": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2797,7 +2797,7 @@
     "rule_fr": "Éclairement requis (local) : un nombre en lx supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_RetroreflectiveSheeting": {
+  "OB_Sign_RetroreflectiveSheeting": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2826,7 +2826,7 @@
     "rule_fr": "Pellicule rétroréfléchissante : ASTM D4956 Type suivi d’un chiffre romain de I à XI.",
     "source": "OpenBEP proposal"
   },
-  "OB_RoofingMembraneSystem": {
+  "OB_Roof_MembraneSystem": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2855,7 +2855,7 @@
     "rule_fr": "Système de membrane de toiture : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_SecurityRating": {
+  "OB_Door_SecurityRating": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -2884,7 +2884,7 @@
     "rule_fr": "Cote de sécurité : tout texte non vide; les valeurs fictives comme TBD, N/A, 0, Default ou <By Category> sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_SeismicRestraint": {
+  "OB_Furniture_SeismicRestraint": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -2913,7 +2913,7 @@
     "rule_fr": "Ancrage parasismique : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_SelfClosing": {
+  "OB_Door_SelfClosing": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -2945,7 +2945,7 @@
     "rule_fr": "Fermeture automatique : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_SignCategory": {
+  "OB_Sign_Category": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -2983,7 +2983,7 @@
     "rule_fr": "Catégorie de panneau : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. Regulatory.",
     "source": "OpenBEP proposal"
   },
-  "OB_SignWidth": {
+  "OB_Sign_Width": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -3011,7 +3011,7 @@
     "rule_fr": "Largeur du panneau : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_SignHeight": {
+  "OB_Sign_Height": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -3039,7 +3039,7 @@
     "rule_fr": "Hauteur du panneau : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_SmokeStop": {
+  "OB_Door_SmokeStop": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -3071,7 +3071,7 @@
     "rule_fr": "Coupe-fumée : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_SolarReflectanceIndex": {
+  "OB_Roof_SolarReflectanceIndex": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -3099,7 +3099,7 @@
     "rule_fr": "Indice de réflectance solaire (IRS) : un nombre d’au plus 130.",
     "source": "OpenBEP proposal"
   },
-  "OB_SoundAbsorption": {
+  "OB_Ceiling_SoundAbsorption": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -3128,7 +3128,7 @@
     "rule_fr": "Absorption acoustique : NRC, une espace, puis le coefficient de réduction du bruit de 0.00 à 1.00 par pas de 0.05, p. ex. NRC 0.70.",
     "source": "OpenBEP proposal"
   },
-  "OB_SpaceClassification": {
+  "OB_Room_Classification": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -3157,7 +3157,7 @@
     "rule_fr": "Classification de l’espace : un code OmniClass de la table 13, p. ex. 13-25 11 00.",
     "source": "OpenBEP proposal"
   },
-  "OB_Sprinklered": {
+  "OB_Code_Sprinklered": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -3186,7 +3186,7 @@
     "rule_fr": "Protégé par gicleurs : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_StandardSignCode": {
+  "OB_Sign_StandardCode": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -3215,7 +3215,7 @@
     "rule_fr": "Code de signalisation normalisé : la désignation du manuel de signalisation applicable, p. ex. Ra-1 (MUTCDC) ou P-90-P (Québec).",
     "source": "OpenBEP proposal"
   },
-  "OB_StopsOpenings": {
+  "OB_Elevator_StopsOpenings": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -3244,7 +3244,7 @@
     "rule_fr": "Arrêts / ouvertures : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_SupplyInstallResponsibility": {
+  "OB_Element_SupplyInstallResponsibility": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -3278,7 +3278,7 @@
     "rule_fr": "Responsabilité (fourni par / installé par) : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. OFCI.",
     "source": "OpenBEP proposal"
   },
-  "OB_SurfaceFlameSpreadRating": {
+  "OB_Assembly_FlameSpreadRating": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -3307,7 +3307,7 @@
     "rule_fr": "Indice de propagation de la flamme : FSR, une espace, puis l’indice en nombre entier, p. ex. FSR 25.",
     "source": "OpenBEP proposal"
   },
-  "OB_TactileBraille": {
+  "OB_Sign_TactileBraille": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -3336,7 +3336,7 @@
     "rule_fr": "Tactile / braille : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_UtilityConnections": {
+  "OB_Equipment_UtilityConnections": {
     "revit_data_type": "MULTILINETEXT",
     "shared_or_builtin": "Shared",
     "type": "multiline",
@@ -3365,7 +3365,7 @@
     "rule_fr": "Raccordements requis : tout texte non vide (sauts de ligne permis); les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_ZoneArea": {
+  "OB_Zone_Area": {
     "revit_data_type": "AREA",
     "shared_or_builtin": "Shared",
     "type": "area",
@@ -3394,7 +3394,7 @@
     "rule_fr": "Superficie de la zone : une superficie en m² supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ZoneType": {
+  "OB_Zone_Type": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -3966,7 +3966,7 @@
     "rule_fr": "Diamètre de barre : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. 15M.",
     "source": "OpenBEP proposal"
   },
-  "OB_BarCoating": {
+  "OB_Rebar_Coating": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -4000,7 +4000,7 @@
     "rule_fr": "Revêtement des barres : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. Epoxy coated.",
     "source": "OpenBEP proposal"
   },
-  "OB_CoatingCorrosionProtection": {
+  "OB_Structure_CorrosionProtection": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -4029,7 +4029,7 @@
     "rule_fr": "Revêtement / protection anticorrosion : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_ConcreteCover": {
+  "OB_Concrete_Cover": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -4058,7 +4058,7 @@
     "rule_fr": "Enrobage : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ConcreteExposureClass": {
+  "OB_Concrete_ExposureClass": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -4104,7 +4104,7 @@
     "rule_fr": "Classe d’exposition : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. C-1.",
     "source": "OpenBEP proposal"
   },
-  "OB_DelegatedDesign": {
+  "OB_Structure_DelegatedDesign": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -4220,7 +4220,7 @@
     "rule_fr": "Surcharge d’utilisation : un nombre en kPa supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_DiameterSection": {
+  "OB_Pile_DiameterSection": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -4249,7 +4249,7 @@
     "rule_fr": "Diamètre ou section du pieu : le diamètre en millimètres suivi de « dia. », une section rectangulaire largeur x profondeur en millimètres, ou une désignation HP comme HP310x110.",
     "source": "OpenBEP proposal"
   },
-  "OB_DrainageProvisions": {
+  "OB_RetainingWall_Drainage": {
     "revit_data_type": "MULTILINETEXT",
     "shared_or_builtin": "Shared",
     "type": "multiline",
@@ -4278,7 +4278,7 @@
     "rule_fr": "Dispositif de drainage : tout texte non vide (sauts de ligne permis); les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_FireProtection": {
+  "OB_Beam_FireProtection": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -4307,7 +4307,7 @@
     "rule_fr": "Protection incendie : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_FrostProtectionDepth": {
+  "OB_Footing_DepthFrostProtection": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -4336,7 +4336,7 @@
     "rule_fr": "Profondeur de protection contre le gel : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_InstallationRecord": {
+  "OB_Pile_InstallationRecord": {
     "revit_data_type": "MULTILINETEXT",
     "shared_or_builtin": "Shared",
     "type": "multiline",
@@ -4365,7 +4365,7 @@
     "rule_fr": "Relevé de mise en place : tout texte non vide (sauts de ligne permis); les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_ReinforcementGrade": {
+  "OB_Rebar_Grade": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -4394,7 +4394,7 @@
     "rule_fr": "Nuance de l’armature : CSA G30.18 suivi de la nuance 400R, 400W, 500R ou 500W.",
     "source": "OpenBEP proposal"
   },
-  "OB_ReinforcementRatio": {
+  "OB_Concrete_ReinforcementRatio": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -4423,7 +4423,7 @@
     "rule_fr": "Taux d’armature : un nombre en kg/m³ supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Span": {
+  "OB_Structure_Span": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -4481,7 +4481,7 @@
     "rule_fr": "Masse totale : un nombre en kg supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_WallSystem": {
+  "OB_RetainingWall_System": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -4856,7 +4856,7 @@
     "rule_fr": "Hauteur retenue : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_AccessDoorProvided": {
+  "OB_Damper_AccessDoor": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -4885,7 +4885,7 @@
     "rule_fr": "Porte d’accès prévue : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_ActuationOperation": {
+  "OB_Damper_Actuation": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -4922,7 +4922,7 @@
     "rule_fr": "Mode de manœuvre : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_FireDamperActuationType + PEnum_DamperOperation), écrite en majuscules comme dans la liste, p. ex. SPRING.",
     "source": "IFC 4.3 PEnum_FireDamperActuationType + PEnum_DamperOperation"
   },
-  "OB_CapacityControl": {
+  "OB_Fan_CapacityControl": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -4960,7 +4960,7 @@
     "rule_fr": "Régulation de débit : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_FanCapacityControlType), écrite en majuscules comme dans la liste, p. ex. VARIABLESPEEDDRIVE.",
     "source": "IFC 4.3 PEnum_FanCapacityControlType"
   },
-  "OB_CircuitType": {
+  "OB_CoolingTower_CircuitType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -4997,7 +4997,7 @@
     "rule_fr": "Type de circuit : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_CoolingTowerCircuitType), écrite en majuscules comme dans la liste, p. ex. OPENCIRCUIT.",
     "source": "IFC 4.3 PEnum_CoolingTowerCircuitType"
   },
-  "OB_Construction": {
+  "OB_AirHandler_Construction": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -5032,7 +5032,7 @@
     "rule_fr": "Construction : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_AirHandlerConstruction), écrite en majuscules comme dans la liste, p. ex. MANUFACTUREDITEM.",
     "source": "IFC 4.3 PEnum_AirHandlerConstruction"
   },
-  "OB_CoolingCapacity": {
+  "OB_Chiller_CapacityCooling": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5061,7 +5061,7 @@
     "rule_fr": "Puissance frigorifique : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CrossSectionShape": {
+  "OB_Duct_SectionShape": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -5239,7 +5239,7 @@
     "rule_fr": "Température humide de calcul : un nombre en °C de -10 à 40, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_DriveType": {
+  "OB_Equipment_DriveType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -5370,7 +5370,7 @@
     "rule_fr": "Pression statique externe : un nombre en Pa supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_FaceType": {
+  "OB_AirTerminal_FaceType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -5410,7 +5410,7 @@
     "rule_fr": "Type de face : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_AirTerminalFaceType), écrite en majuscules comme dans la liste, p. ex. FOURWAYPATTERN.",
     "source": "IFC 4.3 PEnum_AirTerminalFaceType"
   },
-  "OB_FanArrangement": {
+  "OB_AirHandler_FanArrangement": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -5445,7 +5445,7 @@
     "rule_fr": "Disposition du ventilateur : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_AirHandlerFanCoilArrangement), écrite en majuscules comme dans la liste, p. ex. DRAWTHROUGH.",
     "source": "IFC 4.3 PEnum_AirHandlerFanCoilArrangement"
   },
-  "OB_FanMotorPower": {
+  "OB_Fan_PowerMotor": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5474,7 +5474,7 @@
     "rule_fr": "Puissance moteur ventilateur : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_FanPowered": {
+  "OB_TerminalUnit_FanPowered": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -5503,7 +5503,7 @@
     "rule_fr": "Avec ventilateur : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_FilterRating": {
+  "OB_AirHandler_FilterRating": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -5532,7 +5532,7 @@
     "rule_fr": "Cote du filtre : MERV 1 à MERV 16, ou une classe ISO 16890 comme ISO ePM1 50%.",
     "source": "OpenBEP proposal"
   },
-  "OB_FiringOperatingMode": {
+  "OB_Boiler_FiringMode": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -5568,7 +5568,7 @@
     "rule_fr": "Mode de fonctionnement : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_BoilerOperatingMode), écrite en majuscules comme dans la liste, p. ex. MODULATING.",
     "source": "IFC 4.3 PEnum_BoilerOperatingMode"
   },
-  "OB_FlowArrangement": {
+  "OB_HeatExchanger_FlowArrangement": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -5604,7 +5604,7 @@
     "rule_fr": "Disposition des écoulements : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_HeatExchangerArrangement), écrite en majuscules comme dans la liste, p. ex. COUNTERFLOW.",
     "source": "IFC 4.3 PEnum_HeatExchangerArrangement"
   },
-  "OB_FullLoadEfficiency": {
+  "OB_Chiller_EfficiencyFullLoad": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5633,7 +5633,7 @@
     "rule_fr": "Efficacité à pleine charge (COP) : un nombre supérieur à 0 et d’au plus 15.",
     "source": "OpenBEP proposal"
   },
-  "OB_HasIntegralDamperControl": {
+  "OB_AirTerminal_DamperIntegral": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -5665,7 +5665,7 @@
     "rule_fr": "Registre intégré : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_HeatRecoveryEffectivenessPercent": {
+  "OB_AirHandler_HeatRecoveryEffectiveness": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5694,7 +5694,7 @@
     "rule_fr": "Efficacité de récupération : un nombre en % supérieur à 0 et d’au plus 100, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HeatRejectionCapacity": {
+  "OB_CoolingTower_CapacityHeatRejection": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5723,7 +5723,7 @@
     "rule_fr": "Puissance de refroidissement : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HeatRejectionRate": {
+  "OB_Chiller_HeatRejectionRate": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5752,7 +5752,7 @@
     "rule_fr": "Taux de rejet thermique : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HeatTransferCapacity": {
+  "OB_HeatExchanger_CapacityHeatTransfer": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5781,7 +5781,7 @@
     "rule_fr": "Puissance d’échange : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HeatingCapacity": {
+  "OB_AirHandler_CapacityHeating": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5810,7 +5810,7 @@
     "rule_fr": "Puissance calorifique : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HeatingOutput": {
+  "OB_Boiler_OutputHeating": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5839,7 +5839,7 @@
     "rule_fr": "Puissance utile : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_InletSize": {
+  "OB_TerminalUnit_InletSize": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -5868,7 +5868,7 @@
     "rule_fr": "Diamètre d’entrée : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_InputPower": {
+  "OB_Chiller_PowerInput": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5897,7 +5897,7 @@
     "rule_fr": "Puissance absorbée : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_InputRating": {
+  "OB_Equipment_InputRating": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5926,7 +5926,7 @@
     "rule_fr": "Puissance absorbée : un nombre en kW supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_LeakageWhenClosed": {
+  "OB_Damper_LeakageClosed": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -5955,7 +5955,7 @@
     "rule_fr": "Fuite en position fermée : un nombre en L/s supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_MakeUpWaterRequirement": {
+  "OB_CoolingTower_FlowMakeUpWater": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -6100,7 +6100,7 @@
     "rule_fr": "Débit d’air nominal : un nombre en L/s supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_NumberOfCells": {
+  "OB_CoolingTower_CellCount": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -6129,7 +6129,7 @@
     "rule_fr": "Nombre de cellules : un nombre entier d’au moins 1.",
     "source": "OpenBEP proposal"
   },
-  "OB_NumberOfPlates": {
+  "OB_HeatExchanger_PlateCount": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -6158,7 +6158,7 @@
     "rule_fr": "Nombre de plaques : un nombre entier d’au moins 1.",
     "source": "OpenBEP proposal"
   },
-  "OB_PartLoadEfficiency": {
+  "OB_Chiller_EfficiencyPartLoad": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -6187,7 +6187,7 @@
     "rule_fr": "Efficacité à charge partielle (IPLV) : un nombre supérieur à 0 et d’au plus 20.",
     "source": "OpenBEP proposal"
   },
-  "OB_PressureClass": {
+  "OB_Duct_PressureClass": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -6216,7 +6216,7 @@
     "rule_fr": "Classe de pression : un nombre en Pa supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_PressureRating": {
+  "OB_Boiler_PressureRated": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -6245,7 +6245,7 @@
     "rule_fr": "Pression nominale : un nombre en kPa supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Refrigerant": {
+  "OB_Chiller_Refrigerant": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -6274,7 +6274,7 @@
     "rule_fr": "Frigorigène : la désignation ASHRAE 34 avec le trait d’union, p. ex. R-513A ou R-1234ze(E).",
     "source": "OpenBEP proposal"
   },
-  "OB_ReheatType": {
+  "OB_TerminalUnit_ReheatType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -6312,7 +6312,7 @@
     "rule_fr": "Type de réchauffage : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_AirTerminalBoxReheatType), écrite en majuscules comme dans la liste, p. ex. WATERCOILREHEAT.",
     "source": "IFC 4.3 PEnum_AirTerminalBoxReheatType"
   },
-  "OB_ReleaseTemperature": {
+  "OB_Damper_TemperatureRelease": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -6341,7 +6341,7 @@
     "rule_fr": "Température de déclenchement : un nombre en °C de 50 à 300, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_SealLeakageClass": {
+  "OB_Duct_SealClass": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -6374,7 +6374,7 @@
     "rule_fr": "Classe d’étanchéité : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. Seal class A.",
     "source": "OpenBEP proposal"
   },
-  "OB_Shape": {
+  "OB_AirTerminal_FaceShape": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -6440,7 +6440,7 @@
     "rule_fr": "Pression statique : un nombre en Pa supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ThermalEfficiencyPercent": {
+  "OB_Equipment_EfficiencyThermal": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -6469,7 +6469,7 @@
     "rule_fr": "Rendement thermique : un nombre en % supérieur à 0 et d’au plus 100, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ThrowLength": {
+  "OB_AirTerminal_Throw": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -6765,7 +6765,7 @@
     "rule_fr": "Alimentation (V / phase) : un nombre en V supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_BarrierFreeFixture": {
+  "OB_PlumbingFixture_BarrierFree": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -6797,7 +6797,7 @@
     "rule_fr": "Appareil sans obstacles : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_BaseType": {
+  "OB_Pump_BaseType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -6833,7 +6833,7 @@
     "rule_fr": "Type de socle : exactement une des valeurs de la liste permise, p. ex. FRAME.",
     "source": "OpenBEP list (lod/spec.json); IFC 4.3 values where IFC has a list"
   },
-  "OB_DriveConnectionType": {
+  "OB_Pump_DriveConnectionType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -6869,7 +6869,7 @@
     "rule_fr": "Type d’entraînement : exactement une des valeurs de la liste permise, p. ex. DIRECTDRIVE.",
     "source": "OpenBEP list (lod/spec.json); IFC 4.3 values where IFC has a list"
   },
-  "OB_ConnectionSize": {
+  "OB_Pump_ConnectionSize": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -6898,7 +6898,7 @@
     "rule_fr": "Diamètre de raccordement : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CoverageArea": {
+  "OB_FireProtection_CoverageArea": {
     "revit_data_type": "AREA",
     "shared_or_builtin": "Shared",
     "type": "area",
@@ -6956,7 +6956,7 @@
     "rule_fr": "Hauteur manométrique : un nombre en kPa supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_FlowCoefficient": {
+  "OB_Valve_FlowCoefficient": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -6985,7 +6985,7 @@
     "rule_fr": "Coefficient de débit (Kv / Cv) : un nombre supérieur à 0.",
     "source": "OpenBEP proposal"
   },
-  "OB_FixtureFlowRate": {
+  "OB_PlumbingFixture_FlowRate": {
     "revit_data_type": "PIPING_FLOW",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7012,7 +7012,7 @@
     "rule_fr": "Débit de l’appareil : un nombre en L/min égal ou supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_FlushVolume": {
+  "OB_PlumbingFixture_FlushVolume": {
     "revit_data_type": "VOLUME",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7039,7 +7039,7 @@
     "rule_fr": "Volume de chasse : un nombre en L égal ou supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_HazardClassification": {
+  "OB_Sprinkler_HazardClassification": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -7074,7 +7074,7 @@
     "rule_fr": "Classe de risque : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. Light hazard.",
     "source": "OpenBEP proposal"
   },
-  "OB_JointType": {
+  "OB_Pipe_JointType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -7103,7 +7103,7 @@
     "rule_fr": "Type de joint : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_KFactor": {
+  "OB_Sprinkler_KFactor": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7132,7 +7132,7 @@
     "rule_fr": "Facteur K : un nombre supérieur à 0.",
     "source": "OpenBEP proposal"
   },
-  "OB_MotorNameplatePower": {
+  "OB_Equipment_PowerMotorNameplate": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7248,7 +7248,7 @@
     "rule_fr": "Largeur nominale : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_NormallyOpen": {
+  "OB_Valve_NormallyOpen": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -7277,7 +7277,7 @@
     "rule_fr": "Normalement ouvert : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_Operation": {
+  "OB_Valve_Operation": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -7321,7 +7321,7 @@
     "rule_fr": "Mode de manœuvre : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_ValveOperation), écrite en majuscules comme dans la liste, p. ex. LEVER.",
     "source": "IFC 4.3 PEnum_ValveOperation"
   },
-  "OB_RecoveryRate": {
+  "OB_WaterHeater_RecoveryRate": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7350,7 +7350,7 @@
     "rule_fr": "Taux de récupération : un nombre en L/h supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Response": {
+  "OB_Sprinkler_Response": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -7384,7 +7384,7 @@
     "rule_fr": "Réponse : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_SprinklerResponse), écrite en majuscules comme dans la liste, p. ex. QUICK.",
     "source": "IFC 4.3 PEnum_SprinklerResponse"
   },
-  "OB_SprinklerType": {
+  "OB_Sprinkler_Type": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -7424,7 +7424,7 @@
     "rule_fr": "Type de gicleur : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_SprinklerType), écrite en majuscules comme dans la liste, p. ex. PENDANT.",
     "source": "IFC 4.3 PEnum_SprinklerType"
   },
-  "OB_StorageCapacity": {
+  "OB_WaterHeater_CapacityStorage": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7453,7 +7453,7 @@
     "rule_fr": "Volume de stockage : un nombre en L supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_StorageSetPoint": {
+  "OB_WaterHeater_SetPointStorage": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7482,7 +7482,7 @@
     "rule_fr": "Température de consigne du stockage : un nombre en °C supérieur à 0 et d’au plus 100, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_TemperatureRating": {
+  "OB_Sprinkler_TemperatureRating": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7511,7 +7511,7 @@
     "rule_fr": "Température de déclenchement : un nombre en °C de 50 à 350, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ValveMechanism": {
+  "OB_Valve_Mechanism": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -7554,7 +7554,7 @@
     "rule_fr": "Mécanisme du robinet : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_ValveMechanism), écrite en majuscules comme dans la liste, p. ex. BUTTERFLY.",
     "source": "IFC 4.3 PEnum_ValveMechanism"
   },
-  "OB_VariableFrequencyDrive": {
+  "OB_Pump_VariableFrequencyDrive": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -7583,7 +7583,7 @@
     "rule_fr": "Variateur de fréquence : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_WorkingPressureRating": {
+  "OB_Pipe_PressureWorking": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7612,7 +7612,7 @@
     "rule_fr": "Pression de service : un nombre en kPa supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_WorkingTestPressure": {
+  "OB_Valve_PressureWorkingTest": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7815,7 +7815,7 @@
     "rule_fr": "Puissance totale : un nombre en W supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CSAConfiguration": {
+  "OB_WiringDevice_CSAConfiguration": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -7844,7 +7844,7 @@
     "rule_fr": "Configuration CSA : le code de configuration CSA C22.2 no 42, p. ex. 5-15R, 5-20R ou L5-30R.",
     "source": "OpenBEP proposal"
   },
-  "OB_CatalogueArticleNumber": {
+  "OB_Luminaire_CatalogueNumber": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -7873,7 +7873,7 @@
     "rule_fr": "Numéro d’article au catalogue : le code de commande complet, 3 à 60 lettres, chiffres, points, barres obliques, soulignés ou traits d’union, sans espace.",
     "source": "OpenBEP proposal"
   },
-  "OB_ColourRenderingIndex": {
+  "OB_Luminaire_ColourRenderingIndex": {
     "revit_data_type": "INTEGER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -7901,7 +7901,7 @@
     "rule_fr": "Indice de rendu des couleurs : un nombre entier de 0 à 100.",
     "source": "OpenBEP proposal"
   },
-  "OB_DetectionSetPoint": {
+  "OB_FireAlarm_DetectionSetPoint": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -7930,7 +7930,7 @@
     "rule_fr": "Seuil de détection : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_DeviceAddress": {
+  "OB_FireAlarm_DeviceAddress": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "identifier",
@@ -7959,7 +7959,7 @@
     "rule_fr": "Adresse du dispositif d’alarme incendie : boucle L1 à L99, un trait d’union, puis D (détecteur) ou M (module) et une adresse à 3 chiffres, p. ex. L2-D045.",
     "source": "OpenBEP proposal"
   },
-  "OB_EfficiencyPercent": {
+  "OB_Transformer_Efficiency": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -7988,7 +7988,7 @@
     "rule_fr": "Rendement : un nombre en % supérieur à 0 et d’au plus 100, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_EmergencySecurityLightingType": {
+  "OB_Luminaire_EmergencyLightingType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -8025,7 +8025,7 @@
     "rule_fr": "Éclairage de sécurité : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_LightFixtureSecurityLightingType), écrite en majuscules comme dans la liste, p. ex. EMERGENCYEXITLIGHT.",
     "source": "IFC 4.3 PEnum_LightFixtureSecurityLightingType"
   },
-  "OB_FillRatioPercent": {
+  "OB_Raceway_FillRatio": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -8054,7 +8054,7 @@
     "rule_fr": "Taux de remplissage : un nombre en % supérieur à 0 et d’au plus 100, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_FuelAutonomyHours": {
+  "OB_Generator_FuelAutonomy": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -8083,7 +8083,7 @@
     "rule_fr": "Autonomie en carburant : un nombre en h supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_FuelTankCapacity": {
+  "OB_Generator_FuelTankCapacity": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -8112,7 +8112,7 @@
     "rule_fr": "Capacité du réservoir : un nombre en L supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_GeneratorEfficiencyPercent": {
+  "OB_Generator_Efficiency": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -8141,7 +8141,7 @@
     "rule_fr": "Rendement de l’alternateur : un nombre en % supérieur à 0 et d’au plus 100, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_GroundFaultProtected": {
+  "OB_WiringDevice_GroundFaultProtected": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -8170,7 +8170,7 @@
     "rule_fr": "Protégé par DDFT : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_HasCover": {
+  "OB_Raceway_Cover": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -8199,7 +8199,7 @@
     "rule_fr": "Avec couvercle : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_HeatGainToSpace": {
+  "OB_Equipment_HeatGain": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -8228,7 +8228,7 @@
     "rule_fr": "Gain thermique au local : un nombre en W supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_IPRating": {
+  "OB_Luminaire_IPRating": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -8257,7 +8257,7 @@
     "rule_fr": "Indice de protection : IP suivi de deux chiffres caractéristiques (0 à 6, puis 0 à 9, X permis), p. ex. IP65.",
     "source": "OpenBEP proposal"
   },
-  "OB_ShortCircuitImpedance": {
+  "OB_Transformer_ImpedanceShortCircuit": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -8285,7 +8285,7 @@
     "rule_fr": "Impédance de court-circuit : un nombre en % supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_LampLightSourceType": {
+  "OB_Luminaire_LightSourceType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -8326,7 +8326,7 @@
     "rule_fr": "Type de lampe : exactement une des valeurs IFC 4.3 de la liste permise (IfcLampTypeEnum), écrite en majuscules comme dans la liste, p. ex. LED.",
     "source": "IFC 4.3 IfcLampTypeEnum"
   },
-  "OB_ListingCertification": {
+  "OB_FireAlarm_Listing": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -8355,7 +8355,7 @@
     "rule_fr": "Homologation : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_MainBoard": {
+  "OB_Panelboard_Main": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -8384,7 +8384,7 @@
     "rule_fr": "Tableau principal : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_NetworkHeadEndReference": {
+  "OB_CommunicationDevice_NetworkReference": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -8413,7 +8413,7 @@
     "rule_fr": "Référence réseau / centrale : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_NumberOfGangs": {
+  "OB_WiringDevice_GangCount": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -8442,7 +8442,7 @@
     "rule_fr": "Nombre de modules : un nombre entier de 1 à 6.",
     "source": "OpenBEP proposal"
   },
-  "OB_NumberOfLightSources": {
+  "OB_Luminaire_LightSourceCount": {
     "revit_data_type": "INTEGER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -8471,7 +8471,7 @@
     "rule_fr": "Nombre de sources : un nombre entier d’au moins 1.",
     "source": "OpenBEP proposal"
   },
-  "OB_NumberOfSockets": {
+  "OB_WiringDevice_SocketCount": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -8500,7 +8500,7 @@
     "rule_fr": "Nombre de prises : un nombre entier de 1 à 6.",
     "source": "OpenBEP proposal"
   },
-  "OB_OnEmergencyLifeSafetyPower": {
+  "OB_Equipment_EmergencyPower": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -8529,7 +8529,7 @@
     "rule_fr": "Alimentation de secours : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_Placing": {
+  "OB_Luminaire_Placing": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -8567,7 +8567,7 @@
     "rule_fr": "Emplacement : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_LightFixturePlacingType), écrite en majuscules comme dans la liste, p. ex. CEILING.",
     "source": "IFC 4.3 PEnum_LightFixturePlacingType"
   },
-  "OB_PowerSource": {
+  "OB_CommunicationDevice_PowerSource": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -8605,7 +8605,7 @@
     "rule_fr": "Source d’alimentation : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. PoE+.",
     "source": "OpenBEP proposal"
   },
-  "OB_PrimaryVoltage": {
+  "OB_Transformer_VoltagePrimary": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -8692,7 +8692,7 @@
     "rule_fr": "Puissance assignée : un nombre en kVA supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_SecondaryVoltage": {
+  "OB_Transformer_VoltageSecondary": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -8721,7 +8721,7 @@
     "rule_fr": "Tension secondaire : un nombre en V supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_SecurityZone": {
+  "OB_CommunicationDevice_SecurityZone": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -8750,7 +8750,7 @@
     "rule_fr": "Zone de sécurité : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_SwitchFunction": {
+  "OB_WiringDevice_SwitchFunction": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -8786,7 +8786,7 @@
     "rule_fr": "Fonction de l’interrupteur : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_SwitchFunctionType), écrite en majuscules comme dans la liste, p. ex. ONOFFSWITCH.",
     "source": "IFC 4.3 PEnum_SwitchFunctionType"
   },
-  "OB_TrayConduitType": {
+  "OB_Raceway_Type": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -8828,7 +8828,7 @@
     "rule_fr": "Type de chemin de câbles / conduit : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. EMT.",
     "source": "OpenBEP proposal"
   },
-  "OB_Type": {
+  "OB_Transformer_Type": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -8857,7 +8857,7 @@
     "rule_fr": "Type (sec / à liquide isolant) : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_VectorGroup": {
+  "OB_Transformer_VectorGroup": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -8886,7 +8886,7 @@
     "rule_fr": "Groupe de couplage : notation CEI 60076-1, enroulement HT (D, Y, YN, Z, ZN), enroulement BT (d, y, yn, z, zn) et indice horaire de 0 à 11, p. ex. Dyn1.",
     "source": "OpenBEP proposal"
   },
-  "OB_VideoResolution": {
+  "OB_CommunicationDevice_VideoResolution": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -8915,7 +8915,7 @@
     "rule_fr": "Résolution vidéo : largeur x hauteur en pixels, p. ex. 3840 x 2160.",
     "source": "OpenBEP proposal"
   },
-  "OB_VisualSignalIntensity": {
+  "OB_FireAlarm_VisualSignalIntensity": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -9354,7 +9354,7 @@
     "rule_fr": "Tension assignée : un nombre en V supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_BarrierSystemTestLevel": {
+  "OB_RoadBarrier_SystemTestLevel": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -9383,7 +9383,7 @@
     "rule_fr": "Système de glissière et niveau d’essai : la description du système, une virgule, puis MASH TL-1 à TL-6.",
     "source": "OpenBEP proposal"
   },
-  "OB_BeddingClass": {
+  "OB_Utility_BeddingClass": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -9412,7 +9412,7 @@
     "rule_fr": "Classe de lit de pose : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_ChamberLength": {
+  "OB_Chamber_LengthDiameter": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -9440,7 +9440,7 @@
     "rule_fr": "Longueur ou diamètre de la chambre : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ChamberWidth": {
+  "OB_Chamber_Width": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -9468,7 +9468,7 @@
     "rule_fr": "Largeur de la chambre : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CoordinateReferenceSystem": {
+  "OB_Site_CoordinateReferenceSystem": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -9497,7 +9497,7 @@
     "rule_fr": "Système de référence de coordonnées : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_CoverFrame": {
+  "OB_Chamber_CoverFrame": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -9526,7 +9526,7 @@
     "rule_fr": "Couvercle / cadre : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_CrossSlopePercent": {
+  "OB_Pavement_SlopeCross": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -9554,7 +9554,7 @@
     "rule_fr": "Pente transversale : un nombre en % de 0 à 100, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CulvertInternalWidth": {
+  "OB_Culvert_WidthInternal": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -9610,7 +9610,7 @@
     "rule_fr": "Hauteur libre du ponceau : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_CurbType": {
+  "OB_Pavement_CurbType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -9639,7 +9639,7 @@
     "rule_fr": "Type de bordure : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_CutFillVolumes": {
+  "OB_Earthworks_VolumeCutFill": {
     "revit_data_type": "VOLUME",
     "shared_or_builtin": "Shared",
     "type": "volume",
@@ -9668,7 +9668,7 @@
     "rule_fr": "Volumes de déblai / remblai : un volume en m³ supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Depth": {
+  "OB_Chamber_Depth": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -9697,7 +9697,7 @@
     "rule_fr": "Profondeur : une longueur en m supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_DepthOfCover": {
+  "OB_Utility_DepthCover": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -9755,7 +9755,7 @@
     "rule_fr": "Vitesse de base : un nombre en km/h supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_DropStructure": {
+  "OB_Chamber_DropStructure": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -9784,7 +9784,7 @@
     "rule_fr": "Chute (regard de chute) : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_EndTerminal": {
+  "OB_RoadBarrier_EndTerminal": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -9813,7 +9813,7 @@
     "rule_fr": "Extrémité : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_FromToStructure": {
+  "OB_Utility_StructureFromTo": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -9842,7 +9842,7 @@
     "rule_fr": "Structure amont / aval : identifiant de la structure amont, le mot « to », puis celui de la structure aval, p. ex. MH-12 to MH-13.",
     "source": "OpenBEP proposal"
   },
-  "OB_GeotechnicalReport": {
+  "OB_Site_GeotechnicalReport": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -9871,7 +9871,7 @@
     "rule_fr": "Étude géotechnique : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_HasStepsLadder": {
+  "OB_Chamber_Steps": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -9900,7 +9900,7 @@
     "rule_fr": "Avec échelons : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_InvertElevation": {
+  "OB_Chamber_ElevationInvert": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -9928,7 +9928,7 @@
     "rule_fr": "Élévation(s) du radier : une élévation en m (peut être négative), saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_LaneWidth": {
+  "OB_Road_LaneWidth": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -9957,7 +9957,7 @@
     "rule_fr": "Largeur de voie : une longueur en m supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_LayerFunction": {
+  "OB_PavementLayer_Function": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -9992,7 +9992,7 @@
     "rule_fr": "Fonction de la couche : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. SURFACE_COURSE.",
     "source": "OpenBEP proposal"
   },
-  "OB_LayerMass": {
+  "OB_PavementLayer_Mass": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -10021,7 +10021,7 @@
     "rule_fr": "Masse de la couche : un nombre en t supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_LayerThickness": {
+  "OB_PavementLayer_Thickness": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10050,7 +10050,7 @@
     "rule_fr": "Épaisseur de la couche : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_LayerVolume": {
+  "OB_PavementLayer_Volume": {
     "revit_data_type": "VOLUME",
     "shared_or_builtin": "Shared",
     "type": "volume",
@@ -10079,7 +10079,7 @@
     "rule_fr": "Volume de la couche : un volume en m³ supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_MixMaterialSpecification": {
+  "OB_PavementLayer_MixSpecification": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -10108,7 +10108,7 @@
     "rule_fr": "Enrobé / matériau : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_MoveableTemporary": {
+  "OB_RoadBarrier_Moveable": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -10137,7 +10137,7 @@
     "rule_fr": "Amovible : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_ParkingStalls": {
+  "OB_Parking_StallCount": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -10166,7 +10166,7 @@
     "rule_fr": "Places de stationnement : un nombre entier d’au moins 1.",
     "source": "OpenBEP proposal"
   },
-  "OB_ParkingUse": {
+  "OB_Parking_Use": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -10195,7 +10195,7 @@
     "rule_fr": "Usage du stationnement : une ou plusieurs des valeurs Standard, Accessible, Van accessible, EV charging, Visitor, Car share ou Motorcycle, séparées par « / ».",
     "source": "OpenBEP proposal"
   },
-  "OB_PavementMarking": {
+  "OB_Pavement_Marking": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -10224,7 +10224,7 @@
     "rule_fr": "Marquage de la chaussée : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_PavementThickness": {
+  "OB_Pavement_Thickness": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10253,7 +10253,7 @@
     "rule_fr": "Épaisseur de la chaussée : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_PavementType": {
+  "OB_Pavement_Type": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -10288,7 +10288,7 @@
     "rule_fr": "Type de revêtement : exactement une des valeurs IFC 4.3 de la liste permise (IfcPavementTypeEnum), écrite en majuscules comme dans la liste, p. ex. FLEXIBLE.",
     "source": "IFC 4.3 IfcPavementTypeEnum"
   },
-  "OB_PipeClass": {
+  "OB_Utility_PipeClass": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -10317,7 +10317,7 @@
     "rule_fr": "Classe de tuyau : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_PostSpacing": {
+  "OB_RoadBarrier_PostSpacing": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10346,7 +10346,7 @@
     "rule_fr": "Espacement des poteaux : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_RimCoverElevation": {
+  "OB_Chamber_ElevationRim": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10374,7 +10374,7 @@
     "rule_fr": "Élévation du couvercle : une élévation en m (peut être négative), saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_RoughnessIRIAtHandover": {
+  "OB_Pavement_RoughnessHandover": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -10403,7 +10403,7 @@
     "rule_fr": "Uni (IRI) à la réception : un nombre en m/km supérieur à 0 et d’au plus 20, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_SiteArea": {
+  "OB_Site_Area": {
     "revit_data_type": "AREA",
     "shared_or_builtin": "Shared",
     "type": "area",
@@ -10432,7 +10432,7 @@
     "rule_fr": "Superficie du terrain : une superficie en m² supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_SurveySourceAndDate": {
+  "OB_Site_SurveySourceDate": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -10461,7 +10461,7 @@
     "rule_fr": "Source et date du relevé : la source, une virgule, puis la date du relevé au format AAAA-MM-JJ.",
     "source": "OpenBEP proposal"
   },
-  "OB_TransitionSection": {
+  "OB_RoadBarrier_TransitionSection": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -10490,7 +10490,7 @@
     "rule_fr": "Section de transition : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_UtilityService": {
+  "OB_Utility_ServiceType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -10599,7 +10599,7 @@
     "rule_fr": "Élévation du radier : une élévation en m (peut être négative), saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ApproachSpeed": {
+  "OB_RailSignal_SpeedApproach": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -10628,7 +10628,7 @@
     "rule_fr": "Vitesse d’approche : un nombre en km/h supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_BallastDepth": {
+  "OB_Track_BallastDepth": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10657,7 +10657,7 @@
     "rule_fr": "Épaisseur du ballast : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_BallastedTrack": {
+  "OB_Track_Ballasted": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -10686,7 +10686,7 @@
     "rule_fr": "Voie ballastée : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_Cant": {
+  "OB_Track_Cant": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10714,7 +10714,7 @@
     "rule_fr": "Dévers : une longueur en mm de 0 à 200, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ContactWireHeight": {
+  "OB_Catenary_ContactWireHeight": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10743,7 +10743,7 @@
     "rule_fr": "Hauteur du fil de contact : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ContinuousWeldedRail": {
+  "OB_Track_ContinuousWeldedRail": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -10801,7 +10801,7 @@
     "rule_fr": "Code de conception et surcharge routière : CSA S6, deux-points, année d’édition (2 chiffres), virgule, puis le modèle de charge CL, p. ex. CSA S6:19, CL-625.",
     "source": "OpenBEP proposal"
   },
-  "OB_MovementRangeLongitudinal": {
+  "OB_BridgeBearing_MovementLongitudinalDesign": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -10829,7 +10829,7 @@
     "rule_fr": "Déplacement de calcul, longitudinal : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_MovementRangeTransverse": {
+  "OB_BridgeBearing_MovementTransverseDesign": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -10857,7 +10857,7 @@
     "rule_fr": "Déplacement de calcul, transversal : un nombre en mm supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_DisplacementAccommodated": {
+  "OB_BridgeBearing_DisplacementAccommodated": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -10886,7 +10886,7 @@
     "rule_fr": "Déplacement permis : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_DivergingRadius": {
+  "OB_Turnout_RadiusDiverging": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10915,7 +10915,7 @@
     "rule_fr": "Rayon de la voie déviée : une longueur en m supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_DivergingSpeed": {
+  "OB_Turnout_SpeedDiverging": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -10944,7 +10944,7 @@
     "rule_fr": "Vitesse en voie déviée : un nombre en km/h supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_EdgeOffsetFromTrack": {
+  "OB_Platform_EdgeOffsetTrack": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -10973,7 +10973,7 @@
     "rule_fr": "Distance du bord à l’axe de la voie : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_ElectricalClearance": {
+  "OB_Catenary_ElectricalClearance": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11002,7 +11002,7 @@
     "rule_fr": "Distance d’isolement : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_FasteningSystem": {
+  "OB_Track_FasteningSystem": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11031,7 +11031,7 @@
     "rule_fr": "Système d’attache : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_GasketWaterproofing": {
+  "OB_Tunnel_GasketWaterproofing": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11060,7 +11060,7 @@
     "rule_fr": "Joint / étanchéité : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_Hand": {
+  "OB_Turnout_Hand": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -11100,7 +11100,7 @@
     "rule_fr": "Sens de déviation : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_BranchLineDirection), écrite en majuscules comme dans la liste, p. ex. LEFTDEVIATION.",
     "source": "IFC 4.3 PEnum_BranchLineDirection"
   },
-  "OB_InspectionElementReference": {
+  "OB_Bridge_InspectionElementReference": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11129,7 +11129,7 @@
     "rule_fr": "Élément d’inspection : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_InternalDiameter": {
+  "OB_Tunnel_DiameterInternal": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11158,7 +11158,7 @@
     "rule_fr": "Diamètre intérieur : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_LineSpeed": {
+  "OB_Track_SpeedLine": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -11187,7 +11187,7 @@
     "rule_fr": "Vitesse de la ligne : un nombre en km/h supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_LiningThickness": {
+  "OB_Tunnel_LiningThickness": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11216,7 +11216,7 @@
     "rule_fr": "Épaisseur du revêtement : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_NumberOfLampsAspects": {
+  "OB_RailSignal_AspectCount": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -11245,7 +11245,7 @@
     "rule_fr": "Nombre de feux : un nombre entier d’au moins 1.",
     "source": "OpenBEP proposal"
   },
-  "OB_PlatformHeightAboveRail": {
+  "OB_Platform_HeightAboveRail": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11274,7 +11274,7 @@
     "rule_fr": "Hauteur du quai au-dessus du rail : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_PlatformLength": {
+  "OB_Platform_Length": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11303,7 +11303,7 @@
     "rule_fr": "Longueur du quai : une longueur en m supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_PointMachines": {
+  "OB_Turnout_PointMachineCount": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "integer",
@@ -11331,7 +11331,7 @@
     "rule_fr": "Moteurs d’aiguille : un nombre entier positif ou nul.",
     "source": "OpenBEP proposal"
   },
-  "OB_PoleHeight": {
+  "OB_Catenary_PoleHeight": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11360,7 +11360,7 @@
     "rule_fr": "Hauteur du poteau : une longueur en m supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_PoleStrength": {
+  "OB_Catenary_PoleStrength": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11389,7 +11389,7 @@
     "rule_fr": "Résistance du poteau : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_Prestressing": {
+  "OB_Bridge_Prestressing": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11418,7 +11418,7 @@
     "rule_fr": "Précontrainte : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_RailSection": {
+  "OB_Track_RailSection": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11447,7 +11447,7 @@
     "rule_fr": "Profil de rail : une désignation AREMA comme 115RE ou 136RE, ou une désignation EN 13674 comme 60E1.",
     "source": "OpenBEP proposal"
   },
-  "OB_ReferenceAlignment": {
+  "OB_Element_AlignmentReference": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11505,7 +11505,7 @@
     "rule_fr": "Distance de visibilité requise : une longueur en m supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_RingSegmentType": {
+  "OB_Tunnel_RingSegmentType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11534,7 +11534,7 @@
     "rule_fr": "Type d’anneau / de voussoir : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_RotationAccommodated": {
+  "OB_BridgeBearing_RotationAccommodated": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -11563,7 +11563,7 @@
     "rule_fr": "Rotation permise : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_ScourProtection": {
+  "OB_Bridge_ScourProtection": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11592,7 +11592,7 @@
     "rule_fr": "Protection contre l’affouillement : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_SettingTemperaturePreset": {
+  "OB_BridgeBearing_SettingTemperaturePreset": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11621,7 +11621,7 @@
     "rule_fr": "Température de pose / préréglage : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_SignalType": {
+  "OB_RailSignal_Type": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -11650,7 +11650,7 @@
     "rule_fr": "Type de signal : une valeur IFC 4.3 PEnum_RailwaySignalType, suivie au besoin de « / » et d’une valeur PEnum_SignalIndicatorType.",
     "source": "IFC 4.3 PEnum_RailwaySignalType + PEnum_SignalIndicatorType"
   },
-  "OB_SpanLength": {
+  "OB_OverheadLine_SpanLength": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11679,7 +11679,7 @@
     "rule_fr": "Longueur de portée : une longueur en m supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Stagger": {
+  "OB_Catenary_Stagger": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11708,7 +11708,7 @@
     "rule_fr": "Désaxement : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_StructureNumber": {
+  "OB_Bridge_StructureNumber": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11737,7 +11737,7 @@
     "rule_fr": "Numéro de la structure : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_SupportType": {
+  "OB_Catenary_SupportType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -11776,7 +11776,7 @@
     "rule_fr": "Type de support : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_SupportingSystemType), écrite en majuscules comme dans la liste, p. ex. SIMPLESUPPORT.",
     "source": "IFC 4.3 PEnum_SupportingSystemType"
   },
-  "OB_SwitchHeater": {
+  "OB_Turnout_SwitchHeater": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11805,7 +11805,7 @@
     "rule_fr": "Réchauffeur d’aiguillage : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_SystemHeight": {
+  "OB_Catenary_SystemHeight": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11834,7 +11834,7 @@
     "rule_fr": "Hauteur du système : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_TactileWarningSurface": {
+  "OB_Platform_TactileWarningSurface": {
     "revit_data_type": "YESNO",
     "shared_or_builtin": "Shared",
     "type": "boolean",
@@ -11863,7 +11863,7 @@
     "rule_fr": "Surface d’avertissement tactile : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
     "source": "Revit built-in"
   },
-  "OB_TieSleeperType": {
+  "OB_Track_TieType": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",
@@ -11903,7 +11903,7 @@
     "rule_fr": "Type de traverse : exactement une des valeurs IFC 4.3 de la liste permise (PEnum_SleeperType), écrite en majuscules comme dans la liste, p. ex. MONOBLOCKCONCRETESLEEPER.",
     "source": "IFC 4.3 PEnum_SleeperType"
   },
-  "OB_TieSpacing": {
+  "OB_Track_TieSpacing": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11932,7 +11932,7 @@
     "rule_fr": "Espacement des traverses : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_TrackGauge": {
+  "OB_Track_Gauge": {
     "revit_data_type": "LENGTH",
     "shared_or_builtin": "Shared",
     "type": "length",
@@ -11961,7 +11961,7 @@
     "rule_fr": "Écartement de la voie : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_TrackIdentifier": {
+  "OB_Track_Identifier": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -11990,7 +11990,7 @@
     "rule_fr": "Identifiant de voie : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_TurnoutType": {
+  "OB_Turnout_Type": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -12019,7 +12019,7 @@
     "rule_fr": "Type d’aiguillage : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_VerticalLoadCapacity": {
+  "OB_BridgeBearing_CapacityVertical": {
     "revit_data_type": "NUMBER",
     "shared_or_builtin": "Shared",
     "type": "number",
@@ -12048,7 +12048,7 @@
     "rule_fr": "Capacité verticale : un nombre en kN supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_WearingSurfaceWaterproofing": {
+  "OB_Bridge_WearingSurfaceWaterproofing": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "text",
@@ -12077,7 +12077,7 @@
     "rule_fr": "Couche de roulement / imperméabilisation : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_InfoStatus": {
+  "OB_Element_InfoStatus": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",
     "type": "enum",

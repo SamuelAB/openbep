@@ -97,8 +97,8 @@ namespace OpenBepSync
                     Name = v.Name, Kind = KindOf(v.ViewType), Perspective = v is View3D v3 && v3.IsPerspective, OnSheet = onSheet.Contains(v.Id),
                     Phase = Doc.GetElement(v.get_Parameter(BuiltInParameter.VIEW_PHASE)?.AsElementId() ?? ElementId.InvalidElementId) is Phase ph ? ViewNaming.PhaseCode(ph.Name) : "",
                     Level = v is ViewPlan vp && vp.GenLevel != null && levelNames.TryGetValue(vp.GenLevel.Id, out var ln) ? ln : "",
-                    ViewSet = v.LookupParameter("OB_ViewSet")?.AsString() ?? "",
-                    ViewType = v.LookupParameter("OB_ViewType")?.AsString() ?? "",
+                    ViewSet = (v.LookupParameter("OB_View_DrawingSet") ?? v.LookupParameter("OB_ViewSet"))?.AsString() ?? "",  // OB_ViewSet: name before December 2026
+                    ViewType = (v.LookupParameter("OB_View_Type") ?? v.LookupParameter("OB_ViewType"))?.AsString() ?? "",
                 };
                 if (f.ViewType == "" && v.ViewType == ViewType.Detail) f.ViewType = "210-SECT-DET";
                 var parent = v.GetPrimaryViewId();
@@ -113,19 +113,19 @@ namespace OpenBepSync
                 proposed[v.Id] = name;
                 bool good = true;
                 if (name != v.Name) { renames.Add((new SetupLine(KView, SetupAction.Rename, "", v.Name, name, "Views: <PHASE>-<SET>-<TYPE>-<Level>", why), v)); good = false; }
-                foreach (var (prm, value) in new[] { ("OB_ViewSet", ViewNaming.SetFolder(set)), ("OB_ViewType", type) })
+                foreach (var (prm, value) in new[] { ("OB_View_DrawingSet", ViewNaming.SetFolder(set)), ("OB_View_Type", type) })
                 {
                     var p = v.LookupParameter(prm);
                     if (p == null || p.AsString() == value) continue;
                     good = false;
-                    fills.Add((new SetupLine(KView, SetupAction.Fill, "", v.Name, $"{prm}={value}", "Project browser: Phase > OB_ViewSet > OB_ViewType",
+                    fills.Add((new SetupLine(KView, SetupAction.Fill, "", v.Name, $"{prm}={value}", "Project browser: Phase > OB_View_DrawingSet > OB_View_Type",
                         p.IsReadOnly ? "set by the view's template: change the template" : "") { Apply = !p.IsReadOnly }, v));
                 }
                 if (good) ok++;
             }
-            if (views.Count > 0 && views.All(v => v.LookupParameter("OB_ViewSet") == null))
-                Lines.Add(new SetupLine(KView, SetupAction.Check, "", "", "", "Project browser: Phase > OB_ViewSet > OB_ViewType",
-                    "OB_ViewSet and OB_ViewType are not in this model: run Sync parameters first, then check again") { Apply = false });
+            if (views.Count > 0 && views.All(v => v.LookupParameter("OB_View_DrawingSet") == null))
+                Lines.Add(new SetupLine(KView, SetupAction.Check, "", "", "", "Project browser: Phase > OB_View_DrawingSet > OB_View_Type",
+                    "OB_View_DrawingSet and OB_View_Type are not in this model: run Sync parameters first, then check again") { Apply = false });
 
             var stay = views.Where(v => !renames.Any(r => r.v.Id == v.Id)).Select(v => v.Name).ToList();
             SetupRules.MakeUnique(renames.Select(r => r.line).ToList(), stay);

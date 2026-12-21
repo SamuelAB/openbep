@@ -11,127 +11,127 @@ GROUP	6	OpenBEP 06 Electrical and communications
 GROUP	7	OpenBEP 07 Site and civil
 GROUP	8	OpenBEP 08 Rail, bridges and tunnels
 *PARAM	GUID	NAME	DATATYPE	DATACATEGORY	GROUP	VISIBLE	DESCRIPTION	USERMODIFIABLE
-PARAM	93a71903-5b8d-5f70-9e56-11483977b131	OB_EnergySourceFuel	TEXT		1	1	Energy source / fuel. Fuel or energy source used by the equipment.	1
+PARAM	d6932ee8-81ba-5d18-bab1-32e48aa925b7	OB_Equipment_EnergySource	TEXT		1	1	Energy source / fuel. Fuel or energy source used by the equipment.	1
 PARAM	08ef7bf2-c79a-532b-9063-f7ec8033113f	OB_Element_WeightGross	NUMBER		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
-PARAM	d39a36f7-38c6-5545-ae7a-0cb680643510	OB_MountingType	TEXT		1	1	Mounting type. How the luminaire is mounted.	1
-PARAM	b112bce4-20a8-5737-9319-51c3f16e05dd	OB_PositionalAccuracy	LENGTH		1	1	Positional accuracy (as-built) (mm). Stated accuracy of the recorded position at LOD 500 (see USIBD LOA).	1
-PARAM	2772f4e1-c7a5-5534-acfd-12cac31cb5ec	OB_StationChainageRange	LENGTH		1	1	Station / chainage range (m). Start and end stations along the reference alignment.	1
-PARAM	783c7406-f04c-5678-99c4-1c7190c1de23	OB_AcousticRating	TEXT		2	1	Acoustic rating (STC / ASTC). Sound transmission class of the assembly.	1
-PARAM	3e9e7f2b-992a-5f0e-822f-a121424eb597	OB_CoatingCorrosionProtection	TEXT		3	1	Coating / corrosion protection. Surface treatment of steel members.	1
-PARAM	1fca5d77-2a21-5e17-9fb1-fea6e92270d8	OB_ConcreteCover	LENGTH		3	1	Concrete cover (mm). Nominal concrete cover to reinforcement.	1
-PARAM	fe94060a-4d36-5faf-8a21-5989a403643d	OB_ConcreteExposureClass	TEXT		3	1	Concrete exposure class. Exposure class (CSA A23.1 in Canada).	1
-PARAM	5de5af45-2dc9-5ef6-9964-f3893b5b0bfc	OB_DelegatedDesign	YESNO		3	1	Delegated (supplier) design. Element is designed by the supplier's engineer (joists, trusses, connections, precast).	1
+PARAM	585b4525-988e-5c49-82f0-7b546569678d	OB_Element_MountingType	TEXT		1	1	Mounting type. How the luminaire is mounted.	1
+PARAM	a6afab28-0e85-54bc-8860-f488ed95dcda	OB_Element_PositionAccuracy	LENGTH		1	1	Positional accuracy (as-built) (mm). Stated accuracy of the recorded position at LOD 500 (see USIBD LOA).	1
+PARAM	1148acd0-b77e-5e6c-8de0-5ee33d6c3cad	OB_Element_ChainageRange	LENGTH		1	1	Station / chainage range (m). Start and end stations along the reference alignment.	1
+PARAM	02e5b750-6caf-56d2-a536-f00799e9338a	OB_Assembly_AcousticRating	TEXT		2	1	Acoustic rating (STC / ASTC). Sound transmission class of the assembly.	1
+PARAM	73ad372e-1a02-5d5c-bd55-68c7d332354c	OB_Structure_CorrosionProtection	TEXT		3	1	Coating / corrosion protection. Surface treatment of steel members.	1
+PARAM	570d1278-fd4f-5ab0-bb23-a80df30d51f9	OB_Concrete_Cover	LENGTH		3	1	Concrete cover (mm). Nominal concrete cover to reinforcement.	1
+PARAM	b72070d1-0b8d-5e52-8eb1-7c83901042c2	OB_Concrete_ExposureClass	TEXT		3	1	Concrete exposure class. Exposure class (CSA A23.1 in Canada).	1
+PARAM	ca57e2b2-fbeb-5c3d-b52f-3ee82d9b62f4	OB_Structure_DelegatedDesign	YESNO		3	1	Delegated (supplier) design. Element is designed by the supplier's engineer (joists, trusses, connections, precast).	1
 PARAM	3d23269b-b4ab-51ae-9f44-eee054baad64	OB_Pile_ResistanceAxialDesign	FORCE		3	1	Design axial resistance (kN). Factored axial resistance per pile.	1
 PARAM	b6390b17-cc67-5d5c-afd1-1dab02b87cfd	OB_Footing_ResistanceBearingDesign	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
 PARAM	4184e3e5-7ae3-5822-960b-2217fc11208f	OB_Floor_LoadLiveDesign	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
-PARAM	cc1f2cd3-2e4f-5b8d-a750-f1648c442d5c	OB_DiameterSection	TEXT		3	1	Diameter / section. Pile diameter or section size.	1
-PARAM	97d9e3d4-3cec-548a-9032-afcd28c95300	OB_DrainageProvisions	MULTILINETEXT		3	1	Drainage provisions. Drainage behind the wall.	1
-PARAM	c3533fc8-a506-5e8a-9fe3-879ef8d3799b	OB_FireProtection	TEXT		3	1	Fire protection. Applied fire protection (spray, board, intumescent) and rating.	1
-PARAM	5d9fd607-f83c-528a-836c-66c4ab77a011	OB_FrostProtectionDepth	LENGTH		3	1	Frost protection depth (mm). Minimum soil cover or insulation for frost protection. Owner property set.	1
-PARAM	eb9df147-79e4-5ff4-a1a3-de4d0b36e8e8	OB_ReinforcementRatio	MASS_DENSITY		3	1	Reinforcement ratio (kg/m3). Reinforcement mass per concrete volume (for cost before detailing).	1
-PARAM	82f59833-01b7-5c30-a602-dc5676f2f269	OB_Span	LENGTH		3	1	Span (mm). Clear or design span between supports.	1
-PARAM	2bae5797-bbc2-544c-8196-f9e3a186c193	OB_WallSystem	TEXT		3	1	Wall system. Retaining system (cantilever, MSE, gabion, soldier pile ...).	1
-PARAM	b33a8479-fe6b-5ba7-b45a-f52c3511e66f	OB_CatalogueArticleNumber	TEXT		6	1	Catalogue / article number. Full ordering code of the product.	1
-PARAM	2cf25718-52b9-549b-8993-8195061770bc	OB_ColourRenderingIndex	INTEGER		6	1	Colour rendering index. CRI (Ra) of the light source.	1
-PARAM	f7bf608d-5c6d-54f3-95d5-35f9a3df21bd	OB_CSAConfiguration	TEXT		6	1	CSA configuration. Receptacle configuration (CSA C22.2 No. 42).	1
-PARAM	af0d7b05-3b1e-5736-895b-72c4868da022	OB_DetectionSetPoint	TEXT		6	1	Detection set point. Set point of heat, smoke or fire detection.	1
-PARAM	8b0bae95-373d-5636-be3f-43bc2ba3bc3f	OB_FuelTankCapacity	VOLUME		6	1	Fuel tank capacity (L). Base or day tank capacity.	1
-PARAM	fe99153b-66b1-5b73-9f00-92b6a3f34c3a	OB_HasCover	YESNO		6	1	Has cover. Tray is fitted with a cover.	1
+PARAM	d272a21d-fb28-5c04-ac6f-7902a8d8037d	OB_Pile_DiameterSection	TEXT		3	1	Diameter / section. Pile diameter or section size.	1
+PARAM	3099b355-ea5f-5034-bb63-bd68e0647bd0	OB_RetainingWall_Drainage	MULTILINETEXT		3	1	Drainage provisions. Drainage behind the wall.	1
+PARAM	6174a702-cccb-5075-abfb-53221aa17d8a	OB_Beam_FireProtection	TEXT		3	1	Fire protection. Applied fire protection (spray, board, intumescent) and rating.	1
+PARAM	912f99b0-2db9-50d8-b6ad-1711d770c520	OB_Footing_DepthFrostProtection	LENGTH		3	1	Frost protection depth (mm). Minimum soil cover or insulation for frost protection. Owner property set.	1
+PARAM	b038ef9c-6860-5a13-9c58-b40597ef8236	OB_Concrete_ReinforcementRatio	MASS_DENSITY		3	1	Reinforcement ratio (kg/m3). Reinforcement mass per concrete volume (for cost before detailing).	1
+PARAM	283ed44b-554b-572b-b0f4-efcfd86c5930	OB_Structure_Span	LENGTH		3	1	Span (mm). Clear or design span between supports.	1
+PARAM	58f11950-4426-552c-8a8d-fd179878d4e3	OB_RetainingWall_System	TEXT		3	1	Wall system. Retaining system (cantilever, MSE, gabion, soldier pile ...).	1
+PARAM	68c36197-294e-51ab-9038-b7edf7ab74d4	OB_Luminaire_CatalogueNumber	TEXT		6	1	Catalogue / article number. Full ordering code of the product.	1
+PARAM	88a46472-b668-546a-ac87-592b1a73b635	OB_Luminaire_ColourRenderingIndex	INTEGER		6	1	Colour rendering index. CRI (Ra) of the light source.	1
+PARAM	47390001-2d5d-5c53-8006-654c5f0fab47	OB_WiringDevice_CSAConfiguration	TEXT		6	1	CSA configuration. Receptacle configuration (CSA C22.2 No. 42).	1
+PARAM	e9ccc192-f306-510c-b622-ff4cd48038e7	OB_FireAlarm_DetectionSetPoint	TEXT		6	1	Detection set point. Set point of heat, smoke or fire detection.	1
+PARAM	94efe888-2f42-5adb-ac09-4b5ddd6286e1	OB_Generator_FuelTankCapacity	VOLUME		6	1	Fuel tank capacity (L). Base or day tank capacity.	1
+PARAM	e5c6295e-5c9a-5810-a1ae-d68cb7097530	OB_Raceway_Cover	YESNO		6	1	Has cover. Tray is fitted with a cover.	1
 PARAM	b48ae904-c9d7-5e5e-a81e-2a86c2aa898f	OB_Impedance	TEXT		6	1	Impedance (%). Short-circuit impedance.	1
-PARAM	6de83961-5206-5b1d-8324-cec7f103b281	OB_LampLightSourceType	TEXT		6	1	Lamp / light source type. Light-emitting technology of the source.	1
-PARAM	0537e0fd-675a-5554-8ae8-79c7f0830005	OB_MainBoard	YESNO		6	1	Main board. Board is the main (service entrance) board.	1
-PARAM	3ad776c8-5adc-5428-8093-03827ffd2ad6	OB_NumberOfGangs	NUMBER		6	1	Number of gangs. Number of gangs.	1
-PARAM	0137d767-d4eb-582f-9513-235f0e5c5099	OB_NumberOfSockets	NUMBER		6	1	Number of sockets. Number of sockets of the receptacle.	1
-PARAM	fe104e4d-70e4-554e-b596-afeea8ebfd04	OB_Placing	TEXT		6	1	Placing (ceiling / wall / floor ...). Where the luminaire is placed.	1
-PARAM	d05f6ea2-5e2e-524f-bb23-ef01f5f93c44	OB_PowerSource	TEXT		6	1	Power source. PoE, 24 V or line voltage.	1
-PARAM	bcc1634f-11ae-5e76-b296-ae077b1fd9a7	OB_PrimaryVoltage	ELECTRICAL_POTENTIAL		6	1	Primary voltage (V). Primary voltage.	1
+PARAM	0f54ec9a-5e13-5938-8cf7-6505b00ecd16	OB_Luminaire_LightSourceType	TEXT		6	1	Lamp / light source type. Light-emitting technology of the source.	1
+PARAM	3b224d44-71e7-5e89-a3b5-d9140e5eaeeb	OB_Panelboard_Main	YESNO		6	1	Main board. Board is the main (service entrance) board.	1
+PARAM	1c8802c2-f495-569a-b5c4-d96a6b414d17	OB_WiringDevice_GangCount	NUMBER		6	1	Number of gangs. Number of gangs.	1
+PARAM	18d2644e-d095-55b6-9fbe-6e34a97899aa	OB_WiringDevice_SocketCount	NUMBER		6	1	Number of sockets. Number of sockets of the receptacle.	1
+PARAM	25565cb8-bf56-5b89-849e-cf3e7680e722	OB_Luminaire_Placing	TEXT		6	1	Placing (ceiling / wall / floor ...). Where the luminaire is placed.	1
+PARAM	356a014b-5e93-59e3-8bca-018e66366a07	OB_CommunicationDevice_PowerSource	TEXT		6	1	Power source. PoE, 24 V or line voltage.	1
+PARAM	4917b82d-50c3-5c93-9c20-fab20be1addf	OB_Transformer_VoltagePrimary	ELECTRICAL_POTENTIAL		6	1	Primary voltage (V). Primary voltage.	1
 PARAM	62a1b751-ba3a-54f9-a89f-84a772eae8df	OB_Generator_OutputRated	ELECTRICAL_POWER		6	1	Rated output (kW). Standby (or prime) rated output.	1
 PARAM	7de326a5-e5c1-5c80-895a-7b931ad0ef04	OB_Transformer_PowerApparentRated	ELECTRICAL_APPARENT_POWER		6	1	Rated power (kVA). Rated apparent power.	1
-PARAM	c85e628c-7857-51f0-b6c7-36fc97bdc96c	OB_SecondaryVoltage	ELECTRICAL_POTENTIAL		6	1	Secondary voltage (V). Secondary voltage.	1
-PARAM	4f2e244a-91aa-58d0-afca-c8a5b7b3eaa2	OB_SecurityZone	TEXT		6	1	Security zone. Security zone the device controls or monitors. Owner property set.	1
-PARAM	51ba43d1-70c1-52df-93e9-9f102a6048d8	OB_SwitchFunction	TEXT		6	1	Switch function. On/off, two-way, dimmer ...	1
-PARAM	a6c8a51e-c02f-5331-8462-eea906494bd9	OB_TrayConduitType	TEXT		6	1	Tray / conduit type. Ladder, ventilated tray, EMT, RMC, PVC ...	1
-PARAM	7b74fc42-5d12-58de-8bc9-604233b32122	OB_Type	TEXT		6	1	Type (dry / liquid-filled). Insulation medium and temperature rise. No common IFC property.	1
-PARAM	235cc176-c2e5-52f2-8df2-e63e890ffffd	OB_VectorGroup	TEXT		6	1	Vector group. Winding connection and phase shift.	1
-PARAM	f02b870d-5d2d-5609-bc52-148a02f50673	OB_VideoResolution	TEXT		6	1	Video resolution. Camera resolution.	1
-PARAM	af65a49a-afde-5b20-9fd2-cbd991fb448c	OB_BarrierSystemTestLevel	TEXT		7	1	Barrier system / test level. Barrier system and crash test level.	1
-PARAM	1bf01e2b-0e11-5c1b-9834-22bbb87f8a96	OB_BeddingClass	TEXT		7	1	Bedding class. Bedding and embedment.	1
+PARAM	e2c4a97d-8ca4-5d80-83ff-23a37615770d	OB_Transformer_VoltageSecondary	ELECTRICAL_POTENTIAL		6	1	Secondary voltage (V). Secondary voltage.	1
+PARAM	cf55cf0e-336d-5dfc-bdac-427938a09daa	OB_CommunicationDevice_SecurityZone	TEXT		6	1	Security zone. Security zone the device controls or monitors. Owner property set.	1
+PARAM	98b8eb9a-e8ac-5a82-9274-17a69e6d9b4c	OB_WiringDevice_SwitchFunction	TEXT		6	1	Switch function. On/off, two-way, dimmer ...	1
+PARAM	d1acce45-7f2b-5647-a285-db987693ee35	OB_Raceway_Type	TEXT		6	1	Tray / conduit type. Ladder, ventilated tray, EMT, RMC, PVC ...	1
+PARAM	7b243277-70a6-59ef-9f0c-dc5e480059ad	OB_Transformer_Type	TEXT		6	1	Type (dry / liquid-filled). Insulation medium and temperature rise. No common IFC property.	1
+PARAM	50807828-eeea-5694-86f8-30121ad2faa6	OB_Transformer_VectorGroup	TEXT		6	1	Vector group. Winding connection and phase shift.	1
+PARAM	cc2f3f18-e1e6-55af-8953-69083fff93c9	OB_CommunicationDevice_VideoResolution	TEXT		6	1	Video resolution. Camera resolution.	1
+PARAM	e63529b1-bfd0-5481-a901-2db8e3e4133b	OB_RoadBarrier_SystemTestLevel	TEXT		7	1	Barrier system / test level. Barrier system and crash test level.	1
+PARAM	3e3d2e09-7463-558a-8078-2103d836d692	OB_Utility_BeddingClass	TEXT		7	1	Bedding class. Bedding and embedment.	1
 PARAM	91db36d0-40e1-51c8-93f7-9877216a1a27	OB_ChamberSize	TEXT		7	1	Chamber size (mm). Chamber diameter or length x width.	1
-PARAM	cc961b22-6179-5a1c-a992-702eb48240cb	OB_CoordinateReferenceSystem	TEXT		7	1	Coordinate reference system. Horizontal datum and projection, and vertical datum.	1
-PARAM	03bc3ca7-001f-56e0-884e-ee9ce64f84ac	OB_CoverFrame	TEXT		7	1	Cover / frame. Cover material and load rating.	1
-PARAM	397a1ed4-cb74-5afd-978f-033eae7ed73a	OB_CrossSlopePercent	NUMBER		7	1	Cross slope (%). Cross slope for drainage.	1
+PARAM	a11780d7-d2d9-5eb7-9c5d-ec56f0ecb5a8	OB_Site_CoordinateReferenceSystem	TEXT		7	1	Coordinate reference system. Horizontal datum and projection, and vertical datum.	1
+PARAM	3fb9d253-4482-5107-a4d0-fccdf3fe4e14	OB_Chamber_CoverFrame	TEXT		7	1	Cover / frame. Cover material and load rating.	1
+PARAM	986f70ff-683c-58ee-ae09-b8af91a0f869	OB_Pavement_SlopeCross	NUMBER		7	1	Cross slope (%). Cross slope for drainage.	1
 PARAM	4265a600-5010-558a-bac6-66508dc24e18	OB_CulvertOpening	TEXT		7	1	Culvert opening (mm). Internal width and clear depth of a culvert.	1
-PARAM	3603e3f5-adca-57bc-9f19-748f3b17a6f7	OB_CurbType	TEXT		7	1	Curb type. Curb profile, upstand and mountability.	1
-PARAM	8db7bbb6-3076-5b03-9d3d-df5ba1e64e51	OB_CutFillVolumes	VOLUME		7	1	Cut / fill volumes (m3). Earthworks quantities.	1
-PARAM	948a50cd-76f9-5c2f-a607-9a9b6932ec5b	OB_Depth	LENGTH		7	1	Depth (m). Rim to invert depth.	1
-PARAM	c0b770e1-db00-5c40-9836-54a111b63ebe	OB_DepthOfCover	LENGTH		7	1	Depth of cover (mm). Minimum cover over the crown.	1
+PARAM	e0b8e801-87c1-5b2e-af00-8e6b3aadc3cb	OB_Pavement_CurbType	TEXT		7	1	Curb type. Curb profile, upstand and mountability.	1
+PARAM	0b2c5429-25bb-5228-ad5d-335a20311661	OB_Earthworks_VolumeCutFill	VOLUME		7	1	Cut / fill volumes (m3). Earthworks quantities.	1
+PARAM	ca7c3ed1-3544-50cf-92a9-15879db33ca8	OB_Chamber_Depth	LENGTH		7	1	Depth (m). Rim to invert depth.	1
+PARAM	f950a067-2c13-56d4-9a0e-cff6dc6fb094	OB_Utility_DepthCover	LENGTH		7	1	Depth of cover (mm). Minimum cover over the crown.	1
 PARAM	23ffc6f2-f68a-548d-b73e-3a56fdb4f58d	OB_Road_SpeedDesign	NUMBER		7	1	Design speed (km/h). Design speed of the road segment.	1
-PARAM	5a52b401-ac2a-528d-b25c-c14c62950f96	OB_DropStructure	YESNO		7	1	Drop structure. Chamber includes a backdrop / drop pipe.	1
-PARAM	d1a0f61c-00b8-536c-ba1f-4edb5166e2b3	OB_EndTerminal	TEXT		7	1	End terminal. Terminal type (if element is a terminal).	1
-PARAM	77dade24-dfc8-5159-877f-51f4a828386a	OB_FromToStructure	TEXT		7	1	From / to structure. Upstream and downstream structures (network topology).	1
-PARAM	7dec07f4-9a15-54ad-b37b-56a623e6d2c4	OB_GeotechnicalReport	TEXT		7	1	Geotechnical report. Reference of the geotechnical report and boreholes.	1
-PARAM	00b8a3c6-59a1-5ceb-89d3-a36d2f78f4bd	OB_InvertElevation	LENGTH		7	1	Invert elevation(s) (m). Invert of the chamber and of each connected pipe.	1
-PARAM	d1de3aa4-d766-5e14-bb83-93c2364cac80	OB_LaneWidth	LENGTH		7	1	Lane width (m). Through-lane width.	1
-PARAM	a31f1055-bacf-5f05-9479-c4cfe6264478	OB_LayerFunction	TEXT		7	1	Layer function. Surface, binder, base, subbase or subgrade layer.	1
-PARAM	3e387a5c-c473-5ecd-97b8-7961819c6897	OB_LayerMass	NUMBER		7	1	Layer mass (t). Mass of the layer (asphalt tonnage).	1
-PARAM	de5d3e52-618d-535d-b8a7-fc4c9e95b7f4	OB_LayerThickness	LENGTH		7	1	Layer thickness (mm). Nominal thickness of the layer.	1
-PARAM	38ada2e5-9e52-52be-824e-4268c9f8c417	OB_LayerVolume	VOLUME		7	1	Layer volume (m3). Volume of the layer for take-off.	1
-PARAM	73bda9dc-da6b-501c-a80f-e697abfb6376	OB_MixMaterialSpecification	TEXT		7	1	Mix / material specification. Mix type, binder grade or aggregate gradation.	1
-PARAM	ced68b47-e1df-5601-9ca7-edc930987af0	OB_MoveableTemporary	YESNO		7	1	Moveable / temporary. Barrier is moveable or temporary.	1
-PARAM	fe5921fd-06e5-5de0-930a-93410833381b	OB_ParkingStalls	NUMBER		7	1	Parking stalls. Number of stalls.	1
-PARAM	2c1a4baa-183c-5dea-8516-b797b9f37553	OB_PavementMarking	TEXT		7	1	Pavement marking. Marking material, colour and width.	1
-PARAM	9ed66df2-21c2-5a86-9637-d85f47d09d07	OB_PavementThickness	LENGTH		7	1	Pavement thickness (mm). Total pavement structure thickness.	1
-PARAM	4f1185af-24b4-56d2-87f2-7669e59dbbd5	OB_PavementType	TEXT		7	1	Pavement type. Flexible, rigid or unit pavers.	1
-PARAM	958209e2-fad2-52f6-8e98-7c9c4062f48e	OB_PipeClass	TEXT		7	1	Pipe class. Pipe class, DR / SDR or strength class.	1
-PARAM	8eb95d71-d0bc-5f46-8468-178b766fc0c0	OB_PostSpacing	LENGTH		7	1	Post spacing (mm). Post spacing.	1
-PARAM	b0bbe208-c5e8-5638-ade7-896b3b2b9aa1	OB_RimCoverElevation	LENGTH		7	1	Rim / cover elevation (m). Elevation of the cover or grate.	1
-PARAM	e69631c3-fe17-57cd-9da0-d4eea7b88a83	OB_SiteArea	AREA		7	1	Site area (m2). Total site area.	1
-PARAM	7d7beddf-eb63-56bd-97cc-636f7891b101	OB_SurveySourceAndDate	TEXT		7	1	Survey source and date. Source and date of the topographic data.	1
-PARAM	ca53ac2c-5dd3-5d33-b542-ca85fd951888	OB_TransitionSection	YESNO		7	1	Transition section. Element is a transition between barrier systems.	1
-PARAM	70116548-10e4-5c5c-b22f-2d1f2930baa4	OB_UtilityService	TEXT		7	1	Utility service. Storm, sanitary, combined, water, gas, electrical duct bank ...	1
-PARAM	fd7262c1-5cdf-5c0e-82f3-d1caba8c40de	OB_ApproachSpeed	NUMBER		8	1	Approach speed (km/h). Approach speed used for sighting and braking.	1
-PARAM	2b363b92-fc51-5632-b78e-196558e0234e	OB_BallastDepth	LENGTH		8	1	Ballast depth (mm). Ballast depth below the tie.	1
-PARAM	48dff494-d3cb-5aae-aa05-cf8eb7c8c406	OB_BallastedTrack	YESNO		8	1	Ballasted track. Ballasted (true) or slab / embedded track (false).	1
-PARAM	49097711-ebf9-57f8-b2a3-e57f73b9a8db	OB_Cant	LENGTH		8	1	Cant (superelevation) (mm). Applied cant on curves (from the cant alignment).	1
-PARAM	c5fd7195-4641-5fc4-9954-63d2cdb6dbf3	OB_ContactWireHeight	LENGTH		8	1	Contact wire height (mm). Nominal contact wire height above top of rail.	1
-PARAM	bc2f7199-cd10-53dc-8807-850eae7db354	OB_ContinuousWeldedRail	YESNO		8	1	Continuous welded rail. Track uses continuous welded rail.	1
+PARAM	e270311b-50de-5515-80cc-39363298b55c	OB_Chamber_DropStructure	YESNO		7	1	Drop structure. Chamber includes a backdrop / drop pipe.	1
+PARAM	d2ad4c42-4f98-5451-8845-bda4ae13aab7	OB_RoadBarrier_EndTerminal	TEXT		7	1	End terminal. Terminal type (if element is a terminal).	1
+PARAM	dd9a02d0-6d3f-5e24-9b1c-7920695b8d38	OB_Utility_StructureFromTo	TEXT		7	1	From / to structure. Upstream and downstream structures (network topology).	1
+PARAM	a8046f31-b266-576d-816e-630dbbd3e594	OB_Site_GeotechnicalReport	TEXT		7	1	Geotechnical report. Reference of the geotechnical report and boreholes.	1
+PARAM	62fae85a-cba5-5f23-9f41-bf2229c832f2	OB_Chamber_ElevationInvert	LENGTH		7	1	Invert elevation(s) (m). Invert of the chamber and of each connected pipe.	1
+PARAM	b91ce417-f815-53cc-8826-458c8af29cf1	OB_Road_LaneWidth	LENGTH		7	1	Lane width (m). Through-lane width.	1
+PARAM	09b98d60-dbef-51c7-a81c-114d565bd476	OB_PavementLayer_Function	TEXT		7	1	Layer function. Surface, binder, base, subbase or subgrade layer.	1
+PARAM	91eb9560-30c6-5bc8-9eb2-4d5249bc4fba	OB_PavementLayer_Mass	NUMBER		7	1	Layer mass (t). Mass of the layer (asphalt tonnage).	1
+PARAM	9de3f30c-cd70-587a-8658-5f38793279ab	OB_PavementLayer_Thickness	LENGTH		7	1	Layer thickness (mm). Nominal thickness of the layer.	1
+PARAM	d5a0179b-ca60-5101-9a2e-dec2dcbcffee	OB_PavementLayer_Volume	VOLUME		7	1	Layer volume (m3). Volume of the layer for take-off.	1
+PARAM	f18a2d05-cde8-5aa9-8f47-17e2a2bfbf7b	OB_PavementLayer_MixSpecification	TEXT		7	1	Mix / material specification. Mix type, binder grade or aggregate gradation.	1
+PARAM	7f665a6a-5780-5c22-9d21-1c626bb4a275	OB_RoadBarrier_Moveable	YESNO		7	1	Moveable / temporary. Barrier is moveable or temporary.	1
+PARAM	14bfe8a7-7a12-57a8-b6f5-286ca29aeb3a	OB_Parking_StallCount	NUMBER		7	1	Parking stalls. Number of stalls.	1
+PARAM	425bd5b9-7f5a-58fb-ba26-62fd001c44fd	OB_Pavement_Marking	TEXT		7	1	Pavement marking. Marking material, colour and width.	1
+PARAM	fa592981-406d-56f0-98ba-db29432c3e77	OB_Pavement_Thickness	LENGTH		7	1	Pavement thickness (mm). Total pavement structure thickness.	1
+PARAM	1c46327b-a6e8-50a1-98f8-61d0a4aec04b	OB_Pavement_Type	TEXT		7	1	Pavement type. Flexible, rigid or unit pavers.	1
+PARAM	983a3d46-baf8-53c0-a913-919562c004fd	OB_Utility_PipeClass	TEXT		7	1	Pipe class. Pipe class, DR / SDR or strength class.	1
+PARAM	ac4b9b34-dec3-5ad5-acfb-93548229f4fe	OB_RoadBarrier_PostSpacing	LENGTH		7	1	Post spacing (mm). Post spacing.	1
+PARAM	9469bd2e-3fb7-5994-8aad-6c554e951c97	OB_Chamber_ElevationRim	LENGTH		7	1	Rim / cover elevation (m). Elevation of the cover or grate.	1
+PARAM	284b58a3-e6d0-5ec9-9ee7-1044f588e381	OB_Site_Area	AREA		7	1	Site area (m2). Total site area.	1
+PARAM	278d4227-78a3-50a7-8924-2c01d94bc4f2	OB_Site_SurveySourceDate	TEXT		7	1	Survey source and date. Source and date of the topographic data.	1
+PARAM	58c116ef-bfa3-5526-a06b-2ab532df18dd	OB_RoadBarrier_TransitionSection	YESNO		7	1	Transition section. Element is a transition between barrier systems.	1
+PARAM	65b026dc-6d7e-56dc-a87f-fa412ebcb06f	OB_Utility_ServiceType	TEXT		7	1	Utility service. Storm, sanitary, combined, water, gas, electrical duct bank ...	1
+PARAM	0fa773f9-346a-5c10-a049-97312de39636	OB_RailSignal_SpeedApproach	NUMBER		8	1	Approach speed (km/h). Approach speed used for sighting and braking.	1
+PARAM	e3d15252-5ce2-550b-9adf-9aa08844b388	OB_Track_BallastDepth	LENGTH		8	1	Ballast depth (mm). Ballast depth below the tie.	1
+PARAM	2aed055b-cdfb-5ceb-afd3-e63d02ef0e1d	OB_Track_Ballasted	YESNO		8	1	Ballasted track. Ballasted (true) or slab / embedded track (false).	1
+PARAM	189f5e99-2b98-5570-9950-d6afb56423a4	OB_Track_Cant	LENGTH		8	1	Cant (superelevation) (mm). Applied cant on curves (from the cant alignment).	1
+PARAM	a5d6772e-b502-5c44-897c-93c187341269	OB_Catenary_ContactWireHeight	LENGTH		8	1	Contact wire height (mm). Nominal contact wire height above top of rail.	1
+PARAM	d124e71c-74c4-5b24-aca8-6834651a2928	OB_Track_ContinuousWeldedRail	YESNO		8	1	Continuous welded rail. Track uses continuous welded rail.	1
 PARAM	77f01710-d9e0-518a-9633-abe6ac758e7d	OB_Bridge_LoadLiveDesignCode	TEXT		8	1	Design code and live load. Design code edition and live-load model.	1
 PARAM	ddcfe105-f96d-5a54-8df1-33acf7027dbe	OB_DesignMovementRange	TEXT		8	1	Design movement range (mm). Longitudinal and transverse movement range.	1
-PARAM	f0d18794-bda0-5b99-aa15-7eb484d81612	OB_DisplacementAccommodated	YESNO		8	1	Displacement accommodated. Bearing allows translation.	1
-PARAM	572fafe0-1704-56f9-9dcf-16fa998abaf3	OB_DivergingRadius	LENGTH		8	1	Diverging radius (m). Radius of the diverging route.	1
-PARAM	9b5dc134-9e50-5aac-8ab4-3ff896b61076	OB_DivergingSpeed	NUMBER		8	1	Diverging speed (km/h). Maximum speed on the diverging route.	1
-PARAM	ef93f530-b735-5e07-bebf-fffaf3b2e0f0	OB_EdgeOffsetFromTrack	LENGTH		8	1	Edge offset from track (mm). Horizontal distance from track centreline to platform edge. Owner property set.	1
-PARAM	274cc9f5-dd0d-560b-9528-b8e0b398a076	OB_ElectricalClearance	LENGTH		8	1	Electrical clearance (mm). Minimum electrical clearance to structures.	1
-PARAM	0a888ead-7e76-5888-95e6-38a5f6d18fc6	OB_FasteningSystem	TEXT		8	1	Fastening system. Rail fastening system.	1
-PARAM	1eb78d4e-0f91-58fe-a08b-3f61c653518f	OB_GasketWaterproofing	TEXT		8	1	Gasket / waterproofing. Sealing system between segments.	1
-PARAM	1ee76d2c-1088-5547-9445-3d1eca27451a	OB_Hand	TEXT		8	1	Hand. Left or right hand.	1
-PARAM	025e91b7-e1f5-5e62-b111-cb2778cdfa88	OB_InternalDiameter	LENGTH		8	1	Internal diameter (mm). Internal diameter of the lining.	1
-PARAM	156288cf-81e5-5523-ad32-e5bb30c2c115	OB_LineSpeed	NUMBER		8	1	Line speed (km/h). Design or permitted speed. Owner property set.	1
-PARAM	983c2f72-5116-50b5-a110-3bb279763b98	OB_LiningThickness	LENGTH		8	1	Lining thickness (mm). Segment or lining thickness.	1
-PARAM	1f39a7eb-2af1-59a0-9a3c-324d972b299f	OB_NumberOfLampsAspects	NUMBER		8	1	Number of lamps / aspects. Number of lamps.	1
-PARAM	0283bc8b-4e93-5ab4-bd58-1ae973622da0	OB_PlatformHeightAboveRail	LENGTH		8	1	Platform height above rail (mm). Height of the platform edge above top of rail. Owner property set.	1
-PARAM	123b4e63-cd66-55a0-a774-a75e13bf70a6	OB_PlatformLength	LENGTH		8	1	Platform length (m). Usable platform length.	1
-PARAM	04ef9cac-9fca-57fa-96e5-bfc60b0e60b1	OB_PointMachines	NUMBER		8	1	Point machines. Number of point machines.	1
-PARAM	e67b5843-aca4-5e77-a663-1aeb153cb5f3	OB_PoleHeight	LENGTH		8	1	Pole height (m). Nominal pole height.	1
-PARAM	b1dd2b48-52e7-513c-9dd5-366fe01064b1	OB_PoleStrength	TEXT		8	1	Pole strength. Bending, torsional and wind rating.	1
-PARAM	8b88a052-e171-561d-98ae-8629ec706603	OB_Prestressing	TEXT		8	1	Prestressing. Prestressing method, strand and jacking stress.	1
-PARAM	983152be-b726-5167-a42b-236f39c0701f	OB_RailSection	TEXT		8	1	Rail section. Rail profile designation.	1
-PARAM	57c90d7b-4f7d-5d95-892a-b446ec10c93f	OB_ReferenceAlignment	TEXT		8	1	Reference alignment. Name of the alignment the element is positioned along.	1
+PARAM	1bc96311-dffc-5319-b6e4-d51a423d2bc2	OB_BridgeBearing_DisplacementAccommodated	YESNO		8	1	Displacement accommodated. Bearing allows translation.	1
+PARAM	9f16a2ec-38df-5d7f-b815-ee4bd5e94b22	OB_Turnout_RadiusDiverging	LENGTH		8	1	Diverging radius (m). Radius of the diverging route.	1
+PARAM	0cc867b9-1faa-5a94-8d37-1cee6cb0ca82	OB_Turnout_SpeedDiverging	NUMBER		8	1	Diverging speed (km/h). Maximum speed on the diverging route.	1
+PARAM	c578178b-cf39-5ef6-9dd7-2a33f0386993	OB_Platform_EdgeOffsetTrack	LENGTH		8	1	Edge offset from track (mm). Horizontal distance from track centreline to platform edge. Owner property set.	1
+PARAM	fb77a391-af11-5114-b9b5-26983128f0b4	OB_Catenary_ElectricalClearance	LENGTH		8	1	Electrical clearance (mm). Minimum electrical clearance to structures.	1
+PARAM	0e037835-6d6c-58c5-a785-97188c1e01d2	OB_Track_FasteningSystem	TEXT		8	1	Fastening system. Rail fastening system.	1
+PARAM	6b4852be-7bbb-526c-99f2-4526afc9dab6	OB_Tunnel_GasketWaterproofing	TEXT		8	1	Gasket / waterproofing. Sealing system between segments.	1
+PARAM	a6ca1ea9-1ba2-51e6-99b6-9ca48cd0cc70	OB_Turnout_Hand	TEXT		8	1	Hand. Left or right hand.	1
+PARAM	d35db36c-df72-587c-ad7e-5cd804269362	OB_Tunnel_DiameterInternal	LENGTH		8	1	Internal diameter (mm). Internal diameter of the lining.	1
+PARAM	8d6e7df5-1ed7-563b-bb2e-5948fc6cd854	OB_Track_SpeedLine	NUMBER		8	1	Line speed (km/h). Design or permitted speed. Owner property set.	1
+PARAM	cb55c19f-f774-5473-b811-8594943268e4	OB_Tunnel_LiningThickness	LENGTH		8	1	Lining thickness (mm). Segment or lining thickness.	1
+PARAM	ba7232ab-c570-5a3e-b546-e43d8f1dc693	OB_RailSignal_AspectCount	NUMBER		8	1	Number of lamps / aspects. Number of lamps.	1
+PARAM	13d2267e-de52-5106-99df-86e27c791d06	OB_Platform_HeightAboveRail	LENGTH		8	1	Platform height above rail (mm). Height of the platform edge above top of rail. Owner property set.	1
+PARAM	264dbf66-2822-595c-b35e-040bc2ce63c3	OB_Platform_Length	LENGTH		8	1	Platform length (m). Usable platform length.	1
+PARAM	de65821b-e12e-52ed-9faa-ae5d37252d2d	OB_Turnout_PointMachineCount	NUMBER		8	1	Point machines. Number of point machines.	1
+PARAM	3fd5557c-86b3-527d-9fa7-9a5daf56a101	OB_Catenary_PoleHeight	LENGTH		8	1	Pole height (m). Nominal pole height.	1
+PARAM	b8c2bd85-48c0-5f56-a183-7a6355567199	OB_Catenary_PoleStrength	TEXT		8	1	Pole strength. Bending, torsional and wind rating.	1
+PARAM	436f6ac3-8bfc-5417-8a94-b13ba4c7198b	OB_Bridge_Prestressing	TEXT		8	1	Prestressing. Prestressing method, strand and jacking stress.	1
+PARAM	552a5fc5-e67e-5634-918e-d464b8ba1aef	OB_Track_RailSection	TEXT		8	1	Rail section. Rail profile designation.	1
+PARAM	108c7ba0-e138-5ef7-871d-d8a5d3aa996a	OB_Element_AlignmentReference	TEXT		8	1	Reference alignment. Name of the alignment the element is positioned along.	1
 PARAM	494fdf11-367b-5c03-b8a5-2bbfd5d8fbe0	OB_RailSignal_DistanceSightingRequired	LENGTH		8	1	Required sighting distance (m). Distance from which the aspect must be visible.	1
-PARAM	871e1351-24f2-56fc-abd7-ea7065eaec28	OB_RingSegmentType	TEXT		8	1	Ring / segment type. Ring layout and segment designation.	1
-PARAM	9149a6a4-04ae-5402-91de-19afba4936ba	OB_RotationAccommodated	YESNO		8	1	Rotation accommodated. Bearing allows rotation.	1
-PARAM	b353d336-87a9-5331-b5dd-89ff6ff2e12b	OB_ScourProtection	TEXT		8	1	Scour protection. Scour countermeasure and design scour depth.	1
-PARAM	0636bdcf-3858-50a1-96a3-e60b3e7242e9	OB_SignalType	TEXT		8	1	Signal type. Signal function and indicator type.	1
-PARAM	30d28b31-9d30-5a63-bc13-b22edad7d267	OB_SpanLength	LENGTH		8	1	Span length (m). Span to the next support.	1
-PARAM	aac359e6-2c60-5db9-abb6-76b77cd2ccc4	OB_Stagger	LENGTH		8	1	Stagger (mm). Lateral offset of the contact wire at the support.	1
-PARAM	188e85a1-04cc-500b-824d-3ef83cedfcd9	OB_StructureNumber	TEXT		8	1	Structure number. Owner structure inventory number.	1
-PARAM	1365dc69-10ab-56eb-827b-93425bc038b8	OB_SupportType	TEXT		8	1	Support type. Pole, portal, head-span, wall bracket ...	1
-PARAM	2bc29ce4-f72b-5211-b9a4-7b6445f2fe45	OB_SwitchHeater	TEXT		8	1	Switch heater. Switch heater type (snow and ice).	1
-PARAM	3eb2a3e0-0dd8-5dfc-b2f0-7798916487b7	OB_SystemHeight	LENGTH		8	1	System height (mm). Distance between messenger and contact wire at the support.	1
-PARAM	2ac8cf45-a4eb-57dc-bf7a-1bbbef1f4210	OB_TieSleeperType	TEXT		8	1	Tie / sleeper type. Tie type.	1
-PARAM	5f9f453b-bd16-596a-9a1c-8aabeeab961d	OB_TieSpacing	LENGTH		8	1	Tie spacing (mm). Centre-to-centre tie spacing.	1
-PARAM	c43473a3-c52f-5c96-a0ab-ffd0883da08a	OB_TrackGauge	LENGTH		8	1	Track gauge (mm). Nominal gauge.	1
-PARAM	740fde81-5e64-51dd-9ade-fa2656a00e5c	OB_TrackIdentifier	TEXT		8	1	Track identifier. Track number or ID used by operations.	1
-PARAM	dac3e981-c200-5819-86a5-bd6403cb5b5f	OB_TurnoutType	TEXT		8	1	Turnout type. Turnout designation.	1
-PARAM	50f2f576-92f4-5273-b53b-74063bd34f53	OB_VerticalLoadCapacity	FORCE		8	1	Vertical load capacity (kN). Factored vertical capacity of the bearing.	1
-PARAM	bf946e13-9c2f-5167-a50e-cc05abeb128e	OB_WearingSurfaceWaterproofing	TEXT		8	1	Wearing surface / waterproofing. Deck protection system.	1
+PARAM	bc2b4763-7ae2-5304-bd39-9b0b4a65e4b7	OB_Tunnel_RingSegmentType	TEXT		8	1	Ring / segment type. Ring layout and segment designation.	1
+PARAM	dc397626-bba7-5b31-9aa4-af413a4a964d	OB_BridgeBearing_RotationAccommodated	YESNO		8	1	Rotation accommodated. Bearing allows rotation.	1
+PARAM	bbd6c9f8-913d-511f-a3cf-6df24c2f5105	OB_Bridge_ScourProtection	TEXT		8	1	Scour protection. Scour countermeasure and design scour depth.	1
+PARAM	f3fa69cd-46df-5406-a329-0075757bb7a3	OB_RailSignal_Type	TEXT		8	1	Signal type. Signal function and indicator type.	1
+PARAM	8b6935a4-4312-517c-b37d-c80b2e2307cb	OB_OverheadLine_SpanLength	LENGTH		8	1	Span length (m). Span to the next support.	1
+PARAM	98a5e8a8-d100-5e36-92ea-823d001e713f	OB_Catenary_Stagger	LENGTH		8	1	Stagger (mm). Lateral offset of the contact wire at the support.	1
+PARAM	c60aaff3-f4c7-5cf2-9102-0dcbe704f7ed	OB_Bridge_StructureNumber	TEXT		8	1	Structure number. Owner structure inventory number.	1
+PARAM	67ee8e51-6d66-5bd9-8dbb-0e93dc530273	OB_Catenary_SupportType	TEXT		8	1	Support type. Pole, portal, head-span, wall bracket ...	1
+PARAM	c3685dd7-8873-580a-b06f-6a6673466f93	OB_Turnout_SwitchHeater	TEXT		8	1	Switch heater. Switch heater type (snow and ice).	1
+PARAM	2d44bacd-5ced-51b8-b27f-aef51cf4d11f	OB_Catenary_SystemHeight	LENGTH		8	1	System height (mm). Distance between messenger and contact wire at the support.	1
+PARAM	8e556cd4-bab5-58fa-9831-b09e62af58b0	OB_Track_TieType	TEXT		8	1	Tie / sleeper type. Tie type.	1
+PARAM	7452ba74-7590-598e-9e6c-1b5404873cb0	OB_Track_TieSpacing	LENGTH		8	1	Tie spacing (mm). Centre-to-centre tie spacing.	1
+PARAM	e87155da-d0ca-57ba-9035-e18a062afb81	OB_Track_Gauge	LENGTH		8	1	Track gauge (mm). Nominal gauge.	1
+PARAM	c19b16e0-375a-511f-a2a4-32fe08fb441a	OB_Track_Identifier	TEXT		8	1	Track identifier. Track number or ID used by operations.	1
+PARAM	527ee6d3-fbb0-5dfd-8588-02201b6697b3	OB_Turnout_Type	TEXT		8	1	Turnout type. Turnout designation.	1
+PARAM	1a318c0e-6ab1-5c7a-93e9-63d4508c8225	OB_BridgeBearing_CapacityVertical	FORCE		8	1	Vertical load capacity (kN). Factored vertical capacity of the bearing.	1
+PARAM	7440ed6e-8c8f-52e0-8e04-9f68c444913b	OB_Bridge_WearingSurfaceWaterproofing	TEXT		8	1	Wearing surface / waterproofing. Deck protection system.	1

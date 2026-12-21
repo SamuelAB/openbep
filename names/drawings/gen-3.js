@@ -59,9 +59,9 @@ const setpoint = (val, season) => svg(`
   ${pa('thin', 'M132,51H139')}${re('hl fill-hl a-pop', 139, 44, 7, 12, .5, 1.5)}
   ${season === 'cool' ? snow(84, 50, 6, 'hl thin', .9) : `<g class="a-fade"${D(.9)}>${sun(84, 50, 4, 'fire thin')}</g>`}
   ${T(112, 54, val + ' °C', 1.1)}`);
-P.OB_CoolingSetPoint = setpoint('24', 'cool');
-P.OB_HeatingSetPoint = setpoint('21', 'heat');
-P.OB_OutdoorAirVentilation = svg(`
+P.OB_Room_SetPointCooling = setpoint('24', 'cool');
+P.OB_Room_SetPointHeating = setpoint('21', 'heat');
+P.OB_Room_AirflowOutdoor = svg(`
   ${re('fill-hl a-growx o-l', 12, 21.6, 110, 8.8, .2)}
   ${room()}
   ${re('fill-hl a-growx o-l', 12, 21.6, 110, 8.8, .2)}
@@ -86,12 +86,12 @@ const win = (o = {}) => `
   ${cut(70, 4, 20, 24)}${cut(70, 84, 20, 24)}
   ${re(o.hl ? 'fill-acc' : 'solid', 74, 28, 12, 4)}${re(o.hl ? 'fill-acc' : 'solid', 74, 80, 12, 4)}
   ${pa(o.hl ? 'hl' : 'wall', 'M78,32V80M82,32V80')}${pa('thin', 'M70,84l-6,2.5')}`;
-P.OB_AirLeakageRate = svg(`
+P.OB_Fenestration_AirLeakageRate = svg(`
   ${win()}
   ${arrow(12, 46, 46, 46, 'thin', .1)}${arrow(12, 66, 46, 66, 'thin', .2)}
   ${wavy(58, 30, 112, 30, 'hl', .6)}${wavy(58, 82, 112, 82, 'hl', .8)}
   ${T(124, 60, '0.3 L/s·m²', 1.3)}`);
-P.OB_PerformanceClass = svg(`
+P.OB_Fenestration_PerformanceClass = svg(`
   ${win({ hl: 1 })}
   ${arrow(8, 40, 60, 40, 'thin', .1)}${arrow(8, 56, 60, 56, 'thin', .25)}${arrow(8, 72, 60, 72, 'thin', .4)}
   ${pa('thin dash', 'M40,8l10,14M52,8l10,14M28,8l10,14')}${drop(64, 31, 1.1, 'thin')}${drop(62, 49, 1.1, 'thin')}${drop(64, 65, 1.1, 'thin')}
@@ -109,7 +109,7 @@ P['Visual Light Transmittance - analytical properties'] = svg(`
   ${[40, 50, 62, 72].map((y, i) => arrow(16, y, 72, y, 'thin', .2 + i * .08)).join('')}
   ${arrow(88, 50, 136, 50, 'hl', .9)}${arrow(88, 62, 136, 62, 'hl', 1.0)}
   ${T(122, 84, '0.55', 1.4)}`);
-P.OB_GlazingMakeUp = svg(`
+P.OB_Fenestration_GlazingMakeUp = svg(`
   ${sun(16, 18, 5, 'thin')}
   ${re('fill-hl a-fade', 66, 12, 30, 58, .5)}
   ${re('sunk', 52, 12, 14, 66)}${re('sunk', 96, 12, 14, 66)}${pa('wall', 'M52,12V78H66V12M96,12V78H110V12')}
@@ -118,7 +118,7 @@ P.OB_GlazingMakeUp = svg(`
   ${dr('hl dash', 'M68,14V70', .8)}
   ${T(81, 46, 'Ar', 1.1, 'hl bare')}
   ${dimH(52, 66, 90, { text: '6', ty: 104, d: .9 })}${dimH(66, 96, 90, { text: '13', ty: 104, d: 1.1 })}${dimH(96, 110, 90, { text: '6', ty: 104, d: 1.3 })}`);
-P.OB_OperationPartitioning = svg(`
+P.OB_Window_OperationPartitioning = svg(`
   ${re('fill-hl a-growx o-l', 40, 20, 38, 72, .3)}${re('fill-hl a-growx o-l', 82, 20, 38, 72, .6)}
   ${re('wall heavy', 36, 16, 88, 80)}
   ${re('hl a-fade', 40, 20, 38, 72, .3)}${re('hl a-fade', 82, 20, 38, 72, .6)}
@@ -139,14 +139,14 @@ P['Thermal Resistance (R) - analytical properties'] = svg(`
   ${wavy(50, 106, 50, 80, 'fire', .6)}${wavy(80, 106, 80, 80, 'fire', .7)}${wavy(110, 106, 110, 80, 'fire', .8)}
   ${wavy(80, 38, 80, 24, 'fire thin', 1.1)}
   ${T(118, 30, 'RSI 5.3', 1.4)}`);
-P.OB_SolarReflectanceIndex = svg(`
+P.OB_Roof_SolarReflectanceIndex = svg(`
   ${cut(10, 78, 140, 10, 6)}${cut(10, 62, 7, 16)}${cut(143, 62, 7, 16)}
   ${sun(26, 20, 7)}
   ${arrow(38, 28, 64, 74, 'thin', .2, 'a-fade')}${arrow(50, 22, 86, 74, 'thin', .3, 'a-fade')}
   ${dr('hl', 'M17,76.5H143', .5)}
   ${arrow(68, 72, 96, 26, 'hl', .9, 'a-fade')}${arrow(90, 72, 118, 26, 'hl', 1.0, 'a-fade')}
   ${T(124, 104, 'SRI 82', 1.4)}`);
-P.OB_SecurityRating = svg(`
+P.OB_Door_SecurityRating = svg(`
   ${pa('wall', 'M14,98H146')}${pa('wall', 'M48,98V10H112V98')}
   ${re('wall surf', 52, 14, 56, 84)}
   ${ci('thin', 60, 24, 1.5)}${ci('thin', 60, 88, 1.5)}
@@ -183,23 +183,23 @@ P.OB_AirHandler_CapacityCoolingTotal = svg(ahu({
   coil: 'hl',
   post: dr('hl thin', 'M94.5,84V96H84', .5) + dr('hl thin', 'M97.5,84V100H84', .6) + snow(104, 30, 7, 'hl thin', .8) + T(124, 101, '180 kW', 1.2)
 }));
-P.OB_HeatingCapacity = svg(ahu({
+P.OB_AirHandler_CapacityHeating = svg(ahu({
   coil: 'fire',
   post: dr('fire thin', 'M94.5,84V96H84', .5) + dr('fire thin', 'M97.5,84V100H84', .6) + wavy(96, 36, 96, 14, 'fire thin', .8) + wavy(104, 36, 104, 14, 'fire thin', .9) + T(124, 101, '220 kW', 1.2)
 }));
 P.OB_AirHandler_PressureStaticExternal = svg(ahu({
   post: utube(32, 74, 146, 74, 88, 94, .3) + T(126, 104, '500 Pa', 1.4)
 }));
-P.OB_FanArrangement = svg(ahu({
+P.OB_AirHandler_FanArrangement = svg(ahu({
   fan: 1, post: arrow(86, 64, 105, 64, 'hl', .7) + arrow(141, 64, 153, 64, 'hl', 1.0)
 }));
-P.OB_FanMotorPower = svg(ahu({
+P.OB_Fan_PowerMotor = svg(ahu({
   fy: 57, fr: 9,
   post: pa('thin', 'M114,58L112,76M122,58L124,76') + re('hl fill-hl a-pop', 109, 72, 18, 9, .5, 2) + ci('thin', 118, 76.5, 2) +
     dr('hl thin', 'M118,81V96H106', .8) + bolt(99, 96, .9, 'hl fill-hl', 1.0) + T(134, 99, '15 kW', 1.3)
 }));
-P.OB_FilterRating = svg(ahu({ filter: 1, post: T(84, 99, 'MERV 13', 1.1) }));
-P.OB_Construction = svg(`
+P.OB_AirHandler_FilterRating = svg(ahu({ filter: 1, post: T(84, 99, 'MERV 13', 1.1) }));
+P.OB_AirHandler_Construction = svg(`
   ${pa('wall', 'M10,102H150')}${hatch(10, 102, 140, 5, 6)}
   ${re('fill-hl a-fade', 38, 50, 88, 36, .3)}
   ${re('thin', 38, 86, 88, 4)}
@@ -208,7 +208,7 @@ P.OB_Construction = svg(`
   ${dr('hl thin', 'M46,50L82,24L118,50', .7)}${pa('wall', 'M82,4V18')}
   <path class="wall a-fade" d="M82,18a3.5,3.5 0 1 1 -3.5,3.5"${D(.7)}/>
   ${pa('thin dash', 'M30,98H134')}${arrow(26, 92, 26, 78, 'thin', 1.0, 'a-rise')}${arrow(138, 92, 138, 78, 'thin', 1.0, 'a-rise')}`);
-P.OB_HeatRecoveryEffectivenessPercent = svg(`
+P.OB_AirHandler_HeatRecoveryEffectiveness = svg(`
   ${re('wall surf', 36, 22, 88, 64)}${pa('thin', 'M36,54H74M90,54H124')}
   ${pa('wall', 'M10,30H36M10,46H36M10,62H36M10,78H36M124,30H150M124,46H150M124,62H150M124,78H150')}
   ${re('fill-hl a-growy', 74, 26, 16, 56, .3)}${re('hl a-fade', 74, 26, 16, 56, .3)}${hatch(74, 26, 16, 56, 4)}
@@ -242,16 +242,16 @@ function chiller(o = {}) {
   ${ci((o.comp ? 'hl fill-hl' : lp + ' surf'), 132, 53, 8)}${pa('thin', 'M128,49.5l8,3.5l-8,3.5z')}
   ${o.post || ''}`;
 }
-P.OB_CoolingCapacity = svg(chiller({ evap: 1, post: arrow(52, 97, 52, 85, 'hl', .5, 'a-fade') + arrow(100, 84, 100, 97, 'hl', .7, 'a-fade') + snow(76, 53, 6, 'hl thin', .9) + T(76, 100, '1050 kW', 1.2) }));
-P.OB_HeatRejectionRate = svg(chiller({ cond: 1, post: arrow(52, 9, 52, 22, 'fire', .5, 'a-fade') + arrow(100, 24, 100, 9, 'fire', .7, 'a-fade') + T(134, 18, '1230 kW', 1.2) }));
-P.OB_InputPower = svg(chiller({ comp: 1, post: dr('hl', 'M156,53H141', .4) + bolt(148, 40, 1, 'hl fill-hl', .7) + T(132, 96, '172 kW', 1.2) }));
-P.OB_FullLoadEfficiency = svg(chiller({ evap: 1, comp: 1, post: arrow(100, 84, 100, 97, 'hl', .5, 'a-fade') + arrow(52, 97, 52, 85, 'hl', .5, 'a-fade') + bolt(150, 53, .9, 'hl fill-hl', .8) + T(76, 100, 'COP 6.1', 1.2) }));
-P.OB_PartLoadEfficiency = svg(chiller({
+P.OB_Chiller_CapacityCooling = svg(chiller({ evap: 1, post: arrow(52, 97, 52, 85, 'hl', .5, 'a-fade') + arrow(100, 84, 100, 97, 'hl', .7, 'a-fade') + snow(76, 53, 6, 'hl thin', .9) + T(76, 100, '1050 kW', 1.2) }));
+P.OB_Chiller_HeatRejectionRate = svg(chiller({ cond: 1, post: arrow(52, 9, 52, 22, 'fire', .5, 'a-fade') + arrow(100, 24, 100, 9, 'fire', .7, 'a-fade') + T(134, 18, '1230 kW', 1.2) }));
+P.OB_Chiller_PowerInput = svg(chiller({ comp: 1, post: dr('hl', 'M156,53H141', .4) + bolt(148, 40, 1, 'hl fill-hl', .7) + T(132, 96, '172 kW', 1.2) }));
+P.OB_Chiller_EfficiencyFullLoad = svg(chiller({ evap: 1, comp: 1, post: arrow(100, 84, 100, 97, 'hl', .5, 'a-fade') + arrow(52, 97, 52, 85, 'hl', .5, 'a-fade') + bolt(150, 53, .9, 'hl fill-hl', .8) + T(76, 100, 'COP 6.1', 1.2) }));
+P.OB_Chiller_EfficiencyPartLoad = svg(chiller({
   chw: 0, comp: 1,
   post: pa('thin', 'M40,106H90') + [[44, 4], [56, 8], [68, 12], [80, 16]].map(([x, h], i) => re((i < 3 ? 'fill-acc' : 'fill-hl') + ' a-growy o-b', x, 106 - h, 8, h, .4 + i * .15)).join('') +
     pa('hl thin', 'M80,90h8v16') + T(126, 102, 'IPLV 9.2', 1.3)
 }));
-P.OB_Refrigerant = svg(chiller({ loop: 1, post: T(76, 56.5, 'R-513A', 1.2) }));
+P.OB_Chiller_Refrigerant = svg(chiller({ loop: 1, post: T(76, 56.5, 'R-513A', 1.2) }));
 
 /* =====================================================================
    BOILER (elevation: fuel in at the burner, hot water out at the top)
@@ -267,17 +267,17 @@ function boiler(o = {}) {
   ${flame(72, 90, o.fl || .7, o.fd)}
   ${o.post || ''}`;
 }
-P.OB_EnergySourceFuel = svg(boiler({ gas: 1, burner: 1, fd: .8, post: arrow(2, 76, 16, 76, 'hl', .3) + dr('hl', 'M27,76H40', .5) + waves(84, 74, [5, 9], 0, 40, 'fire thin', 1.0) }));
-P.OB_InputRating = svg(boiler({ gas: 1, fd: .7, post: arrow(0, 76, 16, 76, 'hl', .3) + T(28, 62, '650 kW', 1.2) }));
-P.OB_HeatingOutput = svg(boiler({ sup: 1, post: re('fill-hl a-growx o-l', 106, 39, 46, 10, .4) + arrow(108, 44, 152, 44, 'hl', .6) + arrow(152, 84, 110, 84, 'thin', null, '') + T(130, 68, '610 kW', 1.2) }));
+P.OB_Equipment_EnergySource = svg(boiler({ gas: 1, burner: 1, fd: .8, post: arrow(2, 76, 16, 76, 'hl', .3) + dr('hl', 'M27,76H40', .5) + waves(84, 74, [5, 9], 0, 40, 'fire thin', 1.0) }));
+P.OB_Equipment_InputRating = svg(boiler({ gas: 1, fd: .7, post: arrow(0, 76, 16, 76, 'hl', .3) + T(28, 62, '650 kW', 1.2) }));
+P.OB_Boiler_OutputHeating = svg(boiler({ sup: 1, post: re('fill-hl a-growx o-l', 106, 39, 46, 10, .4) + arrow(108, 44, 152, 44, 'hl', .6) + arrow(152, 84, 110, 84, 'thin', null, '') + T(130, 68, '610 kW', 1.2) }));
 P.OB_Boiler_TemperatureSupplyDesign = svg(boiler({ sup: 1, post: arrow(108, 44, 152, 44, 'hl', .4) + thermo(128, 40, .7) + arrow(152, 84, 110, 84, 'thin', null, '') + T(130, 68, '60 °C', 1.2) }));
-P.OB_ThermalEfficiencyPercent = svg(boiler({ gas: 1, sup: 1, post: arrow(0, 76, 16, 76, 'hl', .3) + arrow(108, 44, 152, 44, 'hl', .7) + wavy(80, 14, 80, 0, 'fire thin', 1.0) + T(130, 68, '95 %', 1.3) }));
-P.OB_PressureRating = svg(boiler({
+P.OB_Equipment_EfficiencyThermal = svg(boiler({ gas: 1, sup: 1, post: arrow(0, 76, 16, 76, 'hl', .3) + arrow(108, 44, 152, 44, 'hl', .7) + wavy(80, 14, 80, 0, 'fire thin', 1.0) + T(130, 68, '95 %', 1.3) }));
+P.OB_Boiler_PressureRated = svg(boiler({
   body: 1,
   post: arrow(81, 52, 81, 38, 'hl thin', .5, 'a-fade') + arrow(70, 62, 59, 62, 'hl thin', .5, 'a-fade') + arrow(92, 62, 103, 62, 'hl thin', .5, 'a-fade') +
     pa('wall', 'M98,34V28') + gauge(98, 20, 8, .8) + T(132, 24, '1100 kPa', 1.2)
 }));
-P.OB_FiringOperatingMode = svg(boiler({
+P.OB_Boiler_FiringMode = svg(boiler({
   burner: 1, fl: .95, fd: .9,
   post: `<g class="a-fade"${D(.3)}>${flame(72, 90, .45)}</g><path class="thin" d="M116,74H150M116,74V54"/><path class="hl fill-hl a-growx o-l" d="M116,74L150,56V74Z"${D(.6)}/>`
 }));
@@ -298,7 +298,7 @@ function tower(o = {}) {
   ${pa((o.open ? 'hl' : 'wall'), 'M116,90H152')}
   ${o.post || ''}`;
 }
-P.OB_CircuitType = svg(tower({
+P.OB_CoolingTower_CircuitType = svg(tower({
   open: 1,
   post: arrow(154, 42, 122, 42, 'hl', .2, 'a-fade') + [60, 70, 80, 90, 100].map((x, i) => `<path class="hl thin dash a-fade" d="M${x},46V50M${x},63V86"${D(.5 + i * .08)}/>`).join('') +
     arrow(118, 90, 154, 90, 'hl', 1.1) + arrow(22, 76, 44, 76, 'thin', .9) + arrow(138, 76, 116, 76, 'thin', .9, 'a-fade')
@@ -306,15 +306,15 @@ P.OB_CircuitType = svg(tower({
 P.OB_CoolingTower_TemperatureWetBulbDesign = svg(tower({
   post: arrow(6, 76, 44, 76, 'thin', .2) + thermo(24, 52, .5) + pa('hl thin', 'M20.5,47.5h7M19.6,50h8.8M19.6,54h8.8M21,56.5h6') + drop(24, 64, .8) + T(24, 28, '23 °C', 1.2)
 }));
-P.OB_HeatRejectionCapacity = svg(tower({
+P.OB_CoolingTower_CapacityHeatRejection = svg(tower({
   post: wavy(72, 22, 72, 4, 'fire', .4) + wavy(80, 22, 80, 2, 'fire', .5) + wavy(88, 22, 88, 4, 'fire', .6) + T(128, 22, '1250 kW', 1.2)
 }));
-P.OB_MakeUpWaterRequirement = svg(tower({
+P.OB_CoolingTower_FlowMakeUpWater = svg(tower({
   post: dr('hl', 'M6,80H40V86', .3) + arrow(8, 80, 30, 80, 'hl', .5) + pa('thin', 'M40,83L52,87') + ci('thin surf', 54, 87.5, 2.2) + drop(40, 91, .6, 'hl thin') + T(24, 70, '1.8 L/s', 1.2)
 }));
 const cell = (x, d) => re('fill-hl a-fade', x, 34, 44, 50, d) + re('hl a-fade', x, 34, 44, 50, d) + pa('wall', `M${x + 10},34V24H${x + 34}V34M${x + 13},29H${x + 31}`) + ci('solid', x + 22, 29, 1.6) +
   re('thin', x + 4, 48, 36, 10) + hatch(x + 4, 48, 36, 10, 4) + pa('thin', `M${x + 1},88H${x + 43}`);
-P.OB_NumberOfCells = svg(`
+P.OB_CoolingTower_CellCount = svg(`
   ${grd(98)}${pa('wall', 'M40,94v4M120,94v4M80,94v4')}
   ${cell(36, .3)}${cell(80, .7)}
   ${T(58, 76, '1', 1.0, 'hl bare')}${T(102, 76, '2', 1.3, 'hl bare')}`);
@@ -332,14 +332,14 @@ function hx(o = {}) {
 }
 P.OB_HeatExchanger_FlowPrimaryDesign = svg(hx({ pri: 1, post: T(36, 58, '12.0 L/s', 1.2) }));
 P.OB_HeatExchanger_FlowSecondaryDesign = svg(hx({ sec: 1, post: T(124, 58, '11.5 L/s', 1.2) }));
-P.OB_HeatTransferCapacity = svg(hx({ post: wavy(52, 46, 108, 46, 'fire', .4) + wavy(52, 56, 108, 56, 'fire', .55) + wavy(52, 66, 108, 66, 'fire', .7) + T(80, 104, '800 kW', 1.2) }));
-P.OB_FlowArrangement = svg(`
+P.OB_HeatExchanger_CapacityHeatTransfer = svg(hx({ post: wavy(52, 46, 108, 46, 'fire', .4) + wavy(52, 56, 108, 56, 'fire', .55) + wavy(52, 66, 108, 66, 'fire', .7) + T(80, 104, '800 kW', 1.2) }));
+P.OB_HeatExchanger_FlowArrangement = svg(`
   ${re('fill-fire', 18, 34, 124, 21)}${re('fill-hl', 18, 57, 124, 21)}
   ${re('wall', 18, 34, 124, 44)}${pa('wall heavy', 'M18,56H142')}
   ${pa('wall', 'M6,45H18M142,45H154M6,67H18M142,67H154')}
   ${arrow(26, 45, 134, 45, 'fire', .3)}${arrow(134, 67, 26, 67, 'hl', .9, 'a-fade')}
   ${[50, 80, 110].map((x, i) => wavy(x, 48, x, 64, 'fire thin', 1.2 + i * .1)).join('')}`);
-P.OB_NumberOfPlates = svg(`
+P.OB_HeatExchanger_PlateCount = svg(`
   ${pa('wall', 'M34,28H128M34,90H128')}${pa('thin', 'M40,40H116M40,78H116')}
   ${cut(40, 24, 8, 70, 4)}${cut(104, 28, 8, 62, 4)}
   ${pa('wall', 'M26,38H40M26,80H40M124,28V96M40,94v4M108,90v8')}${pa('wall', 'M20,100H140')}
@@ -360,7 +360,7 @@ function fan(o = {}) {
   ${o.post || ''}`;
 }
 P.OB_Fan_SpeedNominal = svg(fan({ rot: 1, post: dr('hl', arc(66, 56, 16, -60, 200), .3) + pa('hl a-fade', 'M51.9,55.1L51,50.5L47.4,53.4', .9) + T(128, 60, '1150 rpm', 1.2) }));
-P.OB_CapacityControl = svg(fan({
+P.OB_Fan_CapacityControl = svg(fan({
   motor: 1,
   post: re('hl surf a-pop', 116, 22, 38, 24, .4, 2) + dr('hl thin', 'M120,34q1.5,-9 3,0t3,0q2,-9 4,0t4,0q3,-9 6,0t6,0', .8) + dr('hl thin', 'M135,46V58H122V70', .6) + T(136, 14, 'Hz', 1.2)
 }));
@@ -370,7 +370,7 @@ P.OB_Fan_PressureStatic = svg(`
   ${arrow(14, 54, 40, 54, 'thin', null, '')}${arrow(120, 54, 146, 54, 'thin', null, '')}
   ${utube(30, 66, 130, 66, 80, 92, .3)}
   ${T(124, 100, '375 Pa', 1.4)}`);
-P.OB_DriveType = svg(`
+P.OB_Equipment_DriveType = svg(`
   ${cut(40, 4, 80, 7, 6)}${cut(40, 11, 8, 97)}${cut(112, 11, 8, 97)}
   ${pa('thin', 'M56,11V104M104,11V104')}
   ${re('wall surf', 60, 60, 34, 30)}${pa('thin', 'M77,64V90')}
@@ -382,16 +382,16 @@ P.OB_DriveType = svg(`
 /* =====================================================================
    DUCTS, DAMPERS, VAV, AIR TERMINALS
    ===================================================================== */
-P.OB_CrossSectionShape = svg(`
+P.OB_Duct_SectionShape = svg(`
   ${ci('thin', 26, 56, 16)}
   ${re('fill-hl a-pop', 54, 40, 52, 32, .3)}${re('hl a-fade', 54, 40, 52, 32, .3)}
   ${re('thin', 118, 44, 36, 24, null, 12)}
   ${pa('thin', 'M26,53v6M23,56h6M80,53v6M77,56h6M136,53v6M133,56h6')}`);
-P.OB_PressureClass = svg(`
+P.OB_Duct_PressureClass = svg(`
   ${re('wall heavy', 40, 32, 80, 48)}${pa('thin', 'M40,36h-4v-8h8v4M120,36h4v-8h-8v4M40,76h-4v8h8v-4M120,76h4v8h-8v-4')}
   ${arrow(80, 50, 80, 36, 'hl', .3, 'a-fade')}${arrow(80, 62, 80, 76, 'hl', .3, 'a-fade')}${arrow(70, 56, 44, 56, 'hl', .5, 'a-fade')}${arrow(90, 56, 116, 56, 'hl', .5, 'a-fade')}
   ${T(80, 100, '500 Pa', 1.1)}`);
-P.OB_SealLeakageClass = svg(`
+P.OB_Duct_SealClass = svg(`
   ${re('wall surf', 8, 38, 144, 36)}
   ${re('wall surf', 52, 34, 5, 44)}${re('wall surf', 103, 34, 5, 44)}
   ${dr('hl', 'M54.5,34V78', .3)}${dr('hl', 'M105.5,34V78', .5)}${dr('hl dash', 'M8,45H152', .7)}
@@ -423,7 +423,7 @@ function damper(closed, post) {
   ${post}`;
 }
 P.OB_Damper_AirflowNominal = svg(damper(0, re('fill-hl a-growx o-l', 8, 34.6, 144, 46.8, .2) + pa('wall heavy', 'M71,42H89M71,58H89M71,74H89') + arrow(14, 50, 62, 50, 'hl', .5) + arrow(14, 66, 62, 66, 'hl', .6) + arrow(98, 50, 146, 50, 'hl', .9) + arrow(98, 66, 146, 66, 'hl', 1.0) + T(80, 100, '1200 L/s', 1.3)));
-P.OB_LeakageWhenClosed = svg(damper(1, arrow(14, 50, 62, 50, 'thin', .2) + arrow(14, 66, 62, 66, 'thin', .3) +
+P.OB_Damper_LeakageClosed = svg(damper(1, arrow(14, 50, 62, 50, 'thin', .2) + arrow(14, 66, 62, 66, 'thin', .3) +
   wavy(86, 51, 112, 51, 'hl thin', .8) + wavy(86, 66, 112, 66, 'hl thin', 1.0) + T(124, 100, '12 L/s', 1.3)));
 function vav(o = {}) {
   return `
@@ -433,9 +433,9 @@ function vav(o = {}) {
   ${o.nosensor ? '' : pa('thin', 'M14,48V64M11,52h6M11,60h6')}${re('thin', 26, 68, 14, 9, null, 1)}${pa('thin', 'M34,64v4')}
   ${o.post || ''}`;
 }
-P.OB_FanPowered = svg(vav({ post: ci('thin dash', 76, 56, 14) + ci('thin dash', 76, 56, 4) + arrow(112, 56, 146, 56, 'thin', null, '') + no(76, 96, .6) }));
-P.OB_InletSize = svg(vav({ nosensor: 1, post: dimV(16, 48, 64, { d: .3 }) + T(20, 38, '⌀200', 1.0) }));
-P.OB_ReheatType = svg(vav({
+P.OB_TerminalUnit_FanPowered = svg(vav({ post: ci('thin dash', 76, 56, 14) + ci('thin dash', 76, 56, 4) + arrow(112, 56, 146, 56, 'thin', null, '') + no(76, 96, .6) }));
+P.OB_TerminalUnit_InletSize = svg(vav({ nosensor: 1, post: dimV(16, 48, 64, { d: .3 }) + T(20, 38, '⌀200', 1.0) }));
+P.OB_TerminalUnit_ReheatType = svg(vav({
   post: re('hl fill-hl a-pop', 110, 36, 8, 40, .4) + pa('hl thin', 'M110,42l8,-4M110,50l8,-4M110,58l8,-4M110,66l8,-4M110,74l8,-4') +
     dr('hl thin', 'M112,76V98H96', .7) + dr('hl thin', 'M116,76V102H96', .8) + pa('hl surf', 'M100,95v6l6,-6v6z') + arrow(60, 56, 100, 56, 'thin', null, '') + wavy(122, 48, 150, 48, 'fire thin', 1.1) + wavy(122, 64, 150, 64, 'fire thin', 1.2)
 }));
@@ -453,7 +453,7 @@ const diff = (cx = 80, o = {}) => `
   ${o.post || ''}`;
 P.Flow = svg(diff(80, { post: arrow(50, 19, 76, 19, 'thin', .1) + arrow(80, 24, 80, 42, 'hl', .4, 'a-fade') + arrow(62, 62, 34, 76, 'hl', .7, 'a-fade') + arrow(98, 62, 126, 76, 'hl', .7, 'a-fade') + arrow(74, 62, 66, 82, 'hl thin', .9, 'a-fade') + arrow(86, 62, 94, 82, 'hl thin', .9, 'a-fade') + T(80, 100, '120 L/s', 1.3) }));
 P['Connector diameter / width x height'] = svg(diff(80, { post: dimH(70, 90, 35, { d: .3 }) + pa('thin dash', 'M80,22V60') + T(118, 41, '⌀200', 1.0) }));
-P.OB_HasIntegralDamperControl = svg(diff(80, { post: `<path class="hl a-swing" style="--rot:-50deg;--d:.3s" d="M72,39L88,31"/>` + ci('fill-acc', 80, 35, 1.8) + pa('hl thin', 'M90,35h5v10') + check(132, 84, 1.0) }));
+P.OB_AirTerminal_DamperIntegral = svg(diff(80, { post: `<path class="hl a-swing" style="--rot:-50deg;--d:.3s" d="M72,39L88,31"/>` + ci('fill-acc', 80, 35, 1.8) + pa('hl thin', 'M90,35h5v10') + check(132, 84, 1.0) }));
 P['System Classification'] = svg(`
   ${pa('wall', 'M8,52H22M62,52H104M140,52H152')}
   ${pa('wall', 'M32,44V26M52,44V26M8,12H86V26H52M32,26H8')}${pa('wall heavy', 'M22,56H62')}${pa('wall', 'M22,56L32,44M62,56L52,44')}
@@ -463,17 +463,17 @@ P['System Classification'] = svg(`
   ${arrow(6, 19, 40, 19, 'hl', .4)}${arrow(42, 26, 42, 44, 'hl', .7, 'a-fade')}
   ${arrow(28, 62, 10, 80, 'hl', 1.0, 'a-fade')}${arrow(56, 62, 74, 80, 'hl', 1.0, 'a-fade')}${arrow(42, 62, 42, 86, 'hl', 1.0, 'a-fade')}
   ${arrow(122, 80, 122, 58, 'thin', null, '')}${arrow(122, 40, 122, 18, 'thin', null, '')}`);
-P.OB_ThrowLength = svg(`
+P.OB_AirTerminal_Throw = svg(`
   ${cut(8, 8, 144, 6, 6)}${pa('wall', 'M8,24H16M48,24H152')}
   ${pa('wall heavy', 'M16,28H48')}${pa('wall', 'M16,28L24,20M48,28L40,20M24,20V14M40,20V14')}
   ${dr('hl', 'M50,29C80,28 104,30 124,36', .3)}${dr('hl thin', 'M50,33C76,34 100,38 122,48', .4)}${pa('hl a-fade', 'M119.4,37.6L124,36L120.6,32.6', .9)}
   ${pa('thin', 'M8,98H152')}
   ${dimH(32, 124, 66, { ext1: [32, 70], ext2: [44, 70], text: '3.0 m', d: .9 })}`);
-P.OB_FaceType = svg(`
+P.OB_AirTerminal_FaceType = svg(`
   ${re('wall surf', 50, 26, 60, 60)}${re('thin', 58, 34, 44, 44)}${re('thin', 66, 42, 28, 28)}${re('thin', 74, 50, 12, 12)}
   ${pa('thin', 'M50,26L74,50M110,26L86,50M50,86L74,62M110,86L86,62')}
   ${arrow(80, 22, 80, 4, 'hl', .3, 'a-fade')}${arrow(114, 56, 136, 56, 'hl', .5)}${arrow(80, 90, 80, 108, 'hl', .7, 'a-fade')}${arrow(46, 56, 24, 56, 'hl', .9, 'a-fade')}`);
-P.OB_Shape = svg(`
+P.OB_AirTerminal_FaceShape = svg(`
   ${re('fill-hl a-pop', 22, 24, 64, 64, .3)}${re('thin', 32, 34, 44, 44)}${re('thin', 42, 44, 24, 24)}
   ${re('hl a-fade', 22, 24, 64, 64, .3)}
   ${ci('thin dash', 124, 56, 24)}${ci('thin dash', 124, 56, 14)}`);
@@ -507,16 +507,16 @@ P['Initial Color'] = svg(lum({
   post: pa('fire', 'M22,88H58') + pa('thin', 'M58,88H102') + pa('hl', 'M102,88H138') + pa('thin', 'M22,85v6M138,85v6M80,86v4') +
     `<path class="fill-acc a-pop" d="M62,85l-4.5,-8h9z"${D(.6)}/>` + T(62, 71, '4000 K', 1.0) + tok(22, 102, '2700', 'mut sm', .3, 'a-fade') + tok(138, 102, '6500', 'mut sm', .3, 'a-fade')
 }));
-P.OB_ColourRenderingIndex = svg(lum({
+P.OB_Luminaire_ColourRenderingIndex = svg(lum({
   rays: 0,
   post: pa('thin dash', 'M58,34L44,60M102,34L116,60') + [['fill-acc', 0, 0], ['fill-firec', 1, 0], ['fill-goodc', 2, 0], ['fill-hl', 0, 1], ['fill-fire', 1, 1], ['sunk', 2, 1]].map(([c, i, j], k) =>
     re(c + ' a-pop', 52 + i * 19, 62 + j * 17, 17, 15, .3 + k * .1, 1.5)).join('') + re('thin', 49, 59, 62, 38, null, 2) + T(134, 82, 'Ra 90', 1.2)
 }));
-P.OB_HeatGainToSpace = svg(lum({
+P.OB_Equipment_HeatGain = svg(lum({
   rays: 0,
   post: wavy(64, 36, 58, 66, 'fire', .3) + wavy(80, 36, 80, 70, 'fire', .45) + wavy(96, 36, 102, 66, 'fire', .6) + wavy(72, 14, 68, 2, 'thin', null, '') + T(80, 90, '28 W', 1.2)
 }));
-P.OB_IPRating = svg(`
+P.OB_Luminaire_IPRating = svg(`
   ${cut(8, 6, 144, 8, 6)}
   ${re('wall surf', 52, 14, 56, 14, null, 2)}${pa('wall heavy', 'M56,28H104')}
   ${re('hl a-fade', 48, 14, 64, 20, .4, 6)}
@@ -524,23 +524,23 @@ P.OB_IPRating = svg(`
   ${drop(40, 44, .8, 'thin')}${drop(120, 44, .8, 'thin')}${drop(68, 50, .7, 'thin')}${drop(92, 50, .7, 'thin')}
   ${ci('solid', 30, 30, 1)}${ci('solid', 24, 40, 1)}${ci('solid', 132, 28, 1)}${ci('solid', 140, 42, 1)}${ci('solid', 36, 22, 1)}${ci('solid', 126, 38, 1)}
   ${T(80, 76, 'IP65', 1.0)}`);
-P.OB_LampLightSourceType = svg(`
+P.OB_Luminaire_LightSourceType = svg(`
   ${pa('wall', 'M8,34H36M124,34H152')}${pa('wall', 'M36,34V12H124V34')}${pa('wall heavy', 'M36,34H124')}
   ${re('thin', 44, 18, 72, 5)}
   ${[0, 1, 2, 3, 4, 5].map(i => re('hl fill-hl a-pop', 48 + i * 11.6, 23, 6, 5, .3 + i * .1, 1) + `<path class="hl thin a-fade" d="M${51 + i * 11.6},39v${i % 2 ? 9 : 14}"${D(.9 + i * .05)}/>`).join('')}
   ${T(80, 78, 'LED', 1.3)}`);
-P.OB_NumberOfLightSources = svg(`
+P.OB_Luminaire_LightSourceCount = svg(`
   ${pa('wall', 'M8,34H36M124,34H152')}${pa('wall', 'M36,34V12H124V34')}${pa('wall heavy', 'M36,34H124')}
   ${re('hl fill-hl a-pop', 46, 19, 68, 8, .3, 2)}${pa('hl thin', 'M52,23h56')}
   ${pa('thin', 'M50,40L40,58M65,40L60,60M80,40V62M95,40L100,60M110,40L120,58')}
   ${cnt(46, 114, 68, '1', .7)}`);
-P.OB_Placing = svg(`
+P.OB_Luminaire_Placing = svg(`
   ${cut(14, 92, 132, 7, 6)}${cut(14, 8, 132, 7, 6)}${pa('wall', 'M14,15V92M146,15V92')}
   ${re('thin dash', 139, 44, 7, 14)}${re('thin dash', 34, 87, 16, 5)}
   <path class="fill-hl a-growy o-t" d="M68,21L48,58H112L92,21Z"${D(.5)}/>
   ${re('hl fill-hl a-pop', 64, 15, 32, 6, .3)}
   ${pa('hl thin', 'M70,25L58,46M80,25V50M90,25L102,46')}`);
-P.OB_CatalogueArticleNumber = svg(`
+P.OB_Luminaire_CatalogueNumber = svg(`
   ${pa('wall', 'M4,40H16M56,40H66')}${pa('wall', 'M16,40V28H56V40')}${pa('wall heavy', 'M16,40H56')}
   ${pa('thin', 'M24,44L18,58M36,44V60M48,44L54,58')}
   ${re('hl surf a-flash', 40, 30, 12, 7, .1, 1)}
@@ -572,25 +572,25 @@ P.Mounting = svg(`
    ===================================================================== */
 const wplate = (x = 54, w = 52, cls = 'wall surf') => re(cls, x, 12, w, 88, null, 4) + ci('thin', x + w / 2, 19, 1.5) + ci('thin', x + w / 2, 93, 1.5);
 const socket = (cx, cy, cls = 'wall surf', d) => `<g class="a-fade"${D(d)}><path class="${cls}" d="M${cx - 9},${cy - 13}H${cx + 9}A14,14 0 0 1 ${cx + 9},${cy + 13}H${cx - 9}A14,14 0 0 1 ${cx - 9},${cy - 13}Z"/><path class="wall" d="M${cx - 6},${cy - 8}v8M${cx + 6},${cy - 7}v6"/><path class="wall" d="M${cx - 3},${cy + 9}v-3a3,3 0 0 1 6,0v3z"/></g>`;
-P.OB_CSAConfiguration = svg(`
+P.OB_WiringDevice_CSAConfiguration = svg(`
   ${re('wall surf', 30, 8, 68, 80, null, 5)}
   <path class="thin" d="M50,20H78A30,30 0 0 1 78,76H50A30,30 0 0 1 50,20Z"/>
   <g class="a-pop"${D(.4)}><path class="hl" d="M52,32V52M52,42H44"/><path class="hl" d="M76,34V50"/><path class="hl fill-hl" d="M59,68v-6a5,5 0 0 1 10,0v6z"/></g>
   ${T(126, 52, '5-20R', 1.0)}`);
-P.OB_GroundFaultProtected = svg(`
+P.OB_WiringDevice_GroundFaultProtected = svg(`
   ${wplate()}${socket(80, 36)}${socket(80, 76)}
   ${re('hl fill-hl a-pop', 66, 52.5, 11, 7, .4, 1)}${re('hl fill-hl a-pop', 83, 52.5, 11, 7, .6, 1)}
   ${check(130, 56, 1.0)}`);
-P.OB_NumberOfSockets = svg(`
+P.OB_WiringDevice_SocketCount = svg(`
   ${wplate()}${socket(80, 36, 'hl fill-hl', .3)}${socket(80, 76, 'hl fill-hl', .7)}
   ${T(124, 39.5, '1', .6, 'hl')}${T(124, 79.5, '2', 1.0, 'hl')}`);
 const toggle = (cx) => re('thin', cx - 7, 38, 14, 36, null, 1.5) + re('wall surf', cx - 4, 44, 8, 14, null, 1);
-P.OB_NumberOfGangs = svg(`
+P.OB_WiringDevice_GangCount = svg(`
   ${re('fill-hl a-pop', 36, 12, 44, 80, .3, 4)}
   ${re('thin dash', 80, 12, 44, 80, null, 4)}
   ${re('hl a-fade', 36, 12, 44, 80, .3, 4)}${ci('thin', 58, 19, 1.5)}${ci('thin', 58, 85, 1.5)}${toggle(58)}
   ${T(58, 106, '1', .9)}`);
-P.OB_SwitchFunction = svg(`
+P.OB_WiringDevice_SwitchFunction = svg(`
   ${wplate(22, 44)}${re('thin', 33, 34, 22, 44, null, 2)}
   ${re('hl fill-hl a-pop', 36, 37, 16, 19, .3, 1.5)}${pa('hl', 'M44,42v8')}${ci('wall', 44, 67, 4)}
   ${dr('hl', 'M66,56H104', .7)}
@@ -609,23 +609,23 @@ function xfm(o = {}) {
   ${o.post || ''}`;
 }
 const vbetween = (x, d) => pa('ext a-fade', `M${x},36V44M${x},68V76M${x - 2.5},39.5L${x},36L${x + 2.5},39.5M${x - 2.5},72.5L${x},76L${x + 2.5},72.5`, d);
-P.OB_PrimaryVoltage = svg(xfm({ pri: 1, post: vbetween(36, .5) + T(36, 59.5, '600 V', 1.0) }));
-P.OB_SecondaryVoltage = svg(xfm({ sec: 1, post: vbetween(124, .5) + T(124, 59.5, '120/208 V', 1.0) }));
+P.OB_Transformer_VoltagePrimary = svg(xfm({ pri: 1, post: vbetween(36, .5) + T(36, 59.5, '600 V', 1.0) }));
+P.OB_Transformer_VoltageSecondary = svg(xfm({ sec: 1, post: vbetween(124, .5) + T(124, 59.5, '120/208 V', 1.0) }));
 P.OB_Transformer_PowerApparentRated = svg(xfm({ pre: re('fill-hl a-pop', 50, 16, 60, 78, .3, 3) + re('hl a-fade', 50, 16, 60, 78, .3, 3), post: T(80, 107, '150 kVA', 1.0) }));
-P.OB_EfficiencyPercent = svg(xfm({
+P.OB_Transformer_Efficiency = svg(xfm({
   post: arrow(18, 24, 50, 24, 'thin', .2) + arrow(110, 24, 144, 24, 'hl', .8) + wavy(80, 22, 80, 4, 'fire thin', 1.0) + T(80, 104, '98.6 %', 1.3)
 }));
-P.OB_ShortCircuitImpedance = svg(xfm({
+P.OB_Transformer_ImpedanceShortCircuit = svg(xfm({
   post: dr('hl', 'M142,32V80', .3) + ci('fill-acc', 142, 32, 1.8) + ci('fill-acc', 142, 80, 1.8) + dr('hl thin', arc(116, 56, 10, -140, 140), .7) + pa('hl thin a-fade', 'M105.5,59.8L108.3,62.4L111.4,59', 1.2) +
     vbetween(36, .9) + T(36, 59.5, '5.75 %', 1.3)
 }));
-P.OB_VectorGroup = svg(`
+P.OB_Transformer_VectorGroup = svg(`
   <path class="hl a-draw" pathLength="1" d="M30,34L48,66H12Z"${D(.3)}/>
   ${dr('hl', 'M130,52V36M130,52L116,64M130,52L144,64', .6)}${ci('fill-acc', 130, 52, 2)}${pa('thin', 'M130,52h-12')}
   ${ci('wall surf', 80, 50, 22)}${pa('thin', 'M80,31v4M99,50h-4M80,69v-4M61,50h4M89.5,33.5l-2,3.5M96.5,40.5l-3.5,2')}
   ${pa('wall heavy', 'M80,50V33')}<path class="hl a-swing" style="--rot:-30deg;--d:1s;transform-origin:0 100%" d="M80,50L87,37.9"/>${ci('solid', 80, 50, 1.6)}
   ${T(80, 96, 'Dyn1', 1.5)}`);
-P.OB_Type = svg(`
+P.OB_Transformer_Type = svg(`
   ${grd(98)}
   ${re('wall surf', 44, 20, 72, 74)}${pa('wall', 'M48,94v4M112,94v4')}
   ${pa('thin', 'M50,26h18M50,29h18M50,32h18M92,26h18M92,29h18M92,32h18M50,82h18M50,85h18M50,88h18M92,82h18M92,85h18M92,88h18')}
@@ -638,19 +638,19 @@ P.OB_Type = svg(`
    CABLE TRAYS, CONDUIT
    ===================================================================== */
 const hang = pa('thin', 'M20,4V82M120,4V82') + re('thin', 14, 78, 112, 4);
-P.OB_FillRatioPercent = svg(`
+P.OB_Raceway_FillRatio = svg(`
   ${hang}${re('thin dash', 28.6, 46, 82.8, 27.4)}
   ${[[36, 68.5, 8], [40.7, 60.4, 5]].map(([x0, y, k], j) => Array.from({ length: k }, (_, i) => ci('hl fill-hl a-pop', x0 + i * 9.5, y, 4.5, .3 + (j * 8 + i) * .05)).join('')).join('')}
   ${pa('wall heavy', trayU)}
   ${T(138, 63, '40 %', 1.2)}`);
-P.OB_HasCover = svg(`
+P.OB_Raceway_Cover = svg(`
   ${hang}${cables('thin', [[36, 68.5, 8], [40.7, 60.4, 4]])}${pa('wall heavy', trayU)}
   ${pa('thin dash', 'M24,40V34H116V40')}
   ${no(70, 20, .6)}`);
 P['Service Type'] = svg(`
   ${hang}${cables('hl fill-hl', [[36, 68.5, 8], [40.7, 60.4, 5]])}${pa('wall heavy', trayU)}
   ${bolt(70, 26, 1.6, 'hl fill-hl', .6)}`);
-P.OB_TrayConduitType = svg(`
+P.OB_Raceway_Type = svg(`
   ${ci('fill-hl a-pop', 34, 50, 20, .3)}${ci('surf', 34, 50, 17.5)}${ci('hl a-fade', 34, 50, 20, .3)}${ci('hl thin a-fade', 34, 50, 17.5, .3)}
   ${ci('thin sunk', 28, 46, 5)}${ci('thin sunk', 40, 46, 5)}${ci('thin sunk', 34, 56.4, 5)}
   ${re('wall surf', 68, 42, 86, 16)}${pa('surf', 'M152,40h6v20h-6z')}${pa('thin', 'M154,42q-3,4 0,8t0,8')}
@@ -669,9 +669,9 @@ function gen(o = {}) {
   ${re((o.alt ? 'hl fill-hl' : 'wall surf'), 88, 50, 36, 32, null, 5)}${pa('wall', 'M84,66H88')}${re('wall surf', 98, 38, 18, 12, null, 1)}
   ${o.post || ''}`;
 }
-P.OB_FuelTankCapacity = svg(gen({ tank: 1, post: pa('hl thin', 'M132,82V74h6') + T(130, 28, '1800 L', 1.2) }));
+P.OB_Generator_FuelTankCapacity = svg(gen({ tank: 1, post: pa('hl thin', 'M132,82V74h6') + T(130, 28, '1800 L', 1.2) }));
 P.OB_Generator_OutputRated = svg(gen({ post: dr('hl', 'M116,44H156', .3) + arrow(134, 44, 156, 44, 'hl', .6) + bolt(138, 28, 1, 'hl fill-hl', .8) + T(128, 16, '500 kW', 1.2) }));
-P.OB_GeneratorEfficiencyPercent = svg(gen({ alt: 1, post: arrow(66, 72, 94, 72, 'thin', .3) + dr('hl', 'M116,44H156', .5) + arrow(134, 44, 156, 44, 'hl', .8) + wavy(106, 34, 106, 16, 'fire thin', 1.0) + T(138, 28, '94 %', 1.3) }));
+P.OB_Generator_Efficiency = svg(gen({ alt: 1, post: arrow(66, 72, 94, 72, 'thin', .3) + dr('hl', 'M116,44H156', .5) + arrow(134, 44, 156, 44, 'hl', .8) + wavy(106, 34, 106, 16, 'fire thin', 1.0) + T(138, 28, '94 %', 1.3) }));
 
 /* =====================================================================
    SWITCHBOARDS AND PANELBOARDS (elevation, cover off)
@@ -706,7 +706,7 @@ P['Voltage / Distribution System'] = svg(`
   ${pa('wall heavy', 'M6,36H110M6,56H110M6,76H110')}
   ${dimV(60, 36, 56, { d: .3 })}${T(34, 49.5, '600 V', .9)}
   ${pa('thin dash', 'M86,56V76')}`);
-P.OB_MainBoard = svg(`
+P.OB_Panelboard_Main = svg(`
   ${pa('wall', 'M4,50H34')}${bolt(14, 38, .8, 'thin')}${arrow(6, 50, 30, 50, 'thin', .1)}
   ${re('wall surf', 34, 22, 30, 56, null, 2)}${re('wall surf', 42, 27, 14, 8, null, 1)}${Array.from({ length: 4 }, (_, i) => re('thin', 38, 42 + i * 8, 9, 5) + re('thin', 51, 42 + i * 8, 9, 5)).join('')}
   ${dr('wall', 'M64,50H96', .4)}
@@ -718,18 +718,18 @@ P.OB_MainBoard = svg(`
    ===================================================================== */
 const cam = (x, y) => pa('wall', `M${x - 14},${y - 18}V${y - 6}H${x - 4}`) + re('wall surf', x - 6, y - 10, 26, 13, null, 2) + re('wall surf', x + 20, y - 7.5, 5, 8) + ci('thin', x + 2, y - 3.5, 2);
 const sw = (x, y, hlPort, k = 8) => re('wall surf', x, y, k * 8 + 6, 18, null, 2) + Array.from({ length: k }, (_, i) => re(i === hlPort ? 'hl fill-hl a-flash' : 'thin', x + 4 + i * 8, y + 5, 6, 6, i === hlPort ? .9 : null)).join('');
-P.OB_NetworkHeadEndReference = svg(`
+P.OB_CommunicationDevice_NetworkReference = svg(`
   ${pa('wall', 'M4,12H60')}${cam(28, 30)}
   ${sw(78, 58, 5)}
   ${dr('hl', 'M22,33V50C22,84 125,96 125,69', .3)}
   ${T(112, 46, 'SW-2A / 14', 1.3)}`);
-P.OB_PowerSource = svg(`
+P.OB_CommunicationDevice_PowerSource = svg(`
   ${pa('wall', 'M4,12H60')}${cam(28, 30)}
   ${sw(78, 58, 2)}
   ${dr('hl', 'M22,33V50C22,84 101,96 101,69', .3)}
   ${bolt(54, 80, 1, 'hl fill-hl', .9)}${pa('hl thin a-fade', 'M64,96l3,-3l3,3l3,-3l3,3', 1.0)}
   ${T(112, 46, 'PoE+', 1.3)}`);
-P.OB_SecurityZone = svg(`
+P.OB_CommunicationDevice_SecurityZone = svg(`
   ${re('fill-hl a-growx o-l', 76, 18, 66, 76, .3)}
   ${re('wall heavy', 18, 18, 124, 76)}
   ${pa('wall heavy', 'M76,18V48M76,64V94')}${pa('thin', 'M76,64H60')}${pa('thin', arc(76, 64, 16, 180, 270))}
@@ -737,7 +737,7 @@ P.OB_SecurityZone = svg(`
   ${re('hl a-fade', 76, 18, 66, 76, .5)}
   ${re('fill-acc a-pop', 70, 40, 4, 7, .9, 1)}${waves(70, 43.5, [5, 8], 180, 40, 'hl thin', 1.0)}
   ${tok(44, 40, 'A', 'mut bare', .2, 'a-fade')}${T(110, 60, 'B', 1.1, 'hl bare')}`);
-P.OB_VideoResolution = svg(`
+P.OB_CommunicationDevice_VideoResolution = svg(`
   ${re('fill-hl a-fade', 26, 34, 96, 54, .2)}
   ${pa('thin', 'M26,74L52,52L70,66L88,46L122,76')}${ci('thin', 44, 46, 4)}
   ${pa('hl thin', Array.from({ length: 5 }, (_, i) => `M${98 + i * 6},64V88`).join('') + Array.from({ length: 4 }, (_, i) => `M98,${64 + i * 6}H122`).join(''))}
@@ -760,22 +760,22 @@ function ocs(o = {}) {
   ${ci((o.mes ? 'fill-acc' : 'solid'), 94, 24, 2)}${ci((o.con ? 'fill-acc' : 'solid'), 97, 53, 2)}
   ${o.post || ''}`;
 }
-P.OB_ContactWireHeight = svg(ocs({ con: 1, post: dimV(140, 53, 88, { ext1: [101, 145], ext2: [117, 145], d: .3 }) + T(124, 74, '5600', 1.0) }));
-P.OB_SystemHeight = svg(ocs({ con: 1, mes: 1, post: dimV(120, 24, 53, { ext1: [98, 125], ext2: [101, 125], text: '1200', d: .3 }) }));
-P.OB_PoleHeight = svg(ocs({ pole: 1, post: dimV(10, 12, 96, { ext1: [5, 21], ext2: [5, 16], d: .3 }) + T(52, 80, '9.0 m', 1.0) }));
-P.OB_ElectricalClearance = svg(ocs({
+P.OB_Catenary_ContactWireHeight = svg(ocs({ con: 1, post: dimV(140, 53, 88, { ext1: [101, 145], ext2: [117, 145], d: .3 }) + T(124, 74, '5600', 1.0) }));
+P.OB_Catenary_SystemHeight = svg(ocs({ con: 1, mes: 1, post: dimV(120, 24, 53, { ext1: [98, 125], ext2: [101, 125], text: '1200', d: .3 }) }));
+P.OB_Catenary_PoleHeight = svg(ocs({ pole: 1, post: dimV(10, 12, 96, { ext1: [5, 21], ext2: [5, 16], d: .3 }) + T(52, 80, '9.0 m', 1.0) }));
+P.OB_Catenary_ElectricalClearance = svg(ocs({
   top: 20, mes: 1, con: 1,
   pre: cut(40, 0, 116, 8, 6),
   post: ci('hl thin dash a-pop', 94, 24, 16, .3) + dimV(94, 8, 22, { d: .6 }) + T(132, 22, '250', 1.2)
 }));
-P.OB_SpanLength = svg(`
+P.OB_OverheadLine_SpanLength = svg(`
   ${pa('wall', 'M4,96H156')}${pa('thin', 'M4,99H156')}
   ${re('wall surf', 22, 16, 4, 80)}${re('wall surf', 134, 16, 4, 80)}
   ${pa('wall', 'M26,24H36M26,46H36M26,46L36,24M138,24H148M138,46H148M138,46L148,24')}
   ${pa('wall', 'M4,30Q20,26 36,24Q92,58 148,24Q154,25 158,26')}${pa('wall', 'M4,48H158')}
   ${pa('thin', 'M50,31.5V48M64,37V48M78,40V48M92,41V48M106,40V48M120,37V48M134,31.5V48'.replace('M134,31.5V48', ''))}
   ${dimH(24, 136, 72, { ext1: [56, 77], ext2: [56, 77], text: '55 m', d: .3 })}`);
-P.OB_Stagger = svg(`
+P.OB_Catenary_Stagger = svg(`
   ${pa('thin', Array.from({ length: 12 }, (_, i) => `M${12 + i * 12.4},34V78`).join(''))}
   ${pa('wall heavy', 'M4,40H156M4,72H156')}${pa('thin dash', 'M4,56H156')}
   ${re('solid', 37, 10, 6, 6)}${re('solid', 117, 96, 6, 6)}${pa('wall', 'M40,16V45M120,96V67')}
@@ -785,7 +785,7 @@ P.OB_Stagger = svg(`
 /* =====================================================================
    AIRPORT
    ===================================================================== */
-P.OB_ControlZone = svg(`
+P.OB_BaggageSystem_ControlZone = svg(`
   ${grd(98)}
   ${re('fill-hl a-growx o-l', 44, 40, 112, 36, .5)}${pa('hl thin dash a-fade', 'M44,40V76', .5)}
   ${re('wall surf', 40, 58, 120, 9, null, 4.5)}${ci('thin', 45, 62.5, 2.5)}${ci('thin', 80, 62.5, 2.5)}${ci('thin', 116, 62.5, 2.5)}${ci('thin', 152, 62.5, 2.5)}
@@ -805,10 +805,10 @@ function bridge(o = {}) {
   ${pa('wall', 'M160,36C140,36 124,42 119,54C124,62 140,68 160,69')}${pa('thin', 'M132,46h10l4,5h-16z')}${pa('wall', 'M146,69V92')}${ci('wall surf', 146, 95, 4.5)}
   ${o.post || ''}`;
 }
-P.OB_GroundPower400Hz = svg(bridge({
+P.OB_BoardingBridge_GroundPower400Hz = svg(bridge({
   post: re('hl fill-hl a-pop', 96, 64, 18, 11, .3, 1.5) + bolt(105, 69.5, .55, 'hl', .5) + dr('hl', 'M114,70C126,70 124,86 134,82C140,79.5 138,70 140,66.5', .6) + ci('fill-acc', 140, 66, 1.8) + T(40, 76, '400 Hz', 1.1) + check(134, 16, 1.4)
 }));
-P.OB_PreconditionedAirUnit = svg(bridge({
+P.OB_BoardingBridge_PreconditionedAir = svg(bridge({
   post: re('hl fill-hl a-pop', 28, 56, 26, 13, .3, 1.5) + snow(41, 62.5, 4.5, 'hl thin', .5) +
     dr('hl', 'M54,60C70,62 60,84 84,86C110,88 128,84 138,69', .6) + dr('hl', 'M54,65C66,67 58,89 84,91C112,93 134,88 143,69.5', .6) + arrow(96, 88.8, 116, 87.6, 'hl thin', 1.1) + check(134, 16, 1.4)
 }));
@@ -829,13 +829,13 @@ function ptx(o = {}) {
   ${o.fans ? ci(o.fans + ' surf', 118, 80, 5) + ci(o.fans + ' surf', 130, 80, 5) + pa(o.fans + ' thin', 'M115,80h6M118,77v6M127,80h6M130,77v6') : ''}
   ${o.post || ''}`;
 }
-P.OB_CoolingClass = svg(ptx({ rad: 1, fans: 'hl', post: arrow(150, 82, 140, 82, 'hl thin', .6, 'a-fade') + wavy(144, 72, 148, 46, 'hl thin', .9) + T(80, 108.5, 'ONAN/ONAF', 1.2) }));
+P.OB_PowerTransformer_CoolingClass = svg(ptx({ rad: 1, fans: 'hl', post: arrow(150, 82, 140, 82, 'hl thin', .6, 'a-fade') + wavy(144, 72, 148, 46, 'hl thin', .9) + T(80, 108.5, 'ONAN/ONAF', 1.2) }));
 P.OB_PowerTransformer_PowerRatedByCoolingMode = svg(ptx({
   fans: 'wall',
   post: pa('thin', 'M6,88H40') + [[9, 16], [19, 22], [29, 28]].map(([x, h], i) => re('fill-acc a-growy o-b', x, 88 - h, 8, h, .4 + i * .25)).join('') + T(80, 108.5, '60/80/100 MVA', 1.3)
 }));
-P.OB_InsulatingLiquidVolume = svg(ptx({ liquid: 1, post: pa('thin dash', 'M30,96V104H146V96') + drop(24, 62, 1.6) + T(130, 16, '45000 L', 1.2) }));
-P.OB_WindingVoltages = svg(ptx({ hv: 1, lv: 1, post: tok(30, 22, '315', 'hl', 1.0) + pa('ext a-fade', 'M40,18H48', 1.0) + T(80, 108.5, '315 / 25 kV', 1.3) }));
+P.OB_PowerTransformer_InsulatingLiquidVolume = svg(ptx({ liquid: 1, post: pa('thin dash', 'M30,96V104H146V96') + drop(24, 62, 1.6) + T(130, 16, '45000 L', 1.2) }));
+P.OB_PowerTransformer_WindingVoltages = svg(ptx({ hv: 1, lv: 1, post: tok(30, 22, '315', 'hl', 1.0) + pa('ext a-fade', 'M40,18H48', 1.0) + T(80, 108.5, '315 / 25 kV', 1.3) }));
 P.OB_Element_VoltageRatedMax = svg(ptx({
   hv: 1,
   post: pa('thin', 'M22,18V86M18,86h8') + dr('hl', 'M22,86V24', .4) + pa('hl a-fade', 'M16,24H28', .9) + pa('thin', 'M18,30h8') + pa('ext a-fade', 'M28,24C38,24 40,16 48,15', .9) + T(130, 16, '≤ 330 kV', 1.3)
@@ -843,17 +843,17 @@ P.OB_Element_VoltageRatedMax = svg(ptx({
 P.OB_Element_VoltageSystemNominal = svg(ptx({
   post: dr('hl', 'M0,10H52V14', .3) + pa('hl thin', 'M6,10v-1.5M4,10') + dr('hl thin', 'M8,30q4,-10 8,0t8,0q4,-10 8,0t8,0', .7) + T(24, 50, '315 kV', 1.2)
 }));
-P.OB_BasicInsulationLevel = svg(ptx({
+P.OB_HVEquipment_BasicInsulationLevel = svg(ptx({
   hv: 1,
   post: `<path class="wall surf" d="M12,17a5,5 0 0 1 2,-9.6a7,7 0 0 1 13,-1a6,6 0 0 1 5,10.6z"/>` + bolt(34, 26, 1.7, 'fire fill-fire', .3, 'a-flash') + dr('fire', 'M39,36L50,15', .5) +
     pa('thin', 'M6,84H40M8,86V58') + dr('hl', 'M8,84L11,62C18,66 28,76 40,80', .9) + T(130, 16, '1050 kV', 1.4)
 }));
-P.OB_SwitchingImpulseLevel = svg(ptx({
+P.OB_PowerTransformer_SwitchingImpulseLevel = svg(ptx({
   hv: 1,
   post: pa('wall', 'M0,10H14M32,10H52V13') + `<path class="wall a-swing o-l" style="--rot:22deg;--d:.2s" d="M14,10L31,2"/>` + ci('solid', 14, 10, 1.6) + ci('solid', 32, 10, 1.6) +
     pa('fire thin a-flash', 'M26,8l3,-4M30,12l4,2M24,13l1,4', .7) + pa('thin', 'M6,84H40M8,86V58') + dr('hl', 'M8,84C12,60 18,60 22,66C28,74 34,80 40,82', .9) + T(130, 16, '850 kV', 1.4)
 }));
-P.OB_TapChanger = svg(ptx({
+P.OB_PowerTransformer_TapChanger = svg(ptx({
   post: re('hl fill-hl a-pop', 30, 54, 16, 32, .3, 1) + ci('hl', 38, 64, 4) + pa('hl thin', 'M38,64l2.5,-3') + pa('hl thin', 'M38,86v6M34,92h8') +
     pa('thin', coilL(66, 58, 5, 3, 0)) + pa('hl thin a-fade', 'M46,64H60M63,61h-3v12h3M63,67h-3M63,73h-3', .7) + T(20, 44, '±16', 1.1)
 }));
@@ -875,13 +875,13 @@ function cb(o = {}) {
 }
 const sf6 = (x, y, d) => `<text class="tok hl a-pop" x="${x}" y="${y}"${D(d)}>SF<tspan class="sub" dy="2">6</tspan></text>`;
 const gasdots = [[59, 20], [61.5, 28], [58.5, 34], [61, 50], [59, 58], [61.5, 66]].map(([x, y], i) => ci('fill-acc a-fade', x, y, 1, .5 + i * .08)).join('');
-P.OB_InsulatingMedium = svg(cb({ gas: 1, post: gasdots + pa('ext a-fade', 'M68,30H98', 1.0) + sf6(114, 33.3, 1.2) }));
-P.OB_InsulatingGasMass = svg(cb({
+P.OB_HVEquipment_InsulatingMedium = svg(cb({ gas: 1, post: gasdots + pa('ext a-fade', 'M68,30H98', 1.0) + sf6(114, 33.3, 1.2) }));
+P.OB_HVEquipment_InsulatingGasMass = svg(cb({
   gas: 1,
   post: gasdots + re('wall surf', 110, 60, 12, 38, null, 5) + pa('wall', 'M114,60v-4h4v4') + dr('hl thin', 'M116,56V48C116,40 96,52 66,50', .8) + pa('thin', 'M104,98H128') + T(126, 34, '42 kg', 1.2)
 }));
-P.OB_ControlVoltage = svg(cb({ mech: 1, post: dr('hl thin', 'M70,84H96V98', .5) + T(120, 80, '129 V', 1.0) + `<g class="a-fade"${D(1.2)}>${dcg(115.5, 86)}</g>` }));
-P.OB_OperatingMechanism = svg(cb({
+P.OB_Substation_VoltageControl = svg(cb({ mech: 1, post: dr('hl thin', 'M70,84H96V98', .5) + T(120, 80, '129 V', 1.0) + `<g class="a-fade"${D(1.2)}>${dcg(115.5, 86)}</g>` }));
+P.OB_Switchgear_OperatingMechanism = svg(cb({
   mech: 1,
   post: dr('ext', 'M70,76L92,46', .4) + dr('ext', 'M70,92L92,96', .4) + re('wall surf a-pop o-l', 92, 46, 62, 50, .6, 2.5) +
     dr('hl', 'M102,58h6l2,-5l4,10l4,-10l4,10l4,-10l4,10l4,-10l2,5h6', 1.0) + pa('wall', 'M102,52v12M144,52v12') +
@@ -892,16 +892,16 @@ P.OB_Switchgear_CurrentContinuousRated = svg(cb({
   post: dr('hl', 'M22,41H60V10.5H100', .3) + arrow(4, 41, 30, 41, 'hl', .3) + arrow(84, 10.5, 110, 10.5, 'hl', .9) + T(120, 40, '3150 A', 1.2)
 }));
 const zoom = (body, d = .5) => dr('ext', 'M64,14L100,10', .3) + dr('ext', 'M64,38L100,62', .3) + re('wall surf a-pop o-l', 100, 10, 52, 52, d, 2.5) + body;
-P.OB_ShortCircuitBreakingCurrent = svg(cb({
+P.OB_Switchgear_CurrentBreakingShortCircuitRated = svg(cb({
   post: zoom(re('wall heavy surf', 122, 14, 8, 14) + re('wall heavy surf', 122, 44, 8, 14) + pa('thin', 'M118,28h16M118,44h16') +
     `<path class="fire a-flash" d="M126,28l-3,4l5,3l-5,4l3,5"${D(1.0)}/>` + waves(126, 36, [8, 12], 0, 30, 'fire thin', 1.2) + waves(126, 36, [8, 12], 180, 30, 'fire thin', 1.2)) + T(126, 80, '50 kA', 1.5)
 }));
-P.OB_ShortTimeWithstandCurrent = svg(cb({
+P.OB_HVEquipment_CurrentWithstandShortTimeRated = svg(cb({
   path: 1,
   post: zoom(re('wall heavy surf', 108, 30, 22, 8) + re('wall heavy surf', 122, 27, 22, 14, null, 2) + dr('hl', 'M104,34H148', .9) + pa('hl a-fade', 'M144,31l4,3l-4,3', 1.2) +
     ci('thin', 126, 50, 6) + pa('thin', 'M126,50V46.5M126,50h2.5M124,42.5h4')) + T(126, 80, '50 kA', 1.5)
 }));
-P.OB_SingleLineDiagramReference = svg(`
+P.OB_Substation_SingleLineDiagramReference = svg(`
   ${pa('wall heavy', 'M10,18H150')}${pa('wall', 'M70,18V34M70,46V54M70,68V100')}${ci('solid', 70, 18, 2)}
   ${pa('wall', 'M70,46L62,34')}${pa('thin', 'M67,34h6')}
   ${re('hl fill-hl a-pop', 63, 54, 14, 14, .3)}
@@ -911,14 +911,14 @@ P.OB_SingleLineDiagramReference = svg(`
 // three phases on a steel support, front elevation
 const post3 = (xs, o = {}) => grd(98) + pa('wall', 'M24,98V78M136,98V78M18,78H142') + pa('thin', 'M18,82H142') +
   xs.map((x, i) => insul(x, 36, 78, 6, o.hl === i ? 'hl' : 'wall') + ci(o.hl === i ? 'hl fill-hl' : 'wall surf', x, 31, 5)).join('');
-P.OB_PhaseSpacing = svg(`
+P.OB_HVEquipment_PhaseSpacing = svg(`
   ${post3([36, 80, 124])}
   ${pa('thin dash', 'M36,20V40M80,20V40')}
   ${dimH(36, 80, 14, { ext1: [26, 9], ext2: [26, 9], text: '4500', tx: 112, ty: 17.3, d: .3 })}`);
-P.OB_ElectricalPhase = svg(`
+P.OB_Conductor_Phase = svg(`
   ${post3([36, 80, 124], { hl: 0 })}
   ${T(36, 18, 'A', .5)}${tok(80, 18, 'B', 'mut', .2, 'a-fade')}${tok(124, 18, 'C', 'mut', .2, 'a-fade')}`);
-P.OB_PhaseToGroundClearance = svg(`
+P.OB_HVEquipment_ClearancePhaseGround = svg(`
   ${grd(98)}
   ${pa('wall', 'M40,98V74M64,98V74M36,74H68')}${insul(52, 38, 74, 6)}
   ${pa('wall heavy', 'M30,33H74')}${ci('fill-acc', 74, 33, 2.4)}
@@ -934,8 +934,8 @@ const ct = (o = {}) => `
   ${re('wall surf', 98, 52, 30, 28, null, 2)}${pa('thin', arc(113, 74, 12, 215, 325))}${pa((o.sec ? 'hl' : 'wall'), 'M113,74L119,63')}${ci('solid', 113, 74, 1.4)}
   ${pa('wall', 'M54,72V84')}${gnd(54, 84)}
   ${o.post || ''}`;
-P.OB_AccuracyClass = svg(ct({ sec: 1, post: re('hl thin dash a-fade', 94, 48, 38, 36, .6, 3) + T(118, 100, '0.3B1.8', 1.1) }));
-P.OB_TransformationRatio = svg(ct({ core: 1, sec: 1, post: arrow(96, 34, 146, 34, 'hl', .3) + pa('hl a-fade', 'M96,31V37', .3) + arrow(72, 66, 90, 66, 'hl thin', .9) + T(124, 22, '2000', .7) + T(80, 99, '5', 1.2) + T(124, 104, '2000:5', 1.5) }));
+P.OB_InstrumentTransformer_AccuracyClass = svg(ct({ sec: 1, post: re('hl thin dash a-fade', 94, 48, 38, 36, .6, 3) + T(118, 100, '0.3B1.8', 1.1) }));
+P.OB_InstrumentTransformer_TransformationRatio = svg(ct({ core: 1, sec: 1, post: arrow(96, 34, 146, 34, 'hl', .3) + pa('hl a-fade', 'M96,31V37', .3) + arrow(72, 66, 90, 66, 'hl thin', .9) + T(124, 22, '2000', .7) + T(80, 99, '5', 1.2) + T(124, 104, '2000:5', 1.5) }));
 P.OB_SurgeArrester_VoltageOperatingContinuousMax = svg(`
   ${grd(98)}
   ${pa('wall heavy', 'M8,14H152')}${pa('wall', 'M60,14V22')}
@@ -944,19 +944,19 @@ P.OB_SurgeArrester_VoltageOperatingContinuousMax = svg(`
   ${pa('wall', 'M52,80H68M60,80V98M48,98V88M72,98V88M48,88H72')}${pa('wall', 'M72,92H84')}${gnd(84, 92, 'wall')}
   ${dr('hl thin', 'M92,48q4,-12 8,0t8,0q4,-12 8,0t8,0q4,-12 8,0t8,0', .7)}${pa('thin', 'M90,48H142')}
   ${T(116, 72, '209 kV', 1.2)}`);
-P.OB_Ampacity = svg(`
+P.OB_Conductor_Ampacity = svg(`
   ${grd(98)}${pa('wall', 'M34,98V84M46,98V84M114,98V84M126,98V84M30,84H50M110,84H130')}
   ${insul(40, 42, 84, 6)}${insul(120, 42, 84, 6)}
   ${re('fill-hl a-growx o-l', 4, 30, 152, 10, .3)}${re('wall', 4, 30, 152, 10)}${re('wall surf', 36, 38, 8, 4)}${re('wall surf', 116, 38, 8, 4)}
   ${arrow(12, 35, 62, 35, 'hl', .5)}${arrow(92, 35, 148, 35, 'hl', .8)}
   ${thermo(80, 22, 1.0, 'fire', 'fill-firec')}
   ${T(80, 66, '2000 A', 1.3)}`);
-P.OB_BatteryCapacity = svg(`
+P.OB_Battery_Capacity = svg(`
   ${grd(98)}${pa('wall', 'M18,98V40M142,98V40M14,66H146M14,94H146')}
   ${[44, 72].map((y, r) => Array.from({ length: 7 }, (_, i) => { const x = 23 + i * 17; return re('fill-hl a-growy o-b', x, y + 6, 12, 16, .2 + (r * 7 + i) * .05) + re('wall', x, y, 12, 22, null, 1) + pa('thin', `M${x + 2.5},${y}v-2.5M${x + 9.5},${y}v-2.5`) + (i < 6 ? pa('wall', `M${x + 9.5},${y - 2.5}H${x + 19.5}`) : ''); }).join('')).join('')}
   ${pa('thin', 'M24,34h4M26,32v4M132,34h4')}
   ${T(80, 24, '400 Ah', 1.2)}`);
-P.OB_BayDesignation = svg(`
+P.OB_Substation_BayDesignation = svg(`
   ${pa('wall heavy', 'M8,12H152M8,20H152')}
   ${[26, 62, 98, 134].map((x, i) => (i === 2 ? re('fill-hl a-growy o-t', x - 14, 8, 28, 82, .3) + re('hl thin dash a-fade', x - 14, 8, 28, 82, .3) : '') +
     pa('wall', `M${x},12V30M${x},40V46M${x},58V82`) + ci('solid', x, i % 2 ? 20 : 12, 1.8) + pa('wall', `M${x},40L${x - 6},30`) + re(i === 2 ? 'hl surf' : 'wall surf', x - 6, 46, 12, 12) + pa('wall', `M${x - 3},78L${x},83L${x + 3},78`)).join('')}
@@ -967,7 +967,7 @@ P.OB_BayDesignation = svg(`
    ===================================================================== */
 const soil = (y) => pa('wall', `M6,${y}H154`) + pa('thin', `M14,${y}l-3,-5M17,${y}l0,-6M20,${y}l3,-5M130,${y}l-3,-5M133,${y}l0,-6M136,${y}l3,-5`) +
   [[20, 14], [44, 30], [30, 52], [140, 20], [128, 44], [146, 60], [16, 70], [54, 64]].filter(([x, dy]) => y + dy < 108).map(([x, dy]) => ci('thin', x, y + dy, .8)).join('');
-P.OB_BurialDepth = svg(`
+P.OB_Element_DepthBurial = svg(`
   ${soil(30)}
   ${pa('thin dash', 'M48,30V72q0,6 6,6H98q6,0 6,-6V30')}
   ${pa('hl thin dash', 'M54,71H98')}
@@ -980,18 +980,18 @@ P.OB_Grounding_ResistanceMeasured = svg(`
   ${dr('wall', 'M60,30H28V54', .4)}${dr('wall', 'M88,40V46H102V54', .5)}${dr('wall', 'M100,30H138V54', .6)}
   ${pa('wall', 'M102,54v12M138,54v12')}
   ${waves(28, 78, [12, 20, 28], 0, 50, 'hl thin', .8, .12)}`);
-P.OB_CableInsulation = svg(`
+P.OB_Cable_Insulation = svg(`
   ${ci('wall surf', 54, 56, 40)}${ci('thin dash', 54, 56, 35)}
   ${ci('hl fill-hl a-pop', 54, 56, 31, .3)}
   ${ci('wall sunk', 54, 56, 14)}${[[54, 56], [54, 48], [54, 64], [47, 52], [61, 52], [47, 60], [61, 60]].map(([x, y]) => ci('thin', x, y, 4)).join('')}
   ${dr('ext', 'M76,46L108,34', .7)}${T(128, 34, 'XLPE', 1.0)}`);
-P.OB_ConductorTypeAndSize = svg(`
+P.OB_Conductor_TypeSize = svg(`
   ${ci('hl thin dash a-fade', 50, 52, 39, .5)}
   ${Array.from({ length: 18 }, (_, i) => { const a = i * 20 * Math.PI / 180; return ci('wall surf', n(50 + 30.5 * Math.cos(a)), n(52 + 30.5 * Math.sin(a)), 5.3); }).join('')}
   ${Array.from({ length: 12 }, (_, i) => { const a = (i * 30 + 15) * Math.PI / 180; return ci('wall surf', n(50 + 20 * Math.cos(a)), n(52 + 20 * Math.sin(a)), 5.2); }).join('')}
   ${Array.from({ length: 6 }, (_, i) => { const a = i * 60 * Math.PI / 180; return ci('solid', n(50 + 9.4 * Math.cos(a)), n(52 + 9.4 * Math.sin(a)), 4.7); }).join('')}${ci('solid', 50, 52, 4.7)}
   ${T(124, 56, 'ACSR', 1.0)}${T(124, 70, '1354', 1.2)}`);
-P.OB_CircuitDesignation = svg(`
+P.OB_Circuit_Designation = svg(`
   ${re('wall surf', 6, 44, 24, 30, null, 2)}${pa('wall heavy', 'M12,50V68')}${pa('thin', 'M12,54h8M12,64h8')}
   ${re('wall surf', 130, 44, 24, 30, null, 2)}${pa('wall heavy', 'M148,50V68')}${pa('thin', 'M148,54h-8M148,64h-8')}
   ${dr('hl', 'M30,59H130', .3)}
@@ -1004,8 +1004,8 @@ function bank(o = {}) {
   for (const y of [44, 66, 88]) for (const x of [58, 80, 102]) { const spare = o.spare && o.spare.includes(k); s += ci(((o.all || spare) ? 'hl' : 'wall') + (spare ? ' fill-hl a-pop' : ' surf'), x, y, 8, spare ? .4 + k * .1 : null) + (o.cables && !spare ? ci('thin sunk', x, y, 4.5) : ''); k++; }
   return s + (o.post || '');
 }
-P.OB_DuctArrangement = svg(bank({ all: 1, post: dimH(72, 88, 44, { d: .5 }).replace(/M72,44H88/, 'M72,66H88').replace(/M69.4,46.6/, 'M69.4,68.6').replace(/M85.4,46.6/, 'M85.4,68.6') + T(141, 50, '3×3', .9) + T(141, 70, '⌀150', 1.2) }));
-P.OB_SpareDucts = svg(bank({ cables: 1, spare: [2, 5], post: T(141, 58, '2', 1.2) }));
+P.OB_DuctBank_DuctArrangement = svg(bank({ all: 1, post: dimH(72, 88, 44, { d: .5 }).replace(/M72,44H88/, 'M72,66H88').replace(/M69.4,46.6/, 'M69.4,68.6').replace(/M85.4,46.6/, 'M85.4,68.6') + T(141, 50, '3×3', .9) + T(141, 70, '⌀150', 1.2) }));
+P.OB_DuctBank_SpareDuctCount = svg(bank({ cables: 1, spare: [2, 5], post: T(141, 58, '2', 1.2) }));
 
 /* =====================================================================
    TRANSMISSION LINES
@@ -1018,25 +1018,25 @@ const span = (o = {}) => `
   ${o.post || ''}`;
 P.OB_Conductor_ClearanceGroundMin = svg(span({ post: dimV(80, 70, 98, { text: '8.5 m', tcls: 'bare', d: .4 }) }));
 P.OB_Conductor_SagDesign = svg(span({ chord: 1, hl: 1, post: dimV(80, 30, 70, { text: '14.2 m', d: .4 }) }));
-P.OB_StructureHeight = svg(`
+P.OB_Tower_Height = svg(`
   ${grd(98)}${cut(36, 94, 12, 8, 4)}${cut(88, 94, 12, 8, 4)}
   ${twr(68, 94, 10, 26, [[18, 30], [34, 34], [50, 30]])}
   ${[18, 34, 50].map((y, i) => pa('thin', `M${68 - [30, 34, 30][i]},${y}v7M${68 + [30, 34, 30][i]},${y}v7`)).join('')}
   ${dimV(114, 10, 94, { ext1: [74, 119], ext2: [102, 119], text: '42.5 m', d: .3 })}`);
-P.OB_LineAngle = svg(`
+P.OB_Tower_LineAngle = svg(`
   ${pa('thin', 'M74,40V84')}
   ${pa('wall', 'M6,62H74')}${pa('thin dash', 'M74,62H154')}
   ${dr('wall', 'M74,62L148.2,45.5', .2)}
   ${re('solid', 70, 58, 8, 8)}
   ${dr('hl', arc(74, 62, 56, -12.5, 0), .6)}${pa('fill-hl a-fade', `M74,62L130,62A56,56 0 0 0 128.7,49.9Z`, .6)}
   ${T(124, 80, '12.5°', 1.2)}`);
-P.OB_ConductorsPerPhase = svg(`
+P.OB_Conductor_CountPerPhase = svg(`
   ${cut(30, 6, 100, 8, 6)}
   ${insul(80, 14, 54, 6)}
   ${pa('wall surf', 'M80,54L62,70H98Z')}
   ${ci('hl fill-hl a-pop', 62, 76, 6, .3)}${ci('hl fill-hl a-pop', 98, 76, 6, .5)}${pa('thin', 'M68,76H92')}
   ${cnt(56, 104, 86, '2', .8)}`);
-P.OB_InsulatorString = svg(`
+P.OB_Conductor_InsulatorString = svg(`
   ${cut(30, 4, 100, 8, 6)}${pa('wall', 'M80,12V16M80,88V93')}
   ${Array.from({ length: 18 }, (_, i) => `<path class="hl fill-hl a-fade" d="M73,${19 + i * 4}a7,2.2 0 0 1 14,0Z"${D(.2 + i * .04)}/>`).join('')}${pa('thin', 'M80,16V88')}
   ${ci('wall surf', 80, 97, 4)}
@@ -1046,11 +1046,11 @@ const rowSec = (post) => `
   ${twr(80, 86, 12, 9, [[18, 22], [32, 26]])}${[[58, 25], [102, 25], [54, 39], [106, 39]].map(([x, y]) => ci('solid', x, y, 1.6)).join('')}
   ${[14, 148].map(x => pa('thin', `M${x},86V70`) + ci('thin surf', x, 60, 11) + ci('thin surf', x - 5, 66, 7) ).join('')}
   ${post}`;
-P.OB_RightOfWayWidth = svg(rowSec(re('fill-hl a-growx', 28, 86.6, 104, 5, .3) + pa('lot', 'M28,6V96M132,6V96') + dimH(28, 132, 98, { text: '60 m', ty: 109, d: .5 })));
-P.OB_VegetationManagementClass = svg(rowSec(pa('lot', 'M28,6V96M132,6V96') +
+P.OB_RightOfWay_Width = svg(rowSec(re('fill-hl a-growx', 28, 86.6, 104, 5, .3) + pa('lot', 'M28,6V96M132,6V96') + dimH(28, 132, 98, { text: '60 m', ty: 109, d: .5 })));
+P.OB_RightOfWay_VegetationClass = svg(rowSec(pa('lot', 'M28,6V96M132,6V96') +
   [[40, 0], [52, .15], [104, .3], [116, .45], [64, .6], [96, .75]].map(([x, d]) => `<path class="hl fill-hl a-growy o-b" d="M${x - 6},86a3.5,4 0 0 1 3,-6.5a3.5,3.5 0 0 1 6,0a3.5,4 0 0 1 3,6.5Z"${D(.4 + d)}/>`).join('') +
   dr('hl thin dash', 'M28,74H132', 1.0) + pa('hl thin', 'M32,104H128M32,101v6M128,101v6')));
-P.OB_ProtectionOrControlFunction = svg(`
+P.OB_ControlPanel_Function = svg(`
   ${re('wall surf', 10, 10, 50, 92, null, 2)}${re('thin', 16, 52, 38, 14, null, 1)}${re('thin', 16, 72, 38, 14, null, 1)}${pa('thin', 'M20,92h8M32,92h8M44,92h8')}
   ${re('hl fill-hl a-pop', 16, 18, 38, 26, .3, 1.5)}${T(35, 34.5, 'A', .7, 'hl bare')}
   ${pa('wall heavy', 'M124,4V34M124,48V108')}${re('wall surf', 117, 34, 14, 14)}${ci('wall surf', 124, 74, 6)}

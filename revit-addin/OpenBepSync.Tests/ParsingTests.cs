@@ -25,8 +25,8 @@ namespace OpenBepSync.Tests
             Assert.Equal(132, e.Count);
             Assert.Equal(7, groups.Count);
             Assert.Equal("OpenBEP 01 Identity and asset", groups[1]);
-            var a = e.Single(x => x.Name == "OB_STC");
-            Assert.Equal(new Guid("9886d4d5-7706-5ec7-8a28-125fe7c31aef"), a.Guid);
+            var a = e.Single(x => x.Name == "OB_Assembly_STC");
+            Assert.Equal(new Guid("57fe8e48-73d7-5469-9864-d988452ff28f"), a.Guid);
             Assert.Equal("INTEGER", a.DataType);
             Assert.Equal(2, a.Group);
             Assert.StartsWith("Sound transmission class", a.Description);
@@ -36,7 +36,7 @@ namespace OpenBepSync.Tests
         public void SharedParameterFile_FlagsBadLinesAndUndefinedGroups()
         {
             var text = "# c\r\n*META\tVERSION\tMINVERSION\r\nMETA\t2\t1\r\nGROUP\t1\tA\r\nPARAM\tnot-a-guid\tX\tTEXT\t\t1\t1\t\t1\r\n" +
-                       "PARAM\t783c7406-f04c-5678-99c4-1c7190c1de23\tOB_AcousticRating\tTEXT\t\t4\t1\t\t1\r\n";
+                       "PARAM\t02e5b750-6caf-56d2-a536-f00799e9338a\tOB_AcousticRating\tTEXT\t\t4\t1\t\t1\r\n";
             var e = SharedParameterFile.Parse(text, out _, out var warnings);
             Assert.Single(e);
             Assert.Equal(2, warnings.Count);
@@ -71,12 +71,12 @@ namespace OpenBepSync.Tests
             var req = Csv("custom-lod", out var version, out var warnings);
             Assert.Equal("0.1-custom", version);
             Assert.Equal(4, req.Length);   // Mark is built-in and left out
-            var ac = req.Single(p => p.Name == "OB_AcousticRating");
+            var ac = req.Single(p => p.Name == "OB_Assembly_AcousticRating");
             Assert.Equal(350, ac.FromLod);  // lowest of "LOD 351", "450 (custom)" and "350"
             Assert.True(ac.ScopeConflict);
             Assert.True(ac.IsInstance);
             Assert.Equal(new[] { "OST_Doors", "OST_Floors", "OST_StructuralFoundation", "OST_Walls" }, ac.CategoryIds.OrderBy(x => x));
-            Assert.Single(warnings, w => w.Contains("OB_AcousticRating"));
+            Assert.Single(warnings, w => w.Contains("OB_Assembly_AcousticRating"));
             Assert.Null(req.Single(p => p.Name == "Owner keying zone").FromLod);
             Assert.Equal(500, req.Single(p => p.Name == "Numéro d’actif").FromLod);
             Assert.Empty(BindingList.Check(req, Txt("custom-lod")));
@@ -111,10 +111,10 @@ namespace OpenBepSync.Tests
         [Fact]
         public void GuidRule_ObKeepsTheCaGuid()
         {
-            Assert.Equal(new Guid("783c7406-f04c-5678-99c4-1c7190c1de23"), OpenBepNames.Expected("CA_AcousticRating"));
-            Assert.Equal(OpenBepNames.Expected("CA_AcousticRating"), OpenBepNames.Expected("OB_AcousticRating"));
+            Assert.Equal(new Guid("02e5b750-6caf-56d2-a536-f00799e9338a"), OpenBepNames.Expected("CA_AcousticRating"));
+            Assert.Equal(OpenBepNames.Expected("CA_AcousticRating"), OpenBepNames.Expected("OB_Assembly_AcousticRating"));
             Assert.Equal(new Guid("df6a6e8d-c787-58d3-bc75-fda37239a312"), OpenBepNames.Expected("OB_FireRating"));
-            Assert.NotEqual(OpenBepNames.Expected("OB_FireRating"), OpenBepNames.Expected("OB_AcousticRating"));
+            Assert.NotEqual(OpenBepNames.Expected("OB_FireRating"), OpenBepNames.Expected("OB_Assembly_AcousticRating"));
         }
 
         [Fact]
@@ -136,14 +136,14 @@ namespace OpenBepSync.Tests
         {
             var req = Csv("school-example", out _, out _).ToList();
             var txt = Txt("school-example").ToList();
-            var ac = txt.Single(e => e.Name == "OB_STC");
+            var ac = txt.Single(e => e.Name == "OB_Assembly_STC");
             txt.Remove(ac);
             txt.Add(new SharedParameterEntry { Guid = ac.Guid, Name = "OB_STCX", Group = 2 });   // renamed in the file
-            txt.Single(e => e.Name == "OB_FireProtection").Guid = Guid.NewGuid();                                // breaks the rule; the list's GUID goes missing
+            txt.Single(e => e.Name == "OB_Beam_FireProtection").Guid = Guid.NewGuid();                                // breaks the rule; the list's GUID goes missing
             var w = BindingList.Check(req, txt);
-            Assert.Contains(w, x => x.StartsWith("OB_STC:") && x.Contains("OB_STCX"));
-            Assert.Contains(w, x => x.StartsWith("OB_FireProtection:") && x.Contains("not in the shared parameter file"));
-            Assert.Contains(w, x => x.StartsWith("OB_FireProtection:") && x.Contains("not the fixed OpenBEP GUID"));
+            Assert.Contains(w, x => x.StartsWith("OB_Assembly_STC:") && x.Contains("OB_STCX"));
+            Assert.Contains(w, x => x.StartsWith("OB_Beam_FireProtection:") && x.Contains("not in the shared parameter file"));
+            Assert.Contains(w, x => x.StartsWith("OB_Beam_FireProtection:") && x.Contains("not the fixed OpenBEP GUID"));
             Assert.Contains(w, x => x.StartsWith("OB_STCX:") && x.Contains("not the fixed OpenBEP GUID"));
         }
     }

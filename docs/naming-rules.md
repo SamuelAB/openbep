@@ -134,7 +134,7 @@ Each view template sets the phase filter, so a view's filter never has to be pic
 
 ### Drawing sets
 
-`OB_ViewSet` holds the folder name in full words; the view name carries the short code.
+`OB_View_DrawingSet` holds the folder name in full words; the view name carries the short code.
 
 | Code | Folder | Holds | Ensemble (FR) |
 | --- | --- | --- | --- |
@@ -149,11 +149,11 @@ Each view template sets the phase filter, so a view's filter never has to be pic
 | `Z-USER-<NAME>` | Z-USER-SAM | One person's views | Vues personnelles |
 | `Z-WIP` | Z-WIP | Unfinished views, Revit's default `{3D}` | Travail en cours |
 
-Sets starting with `Z-` sort last. A browser filter on `OB_ViewSet` not beginning with `Z-` hides them all, and they are deleted or left out at handover.
+Sets starting with `Z-` sort last. A browser filter on `OB_View_DrawingSet` not beginning with `Z-` hides them all, and they are deleted or left out at handover.
 
 ### View types
 
-`OB_ViewType` holds the type with a three-digit number in front, so the folders sort in a fixed order: 3D first, then site, then floor plans, ceilings, sections, elevations and details. The first digit is also the sheet series the view goes on (see Sheet series below): a `200-SECT` view goes on an `A-2xx` sheet. The numbers leave gaps; a project adds its own types in the gaps, keeping the first digit of the series, and lists them in the plan. The view name carries the type without its number.
+`OB_View_Type` holds the type with a three-digit number in front, so the folders sort in a fixed order: 3D first, then site, then floor plans, ceilings, sections, elevations and details. The first digit is also the sheet series the view goes on (see Sheet series below): a `200-SECT` view goes on an `A-2xx` sheet. The numbers leave gaps; a project adds its own types in the gaps, keeping the first digit of the series, and lists them in the plan. The view name carries the type without its number.
 
 | Type | View | Vue (FR) |
 | --- | --- | --- |
@@ -199,11 +199,11 @@ Example: `N-CON-PLAN-EGRESS-2ND-FLR` is the new construction, construction set, 
 - A view with no level ends with what tells it apart: `N-CON-SECT-STAIR-01`, `N-PRES-3D-LOBBY`. A site plan covers the whole site, so it has no level either: `N-CON-PLAN-SITE`.
 - Design options end with `-OPT1`, `-OPT2`: `P1-WORK-PLAN-1ST-FLR-OPT2`.
 - A person's own views go in their own set: `N-Z-USER-SAM-PLAN-2ND-FLR`.
-- Drafting views have no phase, so `DRAFT` takes the phase's place: `DRAFT-CON-DET-PARAPET`, `DRAFT-CON-LEGEND-WALLTYPES`. With `OB_ViewSet` and `OB_ViewType` filled, they still sort into set and type folders under `???`. (Proposal: drafting views have no agreed logic yet.)
+- Drafting views have no phase, so `DRAFT` takes the phase's place: `DRAFT-CON-DET-PARAPET`, `DRAFT-CON-LEGEND-WALLTYPES`. With `OB_View_DrawingSet` and `OB_View_Type` filled, they still sort into set and type folders under `???`. (Proposal: drafting views have no agreed logic yet.)
 - The printed title comes from Title on Sheet, so the codes never reach the drawings.
 - Dependent views end with the zone of their scope box: `N-CON-PLAN-2ND-FLR-A`. Scope boxes are named `SB-<Zone>`: `SB-A`, `SB-NORTH`.
 
-The OpenBEP add-in's **Create views** button makes plans and ceiling plans this way for many levels at once, with `OB_ViewSet`, `OB_ViewType`, the template, the phase filter, Title on Sheet and the dependents per scope box ([add-in guide](../revit-addin/OpenBepSync/README.md#create-views)).
+The OpenBEP add-in's **Create views** button makes plans and ceiling plans this way for many levels at once, with `OB_View_DrawingSet`, `OB_View_Type`, the template, the phase filter, Title on Sheet and the dependents per scope box ([add-in guide](../revit-addin/OpenBepSync/README.md#create-views)).
 
 ### Project browser
 
@@ -212,8 +212,8 @@ Grouped from view parameters, not by reading the name, so a misspelt name still 
 | Browser level | Revit parameter | Set by |
 | --- | --- | --- |
 | 1 | Phase (built-in) | The view, when it is created |
-| 2 | `OB_ViewSet` (OpenBEP shared parameter) | The view template |
-| 3 | `OB_ViewType` (OpenBEP shared parameter) | The view template |
+| 2 | `OB_View_DrawingSet` (OpenBEP shared parameter) | The view template |
+| 3 | `OB_View_Type` (OpenBEP shared parameter) | The view template |
 | 4 | Family (built-in: Floor Plans, 3D Views) | Revit |
 | Sort | Associated Level, then View Name | Revit |
 
@@ -223,12 +223,12 @@ Name the browser organization `Views (Phase-Set-Type-Family)` so everyone knows 
 
 | Name | Type | Label (EN) | Label (FR) | Holds |
 | --- | --- | --- | --- | --- |
-| `OB_ViewSet` | TEXT | Drawing set | Ensemble de dessins | The view's drawing set folder, such as `CONSTRUCTION` |
-| `OB_ViewType` | TEXT | View type | Type de vue | The view's numbered type, such as `010-PLAN` |
+| `OB_View_DrawingSet` | TEXT | Drawing set | Ensemble de dessins | The view's drawing set folder, such as `CONSTRUCTION` |
+| `OB_View_Type` | TEXT | View type | Type de vue | The view's numbered type, such as `010-PLAN` |
 
 ### View templates
 
-`<Discipline>-<TYPE>-<Set>-<scale>`, for example `ARCH-PLAN-CON-100` or `MECH-RCP-CON-50`. Each template sets `OB_ViewSet`, `OB_ViewType` and the phase filter, so a new view files itself and shows the right elements. The template with the scale of the drawing is applied to every view placed on a sheet; a project adds templates for its own disciplines and types by the same pattern and lists them in the plan.
+`<Discipline>-<TYPE>-<Set>-<scale>`, for example `ARCH-PLAN-CON-100` or `MECH-RCP-CON-50`. Each template sets `OB_View_DrawingSet`, `OB_View_Type` and the phase filter, so a new view files itself and shows the right elements. The template with the scale of the drawing is applied to every view placed on a sheet; a project adds templates for its own disciplines and types by the same pattern and lists them in the plan.
 
 #### Template list
 
