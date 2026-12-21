@@ -1,0 +1,109 @@
+/* OpenBEP parameter illustrations — shared kit (.pi)
+   Wrapper:  <span class="pi"> <svg class="pi-svg" viewBox="0 0 160 112">…</svg> </span>
+   Colours come only from the site tokens (--ink --muted --line --surface --sunk --accent --accent-soft --on-accent)
+   plus two scoped extras (--pi-fire, --pi-good) with dark variants below.
+   Motion: the final frame is the resting state. Adding .go to the wrapper plays every .a-* once
+   (animation-fill-mode: backwards, so nothing is left behind). Delay per element: style="--d:.6s". */
+
+.pi{
+  --pi-fire:#C2410C; --pi-fire-soft:#FBE4D5;
+  --pi-good:var(--nm-good,#2C7A4B);
+  display:inline-block; width:160px; max-width:100%; line-height:0; vertical-align:middle;
+}
+[data-theme=dark] .pi{ --pi-fire:#FF9B61; --pi-fire-soft:#3D2414; --pi-good:var(--nm-good,#63C78F); }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .pi{ --pi-fire:#FF9B61; --pi-fire-soft:#3D2414; --pi-good:var(--nm-good,#63C78F); }
+}
+.pi svg{ display:block; width:100%; height:auto; overflow:visible; }
+
+/* ---- lines ------------------------------------------------------- */
+.pi .wall,.pi .cut,.pi .thin,.pi .lot,.pi .hl,.pi .dim,.pi .ext,.pi .fire,.pi .good,.pi .hatch{
+  fill:none; stroke-linecap:round; stroke-linejoin:round;
+}
+.pi .wall { stroke:var(--ink);   stroke-width:1.2; }                     /* object outline            */
+.pi .cut  { stroke:var(--ink);   stroke-width:1.2; fill:var(--sunk); }   /* element cut by the view   */
+.pi .hatch{ stroke:var(--muted); stroke-width:.8; opacity:.75; stroke-linecap:butt; } /* 45° hatch in a cut */
+.pi .thin { stroke:var(--muted); stroke-width:.8; }                      /* secondary / beyond        */
+.pi .lot  { stroke:var(--ink);   stroke-width:.8; stroke-dasharray:9 2 1.5 2 1.5 2; stroke-linecap:butt; } /* property line */
+.pi .lot.front{ stroke-width:1.2; }                                   /* the lot line on the street */
+.pi .wall.heavy{ stroke-width:1.6; }
+.pi .dash { stroke-dasharray:3 2.5; stroke-linecap:butt; }
+.pi .solid{ fill:var(--ink); }
+.pi .surf { fill:var(--surface); }
+.pi .sunk { fill:var(--sunk); }
+
+/* ---- the value (accent) ------------------------------------------ */
+.pi .hl      { stroke:var(--accent); stroke-width:1.6; }
+.pi .hl.thin { stroke-width:.8; }
+.pi .dim     { stroke:var(--accent); stroke-width:1.6; stroke-linecap:butt; }  /* dimension line + ticks */
+.pi .ext     { stroke:var(--accent); stroke-width:.8;  stroke-linecap:butt; }  /* witness lines          */
+.pi .fill-hl { fill:var(--accent-soft); }
+.pi .fill-acc{ fill:var(--accent); }
+.pi .weak    { opacity:.7; }
+
+/* ---- scoped extras ------------------------------------------------ */
+.pi .fire      { stroke:var(--pi-fire); stroke-width:1.6; }
+.pi .fire.thin { stroke-width:.8; }
+.pi .fill-fire { fill:var(--pi-fire-soft); }
+.pi .good      { stroke:var(--pi-good); stroke-width:1.6; }
+
+/* ---- tokens (numbers, units, codes — never words) ----------------- */
+.pi .tok{
+  font-family:var(--f-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);
+  font-size:9.5px; font-weight:500; letter-spacing:0; text-anchor:middle;
+  fill:var(--ink); stroke:var(--surface); stroke-width:3px; stroke-linejoin:round; paint-order:stroke;
+  font-variant-numeric:tabular-nums;
+}
+.pi .tok.hl   { fill:var(--accent); stroke:var(--surface); stroke-width:3px; font-weight:700; }
+.pi .tok.mut  { fill:var(--muted); }
+.pi .tok.start{ text-anchor:start; }
+.pi .tok.bare { stroke:none; }
+.pi .tok .sub { font-size:7px; }
+
+/* ---- motion: once on .go, final frame otherwise -------------------- */
+.pi [class*="a-"]{ transform-box:fill-box; transform-origin:50% 50%; }
+.pi .o-tl{ transform-origin:0 0; }      .pi .o-l{ transform-origin:0 50%; }
+.pi .o-b { transform-origin:50% 100%; } .pi .o-t{ transform-origin:50% 0; }
+
+.pi.go .a-draw { animation:pi-draw  .7s cubic-bezier(.4,0,.2,1) var(--d,0s) backwards; }  /* needs pathLength="1" */
+.pi.go .a-fade { animation:pi-fade  .4s ease-out               var(--d,0s) backwards; }
+.pi.go .a-pop  { animation:pi-pop   .45s cubic-bezier(.2,.9,.3,1.3) var(--d,0s) backwards; }
+.pi.go .a-growx{ animation:pi-growx .6s cubic-bezier(.4,0,.2,1) var(--d,0s) backwards; }
+.pi.go .a-growy{ animation:pi-growy .6s cubic-bezier(.4,0,.2,1) var(--d,0s) backwards; }
+.pi.go .a-rise { animation:pi-rise  .6s ease-out               var(--d,0s) backwards; }
+.pi.go .a-slide{ animation:pi-slide .6s cubic-bezier(.3,0,.2,1) var(--d,0s) backwards; }
+.pi.go .a-swing{ animation:pi-swing .8s cubic-bezier(.4,0,.2,1) var(--d,0s) backwards; }
+.pi.go .a-flash{ animation:pi-flash .7s linear                  var(--d,0s) backwards; }
+
+.pi.go .slow  { animation-duration:1.1s; }
+
+@keyframes pi-draw { from{ stroke-dasharray:1 1; stroke-dashoffset:1; } to{ stroke-dasharray:1 1; stroke-dashoffset:0; } }
+@keyframes pi-fade { from{ opacity:0; } }
+@keyframes pi-pop  { from{ opacity:0; transform:scale(.6); } }
+@keyframes pi-growx{ from{ transform:scaleX(0); } }
+@keyframes pi-growy{ from{ transform:scaleY(0); } }
+@keyframes pi-rise { from{ opacity:0; transform:translateY(7px); } }
+@keyframes pi-slide{ from{ opacity:0; transform:translateX(-14px); } }
+@keyframes pi-swing{ from{ transform:rotate(var(--rot,-90deg)); } }
+@keyframes pi-flash{ 0%{ opacity:0; } 20%{ opacity:1; } 45%{ opacity:.25; } 70%{ opacity:1; } 85%{ opacity:.5; } }
+
+@media (prefers-reduced-motion:reduce){ .pi.go [class*="a-"]{ animation:none !important; } }
+@media print{ .pi.go [class*="a-"]{ animation:none !important; } }
+/* share 1 additions to the .pi kit */
+.pi .nope{ fill:none; stroke:var(--muted); stroke-width:1.6; stroke-linecap:round; }  /* "no" token: crossed circle, muted */
+/* share 2 additions to the .pi kit — colours come from the site tokens, so dark mode follows automatically */
+.pi .tube{ fill:none; stroke:var(--ink); stroke-width:8; stroke-linecap:butt; stroke-linejoin:round; }      /* pipe drawn as two lines: outer */
+.pi .bore{ fill:none; stroke:var(--surface); stroke-width:5.6; stroke-linecap:butt; stroke-linejoin:round; } /* ... and its inside */
+.pi .tube.w12{ stroke-width:12; } .pi .bore.w12{ stroke-width:9.6; }
+.pi .tube.w20{ stroke-width:20; } .pi .bore.w20{ stroke-width:17.6; }
+.pi .tube.acc{ stroke:var(--accent); }
+.pi .bore.wet{ stroke:var(--accent-soft); }
+.pi .coat{ fill:none; stroke:var(--accent); stroke-width:5; stroke-linejoin:round; }                        /* coating around a section */
+/* share 3 additions (kept small) */
+.pi .fill-firec{ fill:var(--pi-fire); }
+.pi .fill-goodc{ fill:var(--pi-good); }
+.pi .tok.sm{ font-size:8px; }
+/* share 4 additions (scoped under .pi; colours via the same tokens, so dark mode follows) */
+.pi .cl{ stroke-dasharray:8 2 1.5 2; stroke-linecap:butt; }   /* centreline (dash-dot) */
+.pi .tok.end{ text-anchor:end; }
+.pi .dots{ stroke-linecap:round; }

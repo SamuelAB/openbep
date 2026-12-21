@@ -78,10 +78,11 @@ section{padding-top:30px;scroll-margin-top:calc(var(--fh,64px) + 8px)}
 td.pl{white-space:nowrap}
 /* Parameter list: rows sit under a heading for their LOD (or their group); the column that repeats the heading is hidden.
    Element types are one line per LOD, the pill once per line. */
-#ptab.byl .cl,#ptab.byg .cg,#ptab.bya .cg,#ptab.one .pe,#ptab.bye .pe{display:none}
+#ptab.byl td.cl,#ptab.byl th.cl,#ptab.byg .cg,#ptab.bya .cg,#ptab.one .pe,#ptab.bye .pe{display:none}
+#pt .pi{display:block;width:150px;margin:2px 0 6px} /* the drawing of what the parameter means, above its label */
 #ptab td.n{min-width:200px}#ptab td.n small{white-space:normal;overflow-wrap:anywhere}
 #ptab td.n small{font-family:var(--f-mono);font-size:11px;font-weight:400;margin-top:2px;overflow-wrap:anywhere}
-#ptab td.pe{min-width:220px}#ptab td.cg{min-width:170px}
+#ptab td.pe{min-width:220px}#ptab td.cg{min-width:170px}#ptab.bya td.pe,#ptab.byg td.pe{min-width:160px}
 .pe .ln{display:flex;gap:6px;align-items:baseline;margin-bottom:3px}.pe .ln .lod{flex:none}
 #ptab.byl .pe .ln:only-child .lod{display:none}
 .pe summary{cursor:pointer;color:var(--accent)}.pe details[open] summary{margin-bottom:2px}
@@ -102,7 +103,7 @@ tr.gh .lod{font-size:13px;margin:0 6px 0 4px}tr.gh .cnt{font-family:var(--f-body
   #ptab td.c,#ptab td.cg{white-space:normal;color:var(--muted);font-size:12.5px}
   #ptab td.c small{display:inline}#ptab td.c small::before{content:" · "}
   #ptab td.pe{min-width:0;margin-top:3px}
-  #ptab.byl .cl,#ptab.byg .cg,#ptab.bya .cg,#ptab.one .pe,#ptab.bye .pe{display:none}
+  #ptab.byl td.cl,#ptab.byl th.cl,#ptab.byg .cg,#ptab.bya .cg,#ptab.one .pe,#ptab.bye .pe{display:none}
 }
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 @media (min-width:900px){.tw{overflow:visible}}
@@ -391,6 +392,7 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 @media (max-width:560px){.tiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.tiles .pic{width:42px;height:42px}.tiles .pic .ic{width:30px;height:30px}}
 @media print{.side,.tiles,.chips{display:none}.layout{display:block}.card.hide{display:flex}}
 </style>
+<link rel="stylesheet" href="../../assets/param-drawings.css?v=9f04beec">
 <link rel="stylesheet" href="../../assets/icons.css?v=0268a575">
 </head>
 <body>
@@ -992,7 +994,7 @@ const elCell=items=>{ const by=new Map(); items.forEach(([e,l])=>by.set(l,[...(b
 const pname=p=>!p.frn?esc(p.name)+'<small>'+esc(p.guid||t('Built into Revit'))+'</small>':
   FR?esc(p.frn)+'<small>'+esc(p.frg)+'</small>'+(p.frn!==p.name?'<small class="alt">'+esc(t('In English:'))+' '+esc(p.name)+'</small>':''):
   esc(p.name)+'<small>'+esc(p.guid)+'</small>'+(p.frn!==p.name?'<small class="alt" lang="fr">'+esc(t('In French:'))+' '+esc(p.frn)+'</small>':'');
-fill('#pt',D.P,p=>[['n',pname(p)],['',esc(L(p.en,p.fr))+(p.desc?'<small>'+esc(t(p.desc))+'</small>':'')],['pl cl',lodCell(p.items)],['c',types(p)],['cg',esc(t(p.group))],['pe',elCell(p.items)]],
+fill('#pt',D.P,p=>[['n',pname(p)],['','<span class="pi" data-pi="'+esc(p.name)+'"></span>'+esc(L(p.en,p.fr))+(p.desc?'<small>'+esc(t(p.desc))+'</small>':'')],['pl cl',lodCell(p.items)],['c',types(p)],['cg',esc(t(p.group))],['pe',elCell(p.items)]],
   p=>t(p.kind)+' '+p.els.flatMap(e=>D.EC[e]||[]).join(' '));
 fill('#rt',N.rules,r=>[['',esc(L(r.rule,r.fr))],['n',esc(r.yes)],['n',esc(r.no)]]);
 fill('#bt',N.builtins,b=>[['n',esc(b.name)],['',esc(L(b.job,b.fr))],['',esc(t(b.ex))]]);
@@ -1192,7 +1194,17 @@ function filter(){
   const u=new URL(location.href); [['cat',cat],['lod',lv],['by',mode==='aff'?'':mode],['mat',mclass]].forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));
   if(u.href!==location.href) history.replaceState(null,'',u);
   $('#qn').textContent=words.length?(hits===1?t('1 match across all lists'):t('{1} matches across all lists',hits)):'';
+  piPut();
 }
+// A drawing of what each parameter means (assets/param-drawings.json, built by names/drawings/build.js), above its label.
+// Loaded after the table; each one draws itself once when it scrolls into view and again on hover.
+let PA=null;
+const pio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('go'); pio.unobserve(e.target) } }),{threshold:.6}):null;
+function piPut(){ if(!PA) return;
+  $('#pt').querySelectorAll('tr:not(.hide) .pi:empty').forEach(s=>{ const a=PA[s.dataset.pi]; if(!a){ s.remove(); return } s.innerHTML=a; if(pio) pio.observe(s) }) }
+{ const l=document.querySelector('link[href*="param-drawings.css"]');
+  if(l) fetch(new URL('param-drawings.json',l.href.split('?')[0])).then(r=>r.json()).then(a=>{ PA=a; piPut() }).catch(()=>{}) }
+$('#pt').addEventListener('mouseover',e=>{ const s=e.target.closest('.pi'); if(s&&!s.contains(e.relatedTarget)){ s.classList.remove('go'); void s.offsetWidth; s.classList.add('go') } });
 function mark(el,w){
   const walk=n=>{ for(const c of [...n.childNodes]){ if(c.nodeType===1){ if(c.tagName!=='MARK'&&c.tagName!=='svg') walk(c); continue }
     const i=fold(c.data).indexOf(w); if(i<0) continue;
