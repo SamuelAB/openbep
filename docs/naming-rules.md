@@ -104,16 +104,16 @@ Revit's own phase names, each with a short code that starts every view name. A p
 
 ### Phase filters
 
-Revit's own names, which every firm knows. Two of Revit's seven are deleted because no drawing needs them, and one is added.
+Revit's own names, which every firm knows. Three of Revit's seven are deleted because no drawing needs them, and one is added.
 
 | Filter | Shows | Use it for | Keep | New | Existing | Demolished | Temporary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `Show All` | New, existing, demolished and temporary elements | Working and checking views | Yes | By category | Overridden | Overridden | Overridden |
 | `Show Complete` | The building as it stands at the end of the view's phase | Existing conditions (view phase `EX`), the finished building | Yes | By category | By category | Not displayed | Not displayed |
-| `Show New` | Only what is built in the view's phase | Schedules and quantities of new work | Yes | By category | Not displayed | Not displayed | Not displayed |
 | `Show Previous + Demo` | Existing and demolished elements | Demolition plans (`009-PLAN-DEMO`) | Yes | Not displayed | Overridden | Overridden | Not displayed |
-| `Show Previous + New` | What stays, and what is new | Plans of a renovation; the default for every other view | Yes | By category | Overridden | Not displayed | Not displayed |
+| `Show Previous + New` | What stays, and what is new | Plans and schedules of a renovation; the default for every other view. To count only new work, a schedule also filters on Phase Created | Yes | By category | Overridden | Not displayed | Not displayed |
 | `Show Existing` | Existing elements that stay, without demolished or new ones | Existing-to-remain plans for coordination and the owner's records | Added | Not displayed | By category | Not displayed | Not displayed |
+| `Show New` | Only what is built in the view's phase | Nothing: `Show Previous + New` shows the new work with what stays around it | Deleted | | | | |
 | `Show Demo + New` | Demolished and new, without what stays | Nothing: a plan without the walls that stay reads wrong | Deleted | | | | |
 | `Show Previous Phase` | Elements of the phase before the view's | Nothing: shows nothing in the first phase, and `Show Complete` in a view of the earlier phase does the job | Deleted | | | | |
 
