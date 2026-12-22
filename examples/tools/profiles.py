@@ -4,7 +4,9 @@ make_examples.py builds a plan from a shared base, then apply() below gives it i
 funding, identifiers and element types, so that no two examples share the same dates or the same people.
 Every name is invented: an initial and a surname, with telephone numbers from the range reserved for fiction (555-01xx).
 """
-import copy, datetime, hashlib, re
+import copy, datetime, hashlib, json, math, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 TM = None    # the translation tables of make_examples.py: {language: {sentence: translation}}
 BASE = None  # the base plans of make_examples.py
@@ -294,7 +296,7 @@ PR = {
  'ville-rue': dict(area='819', sector=S['rue'], codes={1: 'LAND'}, money=(10000, 10, 10, 2000000, 2000000, 10, 60, 145), w=(35, 30, 20, 15, 0, 0)),
  'css-ecole': dict(area='418', sector=S['ecole'], when=('2027-02-01', 13, 2.5, 14), award='qbs', fund=('gov', 'Ministry program for new classrooms (program to confirm)', 'Programme ministériel d’ajout d’espace (programme à confirmer)', '教室増設のための省のプログラム（要確認）'),
       codes={2: 'MEP'}, money=(10000, 10, 10, 1000000, 2000000, 10, 60, 140), w=(30, 35, 15, 20, 0, 0), off=['curtain_wall', 'elevator', 'heat_exchanger']),
- 'sante-bloc-operatoire': dict(area='819', sector=S['sante'], when=('2027-04-05', 15, 2, 22), award='qbs', fund=('capital', 'Quebec Infrastructure Plan (PQI)', 'Plan québécois des infrastructures (PQI)', 'ケベック州インフラ計画（PQI）'),
+ 'sante-bloc-operatoire': dict(gas=True, area='819', sector=S['sante'], when=('2027-04-05', 15, 2, 22), award='qbs', fund=('capital', 'Quebec Infrastructure Plan (PQI)', 'Plan québécois des infrastructures (PQI)', 'ケベック州インフラ計画（PQI）'),
       codes={2: 'MEP'}, money=(30000, 10, 12, 5000000, 10000000, 10, 180, 170), w=(25, 25, 15, 20, 15, 0), on=['vav_box', 'generator', 'specialty_equipment', 'comm_security_device'], off=['curtain_wall', 'roof', 'boiler']),
  'train-grande-vitesse': dict(build='ccp', area='514', sector=S['rail'], when=('2027-05-03', 30, 6, 66), close=4, award='collab', fund=('gov', 'Government appropriations, by phase', 'Crédits gouvernementaux, par phase', '政府予算（段階別）'),
       codes={0: 'RAIL', 1: 'STRUCT', 2: 'SYS', 3: 'CIVIL'}, money=(100000, 10, 15, 25000000, 50000000, 20, 600, 185), w=(25, 25, 20, 10, 20, 0)),
@@ -321,7 +323,7 @@ PR = {
       codes={2: 'MEP'}, build='db', money=(50000, 5, 5, 10000000, 25000000, 5, 200, 180), w=(20, 20, 35, 15, 10, 0), on=['generator', 'transformer', 'distribution_board', 'cable_carrier', 'chiller', 'cooling_tower', 'comm_security_device'], off=['boiler', 'water_heater', 'curtain_wall', 'window', 'furniture_casework', 'elevator', 'ramp', 'ceiling', 'stair']),
  'bureaux-logements': dict(area='514', sector=S['conv'], when=('2027-04-19', 12, 1, 23), award='qp', fund=('capital', 'Developer’s equity and construction loan', 'Mise de fonds du promoteur et prêt à la construction', '開発事業者の自己資金と建設融資'),
       codes={2: 'MEP', 3: 'SURV'}, money=(15000, 10, 12, 3000000, 5000000, 10, 120, 150), w=(30, 25, 25, 10, 5, 5), on=['vav_box', 'cooling_tower'], off=['footing', 'site_terrain', 'paving_parking', 'utility_pipe', 'utility_structure', 'boiler', 'ramp']),
- 'on-hospital-p3': dict(pool='ca', area='416', sector=S['tourh'], when=('2027-04-05', 18, 1, 44), award='qp', fund=('p3', 'Project company financing, repaid by monthly payments over 30 years', 'Financement de la société de projet, remboursé par paiements mensuels sur 30 ans', 'プロジェクト会社の資金調達、30年間の月次支払で返済'),
+ 'on-hospital-p3': dict(gas=True, pool='ca', area='416', sector=S['tourh'], when=('2027-04-05', 18, 1, 44), award='qp', fund=('p3', 'Project company financing, repaid by monthly payments over 30 years', 'Financement de la société de projet, remboursé par paiements mensuels sur 30 ans', 'プロジェクト会社の資金調達、30年間の月次支払で返済'),
       build='db', bld=('HOSP-TWR-C', 'Municipal property roll number (example)'), money=(100000, 10, 5, 25000000, 50000000, 20, 500, 185), w=(25, 20, 20, 25, 10, 0), on=['pile', 'generator', 'chiller', 'cooling_tower', 'vav_box', 'specialty_equipment', 'comm_security_device']),
  'bc-school-timber': dict(pool='ca', area='604', sector=S['bois'], when=('2027-01-18', 12, 1, 15), award='qp', fund=('gov', 'Provincial school capital program', 'Programme provincial d’immobilisations scolaires', '州の学校施設整備プログラム'),
       build='cm', money=(15000, 10, 7, 2000000, 5000000, 10, 80, 160), w=(30, 25, 20, 15, 10, 0), on=['beam', 'structural_member', 'structural_column'], off=['elevator', 'boiler', 'curtain_wall', 'heat_exchanger']),
@@ -336,6 +338,56 @@ PR = {
  'us-retail-store': dict(pool='us', area='214', sector=None, when=('2027-01-11', 5, 1.5, 8), close=1, award='low', fund=('capital', 'Owner’s store opening program', 'Programme d’ouverture de magasins du propriétaire', '発注者の出店計画'),
       bld=('TX-P45-118', 'County appraisal district parcel ID (example)'), money=(10000, 10, 4, 1000000, 2000000, 7, 24, 150), w=(20, 20, 45, 10, 0, 5), on=['vav_box'], off=['elevator', 'stair', 'ramp', 'boiler', 'heat_exchanger', 'railing', 'curtain_wall']),
 }
+
+
+def staff(P, ex):
+    """Weekly hours that answer the plan's own estimate, instead of one team's hours copied everywhere.
+
+    The estimate (hours per role, and each discipline's share of the coordination) comes from the Builder, through the
+    example's sheet; it depends on the BIM uses, not on the people. On the two largest project sizes the team sets a higher
+    benchmark (P['need']), as step 7 invites it to. Every coordinator then gets the hours of the disciplines their firm
+    models, and the other roles share what their role needs, with about 10 % in hand."""
+    f = os.path.join(os.path.dirname(HERE), 'sheets', 'en', ex + '.json')
+    team = json.load(open(f, encoding='utf-8')).get('team') if os.path.exists(f) else None
+    if not team:
+        return
+    hrs = 37.5 if P.get('country') in (None, '', 'ca') else 40
+    up = lambda h, least=10: min(100, max(least, 5 * math.ceil(h / hrs * 20 - 0.01)))
+    big = {'large': 1.3, 'major': 1.7}.get(P['project'].get('size'), 1)
+    base, split, ppl = team['need'], team['split'], P['people']
+    need = {r: round(h * big) for r, h in base.items()}
+    if big > 1:
+        P['need'] = dict(need)
+    share = lambda v, k: sum(w for d, w in split.items() if str((P['resp'].get(d) or {}).get(k, '')) == str(v))
+    # someone answers for every discipline, except where the example's story is that nobody does
+    have = {str(x['firm']) for x in ppl if x['role'] == 'coord'}
+    if ex != 'us-retail-store':
+        for i in range(len(P['firms'])):
+            if share(i, 'des') and str(i) not in have:
+                add_person(P, i, 'coord', 10)
+    for x in ppl:
+        if x['firm'] == 'c' and x['role'] == 'scan':   # the surveyor works for the civil or survey firm, not for a contractor yet to be named
+            civ = (P['resp'].get('civil') or P['resp'].get('str') or {}).get('des')
+            sv = next((i for i, g in enumerate(P['firms']) if g.get('code') == 'SURV'), None)
+            x['firm'] = int(sv if sv is not None else civ)
+    extra = 3   # after the estimate, the Builder adds the coordination hours of the exports the plan asks for
+    for x in list(ppl):
+        if x['role'] != 'coord' or (ex, x['skill']) == ('css-ecole', 'junior'):   # the story: one day a week
+            continue
+        s = share(x['firm'], 'des')
+        if ex == 'us-retail-store' and x['firm'] == 0:   # the story: the architect coordinates for the engineers too
+            s += share(1, 'des') + share(2, 'des')
+        n = sum(1 for y in ppl if y['role'] == 'coord' and y['firm'] == x['firm'])
+        h = 1.1 * (need.get('coord', 0) + extra) * s / n
+        if h > hrs and n == 1:   # more than one person's week: the firm names a second coordinator
+            add_person(P, x['firm'], 'coord', up(h / 2))
+            h /= 2
+        x['pct'] = up(h) if s else 20   # the builder's own coordinator checks the others
+    for r in {x['role'] for x in ppl} - {'coord', 'mod'}:
+        who = [x for x in ppl if x['role'] == r]
+        tot = sum(x['pct'] for x in who) or 1
+        for x in who:
+            x['pct'] = up(1.1 * need[r] * x['pct'] / tot, 5 if r in ('sec', 'code', 'viz') else 10) if r in need else min(x['pct'], 10)
 
 
 def apply(P, ex):
@@ -412,6 +464,16 @@ def apply(P, ex):
     for v in (P.get('cls') or {}).values():   # the owner's own coding fields, without the note that asks for their name
         if is_open(v.get('pn')):
             v['pn'] = title(P, v['pn'])
+    if pr.get('gas'):   # hospitals: medical gases have their own rows in the LOD matrix
+        P['discX'] = [{'id': 'medgas', 'n': t3(L, 'Medical gases', 'Gaz médicaux', '医療ガス'), 'el': [
+            [t3(L, 'Sources, manifolds and alarm panels', 'Centrales, rampes et panneaux d’alarme', '供給源、マニホールド、警報盤'), '—,200,300,350,300'],
+            [t3(L, 'Medical gas piping and zone valves', 'Tuyauterie et vannes de zone de gaz médicaux', '医療ガス配管と区域遮断弁'), '—,—,300,350,300'],
+            [t3(L, 'Outlets and ceiling service units', 'Prises et bras plafonniers', 'アウトレットと天井供給ユニット'), '—,200,300,350,300']]}]
+        P['resp']['medgas'] = dict(P['resp']['plumb'])
+        old = next((r for r in P['records'] if r.get('disc') == 'mech'), None)
+        if old:   # the existing building's ventilation and medical gas drawings
+            P['records'].append(dict(old, disc='medgas'))
+    staff(P, ex)
     if pr.get('area'):
         cast_people(P, pr, ex)
     return P

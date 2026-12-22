@@ -608,7 +608,7 @@ only:ja-->
   </div>
   <h3 id="views-name" data-i18n>How a view name reads</h3>
   <div class="fig"><div class="anat" id="anat"></div>
-    <p class="cap" data-i18n>Pattern <code id="vp"></code>. A view with no level ends with what tells it apart (<code>N-CON-SECT-STAIR-01</code>); design options are optional: only a project that uses them ends those view names with <code>-OPT1</code>, <code>-OPT2</code>; a person's own views go in their own set (<code>N-Z-USER-SAM-PLAN-2ND-FLR</code>). Drafting views have no phase, so <code>DRAFT</code> takes its place: <code>DRAFT-CON-DET-PARAPET</code> (a proposal). Title on Sheet carries the printed title, so the codes never reach the drawings.</p></div>
+    <p class="cap" data-i18n>Pattern <code id="vp"></code>. A view with no level ends with what tells it apart (<code>N-CON-SECT-STAIR-01</code>); design options are optional: only a project that uses them ends those view names with <code>-OPT1</code>, <code>-OPT2</code>; a person's own views go in their own set (<code>N-Z-USER-SAM-PLAN-2ND-FLR</code>). Drafting views have no phase, so <code>DRAFT</code> takes its place: <code>DRAFT-CON-DET-PARAPET</code>. Title on Sheet carries the printed title, so the codes never reach the drawings.</p></div>
   <h3 id="views-browser" data-i18n>How the project browser groups them</h3>
   <p class="note" data-i18n>Click a view in the example browser to open it.</p>
   <div class="browse">
@@ -1138,7 +1138,7 @@ fill('#bt',N.builtins,b=>[['n',esc(b.name)],['',esc(L(b.job,b.fr))],['',esc(t(b.
 cards('#dct',N.disc,d=>'<div class="row"><span class="pic">'+ART.ico(d.code)+'</span>'+'<code class="k s">'+esc(d.code)+'</code></div><div class="nm s">'+esc(L(d.en,d.fr))+'</div>',()=>'discipline');
 fill('#pht',N.phases,x=>[['n',esc(x.code)],['',esc(L(x.en,x.fr))]]);
 fill('#lvt',N.levels,x=>[['n',esc(x.code)],['',esc(L(x.en,x.fr))],['',esc(t(x.story))]]);
-fill('#bpt',N.browser,x=>[['c',esc(x.n)],['',esc(x.p)],['',esc(t(x.by))]]);
+fill('#bpt',N.browser,x=>[['c',esc(t(x.n))],['',x.p.includes(' (OpenBEP shared parameter)')?esc(t('{1} (OpenBEP shared parameter)',x.p.split(' (')[0])):esc(t(x.p))],['',esc(t(x.by))]]);
 $('#tp').textContent=N.template; $('#te').textContent=N.templateEx;
 // Section through the example building, drawn to scale: storeys solid, levels in between dashed.
 // Labels that would touch are moved apart and joined to their level by a short leader.
@@ -1286,7 +1286,7 @@ $('#tiles').innerHTML=[
   ['#lines','LINES',t('Lines'),t('{1} patterns, {2} pens',G.patterns.length,G.pens.length)],
   ['#text','TEXT',t('Text and dimensions'),t('{1} text types, {2} dimension types',G.text.length,G.dims.length)],
   ['#families','FAMS',t('Families'),t('{1} families, {2} wall and floor types',D.F.length,D.C.length)]
-].map(([h,ic,l,s])=>'<a href="'+h+'"><span class="pic">'+ART.ico(ic)+'</span><b>'+esc(l)+'</b><small>'+esc(s)+'</small></a>').join('');
+].map(([h,ic,l,s])=>'<a hre'+'f="'+h+'"><span class="pic">'+ART.ico(ic)+'</span><b>'+esc(l)+'</b><small>'+esc(s)+'</small></a>').join('');
 // Contents column: every section and its sub-headings, the one on screen highlighted.
 (function(){ const ol=$('#sidelist'), secs=[...document.querySelectorAll('main section')].filter(s=>!off(s.firstElementChild));
   ol.innerHTML=secs.map(s=>{ const h=s.querySelector('h2'), subs=[...s.querySelectorAll('h3[id]')];

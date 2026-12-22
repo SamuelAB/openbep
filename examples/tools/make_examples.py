@@ -62,6 +62,8 @@ def words(s):
         return False
     if re.fullmatch(r'[A-ZÉÈ]\. \S+', s):   # an initial and a surname reads the same in every language
         return False
+    if re.fullmatch(r'(?:—|\d+)(?:,(?:—|\d+))+', s):   # levels of a LOD matrix row
+        return False
     return bool(re.search(r'[^\x00-\x7f]|\s|[A-Z]', s))
 
 
