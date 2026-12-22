@@ -434,6 +434,8 @@ def apply(P, ex):
         assert sum(pr['w']) == 100, ex
     if P['project'].get('sensitivity') not in (None, 'public', 'normal') and ex != 'japon-entrepot':
         c['cyber'] = max(1000000, (c.get('pl') or 2000000) // 2)
+    if P['project'].get('deliv') == 'ipd':   # one agreement: errors are paid from the shared risk pool
+        c['coErr'] = 'pool'
     if P['project'].get('deliv') in ('db', 'ccp', 'ppp', 'pppm') and ex != 'japon-entrepot':
         c.setdefault('lev', {}).update(licence=True, bepAcc=True)
         if P['project']['deliv'] in ('ppp', 'pppm'):
