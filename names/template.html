@@ -407,6 +407,7 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 .cps{width:100%;height:auto;display:block;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
 .cps .cpb{fill:none;stroke:#14201D;stroke-width:.8}.cps .cpm{stroke:var(--accent);stroke-width:2.5}
 .lay{list-style:none;margin:2px 0 0;padding:0;font-size:12px}.lay li{display:flex;gap:6px;align-items:center;margin:2px 0}
+.codes{list-style:none;margin:4px 0 0;padding:0;font-size:13px}.codes li{margin:3px 0}.codes code{font-weight:600;margin-right:4px}
 .lay .mat{width:16px;height:16px}.lay code{font-size:11.5px;flex:1;min-width:0;overflow-wrap:anywhere}.lay span{color:var(--muted);white-space:nowrap}
 /* Sheets */
 .shm{width:72px;height:auto;flex:none}
@@ -733,7 +734,7 @@ only:fr-->
 <section id="lines" data-ico="LINES">
   <div class="shead">
     <div><h2 data-i18n>Lines</h2>
-    <p class="note" data-i18n>Revit's own metric line weights stay unchanged; the standard fixes the patterns, the styles and which pen each category uses. Lengths are on paper.</p></div>
+    <p class="note" data-i18n>Revit's own 16 pens stay exactly as Revit ships them; the standard fixes the patterns, the styles and which pen each category uses. Lengths are on paper.</p></div>
     <div class="dls"><a class="btn dl" href="openbep-lines.csv" download data-i18n>Lines (.csv)</a></div>
   </div>
   <h3 id="lines-patterns" data-i18n>Line patterns</h3>
@@ -743,8 +744,14 @@ only:fr-->
   <p class="note" data-i18n>Named <code>OB_&lt;pen&gt;_&lt;Pattern&gt;</code>, one per pen where needed. Site services drawn as lines add <code>_OH</code> (overhead) or <code>_UG</code> (underground), for example <code>OB_2_Hidden_UG</code>. Examples from the standard:</p>
   <div class="tw"><table><thead><tr><th data-i18n>Name</th><th data-i18n>Looks like (1:100)</th><th data-i18n>Pen</th><th data-i18n>Pattern</th></tr></thead><tbody id="lst"></tbody></table></div>
   <h3 id="lines-pens" data-i18n>Pens (mm on paper)</h3>
-  <p class="note" data-i18n>Each line is drawn six times its printed width, so a 0.50 mm pen shows 3 px thick. The same pen prints thinner as the scale gets smaller.</p>
+  <p class="note" data-i18n>Revit has 16 pens, and OpenBEP keeps every width exactly as Revit ships it: nothing to edit in a firm's template. A model pen prints thinner as the scale gets smaller. Each line is drawn four times its printed width, so a 0.50 mm pen shows 2 px thick. Pens 9 to 16 are in every Revit project, but no OpenBEP category uses them.</p>
   <div class="tw"><table><thead><tr><th data-i18n>Pen</th><th>1:10</th><th>1:20</th><th>1:50</th><th>1:100</th><th>1:200</th><th>1:500</th><th data-i18n>Used for</th></tr></thead><tbody id="pnt"></tbody></table></div>
+  <h3 id="lines-pens-imperial" data-i18n>Pens in imperial projects (inches on paper)</h3>
+  <p class="note" data-i18n>Revit's imperial default, for projects drawn in feet and inches, mostly in the US. Same pen numbers and the same jobs. Revit can't print thinner than 0.003 in.</p>
+  <div class="tw"><table><thead><tr><th data-i18n>Pen</th><th>1"=1'-0"</th><th>1/2"=1'-0"</th><th>1/4"=1'-0"</th><th>1/8"=1'-0"</th><th>1/16"=1'-0"</th><th>1/32"=1'-0"</th></tr></thead><tbody id="pni"></tbody></table></div>
+  <h3 id="lines-pens-annotation" data-i18n>Annotation pens</h3>
+  <p class="note" data-i18n>Tags, dimensions, leaders, section heads and title blocks: one width per pen at every scale, as Revit ships it. The metric default is heavy, so annotation uses pens 1 to 3 in metric projects. Revit always uses pen 1 for cut and surface patterns and pen 2 for ceiling patterns, with no setting to change it, so those two stay thin.</p>
+  <div class="tw"><table><thead><tr><th data-i18n>Pen</th><th data-i18n>Metric (mm)</th><th data-i18n>Imperial (in)</th></tr></thead><tbody id="pna"></tbody></table></div>
   <h3 id="lines-objects" data-i18n>Object styles</h3>
   <div class="tw"><table><thead><tr><th data-i18n>Category</th><th data-i18n>Projection pen</th><th data-i18n>Cut pen</th><th data-i18n>Pattern</th></tr></thead><tbody id="ost"></tbody></table></div>
 </section>
@@ -772,9 +779,48 @@ only:fr-->
     <div class="dls"><a class="btn dl" href="openbep-families.csv" download data-i18n>Families (.csv)</a></div>
   </div>
   <div class="grid" style="--cw:240px" id="ft"></div>
-  <h3 id="families-compositions" data-i18n>Wall, floor, roof and ceiling types</h3>
-  <p class="note" data-i18n>Named <code>OB_&lt;Kind&gt;_&lt;Function&gt;_&lt;Build-up&gt;_&lt;total mm&gt;</code>. Each drawing is the build-up to scale, outside or top first, each layer in its material's cut pattern. Thin membranes are drawn as a line. The layers are a starting point: the designer sets the ones the project needs.</p>
-  <div class="grid" style="--cw:300px" id="cpt"></div>
+</section>
+
+<section id="assemblies" data-ico="FAMS">
+  <div class="shead">
+    <div><h2 data-i18n>Wall, floor, roof and ceiling types</h2>
+    <p class="note" data-i18n>Firms keep 50 or 100 wall types, and a wall built in Montreal is not the one built in Houston. So the type name spells the build-up: anyone can read what the wall is, two firms that build the same wall give it the same name, and the list sorts by kind, then use, then layers. Walls, floors, roofs and ceilings each have their own codes and their own list.</p></div>
+    <div class="dls"><a class="btn dl" href="https://github.com/SamuelAB/openbep/blob/main/library/compositions.csv" data-i18n>Types (.csv)</a><a class="btn dl" href="https://github.com/SamuelAB/openbep/blob/main/library/assembly-codes.csv" data-i18n>Codes (.csv)</a></div>
+  </div>
+  <h3 id="assemblies-name" data-i18n>How a type name reads</h3>
+  <div class="fig"><div class="anat" id="anat2"></div>
+    <p class="cap" data-i18n>Pattern <code>OB_&lt;Kind&gt;_&lt;Use&gt;_&lt;Layers&gt;_&lt;Ratings&gt;_&lt;total mm&gt;</code>. Layers go in the order they are built: walls from outside to inside, floors, roofs and ceilings from top to bottom. Each layer is its code and its thickness in mm (<code>GypX16</code>); a membrane is its code alone (<code>AVB</code>), since Revit gives it no thickness. Ratings appear only when the type is rated. Sizes are in mm in every country, rounded to the mm, so one assembly has one name on both sides of the border; in a project set to feet and inches, Revit still shows the thickness in inches.</p></div>
+  <h3 id="assemblies-codes" data-i18n>Codes</h3>
+  <p class="note" data-i18n>The use code comes right after the kind. A code a project needs and this list lacks is added to the project's own list and reported at handover, like any <code>OB_X_</code> addition.</p>
+  <div class="grid" style="--cw:230px" id="acu"></div>
+  <h4 data-i18n>Layer codes</h4>
+  <div class="tw"><table><thead><tr><th data-i18n>Code</th><th data-i18n>Layer</th><th data-i18n>Material it uses</th></tr></thead><tbody id="acl"></tbody></table></div>
+  <h4 data-i18n>Ratings</h4>
+  <div class="tw"><table><thead><tr><th data-i18n>Code</th><th data-i18n>Meaning</th></tr></thead><tbody id="acr"></tbody></table></div>
+  <h3 id="assemblies-region" data-i18n>Canada, the US and the climate</h3>
+  <p class="note" data-i18n>The rule is the same everywhere. What changes is the build-up, and the name shows it: a colder place adds insulation layers or makes them thicker, and a hot, humid place leaves out the inside vapour barrier. Each type also says where it is built in its Region and Climate columns.</p>
+  <div class="tw"><table><thead><tr><th data-i18n>What</th><th data-i18n>Canada</th><th data-i18n>United States</th><th data-i18n>In the name</th></tr></thead><tbody>
+    <tr><td data-i18n>Wood studs</td><td data-i18n>38 x 89 and 38 x 140 mm</td><td data-i18n>2x4 and 2x6 (the same lumber: 3-1/2 and 5-1/2 in)</td><td><code>WoodStud89</code>, <code>WoodStud140</code></td></tr>
+    <tr><td data-i18n>Steel studs</td><td>92, 152 mm</td><td>3-5/8, 6 in</td><td><code>SteelStud92</code>, <code>SteelStud152</code></td></tr>
+    <tr><td data-i18n>Gypsum board</td><td>12.7, 15.9 mm</td><td>1/2, 5/8 in</td><td><code>Gyp13</code>, <code>GypX16</code></td></tr>
+    <tr><td data-i18n>Brick veneer</td><td data-i18n>90 mm (metric modular)</td><td data-i18n>3-5/8 in (92 mm, modular)</td><td><code>Brick90</code>, <code>Brick92</code></td></tr>
+    <tr><td data-i18n>Climate zones</td><td data-i18n>National Building Code zones 4 to 8, by heating degree-days</td><td data-i18n>IECC zones 0 to 8, with A (moist), B (dry) or C (marine)</td><td data-i18n>Not in the name: the insulation layers show it (<code>XPS50</code>, <code>XPS100</code>). The zone goes in the Climate column.</td></tr>
+    <tr><td data-i18n>Vapour barrier</td><td data-i18n>On the warm side in most of the country</td><td data-i18n>Warm side in the north; often none inside in hot, humid places</td><td><code>VB</code>, <code>AVB</code></td></tr>
+    <tr><td data-i18n>Fire rating</td><td data-i18n>Tested to CAN/ULC-S101, listed by ULC</td><td data-i18n>Tested to ASTM E119 or UL 263, listed by UL</td><td data-i18n><code>FRR60</code> in minutes in both; the listed design number goes in the type's data, not its name</td></tr>
+  </tbody></table></div>
+  <h3 id="assemblies-walls" data-i18n>Walls</h3>
+  <p class="note" data-i18n>Drawn as a cut through the wall: outside on the left, inside on the right. An interior wall reads from one face to the other.</p>
+  <div class="grid" style="--cw:300px" id="cpw"></div>
+  <h3 id="assemblies-floors" data-i18n>Floors</h3>
+  <p class="note" data-i18n>Drawn as a cut through the floor: top of the finish at the top. A finish modelled as its own floor on top of the structure uses <code>FIN</code>, so the structural floor keeps one type on every storey.</p>
+  <div class="grid" style="--cw:300px" id="cpf"></div>
+  <h3 id="assemblies-roofs" data-i18n>Roofs</h3>
+  <p class="note" data-i18n>Drawn as a cut through the roof: the weather side at the top.</p>
+  <div class="grid" style="--cw:300px" id="cpr"></div>
+  <h3 id="assemblies-ceilings" data-i18n>Ceilings</h3>
+  <p class="note" data-i18n>Drawn as a cut through the ceiling: the side facing the room at the bottom.</p>
+  <div class="grid" style="--cw:300px" id="cpc"></div>
+  <p class="note" data-i18n>Every type is a starting point with common layers, so a model has real materials and thicknesses from LOD 200. The designer replaces the layers with the project's own, and the name follows. The Revit add-in builds these types in a project or template from the list.</p>
 </section>
 
 <div class="src note">
@@ -983,7 +1029,8 @@ const parseDash=s=>{ if(/continuous/.test(s)) return []; const out=[]; String(s)
   m=p.match(/([\d.]+) gap/); if(m) out.push(+m[1]) }); return out };
 const pattern=(dash,k,w)=>{ const d=parseDash(dash).map(x=>x*(k||4)); return svg('0 0 220 12','<path class="ln" stroke-width="'+(w||1.6)+'" '+(d.length?'stroke-dasharray="'+d.join(' ')+'"':'')+' stroke-linecap="'+(d.includes(0.04)||/dot/.test(dash)?'round':'butt')+'" d="M2 6H218"/>','lns') };
 // Pen width on paper drawn at 6 px per mm (a 0.50 mm pen is 3 px); the number beside it is the real width.
-const pen=mm=>{ const w=Math.max(0.3,parseFloat(mm)*6); return svg('0 0 46 10','<path class="ln" stroke-width="'+w+'" d="M2 5H44"/>','pen') };
+// A pen drawn four times its printed width; the drawing grows with the heavy pens instead of clipping them.
+const pen=mm=>{ const w=Math.max(0.3,parseFloat(mm)*4), h=Math.max(10,Math.ceil(w)+4); return '<svg viewBox="0 0 46 '+h+'" class="pen" style="height:'+h+'px" aria-hidden="true" focusable="false"><path class="ln" stroke-width="'+w+'" d="M2 '+h/2+'H44"/></svg>' };
 // ---------- Dimensions and arrowheads ----------
 const dim=name=>svg('0 0 160 44',{
   OB_Dim_Linear_mm:'<path class="t" d="M20 36V10M140 36V10"/><path class="dl" d="M20 16H140"/><path class="tk" d="M16 20l8-8M136 20l8-8"/><text class="dt" x="80" y="12">3600</text>',
@@ -1182,19 +1229,37 @@ const penAt=(p,col)=>{ const r=G.pens.find(x=>x.pen===p); return r?r.w[col]:'0.2
 const patOf=n=>(G.patterns.find(x=>x.name==='OB_'+n)||{dash:'continuous'}).dash;
 fill('#lst',G.styles,s=>{ const [,p,n]=s.split('_'); return [['n',esc(s)],['art',ART.pattern(patOf(n),4,parseFloat(penAt(p,3))*6)],['c',esc(p)],['','OB_'+esc(n)]] });
 fill('#pnt',G.pens,x=>[['c',esc(x.pen)],...x.w.map(w=>['c',ART.pen(w)+esc(w)]),['',esc(L(x.use,x.fr))]],()=>'pen');
+fill('#pni',G.pens,x=>[['c',esc(x.pen)],...x.in.map(w=>['c',ART.pen(parseFloat(w)*25.4)+esc(w)])],()=>'pen');
+fill('#pna',G.pens,x=>[['c',esc(x.pen)],['c',ART.pen(x.an)+esc(x.an)],['c',ART.pen(parseFloat(x.ani)*25.4)+esc(x.ani)]],()=>'pen');
 fill('#ost',G.objects,x=>[['',esc(t(x.cat))],['c',esc(x.proj)],['c',esc(x.cut)],['',esc(x.pat)]]);
 fill('#tt',G.text,x=>[['n',esc(x.name)],['art','<span class="tsample'+(/^Arial$/.test(x.font)?' arial':'')+'" style="font-size:'+(parseFloat(x.h)*4)+'px;font-weight:'+(/Bold/.test(x.name)?700:400)+'">A-001 2015</span>'],['',esc(x.font)],['c',esc(x.h)],['',esc(L(x.use,x.fr))]]);
 fill('#dt',G.dims,d=>[['n',esc(d.name)],['art',ART.dim(d.name)],['',esc(d.units)],['n',esc(d.text)],['',esc(t(d.use))]]);
 fill('#at',G.arrows,a=>[['n',esc(a)],['art',ART.arrow(a)]]);
 cards('#ft',D.F,f=>'<div class="row"><span class="pic">'+ART.ico(/Casework/.test(f.name)?'Casework':f.el)+'</span><div><code class="k s" style="font-size:12.5px">'+esc(f.name).replace(/_/g,'_<wbr>')+'</code>'+(FR&&f.fr?'<div class="sub s">'+esc(f.fr)+'</div>':'')+'</div></div><div class="nm s">'+esc(t(f.el))+'</div><div class="sub s">'+esc(f.types.join(', '))+'</div>');
-// Compositions: the layers to scale, outside (or top) first, in each material's class pattern.
+// Wall, floor, roof and ceiling types: each drawn to scale as a cut through it, in each material's class pattern.
+// Walls stand up (outside on the left); floors, roofs and ceilings lie flat (top at the top), as they are built.
 const clsOf=m=>(String(m).split('_')[1]||'Generic');
-cards('#cpt',D.C,c=>{ const tot=c.layers.reduce((a,l)=>a+l.mm,0)||1, W=280; let x=4;
-  const bands=c.layers.map(l=>{ const w=l.mm?Math.max(3,l.mm/tot*(W-8)):0, cl=clsOf(l.mat);
-    const r=w?'<rect x="'+x+'" y="4" width="'+w+'" height="52" fill="url(#mp-'+cl+')"/><rect class="cpb" x="'+x+'" y="4" width="'+w+'" height="52"/>':'<path class="cpm" d="M'+x+' 4V56"/>'; x+=w; return r }).join('');
-  return ART.svg('0 0 288 60',bands,'cps')+'<div class="row" style="justify-content:space-between"><code class="k s" style="font-size:12.5px">'+esc(c.name).replace(/_/g,'_<wbr>')+'</code><span class="series-tag">'+esc(c.code)+'</span></div>'+
-    (FR&&c.fr?'<div class="nm s">'+esc(c.fr)+'</div>':'')+'<div class="sub s">'+esc(t(c.kind))+(c.fn?' · '+esc(t(c.fn)):'')+'</div>'+
-    '<ol class="lay">'+c.layers.map(l=>'<li>'+ART.mat(clsOf(l.mat))+'<code class="s">'+esc(l.mat)+'</code><span>'+(l.mm?esc(l.mm)+' mm':'')+'</span></li>').join('')+'</ol>' },c=>'composition '+c.layers.map(l=>l.fr).join(' '));
+const WHERE={CA:'Canada',US:'United States',Any:'Anywhere'};
+const cutDrawing=c=>{ const tot=c.layers.reduce((a,l)=>a+l.mm,0)||1;
+  if(c.kind==='Wall'){ const W=280; let x=4;
+    return ART.svg('0 0 288 60',c.layers.map(l=>{ const w=l.mm?Math.max(3,l.mm/tot*(W-8)):0, cl=clsOf(l.mat);
+      const r=w?'<rect x="'+x+'" y="4" width="'+w+'" height="52" fill="url(#mp-'+cl+')"/><rect class="cpb" x="'+x+'" y="4" width="'+w+'" height="52"/>':'<path class="cpm" d="M'+x+' 4V56"/>'; x+=w; return r }).join(''),'cps') }
+  const H=Math.min(88,Math.max(28,tot/4)); let y=4;   // thicker build-ups draw taller, up to a limit
+  const steep=/^OB_Roof_STEEP_/.test(c.name), lift=steep?Math.round(280*0.36):0;   // a sloped roof is drawn at its slope (about 8:12)
+  return ART.svg('0 0 288 '+(H+8+lift),(steep?'<g transform="translate(0 '+lift+') skewY(-20)">':'<g>')+c.layers.map(l=>{ const h=l.mm?Math.max(3,l.mm/tot*H):0, cl=clsOf(l.mat);
+    const r=h?'<rect x="4" y="'+y+'" width="280" height="'+h+'" fill="url(#mp-'+cl+')"/><rect class="cpb" x="4" y="'+y+'" width="280" height="'+h+'"/>':'<path class="cpm" d="M4 '+y+'H284"/>'; y+=h; return r }).join('')+'</g>','cps') };
+const asmCard=c=>cutDrawing(c)+'<div class="row" style="justify-content:space-between"><code class="k s" style="font-size:12.5px">'+esc(c.name).replace(/([_-])/g,'$1<wbr>')+'</code><span class="series-tag">'+esc(c.code)+'</span></div>'+
+  (FR&&c.fr?'<div class="nm s">'+esc(c.fr)+'</div>':'')+'<div class="sub s">'+esc(t(WHERE[c.reg]))+(c.clim!=='Any'?' · '+esc(t(c.clim)):'')+'</div>'+
+  '<div class="sub s">'+esc(t(c.desc))+'</div>'+
+  '<ol class="lay">'+c.layers.map(l=>'<li>'+ART.mat(clsOf(l.mat))+'<code class="s">'+esc(l.mat)+'</code><span>'+(l.mm?esc(l.mm)+' mm':'')+'</span></li>').join('')+'</ol>';
+[['#cpw','Wall'],['#cpf','Floor'],['#cpr','Roof'],['#cpc','Ceiling']].forEach(([id,k])=>cards(id,D.C.filter(c=>c.kind===k),asmCard,c=>'composition '+c.reg+' '+c.layers.map(l=>l.fr).join(' ')));
+{ const AC=D.AC, K={Wall:'Walls',Floor:'Floors',Roof:'Roofs',Ceiling:'Ceilings'};
+  cards('#acu',Object.keys(K),k=>'<div class="nm s">'+esc(t(K[k]))+'</div><ul class="codes">'+AC.filter(x=>x.part==='Type'&&x.kind===k).map(x=>'<li><code>'+esc(x.code)+'</code> '+esc(t(x.en))+'</li>').join('')+'</ul>',()=>'codes');
+  fill('#acl',AC.filter(x=>x.part==='Layer'||x.part==='Membrane'),x=>[['n',esc(x.code)+(x.part==='Membrane'?'':'<span class="sub">&lt;mm&gt;</span>')],['',esc(t(x.en))],['n',esc(x.mat)]]);
+  fill('#acr',AC.filter(x=>x.part==='Rating'),x=>[['n',esc(x.code)],['',esc(t(x.en))]]);
+  const ex='OB_Wall_INT_GypX16-SteelStud92-GypX16_FRR60_STC45_124'.split('_'),
+    segs=[[ex[0]+'_'+ex[1],t('Kind')],[ex[2],t('Use')],[ex[3],t('Layers, each code and mm')],[ex[4]+'_'+ex[5],t('Ratings, when rated')],[ex[6],t('Total mm')]];
+  $('#anat2').innerHTML=segs.map(([v,l],k)=>'<div class="seg p'+(k+1)+'"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>').join('<div class="dash">_</div>') }
 const groups=[...new Set(D.P.map(p=>p.group))].sort();
 $('#pg').insertAdjacentHTML('beforeend',groups.map(g=>'<option value="'+esc(g)+'">'+esc(t(g))+'</option>').join(''));
 // Revit categories (English Revit names) of the element types that carry parameters.

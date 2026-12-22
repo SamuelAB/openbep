@@ -25,7 +25,7 @@ National Defence's [CAD/BIM Standard 2.3](https://cafnet.dcc-cdc.gc.ca/cad_bim_g
 
 | Topic | DND Standard 2.3 | This standard | Why we differ |
 | --- | --- | --- | --- |
-| Pen widths | 6 preferred: 0.09 (grids), 0.18, 0.25, 0.35, 0.50, 0.70 | Revit's own metric table, pens 1 to 7 | No template edits; Revit thins lines at small scales by itself |
+| Pen widths | 6 preferred: 0.09 (grids), 0.18, 0.25, 0.35, 0.50, 0.70 | Revit's own 16 pens, unchanged; drawings use pens 1 to 8 | No template edits; Revit thins lines at small scales by itself |
 | Colour | Never sets the printed width | Same |  |
 | Line patterns | `DND_DOT`, `DND_DASHED_SHORT`, `DND_CENTER_DASH` and others | `OB_Dot`, `OB_Hidden`, `OB_Centre` | Same set, OB\_ names |
 | Service lines | About 130 named line types with letters in the line (W, SAN, G) | Revit systems and tags, see Service lines below | Revit line patterns can't hold text |
@@ -52,26 +52,80 @@ The same rules as the [parameter dictionary](parameter-dictionary.md): names are
 
 ## Line types
 
-We keep Revit's own metric line weight table unchanged, so a firm's template needs no edits and nothing drifts between projects. The standard only fixes which pen each category uses. Colour never sets the printed weight.
+Revit has 16 pens, numbered 1 to 16, on three tabs of its Line Weights dialog (Manage › Additional Settings › Line Weights): model, perspective and annotation. Pens can't be added or removed. We keep every width exactly as Revit ships it, so a firm's template needs no edits and nothing drifts between projects. The standard only fixes which pen each category uses. Colour never sets the printed weight.
 
 ### Model line weights (mm on paper)
 
-Revit metric defaults, pens 1 to 8 (pens 9 to 16 run to 9 mm and are not used):
+Revit's metric default, all 16 pens. A model pen prints thinner as the view scale gets smaller; Revit uses the nearest column for any other scale. Pens 9 to 16 run up to 9 mm: they are in every Revit project, but no OpenBEP category uses them.
 
 | Pen | 1:10 | 1:20 | 1:50 | 1:100 | 1:200 | 1:500 | Used for | Usage (FR) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 0.18 | 0.18 | 0.18 | 0.10 | 0.05 | 0.05 | Hatch, hidden, beyond | Hachures, caché |
-| 2 | 0.25 | 0.25 | 0.25 | 0.18 | 0.10 | 0.05 | Projection, fine detail, furniture | Projection fine |
+| 1 | 0.18 | 0.18 | 0.18 | 0.10 | 0.10 | 0.10 | Hatch (Revit's fixed pen for cut and surface patterns), hidden, beyond | Hachures (plume fixe de Revit), caché |
+| 2 | 0.25 | 0.25 | 0.25 | 0.18 | 0.10 | 0.10 | Projection, fine detail, furniture, ceiling grid | Projection fine, grille de plafond |
 | 3 | 0.35 | 0.35 | 0.35 | 0.25 | 0.18 | 0.10 | Projection, main outlines | Projection |
 | 4 | 0.70 | 0.50 | 0.50 | 0.35 | 0.25 | 0.18 | Cut, minor elements (doors, windows) | Coupe, éléments mineurs |
 | 5 | 1.00 | 0.70 | 0.70 | 0.50 | 0.35 | 0.25 | Cut, walls, slabs | Coupe, murs et dalles |
 | 6 | 1.40 | 1.00 | 1.00 | 0.70 | 0.50 | 0.35 | Cut, structure, site boundary | Coupe, structure |
 | 7 | 2.00 | 1.40 | 1.40 | 1.00 | 0.70 | 0.50 | Profile, ground line | Profil, ligne de sol |
-| 8 | 2.80 | 2.00 | 2.00 | 1.40 | 1.00 | 0.70 | Not used in views; reserved | Réservé |
+| 8 | 2.80 | 2.00 | 2.00 | 1.40 | 1.00 | 0.70 | Reserved | Réservé |
+| 9 | 4.00 | 2.80 | 2.80 | 2.00 | 1.40 | 1.00 | Not used | Non utilisée |
+| 10 | 5.00 | 4.00 | 4.00 | 2.80 | 2.00 | 1.40 | Not used | Non utilisée |
+| 11 | 6.00 | 5.00 | 5.00 | 4.00 | 2.80 | 2.00 | Not used | Non utilisée |
+| 12 | 7.00 | 6.00 | 6.00 | 5.00 | 4.00 | 2.80 | Not used | Non utilisée |
+| 13 | 8.00 | 7.00 | 7.00 | 6.00 | 5.00 | 4.00 | Not used | Non utilisée |
+| 14 | 9.00 | 8.00 | 8.00 | 7.00 | 6.00 | 5.00 | Not used | Non utilisée |
+| 15 | 9.00 | 9.00 | 9.00 | 8.00 | 7.00 | 6.00 | Not used | Non utilisée |
+| 16 | 9.00 | 9.00 | 9.00 | 9.00 | 8.00 | 7.00 | Not used | Non utilisée |
 
-Values checked against Revit's Line Weights dialog in a new metric project. At 1:200 and 1:500, pens 1 and 2 drop to 0.05 mm, which many printers can't show, so hatch at those scales uses pen 2 or 3. At 1:10, pen 5 and up are heavy, so details use pens 1 to 4.
+Source: a screenshot of Revit's own Line Weights dialog with its metric defaults ([engipedia](https://www.engipedia.com/revit-line-weights/)), the same values as the [Real World Revit wiki](https://revit.miraheze.org/wiki/Line_Weights) lists for metric. Pen 1 is the one pen Revit uses for the cut and surface patterns of walls, floors, roofs and ceiling cuts, and pen 2 for ceiling surface patterns; there is no setting to change that, so pens 1 and 2 stay thin.
 
-Annotation pens are the one place we change Revit: its metric default starts at 0.30 mm, too heavy for 2.5 mm text and leaders. We use the USACE metric annotation set: 1 = 0.10, 2 = 0.18, 3 = 0.25, 4 = 0.35, 5 = 0.50, 6 = 0.70, 7 = 1.00 (sheet border).
+### Model line weights, imperial projects (inches on paper)
+
+Revit's imperial default (Revit 2020, from the [Real World Revit wiki](https://revit.miraheze.org/wiki/Line_Weights)), for projects drawn in feet and inches, mostly in the US. Same pen numbers and the same jobs as the metric table. The thinnest line Revit prints is 0.003 in (0.076 mm).
+
+| Pen | 1" = 1'-0" | 1/2" = 1'-0" | 1/4" = 1'-0" | 1/8" = 1'-0" | 1/16" = 1'-0" | 1/32" = 1'-0" |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.0030 | 0.0030 | 0.0030 | 0.0030 | 0.0030 | 0.0030 |
+| 2 | 0.0070 | 0.0070 | 0.0070 | 0.0050 | 0.0030 | 0.0030 |
+| 3 | 0.0120 | 0.0120 | 0.0110 | 0.0080 | 0.0040 | 0.0030 |
+| 4 | 0.0180 | 0.0180 | 0.0160 | 0.0120 | 0.0060 | 0.0040 |
+| 5 | 0.0250 | 0.0250 | 0.0220 | 0.0180 | 0.0090 | 0.0060 |
+| 6 | 0.0350 | 0.0350 | 0.0300 | 0.0250 | 0.0130 | 0.0090 |
+| 7 | 0.0500 | 0.0500 | 0.0420 | 0.0350 | 0.0180 | 0.0130 |
+| 8 | 0.0750 | 0.0750 | 0.0600 | 0.0500 | 0.0250 | 0.0180 |
+| 9 | 0.1000 | 0.1000 | 0.0900 | 0.0750 | 0.0350 | 0.0250 |
+| 10 | 0.1350 | 0.1350 | 0.1200 | 0.1000 | 0.0500 | 0.0350 |
+| 11 | 0.1750 | 0.1750 | 0.1550 | 0.1350 | 0.0650 | 0.0500 |
+| 12 | 0.2250 | 0.2250 | 0.2000 | 0.1750 | 0.0850 | 0.0650 |
+| 13 | 0.3000 | 0.3000 | 0.2500 | 0.2250 | 0.1100 | 0.0850 |
+| 14 | 0.3000 | 0.3000 | 0.3000 | 0.3000 | 0.1500 | 0.1100 |
+| 15 | 0.4000 | 0.4000 | 0.4000 | 0.4000 | 0.2000 | 0.1500 |
+| 16 | 0.5000 | 0.5000 | 0.5000 | 0.5000 | 0.2500 | 0.2000 |
+
+### Annotation line weights
+
+Tags, dimensions, text leaders, section heads and title blocks use the annotation table: one width per pen at every scale. Kept as Revit ships it too ([Real World Revit wiki](https://revit.miraheze.org/wiki/Line_Weights)). The metric default is heavy, so annotation uses pens 1 to 3 in metric projects.
+
+| Pen | Metric (mm) | Imperial (in) |
+| --- | --- | --- |
+| 1 | 0.30 | 0.0030 |
+| 2 | 0.50 | 0.0050 |
+| 3 | 0.70 | 0.0080 |
+| 4 | 0.90 | 0.0120 |
+| 5 | 1.20 | 0.0180 |
+| 6 | 1.60 | 0.0250 |
+| 7 | 2.00 | 0.0350 |
+| 8 | 2.50 | 0.0500 |
+| 9 | 3.00 | 0.0750 |
+| 10 | 3.50 | 0.1000 |
+| 11 | 4.30 | 0.1350 |
+| 12 | 5.00 | 0.1750 |
+| 13 | 6.00 | 0.2250 |
+| 14 | 7.00 | 0.3000 |
+| 15 | 8.50 | 0.4000 |
+| 16 | 10.00 | 0.5000 |
+
+Perspective views use a third table with one width per pen; we leave it as Revit ships it.
 
 ### Line patterns (lengths on paper)
 
@@ -385,7 +439,6 @@ The most used graphics standards worldwide, and the rule each one gives us.
 | Standard | Reach | Rule we take | Règle (FR) |
 | --- | --- | --- | --- |
 | [USACE A/E/C Graphics Standard 2.2](https://www.wbdg.org/FFC/AECCAD/ERDC_ITL_SR_23_1_2023.pdf) (US Army, Air Force, Navy) | Free; the reference manual for US military work since 1994 | Dimension spacing set by text height (TH): first line 4 × TH from the object, lines 3 × TH apart, extension gap and overshoot 0.5 × TH; one arrow style per set | Espacement des cotes selon la hauteur du texte |
-| USACE Revit metric template | Same | Annotation line weights 0.10 to 1.00 mm | Poids des lignes d'annotation |
 | [VA BIM Manual](https://www.cfm.va.gov/til/bim/BIM-Manual.pdf) (US Veterans Affairs) | Required on VA projects | Dimensions stay linked to the model and are never overridden | Les cotes ne sont jamais modifiées à la main |
 | [Dutch Revit Standards (NLRS)](https://help.daqs.io/NL/NLRS/materiaalNaamgeving/) | Used by large Dutch contractors; Belgium's federal buildings agency runs a version | A classification code tied to each material | Un code de classification par matériau |
 | [Dutch NAA.K.T.](https://www.digigo.nu/ilsen-en-richtlijnen/tools-voor-informatiemanagement/naa-k-t/) (BIM basis ILS) | Required in the Dutch national information standard | Each part of a material name comes from a controlled list, so names can be checked by software | Chaque partie du nom vient d'une liste contrôlée |
@@ -397,10 +450,10 @@ The most used graphics standards worldwide, and the rule each one gives us.
 
 The NCS is the main US drafting standard, published by NIBS with AIA and CSI. Version 4 agrees with most of this standard. What it adds:
 
-- **Pen width follows text height:** 2.5 mm text uses a 0.25 mm pen, 4 mm text a 0.35 mm pen, 6 mm titles a 0.50 mm pen. We apply this to our text types.
+- **Pen width follows text height:** 2.5 mm text uses a 0.25 mm pen, 4 mm text a 0.35 mm pen, 6 mm titles a 0.50 mm pen. Revit's annotation pens can't follow it exactly without editing them, so text types use the thinnest annotation pen (1) and titles pen 2.
 - **Minimum CAD text 2.5 mm**, because smaller text can't be read on half-size sets. Same as ours.
 - **No bold, italic or underline in notes.** `OB_Text_2.5_Bold` is kept for note headings only.
-- **Hatch sparingly:** plans at 1:100 and smaller rarely need material hatching, and large areas are hatched only at their edges. This also avoids Revit's 0.05 mm pens at 1:200 and 1:500.
+- **Hatch sparingly:** plans at 1:100 and smaller rarely need material hatching, and large areas are hatched only at their edges. At 1:200 and 1:500 Revit's pen 1 is still 0.10 mm, so hatching there turns grey and heavy.
 - **Notes use generic material words** from MasterFormat ("membrane roofing", not a brand). Same rule as our material names.
 - **Dimensions:** at least 14.5 mm from the object and 10 mm between strings. USACE ties these to text height (10 mm and 7.5 mm at 2.5 mm text). We use the USACE rule so spacing scales with text.
 - **Fonts capitalized, sans-serif.** The NCS joins PSPC and DND on upper case, which weighs on the case decision.

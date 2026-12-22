@@ -60,6 +60,38 @@ for i, r in enumerate(csv.DictReader(open(root / 'library/compositions.csv', enc
 for name, c in comps.items():
     if abs(sum(c['layers']) - int(name.rsplit('_', 1)[1])) > 0.5: errors.append(f'{name}: the layers add up to {sum(c["layers"]):g} mm')
 
+# The name spells the build-up: OB_<Kind>_<Type code>_<Layer codes>[_<Ratings>]_<total mm>, codes from assembly-codes.csv.
+# Each layer is <Code><mm> (a membrane is its code alone), in the layer order of the type, and its code's material matches.
+codes = list(csv.DictReader(open(root / 'library/assembly-codes.csv', encoding='utf-8-sig')))
+types = {(r['Kind'], r['Code']): r for r in codes if r['Part'] == 'Type'}
+lay = {r['Code']: r for r in codes if r['Part'] in ('Layer', 'Membrane')}
+REGIONS, CLIMATES = {'CA', 'US', 'Any'}, {'Any', 'Hot-humid', 'Mixed', 'Cold', 'Very cold'}
+layers_of = {}
+for r in csv.DictReader(open(root / 'library/compositions.csv', encoding='utf-8-sig')):
+    layers_of.setdefault(r['Composition'], []).append(r)
+for name, rs in layers_of.items():
+    first, parts = rs[0], name.split('_')
+    if first['Region'] not in REGIONS: errors.append(f'{name}: Region must be one of {sorted(REGIONS)}')
+    if first['Climate'] not in CLIMATES: errors.append(f'{name}: Climate must be one of {sorted(CLIMATES)}')
+    if len(parts) < 5: errors.append(f'{name}: needs OB_<Kind>_<Type code>_<Layers>_<total mm>'); continue
+    t = types.get((first['Kind'], parts[2]))
+    if not t: errors.append(f'{name}: {parts[2]} is not a {first["Kind"]} code in assembly-codes.csv'); continue
+    if t['Revit wall function'] and t['Revit wall function'] != first['Function']: errors.append(f'{name}: {parts[2]} walls have the Revit function {t["Revit wall function"]}')
+    for rt in parts[4:-1]:
+        if not re.fullmatch(r'(FRR|STC|IIC)\d+', rt): errors.append(f'{name}: rating "{rt}" must be FRR<minutes>, STC<n> or IIC<n>')
+    toks = parts[3].split('-')
+    if len(toks) != len(rs): errors.append(f'{name}: the name lists {len(toks)} layers, the type has {len(rs)}'); continue
+    for tok, r in zip(toks, sorted(rs, key=lambda r: int(r['Layer']))):
+        m = re.fullmatch(r'([A-Za-z]+?)(\d*)', tok)
+        code, mm = m.group(1), m.group(2)
+        if code not in lay: errors.append(f'{name}: layer code "{code}" is not in assembly-codes.csv'); continue
+        mem = lay[code]['Part'] == 'Membrane'
+        if mem != (mm == ''): errors.append(f'{name}: "{tok}" must {"have no" if mem else "end with its"} thickness')
+        elif mm and abs(int(mm) - float(r['Thickness mm'])) > 0.5: errors.append(f'{name}: "{tok}" but layer {r["Layer"]} is {r["Thickness mm"]} mm')
+        want = 'Insulation' if code in ('WoodStud', 'SteelStud', 'WoodJoist') else lay[code]['Material'].split('_')[1]
+        if r['Material'].split('_')[1] != want:  # same material class (a filled stud cavity is insulation)
+            errors.append(f'{name}: "{tok}" is {lay[code]["Material"]} but layer {r["Layer"]} is {r["Material"]}')
+
 for e in errors: print('ERROR', e)
 print(f'{len(comps)} compositions, {len(matfr)} materials.')
 print(f'{len(fams)} families, {len(rows)} types, {sum(len(shared.get(r["Element type"], ())) for r in fams.values())} shared parameters in all. {len(errors)} errors.')
