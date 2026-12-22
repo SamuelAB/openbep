@@ -166,6 +166,12 @@ def graphics():
                 for r in tables_after(md, '### Line patterns (lengths on paper)')]
     pens = [{'pen': r['Pen'], 'w': [r[k] for k in ('1:10', '1:20', '1:50', '1:100', '1:200', '1:500')],
              'use': r['Used for'], 'fr': r['Usage (FR)']} for r in tables_after(md, '### Model line weights (mm on paper)')]
+    imp = tables_after(md, '### Model line weights, imperial projects (inches on paper)')
+    for x, r in zip(pens, imp):
+        x['in'] = [r[k] for k in ('1" = 1\'-0"', '1/2" = 1\'-0"', '1/4" = 1\'-0"', '1/8" = 1\'-0"', '1/16" = 1\'-0"', '1/32" = 1\'-0"')]
+    for x, r in zip(pens, tables_after(md, '### Annotation line weights')):
+        x['an'], x['ani'] = r['Metric (mm)'], r['Imperial (in)']
+    assert len(pens) == 16 and len(imp) == 16 and all('an' in x for x in pens), 'Revit has 16 pens: the three pen tables need 16 rows each'
     sec = md.split('### Line styles', 1)[1].split('###', 1)[0]
     styles = re.findall(r'`(OB_\d_[A-Za-z]+)`', sec)
     objs = [{'cat': r['Category'], 'proj': r['Projection pen'], 'cut': r['Cut pen'], 'pat': r['Pattern']}
@@ -247,9 +253,17 @@ def compositions():
     with open(ROOT / 'library' / 'compositions.csv', encoding='utf-8-sig') as fh:
         for r in csv.DictReader(fh):
             c = out.setdefault(r['Composition'], {'name': r['Composition'], 'fr': r['Composition (FR)'], 'kind': r['Kind'],
-                                                  'fn': r['Function'], 'code': r['Assembly Code'], 'layers': []})
+                                                  'fn': r['Function'], 'code': r['Assembly Code'], 'reg': r['Region'],
+                                                  'clim': r['Climate'], 'desc': r['Description'], 'layers': []})
             c['layers'].append({'fn': r['Layer function'], 'mat': r['Material'], 'fr': r['Material (FR)'], 'mm': float(r['Thickness mm'] or 0)})
     return list(out.values())
+
+
+def assembly_codes():
+    """The codes a wall, floor, roof or ceiling type name is spelled with (library/assembly-codes.csv)."""
+    with open(ROOT / 'library' / 'assembly-codes.csv', encoding='utf-8-sig') as fh:
+        return [{'part': r['Part'], 'kind': r['Kind'], 'code': r['Code'], 'en': r['Meaning'], 'fr': r['Meaning (FR)'],
+                 'mat': r['Material']} for r in csv.DictReader(fh)]
 
 
 def csv_text(head, rows):
@@ -260,7 +274,7 @@ def csv_text(head, rows):
     return '﻿' + b.getvalue()
 
 
-def shown_in_english(P, G, F, N, page):
+def shown_in_english(P, G, F, N, page, C=(), AC=()):
     """Every English text the page shows from the lists (it goes through t() in the page script), plus the
     page script's own t('...') strings."""
     out = []
@@ -275,21 +289,23 @@ def shown_in_english(P, G, F, N, page):
     out += [b['ex'] for b in N['builtins']]
     out += [x['holds'] for x in N['sets']] + [m['cnt'] for m in G['materials']] + [m['use'] for m in G['materials']]
     out += [x['pf'] for x in N['templates'] if x['pf'].startswith('None')] + [x['use'] for x in G['patterns']]
-    out += ['Wall', 'Floor', 'Roof', 'Ceiling', 'Exterior', 'Interior']
+    out += ['Wall', 'Floor', 'Roof', 'Ceiling', 'Exterior', 'Interior', 'Walls', 'Floors', 'Roofs', 'Ceilings',
+            'Canada', 'United States', 'Anywhere']
+    out += [c['desc'] for c in C] + [c['clim'] for c in C] + [x['en'] for x in AC]
     out += [x['cat'] for x in G['objects']] + [d['use'] for d in G['dims']] + [f['el'] for f in F]
     script = page[page.index('/*/NAMES*/'):]
     out += [m.replace("\\'", "'") for m in re.findall(r"\bt\('((?:[^'\\]|\\.)*)'", script)]
     return [x for x in dict.fromkeys(out) if x and re.search(r'[a-z]', x)]
 
 
-def french(P, G, F, N, page, master='names/index.html'):
+def french(P, G, F, N, page, master='names/index.html', C=(), AC=()):
     """The French page and the strings it still lacks."""
     with open(ROOT / 'translations' / 'canbim_strings.csv', encoding='utf-8-sig', newline='') as fh:
         rows = list(csv.DictReader(fh))
     table = {build_pages.norm(r['en']): r['fr'] for r in rows if r.get('fr')}
     missing = set()
     T = {}
-    for en in shown_in_english(P, G, F, N, page):
+    for en in shown_in_english(P, G, F, N, page, C, AC):
         fr = table.get(build_pages.norm(en))
         if fr:
             T[en] = fr
@@ -341,12 +357,13 @@ def japanese(P, G, F, N, C, page, master='names/index.html'):
               pens=[dict(x, fr=ja(x['use'])) for x in G['pens']], text=[dict(x, fr=ja(x['use'])) for x in G['text']])
     Fj = [dict(f, fr='') for f in F]
     Cj = [dict(c, fr='', layers=[dict(l, fr='') for l in c['layers']]) for c in C]
-    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'C': Cj, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
+    AC = assembly_codes()
+    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'C': Cj, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
     page = page[:i] + 'const D=' + data + ';' + page[j:]
     missing, T = set(), {}
-    for en in shown_in_english(Pj, Gj, Fj, Nj, page):
+    for en in shown_in_english(Pj, Gj, Fj, Nj, page, C, AC):
         t = ja(en)
         if t:
             T[en] = t
@@ -487,8 +504,9 @@ def build():
             ['List', 'Name', 'Dashes and gaps (mm) or pen', 'Used for', 'Label (FR)'],
             [['Line pattern', x['name'], x['dash'], x['use'], x['fr']] for x in G['patterns']] +
             [['Line style (example)', s, 'Pen ' + s.split('_')[1], '', ''] for s in G['styles']] +
-            [['Pen', x['pen'], ' / '.join(x['w']) + ' mm at 1:10 / 1:20 / 1:50 / 1:100 / 1:200 / 1:500', x['use'], x['fr']]
-             for x in G['pens']]),
+            [['Pen', x['pen'], ' / '.join(x['w']) + ' mm at 1:10 / 1:20 / 1:50 / 1:100 / 1:200 / 1:500; imperial ' +
+              ' / '.join(x['in']) + ' in at 1"=1\'-0" / 1/2" / 1/4" / 1/8" / 1/16" / 1/32"; annotation ' + x['an'] + ' mm, ' + x['ani'] + ' in',
+              x['use'], x['fr']] for x in G['pens']]),
         'openbep-text.csv': csv_text(
             ['List', 'Name', 'Font or units', 'Height (mm) or text type', 'Used for', 'Label (FR)'],
             [['Text type', t['name'], t['font'], t['h'], t['use'], t['fr']] for t in G['text']] +
@@ -498,8 +516,9 @@ def build():
             ['Family', 'Family (FR)', 'Element type', 'Template', 'Types'],
             [[f['name'], f['fr'], f['el'], f['tpl'], '; '.join(f['types'])] for f in F]),
     }
+    AC = assembly_codes()
     P = [{k: v for k, v in p.items() if k not in ('desc', 'pat') and not (k == 'fmt' and p.get('vals'))} for p in P]
-    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
     page = (OUT / 'template.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
@@ -509,7 +528,7 @@ def build():
     for key, folder in (('names', ''), ('parameters', '../parameters/')):
         master = variant(page, key)
         files[folder + 'index.html'] = master
-        files[folder + 'fr/index.html'], m = french(P, G, F, N, master, key + '/index.html')
+        files[folder + 'fr/index.html'], m = french(P, G, F, N, master, key + '/index.html', C, AC)
         missing |= set(m)
         files[folder + 'ja/index.html'], csv_ja, m = japanese(P, G, F, N, C, master, key + '/index.html')
         missing_ja |= set(m)

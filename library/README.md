@@ -46,29 +46,51 @@ The library is a list, not a folder of .rfa files: [`families.csv`](families.csv
 
 ## Compositions: wall, floor, roof and ceiling types
 
-[`compositions.csv`](compositions.csv) lists standard system family types, one row per layer: type name, French name, kind, wall function, layer function (Revit's Structure, Substrate, Insulation, Finish 1, Finish 2, Membrane), OB_ material, thickness in mm, Assembly Code and description. **Build family library** builds them in the open project or template: each type is duplicated from one of Revit's own basic types and given its layers, function, Assembly Code and Description; missing OB_ materials are created with their class. A type that already exists is updated.
+[`compositions.csv`](compositions.csv) lists standard system family types, one row per layer: type name, French name, kind, Revit wall function, region (CA, US or Any), climate, layer function (Revit's Structure, Substrate, Insulation, Finish 1, Finish 2, Membrane), OB_ material, thickness in mm, Assembly Code and description. **Build family library** builds them in the open project or template: each type is duplicated from one of Revit's own basic types and given its layers, function, Assembly Code and Description; missing OB_ materials are created with their class. A type that already exists is updated.
 
-- **Names:** `OB_<Kind>_<Function or use>_<Build-up>_<total mm>` (`OB_Wall_EXT_Brick-SteelStud_321`): a proposal, to confirm with the naming rules.
-- **Placeholders, not engineered assemblies.** The layers are common Canadian build-ups so a model has real materials and thicknesses from LOD 200. The designer replaces them with the project's own assemblies.
-- **Stud cavities** are one layer of insulation with the Structure function; the studs themselves are counted from the wall area, not modelled. Air spaces are left out (no material class for air).
+- **Names spell the build-up:** `OB_<Kind>_<Use>_<Layers>_<Ratings>_<total mm>`, for example `OB_Wall_INT_GypX16-SteelStud92-GypX16_FRR60_STC45_124`. Layers go in build order (walls outside to inside, floors, roofs and ceilings top to bottom), each as its code and thickness in mm; a membrane is its code alone. Ratings (`FRR<minutes>`, `STC<n>`, `IIC<n>`) only when the type is rated. Sizes are in mm in every country. The codes are in [`assembly-codes.csv`](assembly-codes.csv), and `check_library.py` fails when a name doesn't match its layers.
+- **Placeholders, not engineered assemblies.** The layers are common Canadian and US build-ups so a model has real materials and thicknesses from LOD 200. The designer replaces them with the project's own assemblies, and the name follows. Ratings in the examples are examples: the designer takes them from a tested design.
+- **Stud and joist cavities** are one layer with the Structure function: insulation when the cavity is filled (`SteelStud152`), the stud material when it is empty (`SteelStudAir92`). The studs themselves are counted from the area, not modelled. Air spaces are left out (no material class for air).
 - **Membranes** are 0 mm, as Revit requires.
 
-| Type | French name | Layers (outside to inside, or top to bottom) |
-|---|---|---|
-| OB_Wall_EXT_Brick-SteelStud_321 | Mur extérieur brique sur colombages d’acier | OB_Masonry_Brick_Red-Matte 90, OB_Insulation_XPS_Board 50, OB_Membrane_AirVapour_SelfAdhered 0, OB_Gypsum_Board_Sheathing 13, OB_Insulation_MineralWool_Batt 152, OB_Gypsum_Board_TypeX 16 |
-| OB_Wall_EXT_Concrete-XPS_341 | Mur extérieur béton isolé par l’intérieur | OB_Concrete_CastInPlace_35MPa 250, OB_Insulation_XPS_Board 75, OB_Gypsum_Board_TypeX 16 |
-| OB_Wall_EXT_Wood-Frame_183 | Mur extérieur ossature de bois | OB_Wood_Cedar_Siding 19, OB_Membrane_WeatherBarrier 0, OB_Wood_OSB_Sheathing 11, OB_Insulation_MineralWool_Batt 140, OB_Membrane_Vapour_Polyethylene 0, OB_Gypsum_Board_Regular 13 |
-| OB_Wall_INT_Gypsum-SteelStud_124 | Cloison gypse sur colombages d’acier | OB_Gypsum_Board_TypeX 16, OB_Insulation_MineralWool_Batt 92, OB_Gypsum_Board_TypeX 16 |
-| OB_Wall_INT_ConcreteBlock_190 | Cloison en blocs de béton | OB_Masonry_ConcreteBlock_Normal 190 |
-| OB_Floor_Slab_Concrete_200 | Dalle de béton | OB_Concrete_CastInPlace_35MPa 200 |
-| OB_Floor_SlabOnGrade_Concrete-XPS_325 | Dalle sur sol isolée | OB_Concrete_CastInPlace_35MPa 125, OB_Membrane_Vapour_Polyethylene 0, OB_Insulation_XPS_Board 50, OB_Earth_Gravel_Granular-A 150 |
-| OB_Floor_Oak-on-Slab_219 | Plancher de chêne sur dalle de béton | OB_Wood_Oak_Flooring 19, OB_Concrete_CastInPlace_35MPa 200 |
-| OB_Floor_CLT_175 | Plancher en bois lamellé-croisé | OB_Wood_CLT 175 |
-| OB_Roof_Flat_SBS-Polyiso-SteelDeck_201 | Toit plat membrane SBS sur isolant et pontage d’acier | OB_Membrane_Roofing_SBS 0, OB_Insulation_Polyiso_Board 150, OB_Membrane_AirVapour_SelfAdhered 0, OB_Gypsum_Board_Sheathing 13, OB_Metal_Steel_Deck 38 |
-| OB_Roof_Flat_Inverted-Concrete_300 | Toit plat inversé sur dalle de béton | OB_Insulation_XPS_Board 100, OB_Membrane_Roofing_SBS 0, OB_Concrete_CastInPlace_35MPa 200 |
-| OB_Ceiling_Gypsum_16 | Plafond de gypse | OB_Gypsum_Board_Regular 16 |
-| OB_Ceiling_AcousticTile_16 | Plafond de tuiles acoustiques | OB_Finish_AcousticTile_Mineral 16 |
-| OB_Ceiling_OakSlat_19 | Plafond de lattes de chêne | OB_Wood_Oak_CeilingSlat 19 |
+| Type | French name | Region | Climate | What it is |
+|---|---|---|---|---|
+| OB_Wall_EXT_Brick90-XPS50-AVB-GypSh13-SteelStud152-GypX16_321 | Mur extérieur brique sur colombages d’acier | CA | Cold | Brick veneer on steel studs, insulated outside the studs. |
+| OB_Wall_EXT_Brick90-MinWool100-AVB-CMU190_380 | Mur extérieur brique sur blocs de béton | CA | Cold | Brick veneer on a concrete block backup, insulated in the cavity. |
+| OB_Wall_EXT_Siding19-WRB-OSB11-WoodStud140-VB-Gyp13_183 | Mur extérieur ossature de bois | CA | Cold | Wood frame (38x140) with wood siding and a polyethylene vapour barrier on the warm side. |
+| OB_Wall_EXT_Siding19-MinWool76-WRB-OSB11-WoodStud140-VB-Gyp13_259 | Mur extérieur ossature de bois isolé par l’extérieur | CA | Very cold | Wood frame with extra insulation outside the sheathing, for the coldest zones. |
+| OB_Wall_EXT_Stucco6-EPS100-WRB-GypSh13-SteelStud152-GypX16_287 | Mur extérieur isolant et crépi sur colombages d’acier | Any | Any | Insulation and finish system (EIFS) on steel studs. |
+| OB_Wall_EXT_Concrete250-XPS75-GypX16_341 | Mur extérieur béton isolé par l’intérieur | Any | Any | Cast-in-place concrete insulated on the inside. |
+| OB_Wall_EXT_InsulPanel76_76 | Mur extérieur en panneau métallique isolé | Any | Any | Insulated metal panel on girts, as on warehouses. |
+| OB_Wall_EXT_FC8-WRB-OSB11-WoodStud89-Gyp13_121 | Mur extérieur ossature de bois 2x4, climat chaud | US | Hot-humid | Wood frame (2x4) with fibre cement siding and no interior vapour barrier, as built in hot, humid climates. |
+| OB_Wall_EXT_FC8-WRB-OSB11-WoodStud140-VB-Gyp13_172 | Mur extérieur ossature de bois 2x6, climat froid | US | Cold | Wood frame (2x6) with fibre cement siding and a vapour retarder on the warm side. |
+| OB_Wall_INT_Gyp13-SteelStudAir92-Gyp13_118 | Cloison gypse sur colombages d’acier | Any | Any | Office partition: one layer of gypsum each side, empty cavity. |
+| OB_Wall_INT_GypX16-SteelStud92-GypX16_FRR60_STC45_124 | Cloison coupe-feu gypse type X sur colombages d’acier | Any | Any | Type X gypsum each side, insulated cavity. The rating is an example: the designer takes it from a tested design. |
+| OB_Wall_PARTY_GypX16-GypX16-SteelStud92-GypX16-GypX16_FRR120_STC55_156 | Mur mitoyen entre logements | Any | Any | Between dwelling units: two layers of type X each side. The ratings are examples: the designer takes them from a tested design. |
+| OB_Wall_SHAFT_GypX25-SteelStudAir64-GypX16-GypX16_FRR120_121 | Mur de gaine | Any | Any | Shaft wall built from one side: liner panel, shaft studs, two layers of type X. |
+| OB_Wall_INT_CMU190_190 | Cloison en blocs de béton | Any | Any | Concrete block partition. |
+| OB_Wall_FDN_Drain-WP-Concrete250-XPS75_325 | Mur de fondation isolé par l’intérieur | CA | Cold | Basement wall: drainage and waterproofing outside, insulation inside. |
+| OB_Floor_STR_Concrete200_200 | Dalle de béton | Any | Any | Suspended concrete slab. |
+| OB_Floor_STR_Concrete64-SteelDeck76_140 | Dalle de béton sur tablier métallique | Any | Any | Concrete on composite steel deck. |
+| OB_Floor_STR_CLT175_175 | Plancher en bois lamellé-croisé | Any | Any | Cross-laminated timber panel. |
+| OB_Floor_STR_Topping38-CLT175_213 | Plancher en bois lamellé-croisé avec chape | Any | Any | CLT panel with a concrete topping for sound and fire. |
+| OB_Floor_STR_Ply16-WoodJoist241_257 | Plancher de solives de bois | Any | Any | Wood I-joists with plywood subfloor and insulation between the joists. |
+| OB_Floor_SOG_Concrete125-VB-XPS50-Gravel150_325 | Dalle sur sol isolée | CA | Cold | Slab on ground on rigid insulation and a granular base. |
+| OB_Floor_SOG_Concrete100-VB-Gravel100_200 | Dalle sur sol non isolée | US | Hot-humid | Slab on ground with no insulation under it, as built in warm climates. |
+| OB_Floor_EXP_Concrete200-MinWool100_300 | Dalle exposée à l’air extérieur | CA | Cold | Slab over a parking or an overhang, insulated underneath. |
+| OB_Floor_FIN_Oak19_19 | Fini de plancher chêne | Any | Any | Oak flooring, modelled as its own floor on top of the structural floor. |
+| OB_Floor_FIN_Tile10_10 | Fini de plancher carreaux de porcelaine | Any | Any | Porcelain tile, modelled as its own floor on top of the structural floor. |
+| OB_Roof_LOW_SBS-Polyiso150-AVB-GypSh13-SteelDeck38_201 | Toit plat membrane SBS sur isolant et tablier métallique | CA | Cold | Low-slope roof: SBS membrane on polyiso on a steel deck. |
+| OB_Roof_LOW_XPS100-SBS-Concrete200_300 | Toit plat inversé sur dalle de béton | Any | Any | Inverted (protected membrane) roof: insulation above the membrane on a concrete slab. |
+| OB_Roof_LOW_TPO-Polyiso100-SteelDeck38_138 | Toit plat membrane TPO sur tablier métallique | US | Hot-humid | Low-slope roof with a light TPO membrane and less insulation, as built in warm climates. |
+| OB_Roof_STEEP_Metal1-WRB-Ply16-WoodJoist286-VB-Gyp13_316 | Toit en pente métal sur chevrons de bois | CA | Cold | Sloped roof: metal roofing on plywood, insulated rafters, vapour barrier and gypsum below. |
+| OB_Roof_GREEN_Soil150-Drain-XPS100-SBS-Concrete200_450 | Toit végétalisé sur dalle de béton | Any | Any | Green roof: growing medium and drainage over an inverted roof. |
+| OB_Ceiling_GRID_ACT16_16 | Plafond de carreaux acoustiques | Any | Any | Acoustic tile in a suspended grid. |
+| OB_Ceiling_GRID_Batt50-ACT16_66 | Plafond de carreaux acoustiques avec matelas | Any | Any | Acoustic tile with a batt laid on top, for sound between rooms. |
+| OB_Ceiling_GRID_Slat19_19 | Plafond de lattes de chêne | Any | Any | Oak slats on a suspended grid. |
+| OB_Ceiling_FRAMED_Gyp16_16 | Plafond de gypse suspendu | Any | Any | Gypsum board on suspended framing. |
+| OB_Ceiling_FRAMED_GypMR16_16 | Plafond de gypse résistant à l’humidité | Any | Any | Moisture-resistant gypsum for washrooms and kitchens. |
+| OB_Ceiling_DIRECT_Gyp13_13 | Plafond de gypse fixé à la structure | Any | Any | Gypsum board fixed straight to the joists or furring. |
 
 ## Build it
 
