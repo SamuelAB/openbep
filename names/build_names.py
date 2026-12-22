@@ -59,6 +59,11 @@ def parameters():
                 'guid': r['GUID'], 'type': r['Data type'], 'unit': r['Unit'], 'scope': r['Instance or type'],
                 'group': r['Group'], 'en': r['Label (EN)'], 'fr': r['Label (FR)'], 'els': [], 'lod': '',
                 'ex': r['Example value'], 'desc': r['Description']})
+            # A few parameters are set on the type for some element types and on the instance for others.
+            if r['Instance or type'] and p['scope'] != r['Instance or type']:
+                p['scope'] = 'both'
+            if 'Optional' in r['BIM uses that need it']:
+                p['opt'] = 1
             if r['Element type'] and r['Element type'] not in p['els']:
                 p['els'].append(r['Element type'])
             if r['Required from LOD'] and (not p['lod'] or lod_key(r['Required from LOD']) < lod_key(p['lod'])):
@@ -274,7 +279,8 @@ def shown_in_english(P, G, F, N, page, C=(), AC=()):
     page script's own t('...') strings."""
     out = []
     for p in P:
-        out += [p['kind'], p['scope'], p['desc'], p['group'], p.get('aff', '')] + p['els'] + ([p['fmt']] if p.get('fmt') else [])
+        out += [p['kind'], p['note'], p['group'], p.get('aff', '')] + p['els'] + ([p['fmt']] if p.get('fmt') and not p.get('vals') else [])
+        out += [p.get('fill', ''), p.get('part', '')] + [a for a, _ in p.get('list', [])]
     out += [x['story'] for x in N['levels']] + [x['by'] for x in N['browser']] + [N['room'], 'Deleted']
     for x in N['pfilters']:
         out += [x['shows'], x['use'], x['keep']] + x['st']
@@ -426,6 +432,32 @@ def affects(P):
         p['aff'] = a[p['name']]
 
 
+OPTIONAL = 'Optional: asked only when the owner switches it on.'
+
+
+def notes(P):
+    """What Revit's own drop-down lists hold, and which parameter to fill where two hold the same fact (names/parameter-notes.csv).
+    Also marks the optional parameters: the manifest says so, or their description does."""
+    with open(OUT / 'parameter-notes.csv', encoding='utf-8-sig', newline='') as fh:
+        n = {r['Revit name']: r for r in csv.DictReader(fh)}
+    bad = [k for k in n if k not in {p['name'] for p in P}]
+    if bad: sys.exit('names/parameter-notes.csv: unknown parameter: ' + ', '.join(bad))
+    for p in P:
+        r = n.get(p['name'], {})
+        if r.get('Revit list'):
+            p['list'] = [[a.strip(), [v.strip() for v in b.split(',')]] for a, b in (x.split(':', 1) for x in r['Revit list'].split('|'))]
+        if r.get('Which one to fill'):
+            p['fill'] = r['Which one to fill']
+        if OPTIONAL in p['desc']:
+            p['opt'] = 1
+        # The heading above the optional parameters says it once for all of them.
+        p['note'] = p['desc'].replace(OPTIONAL, '').strip()
+        # A closed list of values is shown value by value, not as a sentence.
+        m = re.fullmatch(r'(One value|Values) from the (?:published|closed) list, [^:]*: (.+?)\.(?: ([^.]+\.))?', p.get('fmt', ''))
+        if m:
+            p['vals'], p['many'], p['part'] = m.group(2).split(', '), int(m.group(1) == 'Values'), m.group(3) or ''
+
+
 REGIONS = ['World', 'CA', 'CA;US', 'US', 'JP']
 
 
@@ -451,6 +483,7 @@ def build():
     P, G, F, N = parameters(), graphics(), families(), naming()
     affects(P)
     formats(P)
+    notes(P)
     C = compositions()
     EC = categories()
     files = {
@@ -458,10 +491,11 @@ def build():
         'openbep-parameters.csv': csv_text(
             ['Revit name', 'Shared or built-in', 'GUID', 'Data type', 'Unit', 'Instance or type', 'Group', 'Label (EN)',
              'Label (FR)', 'French name (Quebec list)', 'French GUID', 'Element types', 'Revit categories', 'First required at LOD', 'LOD per element type',
-             'Example value', 'Description', 'Affects', 'Region', 'Text format', 'Format pattern'],
-            [[p['name'], p['kind'], p['guid'], p['type'], p['unit'], p['scope'], p['group'], p['en'], p['fr'], p.get('frn', ''), p.get('frg', ''),
+             'Example value', 'Description', 'Affects', 'Region', 'Text format', 'Format pattern', 'Optional', "Revit's own list", 'Which one to fill'],
+            [[p['name'], p['kind'], p['guid'], p['type'], p['unit'], 'type or instance' if p['scope'] == 'both' else p['scope'], p['group'], p['en'], p['fr'], p.get('frn', ''), p.get('frg', ''),
               '; '.join(p['els']), '; '.join(sorted({c for e in p['els'] for c in EC.get(e, [])})), p['lod'],
-              '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc'], p['aff'], p['reg'], p.get('fmt', ''), p.get('pat', '')] for p in P]),
+              '; '.join(e + ' ' + l for e, l in p['req']), p['ex'], p['desc'], p['aff'], p['reg'], p.get('fmt', ''), p.get('pat', ''),
+              'Yes' if p.get('opt') else '', ' | '.join(a + ': ' + ', '.join(v) for a, v in p.get('list', [])), p.get('fill', '')] for p in P]),
         'openbep-materials.csv': csv_text(
             ['List', 'Name', 'Class', 'Used in', 'Counted in take-offs', 'Label (FR)'],
             [['Class', c, c, '', '', ''] for c in G['classes']] +
@@ -483,6 +517,7 @@ def build():
             [[f['name'], f['fr'], f['el'], f['tpl'], '; '.join(f['types'])] for f in F]),
     }
     AC = assembly_codes()
+    P = [{k: v for k, v in p.items() if k not in ('desc', 'pat') and not (k == 'fmt' and p.get('vals'))} for p in P]
     data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
     page = (OUT / 'template.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'

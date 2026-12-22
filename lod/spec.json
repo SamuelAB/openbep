@@ -690,16 +690,16 @@
    "guid": "08ef7bf2-c79a-532b-9063-f7ec8033113f"
   },
   "is_external": {
-   "l": "Is external",
-   "lf": "Est extérieur",
-   "t": "IfcBoolean",
+   "l": "Interior or exterior",
+   "lf": "Intérieur ou extérieur",
+   "t": "IfcLabel",
    "u": null,
-   "ex": "false",
-   "d": "True if the element is part of the building envelope / exposed to exterior.",
+   "ex": "Exterior",
+   "d": "Whether the type is inside the building or part of its exterior. Picked from Revit's own fixed list.",
    "ifc": null,
    "rv": [
     "builtin",
-    "Function (walls) or shared"
+    "Function"
    ],
    "cb": null,
    "sc": "type",
@@ -712,12 +712,11 @@
     "<By Category>"
    ],
    "ip": [
-    "IsExternal",
-    "Function"
+    "Function",
+    "IsExternal"
    ],
    "rn": "Function",
-   "rk": "builtin",
-   "rnote": "walls"
+   "rk": "builtin"
   },
   "fire_rating": {
    "l": "Fire-resistance rating",
@@ -761,7 +760,7 @@
     "Structural (walls) / Structural Usage"
    ],
    "cb": null,
-   "sc": "type",
+   "sc": "instance",
    "sus": [
     "",
     "TBD",
@@ -19680,15 +19679,6 @@
      ""
     ],
     [
-     "is_external",
-     "300",
-     [
-      "energy",
-      "code_check"
-     ],
-     ""
-    ],
-    [
      "col_exposure_class",
      "300",
      [
@@ -22457,14 +22447,6 @@
      ""
     ],
     [
-     "is_external",
-     "300",
-     [
-      "energy"
-     ],
-     ""
-    ],
-    [
      "fire_rating",
      "300",
      [],
@@ -24693,14 +24675,6 @@
      ""
     ],
     [
-     "is_external",
-     "300",
-     [
-      "energy"
-     ],
-     ""
-    ],
-    [
      "wall_acoustic_rating",
      "300",
      [],
@@ -26412,14 +26386,6 @@
      [
       "cost",
       "rendering"
-     ],
-     ""
-    ],
-    [
-     "is_external",
-     "300",
-     [
-      "cost"
      ],
      ""
     ],

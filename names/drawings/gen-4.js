@@ -481,7 +481,7 @@ P.OB_Fenestration_GlazingBirdFriendly = svg(`${p('wall', 'M62,102H154')}
   ${p('hl thin dash a-draw', 'M6,74C40,74 62,62 60,46C58,32 46,27 36,27', .6)}
   ${at(24, 25, g('a-pop', G.bird('wall'), 1.2), 1.1)}
   ${check(30, 94, 1.6)}`);
-P['Function (walls) or shared'] = svg(`
+P.Function = svg(`
   ${ring('hl fill-hl a-fade', 14, 22, 112, 98, 7, .2)}
   ${p('cut', 'M58,29H62V91H58Z')}${p('cut', 'M62,56H105V60H62Z')}
   ${ci('thin', 136, 22, 6)}${p('thin', 'M136,10v3M136,31v3M124,22h3M145,22h3M127.5,13.5l2,2M142.5,28.5l2,2M144.5,13.5l-2,2M129.5,28.5l-2,2')}
