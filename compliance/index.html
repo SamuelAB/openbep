@@ -538,7 +538,8 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
       <li><b>Step set by the plan:</b> counted in milestones a firm missed in a row on its own elements. The steps are the plan's own wording; this page adds none. With no steps in the plan, the column is left out.</li>
       <li><b>Holidays:</b> weeks inside the agreed holidays in the plan have no version and are left out of every count, as on the Scorecard. They never count as a slow week.</li>
       <li><b>A gap is never a zero:</b> a version that could not be checked keeps its place with the reason, and the line breaks there.</li>
-      <li><b>Where the data would come from:</b> one version per week on a checking platform (VIM Server or any other that reads the same files), each built from the Revit models the firms uploaded, checked against the requirement file the BEP Builder exports. The example file is <a href="example-school.json">example-school.json</a>.</li>
+      <li><b>Where the data would come from:</b> one version per week on a checking platform (VIM Server or any other that reads the same files), each built from the Revit models the firms uploaded, checked against the requirement file the BEP Builder exports.</li>
+      <li id="exFile"><b>Example file:</b> <a href="example-school.json">example-school.json</a></li>
       <li><b>Look:</b> colours, type and sizes follow VIM's public style tokens in its open-source web viewer (<a href="https://github.com/vimaec/vim-web">vimaec/vim-web</a>, MIT licence). VIM does not publish a component library for web dashboards, so the parts here are built to match that style. The layout follows the VIM Flex model-check screen design in this repository's docs/model-check-screen. The founder of OpenBEP works at VIM.</li>
       <li><b>What other dashboards do:</b> the second round of this page took ideas from model-checking and software-quality dashboards. The notes and sources are in <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/RESEARCH.md">compliance/RESEARCH.md</a>.</li>
       <li><b>Sharing:</b> the address of this page keeps the version and the firm you chose, so a link opens the same view. "Print this version" gives a paper or PDF copy.</li>
@@ -607,7 +608,7 @@ function liveStart(){$('#exBtn').hidden=true; $('label[for="fileIn"]').style.dis
   try{liveSet(JSON.parse(localStorage.getItem('openbep-live-input')))}catch(e){}
   try{const bc=new BroadcastChannel('openbep-live'); bc.onmessage=ev=>{if(!ev.data) return; if(ev.data.type==='plan') liveSet(ev.data.input); else if(ev.data.type==='builder') bc.postMessage({type:'hello'})}; bc.postMessage({type:'hello'})}catch(e){}
   if(!LV.input){liveBar('none'); $('#pName').textContent='Waiting for a plan'}}
-if(LIVE) liveStart(); else load(q&&sameSite(q)?q:'example-school.json');
+if(LIVE){$('#exFile').remove(); liveStart()} else load(q&&sameSite(q)?q:'example-school.json');
 
 const checked=v=>v&&v.state==='checked';
 let F=null; // one role code, or null for all firms
@@ -890,7 +891,7 @@ function payConds(c,ds){
 function firmStats(c,all){
   const v=V[sel],p=paceOf(c,sel),net=p.fixed-p.broken,mine=all.filter(d=>d.owners.includes(c)),R=record(c),pc=payConds(c,all),tw=net>0?Math.ceil(p.gap/net):0;
   const hist=[];for(let i=sel;i>=0&&hist.length<12;i--) if(checked(V[i])&&V[i].byRole[c]) hist.unshift(roleP(V[i],c));
-  const late=p.gap===0?{k:'met',t:'Overall target met'}:hist.length<2?{k:'new',t:'Too early to measure its pace'}:net<=0?{k:'never',t:'Does not reach the target at this pace'}:tw>p.left?{k:'late',w:tw-p.left,t:`About ${wks(tw-p.left)} late at this pace`}:{k:'ahead',w:p.left-tw,t:p.left-tw?`About ${wks(p.left-tw)} ahead of the milestone`:'Just in time at this pace'};
+  const late=p.gap===0?{k:'met',t:'Overall target met'}:hist.length<2?{k:'new',t:'Too early to measure its pace'}:net<=0||tw-p.left>26?{k:'never',t:'Does not reach the target at this pace'}:tw>p.left?{k:'late',w:tw-p.left,t:`About ${wks(tw-p.left)} late at this pace`}:{k:'ahead',w:p.left-tw,t:p.left-tw?`About ${wks(p.left-tw)} ahead of the milestone`:'Just in time at this pace'};
   const crit=mine.filter(d=>d.sev===0).length,over=mine.filter(d=>d.urg===0).length,miss=mine.filter(d=>d.urg===1).length;
   // Proportionate: "badly behind" needs a real gap, NEAR points or more under the target. A firm at 94.7 % against 95 % is behind, not badly behind.
   const curShort=Math.max(0,msOf(v).targetPercent-roleP(v,c)),missShort=R.run?Math.max(...R.rec.slice(-R.run).map(q=>q.x.targetPercent-q.p)):0;

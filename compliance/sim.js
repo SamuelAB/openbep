@@ -40,6 +40,9 @@ function when(p, x) { if (x <= p[0][1]) return p[0][0];
 // their values. skip: share of weeks with no new export. miss: share of values never filled in design. brk: share of values broken for a while after they were filled.
 function habits(q) {
   return { lead: Math.round(3 + 27 * q), spread: Math.round(110 + 110 * q), late: .02 + .4 * (1 - q) * (1 - q), ph: .05 + .6 * (1 - q), clean: .25 + .75 * q,
+    // sure: share of values the firm checks and completes itself before each milestone. A firm that is set up as the plan asks
+    // (q .85 and up) misses none; at .7 and below there is no such check and the values above decide.
+    sure: clamp((q - .7) / .15, 0, 1),
     skip: .02 + .2 * (1 - q), miss: .35 * (1 - q) * (1 - q), brk: .002 + .03 * (1 - q), lag: Math.round(10 + 45 * (1 - q)), siteLate: .01 + .25 * (1 - q) };
 }
 
@@ -49,16 +52,16 @@ function habits(q) {
 // in the simulation note as "not simulated" rather than scored on the wrong elements.
 function placeable(F) {
   const claimed = new Map(), out = new Set();
+  const readAs = k => F.elementTypes.find(t => (t.categoryNames || []).includes(k));   // the type the check reads a category as
   for (const t of F.elementTypes) {
     if (t.on === false) continue;
     const rc = (t.revitCategories || []).find(r => r.role !== 'part');
     if (!rc) continue;
     if (t.revitWhere) { out.add(t.id); continue; }
-    const k = norm(rc.name);
-    if (claimed.has(k)) continue;
+    const k = norm(rc.name.replace(/\s+-\s+.*$/, ''));   // "Plumbing Equipment - newer Revit versions"
+    if (claimed.has(k) || (readAs(k) && readAs(k) !== t)) continue;
     claimed.set(k, t.id); out.add(t.id);
   }
-  // A type whose category also feeds a type earlier in the file (through categoryNames) would be scored as that type.
   return out;
 }
 // Fixed values that place an element in its type: the revitWhere conditions (wall kind, Function).
@@ -122,7 +125,9 @@ function reqIndex(F, t, mids) {
 const LEVELS = ['BSMNT-1', '1ST-FLR', '2ND-FLR', '3RD-FLR', '4-ROOF'], ELEV = [-4500, 0, 4500, 9000, 13500];
 const MATS = ['Concrete', 'Steel', 'Gypsum', 'Aluminium', 'Glass', 'Wood'];
 
-function simulatePhase(F, P) {
+function simulatePhase(F0, P) {
+  // Only the types the plan asks for: on a street, Pipes are the buried utilities, not a building's piping.
+  const F = { ...F0, elementTypes: F0.elementTypes.filter(t => t.on !== false) };
   const S = P.sim, codes = P.plan.roles.map(r => r.code), roleOf = Object.fromEntries(P.plan.roles.map(r => [r.code, r]));
   const MS = P.plan.milestones.map(m => ({ ...m, d: day(m.date), req: m.requirements || m.id }));
   const mids = [...new Set(MS.map(m => m.req))], msDay = {}; MS.forEach(m => { if (!(m.req in msDay)) msDay[m.req] = m.d; });
@@ -138,25 +143,29 @@ function simulatePhase(F, P) {
   // installation on site (construction): equipment and its nameplate data arrive between the start of work and substantial completion.
   const inst = [[d0, 0], [d0 + span * .3, .15], [d0 + span * .6, .55], [d0 + span * .9, .97], [d1, 1]];
 
+  const nextMs = d => { const m = MS.find(x => x.d >= d); return m ? m.d : d1; };
   // One cell: the value one required parameter of one element (or type) holds on day d.
   function cell(c, t, q, key, born, d, ctx, m0) {
-    const h = H[c]; let fill;
+    const h = H[c], sure = hash(key + 'sure') < h.sure; let fill;
     if (S.carry && m0 === 'carried') {   // design data handed over: most is there on day one, the rest is fixed on site
       if (hash(key + 'carry') < .62 + .36 * ((S.roles[c] || {}).q ?? .7)) fill = d0; else fill = d0 + 20 + Math.round(hash(key + 'fixd') * span * .5);
+      if (sure) fill = Math.min(fill, MS[0].d - 4);
       if (d < fill) return hash(key + 'p') < h.ph ? wrongValue(q, key) : '';
     } else if (S.carry) {                 // asset data: known once installed
       const i = when(inst, hash(key + 'i') * .999);
       fill = i + Math.round(h.lag * (.3 + hash(key + 'l') * 1.4)) + (hash(key + 'z') < h.siteLate ? 40 + Math.round(hash(key + 'q') * 60) : 0);
+      if (sure) fill = Math.min(fill, MS[0].d - 4);
       if (d < fill) return hash(key + 'p') < h.ph && d >= i ? wrongValue(q, key) : '';
     } else {
       const dm = msDay[m0] ?? d1, target = dm - h.lead, start = Math.max(born, target - h.spread);
       fill = born >= target ? born : Math.round(start + (target - start) * Math.pow(hash(key + 'f'), .6));
-      if (hash(key + 'never') < h.miss) return hash(key + 'p') < h.ph && d >= born ? wrongValue(q, key) : '';   // never filled in this phase
+      if (!sure && hash(key + 'never') < h.miss) return hash(key + 'p') < h.ph && d >= born ? wrongValue(q, key) : '';   // never filled in this phase
       if (hash(key + 'z') < h.late) fill = dm + 5 + Math.round(hash(key + 'q') * 70);
       else if (born >= target) fill = hash(key + 'c') < h.clean ? born : born + 7 + Math.round(hash(key + 'r') * 35);
+      if (sure) fill = Math.max(born, Math.min(fill, nextMs(Math.max(born, dm - 40)) - 4));
       if (d < fill) return hash(key + 'p') < h.ph && d >= born ? wrongValue(q, key) : '';
     }
-    if (hash(key + 'b') < h.brk) { const b0 = fill + 30 + Math.round(hash(key + 'b0') * 200), b1 = b0 + 7 + Math.round(hash(key + 'b1') * 28); if (d >= b0 && d < b1) return q.id === 'mark' ? '' : 'TBD'; }
+    if (!sure && hash(key + 'b') < h.brk) { const b0 = fill + 30 + Math.round(hash(key + 'b0') * 200), b1 = b0 + 7 + Math.round(hash(key + 'b1') * 28); if (d >= b0 && d < b1) return q.id === 'mark' ? '' : 'TBD'; }
     let v = RV.get(key);
     if (v === undefined) { v = realValue(F, q, t, { ...ctx, key, day: Math.max(fill, born) }); RV.set(key, v); }
     if (v === null) { noValue.add(t.id + '.' + q.id); return ''; }

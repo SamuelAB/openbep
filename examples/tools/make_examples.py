@@ -31,6 +31,7 @@ KANJI_MARK = '<svg class="km km-sm" viewBox="0 0 54 28" aria-hidden="true" focus
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import art
+import profiles
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'translations', 'tools'))
 import chibi  # Japanese-only chibi scenes
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -50,6 +51,7 @@ CARDS = json.load(open(os.path.join(I18N, 'cards.json'), encoding='utf-8')) if o
 # Fields that hold codes, identifiers or contact details: never translated.
 KEEP = {'code', 'bldgId', 'email', 'phone', 'lang', 'country', 'f', 't', 'viewName'}
 MISSING = {L: set() for L in LANGS}
+profiles.TM, profiles.BASE = TM, BASE
 
 
 def words(s):
@@ -478,8 +480,8 @@ def tgv():
     firm(P, 2, code='SYST', role='Ingénieur en systèmes', disc='Signalisation, caténaire, télécommunications, alimentation électrique', auth='openroads')
     firm(P, 3, code='CIVIL', role='Ingénieur civil', disc='Terrassements, drainage, géotechnique, raccordements routiers', auth='civil3d')
     firm(P, 6, role='Donneur d’ouvrage', disc='Exigences, contrôle de la qualité aux jalons, interfaces avec les autres exploitants')
-    P['resp'] = {'civil': {'des': '3', 'con': 'c'}, 'geo': {'des': '3', 'con': 'c'}, 'str': {'des': '1', 'con': 'c'}, 'sys': {'des': '2', 'con': 'c'}, 'elec': {'des': '2', 'con': 'c'}}
-    P['mea'] = {}
+    P['resp'] = {'civil': {'des': '3', 'con': 'c'}, 'geo': {'des': '3', 'con': 'c'}, 'str': {'des': '1', 'con': 'c'}, 'sys': {'des': '0', 'con': 'c'}, 'elec': {'des': '2', 'con': 'c'}}
+    P['mea'] = {'sys.1': {'by': {'concept': '2', 'prelim': '2', 'final': '2'}}}   # track and alignment by the rail engineer, signals and power by the systems firm
     els(P, on=['rail_track', 'rail_turnout', 'rail_signal', 'ocs_support', 'rail_platform', 'bridge_superstructure', 'bridge_substructure', 'bridge_bearing', 'retaining_wall', 'site_terrain', 'utility_pipe', 'utility_structure', 'cable_carrier', 'signage'],
         off=['door', 'wall_interior', 'wall_exterior', 'air_terminal', 'ahu', 'plumbing_fixture', 'roof', 'curtain_wall', 'window', 'ceiling', 'stair', 'ramp', 'railing', 'furniture_casework', 'specialty_equipment',
              'elevator', 'duct', 'damper', 'pipe', 'valve', 'pump', 'boiler', 'fan', 'heat_exchanger', 'water_heater', 'sprinkler', 'fire_alarm_device', 'distribution_board', 'transformer', 'wiring_device',
@@ -530,9 +532,9 @@ def promoteur():
 @example(id='industriel-usine', lang='fr', group='private',
          title='Propriétaire industriel : agrandissement d’une usine en exploitation',
          who='Ingénierie des installations d’un fabricant. Procédé confidentiel, réalisé en IAGC (EPCM), usine qui reste en production.',
-         story='Le procédé est confidentiel : aucune couche publique. Cinq points à examiner du plan nomment la firme d’IAGC et baissent son score; réglez-les et le tableau de bord suit. Les soumissionnaires ne sont pas préqualifiés en BIM (étape 12).',
+         story='Le procédé est confidentiel : aucune couche publique. Les soumissionnaires ne sont pas préqualifiés en BIM. Demandez cette préqualification à l’étape 12 et regardez la phase de construction monter.',
          en_title='Industrial owner: extension of a running plant', en_who='Facilities engineering at a manufacturer. Confidential process, delivered as EPCM, plant stays in production.',
-         en_story='The process is confidential: no public layer. Five review items in the plan name the EPCM firm and lower its score; settle them and the dashboard follows. Bidders are not prequalified on BIM (step 12).')
+         en_story='The process is confidential: no public layer. Bidders are not prequalified on BIM. Ask for it in step 12 and watch the construction phase rise.')
 def industriel():
     P = generic_fr(base('fr'))
     P['project'].update(name='Exemple : agrandissement d’une usine de remplissage stérile, phase 2', owner='Propriétaire industriel privé (exemple)',
@@ -897,6 +899,7 @@ def centre_donnees():
     P['comm']['cdeName'] = 'Plateforme de collaboration de l’exploitant, hébergée au Canada, accès nominatif et journalisé'
     P['contract']['form'] = 'Contrat de conception-construction de l’exploitant, avec entente de confidentialité et les clauses BIM du présent plan'
     P['tender'] = {'formula': 'pts', 'model': 'info', 'prequal': True}
+    ud(P, 'prefab', by='contractor', chk='lead', due='cstart')
     P['pub'] = {'lvl': 'none'}
     P['msName'] = {'cstart': 'Bâtiment hors d’eau', 'subst': 'Mise sous tension permanente', 'handover': 'Prêt pour les serveurs'}
     return P
@@ -1255,6 +1258,7 @@ def build():
         P = ex['make']()
         P['lang'] = ex['lang']
         P['country'] = ex.get('country') or 'ca'
+        profiles.apply(P, ex['id'])   # its own dates, team, money, codes and element rows
         # A due milestone must be one the plan uses: 'Existing conditions model accepted' is only on for a renovation (the Builder's own order: exist, concept, start).
         if not P['project'].get('renovation'):
             for d in (P.get('ud') or {}).values():
@@ -1348,9 +1352,9 @@ table.lodx tr.lreq>td{white-space:normal;background:var(--bg);padding:0;border-b
 @media (max-width:760px){.hero{grid-template-columns:1fr}.hero .pic{max-width:20rem}
 .wide{display:none}.narrow{display:block}ol.narrow,ul.narrow{display:block}
 dl.facts{grid-template-columns:1fr;gap:0}dl.facts dd{margin:0 0 10px;overflow-wrap:anywhere}
-.scroll{overflow:visible}table.lodx{table-layout:fixed;font-size:.78rem}table.lodx th,table.lodx td{padding:6px 3px;white-space:normal;overflow-wrap:anywhere;hyphens:auto;vertical-align:top}
+.scroll{overflow:visible}table.lodx{table-layout:fixed;font-size:.78rem}table.lodx th,table.lodx td{padding:6px 3px;white-space:normal;overflow-wrap:break-word;hyphens:manual;vertical-align:top}
 table.lodx th:first-child,table.lodx td:first-child{width:27%;min-width:0;padding-left:8px}table.lodx thead th{font-size:.62rem;line-height:1.2;position:sticky;top:0}
-table.lodx .lv{display:block;width:max-content;margin:0 0 2px}table.lodx .fc{display:block;font-size:.62rem;padding-left:4px;margin:0}
+table.lodx .lv{display:block;width:max-content;margin:0 0 2px}table.lodx .fc{display:block;font-size:.55rem;letter-spacing:-.02em;padding-left:3px;margin:0;border-left-width:4px;white-space:nowrap}
 .exf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exf select{width:100%;min-width:0}.exf .n{grid-column:1/-1;margin:0}}
 @media print{header.top,.acts,.crumb,.exf{display:none}.fig,.scroll{overflow:visible;border:0}.lv,.fc{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 """
@@ -1387,7 +1391,7 @@ SHEET = {
    h_time='Project timeline', p_time='Drawn from the plan’s milestone dates. The width of each stage shows how long it lasts.',
    h_lod='LOD table: who models what, to which level', p_lod='One line per kind of element, one column per stage. Each cell gives the level of development (LOD) and the team that models the element at that stage.',
    h_packs='A LOD table for each firm', p_packs='Each firm gets only its own rows, with the other teams faded as context. It prices its modelling from this pack, and can test its own model against it before it submits.',
-   pack='Open its LOD pack', rows='rows', types='element types', p_deliv_n='Each BIM deliverable and the first milestone where it is due. The full chart, with who produces each one, shows on a wider screen.', h_deliv='Delivery timeline', p_deliv='Every BIM deliverable, who produces it and the milestone where it is due. The diamonds on the dark band are the owner’s acceptances.',
+   pack='Open its LOD pack', rows='rows', types='element types', p_deliv_n='Each BIM deliverable, the first milestone where it is due, and who produces it.', h_deliv='Delivery timeline', p_deliv='Every BIM deliverable, who produces it and the milestone where it is due. The diamonds on the dark band are the owner’s acceptances.',
    h_next='Make it yours', p_next='Open the plan in the Builder and change anything: the owner, the firms, the milestones, a level in the matrix. Everything on this page is produced from the plan, so it follows.',
    uses='BIM uses in this plan', levels='Levels', teams='Teams', blocking='blocking issues',
    p_zoom='Loading the timeline you can zoom…', t_time='Project timeline, with zoom', t_deliv='Delivery timeline, with zoom',
@@ -1400,7 +1404,7 @@ SHEET = {
    h_time='Échéancier du projet', p_time='Tracé à partir des dates des jalons du plan. La largeur de chaque étape montre sa durée.',
    h_lod='Tableau LOD : qui modélise quoi, à quel niveau', p_lod='Une ligne par type d’élément, une colonne par étape. Chaque case donne le niveau de développement (LOD) et l’équipe qui modélise l’élément à cette étape.',
    h_packs='Un tableau LOD pour chaque firme', p_packs='Chaque firme reçoit seulement ses propres lignes, avec les autres équipes en retrait, pour le contexte. Elle chiffre sa modélisation à partir de ce tableau et peut y confronter sa propre maquette avant de la déposer.',
-   pack='Ouvrir son tableau LOD', rows='lignes', types='types d’éléments', p_deliv_n='Chaque livrable BIM et le premier jalon où il est dû. Le graphique complet, avec qui produit chaque livrable, s’affiche sur un écran plus large.', h_deliv='Échéancier des livrables', p_deliv='Chaque livrable BIM, qui le produit et le jalon où il est dû. Les losanges de la bande foncée sont les acceptations du donneur d’ouvrage.',
+   pack='Ouvrir son tableau LOD', rows='lignes', types='types d’éléments', p_deliv_n='Chaque livrable BIM, le premier jalon où il est dû et qui le produit.', h_deliv='Échéancier des livrables', p_deliv='Chaque livrable BIM, qui le produit et le jalon où il est dû. Les losanges de la bande foncée sont les acceptations du donneur d’ouvrage.',
    h_next='Faites-en le vôtre', p_next='Ouvrez le plan dans le générateur de plan et changez ce que vous voulez : le donneur d’ouvrage, les firmes, les jalons, un niveau du tableau. Tout ce que montre cette page est produit à partir du plan, donc tout suit.',
    uses='Usages BIM de ce plan', levels='Niveaux', teams='Équipes', blocking='problèmes bloquants',
    p_zoom='Chargement de l’échéancier avec zoom…', t_time='Échéancier du projet, avec zoom', t_deliv='Échéancier des livrables, avec zoom',
@@ -1413,7 +1417,7 @@ SHEET = {
    h_time='プロジェクト工程', p_time='計画のマイルストーン日付から作図しています。各段階の幅は期間を表します。',
    h_lod='LOD表：誰が何をどのレベルまでモデル化するか', p_lod='要素の種類ごとに1行、段階ごとに1列。各セルは、その段階のLOD（詳細度）とモデル化を担当するチームを示します。',
    h_packs='会社ごとのLOD表', p_packs='各社には自社の行だけを渡し、他チームの行は参考として薄く表示します。この表でモデル作成の見積りができ、提出前に自社モデルを確認できます。',
-   pack='LOD表を開く', rows='行', types='要素タイプ', p_deliv_n='各BIM成果物と、最初の期限となるマイルストーンです。作成者を含む全体の図は、幅の広い画面で表示されます。', h_deliv='成果物の工程', p_deliv='各BIM成果物、作成者、期限となるマイルストーン。濃い帯のひし形は発注者の承認です。',
+   pack='LOD表を開く', rows='行', types='要素タイプ', p_deliv_n='各BIM成果物、最初の期限となるマイルストーン、作成者です。', h_deliv='成果物の工程', p_deliv='各BIM成果物、作成者、期限となるマイルストーン。濃い帯のひし形は発注者の承認です。',
    h_next='自分の計画にする', p_next='Builderで計画を開き、発注者、会社、マイルストーン、LODなどを変更してください。このページの内容はすべて計画から作られるため、変更に追従します。',
    uses='この計画のBIM活用項目', levels='レベル', teams='チーム', blocking='重大な課題',
    p_zoom='拡大できる工程表を読み込んでいます…', t_time='プロジェクト工程（拡大可）', t_deliv='成果物の工程（拡大可）',
@@ -1586,6 +1590,25 @@ addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)re
 })();"""
 
 
+def count(f, L):
+    """'1 row · 6 element types'; a firm whose rows hold no element type shows its rows only."""
+    r, t = f['rows'], f['types']
+    if L == 'ja':
+        return f'{r}行' + (f'・要素タイプ{t}種' if t else '')
+    one = (lambda n: n == 1) if L == 'en' else (lambda n: n < 2)
+    R, Y = (('row', 'rows'), ('element type', 'element types')) if L == 'en' else (('ligne', 'lignes'), ('type d’élément', 'types d’éléments'))
+    return f'{r} {R[0 if one(r) else 1]}' + (f' · {t} {Y[0 if one(t) else 1]}' if t else '')
+
+
+SHY = {w.replace('|', ''): w.replace('|', '&shy;') for w in (
+    'Prelimi|nary', 'Cons|truc|tion', 'Concep|tion', 'prélimi|naire', 'défini|tive', 'Exploi|tation', 'exploi|tation', 'opera|tions', 'Hand|over', 'Con|cept', 'Reinforce|ment', 'Contreven|tements')}
+
+
+def stage_head(s):
+    """A stage name with the places where a narrow phone column may break it."""
+    return ' '.join(SHY.get(w, esc(w)) for w in s.split(' '))
+
+
 def sheet_page(ex, sh, L):
     T = SHEET[L]
     up = '../../' if L == 'en' else '../../../'
@@ -1618,11 +1641,11 @@ def sheet_page(ex, sh, L):
                       ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
     rows = ''.join(f'<tr class="d"><td colspan="{len(sh["stages"]) + 1}">{esc(d["n"])}</td></tr>'
-                   + ''.join(f'<tr><td>{esc(r["n"])}</td>' + ''.join(cell(c, r['k'], j) for j, c in enumerate(r['cells'])) + '</tr>' for r in d['rows']) for d in sh['lod'])
+                   + ''.join(f'<tr><td>{stage_head(r["n"])}</td>' + ''.join(cell(c, r['k'], j) for j, c in enumerate(r['cells'])) + '</tr>' for r in d['rows']) for d in sh['lod'])
     usedlv = [v for v in ['—', '2D'] + sorted(k for k in lc if k.isdigit()) if any(c[0] == v for d in sh['lod'] for r in d['rows'] for c in r['cells'])]
     lvkey = ''.join(f'<li><span class="lv" style="background:{(lc.get(v) or ["transparent", "inherit"])[0]};color:{(lc.get(v) or ["", "inherit"])[1]}">{esc(v)}</span> {esc(sh["lodtxt"].get(v, ""))}</li>' for v in usedlv)
     firmkey = ''.join(f'<li><span class="fc" style="--c:{f["col"]}">{esc(f["code"])}</span> {esc(f["name"])}</li>' for f in sh['firms'])
-    packs = ''.join(f"""<li style="--c:{f['col']}"><b class="code">{esc(f['code'])}</b><span>{esc(f['name'])}</span><small>{f['rows']} {T['rows']} · {f['types']} {T['types']}</small>
+    packs = ''.join(f"""<li style="--c:{f['col']}"><b class="code">{esc(f['code'])}</b><span>{esc(f['name'])}</span><small>{count(f, L)}</small>
       <a class="btn" href="{esc(b + '&view=pack&firm=' + f['v'])}">{T['pack']}</a></li>""" for f in sh['firms'])
     facts = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in sh['facts'])
     if sh.get('msNames'):
@@ -1633,7 +1656,7 @@ def sheet_page(ex, sh, L):
             msl += f'<li class="sg">{esc(stg)}</li>'
             last = stg
         msl += f'<li><b>{esc(d) if d else "–"}</b><span>{esc(n)}</span></li>'
-    dvl = ''.join(f'<li><span>{esc(n)}</span>' + (f'<small>{esc(m)}</small>' if m else '') + '</li>' for n, m in sh.get('deliv', []))
+    dvl = ''.join(f'<li><span>{esc(n)}</span>' + (f'<small>{esc(" · ".join(x for x in (m, by) if x))}</small>' if m or by else '') + '</li>' for n, m, by in sh.get('deliv', []))
     cust = ''.join(f'<li>{esc(c)}</li>' for c in custom(ex, L))
     return head(T['htmllang'], t, w, up, page_path(ex, L)) + f"""
 <body>
@@ -1675,7 +1698,7 @@ def sheet_page(ex, sh, L):
   <p>{T['p_lod']}</p>
   <p class="lodhint">{T['lod_hint']}</p>
   <ul class="key">{firmkey}</ul>
-  <div class="scroll"><table class="lodx" id="lodx"><thead><tr><th></th>{''.join(f'<th>{esc(s)}' + (f'<span class="fc" style="--c:{fcol[solo[j]]["col"]}">{esc(fcol[solo[j]]["code"])}</span>' if solo[j] else '') + '</th>' for j, s in enumerate(sh['stages']))}</tr></thead><tbody>{rows}</tbody></table></div>
+  <div class="scroll"><table class="lodx" id="lodx"><thead><tr><th></th>{''.join(f'<th>{stage_head(s)}' + (f'<span class="fc" style="--c:{fcol[solo[j]]["col"]}">{esc(fcol[solo[j]]["code"])}</span>' if solo[j] else '') + '</th>' for j, s in enumerate(sh['stages']))}</tr></thead><tbody>{rows}</tbody></table></div>
   <ul class="key">{lvkey}</ul>
 
   <h2>{T['h_packs']}</h2>
