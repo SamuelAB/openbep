@@ -23,7 +23,8 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
   try {
     const ctx = await b.newContext(); const p = await ctx.newPage(); let errors = [];
     p.on('pageerror', e => errors.push(String(e))); p.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
-    for (const ex of examples) {
+    const only = process.argv.slice(2);   // node examples/tools/test_examples.js [ids]: these examples only
+    for (const ex of examples.filter(e => !only.length || only.includes(e.id))) {
       errors = [];
       await p.goto(base + '/app/bep-builder.html'); await p.evaluate(() => localStorage.clear());
       await p.goto(`${base}/app/bep-builder.html?plan=${ex.plan}&lang=${ex.lang}`); await p.waitForTimeout(1500);

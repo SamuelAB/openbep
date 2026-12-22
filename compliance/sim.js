@@ -64,6 +64,21 @@ function placeable(F) {
   }
   return out;
 }
+// The check reads a Revit category as one type, so a firm whose types all share a category with another firm's (the switchgear of a
+// substation and the panelboards of its control building) would have nothing to score. Its types then keep the category, and the
+// types that shared it are named as not simulated.
+function keepEveryFirm(types, roles) {
+  const main = t => { const rc = (t.revitCategories || []).find(r => r.role !== 'part'); return rc && !t.revitWhere ? norm(rc.name.replace(/\s+-\s+.*$/, '')) : null; };
+  const dropped = [];
+  for (const c of Object.keys(roles)) {
+    const mine = new Set(roles[c].types || []), ok = placeable({ elementTypes: types });
+    if (!mine.size || [...ok].some(id => mine.has(id))) continue;
+    const cats = new Set(types.filter(t => mine.has(t.id)).map(main).filter(Boolean));
+    const out = types.filter(t => !mine.has(t.id) && !t.revitWhere && (cats.has(main(t)) || (t.categoryNames || []).some(k => cats.has(k))));
+    dropped.push(...out); types = types.filter(t => !out.includes(t));
+  }
+  return { types, dropped };
+}
 // Fixed values that place an element in its type: the revitWhere conditions (wall kind, Function).
 function fixedFor(F, t) {
   const fx = {}; let fam = null;
@@ -127,14 +142,14 @@ const MATS = ['Concrete', 'Steel', 'Gypsum', 'Aluminium', 'Glass', 'Wood'];
 
 function simulatePhase(F0, P) {
   // Only the types the plan asks for: on a street, Pipes are the buried utilities, not a building's piping.
-  const F = { ...F0, elementTypes: F0.elementTypes.filter(t => t.on !== false) };
-  const S = P.sim, codes = P.plan.roles.map(r => r.code), roleOf = Object.fromEntries(P.plan.roles.map(r => [r.code, r]));
+  const S = P.sim, given = keepEveryFirm(F0.elementTypes.filter(t => t.on !== false), S.roles || {}), F = { ...F0, elementTypes: given.types };
+  const codes = P.plan.roles.map(r => r.code), roleOf = Object.fromEntries(P.plan.roles.map(r => [r.code, r]));
   const MS = P.plan.milestones.map(m => ({ ...m, d: day(m.date), req: m.requirements || m.id }));
   const mids = [...new Set(MS.map(m => m.req))], msDay = {}; MS.forEach(m => { if (!(m.req in msDay)) msDay[m.req] = m.d; });
   const T = new Map(F.elementTypes.map(t => [t.id, t])), ok = placeable(F);
   const d0 = day(S.from), d1 = day(S.to), span = Math.max(30, d1 - d0), scale = S.scale || 1;
   const rules = new Map((F.modelRules || []).filter(r => r.on).map(r => [r.kind, r.params || {}]));
-  const skipped = new Set(), noValue = new Set(), RV = new Map();
+  const skipped = new Set(given.dropped.map(t => t.id)), noValue = new Set(), RV = new Map();
   const H = {}; for (const c of codes) H[c] = habits(clamp((S.roles[c] || {}).q ?? .7, 0, 1));
   // growth: share of a firm's elements in its model over the phase; a weaker firm models later.
   const growth = c => { const q = (S.roles[c] || {}).q ?? .7, f = roleOf[c].from ? day(roleOf[c].from) : d0, e = Math.max(f + 20, d1 - 25);
@@ -245,10 +260,11 @@ function simulatePhase(F0, P) {
   }
   if (!versions.length) throw new Error('No export falls between the first and the last date of this phase.');
   const series = buildSeries(F, P, versions);
+  for (const v of series.versions) for (const c of Object.keys(v.byRole || {})) if (!v.byRole[c].required && Object.keys(v.byRole).length > 1) delete v.byRole[c];   // a firm with nothing the check can read has no score
   const last = versions[versions.length - 1], lm = MS.find(m => iso(day(last.created)) <= m.date) || MS[MS.length - 1];
   const elements = buildElements(F, P, last, lm.req, { model: { name: (P.model && P.model.source) || 'Simulated model', format: 'vim', workshared: true }, version: { label: (P.words || {}).lastExport || 'Last export', date: last.created.slice(0, 10) } });
   series.simulation = { roles: Object.fromEntries(codes.map(c => [c, { q: Math.round(((S.roles[c] || {}).q ?? .7) * 100) / 100, reasons: (S.roles[c] || {}).reasons || [] }])),
-    notSimulated: [...skipped].map(id => (T.get(id) || {}).name || id), noValue: [...noValue] };
+    notSimulated: [...skipped].map(id => (T.get(id) || F0.elementTypes.find(t => t.id === id) || {}).name || id), noValue: [...noValue] };
   return { series, elements };
 }
 
