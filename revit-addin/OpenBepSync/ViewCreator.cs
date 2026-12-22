@@ -22,7 +22,7 @@ namespace OpenBepSync
 
     /// <summary>
     /// Makes views from a view plan: plans and ceiling plans per level, named by the OpenBEP rule, filed in the browser
-    /// (OB_ViewSet, OB_ViewType), with their template, phase, phase filter, Title on Sheet, and dependents per scope box.
+    /// (OB_View_DrawingSet, OB_View_Type), with their template, phase, phase filter, Title on Sheet, and dependents per scope box.
     /// The window previews with Preview and runs Create inside one transaction; the autotest calls the same two.
     /// </summary>
     public class ViewCreator
@@ -125,8 +125,8 @@ namespace OpenBepSync
                     }
                     v.Name = line.Name;
                     var notes = new List<string>();
-                    SetText(v, "OB_ViewSet", ViewNaming.SetFolder(p.Set), notes);
-                    SetText(v, "OB_ViewType", p.Type, notes);
+                    SetText(v, "OB_View_DrawingSet", ViewNaming.SetFolder(p.Set), notes);
+                    SetText(v, "OB_View_Type", p.Type, notes);
                     if (line.Title != "") v.get_Parameter(BuiltInParameter.VIEW_DESCRIPTION)?.Set(line.Title);
                     if (notes.Count > 0) failures.Add($"{line.Name}: made, but {string.Join("; ", notes)}");
                     byPlan[p] = v;

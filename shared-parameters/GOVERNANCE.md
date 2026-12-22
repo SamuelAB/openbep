@@ -28,13 +28,13 @@ So a team can fill in a French parameter, or keep an older one, today, and the i
 
 In Quebec, the French parameters are the ones used for now. Each English shared parameter has an official French name in [`OpenBEP_ParametresPartages_FR_v0.1.txt`](OpenBEP_ParametresPartages_FR_v0.1.txt), locked in [`OpenBEP_Parameters_Lock_FR.csv`](OpenBEP_Parameters_Lock_FR.csv) under the same rules as the English lock. The column `Equivalent anglais` names the English parameter it maps to; the data type is always the same.
 
-How a French name is made (examples: `OB_FireResistanceRating_min` → `OB_DegreResistanceFeu_min`, `OB_STC` → `OB_ITS`, `OB_AirHandler_AirflowSupplyDesign` → `OB_DebitAirSouffle`):
+How a French name is made (examples: `OB_Element_FireResistanceRating_min` → `OB_Element_DegreResistanceFeu_min`, `OB_Assembly_STC` → `OB_Assemblage_ITS`, `OB_AirHandler_AirflowSupplyDesign` → `OB_CentraleTraitementAir_DebitAirSouffleCalcul`):
 
 - `OB_`, then the key words of the French label, each starting with a capital, with little words (de, du, la, au) left out.
 - No accents or ç in the name: an accented name can come out empty in an IFC property set and trips scripts and checkers. The accented French label is in the description and on the naming standards page.
 - The unit is in the Revit data type, as in English. Only whole-minute fire ratings keep `_min`, because Revit has no minutes type for whole numbers.
 - Quebec code abbreviations where the code uses them (ITS, ITSA).
-- When the French name would be the same as the English one (`OB_IIC`, `OB_Impedance`), there is no French copy: the French file carries the English parameter itself, so it is complete on its own.
+- When the French name would be the same as the English one (`OB_Floor_IIC`, `OB_Impedance`), there is no French copy: the French file carries the English parameter itself, so it is complete on its own.
 - Each French parameter has its own GUID, hashed from its name like the English ones.
 
 `python3 shared-parameters/build_fr.py` writes the French file and gives a French name to any new English parameter; `--check` runs on every change. A BEP Builder plan for Quebec uses the French names in every file it exports (shared parameter file, binding list, IDS, requirement file), unless the plan picks English.

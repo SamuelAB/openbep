@@ -104,7 +104,7 @@ A batch view creator in the spirit of Ideate ViewCreator, built around the OpenB
 Each new view gets:
 
 - its name, `<PHASE>-<SET>-<TYPE>-<Level>[-OPTn][-Zone]`;
-- `OB_ViewSet` and `OB_ViewType`, so it lands in its browser folder at once (run Sync parameters first so the model has them);
+- `OB_View_DrawingSet` and `OB_View_Type`, so it lands in its browser folder at once (run Sync parameters first so the model has them);
 - the template `<Discipline>-<TYPE>-<Set>-<scale>` when the model has one (the largest scale when there are several);
 - its phase, and when the template doesn't set one, the phase filter from the rule (`Show Previous + Demo` for demolition plans, `Show Complete` in the existing phase, `Show Previous + New` otherwise);
 - Title on Sheet in words from the level and type (`Level 2 - Egress plan`, `Niveau 2 - Plan d'évacuation`), so the codes never reach the drawings.
@@ -122,7 +122,7 @@ At the top, a score per kind: how many levels, views, view templates, phase filt
 | Kind | What the plan proposes |
 | --- | --- |
 | Levels | Storeys renamed from their current name: Level 1 or Ground floor to `1ST-FLR`, Level 2 to `2ND-FLR`, Basement 1 to `BSMNT-1`, and the roof to the number after the top floor (`4-ROOF` over a `3RD-FLR`). Old OpenBEP codes (`L02`, `B1`, `RF`) move over the same way. When the name doesn't say, or for a level in between (`1.9-US`), the line is left for a person to type. |
-| Views | Plans, ceiling plans, sections, callouts, elevations, 3D and drafting views renamed `<PHASE>-<SET>-<TYPE>-<Level>` with the new level names, and `OB_ViewSet` and `OB_ViewType` filled. The set comes from `OB_ViewSet` if filled, otherwise `CON` for a view placed on a sheet and `WORK` for the rest (Revit's `{3D}` goes to `Z-WIP`); the note says when it was guessed. Dependents take their parent's new name and their scope box zone. A name taken twice gets `-2`. |
+| Views | Plans, ceiling plans, sections, callouts, elevations, 3D and drafting views renamed `<PHASE>-<SET>-<TYPE>-<Level>` with the new level names, and `OB_View_DrawingSet` and `OB_View_Type` filled. The set comes from `OB_View_DrawingSet` if filled, otherwise `CON` for a view placed on a sheet and `WORK` for the rest (Revit's `{3D}` goes to `Z-WIP`); the note says when it was guessed. Dependents take their parent's new name and their scope box zone. A name taken twice gets `-2`. |
 | View templates | Names that don't follow `<Discipline>-<TYPE>-<Set>-<scale>` are listed for a person to rename. |
 | Phase filters | `Show Demo + New` and `Show Previous Phase` deleted (views using them move to `Show Previous + New`), `Show Existing` added. |
 | Materials | Counted; fixed with Replace materials, which shows every element each change touches. |

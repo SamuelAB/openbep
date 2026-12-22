@@ -20,8 +20,8 @@ TXT = next(SP.glob('OpenBEP_SharedParameters_v*.txt'))
 LOCK = SP / 'OpenBEP_Parameters_Lock.csv'
 COLS = ['Name', 'GUID', 'Data type', 'Since list version', 'Status', 'Replaced by']
 # Parameters that are not on an element type: they sit on Project Information.
-PROJECT = [('OB_BuildingIdentifier', 'TEXT', 1, "Building identifier. The number a city or province would recognize for this building, from the register the BIM execution plan names. Project Information."),
-           ('OB_SiteIdentifier', 'TEXT', 1, "Site identifier. The lot number of the site in the land register, as written in the BIM execution plan. Project Information.")]
+PROJECT = [('OB_Building_Identifier', 'TEXT', 1, "Building identifier. The number a city or province would recognize for this building, from the register the BIM execution plan names. Project Information."),
+           ('OB_Site_Identifier', 'TEXT', 1, "Site identifier. The lot number of the site in the land register, as written in the BIM execution plan. Project Information.")]
 
 
 def guid_for(name):

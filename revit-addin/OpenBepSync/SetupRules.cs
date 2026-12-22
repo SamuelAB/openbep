@@ -32,8 +32,8 @@ namespace OpenBepSync
         public bool Perspective, OnSheet, IsDependent;
         public string Phase = "";        // phase code, empty for views with no phase (drafting)
         public string Level = "";        // associated level, after level renames
-        public string ViewSet = "";      // OB_ViewSet as it is
-        public string ViewType = "";     // OB_ViewType as it is
+        public string ViewSet = "";      // OB_View_DrawingSet as it is
+        public string ViewType = "";     // OB_View_Type as it is
         public string ParentName = "";   // the parent's new name, for dependents
         public string Zone = "";         // scope box zone, for dependents
     }
@@ -111,7 +111,7 @@ namespace OpenBepSync
         static string RemoveAccents(string s) =>
             new string(s.Normalize(NormalizationForm.FormD).Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray());
 
-        /// <summary>The set code for an OB_ViewSet folder (CONSTRUCTION gives CON); a code or a person's set stays as it is.</summary>
+        /// <summary>The set code for an OB_View_DrawingSet folder (CONSTRUCTION gives CON); a code or a person's set stays as it is.</summary>
         public static string SetCode(string folder)
         {
             var f = (folder ?? "").Trim();
@@ -142,8 +142,8 @@ namespace OpenBepSync
         }
 
         /// <summary>
-        /// The name and browser values a view should have. The set comes from OB_ViewSet when filled, otherwise
-        /// CON for a view on a sheet and WORK for the rest; Revit's own {3D} goes to Z-WIP. The type comes from OB_ViewType
+        /// The name and browser values a view should have. The set comes from OB_View_DrawingSet when filled, otherwise
+        /// CON for a view on a sheet and WORK for the rest; Revit's own {3D} goes to Z-WIP. The type comes from OB_View_Type
         /// when filled, otherwise from what Revit made. A name that already follows the rule keeps its set, type and ending.
         /// </summary>
         public static (string name, string set, string type, string why) ProposeView(ViewFacts v, ICollection<string> phaseCodes)

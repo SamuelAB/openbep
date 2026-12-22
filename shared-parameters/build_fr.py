@@ -5,7 +5,7 @@ Each French parameter is a real Revit shared parameter: its own name, its own GU
 type as the English parameter it maps to. Names follow the scheme in GOVERNANCE.md ("French names"):
 OB_ then the key words of the French label, each capitalised, no accents, little words dropped, units in
 the Revit data type (only whole-minute ratings keep _min). When the French name would be the same as the
-English one (OB_Construction), there is no French copy: the French list uses the English parameter.
+English one (OB_AirHandler_Construction), there is no French copy: the French list uses the English parameter.
 
 The French lock (OpenBEP_Parameters_Lock_FR.csv) works like the English one: once a French name is in
 it, its name, GUID and data type never change and it is never deleted. This script only adds names for
@@ -35,28 +35,28 @@ STOP = set("de du des la le les l d au aux a et en un une ou dans".split())
 OVERRIDES = {
     'OB_Wall_FramingSpacing': 'OB_Mur_OssatureEspacement', 'OB_Floor_FramingSpacing': 'OB_Plancher_OssatureEspacement', 'OB_Roof_FramingSpacing': 'OB_Toit_OssatureEspacement',
     'OB_Door_GlazingArea': 'OB_Porte_VitrageSurface', 'OB_Wall_GypsumType': 'OB_Mur_PlaquePlatreType', 'OB_Ceiling_GypsumType': 'OB_Plafond_PlaquePlatreType', 'OB_Floor_GypsumType': 'OB_Plancher_PlaquePlatreType',
-    'OB_Conductor_ClearanceGroundMin': 'OB_DegagementSolMinimal', 'OB_SurgeArrester_VoltageOperatingContinuousMax': 'OB_TensionRegimePermanentMaximale',
-    'OB_TerminalUnit_AirflowRange': 'OB_DebitAirPlage',
-    'OB_STC': 'OB_ITS', 'OB_ASTC': 'OB_ITSA', 'OB_AcousticRating': 'OB_IndiceAcoustique',
-    'OB_ActuationOperation': 'OB_ModeManoeuvreRegistre', 'OB_Operation': 'OB_ModeManoeuvre',
-    'OB_AirHandler_CapacityCoolingTotal': 'OB_PuissanceFrigorifiqueTotale',
-    'OB_InputPower': 'OB_PuissanceAbsorbee', 'OB_InputRating': 'OB_PuissanceEntree',
-    'OB_OperationPartitioning': 'OB_ModeOuvertureCloison',
-    'OB_Transformer_PowerApparentRated': 'OB_PuissanceApparenteAssignee',
-    'OB_TemperatureRating': 'OB_TemperatureActivation', 'OB_ThrowLength': 'OB_PorteeJet',
-    'OB_FireRatingFromAbove_min': 'OB_DegreResistanceFeuDessus_min', 'OB_FireRatingFromBelow_min': 'OB_DegreResistanceFeuDessous_min',
-    'OB_FireRatingFromInside_min': 'OB_DegreResistanceFeuInterieur_min', 'OB_FireRatingFromOutside_min': 'OB_DegreResistanceFeuExterieur_min',
-    'OB_ExtendsToStructure': 'OB_JusquaStructure', 'OB_StampedBy': 'OB_ScellePar',
-    'OB_Response': 'OB_TypeReponse', 'OB_UtilityService': 'OB_TypeReseau', 'OB_LegendMessage': 'OB_MessagePanneau',
-    'OB_DropStructure': 'OB_RegardChute', 'OB_EndTerminal': 'OB_TypeExtremite',
-    'OB_SupplyInstallResponsibility': 'OB_FourniInstallePar', 'OB_DriveConnectionType': 'OB_TypeRaccordementEntrainement',
-    'OB_IIC': 'OB_IIB', 'OB_Construction': 'OB_Construction', 'OB_Impedance': 'OB_Impedance',
-    'OB_TactileBraille': 'OB_TactileBraille', 'OB_Type': 'OB_Type',
+    'OB_Conductor_ClearanceGroundMin': 'OB_Conducteur_DegagementSolMin', 'OB_SurgeArrester_VoltageOperatingContinuousMax': 'OB_Parafoudre_TensionRegimePermanentMax',
+    'OB_TerminalUnit_AirflowRange': 'OB_UniteTerminale_PlageDebitAir',
+    'OB_Assembly_STC': 'OB_Assemblage_ITS', 'OB_Assembly_ASTC': 'OB_Assemblage_ITSA', 'OB_Assembly_AcousticRating': 'OB_Assemblage_IndiceAcoustique',
+    'OB_Damper_Actuation': 'OB_Registre_ModeManoeuvre', 'OB_Valve_Operation': 'OB_Robinet_ModeManoeuvre',
+    'OB_AirHandler_CapacityCoolingTotal': 'OB_CentraleTraitementAir_PuissanceFrigorifiqueTotale',
+    'OB_Chiller_PowerInput': 'OB_Refroidisseur_PuissanceAbsorbee', 'OB_Equipment_InputRating': 'OB_Equipement_PuissanceEntree',
+    'OB_Window_OperationPartitioning': 'OB_Fenetre_ModeOuvertureDivision',
+    'OB_Transformer_PowerApparentRated': 'OB_Transformateur_PuissanceApparenteAssignee',
+    'OB_Sprinkler_TemperatureRating': 'OB_Gicleur_TemperatureDeclenchement', 'OB_AirTerminal_Throw': 'OB_BoucheAir_PorteeJet',
+    'OB_Assembly_FireRatingFromAbove_min': 'OB_Assemblage_DegreResistanceFeuDessus_min', 'OB_Assembly_FireRatingFromBelow_min': 'OB_Assemblage_DegreResistanceFeuDessous_min',
+    'OB_Assembly_FireRatingFromInside_min': 'OB_Assemblage_DegreResistanceFeuInterieur_min', 'OB_Assembly_FireRatingFromOutside_min': 'OB_Assemblage_DegreResistanceFeuExterieur_min',
+    'OB_Wall_ExtendsToStructure': 'OB_Mur_JusquaStructure', 'OB_Element_StampedBy': 'OB_Element_ScellePar',
+    'OB_Sprinkler_Response': 'OB_Gicleur_Reponse', 'OB_Utility_ServiceType': 'OB_Conduite_TypeReseau', 'OB_Sign_Message': 'OB_Panneau_Message',
+    'OB_Chamber_DropStructure': 'OB_Chambre_Chute', 'OB_RoadBarrier_EndTerminal': 'OB_GlissiereSecurite_DispositifExtremite',
+    'OB_Element_SupplyInstallResponsibility': 'OB_Element_FourniInstallePar', 'OB_Pump_DriveConnectionType': 'OB_Pompe_TypeRaccordementEntrainement',
+    'OB_Floor_IIC': 'OB_Plancher_IIC', 'OB_AirHandler_Construction': 'OB_AirHandler_Construction', 'OB_Impedance': 'OB_Impedance',
+    'OB_Sign_TactileBraille': 'OB_Sign_TactileBraille', 'OB_Transformer_Type': 'OB_Transformer_Type',
     'OB_Room_Use': 'OB_Local_Usage', 'OB_Room_Sleeping': 'OB_Local_Sommeil', 'OB_Room_Suite': 'OB_Local_Suite', 'OB_Room_WidthClear': 'OB_Local_LargeurLibre',
     'OB_Door_WidthClear': 'OB_Porte_LargeurLibre', 'OB_Window_Egress': 'OB_Fenetre_Evacuation', 'OB_Window_OpeningClearArea': 'OB_Fenetre_OuvertureLibreSurface',
     'OB_Window_OpeningClearDimensionMin': 'OB_Fenetre_OuvertureLibreCoteMin', 'OB_SmokeAlarm_Interconnected': 'OB_AvertisseurFumee_Interconnecte',
     'OB_Guard_InfillOpeningMax': 'OB_GardeCorps_RemplissageOuvertureMax', 'OB_Code_Applicable': 'OB_Code_Applicable',
-    'OB_Site_ProvinceTerritory': 'OB_Site_ProvinceTerritoire', 'OB_Site_Municipality': 'OB_Site_Municipalite',
+    'OB_Site_Region': 'OB_Site_ProvinceTerritoire', 'OB_Site_Municipality': 'OB_Site_Municipalite',
     'OB_Zoning_Zone': 'OB_Zonage_Zone', 'OB_Zoning_Bylaw': 'OB_Zonage_Reglement', 'OB_Zoning_HeightMax': 'OB_Zonage_HauteurMax',
     'OB_Zoning_StoreysMax': 'OB_Zonage_EtagesMax', 'OB_Zoning_SetbackFront': 'OB_Zonage_MargeAvant', 'OB_Zoning_SetbackSide': 'OB_Zonage_MargeLaterale',
     'OB_Zoning_SetbackRear': 'OB_Zonage_MargeArriere', 'OB_Zoning_LotCoverageMax': 'OB_Zonage_TauxImplantationMax',
@@ -64,6 +64,12 @@ OVERRIDES = {
     'OB_Zoning_Uses': 'OB_Zonage_Usages', 'OB_Zoning_DwellingUnitsMin': 'OB_Zonage_LogementsMin', 'OB_Zoning_DwellingUnitsMax': 'OB_Zonage_LogementsMax', 'OB_Zoning_StoreysMin': 'OB_Zonage_EtagesMin',
     'OB_Zoning_LotCoverageMin': 'OB_Zonage_TauxImplantationMin', 'OB_Building_Height': 'OB_Batiment_Hauteur', 'OB_Site_FireStationDriveTime': 'OB_Site_TempsRouteCaserne', 'OB_Wall_SeparatesSuites': 'OB_Mur_SepareSuites', 'OB_Floor_SeparatesSuites': 'OB_Plancher_SepareSuites',
 }
+
+
+# Names chosen in the subject-first review (December 2026): every name starts with what it is about, in both
+# languages (OB_Porte_IssueSecours, OB_Ascenseur_ProfondeurLibreCabine). Same name as the English one = no French copy.
+with open(SP / 'french-names.csv', encoding='utf-8', newline='') as _fh:
+    OVERRIDES.update({r['English parameter']: r['French name'] for r in csv.DictReader(_fh)})
 
 
 def plain(t):
@@ -108,6 +114,16 @@ def plan():
     by_en = {r['Equivalent anglais']: r for r in lock}
     en_names = set(r['Name'] for r in freeze.read_lock())
     rows = list(lock)
+    # A French name chosen by hand that differs from the active locked one: a French rename. Like an English one, the
+    # old name is retired (never reused) and points to the new one, which gets its own GUID.
+    for r in list(rows):
+        n = r['Equivalent anglais']; f = OVERRIDES.get(n)
+        if r['Statut'] != 'active' or not f or f == r['Nom'] or n not in en: continue
+        r['Statut'] = 'retired'; r['Remplace par'] = f
+        if f != n and f not in {x['Nom'] for x in rows}:
+            rows.append({'Nom': f, 'GUID': freeze.guid_for(f), 'Type de donnees': r['Type de donnees'], 'Depuis la version de liste': VERSION,
+                         'Statut': 'active', 'Remplace par': '', 'Equivalent anglais': n})
+        by_en[n] = rows[-1]
     for n, e in sorted(en.items()):
         if n in by_en: continue
         f = fr_name(n, e['fr'])

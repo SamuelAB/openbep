@@ -128,7 +128,7 @@ namespace OpenBepSync.Tests
                 new SetupLine("Phase filter", SetupAction.Create, "", "", "Show Existing", "Phase filters", "adds, Revit, \"quotes\""),
                 new SetupLine("View template", SetupAction.Rename, "77", "Architectural Plan", "", "View templates") { Apply = false },
                 new SetupLine("View", SetupAction.Check, "", "", "", "Project browser", "run Sync parameters first") { Apply = false },
-                new SetupLine("View", SetupAction.Fill, "900", "N-CON-PLAN-1ST-FLR", "OB_ViewSet=CONSTRUCTION", "Views") };
+                new SetupLine("View", SetupAction.Fill, "900", "N-CON-PLAN-1ST-FLR", "OB_View_DrawingSet=CONSTRUCTION", "Views") };
             var back = SetupRules.ReadPlanText(SetupRules.WritePlanText(lines), out var w);
             Assert.Empty(w);
             Assert.Equal(lines.Select(l => (l.Kind, l.Action, l.Element, l.Current, l.New, l.Rule, l.Note)), back.Select(l => (l.Kind, l.Action, l.Element, l.Current, l.New, l.Rule, l.Note)));

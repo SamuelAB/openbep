@@ -323,7 +323,7 @@ if (require.main === module) (async () => {
     const ex = ET('wall_exterior'), fr = ex.requirements.find(q => q.id === 'fire_resistance_min');
     assert.ok(fr, 'exterior walls: no fire_resistance_min requirement in the school example as loaded');
     assert.strictEqual(fr.fromLod, '300'); assert.ok(fr.neededFor.includes('design_review'), 'fire minutes not needed for design review');
-    assert.strictEqual(fr.revitParameter, 'OB_FireResistanceRating_min'); assert.strictEqual(fr.dataType, 'INTEGER');
+    assert.strictEqual(fr.revitParameter, 'OB_Element_FireResistanceRating_min'); assert.strictEqual(fr.dataType, 'INTEGER');
     assert.deepStrictEqual(fr.valueRule.allowed, [0, 20, 30, 45, 60, 90, 120, 180, 240]); assert.ok(!fr.placeholders.includes('0'), '0 must not be a placeholder for fire minutes');
     for (const m of school.milestones) assert.strictEqual(ex.requiredAt[m.id].includes('fire_resistance_min'), +ex.lod[m.id] >= 300, 'fire_resistance_min at ' + m.id);
     for (const id of ['wall_interior', 'curtain_wall']) assert.ok(ET(id).requiredAt.final90.includes('fire_resistance_min'), id + ': no fire minutes at final90');
@@ -339,7 +339,7 @@ if (require.main === module) (async () => {
     assert.ok(stc && ET('door').requiredAt.final90.includes('stc'), 'doors: STC not required at final90');
     const expect = { '60': [100, 100], '0': [100, 0], '50': [0, 100], '1HR': [0, 0], '': [0, 0] };
     for (const [v, [wantFire, wantStc]] of Object.entries(expect)) {
-      const TV = { head: ['Category', 'OB_FireResistanceRating_min', 'OB_STC'], rows: [['Exterior walls', v, ''], ['Doors', '', v]] }, csv = toCsv(TV);
+      const TV = { head: ['Category', 'OB_Element_FireResistanceRating_min', 'OB_Assembly_STC'], rows: [['Exterior walls', v, ''], ['Doors', '', v]] }, csv = toCsv(TV);
       const a = await page.evaluate(([t, mid]) => window.__ckTable(t, mid), [csv, 'final90']), b = evaluate(school, TV, 'final90').cats;
       const got = (L, id, lbl) => (L.find(x => x.id === id).rows.find(r => r.n === lbl) || {}).ok;
       assert.deepStrictEqual([got(a, 'wall_exterior', fr.label), got(a, 'door', stc.label)], [wantFire, wantStc], `Builder on "${v}"`);
@@ -418,7 +418,7 @@ if (require.main === module) (async () => {
     await page.selectOption('#lbp-p', 'fire_from_outside_min'); await page.selectOption('#lbp-f', '300'); await page.locator('#lbpAdd').click(); await page.waitForTimeout(150);
     const opted = await exportFile(), oe = opted.elementTypes.find(t => t.id === 'wall_exterior'), oq = oe.requirements.find(q => q.id === 'fire_from_outside_min');
     assert.deepStrictEqual(inFile(opted).filter((x, i, a) => a.indexOf(x) === i), ['wall_exterior:fire_from_outside_min'], 'only the one switched on');
-    assert.ok(oq && oq.fromLod === '300' && oq.revitParameter === 'OB_FireRatingFromOutside_min' && oq.valueRule.allowed.length === 9, 'switched-on optional parameter: ' + JSON.stringify(oq));
+    assert.ok(oq && oq.fromLod === '300' && oq.revitParameter === 'OB_Assembly_FireRatingFromOutside_min' && oq.valueRule.allowed.length === 9, 'switched-on optional parameter: ' + JSON.stringify(oq));
     for (const m of opted.milestones) assert.strictEqual(oe.requiredAt[m.id].includes('fire_from_outside_min'), +oe.lod[m.id] >= 300, 'optional at ' + m.id);
     console.log(`OPTIONAL OK: none of ${OPTS.length} optional parameters in the school example as loaded; switched on "Fire-resistance rating, fire from outside (min)" on exterior walls -> in the file from LOD 300, alone`);
     for (const L of ['fr', 'ja']) for (const t of ['Walls could not be told apart without a Function column, so every wall was checked as an interior wall. Add the wall type\'s Function to the schedule to check exterior, foundation and curtain walls against their own requirements.',

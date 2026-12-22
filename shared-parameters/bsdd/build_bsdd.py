@@ -48,7 +48,7 @@ def build():
     for pid, p in spec['P'].items():
         if p.get('rk') != 'shared' or not p.get('rn'): continue
         by_rn.setdefault(p['rn'], p)
-        # One name can sit on several element types with a list each (OB_MountingType): the dictionary lists them all.
+        # One name can sit on several element types with a list each (OB_Element_MountingType): the dictionary lists them all.
         for v in (p.get('vr') or {}).get('allowed') or []:
             if v not in values.setdefault(p['rn'], []): values[p['rn']].append(v)
     props_en, props_fr = [], []

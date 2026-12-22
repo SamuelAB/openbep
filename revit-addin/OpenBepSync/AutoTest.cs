@@ -266,7 +266,7 @@ namespace OpenBepSync
                     foreach (var v in made)
                         Log($"  made {v.Name}: {v.ViewType}, level {(v as ViewPlan)?.GenLevel?.Name}, phase {doc.GetElement(v.get_Parameter(BuiltInParameter.VIEW_PHASE)?.AsElementId() ?? ElementId.InvalidElementId)?.Name}, " +
                             $"phase filter {doc.GetElement(v.get_Parameter(BuiltInParameter.VIEW_PHASE_FILTER)?.AsElementId() ?? ElementId.InvalidElementId)?.Name}, " +
-                            $"OB_ViewSet {v.LookupParameter("OB_ViewSet")?.AsString()}, OB_ViewType {v.LookupParameter("OB_ViewType")?.AsString()}, title {v.get_Parameter(BuiltInParameter.VIEW_DESCRIPTION)?.AsString()}");
+                            $"OB_View_DrawingSet {v.LookupParameter("OB_View_DrawingSet")?.AsString()}, OB_View_Type {v.LookupParameter("OB_View_Type")?.AsString()}, title {v.get_Parameter(BuiltInParameter.VIEW_DESCRIPTION)?.AsString()}");
                 }
                 foreach (var f in failures) Log("  note " + f);
                 var again = new ViewCreator(doc).Preview(plan, "ARCH", true, false);

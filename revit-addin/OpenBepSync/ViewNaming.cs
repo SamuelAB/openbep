@@ -10,14 +10,14 @@ namespace OpenBepSync
     /// <summary>What Revit makes for a view type.</summary>
     public enum ViewKind { FloorPlan, CeilingPlan, Axo, Section, Elevation, Drafting, Camera }
 
-    /// <summary>A drawing set: short code in the view name, full words in OB_ViewSet.</summary>
+    /// <summary>A drawing set: short code in the view name, full words in OB_View_DrawingSet.</summary>
     public class ViewSetDef
     {
         public string Code, Folder, FolderFr;
         public ViewSetDef(string code, string folder, string folderFr) { Code = code; Folder = folder; FolderFr = folderFr; }
     }
 
-    /// <summary>A view type: numbered in OB_ViewType (010-PLAN), without its number in the view name (PLAN).</summary>
+    /// <summary>A view type: numbered in OB_View_Type (010-PLAN), without its number in the view name (PLAN).</summary>
     public class ViewTypeDef
     {
         public string Number, Label, LabelFr;
@@ -109,7 +109,7 @@ namespace OpenBepSync
             if (u != "") yield return "Z-USER-" + u;
         }
 
-        /// <summary>OB_ViewSet value for a set code: CON gives CONSTRUCTION; a person's set and an unknown code stay as they are.</summary>
+        /// <summary>OB_View_DrawingSet value for a set code: CON gives CONSTRUCTION; a person's set and an unknown code stay as they are.</summary>
         public static string SetFolder(string code) => Sets.FirstOrDefault(s => s.Code == code)?.Folder ?? code ?? "";
 
         /// <summary>The view type by its number (010-PLAN) or its code (PLAN).</summary>
