@@ -95,6 +95,7 @@ td.pl{white-space:nowrap}
 #ptab.byl .pe .ln:only-child .lod{display:none}
 .pe summary{cursor:pointer;color:var(--accent)}.pe details[open] summary{margin-bottom:2px}
 tr.gh td{background:var(--sunk);font-family:var(--f-display);font-size:14px;font-weight:600;padding:9px 8px;border-top:1px solid var(--line)}
+#ptab tr.fold{display:none!important}tr.gh.mo td{background:none;text-align:center}
 tr.gh{scroll-margin-top:calc(var(--fh,64px) + 44px)}
 tr.gh .lod{font-size:13px;margin:0 6px 0 4px}tr.gh .cnt{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -422,7 +423,7 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 .find .filters{flex:1 1 100%;margin:0}.find .jump{flex:1 1 100%;margin:0}
 </style>
 <link rel="stylesheet" href="../assets/param-drawings.css?v=9f04beec">
-<link rel="stylesheet" href="../assets/icons.css?v=7f586a5b">
+<link rel="stylesheet" href="../assets/icons.css?v=d507f720">
 </head>
 <body>
 <!-- English is the master. names/fr/ is generated from it by names/build_names.py, with the French from translations/canbim_strings.csv:
@@ -505,7 +506,7 @@ only:ja-->
   <div class="shead">
     <div><h2 data-i18n>Rules for every name</h2>
     <p class="note" data-i18n>Literal, short, general to specific, and sorted so that what belongs together lists together. Every list on this page follows them; so should anything a project adds.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-naming-rules.csv" download data-i18n>Rules, files, levels and views (.csv)</a>
+    <div class="dls"><a class="btn dl" href="../names/openbep-naming-rules.csv" download data-i18n>Rules, files, levels and views (.csv)</a>
     <a class="btn" href="https://github.com/SamuelAB/openbep/blob/main/docs/naming-rules.md" data-i18n>Full naming rules</a></div>
   </div>
   <div class="tw"><table><thead><tr><th data-i18n>Rule</th><th data-i18n>Write</th><th data-i18n>Not</th></tr></thead><tbody id="rt"></tbody></table></div>
@@ -524,7 +525,7 @@ only:ja-->
   <div class="shead">
     <div><h2 data-i18n>Model files</h2>
     <p class="note" data-i18n>Discipline codes name the model files. They are the same kind of short codes the BEP Builder's LOD matrix uses to show who models what.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-naming-rules.csv" download data-i18n>Rules, files, levels and views (.csv)</a></div>
+    <div class="dls"><a class="btn dl" href="../names/openbep-naming-rules.csv" download data-i18n>Rules, files, levels and views (.csv)</a></div>
   </div>
   <p><code id="fp"></code><br><span class="note" data-i18n>Example:</span> <code id="fe"></code></p>
   <p class="note" data-i18n>The Revit version (<code>R24</code> for Revit 2024) is in the name because a file opened in a newer version can't go back. When the plan uses ISO 19650 file naming fields instead, these codes still fill the role field.</p>
@@ -536,7 +537,7 @@ only:ja-->
   <div class="shead">
     <div><h2 data-i18n>Levels</h2>
     <p class="note" data-i18n>One set of levels for the whole project, owned by the <code>LOCATION</code> model; every other model copy-monitors them under the same names. Storeys named the way people say them (<code>2ND-FLR</code>), and never an elevation in the name.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-naming-rules.csv" download data-i18n>Rules, files, levels and views (.csv)</a></div>
+    <div class="dls"><a class="btn dl" href="../names/openbep-naming-rules.csv" download data-i18n>Rules, files, levels and views (.csv)</a></div>
   </div>
   <div class="duo">
   <div class="fig">
@@ -559,7 +560,7 @@ only:ja-->
   <div class="shead">
     <div><h2 data-i18n>Views</h2>
     <p class="note" data-i18n>The project browser groups views in four levels: phase, drawing set, view type, then Revit's own view family. Every view name repeats the phase, set and type, then ends with the level, so names stay consistent and a copied view never needs renaming.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-naming-rules.csv" download data-i18n>Rules, files, levels and views (.csv)</a></div>
+    <div class="dls"><a class="btn dl" href="../names/openbep-naming-rules.csv" download data-i18n>Rules, files, levels and views (.csv)</a></div>
   </div>
   <h3 id="views-name" data-i18n>How a view name reads</h3>
   <div class="fig"><div class="anat" id="anat"></div>
@@ -610,17 +611,17 @@ only:ja-->
   <div class="shead">
     <div><h2 data-i18n>Sheets and rooms</h2>
     <p class="note" data-i18n>Sheet numbers use one letter for the discipline, as title blocks and drawing lists expect, then a series digit and a sequence. Plans number from the lowest level up. The sheet name is plain words, the same as the Title on Sheet of its main view.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-naming-rules.csv" download data-i18n>Rules, files, levels, views and sheets (.csv)</a></div>
+    <div class="dls"><a class="btn dl" href="../names/openbep-naming-rules.csv" download data-i18n>Rules, files, levels, views and sheets (.csv)</a></div>
   </div>
   <p data-i18n><code id="shp"></code>, for example <code id="she"></code>.</p>
   <h3 id="sheets-letters" data-i18n>Discipline letter</h3>
   <div class="grid" style="--cw:170px" id="shl"></div>
-  <h3 id="sheets-series" data-i18n>Series (a proposal)</h3>
+  <h3 id="sheets-series" data-i18n>Series</h3>
   <p class="note" data-i18n>The series is the first digit of the view type of the sheet's main view, so the browser folder already says which sheets a view goes on.</p>
   <div class="grid sr-grid" id="shs"></div>
   <h3 id="sheets-rooms" data-i18n>Room numbers</h3>
   <p id="rmr"></p>
-  <p class="note" data-i18n>Two-digit storeys keep both digits (<code>12015</code> on <code>12TH-FLR</code>). Basements, mezzanines and the roof (<code>B1015</code> on <code>BSMNT-1</code>, <code>1M015</code> on <code>1.5-MEZZ</code>, <code>4001</code> on <code>4-ROOF</code>) are a proposal. The number goes in Revit's built-in Number.</p>
+  <p class="note" data-i18n>Two-digit storeys keep both digits (<code>12015</code> on <code>12TH-FLR</code>). Basements, mezzanines and the roof (<code>B1015</code> on <code>BSMNT-1</code>, <code>1M015</code> on <code>1.5-MEZZ</code>, <code>4001</code> on <code>4-ROOF</code>) follow the same idea. The number goes in Revit's built-in Number.</p>
 </section>
 
 <section id="parameters" data-ico="TAG">
@@ -640,7 +641,7 @@ only:fr-->    </div>
       <a class="btn dl" href="../shared-parameters/OpenBEP_ParametresPartages_FR_v0.1.txt" download>Fichier de paramètres partagés en français (.txt)</a>
       <a class="btn" href="../shared-parameters/OpenBEP_SharedParameters_v0.1.txt" download>Fichier de paramètres partagés en anglais (.txt)</a>
 only:fr-->
-      <a class="btn dl" href="openbep-parameters.csv" download data-i18n>Parameter list (.csv)</a>
+      <a class="btn dl" href="../names/openbep-parameters.csv" download data-i18n>Parameter list (.csv)</a>
       <a class="btn" href="../shared-parameters/OpenBEP_Parameters_Manifest_v0.1.csv" download data-i18n>Full manifest, one row per element type (.csv)</a>
     </div>
   </div>
@@ -667,10 +668,10 @@ only:fr-->
   <div class="shead">
     <div><h2 data-i18n>Materials</h2>
     <p class="note" data-i18n>Named <code>OB_&lt;Class&gt;_&lt;Material&gt;_&lt;Detail&gt;</code>: class first so all the wood lists together, then the material, then what sets it apart. Add the use only when it changes the material: oak flooring and oak ceiling slats are two materials, the same concrete in walls and floors is one. Never the brand or the thickness.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-materials.csv" download data-i18n>Materials (.csv)</a></div>
+    <div class="dls"><a class="btn dl" href="../names/openbep-materials.csv" download data-i18n>Materials (.csv)</a></div>
   </div>
   <h3 id="materials-list" data-i18n>Official list</h3>
-  <p class="note" data-i18n>The materials of the OpenBEP template, each with its class's cut pattern. A project uses these names and adds its own only as <code>OB_X_</code> names agreed with the owner's BIM lead. <em>Used in</em> helps you find a material; it doesn't stop it being used elsewhere. A proposal: tell us what is missing.</p>
+  <p class="note" data-i18n>The materials of the OpenBEP template, each with its class's cut pattern. A project uses these names and adds its own only as <code>OB_X_</code> names agreed with the owner's BIM lead. <em>Used in</em> helps you find a material; it doesn't stop it being used elsewhere. Something missing? Tell us.</p>
   <div class="chips" id="mcls" role="group" aria-label="Class"></div>
   <div class="filters">
     <label><span data-i18n>Used in</span> <select id="muse"><option value="" data-i18n>Anywhere</option></select></label>
@@ -691,7 +692,7 @@ only:fr-->
   <div class="shead">
     <div><h2 data-i18n>Lines</h2>
     <p class="note" data-i18n>Revit's own 16 pens stay exactly as Revit ships them; the standard fixes the patterns, the styles and which pen each category uses. Lengths are on paper.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-lines.csv" download data-i18n>Lines (.csv)</a></div>
+    <div class="dls"><a class="btn dl" href="../names/openbep-lines.csv" download data-i18n>Lines (.csv)</a></div>
   </div>
   <h3 id="lines-patterns" data-i18n>Line patterns</h3>
   <p class="note" data-i18n>Drawn at four times their printed size, so the dashes can be compared.</p>
@@ -716,7 +717,7 @@ only:fr-->
   <div class="shead">
     <div><h2 data-i18n>Text and dimensions</h2>
     <p class="note" data-i18n>Arial Narrow for notes, dimensions and tags; Arial for titles. Nothing below 2.5 mm, so every sheet reads at half size. Heights are on paper.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-text.csv" download data-i18n>Text and dimensions (.csv)</a></div>
+    <div class="dls"><a class="btn dl" href="../names/openbep-text.csv" download data-i18n>Text and dimensions (.csv)</a></div>
   </div>
   <h3 id="text-types" data-i18n>Text types</h3>
   <p class="note" data-i18n>Samples drawn at four times their printed height, in the font of each type when your computer has it.</p>
@@ -732,7 +733,7 @@ only:fr-->
   <div class="shead">
     <div><h2 data-i18n>Families</h2>
     <p class="note" data-i18n>The first generic Revit families of the OpenBEP library. They already carry the shared parameters of their element type. The Revit add-in builds the .rfa files from this list on your own machine.</p></div>
-    <div class="dls"><a class="btn dl" href="openbep-families.csv" download data-i18n>Families (.csv)</a></div>
+    <div class="dls"><a class="btn dl" href="../names/openbep-families.csv" download data-i18n>Families (.csv)</a></div>
   </div>
   <div class="grid" style="--cw:240px" id="ft"></div>
 </section>
@@ -776,7 +777,7 @@ only:fr-->
   <h3 id="assemblies-ceilings" data-i18n>Ceilings</h3>
   <p class="note" data-i18n>Drawn as a cut through the ceiling: the side facing the room at the bottom.</p>
   <div class="grid" style="--cw:300px" id="cpc"></div>
-  <p class="note" data-i18n>Every type is a placeholder with common layers, so a model has real materials and thicknesses from LOD 200. The designer replaces the layers with the project's own, and the name follows. The Revit add-in builds these types in a project or template from the list.</p>
+  <p class="note" data-i18n>Every type is a starting point with common layers, so a model has real materials and thicknesses from LOD 200. The designer replaces the layers with the project's own, and the name follows. The Revit add-in builds these types in a project or template from the list.</p>
 </section>
 
 <div class="src note">
@@ -1051,7 +1052,13 @@ function cards(box,list,html,extra){
   $(box).innerHTML=list.map((x,i)=>'<div class="card" data-i="'+i+'">'+html(x)+'</div>').join('');
   const o=off($(box)); [...$(box).children].forEach((el,i)=>rows.push({tr:el,tb:box,off:o,text:fold(el.textContent+' '+(extra?extra(list[i]):'')),x:list[i]}));
 }
-const types=p=>'<span class="dt" title="'+esc(p.type)+'">'+esc(ART.DT(p.type))+'</span>'+esc(p.type)+(p.unit?'<small>'+esc(p.unit)+'</small>':'');
+// Plain names beside the English Revit names: categories [French, Japanese] and data types [English, French, Japanese].
+const CATN={"Air Terminals":["Bouches d’air","エアターミナル"],"Areas":["Aires","エリア"],"Cable Tray Fittings":["Raccords de chemins de câbles","ケーブルラック継手"],"Cable Trays":["Chemins de câbles","ケーブルラック"],"Casework":["Mobilier intégré","造作家具"],"Ceilings":["Plafonds","天井"],"Communication Devices":["Appareils de communication","通信装置"],"Conduit Fittings":["Raccords de conduits électriques","電線管継手"],"Conduits":["Conduits électriques","電線管"],"Curtain Panels":["Panneaux de mur-rideau","カーテンパネル"],"Curtain Wall Mullions":["Meneaux de mur-rideau","カーテンウォールのマリオン"],"Data Devices":["Appareils de données","データ装置"],"Doors":["Portes","ドア"],"Duct Accessories":["Accessoires de gaines","ダクト付属品"],"Duct Fittings":["Raccords de gaines","ダクト継手"],"Ducts":["Gaines","ダクト"],"Electrical Equipment":["Équipement électrique","電気設備"],"Electrical Fixtures":["Prises et appareils électriques","電気器具"],"Fire Alarm Devices":["Appareils d’alarme incendie","火災警報装置"],"Flex Ducts":["Gaines flexibles","フレキシブルダクト"],"Flex Pipes":["Tuyaux flexibles","フレキシブル配管"],"Floors":["Planchers","床"],"Food Service Equipment":["Équipement de cuisine","厨房設備"],"Furniture":["Mobilier","家具"],"Furniture Systems":["Systèmes de mobilier","システム家具"],"Generic Models":["Modèles génériques","一般モデル"],"HVAC Zones":["Zones CVCA","空調ゾーン"],"Hardscape":["Aménagement minéral","舗装・外構"],"Landings":["Paliers","踊り場"],"Lighting Devices":["Commandes d’éclairage","照明スイッチ類"],"Lighting Fixtures":["Luminaires","照明器具"],"Mechanical Equipment":["Équipement mécanique","機械設備"],"Medical Equipment":["Équipement médical","医療機器"],"Nurse Call Devices":["Appels infirmiers","ナースコール装置"],"Parking":["Stationnement","駐車場"],"Pipe Accessories":["Accessoires de tuyauterie","配管付属品"],"Pipe Fittings":["Raccords de tuyauterie","配管継手"],"Pipes":["Tuyaux","配管"],"Plumbing Equipment":["Équipement de plomberie","給排水設備"],"Plumbing Fixtures":["Appareils sanitaires","衛生器具"],"Project Information":["Information sur le projet","プロジェクト情報"],"Railings":["Garde-corps","手すり"],"Ramps":["Rampes","スロープ"],"Roofs":["Toits","屋根"],"Rooms":["Pièces","部屋"],"Runs":["Volées","階段の段部分"],"Security Devices":["Appareils de sécurité","防犯装置"],"Signage":["Signalisation","サイン"],"Site":["Site","敷地"],"Spaces":["Espaces","スペース"],"Specialty Equipment":["Équipement spécialisé","特殊設備"],"Sprinklers":["Gicleurs","スプリンクラー"],"Stairs":["Escaliers","階段"],"Structural Area Reinforcement":["Armature de surface","面配筋"],"Structural Columns":["Poteaux structuraux","構造柱"],"Structural Connections":["Assemblages structuraux","構造接合部"],"Structural Fabric Reinforcement":["Treillis d’armature","溶接金網"],"Structural Foundations":["Fondations","構造基礎"],"Structural Framing":["Ossature","構造フレーム"],"Structural Rebar":["Barres d’armature","鉄筋"],"Structural Trusses":["Fermes","構造トラス"],"Telephone Devices":["Appareils téléphoniques","電話装置"],"Topography":["Topographie","地形"],"Toposolid":["Terrain (Toposolid)","地形ソリッド"],"Vertical Circulation":["Circulation verticale","昇降設備"],"Walls":["Murs","壁"],"Windows":["Fenêtres","窓"]};
+const TYPN={"TEXT":["Text","Texte","文字"],"MULTILINETEXT":["Multiline text","Texte multiligne","複数行文字"],"NUMBER":["Number","Nombre","数値"],"INTEGER":["Integer","Entier","整数"],"YESNO":["Yes/No","Oui/Non","はい/いいえ"],"LENGTH":["Length","Longueur","長さ"],"AREA":["Area","Surface","面積"],"VOLUME":["Volume","Volume","体積"],"ANGLE":["Angle","Angle","角度"],"FORCE":["Force","Force","力"],"MASS_DENSITY":["Mass density","Masse volumique","密度"],"ELECTRICAL_POTENTIAL":["Voltage","Tension électrique","電圧"],"ELECTRICAL_CURRENT":["Current","Courant électrique","電流"],"ELECTRICAL_POWER":["Electrical power","Puissance électrique","電力"],"ELECTRICAL_APPARENT_POWER":["Apparent power","Puissance apparente","皮相電力"],"HVAC_AIR_FLOW":["Air flow","Débit d’air","風量"],"HVAC_COOLING_LOAD":["Cooling load","Charge de refroidissement","冷房負荷"],"HVAC_HEATING_LOAD":["Heating load","Charge de chauffage","暖房負荷"],"HVAC_TEMPERATURE":["Air temperature","Température de l’air","空気温度"],"HVAC_PRESSURE":["Air pressure","Pression d’air","空気圧"],"PIPING_FLOW":["Pipe flow","Débit de tuyauterie","配管流量"],"PIPING_PRESSURE":["Pipe pressure","Pression de tuyauterie","配管圧力"],"PIPING_TEMPERATURE":["Pipe temperature","Température de tuyauterie","配管温度"]};
+const PLI=/^fr/.test(document.documentElement.lang)?1:/^ja/.test(document.documentElement.lang)?2:0;
+const catName=c=>PLI&&CATN[c]?CATN[c][PLI-1]+' ('+c+')':c, typName=x=>TYPN[x]?TYPN[x][PLI]:x;
+const revName=n=>n.replace(/ \(names vary by Revit version - verify\)$/,'');
+const types=p=>'<span class="dt" title="'+esc(p.type)+'">'+esc(ART.DT(p.type))+'</span>'+esc(typName(p.type))+(p.unit?'<small>'+esc(p.unit)+'</small>':'');
 // Set once on the type (every element of the type shares the value) or on each instance.
 const SCN={type:['Type'],instance:['Instance'],both:['Type','Instance']};
 const scope=p=>(SCN[p.scope]||[]).map(s=>'<span class="sc '+s+'">'+esc(s==='Type'?t('Type'):t('Instance'))+'</span>').join(' ');
@@ -1075,7 +1082,7 @@ const elCell=items=>{ const by=new Map(); items.forEach(([e,l])=>by.set(l,[...(b
   return [...by].map(([l,es])=>{ const names=esc(es.sort((a,b)=>a.localeCompare(b)).join(', '));
     return '<div class="ln">'+(l?pill(l):'')+'<span>'+(es.length>MANY?'<details><summary>'+esc(t('{1} element types',es.length))+'</summary>'+names+'</details>':names)+'</span></div>' }).join('') };
 // Shared parameters carry a French name with its own GUID: the French page leads with it, the English page shows it small.
-const pname=p=>!p.frn?esc(p.name)+'<small>'+esc(p.guid||t('Built into Revit'))+'</small>':
+const pname=p=>!p.frn?esc(revName(p.name))+'<small>'+esc(p.guid||t('Built into Revit'))+'</small>':
   FR?esc(p.frn)+'<small>'+esc(p.frg)+'</small>'+(p.frn!==p.name?'<small class="alt">'+esc(t('In English:'))+' '+esc(p.name)+'</small>':''):
   esc(p.name)+'<small>'+esc(p.guid)+'</small>'+(p.frn!==p.name?'<small class="alt" lang="fr">'+esc(t('In French:'))+' '+esc(p.frn)+'</small>':'');
 if(PG==='parameters') fill('#pt',D.P,p=>[['n',pname(p)],['','<span class="pi" data-pi="'+esc(p.name)+'"></span>'+esc(L(p.en,p.fr))+(p.note?'<small>'+esc(t(p.note))+'</small>':'')+how(p)+
@@ -1214,8 +1221,8 @@ const groups=[...new Set(D.P.map(p=>p.group))].sort();
 $('#pg').insertAdjacentHTML('beforeend',groups.map(g=>'<option value="'+esc(g)+'">'+esc(t(g))+'</option>').join(''));
 // Revit categories (English Revit names) of the element types that carry parameters.
 const used=new Set(D.P.flatMap(p=>p.els));
-const cats=[...new Set([...used].flatMap(e=>D.EC[e]||[]))].sort((a,b)=>a.localeCompare(b));
-$('#pcat').insertAdjacentHTML('beforeend',cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('')+
+const cats=[...new Set([...used].flatMap(e=>D.EC[e]||[]))].sort((a,b)=>catName(a).localeCompare(catName(b)));
+$('#pcat').insertAdjacentHTML('beforeend',cats.map(c=>'<option value="'+esc(c)+'">'+esc(catName(c))+'</option>').join('')+
   ([...used].some(e=>!(D.EC[e]||[]).length)?'<option value="-">'+esc(t('No Revit category (roads, rail, power lines)'))+'</option>':''));
 const lods=[...new Set(D.P.flatMap(p=>p.req.map(r=>r[1])))].sort((a,b)=>lk(a)-lk(b));
 $('#plod').insertAdjacentHTML('beforeend',lods.map(l=>'<option value="'+esc(l)+'">'+esc(t('LOD {1}',l))+'</option>').join('')+
@@ -1249,10 +1256,11 @@ $('#tiles').innerHTML=[
     links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id||a.getAttribute('href')==='#'+sec.id&&cur===sec)) };
   addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(spy) } },{passive:true}); spy();
   // The parameters have their own page now: the contents column links to it where their section was.
-  if(PG==='names'){ const li=ol.querySelector('li[data-s="materials"]'); if(li) li.insertAdjacentHTML('beforebegin','<li><a href="'+new URL('parameters/',ROOT).href+'">'+ART.ico('TAG')+'<span>'+esc(t('Parameters'))+'</span></a></li>') } })();
+  if(PG==='names'){ const li=ol.querySelector('li[data-s="materials"]'); if(li) li.insertAdjacentHTML('beforebegin','<li><a hre'+'f="'+new URL('parameters/',ROOT).href+'">'+ART.ico('TAG')+'<span>'+esc(t('Parameters'))+'</span></a></li>') } })();
 let mclass='';
 $('#mcls').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; mclass=b.dataset.c;
   $('#mcls').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); filter() });
+const FOLDOPEN=new Set(); // headings the reader opened on a phone
 function filter(){
   const q=fold($('#q').value.trim()), words=q.split(/\s+/).filter(Boolean), pk=$('#pk').value, pg=$('#pg').value,
     cat=$('#pcat').value, lv=$('#plod').value, rg=$('#preg').value, sc=$('#psc').value, op=$('#popt').value, mu=$('#muse').value, mc=$('#mcnt').value;
@@ -1300,6 +1308,13 @@ function filter(){
     (x.op||x.tr).before(h);
     jump.push(mode==='el'?'<option value="'+h.id+'">'+esc(t(k))+' ('+n[k]+')</option>':
       '<button type="button" data-g="'+h.id+'"'+(by&&k!=='none'?'>'+pill(k):' class="tx">'+(by||mode==='aff'?'':gico(k))+esc(t(by?'Not tied to an LOD':k)))+' <i>'+n[k]+'</i></button>') }
+  // On a phone each heading opens on its first five parameters, with a button for the rest, unless a search is on.
+  document.querySelectorAll('#pt tr.fold').forEach(x=>x.classList.remove('fold'));
+  if(PG==='parameters'&&!words.length&&vis.length>30&&matchMedia('(max-width:600px)').matches){ const seen={};
+    vis.forEach((x,j)=>{ const c=seen[x.k]=(seen[x.k]||0)+1; if(FOLDOPEN.has(x.k)||n[x.k]<8) return;
+      if(c>5){ x.tr.classList.add('fold'); if(x.op) x.op.classList.add('fold') }
+      if(c===n[x.k]){ const h=document.createElement('tr'); h.className='gh mo'; h.innerHTML='<td colspan="7"><button type="button" class="btn">'+esc(t('Show the {1} other parameters',n[x.k]-5))+'</button></td>';
+        h.querySelector('button').onclick=()=>{ FOLDOPEN.add(x.k); document.querySelectorAll('#pt tr.fold').forEach(y=>{ if(vis.some(v=>v.k===x.k&&(v.tr===y||v.op===y))) y.classList.remove('fold') }); h.remove(); piPut() }; x.tr.after(h) } }) }
   $('#pj').innerHTML=jump.length<2?'':mode==='el'?'<label><span>'+esc(t('Go to element type'))+'</span> <select id="pjs"><option value="">'+esc(t('Pick one'))+'</option>'+jump.join('')+'</select></label>':jump.join('');
   // Materials sit under a heading for their class, with its cut pattern once.
   let lc=null; rows.filter(r=>r.tb==='#mt'&&!r.tr.classList.contains('hide')).forEach(r=>{ if(r.x.cls===lc) return; lc=r.x.cls;
@@ -1318,7 +1333,7 @@ function filter(){
 let PA=null;
 const pio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('go'); pio.unobserve(e.target) } }),{threshold:.6}):null;
 function piPut(){ if(!PA) return;
-  $('#pt').querySelectorAll('tr:not(.hide) .pi:empty').forEach(s=>{ const a=PA[s.dataset.pi]; if(!a){ s.remove(); return } s.innerHTML=a; if(pio) pio.observe(s) }) }
+  $('#pt').querySelectorAll('tr:not(.hide):not(.fold) .pi:empty').forEach(s=>{ const a=PA[s.dataset.pi]; if(!a){ s.remove(); return } s.innerHTML=a; if(pio) pio.observe(s) }) }
 { const l=document.querySelector('link[href*="param-drawings.css"]');
   if(l&&PG==='parameters') fetch(new URL('param-drawings.json',l.href.split('?')[0])).then(r=>r.json()).then(a=>{ PA=a; piPut() }).catch(()=>{}) }
 $('#pt').addEventListener('mouseover',e=>{ const s=e.target.closest('.pi'); if(s&&!s.contains(e.relatedTarget)){ s.classList.remove('go'); void s.offsetWidth; s.classList.add('go') } });

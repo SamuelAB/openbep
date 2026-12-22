@@ -141,6 +141,7 @@ const collect = page => page.evaluate(() => [...document.querySelectorAll('a[hre
         await page.goto(url); await page.waitForTimeout(400);
         const ex = page.locator('[data-ex="school"]').first();
         if (await ex.count()) { await ex.click(); await page.waitForTimeout(250); }
+        else { await page.locator('[data-blank]').first().click(); await page.waitForTimeout(250); }  // Japanese: no Quebec example, the empty plan
         const steps = await page.locator('#steps [data-step]').count();
         for (let i = 1; i <= steps; i++) {
           await page.locator(`#steps [data-step="${i}"]`).click();

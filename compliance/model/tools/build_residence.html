@@ -41,7 +41,7 @@ for(const e of E){if(!mesh.has(e.index)) continue;const c=C[e.categoryIndex];if(
   rows.push([Number(e.id),sx(D[e.bimDocumentIndex]?D[e.bimDocumentIndex].title:''),sx(w&&w.kind==='UserWorkset'?w.name:''),sx(c.name),sx(e.familyName),sx(e.type),sx(lvlName(e.levelIndex)),req,met])}
 rows.sort((a,b)=>a[0]-b[0]);
 window.out={format:'openbep-compliance-elements',formatVersion:'0.1',example:true,
- note:"Real values, read once from VIM's public sample model by compliance/model/tools/build_residence.js. No VIM Server checked this model; the checks are examples.",
+ note:"Real values, read once from VIM's public sample model. No VIM Server checked this model; the checks are examples.",
  project:{name:'Example: sample house (Wolford Residence)'},
  model:{name:D[0]?D[0].title:'',url:URL_,format:'vim',sizeMB:37,workshared:!!(D[0]&&D[0].isWorkshared)},
  version:{label:'Sample file',date:'2023-08-28'},

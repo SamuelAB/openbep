@@ -220,7 +220,7 @@ details.caveat>summary h3{display:inline;margin:0}
 @keyframes lm-prog{0%,22%{stroke-dashoffset:1}33%,42%{stroke-dashoffset:.667}53%,62%{stroke-dashoffset:.333}73%,100%{stroke-dashoffset:0}}
 @media print{.lod-ills{display:none}}
 </style>
-<link rel="stylesheet" href="../assets/icons.css?v=7f586a5b">
+<link rel="stylesheet" href="../assets/icons.css?v=d507f720">
 <script src="../translations/strings.js"></script>
 <script src="../translations/i18n.js"></script>
 <script src="spec-data.js"></script>
@@ -418,7 +418,7 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   const gRows=KIND.map(([k,n])=>{const its=gShow.filter(x=>x.k===k).sort((a,b)=>+a.f-+b.f); if(!its.length) return '';
     return `<tr class="k"><td colspan="${LV.length+2}">${esc(n)}</td></tr>`+its.map(x=>`<tr><td class="req">${esc(x.t)}</td>${cells(x.f,g500(x))}<td>${tags(x.u||[])}</td></tr>`).join('')}).join('');
   const accV=p=>p.vr&&p.vr.allowed&&typeof p.vr.allowed[0]==='string'?`<small><span>Accepted values:</span> <span data-notr>${esc(p.vr.allowed.join(', '))}</span></small>`:'';
-  const pRow=r=>`<tr><td class="req"><b>${esc(r.p.l)}</b>${(r.mk||[]).map(m=>` <span class="chip">${esc(m)}</span>`).join('')}${r.p.d?`<small>${esc(r.p.d)}</small>`:''}${r.x?`<small>${esc(r.x)}</small>`:''}${exOf(r,c)?`<small><span>Example:</span> ${r.p.exl?`<span>${esc(r.p.exl+' ('+r.p.ex+')')}</span>`:`<span data-notr>${esc(exOf(r,c))}${r.p.u?' '+esc(r.p.u):''}</span>`}</small>`:''}${accV(r.p)}</td>${cells(r.f,r.k5??p500(c,r.id))}<td>${tags(r.u)}</td><td class="rv">${rvCell(r.p)}<small class="sc">${r.p.sc==='type'?'Type parameter':'Instance parameter'}</small>${st.ifc?`<div class="ifc"><span class="rk ifck">IFC export</span> ${ifcCell(r.p)}</div>`:''}</td></tr>`;
+  const pRow=r=>`<tr><td class="req"><b>${esc(r.p.l)}</b>${(r.mk||[]).map(m=>` <span class="chip">${esc(m)}</span>`).join('')}${r.p.d?`<small>${esc(r.p.d)}</small>`:''}${r.x?`<small>${esc(r.x)}</small>`:''}${exOf(r,c)?`<small><span>Example:</span> ${r.p.exl?`<span>${esc(r.p.exl+' ('+r.p.ex+')')}</span>`:`<span${/^[A-Z][a-z]+( [a-z0-9]+){3,}/.test(exOf(r,c))?'':' data-notr'}>${esc(exOf(r,c))}${r.p.u?' '+esc(r.p.u):''}</span>`}</small>`:''}${accV(r.p)}</td>${cells(r.f,r.k5??p500(c,r.id))}<td>${tags(r.u)}</td><td class="rv">${rvCell(r.p)}<small class="sc">${r.p.sc==='type'?'Type parameter':'Instance parameter'}</small>${st.ifc?`<div class="ifc"><span class="rk ifck">IFC export</span> ${ifcCell(r.p)}</div>`:''}</td></tr>`;
   // Phones: the same rows as cards. "From LOD 200 · kept at LOD 500" replaces the level columns.
   const lodLine=(f,k5)=>`<div class="ml"><span class="chip v${f}">${f}</span><span>${f==='500'?'Only at LOD 500':`From LOD ${f}`}</span>${f!=='500'&&up>=500?(k5?' · <span>kept at LOD 500</span>':' · <span class="dropt">left out at LOD 500</span>'):''}</div>`;
   const gCards=KIND.map(([k,n])=>{const its=gShow.filter(x=>x.k===k).sort((a,b)=>+a.f-+b.f); if(!its.length) return '';

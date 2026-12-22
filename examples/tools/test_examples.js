@@ -23,13 +23,14 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
   try {
     const ctx = await b.newContext(); const p = await ctx.newPage(); let errors = [];
     p.on('pageerror', e => errors.push(String(e))); p.on('dialog', d => { errors.push('dialog: ' + d.message()); d.dismiss(); });
-    for (const ex of examples) {
+    const only = process.argv.slice(2);   // node examples/tools/test_examples.js [ids]: these examples only
+    for (const ex of examples.filter(e => !only.length || only.includes(e.id))) {
       errors = [];
       await p.goto(base + '/app/bep-builder.html'); await p.evaluate(() => localStorage.clear());
       await p.goto(`${base}/app/bep-builder.html?plan=${ex.plan}&lang=${ex.lang}`); await p.waitForTimeout(1500);
       await p.locator('#steps [data-step="13"]').click(); await p.waitForTimeout(500);
       const t = await p.evaluate(() => (document.querySelector('#doc') || document.body).innerText);
-      const m = t.match(/(?:Open issues|Problèmes ouverts|未解決の課題)[^(（]*[(（](\d+)\D+(\d+)\D+(\d+)/);
+      const m = t.match(/\n\s*\d+\.\s*(?:Open issues|Problèmes ouverts|未解決の課題)[^(（]*[(（](\d+)\D+(\d+)\D+(\d+)/);
       if (!m) { fails.push(`${ex.id}: no open issues line in the BEP draft`); continue; }
       if (+m[2]) fails.push(`${ex.id}: ${m[2]} blocking issue(s)`);
       const input = await p.evaluate(() => window.openbepLiveInput());

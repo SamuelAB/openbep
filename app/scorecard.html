@@ -233,7 +233,7 @@ svg.spark .dot.ok{fill:var(--good)} svg.spark .dot.warn{fill:var(--warn)} svg.sp
   .sc-intro>.note{grid-area:a}.sc-intro>.rules{grid-area:c}.sc-intro>.sc-ill{grid-area:b;margin:0 0 16px;align-self:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="../assets/icons.css?v=7f586a5b">
+<link rel="stylesheet" href="../assets/icons.css?v=d507f720">
 <script src="../translations/strings.js"></script>
 <script src="../translations/i18n.js"></script>
 
@@ -298,7 +298,7 @@ svg.spark .dot.ok{fill:var(--good)} svg.spark .dot.warn{fill:var(--warn)} svg.sp
 
 <section id="escalation"><div class="sh"><h2>Escalation</h2><span class="note">Counted in consecutive months off target. Contract wording to be reviewed with counsel.</span></div>
 <div class="ladder"><div class="box"><h3>Delivery team</h3><ol id="ladF"></ol></div><div class="box"><h3>Owner</h3><ol id="ladO"></ol></div></div></section>
-<p class="note foot">prototype v0.1 · companion to the BEP Builder</p>
+<p class="note foot">Companion to the BEP Builder</p>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </div>
 
@@ -319,33 +319,34 @@ function pgLang(){return (window.openbepLang&&window.openbepLang())||document.do
 function mLabel(m){const [y,mo]=m.split('-').map(Number), L=pgLang();return new Date(y,mo-1,1).toLocaleDateString(L==='fr'?'fr-CA':L==='ja'?'ja-JP':'en-CA',{month:'short',year:'numeric'})}
 // A sentence with plan data in it ("Reply from [p] for [m]"): translate the template, then put the data in.
 function tS(t,o){const L=pgLang(), T=(window.OPENBEP_STRINGS||{})[L]; let r=(L!=='en'&&T&&typeof trText==='function'&&trText(t,T,L))||t; Object.entries(o||{}).forEach(([k,v])=>{r=r.split('['+k+']').join(v)}); return r}
+const pct=v=>v==null?'–':v+(pgLang()==='fr'?'\u00a0%':'%'), col=()=>pgLang()==='fr'?'\u00a0: ':': ';
 function thisMonth(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function uid(){return Math.random().toString(36).slice(2,8)}
 
 function example(){
-  const m0='2026-05', months=[0,1,2,3,4,5].map(i=>mAdd(m0,i));
+  const m0='2027-01', months=[0,1,2,3,4,5].map(i=>mAdd(m0,i));
   const parties=[{id:'owner',n:'School service centre (example)',kind:'owner'},{id:'f0',n:'Architect (example)',kind:'firm'},{id:'f1',n:'MEP engineers (example)',kind:'firm'},{id:'f2',n:'Survey subconsultant (example)',kind:'firm'}];
   const K=(t,u,target,hi,party,s,src,auto)=>({id:uid(),t,u,target,hi,party,src:src||'',auto:auto||'',vals:s?Object.fromEntries(months.map((m,i)=>[m,s[i]])):{}});
   const kpis=[
-    K('BIM coordinator hours delivered','h/wk',21,true,'f0',[14,12,11,9,8,7],'act'),
-    K('Information deliveries on time','%',90,true,'f0',[100,90,90,80,70,85],'cde'),
-    K('Model elements meeting the LOD matrix','%',95,true,'f0',[100,96,90,82,78,74],'ids'),
-    K('Clash issues closed within one cycle','%',80,true,'f1',[70,65,60,50,45,40],'clash'),
-    K('Mechanical model delivered at each cycle','%',100,true,'f1',[100,100,80,80,60,60],'cde'),
+    K('BIM coordinator hours delivered','h/wk',21,true,'f0',[21,22,20,17,15,14],'act'),
+    K('Information deliveries on time','%',90,true,'f0',[100,95,90,92,91,93],'cde'),
+    K('Model elements meeting the LOD matrix','%',95,true,'f0',[100,98,97,96,95,96],'ids'),
+    K('Clash issues closed within one cycle','%',80,true,'f1',[84,82,85,74,66,60],'clash'),
+    K('Mechanical model delivered at each cycle','%',100,true,'f1',[100,100,100,100,80,100],'cde'),
     K('Existing conditions survey within tolerance','%',95,true,'f2',[90,96,97,98,98,99],'ids'),
     K(AUTO.acc,'%',70,true,'f0',null,'log','acc'),
     K(AUTO.ownrev,'%',30,false,'owner',null,'log','ownrev'),
     K(AUTO.resp,'%',90,true,'owner',null,'log','resp'),
-    K('Owner: decisions made by the agreed date','%',90,true,'owner',[50,50,30,30,20,20],'meet')];
+    K('Owner: decisions made by the agreed date','%',90,true,'owner',[100,92,90,75,60,65],'meet')];
   const L=(d,item,from,resp,out,cause)=>({id:uid(),d,item,from,resp,out,cause});
-  const log=[L('2026-05-06','Concept massing, option A','f0','2026-05-14','com','owner'),L('2026-05-20','Concept massing, option B','f0','2026-06-09','acc',''),
-    L('2026-06-03','Program check, room areas','f0','2026-06-25','rej','owner'),L('2026-06-17','Existing conditions model','f2','2026-06-24','acc',''),
-    L('2026-07-08','Preliminary 50%, architecture','f0','2026-08-05','com','owner'),L('2026-07-15','Preliminary 50%, mechanical','f1','2026-08-05','rej','design'),
-    L('2026-08-12','Revised mechanical layout','f1','2026-09-02','com','design'),L('2026-08-26','Gym roof options','f0','2026-09-30','rej','owner'),
-    L('2026-09-09','Preliminary 100%, architecture','f0','2026-10-07','com','owner'),L('2026-09-23','Preliminary 100%, mechanical','f1','2026-10-14','rej','design'),
-    L('2026-10-07','Classroom wing layout change','f0','','',''),L('2026-10-14','Ceiling coordination package','f1','','','')];
+  const log=[L('2027-01-07','Existing conditions model','f2','2027-01-19','acc',''),L('2027-01-14','Program check, room areas','f0','2027-01-27','com',''),
+    L('2027-01-28','Preliminary 50%, architecture','f0','2027-02-10','com',''),L('2027-02-04','Preliminary 50%, mechanical','f1','2027-02-17','com','design'),
+    L('2027-02-25','Gym roof options','f0','2027-03-10','acc',''),L('2027-03-11','Preliminary 100%, mechanical','f1','2027-03-24','com','design'),
+    L('2027-03-12','Preliminary 100%, architecture','f0','2027-03-25','acc',''),L('2027-04-08','Gym roof, second option','f0','2027-05-05','com','owner'),
+    L('2027-04-29','Final 50%, architecture','f0','2027-05-26','com','owner'),L('2027-05-06','Final 50%, mechanical','f1','2027-05-31','rej','design'),
+    L('2027-06-03','Classroom wing layout change','f0','2027-06-28','rej','owner'),L('2027-06-10','Ceiling coordination package','f1','2027-06-22','com','design')];
   return {v:1,example:true,project:{name:'Example: Primary school renovation and extension',owner:'School service centre (example)'},commit:{review:10},months,cur:months[5],parties,kpis,log,
-    replies:{owner:{[months[5]]:'Two gym roof decisions waited on the school board calendar; the board now meets every two weeks.'},f0:{[months[5]]:'Coordinator hours fell during staff turnover. A second coordinator starts in November.'}}};
+    replies:{owner:{[months[5]]:'Two gym roof decisions waited on the school board calendar; the board now meets every two weeks.'},f0:{[months[5]]:'Coordinator hours fell during staff turnover. A second coordinator starts in July.'}}};
 }
 function blank(){const m=thisMonth();return {v:1,project:{name:'Untitled project',owner:''},commit:{review:10},months:[m],cur:m,parties:[{id:'owner',n:'Owner',kind:'owner'}],kpis:[],log:[],replies:{}}}
 let D; try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null} if(!D||!D.kpis) D=example();
@@ -385,7 +386,7 @@ function verdict(m){const i=D.months.indexOf(m), win=D.months.slice(Math.max(0,i
   const causes=(designIssue&&ownerIssue?[own[0],des[0]].sort((a,b)=>b[2]-a[2]):designIssue?des:own.slice(0,2)).map(c=>c[1]);
   const short=causes.length?causes.join(' + '):'No pattern', shortHtml=causes.length?causes.map(c=>`<span>${c}</span>`).join(' + '):'<span>No pattern</span>';
   const text={both:'Both sides are contributing. Design submissions are often rejected for not meeting the brief, and owner reviews or decisions are late or changing.',design:'The design is the main cause. Submissions are often rejected for not meeting the brief, while owner reviews and decisions are on time.',owner:'Owner reviews and decisions are the main cause. Most revisions come from changed requirements or late responses, while the design is usually accepted.','':'Neither side shows a pattern in this period.'}[cls];
-  return {cls,short,shortHtml,html:`<div class="verdict ${cls}"><div><b>${text}</b><div class="facts"><span>Submissions <b>${s.n}</b></span><span>Accepted at first review <b>${s.acc??'–'}%</b></span><span>Revisions <b>${s.revs}</b>: design <b>${s.des}</b>, owner <b>${s.own}</b></span><span>Owner reviews on time (≤ ${esc(D.commit.review)} working days) <b>${s.resp??'–'}%</b></span><span>Average review <b>${s.avg??'–'}</b> working days</span>${s.late?`<span>Overdue now <b>${s.late}</b></span>`:''}${dv!=null?`<span>Owner decisions on time <b>${dv}%</b></span>`:''}</div></div><div class="note" style="max-width:34ch">When the parties dispute this reading, an independent peer review of the design at the next milestone settles it.</div></div>`}}
+  return {cls,short,shortHtml,html:`<div class="verdict ${cls}"><div><b>${text}</b><div class="facts"><span>Submissions <b>${s.n}</b></span><span>Accepted at first review <b>${pct(s.acc)}</b></span><span>Revisions <b>${s.revs}</b>${col()}design <b>${s.des}</b>, owner <b>${s.own}</b></span><span>Owner reviews on time (≤ ${esc(D.commit.review)} working days) <b>${pct(s.resp)}</b></span><span>Average review <b>${s.avg??'–'}</b> working days</span>${s.late?`<span>Overdue now <b>${s.late}</b></span>`:''}${dv!=null?`<span>Owner decisions on time <b>${pct(dv)}</b></span>`:''}</div></div><div class="note" style="max-width:34ch">When the parties dispute this reading, an independent peer review of the design at the next milestone settles it.</div></div>`}}
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')) setTimeout(()=>{try{render()}catch(er){}},0)});
 function render(){
   const m=D.cur, ms=D.months;
@@ -393,13 +394,13 @@ function render(){
   $('#monthSel').innerHTML=ms.map(x=>`<option value="${x}" ${x===m?'selected':''}>${mLabel(x)}</option>`).join('');
   $('#srcNote').textContent=D.example?'Example data, invented to show how slipping becomes visible.':D.fromBep?'Commitments imported from the BEP. Stored in this browser only.':'Stored in this browser only. Save a scorecard file to share it.';
   const K=D.kpis, sts=K.map(k=>st(k,val(k,m))), on=sts.filter(x=>x==='ok').length, measured=sts.filter(Boolean).length, off=sts.filter(x=>x==='bad').length, worst=Math.max(0,...K.map(k=>streak(k,m))), V=verdict(m);
-  $('#tiles').innerHTML=`<div class="tile"><div class="v ${measured&&on===measured?'good':''}">${on}<small> / ${measured}</small></div><div class="t">Commitments on target</div></div><div class="tile"><div class="v ${off?'bad':''}">${off}</div><div class="t">${esc(tS('Off target in [m]',{m:mLabel(m)}))}</div></div><div class="tile"><div class="v ${worst>=2?'bad':worst?'warn':''}">${worst}</div><div class="t">Longest run of months off target</div></div><div class="tile"><div class="v cause ${V.cls?'bad':''}">${V.shortHtml}</div><div class="t">Main cause of delay</div></div>`;
+  $('#tiles').innerHTML=`<div class="tile"><div class="v ${measured&&on===measured?'good':''}">${measured?`${on}<small> / ${measured}</small>`:K.length}</div><div class="t">${measured||!K.length?'Commitments on target':'Commitments, no values entered yet'}</div></div><div class="tile"><div class="v ${off?'bad':''}">${off}</div><div class="t">${esc(tS('Off target in [m]',{m:mLabel(m)}))}</div></div><div class="tile"><div class="v ${worst>=2?'bad':worst?'warn':''}">${worst}</div><div class="t">Longest run of months off target</div></div><div class="tile"><div class="v cause ${V.cls?'bad':''}">${V.shortHtml}</div><div class="t">Main cause of delay</div></div>`;
   const last6=ms.slice(Math.max(0,ms.indexOf(m)-5),ms.indexOf(m)+1);
   $('#parties').innerHTML=D.parties.map(p=>{const sc=pScore(p.id,m), ks=K.filter(k=>k.party===p.id), lvl=Math.min(3,Math.max(0,...ks.map(k=>streak(k,m)))), lad=p.kind==='owner'?OLAD:FLAD;
     return `<div class="party ${sc?sc.cls:''}"><div><div class="kind">${p.kind==='owner'?'Owner':'Delivery team'}</div><h3>${esc(p.n)}</h3></div>
-    <div class="score"><b>${sc?Math.round(sc.ok/sc.n*100)+'%':'–'}</b><span class="note">${sc?`${sc.ok} of ${sc.n} on target`:ks.length?'No values this month':'No commitments assigned'}</span></div>
+    <div class="score"><b>${sc?pct(Math.round(sc.ok/sc.n*100)):'–'}</b><span class="note">${sc?`${sc.ok} of ${sc.n} on target`:ks.length?'No values this month':'No commitments assigned'}</span></div>
     <div><div class="strip">${last6.map(x=>{const s=pScore(p.id,x);return `<span class="${s?s.cls:''}" title="${esc(s?tS('[m]: [a] of [b] on target',{m:mLabel(x),a:s.ok,b:s.n}):tS('[m]: no data',{m:mLabel(x)}))}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="${MARK[s?s.cls:'']}"/></svg></span>`}).join('')}</div><div class="strip-l"><span>${mLabel(last6[0])}</span><span>${mLabel(m)}</span></div></div>
-    <div class="step s${lvl}">${lvl?`<a href="#escalation">Step ${lvl}</a>: `:''}${esc(lad[lvl])}</div>
+    <div class="step s${lvl}">${lvl?`<a href="#escalation">Step ${lvl}</a>${col()}`:''}${esc(sc||lvl?lad[lvl]:ks.length?'Waiting for the first values':'Nothing to follow yet')}</div>
     <label class="rl" for="rp-${p.id}">${esc(tS('Reply from [p] for [m]',{p:D.example?tS(p.n):p.n,m:mLabel(m)}))}</label><textarea id="rp-${p.id}" data-reply="${p.id}" placeholder="The party's own explanation, kept with the record">${esc((r=>D.example&&r?tS(r):r)(((D.replies||{})[p.id]||{})[m]))}</textarea></div>`}).join('');
   $('#verdict').innerHTML=V.html;
   const pOpts=sel=>D.parties.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.n)}</option>`).join('');
@@ -419,7 +420,7 @@ function render(){
 function fromBep(S){const sc=S._score||{}, firms=S.firms||[];
   const parties=[{id:'owner',n:(S.project||{}).owner||'Owner',kind:'owner'},...firms.map((f,i)=>({id:'f'+i,n:f.name||f.role||`Firm ${i+1}`,kind:'firm'}))];
   const autoOf=t=>Object.entries(AUTO).find(([,n])=>n===t)?.[0]||'';
-  const kpis=(sc.kpis||[]).map(k=>({id:uid(),t:k.t,u:k.u,target:k.target,hi:k.hi,party:k.owner?'owner':(parties[1]?parties[1].id:''),src:autoOf(k.t)?'log':'',auto:autoOf(k.t),vals:{}}));
+  const kpis=(sc.kpis||[]).map(k=>({id:uid(),t:k.t,u:k.u,target:k.target,hi:k.hi,party:k.owner||autoOf(k.t)==='ownrev'||autoOf(k.t)==='resp'?'owner':(parties[1]?parties[1].id:''),src:autoOf(k.t)?'log':'',auto:autoOf(k.t),vals:{}}));
   const m=thisMonth();
   return {v:1,fromBep:true,project:{name:(S.project||{}).name||'Untitled project',owner:(S.project||{}).owner||''},commit:{review:(sc.commit||{}).review||(S.owner||{}).review||10},months:[m],cur:m,parties,kpis,log:[],replies:{}}}
 async function saveFile(name,data){try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null; if(dl){await dl.save({filename:name,data}); $('#msg').textContent='Saved.'; return}}catch(e){if(e&&e.code==='declined'){$('#msg').textContent='Not saved.';return}}

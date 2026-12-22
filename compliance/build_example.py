@@ -202,7 +202,7 @@ for day in weeks:
 
 doc = {
     'format': 'openbep-compliance-series', 'formatVersion': '0.6', 'example': True,
-    'note': 'SIMULATED. Invented numbers for a made-up school project. No real model, firm or VIM Server was measured. Written by compliance/build_example.py.',
+    'note': 'SIMULATED. Invented numbers for a made-up school project. No real model, firm or VIM Server was measured.',
     'plan': {'name': 'Example: Primary school renovation and extension', 'owner': 'School service centre (example)', 'delivery': 'Design-bid-build',
              'goals': GOALS, 'milestones': MILESTONES, 'holidays': HOLIDAYS, 'roles': ROLES, 'escalation': ESCALATION},
     'model': {'server': 'VIM Server (simulated)', 'project': 'Primary school (example)', 'source': 'SCH-FEDERATED.vim',

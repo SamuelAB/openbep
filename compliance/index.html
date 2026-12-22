@@ -259,7 +259,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
   .pace tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px;padding:12px;border-bottom:1px solid var(--line)}
   .pace td{display:block;border:0;padding:0;text-align:left!important;min-width:0}
   .pace td:first-child,.pace td.full{grid-column:1/-1}
-  .pace td[data-l]:before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+  .pace td[data-head]:before{content:attr(data-head);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
   .mx .rh{min-width:170px;max-width:200px}
 }
 @media (max-width:460px){.tiles{grid-template-columns:1fr}.tile .v{font-size:26px}}
@@ -364,7 +364,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 .live .meter{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin:4px 0}
 .live .meter i{display:block;height:100%;background:var(--accent)}
 </style>
-<link rel="stylesheet" href="../assets/icons.css?v=7f586a5b">
+<link rel="stylesheet" href="../assets/icons.css?v=d507f720">
 
 <header class="top"><div class="in">
   <a class="home" href="../" title="OpenBEP home">OpenBEP</a><h1>Compliance over time</h1>
@@ -538,7 +538,8 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
       <li><b>Step set by the plan:</b> counted in milestones a firm missed in a row on its own elements. The steps are the plan's own wording; this page adds none. With no steps in the plan, the column is left out.</li>
       <li><b>Holidays:</b> weeks inside the agreed holidays in the plan have no version and are left out of every count, as on the Scorecard. They never count as a slow week.</li>
       <li><b>A gap is never a zero:</b> a version that could not be checked keeps its place with the reason, and the line breaks there.</li>
-      <li><b>Where the data would come from:</b> one version per week on a checking platform (VIM Server or any other that reads the same files), each built from the Revit models the firms uploaded, checked against the requirement file the BEP Builder exports. The example file is <a href="example-school.json">example-school.json</a>, written by <span class="mono">compliance/build_example.py</span>.</li>
+      <li><b>Where the data would come from:</b> one version per week on a checking platform (VIM Server or any other that reads the same files), each built from the Revit models the firms uploaded, checked against the requirement file the BEP Builder exports.</li>
+      <li id="exFile"><b>Example file:</b> <a href="example-school.json">example-school.json</a></li>
       <li><b>Look:</b> colours, type and sizes follow VIM's public style tokens in its open-source web viewer (<a href="https://github.com/vimaec/vim-web">vimaec/vim-web</a>, MIT licence). VIM does not publish a component library for web dashboards, so the parts here are built to match that style. The layout follows the VIM Flex model-check screen design in this repository's docs/model-check-screen. The founder of OpenBEP works at VIM.</li>
       <li><b>What other dashboards do:</b> the second round of this page took ideas from model-checking and software-quality dashboards. The notes and sources are in <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/RESEARCH.md">compliance/RESEARCH.md</a>.</li>
       <li><b>Sharing:</b> the address of this page keeps the version and the firm you chose, so a link opens the same view. "Print this version" gives a paper or PDF copy.</li>
@@ -561,7 +562,8 @@ const TOK=window.OPENBEP_TOKENS=new Set(), tk=x=>(x&&TOK.add(x),x);
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')){const u=new URLSearchParams(location.search); u.set('lang',e.target.value); location.search='?'+u}});
 const fmt=n=>Math.round(n).toLocaleString('en-CA');
 const rv=(r,x)=>r.unit==='%'?x.toFixed(1)+' %':fmt(x)+(r.unit?' '+r.unit:'');
-const pct=(n,d=1)=>n==null||isNaN(n)?'–':n.toFixed(d)+' %';
+// Never round a miss up to 100 %: 99.96 reads 99.9 %, because the target is judged on the exact value.
+const pct=(n,d=1)=>n==null||isNaN(n)?'–':(n<100&&+n.toFixed(d)>=100?(100-10**-d).toFixed(d):n.toFixed(d))+' %';
 const dayOf=v=>v.created.slice(0,10);
 const dShort=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{month:'short',day:'numeric'}));
 const dLong=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'}));
@@ -607,7 +609,7 @@ function liveStart(){$('#exBtn').hidden=true; $('label[for="fileIn"]').style.dis
   try{liveSet(JSON.parse(localStorage.getItem('openbep-live-input')))}catch(e){}
   try{const bc=new BroadcastChannel('openbep-live'); bc.onmessage=ev=>{if(!ev.data) return; if(ev.data.type==='plan') liveSet(ev.data.input); else if(ev.data.type==='builder') bc.postMessage({type:'hello'})}; bc.postMessage({type:'hello'})}catch(e){}
   if(!LV.input){liveBar('none'); $('#pName').textContent='Waiting for a plan'}}
-if(LIVE) liveStart(); else load(q&&sameSite(q)?q:'example-school.json');
+if(LIVE){$('#exFile').remove(); liveStart()} else load(q&&sameSite(q)?q:'example-school.json');
 
 const checked=v=>v&&v.state==='checked';
 let F=null; // one role code, or null for all firms
@@ -789,12 +791,12 @@ function gaps(){
   const trend=d=>{const b=d.delta==null?'same':better(d.dir,d.delta),col={better:'var(--good)',worse:'var(--bad)',same:'var(--faint)'}[b],ab=d.delta==null?'':d.dunit==='pt'?Math.abs(d.delta).toFixed(1)+' pt':fmt(Math.abs(d.delta));
     return `<div class="trend">${spark(d.hist,col)}<span class="delta ${b}">${d.delta==null?'Not enough versions yet':b==='same'?'= no change':`${arrow(d.delta)} ${ab} ${b}`}</span></div><small class="sm num">${d.pace==null?'':`${d.pace>0?'':d.pace<0?'−':''}${pv(d,Math.abs(d.pace))} a week, `}${d.need==null?'due now':'needs '+pv(d,d.need)}</small>`};
   const row=d=>`<tr><td>${sevHtml(d.sev)}${d.gapPt!=null?`<small class="sm">${d.gapPt.toFixed(1)} pt below the target</small>`:''}<div style="margin-top:4px"><span class="status ${URG[d.urg][0]}">${URG[d.urg][1]}</span></div>${d.missed.length?`<small class="sm">missed at ${d.missed.map(x=>esc(x.name)).join(', ')}</small>`:''}</td>
-    <td data-l="Deficiency"><div class="dl"><span class="ib">${ico(d.icon)}</span><span><button class="lnk" type="button" ${goAttr(d.owners[0],d.key)}>${esc(d.label)}</button><small class="sm">${d.kind==='r'?'Model rule':'Required values'} · ${esc((D.plan.goals.find(g=>g.id===d.goal)||{}).name||'')}</small></span></div></td>
-    <td data-l="Owner">${d.owners.length?d.owners.map(c=>`<span class="code"><i style="background:${fc(c)}"></i>${esc(c)}${d.by?' '+fmt(d.by[c]):''}</span>`).join(' '):'Whole model'}</td>
-    <td data-l="Size"><span class="num">${d.size}</span><div class="bar" style="margin:5px 0 3px"><b style="width:${Math.min(100,d.bar.f)}%;background:${d.kind==='r'?'var(--bad)':'var(--accent)'}"></b><span class="tk" style="left:${Math.min(100,d.bar.t)}%"></span></div><small class="sm">${d.sub}</small></td>
-    <td data-l="Trend, last 4 working weeks">${trend(d)}</td>
-    <td class="full" data-l="Timeline">${tline(d,T)}<small class="sm">Since ${esc(V[d.since].label)}, ${dShort(dayOf(V[d.since]))} · ${d.weeks} working week${d.weeks===1?'':'s'} · ${d.closes?'closes '+closeTxt(d):d.pace==null?'no pace yet':'<span class="delta worse">does not close at this pace</span>'}</small><small class="sm"><b>Ask:</b> ${ask(d)}</small></td></tr>`;
-  const head='<thead><tr><th>Severity and urgency</th><th>Deficiency</th><th>Owner</th><th>Size</th><th>Trend, last 4 working weeks</th><th>Timeline</th></tr></thead>';
+    <td class="full" data-head="Deficiency"><div class="dl"><span class="ib">${ico(d.icon)}</span><span><button class="lnk" type="button" ${goAttr(d.owners[0],d.key)}>${esc(d.label)}</button><small class="sm">${d.kind==='r'?'Model rule':'Required values'} · ${esc((D.plan.goals.find(g=>g.id===d.goal)||{}).name||'')}</small></span></div></td>
+    <td data-head="Responsible">${d.owners.length?d.owners.map(c=>`<span class="code"><i style="background:${fc(c)}"></i>${esc(c)}${d.by?' '+fmt(d.by[c]):''}</span>`).join(' '):'Whole model'}</td>
+    <td data-head="Size of the gap"><span class="num">${d.size}</span><div class="bar" style="margin:5px 0 3px"><b style="width:${Math.min(100,d.bar.f)}%;background:${d.kind==='r'?'var(--bad)':'var(--accent)'}"></b><span class="tk" style="left:${Math.min(100,d.bar.t)}%"></span></div><small class="sm">${d.sub}</small></td>
+    <td data-head="Trend, last 4 working weeks">${trend(d)}</td>
+    <td class="full" data-head="Timeline">${tline(d,T)}<small class="sm">Since ${esc(V[d.since].label)}, ${dShort(dayOf(V[d.since]))} · ${d.weeks} working week${d.weeks===1?'':'s'} · ${d.closes?'closes '+closeTxt(d):d.pace==null?'no pace yet':'<span class="delta worse">does not close at this pace</span>'}</small><small class="sm"><b>Ask:</b> ${ask(d)}</small></td></tr>`;
+  const head='<thead><tr><th>Severity and urgency</th><th>Deficiency</th><th>Responsible</th><th>Size of the gap</th><th>Trend, last 4 working weeks</th><th>Timeline</th></tr></thead>';
   const tbl=(list,cap)=>{const top=list.slice(0,cap),rest=list.slice(cap);return `<div class="tw pace"><table>${head}<tbody>${top.map(row).join('')}</tbody></table>${rest.length?`<details style="padding:0 10px 10px"><summary>Show ${rest.length} more</summary><div class="tw pace" style="margin-top:8px"><table>${head}<tbody>${rest.map(row).join('')}</tbody></table></div></details>`:''}</div>`};
   const none=`<p class="note panel" style="margin:0">Nothing open: every check of ${F?esc(F):'every firm'} meets the ${m.targetPercent} % target and every model rule passes at this version.</p>`;
   if(!ds.length) $('#gaps').innerHTML=none;
@@ -814,7 +816,7 @@ function gaps(){
     <li><b>Urgency</b> is about time. Overdue: still open after a milestone it should have met. Will miss the milestone: at the pace of the last four working weeks it closes after ${esc(m.name)} (${dShort(m.date)}), or not at all. On course: it closes in time.</li>
     <li><b>Timeline:</b> the thick bar runs from the version where the deficiency opened to this version (the upright line). The diamond is ${esc(m.name)}. The dashed line runs to the date it closes at this pace: a dot when that date is on the line, an arrow when it is further out, a cross when it does not close. A red triangle marks a milestone it was open through. Every line uses the same dates.</li>
     <li><b>Trend:</b> the small line is the last twelve checked versions; the arrow compares with four working weeks ago. For required values the line is the share filled, so it drops when a milestone starts asking for more.</li>
-    <li><b>Icon:</b> the kind of check, named by the plan. <b>Owner:</b> the firm whose elements carry the deficiency. For a model rule, the number beside the code is how many of its elements fail.</li>`;
+    <li><b>Icon:</b> the kind of check, named by the plan. <b>Responsible:</b> the firm whose elements carry the deficiency. For a model rule, the number beside the code is how many of its elements fail.</li>`;
   $('#grpF').parentNode.hidden=!!F;
   ALL=all;accountability(all);payment(all);overview(all);firmSummary(all);itemView(all);
 }
@@ -823,11 +825,11 @@ function accountability(ds){
   const rows=ROLES.filter(r=>v.byRole[r.code]&&(!F||r.code===F)).map(ro=>{const c=ro.code,{rec,run,step}=record(c);
     const mine=ds.filter(d=>d.owners.includes(c)),k=[0,1,2].map(q=>mine.filter(d=>d.urg===q).length),old=mine.slice().sort((a,b)=>b.weeks-a.weeks)[0];
     return `<tr><td><div class="firm-n"><span><span class="code"><i style="background:${fc(c)}"></i>${esc(c)}</span> ${esc(ro.role)}</span><small>${esc(ro.firm||'')}</small></div></td>
-      <td data-l="Milestones met">${rec.length?`<span class="msdots" aria-hidden="true">${rec.map(q=>`<i class="${q.ok?'ok':'no'}">${q.ok?'✓':'✕'}</i>`).join('')}</span> <span class="num">${rec.filter(q=>q.ok).length} of ${rec.length}</span>${rec.filter(q=>!q.ok).map(q=>`<small class="sm">Missed ${esc(q.x.name)}: ${pct(q.p,0)} against ${q.x.targetPercent} %</small>`).join('')}`:'None due yet'}</td>
-      <td data-l="Missed in a row"><span class="num">${run}</span></td>
-      ${esc2.length?`<td data-l="Step set by the plan">${run?`<span class="steplad" aria-hidden="true">${esc2.map((_,i)=>`<i${i<Math.min(run,esc2.length)?' class="on"':''}></i>`).join('')}</span><span class="status ${run>1?'bad':'warn'}">${step}</span>`:step}</td>`:''}
-      <td data-l="Open now">${mine.length?`<span class="num">${mine.length}</span><span class="segs" style="max-width:120px;margin:4px 0" aria-hidden="true">${mine.slice().sort((a,b)=>a.urg-b.urg).map(d=>`<i class="u${d.urg}"></i>`).join('')}</span><small class="sm">${k[0]} overdue · ${k[1]} will miss · ${k[2]} on course</small>`:'<span class="status good">✓ Nothing open</span>'}</td>
-      <td data-l="Oldest open">${old?`${esc(old.label)}<small class="sm">${old.weeks} working week${old.weeks===1?'':'s'}, since ${esc(V[old.since].label)}</small>`:'–'}</td></tr>`}).join('');
+      <td data-head="Milestones met">${rec.length?`<span class="msdots" aria-hidden="true">${rec.map(q=>`<i class="${q.ok?'ok':'no'}">${q.ok?'✓':'✕'}</i>`).join('')}</span> <span class="num">${rec.filter(q=>q.ok).length} of ${rec.length}</span>${rec.filter(q=>!q.ok).map(q=>`<small class="sm">Missed ${esc(q.x.name)}: ${pct(q.p,0)} against ${q.x.targetPercent} %</small>`).join('')}`:'None due yet'}</td>
+      <td data-head="Missed in a row"><span class="num">${run}</span></td>
+      ${esc2.length?`<td data-head="Step set by the plan">${run?`<span class="steplad" aria-hidden="true">${esc2.map((_,i)=>`<i${i<Math.min(run,esc2.length)?' class="on"':''}></i>`).join('')}</span><span class="status ${run>1?'bad':'warn'}">${step}</span>`:step}</td>`:''}
+      <td data-head="Open now">${mine.length?`<span class="num">${mine.length}</span><span class="segs" style="max-width:120px;margin:4px 0" aria-hidden="true">${mine.slice().sort((a,b)=>a.urg-b.urg).map(d=>`<i class="u${d.urg}"></i>`).join('')}</span><small class="sm">${k[0]} overdue · ${k[1]} will miss · ${k[2]} on course</small>`:'<span class="status good">✓ Nothing open</span>'}</td>
+      <td data-head="Oldest open">${old?`${esc(old.label)}<small class="sm">${old.weeks} working week${old.weeks===1?'':'s'}, since ${esc(V[old.since].label)}</small>`:'–'}</td></tr>`}).join('');
   $('#acc').innerHTML=`<table><thead><tr><th>Firm</th><th>Milestones met</th><th>Missed in a row</th>${esc2.length?'<th>Step set by the plan</th>':''}<th>Open now</th><th>Oldest open</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 // What each firm still has to close before its payment claim for the milestone in force is valid under the plan.
@@ -890,7 +892,7 @@ function payConds(c,ds){
 function firmStats(c,all){
   const v=V[sel],p=paceOf(c,sel),net=p.fixed-p.broken,mine=all.filter(d=>d.owners.includes(c)),R=record(c),pc=payConds(c,all),tw=net>0?Math.ceil(p.gap/net):0;
   const hist=[];for(let i=sel;i>=0&&hist.length<12;i--) if(checked(V[i])&&V[i].byRole[c]) hist.unshift(roleP(V[i],c));
-  const late=p.gap===0?{k:'met',t:'Overall target met'}:hist.length<2?{k:'new',t:'Too early to measure its pace'}:net<=0?{k:'never',t:'Does not reach the target at this pace'}:tw>p.left?{k:'late',w:tw-p.left,t:`About ${wks(tw-p.left)} late at this pace`}:{k:'ahead',w:p.left-tw,t:p.left-tw?`About ${wks(p.left-tw)} ahead of the milestone`:'Just in time at this pace'};
+  const late=p.gap===0?{k:'met',t:'Overall target met'}:hist.length<2?{k:'new',t:'Too early to measure its pace'}:net<=0||tw-p.left>26?{k:'never',t:'Does not reach the target at this pace'}:tw>p.left?{k:'late',w:tw-p.left,t:`About ${wks(tw-p.left)} late at this pace`}:{k:'ahead',w:p.left-tw,t:p.left-tw?`About ${wks(p.left-tw)} ahead of the milestone`:'Just in time at this pace'};
   const crit=mine.filter(d=>d.sev===0).length,over=mine.filter(d=>d.urg===0).length,miss=mine.filter(d=>d.urg===1).length;
   // Proportionate: "badly behind" needs a real gap, NEAR points or more under the target. A firm at 94.7 % against 95 % is behind, not badly behind.
   const curShort=Math.max(0,msOf(v).targetPercent-roleP(v,c)),missShort=R.run?Math.max(...R.rec.slice(-R.run).map(q=>q.x.targetPercent-q.p)):0;
@@ -941,12 +943,12 @@ function overview(all){
       <button class="btn" type="button" ${goAttr(c)}>Open ${esc(c)}: see its work</button></article>`}).join('');
   const top=all.slice(0,5);
   $('#top').innerHTML=!top.length?`<p class="note panel" style="margin:0">Nothing open: every firm meets the ${m.targetPercent} % target and every model rule passes at this version.</p>`
-    :`<div class="tw pace"><table><thead><tr><th>Severity and urgency</th><th>Problem</th><th>Owner</th><th>Size</th><th>Holds back</th><th>What to ask for</th></tr></thead><tbody>${top.map(d=>{const hb=d.usedBy.filter(r=>!d.owners.includes(r)&&v.byRole[r]);
+    :`<div class="tw pace"><table><thead><tr><th>Severity and urgency</th><th>Problem</th><th>Responsible</th><th>Size of the gap</th><th>Holds back</th><th>What to ask for</th></tr></thead><tbody>${top.map(d=>{const hb=d.usedBy.filter(r=>!d.owners.includes(r)&&v.byRole[r]);
       return `<tr><td>${sevHtml(d.sev)}<div style="margin-top:4px"><span class="status ${URG[d.urg][0]}">${URG[d.urg][1]}</span></div></td>
-      <td data-l="Problem"><div class="dl"><span class="ib">${ico(d.icon)}</span><span><button class="lnk" type="button" ${goAttr(d.owners[0],d.key)}>${esc(d.label)}</button>${d.help?`<small class="sm">${esc(d.help)}</small>`:''}<small class="sm">${d.kind==='r'?'Model rule':'Required values'} · ${esc((D.plan.goals.find(g=>g.id===d.goal)||{}).name||'')}</small></span></div></td>
-      <td data-l="Owner">${d.owners.length?d.owners.map(chip).join(' '):'Whole model'}</td>
-      <td data-l="Size"><span class="num">${d.size}</span><small class="sm">${d.sub}</small></td>
-      <td data-l="Holds back">${hb.length?hb.map(chip).join(' '):'–'}</td><td class="full" data-l="What to ask for">${ask(d)}</td></tr>`}).join('')}</tbody></table></div>${all.length>5?`<p class="note" style="margin:6px 2px 0">${all.length-5} more. Open a firm to see all of its items.</p>`:''}`;
+      <td class="full" data-head="Problem"><div class="dl"><span class="ib">${ico(d.icon)}</span><span><button class="lnk" type="button" ${goAttr(d.owners[0],d.key)}>${esc(d.label)}</button>${d.help?`<small class="sm">${esc(d.help)}</small>`:''}<small class="sm">${d.kind==='r'?'Model rule':'Required values'} · ${esc((D.plan.goals.find(g=>g.id===d.goal)||{}).name||'')}</small></span></div></td>
+      <td data-head="Responsible">${d.owners.length?d.owners.map(chip).join(' '):'Whole model'}</td>
+      <td data-head="Size of the gap"><span class="num">${d.size}</span><small class="sm">${d.sub}</small></td>
+      <td data-head="Holds back">${hb.length?hb.map(chip).join(' '):'–'}</td><td class="full" data-head="What to ask for">${ask(d)}</td></tr>`}).join('')}</tbody></table></div>${all.length>5?`<p class="note" style="margin:6px 2px 0">${all.length-5} more. Open a firm to see all of its items.</p>`:''}`;
 }
 // Level 2: one firm. The big picture first, then its chart and its items below.
 function firmSummary(all){
@@ -1063,7 +1065,7 @@ function lineChart(el,{series,height,yMin,yMax=100,showMs=true,tipFn,compact=fal
   for(const l of labels) s+=`<text class="lbl" x="${l.x}" y="${l.y}">${esc(l.t)}</text>`;
   // not-checked markers
   if(!compact) V.forEach(v=>{if(!checked(v)){const X=x(dayOf(v));s+=`<circle class="gap" cx="${X}" cy="${y(yMin)+0}" r="5"><title></title></circle><text x="${X}" y="${y(yMin)-9}" text-anchor="middle" style="fill:var(--muted);font-size:11px">not checked</text>`}});
-  for(const k of (marks||[])) s+=`<circle cx="${x(k.iso)}" cy="${y(k.val)}" r="3.5" style="fill:var(--accent);stroke:var(--surface);stroke-width:1.5"/><text class="lbl" x="${x(k.iso)-8}" y="${y(k.val)+18}" text-anchor="end" style="paint-order:stroke;stroke:var(--surface);stroke-width:3px">${esc(k.text)}</text>`;
+  for(const k of (marks||[])){const L=x(k.iso)-8-k.text.length*6.2<padL; s+=`<circle cx="${x(k.iso)}" cy="${y(k.val)}" r="3.5" style="fill:var(--accent);stroke:var(--surface);stroke-width:1.5"/><text class="lbl" x="${x(k.iso)+(L?8:-8)}" y="${y(k.val)+18}" text-anchor="${L?'start':'end'}" style="paint-order:stroke;stroke:var(--surface);stroke-width:3px">${esc(k.text)}</text>`}
   // selected version marker
   const sx=x(dayOf(V[sel]));s+=`<line class="xh" x1="${sx}" x2="${sx}" y1="${padT}" y2="${H-padB}" stroke-dasharray="2 3"/>`;
   s+=`<g class="hover"></g></svg><div class="tip" hidden></div>`;
@@ -1095,7 +1097,7 @@ function drawOverall(){
     el.dataset.label='Required values and filled values by version';
     const req=v=>checked(v)&&tot(v,'required')?tot(v,'required'):null,met=v=>req(v)==null?null:tot(v,'met'),tg=v=>req(v)==null?null:req(v)*msOf(v).targetPercent/100;
     const mx=Math.max(...V.map(req).filter(x=>x!=null)),st=niceStep(mx/5);
-    const mk=[...new Set([...MS.filter(msPassed).map(msVer),sel])].filter(i=>req(V[i])!=null).map(i=>({iso:dayOf(V[i]),val:met(V[i]),text:`${pct(100*met(V[i])/req(V[i]),0)} filled, target ${msOf(V[i]).targetPercent} %`}));
+    const mk=[...new Set([...MS.filter(msPassed).map(msVer),sel])].filter(i=>req(V[i])!=null).map(i=>({iso:dayOf(V[i]),val:met(V[i]),text:el.clientWidth<520?pct(100*met(V[i])/req(V[i]),0):`${pct(100*met(V[i])/req(V[i]),0)} filled, target ${msOf(V[i]).targetPercent} %`}));
     lineChart(el,{series:[{cls:'scope',color:css('--ink'),get:req,area:true,areaCls:'miss'},{cls:'none',get:met,area:true,areaCls:'solid'},{cls:'main',get:met,area:true},{cls:'tgt',color:css('--ink'),get:tg}],marks:mk,height:h,yMin:0,yMax:Math.ceil(mx/st)*st,tick:short,
       tipFn:v=>checked(v)&&req(v)!=null?`<div class="h">${esc(v.label)} · ${dShort(dayOf(v))}</div><div class="r"><span>Required by the plan</span><b class="num">${fmt(req(v))}</b></div><div class="r"><span><i style="background:var(--accent)"></i>Filled</span><b class="num">${fmt(met(v))}</b></div><div class="r" style="color:var(--muted)"><span>Target (${msOf(v).targetPercent} %)</span><span class="num">${fmt(tg(v))}</span></div><div class="r"><span>Still to fill for the target</span><span class="num">${fmt(Math.max(0,Math.ceil(tg(v)-met(v))))}</span></div>`:`<div class="h">${esc(v.label)} · ${dShort(dayOf(v))}</div><div>${checked(v)?'Not on the project yet':'Not checked. '+esc(v.reason||'')}</div>`});
     $('#lgOverall').innerHTML=`<span><i class="sw" style="border-top-color:var(--ink);border-top-width:1.6px"></i>Required by the plan (grows as firms model more and as milestones ask for more)</span><span><i class="sw"></i>Filled, ${esc(who)}, with the share filled at each milestone</span><span><i class="sq" style="background:var(--bad-soft);border:1px solid var(--line2)"></i>Required and not filled</span><span><i class="sw t"></i>Target in values</span><span><i class="sw h"></i>Agreed holiday, not counted</span><span><i class="sw g"></i>Version not checked</span></div>${msList()}<div>`;
@@ -1131,14 +1133,14 @@ function pace(){
     const wr=p.r.wrong!=null?100*p.r.wrong/p.r.required:0,empty=p.r.required-p.r.met-(p.r.wrong||0);
     return `<tr${F&&F!==c?' class="dim"':''}>
       <td><div class="firm-n"><span><span class="code"><i style="background:${fc(c)}"></i>${c}</span> ${esc(ro.role)}</span><small>${esc(ro.firm)} · ${fmt(p.r.elements)} elements · ${esc(ro.document)}</small></div></td>
-      <td data-l="Compliance, own elements"><div style="display:flex;align-items:center;gap:10px"><div class="bar" style="flex:1"><b style="width:${now}%;background:${fc(c)}"></b>${wr?`<span class="w" style="left:${now}%;width:${wr}%"></span>`:''}<span class="tk" style="left:${p.m.targetPercent}%"></span></div><span class="num">${pct(now)}</span></div><div style="font-size:12px">${was!=null?deltaHtml(now-was,'pt'):''}</div></td>
-      ${hasWrong?`<td class="num" data-l="Not meeting the plan"><span class="num">${p.r.wrong!=null?fmt(p.r.wrong)+' wrong':'–'}</span><div style="font-size:12px;color:var(--muted)" class="num">${p.r.wrong!=null?fmt(empty)+' empty':''}</div></td>`:''}
-      <td class="num" data-l="Values filled per week"><span class="num">${fmt(p.fixed)}</span></td>
-      <td class="num" data-l="Values broken per week"><span class="num">${fmt(p.broken)}</span></td>
-      ${hasNew?`<td class="num" data-l="New elements arrive filled"><span class="num">${p.clean==null?'–':pct(p.clean,0)}</span></td>`:''}
-      <td class="num" data-l="Needed per week"><span class="num">${p.need==null?(p.gap?'due now':'–'):fmt(p.need)}</span><div style="font-size:12px;color:var(--muted)">${p.gap?fmt(p.gap)+' to go':''}</div></td>
-      <td data-l="Uploads, last 4 working weeks"><span class="num">${p.uploads} of ${p.weeks}</span>${firstWeek?`<div style="font-size:12px;color:var(--muted)">${esc(firstWeek.trim())}</div>`:''}</td>
-      <td data-l="Pace">${st}</td></tr>`}).join('');
+      <td data-head="Compliance, own elements"><div style="display:flex;align-items:center;gap:10px"><div class="bar" style="flex:1"><b style="width:${now}%;background:${fc(c)}"></b>${wr?`<span class="w" style="left:${now}%;width:${wr}%"></span>`:''}<span class="tk" style="left:${p.m.targetPercent}%"></span></div><span class="num">${pct(now)}</span></div><div style="font-size:12px">${was!=null?deltaHtml(now-was,'pt'):''}</div></td>
+      ${hasWrong?`<td class="num" data-head="Not meeting the plan"><span class="num">${p.r.wrong!=null?fmt(p.r.wrong)+' wrong':'–'}</span><div style="font-size:12px;color:var(--muted)" class="num">${p.r.wrong!=null?fmt(empty)+' empty':''}</div></td>`:''}
+      <td class="num" data-head="Values filled per week"><span class="num">${fmt(p.fixed)}</span></td>
+      <td class="num" data-head="Values broken per week"><span class="num">${fmt(p.broken)}</span></td>
+      ${hasNew?`<td class="num" data-head="New elements arrive filled"><span class="num">${p.clean==null?'–':pct(p.clean,0)}</span></td>`:''}
+      <td class="num" data-head="Needed per week"><span class="num">${p.need==null?(p.gap?'due now':'–'):fmt(p.need)}</span><div style="font-size:12px;color:var(--muted)">${p.gap?fmt(p.gap)+' to go':''}</div></td>
+      <td data-head="Uploads, last 4 working weeks"><span class="num">${p.uploads} of ${p.weeks}</span>${firstWeek?`<div style="font-size:12px;color:var(--muted)">${esc(firstWeek.trim())}</div>`:''}</td>
+      <td data-head="Pace">${st}</td></tr>`}).join('');
   $('#paceTbl').innerHTML=`<table><thead><tr><th>Firm</th><th>Compliance, own elements <span style="text-transform:none">(| = target ${msOf(v).targetPercent} %)</span></th>${hasWrong?'<th class="num">Not meeting the plan</th>':''}<th class="num">Values filled per week</th><th class="num">Values broken per week</th>${hasNew?'<th class="num">New elements arrive filled</th>':''}<th class="num">Needed per week</th><th>Uploads, last 4 working weeks</th><th>Pace</th></tr></thead><tbody>${rows}</tbody></table>`;
   $('#lgPace').innerHTML=`${hasWrong?'<span><i class="sq" style="background:repeating-linear-gradient(135deg,var(--bad) 0 2px,transparent 2px 4px)"></i>Wrong: a value is there but it is a placeholder or not an allowed value</span><span>Empty: nothing entered</span>':''}${hasNew?'<span>New elements arrive filled: of the values required on elements added in the last four working weeks, the share already filled</span>':''}`;
 }

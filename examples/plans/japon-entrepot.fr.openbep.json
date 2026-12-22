@@ -4,12 +4,12 @@
   "lvl": "skin"
  },
  "weights": {
-  "method": 25,
+  "method": 30,
   "team": 25,
-  "capacity": 20,
+  "capacity": 25,
   "handover": 10,
-  "interfaces": 10,
-  "ai": 10
+  "interfaces": 5,
+  "ai": 5
  },
  "need": {},
  "lod": {},
@@ -39,6 +39,7 @@
   "goals": {
    "cost": true,
    "change": true,
+   "speed": true,
    "handover": true
   },
   "review": 10,
@@ -47,13 +48,19 @@
   "rfi": 10,
   "provides": {
    "drawings": true,
-   "program": true
+   "program": true,
+   "decider": true,
+   "surveys": true
   },
   "lead": {
-   "name": "",
-   "org": "",
-   "email": "",
-   "phone": ""
+   "name": "Megumi Sato",
+   "org": "Donneur d’ouvrage, planification immobilière (exemple)",
+   "email": "m.sato@example.com",
+   "phone": "03-5555-0151",
+   "yrs": 5,
+   "cert": false,
+   "pc": "ws",
+   "vr": true
   },
   "quality": "assess",
   "tolerance": "",
@@ -61,28 +68,28 @@
   "air": {
    "classes": {
     "mech": true,
-    "elec": true
+    "elec": true,
+    "fire": true,
+    "vert": true,
+    "doors": true
    },
-   "system": "Système d’entretien (exemple)",
    "set": "owner",
-   "who": "contractor"
+   "who": "contractor",
+   "system": "Système d’entretien du donneur d’ouvrage (exemple)"
   },
   "ops": {
-   "name": "",
-   "org": "",
-   "email": ""
+   "name": "Manabu Yoshida",
+   "org": "Donneur d’ouvrage, exploitation des entrepôts (exemple)",
+   "email": "m.yoshida@example.com"
   },
   "design": {
    "options": 2,
-   "hours": "",
-   "rate": "",
-   "show": "milestones"
+   "hours": 200,
+   "rate": 12000,
+   "show": "biweekly"
   },
   "cap": {
-   "have": 3,
-   "advName": "Seiichi Okada",
-   "advOrg": "Firme de conseil en BIM (exemple)",
-   "advH": 4
+   "have": 12
   }
  },
  "records": [
@@ -132,7 +139,16 @@
   "coord.cycle": true,
   "asbuilt.redlines": true,
   "handover.list": true,
-  "handover.checked": true
+  "handover.checked": true,
+  "coord.rules": true,
+  "coord.trades": true,
+  "constructability.early": true,
+  "sched.monthly": true,
+  "prefab.ident": true,
+  "prefab.status": true,
+  "prefab.codes": true,
+  "qto.5d": true,
+  "asbuilt.verified": true
  },
  "people": [
   {
@@ -140,301 +156,826 @@
    "role": "bimm",
    "firm": 0,
    "skill": "senior",
-   "pct": 15,
+   "pct": 60,
+   "yrs": 12,
+   "yrsTool": 9,
    "pc": {
-    "type": "laptop",
-    "ghz": 2.6,
-    "cores": 8,
-    "ram": 16,
-    "gpu": "Carte graphique intégrée",
-    "vram": 0,
-    "sw": "Revit, Bluebeam"
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
    },
-   "proof": "Gestionnaire BIM de 2 entrepôts logistiques",
+   "proof": "Gestion BIM, 4 entrepôts logistiques",
    "email": "a.tanaka@example.com",
    "phone": "03-5555-0101",
-   "yrs": 2,
-   "yrsTool": 4,
-   "test": "",
-   "sample": "",
-   "refs": "sat"
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 28,
+   "otPeak": 55,
+   "otMonths": 2
   },
   {
    "name": "Jun Yamamoto",
    "role": "coord",
    "firm": 0,
    "skill": "inter",
-   "pct": 60,
-   "pc": {
-    "type": "desktop",
-    "ghz": 3.4,
-    "cores": 12,
-    "ram": 32,
-    "gpu": "Carte graphique de jeu",
-    "vram": 8,
-    "sw": "Revit, Navisworks"
-   },
-   "proof": "Coordination BIM de 3 grands entrepôts",
-   "email": "j.yamamoto@example.com",
-   "phone": "03-5555-0102",
-   "yrs": 6,
-   "yrsTool": 5,
-   "test": "",
-   "sample": "",
-   "refs": "",
-   "act": ""
-  },
-  {
-   "name": "Stagiaire 1",
-   "role": "mod",
-   "firm": 0,
-   "skill": "intern",
-   "pct": 100,
-   "proof": "Modélisation de projets d’entrepôts",
-   "email": "",
-   "phone": "",
-   "yrs": 0,
-   "yrsTool": 1,
-   "test": "",
-   "sample": "",
-   "refs": ""
-  },
-  {
-   "name": "Stagiaire 2",
-   "role": "mod",
-   "firm": 0,
-   "skill": "intern",
-   "pct": 50,
-   "proof": "Modélisation de projets d’entrepôts",
-   "email": "",
-   "phone": "",
-   "yrs": 0,
-   "yrsTool": 0,
-   "test": "",
-   "sample": "",
-   "refs": ""
-  },
-  {
-   "name": "Shinji Nakamura",
-   "role": "mod",
-   "firm": 0,
-   "skill": "inter",
-   "pct": 5,
-   "proof": "Dessins d’atelier de la charpente liés à la maquette",
-   "email": "",
-   "phone": "",
-   "yrs": 6,
-   "yrsTool": 6,
-   "test": "",
-   "sample": "",
-   "refs": ""
-  },
-  {
-   "name": "Sho Suzuki",
-   "role": "mod",
-   "firm": 1,
-   "skill": "inter",
-   "pct": 30,
-   "proof": "Modélisation BIM de la charpente d’acier",
-   "email": "s.suzuki@example.com",
-   "phone": "03-5555-0201",
-   "yrs": 8,
-   "yrsTool": 7,
-   "test": "",
-   "sample": "given",
-   "refs": ""
-  },
-  {
-   "name": "Ryo Matsumoto",
-   "role": "mod",
-   "firm": 2,
-   "skill": "senior",
-   "pct": 20,
+   "pct": 70,
+   "yrs": 7,
+   "yrsTool": 4,
    "pc": {
     "type": "ws",
-    "ghz": 3.8,
+    "ghz": 3.6,
     "cores": 16,
     "ram": 64,
     "gpu": "Carte graphique de station de travail",
     "vram": 16,
-    "sw": "Revit, Navisworks, Enscape"
+    "sw": "Revit, Navisworks"
    },
-   "proof": "Modélisation BIM des systèmes (Rebro)",
-   "email": "r.matsumoto@example.com",
-   "phone": "03-5555-0301",
-   "yrs": 12,
-   "yrsTool": 10,
-   "test": "",
+   "proof": "Coordination BIM, 3 entrepôts logistiques",
+   "email": "j.yamamoto@example.com",
+   "phone": "03-5555-0102",
+   "test": "pass",
    "sample": "good",
-   "refs": "sat"
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 26,
+   "otPeak": 50,
+   "otMonths": 2
+  },
+  {
+   "name": "Yumi Takahashi",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "yrs": 6,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Modélisation en architecture, 3 entrepôts logistiques",
+   "email": "y.takahashi@example.com",
+   "phone": "03-5555-0103",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
+  },
+  {
+   "name": "Ken Ito",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "yrs": 4,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Modélisation en architecture, 2 entrepôts logistiques",
+   "email": "k.ito@example.com",
+   "phone": "03-5555-0104",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
   },
   {
    "name": "Chihiro Ishii",
    "role": "viz",
    "firm": 0,
    "skill": "inter",
-   "pct": 12,
-   "proof": "Relevé des quantités (norme japonaise de métré des bâtiments publics)",
+   "pct": 20,
+   "yrs": 6,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Matériel de revue et RV, 3 entrepôts logistiques",
    "email": "c.ishii@example.com",
-   "phone": "03-5555-0103",
-   "yrs": 5,
-   "yrsTool": 4
+   "phone": "03-5555-0105",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 15,
+   "otPeak": 30,
+   "otMonths": 2
   },
   {
-   "name": "Naoki Nishimura",
-   "role": "fm",
+   "name": "Shinji Nakamura",
+   "role": "coord",
+   "firm": 1,
+   "skill": "senior",
+   "pct": 50,
+   "yrs": 11,
+   "yrsTool": 8,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Coordination BIM en structure, 4 entrepôts logistiques",
+   "email": "s.nakamura@example.com",
+   "phone": "03-5555-0106",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 26,
+   "otPeak": 52,
+   "otMonths": 2
+  },
+  {
+   "name": "Naoto Kobayashi",
+   "role": "mod",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 100,
+   "yrs": 6,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Modélisation en structure, 3 entrepôts logistiques",
+   "email": "n.kobayashi@example.com",
+   "phone": "03-5555-0107",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
+  },
+  {
+   "name": "Misaki Kato",
+   "role": "coord",
    "firm": 2,
    "skill": "inter",
-   "pct": 20,
-   "proof": "Gestion des installations du donneur d’ouvrage",
-   "email": "n.nishimura@example.com",
-   "phone": "03-5555-0302",
+   "pct": 60,
+   "yrs": 8,
+   "yrsTool": 5,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Coordination BIM des systèmes, 3 entrepôts logistiques",
+   "email": "m.kato@example.com",
+   "phone": "03-5555-0108",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 26,
+   "otPeak": 52,
+   "otMonths": 2
+  },
+  {
+   "name": "Ryo Matsumoto",
+   "role": "mod",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 100,
+   "yrs": 10,
+   "yrsTool": 7,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Modélisation des systèmes, 5 entrepôts logistiques",
+   "email": "r.matsumoto@example.com",
+   "phone": "03-5555-0109",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
+  },
+  {
+   "name": "Taku Watanabe",
+   "role": "mod",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 100,
+   "yrs": 5,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Modélisation des systèmes, 2 entrepôts logistiques",
+   "email": "t.watanabe@example.com",
+   "phone": "03-5555-0110",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
+  },
+  {
+   "name": "Takashi Saito",
+   "role": "coord",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 40,
+   "yrs": 9,
+   "yrsTool": 6,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Coordination du site et du nivellement, 3 entrepôts logistiques",
+   "email": "t.saito@example.com",
+   "phone": "03-5555-0111",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 20,
+   "otPeak": 40,
+   "otMonths": 2
+  },
+  {
+   "name": "Haruka Murakami",
+   "role": "mod",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 60,
+   "yrs": 5,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Modélisation du site, 2 entrepôts logistiques",
+   "email": "h.murakami@example.com",
+   "phone": "03-5555-0112",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 20,
+   "otPeak": 40,
+   "otMonths": 2
+  },
+  {
+   "name": "Hiroshi Kimura",
+   "role": "bimm",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 40,
+   "yrs": 13,
+   "yrsTool": 10,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Gestion BIM de chantier, 4 entrepôts logistiques",
+   "email": "h.kimura@example.com",
+   "phone": "03-5555-0113",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 29,
+   "otPeak": 58,
+   "otMonths": 2
+  },
+  {
+   "name": "Kaori Shimizu",
+   "role": "coord",
+   "firm": 4,
+   "skill": "inter",
+   "pct": 80,
    "yrs": 7,
-   "yrsTool": 5
+   "yrsTool": 4,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Coordination BIM de chantier, 3 entrepôts logistiques",
+   "email": "k.shimizu@example.com",
+   "phone": "03-5555-0114",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 29,
+   "otPeak": 58,
+   "otMonths": 2
+  },
+  {
+   "name": "Daisuke Mori",
+   "role": "sched",
+   "firm": 4,
+   "skill": "inter",
+   "pct": 40,
+   "yrs": 8,
+   "yrsTool": 5,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Planification 4D du chantier, 3 entrepôts logistiques",
+   "email": "d.mori@example.com",
+   "phone": "03-5555-0115",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 27,
+   "otPeak": 52,
+   "otMonths": 2
+  },
+  {
+   "name": "Reiko Fujii",
+   "role": "est",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 50,
+   "yrs": 14,
+   "yrsTool": 11,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Estimations tirées de la maquette, 6 entrepôts logistiques",
+   "email": "r.fujii@example.com",
+   "phone": "03-5555-0116",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 22,
+   "otPeak": 45,
+   "otMonths": 2
+  },
+  {
+   "name": "Tsubasa Harada",
+   "role": "fm",
+   "firm": 4,
+   "skill": "inter",
+   "pct": 25,
+   "yrs": 6,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Données d’actifs, 2 entrepôts logistiques",
+   "email": "t.harada@example.com",
+   "phone": "03-5555-0117",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 15,
+   "otPeak": 30,
+   "otMonths": 2
+  },
+  {
+   "name": "Sho Suzuki",
+   "role": "mod",
+   "firm": 5,
+   "skill": "inter",
+   "pct": 60,
+   "yrs": 8,
+   "yrsTool": 5,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Modélisation de fabrication de la charpente, 4 entrepôts logistiques",
+   "email": "s.suzuki@example.com",
+   "phone": "03-5555-0118",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 28,
+   "otPeak": 55,
+   "otMonths": 2
+  },
+  {
+   "name": "Ryo Okamoto",
+   "role": "mod",
+   "firm": 6,
+   "skill": "inter",
+   "pct": 60,
+   "yrs": 7,
+   "yrsTool": 4,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "Carte graphique de station de travail",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "Modélisation d’atelier des systèmes (Rebro), 3 entrepôts logistiques",
+   "email": "r.okamoto@example.com",
+   "phone": "03-5555-0119",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 28,
+   "otPeak": 55,
+   "otMonths": 2
   }
  ],
  "firms": [
   {
-   "role": "Concepteur-constructeur",
-   "name": "Concepteur-constructeur (entrepreneur général, exemple)",
-   "disc": "Direction de la conception (architecture, structure, systèmes), construction, responsable BIM",
+   "role": "Concepteur-constructeur, service d’architecture",
+   "name": "Concepteur-constructeur, service d’architecture (exemple)",
+   "disc": "Architecture, direction de la conception, gestion BIM",
    "contact": "Aya Tanaka",
    "email": "a.tanaka@example.com",
    "phone": "03-5555-0101",
-   "stations": 3,
-   "cpu": "8 cœurs, 2019",
-   "ram": 16,
-   "gpu": "Carte graphique intégrée",
-   "tested": false,
-   "ai": "chatgpt",
-   "aiUses": {
-    "draft": true
-   },
-   "access": "read",
-   "conn": "",
-   "host": "outside",
-   "checker": "",
-   "auth": "revit"
-  },
-  {
-   "role": "Concepteur en structure (partenaire)",
-   "name": "Fabricant de charpente d’acier (partenaire, exemple)",
-   "disc": "Conception (en appui) de la charpente d’acier, dessins d’atelier, montage",
-   "contact": "Sho Suzuki",
-   "email": "s.suzuki@example.com",
-   "phone": "03-5555-0201",
-   "stations": 1,
-   "cpu": "12 cœurs, 2023",
-   "ram": 32,
-   "gpu": "Carte graphique de station de travail, 8 Go",
+   "stations": 8,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
    "tested": true,
    "ai": "none",
    "aiUses": {},
    "access": "read",
    "conn": "",
-   "host": "unknown",
+   "host": "local",
    "checker": "",
-   "auth": "revit"
+   "auth": "revit",
+   "code": "ARCH"
   },
   {
-   "role": "Sous-traitant en mécanique et électricité (partenaire)",
-   "name": "Sous-traitant en mécanique et électricité (partenaire, exemple)",
-   "disc": "Conception (en appui) et construction de la CVCA, de la plomberie, de l’électricité et de la sécurité incendie",
-   "contact": "Ryo Matsumoto",
-   "email": "r.matsumoto@example.com",
-   "phone": "03-5555-0301",
-   "stations": 2,
-   "cpu": "16 cœurs, 2024",
+   "role": "Concepteur-constructeur, service de structure",
+   "name": "Concepteur-constructeur, service de structure (exemple)",
+   "disc": "Conception et calculs de structure",
+   "contact": "Shinji Nakamura",
+   "email": "s.nakamura@example.com",
+   "phone": "03-5555-0106",
+   "stations": 5,
+   "cpu": "16 cœurs, 2025",
    "ram": 64,
    "gpu": "Carte graphique de station de travail, 16 Go",
    "tested": true,
-   "ai": "copilot",
-   "aiUses": {
-    "check": true
-   },
-   "access": "suggest",
-   "conn": "Module complémentaire Revit",
-   "host": "canada",
-   "checker": "Ryo Matsumoto",
-   "auth": "revit"
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "revit",
+   "code": "STRUCT"
+  },
+  {
+   "role": "Concepteur-constructeur, service des systèmes du bâtiment",
+   "name": "Concepteur-constructeur, service des systèmes du bâtiment (exemple)",
+   "disc": "Conception CVCA, plomberie, électricité et protection incendie",
+   "contact": "Misaki Kato",
+   "email": "m.kato@example.com",
+   "phone": "03-5555-0108",
+   "stations": 6,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "revit",
+   "code": "MEP"
+  },
+  {
+   "role": "Concepteur-constructeur, service de génie civil et d’aménagement",
+   "name": "Concepteur-constructeur, service de génie civil et d’aménagement (exemple)",
+   "disc": "Nivellement, aménagement, drainage pluvial, cour à camions",
+   "contact": "Takashi Saito",
+   "email": "t.saito@example.com",
+   "phone": "03-5555-0111",
+   "stations": 3,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "civil3d",
+   "code": "CIVIL"
+  },
+  {
+   "role": "Concepteur-constructeur, équipe de chantier",
+   "name": "Concepteur-constructeur, équipe de chantier (exemple)",
+   "disc": "Planification du chantier, coordination des dessins d’atelier, estimation, relevés tel que construit",
+   "contact": "Hiroshi Kimura",
+   "email": "h.kimura@example.com",
+   "phone": "03-5555-0113",
+   "stations": 6,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "revit",
+   "code": "CON"
+  },
+  {
+   "role": "Fabricant de charpente d’acier (sous-traitant)",
+   "name": "Fabricant de charpente d’acier (sous-traitant) (exemple)",
+   "disc": "Dessins d’atelier, fabrication et montage de la charpente",
+   "contact": "Sho Suzuki",
+   "email": "s.suzuki@example.com",
+   "phone": "03-5555-0118",
+   "stations": 2,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "tekla",
+   "code": "STEEL"
+  },
+  {
+   "role": "Sous-traitant en systèmes du bâtiment",
+   "name": "Sous-traitant en systèmes du bâtiment (exemple)",
+   "disc": "Dessins d’atelier, fabrication, installation et mise en route des systèmes",
+   "contact": "Ryo Okamoto",
+   "email": "r.okamoto@example.com",
+   "phone": "03-5555-0119",
+   "stations": 3,
+   "cpu": "16 cœurs, 2025",
+   "ram": 64,
+   "gpu": "Carte graphique de station de travail, 16 Go",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "rebro",
+   "code": "SUBCON"
   }
  ],
  "comm": {
-  "channel": "email",
-  "shared": false,
-  "ownerIn": false,
-  "logged": false,
-  "respH": 72,
-  "cadence": "monthly",
+  "channel": "teams",
+  "shared": true,
+  "ownerIn": true,
+  "logged": true,
+  "respH": 24,
+  "cadence": "weekly",
   "issues": "bcf",
-  "cde": "owner",
-  "cdeName": "Environnement de données commun du concepteur-constructeur (infonuagique, exemple)"
+  "cde": "contractor",
+  "cdeName": "Environnement de données commun du concepteur-constructeur (infonuagique, exemple)",
+  "keep": true,
+  "projAcct": true,
+  "kpNotice": 10,
+  "kpOverlap": 10,
+  "kpApprove": true,
+  "kpEqual": true,
+  "kpNote": true,
+  "holPause": true,
+  "absDays": 15,
+  "absCover": true,
+  "hol": [
+   {
+    "n": "Congés de fin d’année et du Nouvel An",
+    "f": "2026-12-29",
+    "t": "2027-01-03"
+   },
+   {
+    "n": "Golden Week",
+    "f": "2027-04-29",
+    "t": "2027-05-05"
+   },
+   {
+    "n": "Obon",
+    "f": "2027-08-11",
+    "t": "2027-08-16"
+   },
+   {
+    "n": "Congés de fin d’année et du Nouvel An",
+    "f": "2027-12-29",
+    "t": "2028-01-03"
+   },
+   {
+    "n": "Golden Week",
+    "f": "2028-04-29",
+    "t": "2028-05-05"
+   },
+   {
+    "n": "Obon",
+    "f": "2028-08-11",
+    "t": "2028-08-16"
+   },
+   {
+    "n": "Congés de fin d’année et du Nouvel An",
+    "f": "2028-12-29",
+    "t": "2029-01-03"
+   }
+  ]
  },
  "practices": {
   "least": true,
-  "rollback": true
+  "harness": true,
+  "approval": true,
+  "log": true,
+  "creds": true,
+  "untrusted": true,
+  "rollback": true,
+  "sensitive": true
  },
  "ms": {
-  "start": "2026-11-02",
-  "exist": "2027-02-26",
-  "concept": "2027-04-30",
-  "prelim50": "2027-06-18",
-  "prelim100": "2027-08-27",
-  "final50": "2027-11-05",
-  "final90": "2028-01-28",
-  "final100": "2028-03-10",
-  "award": "2028-05-12",
-  "cstart": "2028-06-26",
-  "subst": "2029-08-10",
-  "handover": "2029-08-24",
-  "ops12": "2030-08-30",
-  "freeze": "2027-05-14",
-  "ops60": "2027-12-10"
+  "start": "2026-08-03",
+  "exist": "2026-09-11",
+  "concept": "2026-10-30",
+  "freeze": "2026-11-06",
+  "prelim50": "2026-12-11",
+  "prelim100": "2027-01-22",
+  "final50": "2027-03-12",
+  "ops60": "2027-03-26",
+  "final90": "2027-05-07",
+  "final100": "2027-06-04",
+  "award": "2027-07-09",
+  "cstart": "2027-08-09",
+  "subst": "2028-12-08",
+  "handover": "2029-01-12",
+  "ops12": "2029-12-14"
  },
- "award": "low",
+ "award": "qp",
  "resp": {
   "arch": {
    "des": "0",
-   "con": "0"
+   "con": "4"
   },
   "str": {
    "des": "1",
-   "con": "1"
+   "con": "5"
+  },
+  "civil": {
+   "des": "3",
+   "con": "4"
   },
   "mech": {
    "des": "2",
-   "con": "2"
+   "con": "6"
   },
   "plumb": {
    "des": "2",
-   "con": "2"
+   "con": "6"
   },
   "fire": {
    "des": "2",
-   "con": "2"
+   "con": "6"
   },
   "elec": {
    "des": "2",
-   "con": "2"
+   "con": "6"
   }
  },
  "raci": {
-  "bep": "lead",
-  "fed": "lead",
-  "qc": "disc"
+  "bep": "dbr",
+  "fed": "dbr",
+  "qc": "disc",
+  "cde": "dbr",
+  "lod": "dbr",
+  "asset": "dbr",
+  "asb": "dbr",
+  "accept": "owner"
  },
  "info": {
   "prec": "draw",
   "crs": "jgd",
   "naming": "iso",
-  "split": "Une par discipline",
-  "bldgId": "SSC-0412",
+  "split": "Architecture, structure, systèmes et aménagement chacun dans sa maquette, réunis dans une maquette fédérée",
+  "bldgId": "TKY-DC-03",
   "bldgReg": "Registre des sites logistiques du donneur d’ouvrage",
   "siteId": "Numéro de lot à Tokyo (exemple)",
   "terIn": "Données du terrain autour du site tirées de la carte de base nationale (Autorité d’information géospatiale du Japon)",
   "terOut": "changed",
   "terBy": "contractor",
-  "datum": "JGD2011, système de coordonnées planes du Japon, zone IX; altitudes par rapport au niveau moyen de la baie de Tokyo (T.P.)"
+  "datum": "JGD2011, système de coordonnées planes du Japon, zone IX; altitudes par rapport au niveau moyen de la baie de Tokyo (T.P.)",
+  "ckroute": "sched",
+  "ifcWhy": {
+   "iface": true,
+   "archive": true
+  }
  },
  "locks": {
   "coords": true,
@@ -446,7 +987,26 @@
   "cdeL": true,
   "lodL": true
  },
- "mea": {},
+ "mea": {
+  "str.0": {
+   "by": {
+    "constr": "4",
+    "ops": "4"
+   }
+  },
+  "str.2": {
+   "by": {
+    "constr": "4",
+    "ops": "4"
+   }
+  },
+  "str.4": {
+   "by": {
+    "constr": "4",
+    "ops": "4"
+   }
+  }
+ },
  "abp": {
   "arch": {
    "scope": "all",
@@ -489,7 +1049,7 @@
   "fund": "capital",
   "fee": "incl",
   "hold": 0,
-  "cont": 5,
+  "cont": 3,
   "contBy": "owner",
   "priceFmt": "both",
   "coMk": 10,
@@ -500,7 +1060,7 @@
    "coItem": true,
    "coWritten": true
   },
-  "coErr": "insurer",
+  "coErr": "design",
   "pay": {
    "concept": 15,
    "prelim100": 20,
@@ -510,7 +1070,8 @@
   },
   "lev": {
    "bepPay": true,
-   "bepAcc": true
+   "bepAcc": true,
+   "licence": true
   },
   "pl": 200000000,
   "plAgg": 400000000,
@@ -530,7 +1091,7 @@
   "annex": "narrow",
   "bepSt": "binding",
   "prec": "contract",
-  "form": "Contrat de conception-construction avec le donneur d’ouvrage, avec les clauses BIM du présent plan jointes",
+  "form": "Contrat fondé sur les conditions générales de conception-construction du Nikkenren (fédération japonaise des entrepreneurs), avec les clauses BIM de ce plan en convention particulière (exemple)",
   "flowDown": true,
   "authUse": true,
   "pubOnly": true,
@@ -554,14 +1115,15 @@
   "noShift": true,
   "consist": true,
   "ownModel": true,
-  "scopeFixed": true
+  "scopeFixed": true,
+  "fundNote": "Budget du donneur d’ouvrage pour ses nouveaux sites logistiques"
  },
  "lang": "fr",
  "country": "jp",
  "ud": {
   "survey": {
    "tool": "Station totale",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "cad": true,
     "pdf": true
@@ -573,46 +1135,46 @@
   },
   "existinfo": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "concept"
   },
   "exist": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "concept"
   },
   "site": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "concept"
   },
   "program": {
    "tool": "Exigences de performance du donneur d’ouvrage (aménagement de l’entrepôt, manutention, quais de camions) tenues dans des fiches de locaux sur tableur",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "sheet": true
    },
    "qa": "Superficies des locaux de la maquette dans la tolérance du programme, et chaque fiche technique de local complète",
    "cont": "Si le programme est en retard, la conception avance sur des hypothèses consignées au registre des décisions",
-   "by": "lead",
+   "by": "dbr",
    "due": "concept",
    "writer": "owner",
    "pdue": "freeze",
@@ -620,77 +1182,77 @@
   },
   "authoring": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50"
   },
   "doc2d": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50"
   },
   "review": {
    "tool": "Revizto",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "fed": true,
     "bcf": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50",
    "freq": "ms"
   },
   "vr": {
    "tool": "Enscape",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "img": true,
     "mesh": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50"
   },
   "viz": {
    "tool": "Enscape",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "img": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50"
   },
   "qto": {
    "tool": "Quantification Navisworks",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "sheet": true
    },
    "qa": "Quantités cohérentes avec l’estimation dans le pourcentage convenu",
    "cont": "",
-   "by": "cons",
+   "by": "dbr",
    "due": "prelim50",
    "freq": "ms"
   },
   "coord": {
    "tool": "Navisworks",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "fed": true,
     "bcf": true,
@@ -698,20 +1260,20 @@
    },
    "qa": "Aucune interférence critique ouverte au jalon, et rapport d’interférences vérifié par le coordonnateur BIM",
    "cont": "Si une discipline manque un cycle, ses interférences sont reportées au cycle suivant et signalées au donneur d’ouvrage",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50",
    "freq": "ms"
   },
   "asbuilt": {
    "tool": "Annotations de l’entrepreneur dans l’EDC",
-   "chk": "adviser",
+   "chk": "owner",
    "fmts": {
     "native": true,
     "pdf": true
    },
    "qa": "Vérification ponctuelle du donneur d’ouvrage sur l’ensemble du dossier tel que construit",
    "cont": "",
-   "by": "contractor",
+   "by": "dbr",
    "due": "handover"
   },
   "handover": {
@@ -723,25 +1285,106 @@
    },
    "qa": "Données vérifiées par rapport aux exigences d’information sur les actifs avant l’acceptation",
    "cont": "",
-   "by": "contractor",
+   "by": "dbr",
    "due": "handover"
+  },
+  "constructability": {
+   "by": "dbr",
+   "chk": "dbr",
+   "due": "prelim100",
+   "fmts": {
+    "fed": true,
+    "report": true
+   }
+  },
+  "sched": {
+   "tool": "Navisworks TimeLiner",
+   "by": "dbr",
+   "chk": "dbr",
+   "due": "cstart",
+   "fmts": {
+    "fed": true,
+    "img": true
+   }
+  },
+  "prefab": {
+   "by": "disc",
+   "chk": "dbr",
+   "due": "cstart",
+   "fmts": {
+    "native": true
+   }
   }
  },
- "msName": {
-  "final100": "Conception détaillée terminée",
-  "award": "Passage à l’étape de construction",
-  "cstart": "Début de la construction",
-  "subst": "Achèvement (inspection d’achèvement)",
-  "handover": "Remise"
+ "hand": {
+  "early": true,
+  "cost": true,
+  "reuse": true,
+  "issues": true,
+  "onecde": true,
+  "handoff": true
+ },
+ "kpiA": {
+  "base": "past",
+  "rev": 6,
+  "ind": {
+   "co": true,
+   "rfi": true,
+   "slip": true,
+   "field": true,
+   "asset": true,
+   "fill": true,
+   "owner": true
+  }
+ },
+ "sw": {
+  "app": "both",
+  "req": {
+   "collab": true,
+   "native": true,
+   "d2": true,
+   "params": true,
+   "viewer": true,
+   "ifc": true
+  }
  },
  "jp": {
+  "perm": true,
+  "data": true,
   "mlit": true,
   "qs": true,
   "ot": true
  },
  "cls": {
   "est": {
-   "sys": "jpqs"
+   "sys": "jpcost"
   }
+ },
+ "tender": {},
+ "msName": {
+  "concept": "Concept terminé",
+  "prelim100": "Conception de base terminée",
+  "final90": "Demande de permis déposée (examen des plans BIM)",
+  "final100": "Conception détaillée terminée",
+  "award": "Passage à l’étape de construction",
+  "cstart": "Début de la construction",
+  "subst": "Achèvement (inspection d’achèvement)",
+  "handover": "Remise"
+ },
+ "elUse": {
+  "structural_member": true,
+  "pile": true,
+  "elevator": true,
+  "comm_security_device": true,
+  "structural_column": true,
+  "beam": true,
+  "footing": true,
+  "slab": true,
+  "curtain_wall": false,
+  "boiler": false,
+  "heat_exchanger": false,
+  "furniture_casework": false,
+  "chiller": false,
+  "cooling_tower": false
  }
 }

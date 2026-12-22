@@ -19,7 +19,7 @@
 <link rel="alternate" hreflang="fr" href="https://openbep.com/formats/fr/">
 <link rel="alternate" hreflang="ja" href="https://openbep.com/formats/ja/">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css?v=78f818a0">
-<link rel="stylesheet" href="../../why/why.css?v=a6230e49">
+<link rel="stylesheet" href="../../why/why.css?v=35818b28">
 <style>
   .claim{font-weight:600;margin:28px 0 4px}
   ol.steps li{margin:8px 0}
@@ -215,7 +215,7 @@
   @keyframes fmt-dp4{0%,76%{opacity:0}82%,92%{opacity:1}97%,100%{opacity:0}}
 </style>
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
-<link rel="stylesheet" href="../../assets/icons.css?v=7f586a5b">
+<link rel="stylesheet" href="../../assets/icons.css?v=d507f720">
 </head>
 <body>
 <!-- English is the master. Other languages are generated from the dictionary,
@@ -239,7 +239,7 @@
 <main class="wrap">
   <h1 data-i18n>Un format de fichier ne réglera pas le BIM flou</h1>
   <p class="lede" data-i18n><strong>Un fichier IFC ou COBie est une impression de la maquette. Ce n’est pas un plan, et il devient vite périmé.</strong></p>
-  <figure class="fmt-ill" aria-hidden="true">
+  <figure class="fmt-ill">
     <svg viewBox="0 0 560 260" aria-hidden="true" focusable="false">
       <defs><pattern id="fmt-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs>
       <rect width="560" height="260" fill="url(#fmt-gp)"/>
@@ -271,6 +271,7 @@
         <text class="off" x="59" y="87.5">.ifc</text><text class="off" x="95" y="87.5">v1</text>
       </g>
     </svg>
+  <figcaption data-i18n>Une exportation est une copie de la maquette à un jour donné. La maquette passe à la version suivante; la copie reste où elle était.</figcaption>
   </figure>
 <!--not:ja-->
   <p data-i18n>Partout au Canada et aux États-Unis, on dit aux donneurs d’ouvrage que les formats ouverts sont la solution. Aux États-Unis, COBie fait partie de la norme BIM nationale depuis 2012.<sup><a href="#s34">34</a></sup> La feuille de route de 2021 de l’agence fédérale des routes pour les ministères des Transports des États présente les travaux sur l’IFC pour les ponts et les routes comme son point de départ.<sup><a href="#s35">35</a></sup> Le Canada a publié l’ISO 19650-2 comme norme nationale en novembre 2024.<sup><a href="#s36">36</a></sup> Au Canada, c’est au Québec qu’on trouve le plaidoyer écrit le plus clair en faveur du « BIM ouvert » : la feuille de route gouvernementale pour le BIM fait la promotion des maquettes IFC, des fichiers d’exigences IDS, du dictionnaire de données bSDD et des autres normes de buildingSMART. Son document d’orientation, rédigé par Érik Poirier et Cloé Arnould et approuvé en mai 2025, est un travail sérieux; nous le citons plus bas sous le nom « le guide ».<sup><a href="#s1">1</a></sup></p>
@@ -278,7 +279,7 @@
 <!--/not:ja-->
   <p data-i18n>Nous sommes d’accord avec une bonne partie des arguments du BIM ouvert. Nous ne sommes pas d’accord avec une idée qu’on entend souvent : si les donneurs d’ouvrage publics exigent l’IFC et des outils ouverts sur chaque projet, les problèmes de BIM de l’industrie vont disparaître.</p>
   <p data-i18n>D’après notre expérience, le problème principal n’est pas le format de fichier. C’est que les donneurs d’ouvrage demandent « le BIM » sans dire à quoi il doit servir. Une maquette floue enregistrée en IFC reste une maquette floue.</p>
-  <figure class="fmt-ill small" aria-hidden="true">
+  <figure class="fmt-ill small">
     <svg viewBox="0 0 420 150" aria-hidden="true" focusable="false">
       <defs><filter id="fmt-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>
       <path class="paper" d="M60 14H144L160 30V136H60Z"/><path class="paper" d="M144 14V30H160Z"/>
@@ -289,6 +290,7 @@
       <text class="sym eq" x="210" y="86">=</text>
       <g class="copy"><path class="fog" filter="url(#fmt-blur)" d="M86 92V62L110 44L134 62V92Z"/><path class="vague" d="M84 94V60L110 41L136 60V94Z"/><text class="q" x="110" y="85">?</text></g>
     </svg>
+  <figcaption data-i18n>Une maquette vague reste vague dans n’importe quel format de fichier.</figcaption>
   </figure>
 
   <div class="box key">
@@ -307,7 +309,7 @@
   <h2 class="hi hi-check" data-i18n>Ce que le BIM ouvert a de bon</h2>
   <div class="box fix">
     <ul>
-      <li data-i18n><strong>Partir des usages.</strong> Le résumé du guide le dit : « Tout débute avec les cas d’usage ».<sup><a href="#s1">1</a></sup> Nous sommes d’accord, mais l’idée n’est pas nouvelle et elle ne vient ni du BIM ouvert ni de l’ISO. Dès 2010, le <em>BIM Project Execution Planning Guide</em> de Penn State en faisait sa première étape : déterminer les objectifs BIM et les usages BIM.<sup><a href="#s13">13</a></sup> C’est aussi là que commence OpenBEP.</li>
+      <li data-i18n><strong>Partir des usages.</strong> Le résumé du guide le dit : « Tout débute avec les cas d’usage ».<sup><a href="#s1">1</a></sup> Nous sommes d’accord, mais l’idée n’est pas nouvelle et elle ne vient ni du BIM ouvert ni de l’ISO. Dès 2010, le <em>BIM Project Execution Planning Guide</em> de Penn State en faisait sa première étape : déterminer les objectifs BIM et les usages BIM.<sup><a href="#s13">13</a></sup> C’est aussi là que commence PGB ouvert.</li>
       <li data-i18n><strong>Les donneurs d’ouvrage doivent garder le contrôle de leurs données.</strong> Le guide écrit : « Il est d’une importance capitale que les DOP conservent le contrôle de leurs données ».<sup><a href="#s1">1</a></sup> Nous sommes d’accord.</li>
       <li data-i18n><strong>IDS pour les exigences.</strong> Un fichier IDS est une liste, lisible par machine, de ce que chaque élément doit contenir. Selon le guide, « C’est typiquement le client qui développe les IDS ».<sup><a href="#s1">1</a></sup> L’IDS est rédigé à partir des classes et des jeux de propriétés IFC, mais avec une correspondance vers les paramètres Revit, la même liste peut aussi servir à vérifier des maquettes Revit, pas seulement des fichiers IFC. C’est pour ça que PGB ouvert en exporte un pour chaque plan.</li>
       <li data-i18n><strong>BCF pour les problèmes.</strong> Le BCF (BIM Collaboration Format) est une norme simple et efficace pour faire passer les interférences et les problèmes de coordination d’un outil à l’autre, avec un point de vue et un commentaire attachés à chacun. Il fait une seule chose, et il la fait bien.</li>
@@ -315,7 +317,7 @@
     </ul>
   </div>
   <p data-i18n>Remarquez ce que ces normes ont en commun. IDS et BCF décrivent des exigences et des problèmes. Elles ne prétendent pas être la copie maîtresse de la maquette.</p>
-  <figure class="fmt-ill mid" aria-hidden="true">
+  <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
       <rect width="560" height="210" fill="url(#fmt-gp)"/>
       <path class="paper" d="M28 26H132L148 42V184H28Z"/><path class="paper" d="M132 26V42H148Z"/>
@@ -338,6 +340,7 @@
         <line class="row" x1="464" y1="96" x2="520" y2="96"/><line class="row" x1="464" y1="110" x2="508" y2="110"/><line class="row" x1="464" y1="124" x2="516" y2="124"/></g>
       <g class="apin"><path class="pill" d="M299 108c-5-7-8-10.5-8-15a8 8 0 0 1 16 0c0 4.5-3 8-8 15z"/><circle class="hole" cx="299" cy="93" r="2.8"/></g>
     </svg>
+  <figcaption data-i18n>Un fichier IDS énumère ce qu’il faut vérifier dans la maquette. Un fichier BCF signale un problème à un endroit précis de celle-ci.</figcaption>
   </figure>
 
   <h2 class="hi hi-export" data-i18n>Un export, c’est le PDF de la maquette</h2>
@@ -369,7 +372,7 @@
     <li data-i18n>Une étude de 2021 a examiné 57 maquettes IFC venant de la pratique, presque tous dans l’ancienne version IFC2x3, qui est encore celle qu’une grande partie du marché échange. La souplesse de l’IFC <q>permet plusieurs interprétations</q>, ce qui <q>donne des solutions IFC hétérogènes pour des situations semblables, ce qui nuit fortement à l’interopérabilité</q>. Seulement 8 des 39 maquettes vérifiées avaient une sémantique suffisante.<sup><a href="#s11">11</a></sup></li>
     <li data-i18n>Écrire « livrer un IFC » dans un contrat ne veut donc pas dire grand-chose à lui seul. Quelqu’un doit préciser quelle version, quel sous-ensemble et quelles propriétés, et vérifier que le logiciel qui reçoit les prend en charge.</li>
   </ul>
-  <figure class="fmt-ill mid" aria-hidden="true">
+  <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 220" aria-hidden="true" focusable="false">
       <rect width="560" height="220" fill="url(#fmt-gp)"/>
       <line class="lead" x1="52" y1="48" x2="52" y2="64"/><circle class="dot" cx="52" cy="64" r="2.4"/>
@@ -387,6 +390,7 @@
       <g class="bg2"><rect class="gap" x="350" y="149" width="26" height="23" rx="2"/><rect class="gap" x="424" y="157" width="102" height="16" rx="4"/></g>
       <text class="sym bne" x="391" y="121.5">≠</text>
     </svg>
+  <figcaption data-i18n>La même maquette exportée avec les réglages A et les réglages B donne deux fichiers IFC différents : l’un a perdu une propriété, l’autre une fenêtre.</figcaption>
   </figure>
 
   <p class="claim" data-i18n>Une géométrie qui ne passe pas à l’échelle.</p>
@@ -427,7 +431,7 @@
     <li data-i18n><strong>Des exigences génériques.</strong> Au pays de Galles, une étude de 2026 a entendu : <q>On reçoit des EIR copiées d’anciens projets, ou tellement génériques qu’elles sont inutiles.</q> Les participants décrivaient des livrables COBie remis sous forme de tableurs figés, tard dans la livraison.<sup><a href="#s9">9</a></sup></li>
   </ul>
   <p data-i18n>Pour être juste, l’article de 2016 cite aussi des clients qui tiraient profit de données COBie complètes, comme le conseil de Sandwell pour ses logements.<sup><a href="#s3">3</a></sup> La différence, c’est que ces clients savaient ce qu’ils allaient faire des données.</p>
-  <figure class="fmt-ill mid" aria-hidden="true">
+  <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 200" aria-hidden="true" focusable="false">
       <rect width="560" height="200" fill="url(#fmt-gp)"/>
       <rect class="paper" x="28" y="20" width="232" height="150" rx="4"/><rect class="hd" x="28.6" y="20.6" width="230.8" height="17.4" rx="3"/>
@@ -445,6 +449,7 @@
       <g class="cs2"><rect class="band" x="376" y="100" width="144" height="15" rx="3"/><path class="row strong" d="M384 108H410M422 108H458M470 108H500"/></g>
       <g class="cs3"><rect class="band" x="376" y="118" width="144" height="15" rx="3"/><path class="row strong" d="M384 126H410M422 126H458M470 126H500"/></g>
     </svg>
+  <figcaption data-i18n>COBie remplit un gros classeur. L’équipe d’entretien en utilise quelques lignes, et elles n’entrent pas tout à fait dans son système.</figcaption>
   </figure>
 
   <p class="claim" data-i18n>Pourquoi ça échoue, selon nous.</p>
@@ -530,7 +535,7 @@
     <li data-i18n><strong>Des vérifications qui ont des conséquences.</strong> Vérifiez la maquette à chaque jalon et retenez le paiement tant qu’il ne passe pas.</li>
     <li data-i18n><strong>Des données de remise que les gens vont utiliser.</strong> Demandez à l’exploitation la courte liste des données d’actifs qu’elle utilise vraiment, dans le format que son système importe. Ne demandez pas COBie par défaut.</li>
   </ol>
-  <figure class="fmt-ill mid" aria-hidden="true">
+  <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
       <rect width="560" height="210" fill="url(#fmt-gp)"/>
       <circle class="numc" cx="66" cy="20" r="9"/><text class="num" x="66" y="24">1</text>
@@ -541,7 +546,7 @@
       <g class="du3"><rect class="use" x="24" y="148" width="84" height="34" rx="8"/><g class="ico"><path transform="translate(57 156)" d="M15.5 4.2a4.6 4.6 0 0 1-6 5.6L4 15.3a1.6 1.6 0 0 1-2.3-2.3l5.5-5.5a4.6 4.6 0 0 1 5.6-6L10 4.3l.6 2.1 2.1.6z"/></g></g>
       <path class="flow dc1" pathLength="1" d="M110 57C168 57 168 100 224 100"/><path class="flow dc2" pathLength="1" d="M110 111H224"/><path class="flow dc3" pathLength="1" d="M110 165C168 165 168 122 224 122"/>
       <path class="paper" d="M228 44H296L312 60V184H228Z"/><path class="paper" d="M296 44V60H312Z"/>
-      <g class="dbep"><rect class="pill" x="240" y="58" width="46" height="20" rx="5"/><text class="on mid-a" x="263" y="72.5">BEP</text></g>
+      <g class="dbep"><rect class="pill" x="240" y="58" width="46" height="20" rx="5"/><text class="on mid-a" x="263" y="72.5" data-i18n>PGB</text></g>
       <g class="dr1"><circle class="dot" cx="244" cy="98" r="2.2"/><line class="row strong" x1="252" y1="98" x2="298" y2="98"/></g>
       <g class="dr2"><circle class="dot" cx="244" cy="114" r="2.2"/><line class="row strong" x1="252" y1="114" x2="288" y2="114"/></g>
       <g class="dr3"><circle class="dot" cx="244" cy="130" r="2.2"/><line class="row strong" x1="252" y1="130" x2="300" y2="130"/></g>
@@ -556,6 +561,7 @@
       <g class="dp3"><rect class="card" x="452" y="129" width="84" height="24" rx="6"/><text class="acc mid-a" x="494" y="145.5">BCF</text></g>
       <g class="dp4"><rect class="opt" x="452" y="175" width="84" height="24" rx="6"/><text class="off mid-a" x="494" y="191.5">.ifc</text></g>
     </svg>
+  <figcaption data-i18n>Commencer par les usages (1), les écrire dans le plan (2), et seulement ensuite choisir les fichiers (3). L’IFC est demandé quand un usage en a besoin.</figcaption>
   </figure>
   <div class="box fix">
     <p data-i18n>PGB ouvert suit ces étapes dans l’ordre. Le donneur d’ouvrage choisit les usages, et le générateur de PGB les transforme en plan, en exigences élément par élément, en paramètres partagés, en fichier IDS et en vérifications aux jalons.</p>

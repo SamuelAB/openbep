@@ -42,7 +42,7 @@ function trText(k,T,L,part){if(!k) return null; if(!/[A-Za-z]/.test(k)) return k
 (function(){
   if(typeof document==='undefined') return;
   const TABLE=window.OPENBEP_STRINGS||{}, LANGS=window.OPENBEP_LANGS||{en:'English'}, KEY='openbep-lang';
-  const ATTRS=['placeholder','aria-label','title','alt'], ORIG=new WeakMap(), SEEN=new Set();
+  const ATTRS=['placeholder','aria-label','title','alt','data-head'], ORIG=new WeakMap(), SEEN=new Set();
   let L=new URLSearchParams(location.search).get('lang');
   try{L=L||localStorage.getItem(KEY)}catch(e){}
   if(!LANGS[L]){const b=(navigator.language||'').slice(0,2); L=LANGS[b]?b:'en'}
@@ -55,14 +55,17 @@ function trText(k,T,L,part){if(!k) return null; if(!/[A-Za-z]/.test(k)) return k
     const vals=[]; const key=k.replace(TRE,m=>{vals.push(m); return '{'+vals.length+'}'}); return vals.length?[key,vals]:null}
   const tokTr=(k,T)=>{if(/[^:]:$/.test(k)){const t=tokTr(k.slice(0,-1).trim(),T); return t&&t+I18N_COLON(L)} const q=tokKey(k), t=q&&T[q[0]]; return t?t.replace(/\{(\d+)\}/g,(x,i)=>{const v=q[1][i-1]; if(v==null) return x; return (L!=='en'&&/[A-Za-z]{3}/.test(v)&&(T[v]||trText(v,T,L,1)))||v}):null};  // a token (a milestone or rule name from the data) is itself translated when the dictionary has it
   // On such a page, French numbers get French typography (12 345, 8,5).
-  const frN=x=>x&&L==='fr'&&window.OPENBEP_TOKENS?x.replace(/(\d),(?=\d{3}(?!\d))/g,'$1\u202f').replace(/(\d)\.(?=\d)/g,'$1,'):x;
+  const frN=x=>x&&L==='fr'&&window.OPENBEP_TOKENS?x.replace(/(\d),(?=\d{3}(?!\d))/g,'$1\u202f').replace(/(\d)\.(?=\d)/g,'$1,').replace(/(\d) ?%/g,'$1\u00a0%')
+    // One of something is singular: "1 critique", "1 condition sur 7 échoue".
+    .replace(/(^|[^\d,\u202f\u00a0])1 (condition|critique|majeur|majeure|mineur|mineure|ouvert|échéance|alerte|version|semaine|valeur|règle|firme)s(?![a-zà-ÿ])( sur \d+ échoue)?(?:nt)?/g,(m,a,w,e)=>a+'1 '+w+(e||'')):x;
   function tr2(k,T){const x=trText(k,T,L)||tokTr(k,T); if(x||!window.OPENBEP_TOKENS) return frN(x);
     const ss=k.split(/(?<=[.!?:]) (?=[A-Z✓✕!])/); if(ss.length<2) return null; const out=ss.map(p=>trText(p,T,L)||tokTr(p,T)); return out.every(Boolean)?frN(out.join(I18N_CJK(L)?'':' ')):null}
   window.openbepKey=k=>{const q=tokKey(k); return q?q[0]:i18nKey(k)};
   const ok=n=>{const p=n.parentNode; return p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)&&!(p.closest&&p.closest('[data-notr]'))};
   function run(root){const T=TABLE[L]||{};
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>ok(n)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
-    let n; while((n=w.nextNode())){if(!ORIG.has(n)) ORIG.set(n,n.nodeValue); const o=ORIG.get(n), k=o.trim(); if(!k||!/[A-Za-z]/.test(k)) continue;
+    let n; while((n=w.nextNode())){if(!ORIG.has(n)) ORIG.set(n,n.nodeValue); const o=ORIG.get(n), k=o.trim(); if(!k) continue;
+      if(!/[A-Za-z]/.test(k)){const v=frN(o); if(n.nodeValue!==v) n.nodeValue=v; continue}
       SEEN.add(k); const x=L!=='en'&&tr2(k,T), nv=x?o.replace(k,x):o; if(n.nodeValue!==nv) n.nodeValue=nv}
     if(root.querySelectorAll) [root,...root.querySelectorAll(ATTRS.map(a=>'['+a+']').join(','))].forEach(el=>{if(!el.getAttribute||el.closest('[data-notr]')) return;
       ATTRS.forEach(a=>{const dk='tr'+a.replace('-',''); let o=el.dataset[dk]; if(o==null){o=el.getAttribute(a); if(o==null) return; el.dataset[dk]=o}
