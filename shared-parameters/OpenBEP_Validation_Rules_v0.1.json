@@ -812,14 +812,18 @@
     "rule_fr": "Classe et type prédéfini IFC : un nom d’entité IFC 4.3, suivi au besoin d’un point et du type prédéfini en majuscules, p. ex. IfcLightFixture.POINTSOURCE.",
     "source": "OpenBEP proposal"
   },
-  "Function (walls) or shared": {
-    "revit_data_type": "YESNO",
+  "Function": {
+    "revit_data_type": "TEXT",
     "shared_or_builtin": "Built-in",
-    "type": "boolean",
+    "type": "enum",
     "unit": null,
     "allowed": [
-      "Yes",
-      "No"
+      "Interior",
+      "Exterior",
+      "Foundation",
+      "Retaining",
+      "Soffit",
+      "Core-shaft"
     ],
     "pattern": null,
     "min": null,
@@ -833,15 +837,15 @@
       "<By Category>"
     ],
     "valid_examples": [
-      "Yes",
-      "No"
+      "Interior",
+      "Exterior"
     ],
     "invalid_examples": [
-      "TBD",
-      "Maybe"
+      "Yes",
+      "Outside"
     ],
-    "rule_en": "Is external: Yes or No only (Revit Yes/No parameter); an empty value is rejected.",
-    "rule_fr": "Est extérieur : oui ou non seulement (paramètre Oui/Non de Revit, exporté en Yes/No); une valeur vide est refusée.",
+    "rule_en": "Interior or exterior: one value of Revit's own Function list. Walls: Interior, Exterior, Foundation, Retaining, Soffit or Core-shaft. Doors, floors, stairs and ramps: Interior or Exterior.",
+    "rule_fr": "Intérieur ou extérieur : une valeur de la liste Function de Revit. Murs : Interior, Exterior, Foundation, Retaining, Soffit ou Core-shaft. Portes, planchers, escaliers et rampes : Interior ou Exterior.",
     "source": "Revit built-in"
   },
   "Length": {
