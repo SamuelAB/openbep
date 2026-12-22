@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes montreal/plan/montreal-bibliotheque.openbep.json: the PGB of the FICTIONAL Saint-Michel library
+"""Writes montreal/plan/montreal-bibliotheque.openbep.json: the PEB of the FICTIONAL Saint-Michel library
 renovation, in Quebec French, as the City would write it in the Générateur de plan.
 
 It starts from the Montréal new-build example (montreal-aquatic-centre.openbep.json) so every Builder setting the

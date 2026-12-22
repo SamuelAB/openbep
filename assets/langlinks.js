@@ -80,9 +80,9 @@
       if(note.textContent!==NOTE[l]) note.textContent=NOTE[l];
       if(a.getAttribute('data-langnote')!=='en') a.setAttribute('data-langnote','en')}
     else if(note){note.remove(); a.removeAttribute('data-langnote')}}
-  // French brand is PGB ouvert (Sam, 2026-12-08); the header link says it on every French page.
+  // French brand is PEB ouvert (Sam, 2026-12-22; was PGB ouvert from 2026-12-08); the header link says it on every French page.
   function brand(l){var bs=document.querySelectorAll('a.home,a.brand'); for(var i=0;i<bs.length;i++){var b=bs[i], t=b.textContent.trim();
-    if(l==='fr'&&t==='OpenBEP'){b.textContent='PGB ouvert'; b.setAttribute('data-brand','1')} else if(l!=='fr'&&b.getAttribute('data-brand')){b.textContent='OpenBEP'; b.removeAttribute('data-brand')}}}
+    if(l==='fr'&&t==='OpenBEP'){b.textContent='PEB ouvert'; b.setAttribute('data-brand','1')} else if(l!=='fr'&&b.getAttribute('data-brand')){b.textContent='OpenBEP'; b.removeAttribute('data-brand')}}}
   function all(){var l=lang(); brand(l); var as=document.querySelectorAll('a[href]'); for(var i=0;i<as.length;i++) fix(as[i],l)}
   var timer=0; function soon(){if(!timer) timer=setTimeout(function(){timer=0; busy=true; all(); busy=false},60)}
   var busy=false;
@@ -115,8 +115,8 @@
     ['app/scorecard.html',{en:'Project scorecard',fr:'Suivi du projet',ja:'プロジェクト・スコアカード'}]];
   var KEYS=MENU.map(function(m){return m[0]}).concat(['']);
   var LANGS=[['en','English'],['fr','Français'],['ja','日本語']];
-  var ARIA={en:'OpenBEP pages',fr:'Pages de PGB ouvert',ja:'OpenBEPのページ'};
-  var BRAND={en:'OpenBEP',fr:'PGB ouvert',ja:'OpenBEP'};
+  var ARIA={en:'OpenBEP pages',fr:'Pages de PEB ouvert',ja:'OpenBEPのページ'};
+  var BRAND={en:'OpenBEP',fr:'PEB ouvert',ja:'OpenBEP'};
   function here(){var p=LL.page(new URL(location.href)); return p?p[0]:null}
   function langSel(){return document.querySelector('select[data-i18n-lang],select#langSel')}
   function langHref(key,l){

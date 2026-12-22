@@ -230,7 +230,7 @@ def example(**meta):
 # Montréal belongs to the Montréal case study (montreal/): the gallery links to its plan file, never a second copy.
 EXAMPLES.append(dict(id='montreal', lang='fr', group='public', named=True, plan='/montreal/plan/montreal-aquatic-centre.openbep.json',
     title='Ville de Montréal : l’étude de cas',
-    who='Le plan simulé de l’étude de cas de Montréal, préparé par PGB ouvert sans la participation de la Ville. Conception-soumission-construction, plusieurs firmes de conception, puis l’entrepreneur à l’adjudication.',
+    who='Le plan simulé de l’étude de cas de Montréal, préparé par PEB ouvert sans la participation de la Ville. Conception-soumission-construction, plusieurs firmes de conception, puis l’entrepreneur à l’adjudication.',
     story='Ouvrez le tableau de bord, puis changez une valeur dans le générateur de plan (un responsable BIM, un délai de révision du donneur d’ouvrage) : le tableau de bord suit.',
     en_title='City of Montréal: the case study',
     en_who='The simulated plan from the Montréal case study, prepared by OpenBEP without the City’s involvement. Design-bid-build, several design firms, then the contractor at award.',
@@ -1347,8 +1347,8 @@ PAGE = {
    see='See this example', open='Open in the Builder', dash='See its dashboard', lang_note={'fr': 'In French', 'ja': 'In Japanese', 'en': ''}, grp_note={'fr': 'plans in French', 'ja': 'plans in Japanese'}, v_cards='Cards', v_list='List', v_lab='View', cnt=('milestones', 'BIM uses', 'element types'),
    builder='Open the BEP Builder', other=[('fr/', 'fr', 'Français'), ('ja/', 'ja', '日本語')], f_asset='Kind of asset', f_sector='Sector', f_work='New or existing', f_mode='Contract method', f_all='All', f_n='examples', f_n1='example', f_none='No example matches these choices yet. Change one of them.'),
  'fr': dict(htmllang='fr-CA', up='../../', title='Des plans types qui ressemblent à votre projet', css='../examples.css',
-   desc='Des plans de gestion BIM complets pour donneurs d’ouvrage publics et privés : hôpitaux, écoles, transport collectif, ponts, usines, habitation. Chacun montre comment il a été adapté et ce qu’il produit.',
-   lede='Trouvez un projet qui ressemble au vôtre. Chaque exemple est un plan de gestion BIM complet, adapté à un type de donneur d’ouvrage, avec sa propre norme et son propre mode de réalisation. Ouvrez sa page pour voir ce qu’il produit : l’échéancier, le tableau LOD et un tableau LOD pour chaque firme.',
+   desc='Des plans d’exécution BIM complets pour donneurs d’ouvrage publics et privés : hôpitaux, écoles, transport collectif, ponts, usines, habitation. Chacun montre comment il a été adapté et ce qu’il produit.',
+   lede='Trouvez un projet qui ressemble au vôtre. Chaque exemple est un plan d’exécution BIM complet, adapté à un type de donneur d’ouvrage, avec sa propre norme et son propre mode de réalisation. Ouvrez sa page pour voir ce qu’il produit : l’échéancier, le tableau LOD et un tableau LOD pour chaque firme.',
    sim='Ces donneurs d’ouvrage et ces projets sont fictifs : ils montrent à quoi ressemble un plan pour chaque type de client. Les maquettes, les firmes et les chiffres des tableaux de bord sont simulés à partir du plan. Aucun projet réel n’a été mesuré, et aucun donneur d’ouvrage n’a révisé son exemple.',
    groups={'public': 'Donneurs d’ouvrage publics du Québec', 'private': 'Donneurs d’ouvrage privés du Québec', 'canada': 'Ailleurs au Canada', 'other': 'Ailleurs dans le monde'},
    see='Voir cet exemple', open='Ouvrir dans le générateur', dash='Voir son tableau de bord', lang_note={'en': 'En anglais', 'ja': 'En japonais', 'fr': ''}, grp_note={'en': 'plans en anglais', 'ja': 'plans en japonais'}, v_cards='Fiches', v_list='Liste', v_lab='Affichage', cnt=('jalons', 'usages BIM', 'types d’éléments'),
@@ -1423,7 +1423,7 @@ def head(lang, title, desc, up, canonical):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · {'PGB ouvert' if lang.startswith('fr') else 'OpenBEP'}</title>
+<title>{esc(title)} · {'PEB ouvert' if lang.startswith('fr') else 'OpenBEP'}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="https://openbep.com/{canonical}">
 <meta property="og:title" content="{esc(title)}">
@@ -1498,7 +1498,7 @@ def page(L):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{P['up']}{'' if L == 'en' else L + '/'}">{'PGB ouvert' if L == 'fr' else (KANJI_MARK + 'OpenBEP') if L == 'ja' else 'OpenBEP'}</a>
+    <a class="brand" href="{P['up']}{'' if L == 'en' else L + '/'}">{'PEB ouvert' if L == 'fr' else (KANJI_MARK + 'OpenBEP') if L == 'ja' else 'OpenBEP'}</a>
     <nav class="top-links">
       <a href="{P['up']}app/bep-builder.html?lang={L}">{P['builder']}</a>
       {' '.join(f'<a href="{x[0]}" hreflang="{x[1]}" lang="{x[1]}">{x[2]}</a>' for x in o)}
@@ -1641,7 +1641,7 @@ def sheet_page(ex, sh, L):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{up}{'fr/' if L == 'fr' else 'ja/' if L == 'ja' else ''}">{'PGB ouvert' if L == 'fr' else (KANJI_MARK + 'OpenBEP') if L == 'ja' else 'OpenBEP'}</a>
+    <a class="brand" href="{up}{'fr/' if L == 'fr' else 'ja/' if L == 'ja' else ''}">{'PEB ouvert' if L == 'fr' else (KANJI_MARK + 'OpenBEP') if L == 'ja' else 'OpenBEP'}</a>
     <nav class="top-links">
       <a href="{gal}">{T['back']}</a>
       <a href="{up}app/bep-builder.html?lang={L}">{T['builder']}</a>

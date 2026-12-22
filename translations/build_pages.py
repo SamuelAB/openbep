@@ -252,8 +252,8 @@ def main():
                 continue  # language column not started for this page (a few strings shared with other pages don't count)
             missing = set()
             out = translate(master, lang, table, missing, p)
-            if lang == 'fr':  # French brand (Sam, 2026-12-08): PGB ouvert
-                out = re.sub(r'(<a class="brand"[^>]*>)OpenBEP(</a>)', r'\1PGB ouvert\2', out)
+            if lang == 'fr':  # French brand (Sam, 2026-12-22): PEB ouvert
+                out = re.sub(r'(<a class="brand"[^>]*>)OpenBEP(</a>)', r'\1PEB ouvert\2', out)
             if lang == 'ja':  # 計画 mark beside the wordmark (assets/kanji.svg; Sam chose option B, 2026-12-09)
                 out = re.sub(r'(<a class="brand"[^>]*>)OpenBEP(</a>)', lambda m: m.group(1) + KANJI_MARK + 'OpenBEP' + m.group(2), out)
                 out = chibi.inject(out, p)
