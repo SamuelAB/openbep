@@ -482,6 +482,11 @@
    "Definition": "Hauteur de la surface de transport au-dessus du plancher fini, utilisée pour vérifier les dégagements par rapport à la structure, aux plafonds, aux portes et aux autres services."
   },
   {
+   "Code": "OB_BaggageSystem_BeltSpeed",
+   "Name": "Vitesse du convoyeur",
+   "Definition": "Vitesse de courroie conçue pour la section."
+  },
+  {
    "Code": "OB_BaggageSystem_BeltWidth",
    "Name": "Largeur de courroie",
    "Definition": "Largeur de la surface de transport."
@@ -495,11 +500,6 @@
    "Code": "OB_BaggageSystem_ConveyorSectionIdentifier",
    "Name": "Identifiant de section de convoyeur",
    "Definition": "Identifiant que les commandes utilisent pour la section, pour que la maquette, les écrans de commande et le système d’entretien la nomment de la même façon."
-  },
-  {
-   "Code": "OB_BaggageSystem_ConveyorSpeed",
-   "Name": "Vitesse du convoyeur",
-   "Definition": "Vitesse de courroie conçue pour la section."
   },
   {
    "Code": "OB_BaggageSystem_Function",
@@ -1107,6 +1107,11 @@
    "Definition": "Indique si les données de l’élément ont été approuvées et scellées par son concepteur (STAMPED), reprises d’une ancienne maquette sans avoir encore été vérifiées (CONVERTED), ou si leur origine est inconnue (UNKNOWN). Facultatif : demandé seulement si le donneur d’ouvrage l’active."
   },
   {
+   "Code": "OB_Element_MassGross",
+   "Name": "Poids brut",
+   "Definition": "Poids d’expédition / en service utilisé pour la structure, le levage et la logistique de préfabrication."
+  },
+  {
    "Code": "OB_Element_MountingType",
    "Name": "Type de montage",
    "Definition": "Mode de montage du luminaire."
@@ -1152,11 +1157,6 @@
    "Definition": "Tension nominale du réseau auquel l’équipement est raccordé."
   },
   {
-   "Code": "OB_Element_WeightGross",
-   "Name": "Poids brut",
-   "Definition": "Poids d’expédition / en service utilisé pour la structure, le levage et la logistique de préfabrication."
-  },
-  {
    "Code": "OB_Elevator_CarDepthClear",
    "Name": "Profondeur libre de la cabine",
    "Definition": "Profondeur libre à l’intérieur de la cabine."
@@ -1165,6 +1165,16 @@
    "Code": "OB_Elevator_CarHeightClear",
    "Name": "Hauteur libre de la cabine",
    "Definition": "Hauteur libre à l’intérieur de la cabine."
+  },
+  {
+   "Code": "OB_Elevator_CarLoadRated",
+   "Name": "Charge nominale",
+   "Definition": "Charge nominale de la cabine."
+  },
+  {
+   "Code": "OB_Elevator_CarSpeedRated",
+   "Name": "Vitesse nominale",
+   "Definition": "Vitesse nominale de la cabine ou des marches."
   },
   {
    "Code": "OB_Elevator_CarWidthClear",
@@ -1177,11 +1187,6 @@
    "Definition": "L’ascenseur est désigné pour l’usage des pompiers."
   },
   {
-   "Code": "OB_Elevator_LoadRated",
-   "Name": "Charge nominale",
-   "Definition": "Charge nominale de la cabine."
-  },
-  {
    "Code": "OB_Elevator_PassengersRated",
    "Name": "Nombre de passagers",
    "Definition": "Nombre nominal de passagers."
@@ -1190,11 +1195,6 @@
    "Code": "OB_Elevator_RegulatorNumber",
    "Name": "Numéro d'enregistrement de l'appareil",
    "Definition": "Numéro d’appareil attribué par l’organisme de réglementation provincial."
-  },
-  {
-   "Code": "OB_Elevator_SpeedRated",
-   "Name": "Vitesse nominale",
-   "Definition": "Vitesse nominale de la cabine ou des marches."
   },
   {
    "Code": "OB_Elevator_StopsOpenings",
@@ -1267,7 +1267,7 @@
    "Definition": "Vitesse nominale de l’arbre."
   },
   {
-   "Code": "OB_Fenestration_AirLeakageRate",
+   "Code": "OB_Fenestration_AirInfiltrationRate",
    "Name": "Taux d'infiltration d'air",
    "Definition": "Infiltration d’air mesurée à l’essai pour l’ensemble."
   },
@@ -1327,7 +1327,7 @@
    "Definition": "Indice d’isolation aux bruits d’impact du plancher, un nombre entier de 20 à 80."
   },
   {
-   "Code": "OB_Floor_LoadLiveDesign",
+   "Code": "OB_Floor_LoadLiveSpecified",
    "Name": "Surcharge d'utilisation",
    "Definition": "Surcharge prescrite utilisée pour la conception (CNB, partie 4). Jeu de propriétés du donneur d’ouvrage."
   },
@@ -1342,7 +1342,7 @@
    "Definition": "Recouvrement de sol minimal ou isolation pour la protection contre le gel. Jeu de propriétés du donneur d’ouvrage."
   },
   {
-   "Code": "OB_Footing_ResistanceBearingDesign",
+   "Code": "OB_Footing_ResistanceBearingFactored",
    "Name": "Résistance pondérée du sol",
    "Definition": "Capacité portante du sol selon le rapport géotechnique."
   },
@@ -1397,7 +1397,7 @@
    "Definition": "Remplissage entre les poteaux (barreaux, verre, treillis)."
   },
   {
-   "Code": "OB_Guard_LoadLineDesign",
+   "Code": "OB_Guard_LoadLineHorizontal",
    "Name": "Charge de calcul",
    "Definition": "Charge horizontale de calcul sur le garde-corps. Jeu de propriétés du donneur d’ouvrage."
   },
@@ -1447,7 +1447,7 @@
    "Definition": "Courant de défaut que l’équipement supporte sans dommage pendant sa durée assignée."
   },
   {
-   "Code": "OB_HVEquipment_InsulatingGasMass",
+   "Code": "OB_HVEquipment_GasMass",
    "Name": "Masse de gaz isolant",
    "Definition": "Masse de gaz isolant dans l’équipement une fois rempli, pour l’inventaire des gaz."
   },
@@ -1562,7 +1562,7 @@
    "Definition": "Couche de roulement, de liaison, de base, de sous-fondation ou d’infrastructure."
   },
   {
-   "Code": "OB_PavementLayer_Mass",
+   "Code": "OB_PavementLayer_MassTotal",
    "Name": "Masse de la couche",
    "Definition": "Masse de la couche (tonnage d’enrobé)."
   },
@@ -1727,7 +1727,7 @@
    "Definition": "Distance à partir de laquelle l’indication du signal doit être visible."
   },
   {
-   "Code": "OB_RailSignal_SpeedApproach",
+   "Code": "OB_RailSignal_SpeedOnApproach",
    "Name": "Vitesse d'approche",
    "Definition": "Vitesse d’approche utilisée pour la visibilité et le freinage."
   },
@@ -1747,7 +1747,7 @@
    "Definition": "Nuance de l’acier d’armature."
   },
   {
-   "Code": "OB_Rebar_MassTotal",
+   "Code": "OB_Rebar_Mass",
    "Name": "Masse totale",
    "Definition": "Masse totale d’armature pour le métré."
   },
@@ -1792,7 +1792,7 @@
    "Definition": "Largeur de la voie de circulation directe."
   },
   {
-   "Code": "OB_Road_SpeedDesign",
+   "Code": "OB_Road_SpeedGeometricDesign",
    "Name": "Vitesse de base",
    "Definition": "Vitesse de conception du tronçon de route."
   },
@@ -1857,7 +1857,7 @@
    "Definition": "Classification de l’espace du donneur d’ouvrage ou OmniClass."
   },
   {
-   "Code": "OB_Room_IlluminanceRequired",
+   "Code": "OB_Room_IlluminanceMaintained",
    "Name": "Éclairement requis",
    "Definition": "Éclairement à maintenir visé. Appartient à l’ESPACE, pas au luminaire (le GRD de la SQI place « Nombre de LUX » sur l’appareil)."
   },
@@ -2142,7 +2142,7 @@
    "Definition": "Désignation du profil de rail."
   },
   {
-   "Code": "OB_Track_SpeedLine",
+   "Code": "OB_Track_SpeedLineMax",
    "Name": "Vitesse de la ligne",
    "Definition": "Vitesse de conception ou vitesse permise. Jeu de propriétés du donneur d’ouvrage."
   },
@@ -2227,7 +2227,7 @@
    "Definition": "Rayon de la voie déviée."
   },
   {
-   "Code": "OB_Turnout_SpeedDiverging",
+   "Code": "OB_Turnout_SpeedDivergingMax",
    "Name": "Vitesse en voie déviée",
    "Definition": "Vitesse maximale sur la voie déviée."
   },

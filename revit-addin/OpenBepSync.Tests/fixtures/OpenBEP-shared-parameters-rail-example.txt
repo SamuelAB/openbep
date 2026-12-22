@@ -12,7 +12,7 @@ GROUP	7	OpenBEP 07 Site and civil
 GROUP	8	OpenBEP 08 Rail, bridges and tunnels
 *PARAM	GUID	NAME	DATATYPE	DATACATEGORY	GROUP	VISIBLE	DESCRIPTION	USERMODIFIABLE
 PARAM	d6932ee8-81ba-5d18-bab1-32e48aa925b7	OB_Equipment_EnergySource	TEXT		1	1	Energy source / fuel. Fuel or energy source used by the equipment.	1
-PARAM	08ef7bf2-c79a-532b-9063-f7ec8033113f	OB_Element_WeightGross	NUMBER		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
+PARAM	2e9316ff-4599-5e89-b95d-b3f581f770a0	OB_Element_MassGross	MASS		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
 PARAM	585b4525-988e-5c49-82f0-7b546569678d	OB_Element_MountingType	TEXT		1	1	Mounting type. How the luminaire is mounted.	1
 PARAM	a6afab28-0e85-54bc-8860-f488ed95dcda	OB_Element_PositionAccuracy	LENGTH		1	1	Positional accuracy (as-built) (mm). Stated accuracy of the recorded position at LOD 500 (see USIBD LOA).	1
 PARAM	1148acd0-b77e-5e6c-8de0-5ee33d6c3cad	OB_Element_ChainageRange	LENGTH		1	1	Station / chainage range (m). Start and end stations along the reference alignment.	1
@@ -22,8 +22,8 @@ PARAM	570d1278-fd4f-5ab0-bb23-a80df30d51f9	OB_Concrete_Cover	LENGTH		3	1	Concret
 PARAM	b72070d1-0b8d-5e52-8eb1-7c83901042c2	OB_Concrete_ExposureClass	TEXT		3	1	Concrete exposure class. Exposure class (CSA A23.1 in Canada).	1
 PARAM	ca57e2b2-fbeb-5c3d-b52f-3ee82d9b62f4	OB_Structure_DelegatedDesign	YESNO		3	1	Delegated (supplier) design. Element is designed by the supplier's engineer (joists, trusses, connections, precast).	1
 PARAM	3d23269b-b4ab-51ae-9f44-eee054baad64	OB_Pile_ResistanceAxialDesign	FORCE		3	1	Design axial resistance (kN). Factored axial resistance per pile.	1
-PARAM	b6390b17-cc67-5d5c-afd1-1dab02b87cfd	OB_Footing_ResistanceBearingDesign	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
-PARAM	4184e3e5-7ae3-5822-960b-2217fc11208f	OB_Floor_LoadLiveDesign	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
+PARAM	11f42c19-a0ad-5089-b7f2-a2fbd36e8293	OB_Footing_ResistanceBearingFactored	AREA_FORCE		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
+PARAM	b598e933-ea30-5513-a2d0-4b2e3e0b6994	OB_Floor_LoadLiveSpecified	AREA_FORCE		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
 PARAM	d272a21d-fb28-5c04-ac6f-7902a8d8037d	OB_Pile_DiameterSection	TEXT		3	1	Diameter / section. Pile diameter or section size.	1
 PARAM	3099b355-ea5f-5034-bb63-bd68e0647bd0	OB_RetainingWall_Drainage	MULTILINETEXT		3	1	Drainage provisions. Drainage behind the wall.	1
 PARAM	6174a702-cccb-5075-abfb-53221aa17d8a	OB_Beam_FireProtection	TEXT		3	1	Fire protection. Applied fire protection (spray, board, intumescent) and rating.	1
@@ -65,7 +65,7 @@ PARAM	e0b8e801-87c1-5b2e-af00-8e6b3aadc3cb	OB_Pavement_CurbType	TEXT		7	1	Curb t
 PARAM	0b2c5429-25bb-5228-ad5d-335a20311661	OB_Earthworks_VolumeCutFill	VOLUME		7	1	Cut / fill volumes (m3). Earthworks quantities.	1
 PARAM	ca7c3ed1-3544-50cf-92a9-15879db33ca8	OB_Chamber_Depth	LENGTH		7	1	Depth (m). Rim to invert depth.	1
 PARAM	f950a067-2c13-56d4-9a0e-cff6dc6fb094	OB_Utility_DepthCover	LENGTH		7	1	Depth of cover (mm). Minimum cover over the crown.	1
-PARAM	23ffc6f2-f68a-548d-b73e-3a56fdb4f58d	OB_Road_SpeedDesign	NUMBER		7	1	Design speed (km/h). Design speed of the road segment.	1
+PARAM	e0050249-65f3-55fb-81b6-746d8d72da81	OB_Road_SpeedGeometricDesign	SPEED		7	1	Design speed (km/h). Design speed of the road segment.	1
 PARAM	e270311b-50de-5515-80cc-39363298b55c	OB_Chamber_DropStructure	YESNO		7	1	Drop structure. Chamber includes a backdrop / drop pipe.	1
 PARAM	d2ad4c42-4f98-5451-8845-bda4ae13aab7	OB_RoadBarrier_EndTerminal	TEXT		7	1	End terminal. Terminal type (if element is a terminal).	1
 PARAM	dd9a02d0-6d3f-5e24-9b1c-7920695b8d38	OB_Utility_StructureFromTo	TEXT		7	1	From / to structure. Upstream and downstream structures (network topology).	1
@@ -73,7 +73,7 @@ PARAM	a8046f31-b266-576d-816e-630dbbd3e594	OB_Site_GeotechnicalReport	TEXT		7	1	
 PARAM	62fae85a-cba5-5f23-9f41-bf2229c832f2	OB_Chamber_ElevationInvert	LENGTH		7	1	Invert elevation(s) (m). Invert of the chamber and of each connected pipe.	1
 PARAM	b91ce417-f815-53cc-8826-458c8af29cf1	OB_Road_LaneWidth	LENGTH		7	1	Lane width (m). Through-lane width.	1
 PARAM	09b98d60-dbef-51c7-a81c-114d565bd476	OB_PavementLayer_Function	TEXT		7	1	Layer function. Surface, binder, base, subbase or subgrade layer.	1
-PARAM	91eb9560-30c6-5bc8-9eb2-4d5249bc4fba	OB_PavementLayer_Mass	NUMBER		7	1	Layer mass (t). Mass of the layer (asphalt tonnage).	1
+PARAM	1102ebd8-1ec4-5aca-9068-145e781d79fb	OB_PavementLayer_MassTotal	MASS		7	1	Layer mass (kg). Mass of the layer (asphalt tonnage).	1
 PARAM	9de3f30c-cd70-587a-8658-5f38793279ab	OB_PavementLayer_Thickness	LENGTH		7	1	Layer thickness (mm). Nominal thickness of the layer.	1
 PARAM	d5a0179b-ca60-5101-9a2e-dec2dcbcffee	OB_PavementLayer_Volume	VOLUME		7	1	Layer volume (m3). Volume of the layer for take-off.	1
 PARAM	f18a2d05-cde8-5aa9-8f47-17e2a2bfbf7b	OB_PavementLayer_MixSpecification	TEXT		7	1	Mix / material specification. Mix type, binder grade or aggregate gradation.	1
@@ -89,7 +89,7 @@ PARAM	284b58a3-e6d0-5ec9-9ee7-1044f588e381	OB_Site_Area	AREA		7	1	Site area (m2)
 PARAM	278d4227-78a3-50a7-8924-2c01d94bc4f2	OB_Site_SurveySourceDate	TEXT		7	1	Survey source and date. Source and date of the topographic data.	1
 PARAM	58c116ef-bfa3-5526-a06b-2ab532df18dd	OB_RoadBarrier_TransitionSection	YESNO		7	1	Transition section. Element is a transition between barrier systems.	1
 PARAM	65b026dc-6d7e-56dc-a87f-fa412ebcb06f	OB_Utility_ServiceType	TEXT		7	1	Utility service. Storm, sanitary, combined, water, gas, electrical duct bank ...	1
-PARAM	0fa773f9-346a-5c10-a049-97312de39636	OB_RailSignal_SpeedApproach	NUMBER		8	1	Approach speed (km/h). Approach speed used for sighting and braking.	1
+PARAM	41e2b68b-3e85-5fb7-9895-aed74649686c	OB_RailSignal_SpeedOnApproach	SPEED		8	1	Approach speed (km/h). Approach speed used for sighting and braking.	1
 PARAM	e3d15252-5ce2-550b-9adf-9aa08844b388	OB_Track_BallastDepth	LENGTH		8	1	Ballast depth (mm). Ballast depth below the tie.	1
 PARAM	2aed055b-cdfb-5ceb-afd3-e63d02ef0e1d	OB_Track_Ballasted	YESNO		8	1	Ballasted track. Ballasted (true) or slab / embedded track (false).	1
 PARAM	189f5e99-2b98-5570-9950-d6afb56423a4	OB_Track_Cant	LENGTH		8	1	Cant (superelevation) (mm). Applied cant on curves (from the cant alignment).	1
@@ -99,14 +99,14 @@ PARAM	77f01710-d9e0-518a-9633-abe6ac758e7d	OB_Bridge_LoadLiveDesignCode	TEXT		8	
 PARAM	ddcfe105-f96d-5a54-8df1-33acf7027dbe	OB_DesignMovementRange	TEXT		8	1	Design movement range (mm). Longitudinal and transverse movement range.	1
 PARAM	1bc96311-dffc-5319-b6e4-d51a423d2bc2	OB_BridgeBearing_DisplacementAccommodated	YESNO		8	1	Displacement accommodated. Bearing allows translation.	1
 PARAM	9f16a2ec-38df-5d7f-b815-ee4bd5e94b22	OB_Turnout_RadiusDiverging	LENGTH		8	1	Diverging radius (m). Radius of the diverging route.	1
-PARAM	0cc867b9-1faa-5a94-8d37-1cee6cb0ca82	OB_Turnout_SpeedDiverging	NUMBER		8	1	Diverging speed (km/h). Maximum speed on the diverging route.	1
+PARAM	e356a61b-05db-5a0a-8bcb-8ee305aa8b2e	OB_Turnout_SpeedDivergingMax	SPEED		8	1	Diverging speed (km/h). Maximum speed on the diverging route.	1
 PARAM	c578178b-cf39-5ef6-9dd7-2a33f0386993	OB_Platform_EdgeOffsetTrack	LENGTH		8	1	Edge offset from track (mm). Horizontal distance from track centreline to platform edge. Owner property set.	1
 PARAM	fb77a391-af11-5114-b9b5-26983128f0b4	OB_Catenary_ElectricalClearance	LENGTH		8	1	Electrical clearance (mm). Minimum electrical clearance to structures.	1
 PARAM	0e037835-6d6c-58c5-a785-97188c1e01d2	OB_Track_FasteningSystem	TEXT		8	1	Fastening system. Rail fastening system.	1
 PARAM	6b4852be-7bbb-526c-99f2-4526afc9dab6	OB_Tunnel_GasketWaterproofing	TEXT		8	1	Gasket / waterproofing. Sealing system between segments.	1
 PARAM	a6ca1ea9-1ba2-51e6-99b6-9ca48cd0cc70	OB_Turnout_Hand	TEXT		8	1	Hand. Left or right hand.	1
 PARAM	d35db36c-df72-587c-ad7e-5cd804269362	OB_Tunnel_DiameterInternal	LENGTH		8	1	Internal diameter (mm). Internal diameter of the lining.	1
-PARAM	8d6e7df5-1ed7-563b-bb2e-5948fc6cd854	OB_Track_SpeedLine	NUMBER		8	1	Line speed (km/h). Design or permitted speed. Owner property set.	1
+PARAM	fb32fa35-9a2c-545c-bea9-09c69a79bf65	OB_Track_SpeedLineMax	SPEED		8	1	Line speed (km/h). Design or permitted speed. Owner property set.	1
 PARAM	cb55c19f-f774-5473-b811-8594943268e4	OB_Tunnel_LiningThickness	LENGTH		8	1	Lining thickness (mm). Segment or lining thickness.	1
 PARAM	ba7232ab-c570-5a3e-b546-e43d8f1dc693	OB_RailSignal_AspectCount	NUMBER		8	1	Number of lamps / aspects. Number of lamps.	1
 PARAM	13d2267e-de52-5106-99df-86e27c791d06	OB_Platform_HeightAboveRail	LENGTH		8	1	Platform height above rail (mm). Height of the platform edge above top of rail. Owner property set.	1

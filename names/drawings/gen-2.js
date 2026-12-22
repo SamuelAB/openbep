@@ -243,7 +243,7 @@ P['OB_Wall_FramingSpacing'] = svg(`
   ${lumber(27, 55, 6, 24)}${lumber(77, 55, 6, 24)}${lumber(127, 55, 6, 24)}
   ${dimH(30, 80, 36, { ext1: [67, 31], ext2: [67, 31], text: '400', ty: 30, d: .2 })}
 `);
-P['OB_Floor_LoadLiveDesign'] = svg(`
+P['OB_Floor_LoadLiveSpecified'] = svg(`
   ${cut(14, 74, 10, 30)}${cut(136, 74, 10, 30)}${cut(14, 62, 132, 12)}
   ${udl(24, 136, 34, 59, 8, .2)}
   ${tok(80, 25, '4.8 kPa', 'hl', 1)}
@@ -252,7 +252,7 @@ P['OB_Floor_LoadLiveDesign'] = svg(`
 /* =====================================================================
    FOUNDATIONS
    ===================================================================== */
-P['OB_Footing_ResistanceBearingDesign'] = svg(`
+P['OB_Footing_ResistanceBearingFactored'] = svg(`
   ${L('wall', 'M6,46H50M70,46H154')}${hatch(6, 46, 44, 5, 6)}${hatch(70, 46, 84, 5, 6)}
   ${cut(50, 12, 20, 58)}${cut(20, 70, 80, 14)}
   ${udl(24, 96, 87, 104, 7, .3, true)}
@@ -664,7 +664,7 @@ P['OB_Parking_Use'] = svg(`
   ${tok(80, 62, 'EV', 'hl bare', 1.2)}
 `);
 const carPlan = (x, y) => R('wall surf', x, y, 30, 15, null, 4.5) + L('thin', `M${x + 9},${y + 2.5}V${y + 12.5}M${x + 21},${y + 2.5}V${y + 12.5}`);
-P['OB_Road_SpeedDesign'] = svg(`
+P['OB_Road_SpeedGeometricDesign'] = svg(`
   ${R('sunk', 6, 60, 148, 40)}${L('wall', 'M6,60H154M6,100H154')}${L('thin dash', 'M6,80H154')}
   ${carPlan(14, 82.5)}
   ${arrow(54, 90, 144, 90, 'hl', .3)}${L('hl thin a-fade', 'M52,85H74M52,95H74', .5)}
@@ -773,7 +773,7 @@ P['OB_Track_TieSpacing'] = svg(`
   ${L('thin dash', 'M62,34V98M96,34V98')}
   ${dimH(62, 96, 24, { ext1: [38, 19], ext2: [38, 19], text: '610', ty: 18, d: .2 })}
 `);
-P['OB_Track_SpeedLine'] = svg(`
+P['OB_Track_SpeedLineMax'] = svg(`
   ${trackPlan(84, 6, 154)}
   ${arrow(18, 64, 140, 64, 'hl', .3)}
   ${sign(112, 22, '80', .8)}
@@ -789,7 +789,7 @@ P['OB_Turnout_RadiusDiverging'] = svg(`
   ${arrow(99.5, 10, 115.2, 52.7, 'hl thin', .8, 'a-fade')}
   ${tok(60, 30, 'R 190 m', 'hl', 1.2)}
 `);
-P['OB_Turnout_SpeedDiverging'] = svg(`
+P['OB_Turnout_SpeedDivergingMax'] = svg(`
   ${toBG()}
   ${dr('hl', DIVC, .2)}${arrow(136.4, 43.6, 143.3, 40.2, 'hl', .8, 'a-fade')}
   ${sign(40, 24, '40', .9)}
@@ -835,7 +835,7 @@ P['OB_RailSignal_Type'] = svg(`
   ${C('fill-acc a-pop', 80, 24, 4.2, .8)}
   ${L('hl thin a-fade', 'M89,20H98M89,32H98M89,44H98', 1)}
 `);
-P['OB_RailSignal_SpeedApproach'] = svg(`
+P['OB_RailSignal_SpeedOnApproach'] = svg(`
   ${ground(96)}${loco()}${signal(136)}
   ${arrow(64, 80, 118, 80, 'hl', .3)}
   ${sign(90, 28, '70', .8)}
@@ -1010,7 +1010,7 @@ P['OB_BaggageSystem_ThroughputDesign'] = svg(`
   ${arrow(46, 26, 124, 26, 'hl', 1)}
   ${tok(80, 16, '1200/h', 'hl', 1.4)}
 `);
-P['OB_BaggageSystem_ConveyorSpeed'] = svg(`
+P['OB_BaggageSystem_BeltSpeed'] = svg(`
   ${conv()}${bag(24, 54)}
   ${dr('hl', 'M16,54H144', .2)}
   ${arrow(62, 42, 122, 42, 'hl', .6)}

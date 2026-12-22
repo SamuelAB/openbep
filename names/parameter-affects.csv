@@ -7,7 +7,7 @@ OB_Building_StoreysAboveGrade,Zoning and permit
 OB_Equipment_AutomationReference,Asset records and maintenance
 OB_Building_Identifier,Zoning and permit
 OB_Code_Applicable,Zoning and permit
-OB_Element_WeightGross,"Quantities, size and cost"
+OB_Element_MassGross,"Quantities, size and cost"
 OB_Element_CarbonEmbodied,Environment and carbon
 OB_Equipment_EnergySource,"Air, heat and energy"
 OB_Element_EPDReference,Environment and carbon
@@ -52,7 +52,7 @@ OB_Zoning_Uses,Zoning and permit
 OB_Zoning_Zone,Zoning and permit
 OB_Ceiling_Accessible,"Quantities, size and cost"
 OB_Assembly_AcousticRating,Sound
-OB_Fenestration_AirLeakageRate,"Air, heat and energy"
+OB_Fenestration_AirInfiltrationRate,"Air, heat and energy"
 OB_Assembly_ASTC,Sound
 OB_Door_BarrierFree,"Exits, access and wayfinding"
 OB_Element_BarrierFree,"Exits, access and wayfinding"
@@ -68,9 +68,9 @@ OB_Door_WidthClear,"Exits, access and wayfinding"
 OB_Elevator_CarDepthClear,"Exits, access and wayfinding"
 OB_Elevator_CarHeightClear,"Exits, access and wayfinding"
 OB_Elevator_CarWidthClear,"Exits, access and wayfinding"
-OB_Elevator_LoadRated,"Exits, access and wayfinding"
+OB_Elevator_CarLoadRated,"Exits, access and wayfinding"
 OB_Elevator_PassengersRated,"Exits, access and wayfinding"
-OB_Elevator_SpeedRated,"Exits, access and wayfinding"
+OB_Elevator_CarSpeedRated,"Exits, access and wayfinding"
 OB_Wall_ExtendsToStructure,Fire safety
 OB_Ceiling_Finish,"Quantities, size and cost"
 OB_Assembly_FireCompartmentBoundary,Fire safety
@@ -89,7 +89,7 @@ OB_Fenestration_FrameMaterial,"Quantities, size and cost"
 OB_Furniture_DimensionsNominal,"Quantities, size and cost"
 OB_Fenestration_GlazingMakeUp,"Air, heat and energy"
 OB_Guard_InfillOpeningMax,"Exits, access and wayfinding"
-OB_Guard_LoadLineDesign,"Exits, access and wayfinding"
+OB_Guard_LoadLineHorizontal,"Exits, access and wayfinding"
 OB_Handrail_Diameter,"Exits, access and wayfinding"
 OB_Door_HardwareSet,"Exits, access and wayfinding"
 OB_Stair_Headroom,"Exits, access and wayfinding"
@@ -111,7 +111,7 @@ OB_Elevator_RegulatorNumber,"Exits, access and wayfinding"
 OB_Sign_RetroreflectiveSheeting,"Roads, rail and airports"
 OB_Roof_MembraneSystem,"Quantities, size and cost"
 OB_Room_AreaFloorGross,"Quantities, size and cost"
-OB_Room_IlluminanceRequired,"Power, lighting and communications"
+OB_Room_IlluminanceMaintained,"Power, lighting and communications"
 OB_Room_Sleeping,Fire safety
 OB_Room_Suite,Fire safety
 OB_Room_Use,Zoning and permit
@@ -150,13 +150,13 @@ OB_Pile_DiameterSection,Structure and loads
 OB_RetainingWall_Drainage,Structure and loads
 OB_Beam_FireProtection,Fire safety
 OB_Floor_FramingSpacing,Structure and loads
-OB_Floor_LoadLiveDesign,Structure and loads
-OB_Footing_ResistanceBearingDesign,Structure and loads
+OB_Floor_LoadLiveSpecified,Structure and loads
+OB_Footing_ResistanceBearingFactored,Structure and loads
 OB_Footing_DepthFrostProtection,Structure and loads
 OB_Floor_IIC,Sound
 OB_Pile_InstallationRecord,Structure and loads
 OB_Pile_ResistanceAxialDesign,Structure and loads
-OB_Rebar_MassTotal,"Quantities, size and cost"
+OB_Rebar_Mass,"Quantities, size and cost"
 OB_Rebar_Grade,Structure and loads
 OB_Concrete_ReinforcementRatio,Structure and loads
 OB_Roof_FramingSpacing,Structure and loads
@@ -303,7 +303,7 @@ OB_Chamber_Steps,Water and drainage
 OB_Chamber_ElevationInvert,Water and drainage
 OB_Road_LaneWidth,"Roads, rail and airports"
 OB_PavementLayer_Function,"Roads, rail and airports"
-OB_PavementLayer_Mass,"Quantities, size and cost"
+OB_PavementLayer_MassTotal,"Quantities, size and cost"
 OB_PavementLayer_Thickness,"Quantities, size and cost"
 OB_PavementLayer_Volume,"Quantities, size and cost"
 OB_PavementLayer_MixSpecification,"Roads, rail and airports"
@@ -316,13 +316,13 @@ OB_Pavement_Type,"Roads, rail and airports"
 OB_Utility_PipeClass,Water and drainage
 OB_RoadBarrier_PostSpacing,"Roads, rail and airports"
 OB_Chamber_ElevationRim,Water and drainage
-OB_Road_SpeedDesign,"Roads, rail and airports"
+OB_Road_SpeedGeometricDesign,"Roads, rail and airports"
 OB_Pavement_RoughnessHandover,"Roads, rail and airports"
 OB_Site_Area,Zoning and permit
 OB_Site_SurveySourceDate,Model records and trust
 OB_RoadBarrier_TransitionSection,"Roads, rail and airports"
 OB_Utility_ServiceType,Water and drainage
-OB_RailSignal_SpeedApproach,"Roads, rail and airports"
+OB_RailSignal_SpeedOnApproach,"Roads, rail and airports"
 OB_Track_BallastDepth,"Roads, rail and airports"
 OB_Track_Ballasted,"Roads, rail and airports"
 OB_Bridge_LoadLiveDesignCode,Structure and loads
@@ -331,7 +331,7 @@ OB_Catenary_ContactWireHeight,"Power, lighting and communications"
 OB_Track_ContinuousWeldedRail,"Roads, rail and airports"
 OB_BridgeBearing_DisplacementAccommodated,Structure and loads
 OB_Turnout_RadiusDiverging,"Roads, rail and airports"
-OB_Turnout_SpeedDiverging,"Roads, rail and airports"
+OB_Turnout_SpeedDivergingMax,"Roads, rail and airports"
 OB_Platform_EdgeOffsetTrack,"Exits, access and wayfinding"
 OB_Catenary_ElectricalClearance,"Power, lighting and communications"
 OB_Track_FasteningSystem,"Roads, rail and airports"
@@ -339,7 +339,7 @@ OB_Tunnel_GasketWaterproofing,Structure and loads
 OB_Turnout_Hand,"Roads, rail and airports"
 OB_Bridge_InspectionElementReference,Asset records and maintenance
 OB_Tunnel_DiameterInternal,Structure and loads
-OB_Track_SpeedLine,"Roads, rail and airports"
+OB_Track_SpeedLineMax,"Roads, rail and airports"
 OB_Tunnel_LiningThickness,Structure and loads
 OB_BridgeBearing_MovementLongitudinalDesign,Structure and loads
 OB_BridgeBearing_MovementTransverseDesign,Structure and loads
@@ -380,7 +380,7 @@ OB_BoardingBridge_Type,"Roads, rail and airports"
 OB_BoardingBridge_CabFloorHeightRange,"Exits, access and wayfinding"
 OB_BaggageSystem_ControlZone,"Power, lighting and communications"
 OB_BaggageSystem_ConveyorSectionIdentifier,"Roads, rail and airports"
-OB_BaggageSystem_ConveyorSpeed,"Roads, rail and airports"
+OB_BaggageSystem_BeltSpeed,"Roads, rail and airports"
 OB_BoardingBridge_LengthExtended,"Roads, rail and airports"
 OB_BoardingBridge_GateNumber,"Exits, access and wayfinding"
 OB_BoardingBridge_GroundPower400Hz,"Power, lighting and communications"
@@ -408,7 +408,7 @@ OB_Element_VoltageRatedMax,"Power, lighting and communications"
 OB_Element_VoltageSystemNominal,"Power, lighting and communications"
 OB_Element_GISFeatureIdentifier,Asset records and maintenance
 OB_Grounding_ResistanceMeasured,"Power, lighting and communications"
-OB_HVEquipment_InsulatingGasMass,"Power, lighting and communications"
+OB_HVEquipment_GasMass,"Power, lighting and communications"
 OB_PowerTransformer_InsulatingLiquidVolume,"Power, lighting and communications"
 OB_HVEquipment_InsulatingMedium,"Power, lighting and communications"
 OB_Conductor_InsulatorString,"Power, lighting and communications"

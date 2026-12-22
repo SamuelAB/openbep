@@ -51,7 +51,7 @@ def write_txt(groups, params):
     L.append('*PARAM\tGUID\tNAME\tDATATYPE\tDATACATEGORY\tGROUP\tVISIBLE\tDESCRIPTION\tUSERMODIFIABLE')
     for n, p in sorted(params.items(), key=lambda x: (x[1]['group'], x[0])):
         L.append(f"PARAM\t{p['guid']}\t{n}\t{p['type']}\t\t{p['group']}\t1\t{p['desc']}\t1")
-    TXT.write_text('\r\n'.join(L) + '\r\n', encoding='utf-8')
+    TXT.write_bytes(('\r\n'.join(L) + '\r\n').encode('utf-8'))  # bytes: on Windows, text mode would double the line ends and Revit refuses the file
 
 
 def sources():

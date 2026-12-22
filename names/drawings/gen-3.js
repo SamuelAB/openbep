@@ -70,7 +70,7 @@ P.OB_Room_AirflowOutdoor = svg(`
   ${arrow(0, 26, 96, 26, 'hl', .5)}
   ${arrow(106, 40, 96, 54, 'hl', 1.0, 'a-fade')}${arrow(116, 40, 126, 54, 'hl', 1.0, 'a-fade')}
   ${T(110, 72, '180 L/s', 1.4)}`);
-P.OB_Room_IlluminanceRequired = svg(`
+P.OB_Room_IlluminanceMaintained = svg(`
   ${cut(8, 92, 144, 7, 6)}${cut(8, 8, 144, 7, 6)}${pa('wall', 'M8,15V92M152,15V92')}
   <path class="fill-hl a-fade" d="M66,19L36,64H124L94,19Z"${D(.3)}/>
   ${re('wall surf', 64, 15, 32, 4)}
@@ -86,7 +86,7 @@ const win = (o = {}) => `
   ${cut(70, 4, 20, 24)}${cut(70, 84, 20, 24)}
   ${re(o.hl ? 'fill-acc' : 'solid', 74, 28, 12, 4)}${re(o.hl ? 'fill-acc' : 'solid', 74, 80, 12, 4)}
   ${pa(o.hl ? 'hl' : 'wall', 'M78,32V80M82,32V80')}${pa('thin', 'M70,84l-6,2.5')}`;
-P.OB_Fenestration_AirLeakageRate = svg(`
+P.OB_Fenestration_AirInfiltrationRate = svg(`
   ${win()}
   ${arrow(12, 46, 46, 46, 'thin', .1)}${arrow(12, 66, 46, 66, 'thin', .2)}
   ${wavy(58, 30, 112, 30, 'hl', .6)}${wavy(58, 82, 112, 82, 'hl', .8)}
@@ -876,7 +876,7 @@ function cb(o = {}) {
 const sf6 = (x, y, d) => `<text class="tok hl a-pop" x="${x}" y="${y}"${D(d)}>SF<tspan class="sub" dy="2">6</tspan></text>`;
 const gasdots = [[59, 20], [61.5, 28], [58.5, 34], [61, 50], [59, 58], [61.5, 66]].map(([x, y], i) => ci('fill-acc a-fade', x, y, 1, .5 + i * .08)).join('');
 P.OB_HVEquipment_InsulatingMedium = svg(cb({ gas: 1, post: gasdots + pa('ext a-fade', 'M68,30H98', 1.0) + sf6(114, 33.3, 1.2) }));
-P.OB_HVEquipment_InsulatingGasMass = svg(cb({
+P.OB_HVEquipment_GasMass = svg(cb({
   gas: 1,
   post: gasdots + re('wall surf', 110, 60, 12, 38, null, 5) + pa('wall', 'M114,60v-4h4v4') + dr('hl thin', 'M116,56V48C116,40 96,52 66,50', .8) + pa('thin', 'M104,98H128') + T(126, 34, '42 kg', 1.2)
 }));

@@ -245,8 +245,8 @@
     "rule_fr": "Degré de résistance au feu : une des valeurs 20 min, 30 min, 45 min, 1 h, 1.5 h, 2 h, 3 h ou 4 h, écrite exactement ainsi.",
     "source": "OpenBEP proposal"
   },
-  "OB_Element_WeightGross": {
-    "revit_data_type": "NUMBER",
+  "OB_Element_MassGross": {
+    "revit_data_type": "MASS",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "kg",
@@ -1464,8 +1464,8 @@
     "rule_fr": "Indice acoustique : STC, une espace, puis un indice de transmission du son à 2 chiffres, p. ex. STC 50.",
     "source": "OpenBEP proposal"
   },
-  "OB_Fenestration_AirLeakageRate": {
-    "revit_data_type": "NUMBER",
+  "OB_Fenestration_AirInfiltrationRate": {
+    "revit_data_type": "HVAC_AIRFLOW_DENSITY",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "L/(s·m²)",
@@ -1786,8 +1786,8 @@
     "rule_fr": "Système de mur-rideau : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_Guard_LoadLineDesign": {
-    "revit_data_type": "NUMBER",
+  "OB_Guard_LoadLineHorizontal": {
+    "revit_data_type": "LINEAR_FORCE",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "kN/m",
@@ -2656,8 +2656,8 @@
     "rule_fr": "Superficie au programme : une superficie en m² supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Elevator_LoadRated": {
-    "revit_data_type": "NUMBER",
+  "OB_Elevator_CarLoadRated": {
+    "revit_data_type": "MASS",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "kg",
@@ -2714,8 +2714,8 @@
     "rule_fr": "Nombre de passagers : un nombre entier d’au moins 1.",
     "source": "OpenBEP proposal"
   },
-  "OB_Elevator_SpeedRated": {
-    "revit_data_type": "NUMBER",
+  "OB_Elevator_CarSpeedRated": {
+    "revit_data_type": "HVAC_VELOCITY",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "m/s",
@@ -2772,8 +2772,8 @@
     "rule_fr": "Numéro d’enregistrement de l’appareil : tout texte non vide; les valeurs fictives comme TBD, N/A, Default, <By Category> ou Generic sont refusées.",
     "source": "OpenBEP proposal"
   },
-  "OB_Room_IlluminanceRequired": {
-    "revit_data_type": "NUMBER",
+  "OB_Room_IlluminanceMaintained": {
+    "revit_data_type": "ELECTRICAL_ILLUMINANCE",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "lx",
@@ -4166,8 +4166,8 @@
     "rule_fr": "Résistance axiale pondérée : un nombre en kN supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Footing_ResistanceBearingDesign": {
-    "revit_data_type": "NUMBER",
+  "OB_Footing_ResistanceBearingFactored": {
+    "revit_data_type": "AREA_FORCE",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "kPa",
@@ -4195,8 +4195,8 @@
     "rule_fr": "Résistance pondérée du sol : un nombre en kPa supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Floor_LoadLiveDesign": {
-    "revit_data_type": "NUMBER",
+  "OB_Floor_LoadLiveSpecified": {
+    "revit_data_type": "AREA_FORCE",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "kPa",
@@ -4456,8 +4456,8 @@
     "rule_fr": "Portée : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Rebar_MassTotal": {
-    "revit_data_type": "NUMBER",
+  "OB_Rebar_Mass": {
+    "revit_data_type": "MASS",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "kg",
@@ -9729,8 +9729,8 @@
     "rule_fr": "Profondeur de recouvrement : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Road_SpeedDesign": {
-    "revit_data_type": "NUMBER",
+  "OB_Road_SpeedGeometricDesign": {
+    "revit_data_type": "SPEED",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "km/h",
@@ -9994,11 +9994,11 @@
     "rule_fr": "Fonction de la couche : exactement une des valeurs de la liste permise OpenBEP (une proposition, non une norme), écrite telle quelle, p. ex. SURFACE_COURSE.",
     "source": "OpenBEP proposal"
   },
-  "OB_PavementLayer_Mass": {
-    "revit_data_type": "NUMBER",
+  "OB_PavementLayer_MassTotal": {
+    "revit_data_type": "MASS",
     "shared_or_builtin": "Shared",
     "type": "number",
-    "unit": "t",
+    "unit": "kg",
     "allowed": null,
     "pattern": null,
     "min": 0,
@@ -10012,15 +10012,15 @@
       "<By Category>"
     ],
     "valid_examples": [
-      "985",
-      "1477.5"
+      "985000",
+      "1477500"
     ],
     "invalid_examples": [
       "TBD",
-      "985 short ton"
+      "985 t"
     ],
-    "rule_en": "Layer mass: a number in t greater than 0, entered without the unit.",
-    "rule_fr": "Masse de la couche : un nombre en t supérieur à 0, saisi sans l’unité.",
+    "rule_en": "Layer mass: a number in kg greater than 0, entered without the unit.",
+    "rule_fr": "Masse de la couche : un nombre en kg supérieur à 0, saisi sans l’unité.",
     "source": "OpenBEP proposal"
   },
   "OB_PavementLayer_Thickness": {
@@ -10601,8 +10601,8 @@
     "rule_fr": "Élévation du radier : une élévation en m (peut être négative), saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_RailSignal_SpeedApproach": {
-    "revit_data_type": "NUMBER",
+  "OB_RailSignal_SpeedOnApproach": {
+    "revit_data_type": "SPEED",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "km/h",
@@ -10917,8 +10917,8 @@
     "rule_fr": "Rayon de la voie déviée : une longueur en m supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Turnout_SpeedDiverging": {
-    "revit_data_type": "NUMBER",
+  "OB_Turnout_SpeedDivergingMax": {
+    "revit_data_type": "SPEED",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "km/h",
@@ -11160,8 +11160,8 @@
     "rule_fr": "Diamètre intérieur : une longueur en mm supérieure à 0, saisie sans l’unité.",
     "source": "OpenBEP proposal"
   },
-  "OB_Track_SpeedLine": {
-    "revit_data_type": "NUMBER",
+  "OB_Track_SpeedLineMax": {
+    "revit_data_type": "SPEED",
     "shared_or_builtin": "Shared",
     "type": "number",
     "unit": "km/h",

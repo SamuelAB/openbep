@@ -132,10 +132,10 @@
   "affects": "Structure and loads"
  },
  {
-  "name": "OB_Floor_LoadLiveDesign",
+  "name": "OB_Floor_LoadLiveSpecified",
   "kind": "Shared",
   "label": "Design live load",
-  "type": "NUMBER",
+  "type": "AREA_FORCE",
   "unit": "kPa",
   "example": "4.8",
   "elementTypes": "Floors and structural slabs",
@@ -143,12 +143,12 @@
   "affects": "Structure and loads"
  },
  {
-  "name": "OB_Footing_ResistanceBearingDesign",
+  "name": "OB_Footing_ResistanceBearingFactored",
   "kind": "Shared",
   "label": "Design bearing resistance",
-  "type": "NUMBER",
+  "type": "AREA_FORCE",
   "unit": "kPa",
-  "example": "225 (ULS)",
+  "example": "225",
   "elementTypes": "Foundations - footings and pile caps",
   "description": "Soil bearing value from the geotechnical report.",
   "affects": "Structure and loads"
@@ -748,10 +748,10 @@
   "affects": "Water and drainage"
  },
  {
-  "name": "OB_Road_SpeedDesign",
+  "name": "OB_Road_SpeedGeometricDesign",
   "kind": "Shared",
   "label": "Design speed",
-  "type": "NUMBER",
+  "type": "SPEED",
   "unit": "km/h",
   "example": "80",
   "elementTypes": "Road pavement structure and layers",
@@ -792,10 +792,10 @@
   "affects": "Water and drainage"
  },
  {
-  "name": "OB_RailSignal_SpeedApproach",
+  "name": "OB_RailSignal_SpeedOnApproach",
   "kind": "Shared",
   "label": "Approach speed",
-  "type": "NUMBER",
+  "type": "SPEED",
   "unit": "km/h",
   "example": "70",
   "elementTypes": "Railway signals",
@@ -880,10 +880,10 @@
   "affects": "Roads, rail and airports"
  },
  {
-  "name": "OB_Turnout_SpeedDiverging",
+  "name": "OB_Turnout_SpeedDivergingMax",
   "kind": "Shared",
   "label": "Diverging speed",
-  "type": "NUMBER",
+  "type": "SPEED",
   "unit": "km/h",
   "example": "40",
   "elementTypes": "Turnouts and switches",
@@ -935,10 +935,10 @@
   "affects": "Structure and loads"
  },
  {
-  "name": "OB_Track_SpeedLine",
+  "name": "OB_Track_SpeedLineMax",
   "kind": "Shared",
   "label": "Line speed",
-  "type": "NUMBER",
+  "type": "SPEED",
   "unit": "km/h",
   "example": "80",
   "elementTypes": "Railway track (rails, ties, ballast, track slab)",
@@ -1287,10 +1287,10 @@
   "affects": "Roads, rail and airports"
  },
  {
-  "name": "OB_BaggageSystem_ConveyorSpeed",
+  "name": "OB_BaggageSystem_BeltSpeed",
   "kind": "Shared",
   "label": "Conveyor speed",
-  "type": "NUMBER",
+  "type": "HVAC_VELOCITY",
   "unit": "m/s",
   "example": "0.5",
   "elementTypes": "Baggage handling system",
