@@ -356,8 +356,18 @@ h2[id],h3[id]{scroll-margin-top:calc(var(--fh,64px) + 12px)}
 .pf-grid{--cw:230px}
 .pf-grid .card.del{opacity:.75}
 .pf-grid ul{list-style:none;margin:4px 0 0;padding:0;font-size:12.5px}
-.pf-grid li{display:flex;gap:6px;align-items:center;margin:1px 0}
-.pf-grid li span{color:var(--muted)}
+.pf-grid li{display:flex;gap:6px;align-items:center;margin:3px 0}
+.pf-grid li .pm{margin-left:auto}
+.pf-grid li.off b{color:var(--muted);font-weight:400}
+/* How a filter shows a status: solid = drawn as usual, amber = changed, dashed and empty = left out */
+.pm{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;line-height:1.5;border:1px solid transparent;border-radius:9px;padding:0 7px;white-space:nowrap}
+.pm svg{width:11px;height:11px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pm.cat{background:var(--ink);color:var(--surface)}
+.pm.ovr{background:var(--warn-bg);border-color:var(--warn-line);color:var(--ink)}
+.pm.ovr svg{stroke:var(--warn-line)}
+.pm.off{border:1px dashed var(--muted);color:var(--muted);font-weight:400}
+.pm-key{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:6px;font-size:13px}
+.pm-key li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .keep{font-size:11.5px;font-weight:600;border-radius:3px;padding:0 6px;background:var(--sunk);white-space:nowrap}
 .keep.Added{background:var(--accent-soft);color:var(--accent)}.keep.Deleted{background:none;color:var(--fire);text-decoration:line-through}
 /* Lines, text, dimensions */
@@ -603,7 +613,7 @@ only:ja-->
   <div class="tw"><table><thead><tr><th data-i18n>Code</th><th data-i18n>Revit phase</th></tr></thead><tbody id="pht"></tbody></table></div>
   <p class="note" data-i18n>One new phase uses <code>N</code>; a phased project numbers them <code>P1</code>, <code>P2</code>.</p>
   <h3 id="views-filters" data-i18n>Phase filters</h3>
-  <p class="note" data-i18n>Revit's own names. Two of Revit's seven are deleted because no drawing needs them, and one is added. Each view template sets the filter, so nobody picks it by hand. Demolition is a status of an element, not a phase.</p>
+  <p class="note" data-i18n>Revit's own names. Three of Revit's seven are deleted because no drawing needs them, and one is added. Each view template sets the filter, so nobody picks it by hand. Demolition is a status of an element, not a phase.</p>
   <p data-i18n>Every element has a status in each view, from the phase it was created in and the phase it was demolished in, compared with the phase of the view. In a view of the new phase (<code>N</code>):</p>
   <div class="life" id="life"></div>
   <div class="callout" role="note"><svg viewBox="0 0 48 48" class="ic" aria-hidden="true" focusable="false"><path d="M24 6L44 41H4z"/><path d="M24 19v11M24 35v1"/></svg><div>
@@ -615,6 +625,7 @@ only:ja-->
   <div class="ph-story"><figure><div id="ph1"></div><figcaption data-i18n><b>Before.</b> A closed kitchen above the living room, a small bath and a bedroom.</figcaption></figure><figure><div id="ph2"></div><figcaption data-i18n><b>The work.</b> Dashed walls come out, bold walls are new, faded walls stay.</figcaption></figure><figure><div id="ph3"></div><figcaption data-i18n><b>After.</b> One open kitchen and living room, a bigger bath and a new dining room.</figcaption></figure></div>
   <ol class="note"><li data-i18n>The wall between the kitchen and the living room is demolished, with its door.</li><li data-i18n>The bath partition moves: the old one is demolished and a new one is built further down.</li><li data-i18n>Part of the outside wall and its window are demolished to open the house to the addition.</li><li data-i18n>The addition is built: a dining room with windows and a patio door.</li><li data-i18n>A temporary dust wall closes the opening during the work, then comes down.</li></ol>
   <p class="note" data-i18n>Each card below shows this same project through one filter. What a filter does not display is left out.</p>
+  <ul class="pm-key" id="pmkey"></ul>
   <div class="grid pf-grid" id="pft"></div>
   <h3 id="views-overrides" data-i18n>Phase graphic overrides</h3>
   <p class="note" data-i18n>Set once in the template (Manage › Phasing › Graphic Overrides), so existing work reads lighter than new work and demolition reads at a glance in black and white.</p>
@@ -1114,17 +1125,21 @@ $('#tree').addEventListener('click',e=>{ const b=e.target.closest('button.v'); i
 openView([...document.querySelectorAll('#tree button.v')].find(b=>b.dataset.name===N.viewEx)||$('#tree button.v'));
 // Phase filters: what each status means, then one drawing per filter.
 const STA=['New','Existing','Demolished','Temporary'];
-// What the two deleted filters showed, for their crossed-out cards.
-const PHDEL={'Show Demo + New':['By category','','Overridden',''],'Show Previous Phase':['','By category','By category','']};
+// What the deleted filters showed, for their crossed-out cards.
+const PHDEL={'Show New':['By category','','',''],'Show Demo + New':['By category','','Overridden',''],'Show Previous Phase':['','By category','By category','']};
 { const C='By category', O='Overridden'; $('#ph1').innerHTML=ART.phase(['',C,C,'']); $('#ph2').innerHTML=ART.phase([C,O,O,O],false,true); $('#ph3').innerHTML=ART.phase([C,C,'','']) }
 const LIFE={Existing:t('Built in an earlier phase and still standing.'),Demolished:t('Built in an earlier phase, demolished in this one.'),New:t('Built in this phase.'),Temporary:t('Built and demolished in this phase: hoarding, shoring, temporary walls.')};
 const OV=Object.fromEntries(N.poverrides.map(x=>[x.status,x]));
 $('#life').innerHTML='<span></span>'+ART.lifeHead()+'<span class="note">'+esc(t('Phase of the element, from earlier to the view\'s'))+'</span>'+
   ['Existing','Demolished','New','Temporary'].map(s=>'<b class="lsw">'+ART.swatch(s,'Overridden')+esc(t(s))+'</b>'+ART.life(s)+'<span class="note">'+esc(LIFE[s])+'</span>').join('');
+// The three ways a filter shows a status, as labels that differ in fill, outline and icon.
+const PM={'By category':['cat','<path d="M2 6.5l2.8 2.8L10 3.5"/>'],'Overridden':['ovr','<path d="M2 10l.6-2.6L8 2l2 2-5.4 5.4z"/>'],'Not displayed':['off','<path d="M1 6s2-3.2 5-3.2S11 6 11 6 9 9.2 6 9.2 1 6 1 6zM2 10.5l8-9"/>']};
+const pmode=m=>'<span class="pm '+PM[m][0]+'"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">'+PM[m][1]+'</svg>'+esc(t(m))+'</span>';
+$('#pmkey').innerHTML=[['By category',t('Drawn as usual, with the lines of its Revit category.')],['Overridden',t('Drawn with the phase graphic overrides below, such as gray or dashed lines.')],['Not displayed',t('Left out of the view.')]].map(([m,s])=>'<li>'+pmode(m)+'<span>'+esc(s)+'</span></li>').join('');
 cards('#pft',N.pfilters,x=>{ const del=x.keep==='Deleted';
   return ART.phase(del?PHDEL[x.name]||x.st:x.st,del)+'<div class="row" style="justify-content:space-between"><code class="k s">'+esc(x.name)+'</code><span class="keep '+esc(x.keep)+'">'+esc(x.keep==='Yes'?t('Kept'):t(x.keep))+'</span></div>'+
     '<div class="nm s">'+esc(t(x.shows))+'</div><div class="sub s">'+esc(t('Use it for:'))+' '+esc(t(x.use))+'</div>'+
-    (del?'':'<ul>'+STA.map((s,i)=>'<li>'+ART.swatch(s,x.st[i])+'<b>'+esc(t(s))+'</b> <span>'+esc(t(x.st[i]))+'</span></li>').join('')+'</ul>') },()=>'phase filter');
+    (del?'':'<ul>'+STA.map((s,i)=>'<li'+(x.st[i]==='Not displayed'?' class="off"':'')+'>'+ART.swatch(s,x.st[i])+'<b>'+esc(t(s))+'</b> '+pmode(x.st[i])+'</li>').join('')+'</ul>') },()=>'phase filter');
 document.querySelectorAll('#pft .card').forEach((c,i)=>{ if(N.pfilters[i].keep==='Deleted') c.classList.add('del') });
 fill('#pot',N.poverrides,x=>[['art',ART.swatch(x.status,x.status==='New'?'By category':'Overridden')],['',esc(t(x.status))],['',esc(t(x.lines))],['n',esc(/^OB_/.test(x.pattern)?x.pattern:t(x.pattern))],['',esc(t(x.half))],['',esc(t(x.fill))]],()=>'phase');
 // Sheets: letters with the discipline drawings; series with a small sheet and the view types that go on it.

@@ -168,7 +168,7 @@ namespace OpenBepSync
             Score[KTemplate] = (ok, templates.Count);
         }
 
-        // ---- Phase filters: Revit's own names; two deleted, Show Existing added
+        // ---- Phase filters: Revit's own names; three deleted, Show Existing added
 
         void PhaseFilters()
         {

@@ -48,6 +48,8 @@ namespace OpenBepSync.Tests
             var rows = Table(NamingRules(), "### Phase filters").Where(r => r[3] != "Deleted").ToArray();
             Assert.Equal(rows.Select(r => r[0]), SetupRules.PhaseFilterShows.Keys);
             foreach (var r in rows) Assert.Equal(r.Skip(4).Take(4), SetupRules.PhaseFilterShows[r[0]]);
+            var deleted = Table(NamingRules(), "### Phase filters").Where(r => r[3] == "Deleted").Select(r => r[0]);
+            Assert.Equal(deleted, SetupRules.PhaseFiltersToDelete);
             var shows = SetupRules.PhaseFilterShows["Show Previous + Demo"];
             Assert.Equal(shows, SetupRules.ParseShows(SetupRules.ShowsText(shows)));
             Assert.Null(SetupRules.ParseShows("Shows=New: maybe"));
