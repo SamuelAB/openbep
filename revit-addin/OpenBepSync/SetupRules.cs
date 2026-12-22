@@ -199,7 +199,7 @@ namespace OpenBepSync
 
         // ---- Phase filters (docs/naming-rules.md, Phase filters)
 
-        public static readonly string[] PhaseFiltersToDelete = { "Show Demo + New", "Show Previous Phase" };
+        public static readonly string[] PhaseFiltersToDelete = { "Show New", "Show Demo + New", "Show Previous Phase" };
         public const string PhaseFilterToAdd = "Show Existing";
 
         /// <summary>How each kept filter shows New, Existing, Demolished and Temporary elements.</summary>
@@ -207,7 +207,6 @@ namespace OpenBepSync
         {
             ["Show All"] = new[] { "By category", "Overridden", "Overridden", "Overridden" },
             ["Show Complete"] = new[] { "By category", "By category", "Not displayed", "Not displayed" },
-            ["Show New"] = new[] { "By category", "Not displayed", "Not displayed", "Not displayed" },
             ["Show Previous + Demo"] = new[] { "Not displayed", "Overridden", "Overridden", "Not displayed" },
             ["Show Previous + New"] = new[] { "By category", "Overridden", "Not displayed", "Not displayed" },
             ["Show Existing"] = new[] { "Not displayed", "By category", "Not displayed", "Not displayed" },
