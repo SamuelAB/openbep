@@ -95,6 +95,7 @@ td.pl{white-space:nowrap}
 #ptab.byl .pe .ln:only-child .lod{display:none}
 .pe summary{cursor:pointer;color:var(--accent)}.pe details[open] summary{margin-bottom:2px}
 tr.gh td{background:var(--sunk);font-family:var(--f-display);font-size:14px;font-weight:600;padding:9px 8px;border-top:1px solid var(--line)}
+#ptab tr.fold{display:none!important}tr.gh.mo td{background:none;text-align:center}
 tr.gh{scroll-margin-top:calc(var(--fh,64px) + 44px)}
 tr.gh .lod{font-size:13px;margin:0 6px 0 4px}tr.gh .cnt{font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -1300,6 +1301,7 @@ $('#tiles').innerHTML=[
 let mclass='';
 $('#mcls').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; mclass=b.dataset.c;
   $('#mcls').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); filter() });
+const FOLDOPEN=new Set(); // headings the reader opened on a phone
 function filter(){
   const q=fold($('#q').value.trim()), words=q.split(/\s+/).filter(Boolean), pk=$('#pk').value, pg=$('#pg').value,
     cat=$('#pcat').value, lv=$('#plod').value, rg=$('#preg').value, sc=$('#psc').value, op=$('#popt').value, mu=$('#muse').value, mc=$('#mcnt').value;
@@ -1347,6 +1349,13 @@ function filter(){
     (x.op||x.tr).before(h);
     jump.push(mode==='el'?'<option value="'+h.id+'">'+esc(t(k))+' ('+n[k]+')</option>':
       '<button type="button" data-g="'+h.id+'"'+(by&&k!=='none'?'>'+pill(k):' class="tx">'+(by||mode==='aff'?'':gico(k))+esc(t(by?'Not tied to an LOD':k)))+' <i>'+n[k]+'</i></button>') }
+  // On a phone each heading opens on its first five parameters, with a button for the rest, unless a search is on.
+  document.querySelectorAll('#pt tr.fold').forEach(x=>x.classList.remove('fold'));
+  if(PG==='parameters'&&!words.length&&vis.length>30&&matchMedia('(max-width:600px)').matches){ const seen={};
+    vis.forEach((x,j)=>{ const c=seen[x.k]=(seen[x.k]||0)+1; if(FOLDOPEN.has(x.k)||n[x.k]<8) return;
+      if(c>5){ x.tr.classList.add('fold'); if(x.op) x.op.classList.add('fold') }
+      if(c===n[x.k]){ const h=document.createElement('tr'); h.className='gh mo'; h.innerHTML='<td colspan="7"><button type="button" class="btn">'+esc(t('Show the {1} other parameters',n[x.k]-5))+'</button></td>';
+        h.querySelector('button').onclick=()=>{ FOLDOPEN.add(x.k); document.querySelectorAll('#pt tr.fold').forEach(y=>{ if(vis.some(v=>v.k===x.k&&(v.tr===y||v.op===y))) y.classList.remove('fold') }); h.remove(); piPut() }; x.tr.after(h) } }) }
   $('#pj').innerHTML=jump.length<2?'':mode==='el'?'<label><span>'+esc(t('Go to element type'))+'</span> <select id="pjs"><option value="">'+esc(t('Pick one'))+'</option>'+jump.join('')+'</select></label>':jump.join('');
   // Materials sit under a heading for their class, with its cut pattern once.
   let lc=null; rows.filter(r=>r.tb==='#mt'&&!r.tr.classList.contains('hide')).forEach(r=>{ if(r.x.cls===lc) return; lc=r.x.cls;
@@ -1365,7 +1374,7 @@ function filter(){
 let PA=null;
 const pio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('go'); pio.unobserve(e.target) } }),{threshold:.6}):null;
 function piPut(){ if(!PA) return;
-  $('#pt').querySelectorAll('tr:not(.hide) .pi:empty').forEach(s=>{ const a=PA[s.dataset.pi]; if(!a){ s.remove(); return } s.innerHTML=a; if(pio) pio.observe(s) }) }
+  $('#pt').querySelectorAll('tr:not(.hide):not(.fold) .pi:empty').forEach(s=>{ const a=PA[s.dataset.pi]; if(!a){ s.remove(); return } s.innerHTML=a; if(pio) pio.observe(s) }) }
 { const l=document.querySelector('link[href*="param-drawings.css"]');
   if(l&&PG==='parameters') fetch(new URL('param-drawings.json',l.href.split('?')[0])).then(r=>r.json()).then(a=>{ PA=a; piPut() }).catch(()=>{}) }
 $('#pt').addEventListener('mouseover',e=>{ const s=e.target.closest('.pi'); if(s&&!s.contains(e.relatedTarget)){ s.classList.remove('go'); void s.offsetWidth; s.classList.add('go') } });
