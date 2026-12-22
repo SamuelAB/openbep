@@ -11,8 +11,8 @@ public class CompositionListTests
     {
         var list = CompositionList.Read(Path.Combine(AppContext.BaseDirectory, "fixtures", "compositions.csv"), out var errors);
         Assert.Empty(errors);
-        Assert.Equal(14, list.Count);
-        var brick = list.Single(c => c.Name == "OB_Wall_EXT_Brick-SteelStud_321");
+        Assert.Equal(36, list.Count);
+        var brick = list.Single(c => c.Name == "OB_Wall_EXT_Brick90-XPS50-AVB-GypSh13-SteelStud152-GypX16_321");
         Assert.Equal("Exterior", brick.Function);
         Assert.Equal(321, brick.TotalMm);
         Assert.Equal("OB_Masonry_Brick_Red-Matte", brick.Layers[0].Material);
