@@ -79,7 +79,14 @@ td.pl{white-space:nowrap}
 /* Parameter list: rows sit under a heading for their LOD (or their group); the column that repeats the heading is hidden.
    Element types are one line per LOD, the pill once per line. */
 #ptab.byl td.cl,#ptab.byl th.cl,#ptab.byg .cg,#ptab.bya .cg,#ptab.one .pe,#ptab.bye .pe{display:none}
-#pt small.fmt,#pt small.rg{display:block;margin-top:4px}#pt small.fmt code{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-size:12px;background:var(--accent-soft);padding:0 4px;border-radius:3px}#pt small.rg{color:var(--accent)}
+#pt small.fmt,#pt small.rg{display:block;margin-top:4px}#pt small.fmt code{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-size:12px;color:var(--ink);border:1px solid var(--line);background:var(--surface);padding:0 5px;border-radius:3px;margin:2px 0}
+#pt .fmt b{color:var(--ink)}#pt .fmt .vl{display:block;margin-top:2px}#pt .fmt details{display:inline}#pt .fmt details[open]{display:block}#pt .fmt summary{display:inline;cursor:pointer;color:var(--accent)}
+#pt .eg{font-style:italic;color:var(--ink)}
+/* Two parameters for one fact: which one to fill, which one to leave empty */
+#pt small.fl{margin-top:5px;padding:4px 8px;border-left:3px solid var(--accent);background:var(--accent-soft);color:var(--ink)}#pt small.fl.no{border-left-color:#B23A48;background:color-mix(in srgb,#B23A48 12%,transparent)}
+/* Type: filled. Instance: outlined. */
+.sc{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1.5px solid var(--accent)}.sc.Type{background:var(--accent);color:var(--surface)}.sc.Instance{color:var(--accent);background:none}
+#pt tr.op td{background:none;font-family:var(--f-body);font-weight:400;font-size:13px;color:var(--muted);border-top:2px dashed var(--line)}#pt tr.op b{color:var(--ink);margin-right:4px}#pt small.rg{color:var(--accent)}
 #pt .pi{display:block;width:150px;margin:2px 0 6px} /* the drawing of what the parameter means, above its label */
 #ptab td.n{min-width:200px}#ptab td.n small{white-space:normal;overflow-wrap:anywhere}
 #ptab td.n small{font-family:var(--f-mono);font-size:11px;font-weight:400;margin-top:2px;overflow-wrap:anywhere}
@@ -599,7 +606,7 @@ only:ja-->
   </div>
   <h3 id="views-name" data-i18n>How a view name reads</h3>
   <div class="fig"><div class="anat" id="anat"></div>
-    <p class="cap" data-i18n>Pattern <code id="vp"></code>. A view with no level ends with what tells it apart (<code>N-CON-SECT-STAIR-01</code>); design options end with <code>-OPT1</code>, <code>-OPT2</code>; a person's own views go in their own set (<code>N-Z-USER-SAM-PLAN-2ND-FLR</code>). Drafting views have no phase, so <code>DRAFT</code> takes its place: <code>DRAFT-CON-DET-PARAPET</code> (a proposal). Title on Sheet carries the printed title, so the codes never reach the drawings.</p></div>
+    <p class="cap" data-i18n>Pattern <code id="vp"></code>. A view with no level ends with what tells it apart (<code>N-CON-SECT-STAIR-01</code>); design options are optional: only a project that uses them ends those view names with <code>-OPT1</code>, <code>-OPT2</code>; a person's own views go in their own set (<code>N-Z-USER-SAM-PLAN-2ND-FLR</code>). Drafting views have no phase, so <code>DRAFT</code> takes its place: <code>DRAFT-CON-DET-PARAPET</code> (a proposal). Title on Sheet carries the printed title, so the codes never reach the drawings.</p></div>
   <h3 id="views-browser" data-i18n>How the project browser groups them</h3>
   <p class="note" data-i18n>Click a view in the example browser to open it.</p>
   <div class="browse">
@@ -684,14 +691,17 @@ only:fr-->
     <label><span data-i18n>Show</span> <select id="pk"><option value="" data-i18n>Shared and built-in</option><option value="Shared" data-i18n>Shared only (OB_)</option><option value="Built-in" data-i18n>Revit built-in only</option></select></label>
     <label><span data-i18n>Group</span> <select id="pg"><option value="" data-i18n>All groups</option></select></label>
     <label><span data-i18n>Revit category</span> <select id="pcat"><option value="" data-i18n>All categories</option></select></label>
+    <label><span data-i18n>Type or instance</span> <select id="psc"><option value="" data-i18n>Both</option><option value="type" data-i18n>Type</option><option value="instance" data-i18n>Instance</option></select></label>
+    <label><span data-i18n>Optional</span> <select id="popt"><option value="" data-i18n>Shown</option><option value="no" data-i18n>Hidden</option><option value="yes" data-i18n>Only optional</option></select></label>
     <label><span data-i18n>Region</span> <select id="preg"><option value="" data-i18n>All regions</option><option value="CA" data-i18n>Canada</option><option value="US" data-i18n>United States</option><option value="JP" data-i18n>Japan</option><option value="World" data-i18n>Same everywhere</option></select></label>
     <label><span data-i18n>Required by</span> <select id="plod"><option value="" data-i18n>Any LOD</option></select></label>
     <label><span data-i18n>Group rows by</span> <select id="ps"><option value="" data-i18n>What it affects</option><option value="el" data-i18n>Element type</option><option value="lod" data-i18n>LOD, earliest first</option><option value="group" data-i18n>Parameter group</option></select></label>
   </div>
   <p class="note" data-i18n>Parameters sit under what they affect: what goes wrong on the project when the value is wrong, from zoning and fire safety to asset records. Group them by element type, LOD or parameter group instead with the list above. By element type, Project information comes first, then A to Z, with the LOD at which that element type first requires each one, and a parameter several element types need shows under each. Pick a Revit category to see only its parameters. <em>Required by LOD 300</em> lists everything a model must carry at LOD 300, including what was already asked at LOD 100 and 200.</p>
   <p class="note" data-i18n>The small sign before each type says what the parameter holds: <b>Aa</b> text, <b>#</b> number, <b>✓</b> yes or no, <b>↔</b> length, <b>⚡</b> electrical, <b>≋</b> air, <b>≈</b> piping.</p>
+  <p class="note" data-i18n><b>Type</b>: set once, and every element of that Revit type shares the value. <b>Instance</b>: set on each element. Optional parameters close each group, under their own heading. Where two parameters could hold the same fact, the list says which one to fill and which one to leave empty.</p>
   <div class="jump" id="pj"></div>
-  <div class="tw"><table id="ptab"><thead><tr><th data-i18n>Revit name</th><th data-i18n>Label</th><th class="cl" data-i18n>Required from LOD</th><th data-i18n>Type</th><th class="cg" data-i18n>Group</th><th class="pe" data-i18n>Element types</th></tr></thead><tbody id="pt"></tbody></table></div>
+  <div class="tw"><table id="ptab"><thead><tr><th data-i18n>Revit name</th><th data-i18n>Label</th><th class="cl" data-i18n>Required from LOD</th><th data-i18n>Data type</th><th data-i18n>Type or instance</th><th class="cg" data-i18n>Group</th><th class="pe" data-i18n>Element types</th></tr></thead><tbody id="pt"></tbody></table></div>
   <p class="count" id="pc"></p>
   <p class="note" data-i18n>Every project gets only the parameters its BIM uses and target LODs need: the <a href="../app/bep-builder.html?lang=en">BEP Builder</a> exports that subset at step <em>Element requirements</em>. Rules and GUIDs: <a href="https://github.com/SamuelAB/openbep/blob/main/docs/parameter-dictionary.md">parameter dictionary</a>.</p>
 </section>
@@ -1044,7 +1054,16 @@ const TYPN={"TEXT":["Text","Texte","文字"],"MULTILINETEXT":["Multiline text","
 const PLI=/^fr/.test(document.documentElement.lang)?1:/^ja/.test(document.documentElement.lang)?2:0;
 const catName=c=>PLI&&CATN[c]?CATN[c][PLI-1]+' ('+c+')':c, typName=x=>TYPN[x]?TYPN[x][PLI]:x;
 const revName=n=>n.replace(/ \(names vary by Revit version - verify\)$/,'');
-const types=p=>'<span class="dt" title="'+esc(p.type)+'">'+esc(ART.DT(p.type))+'</span>'+esc(typName(p.type))+(p.unit||p.scope?'<small>'+esc([p.unit,p.scope&&t(p.scope)].filter(Boolean).join(' · '))+'</small>':'');
+const types=p=>'<span class="dt" title="'+esc(p.type)+'">'+esc(ART.DT(p.type))+'</span>'+esc(typName(p.type))+(p.unit?'<small>'+esc(p.unit)+'</small>':'');
+// Set once on the type (every element of the type shares the value) or on each instance.
+const SCN={type:['Type'],instance:['Instance'],both:['Type','Instance']};
+const scope=p=>(SCN[p.scope]||[]).map(s=>'<span class="sc '+s+'">'+esc(s==='Type'?t('Type'):t('Instance'))+'</span>').join(' ');
+// The values a closed list allows, one by one; a long list folds.
+const vals=v=>{ const h=a=>a.map(x=>'<code>'+esc(x)+'</code>').join(' '); return v.length>14?h(v.slice(0,10))+' <details><summary>'+esc(t('{1} more values',v.length-10))+'</summary>'+h(v.slice(10))+'</details>':h(v) };
+const how=p=>(p.fill?'<small class="fl'+(p.fill.startsWith('Leave')?' no':'')+'">'+esc(t(p.fill))+'</small>':'')+
+  (p.list?'<small class="fmt"><b>'+esc(t('Pick from Revit\'s own list'))+'</b>'+p.list.map(([w,v])=>'<span class="vl">'+esc(t(w))+': '+vals(v)+'</span>').join('')+'</small>':'')+
+  (p.vals?'<small class="fmt"><b>'+esc(p.many?t('Allowed values, type one or more, joined with " / "'):t('Allowed values, type one exactly as shown'))+'</b>'+(p.part?' '+esc(t(p.part)):'')+'<span class="vl">'+vals(p.vals)+'</span></small>':
+   p.fmt?'<small class="fmt"><b>'+esc(t('Exact format'))+'</b> '+esc(t(p.fmt))+'<span class="vl">'+esc(t('For example:'))+' <span class="eg">'+esc(p.ex)+'</span></span></small>':'');
 // Parameters: each element type that uses one, with the LOD it is first required at (p.req, from lod/spec.json).
 const lk=v=>parseInt(v,10)||999;
 const pill=v=>'<span class="lod v'+esc(v)+'">'+esc(v)+'</span>';
@@ -1062,9 +1081,8 @@ const elCell=items=>{ const by=new Map(); items.forEach(([e,l])=>by.set(l,[...(b
 const pname=p=>!p.frn?esc(revName(p.name))+'<small>'+esc(p.guid||t('Built into Revit'))+'</small>':
   FR?esc(p.frn)+'<small>'+esc(p.frg)+'</small>'+(p.frn!==p.name?'<small class="alt">'+esc(t('In English:'))+' '+esc(p.name)+'</small>':''):
   esc(p.name)+'<small>'+esc(p.guid)+'</small>'+(p.frn!==p.name?'<small class="alt" lang="fr">'+esc(t('In French:'))+' '+esc(p.frn)+'</small>':'');
-if(PG==='parameters') fill('#pt',D.P,p=>[['n',pname(p)],['','<span class="pi" data-pi="'+esc(p.name)+'"></span>'+esc(L(p.en,p.fr))+(p.desc?'<small>'+esc(t(p.desc))+'</small>':'')+
-  (p.fmt?'<small class="fmt"><b>'+esc(t('Exact format'))+'</b> '+esc(t(p.fmt))+' <code>'+esc(p.ex)+'</code></small>':'')+
-  (p.reg&&p.reg!=='World'?'<small class="rg">'+esc(t('Region'))+': '+esc(p.reg.split(';').map(r=>t(RG[r])).join(', '))+'</small>':'')],['pl cl',lodCell(p.items)],['c',types(p)],['cg',esc(t(p.group))],['pe',elCell(p.items)]],
+if(PG==='parameters') fill('#pt',D.P,p=>[['n',pname(p)],['','<span class="pi" data-pi="'+esc(p.name)+'"></span>'+esc(L(p.en,p.fr))+(p.note?'<small>'+esc(t(p.note))+'</small>':'')+how(p)+
+  (p.reg&&p.reg!=='World'?'<small class="rg">'+esc(t('Region'))+': '+esc(p.reg.split(';').map(r=>t(RG[r])).join(', '))+'</small>':'')],['pl cl',lodCell(p.items)],['c',types(p)],['ci',scope(p)],['cg',esc(t(p.group))],['pe',elCell(p.items)]],
   p=>t(p.kind)+' '+p.els.flatMap(e=>D.EC[e]||[]).join(' '));
 fill('#rt',N.rules,r=>[['',esc(L(r.rule,r.fr))],['n',esc(r.yes)],['n',esc(r.no)]]);
 fill('#bt',N.builtins,b=>[['n',esc(b.name)],['',esc(L(b.job,b.fr))],['',esc(t(b.ex))]]);
@@ -1222,7 +1240,7 @@ $('#mcls').addEventListener('click',e=>{ const b=e.target.closest('button'); if(
   $('#mcls').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); filter() });
 function filter(){
   const q=fold($('#q').value.trim()), words=q.split(/\s+/).filter(Boolean), pk=$('#pk').value, pg=$('#pg').value,
-    cat=$('#pcat').value, lv=$('#plod').value, rg=$('#preg').value, mu=$('#muse').value, mc=$('#mcnt').value;
+    cat=$('#pcat').value, lv=$('#plod').value, rg=$('#preg').value, sc=$('#psc').value, op=$('#popt').value, mu=$('#muse').value, mc=$('#mcnt').value;
   let hits=0, pshown=0, mshown=0;
   document.querySelectorAll('#pt tr.gh,#mt tr.gh').forEach(x=>x.remove());
   for(const r of rows){
@@ -1231,8 +1249,8 @@ function filter(){
     if(r.tb==='#pt'){
       // With a category picked, the LOD and element type cells speak for that category only.
       const items=r.x.items.filter(([e])=>inCat(e,cat)), l=lodOf(items), td=r.tr.cells;
-      td[2].dataset.h=lodCell(items); td[5].dataset.h=elCell(items); r.lod=l; r.one=items.length===1?items[0][0]:'';
-      on=on&&(!pk||r.x.kind===pk)&&(!pg||r.x.group===pg)&&(!cat||items.length>0)&&
+      td[2].dataset.h=lodCell(items); td[6].dataset.h=elCell(items); r.lod=l; r.one=items.length===1?items[0][0]:'';
+      on=on&&(!pk||r.x.kind===pk)&&(!pg||r.x.group===pg)&&(!sc||r.x.scope===sc||r.x.scope==='both')&&(!op||(op==='yes')===!!r.x.opt)&&(!cat||items.length>0)&&
         (!lv||(lv==='none'?!l:l&&lk(l)<=lk(lv)))&&
         (!rg||(rg==='World'?r.x.reg==='World':r.x.reg==='World'||r.x.reg.split(';').includes(rg)));
       if(on) pshown++ }
@@ -1254,14 +1272,17 @@ function filter(){
   if(mode==='el') pr.forEach(r=>{ const its=r.x.items.filter(([e])=>inCat(e,cat)); if(!its.length){ ent.push({r,tr:r.tr,k:'',l:''}); return }
     its.forEach(([e,l],j)=>{ let tr=r.tr; if(j){ tr=r.tr.cloneNode(true); tr.classList.add('clone') } ent.push({r,tr,k:e,l}) }) });
   else pr.forEach(r=>ent.push({r,tr:r.tr,k:by?(r.lod||'none'):mode==='aff'?r.x.aff:r.x.group}));
-  ent.sort((a,b)=>(mode==='el'?eo(a.k).localeCompare(eo(b.k))||a.k.localeCompare(b.k):by?lk(a.k)-lk(b.k):mode==='aff'?D.A.indexOf(a.k)-D.A.indexOf(b.k):a.k.localeCompare(b.k))||a.r.tr.dataset.i-b.r.tr.dataset.i).forEach(x=>$('#pt').appendChild(x.tr));
+  ent.sort((a,b)=>(mode==='el'?eo(a.k).localeCompare(eo(b.k))||a.k.localeCompare(b.k):by?lk(a.k)-lk(b.k):mode==='aff'?D.A.indexOf(a.k)-D.A.indexOf(b.k):a.k.localeCompare(b.k))||!!a.r.x.opt-!!b.r.x.opt||a.r.tr.dataset.i-b.r.tr.dataset.i).forEach(x=>$('#pt').appendChild(x.tr));
   if(mode==='el') ent.forEach(x=>{ if(x.k) x.tr.cells[2].innerHTML=lodCell([[x.k,x.l]]) });
   const vis=ent.filter(x=>!x.r.tr.classList.contains('hide')), n={}; vis.forEach(x=>n[x.k]=(n[x.k]||0)+1);
   const pn=k=>n[k]===1?t('1 parameter'):t('{1} parameters',n[k]), jump=[]; let last=null;
-  for(const x of vis){ const k=x.k; if(k===last) continue; last=k;
+  let lo=false; // Optional parameters close each group, under a heading that says so once.
+  for(const x of vis){ const k=x.k, o=!!x.r.x.opt, first=k!==last;
+    if(o&&(first||!lo)){ const h=document.createElement('tr'); h.className='gh op'; h.innerHTML='<td colspan="7"><b>'+esc(t('Optional'))+'</b> '+esc(t('Asked only when the owner switches it on in the plan.'))+'</td>'; x.tr.before(h); x.op=h }
+    lo=o; if(!first) continue; last=k;
     const h=document.createElement('tr'); h.className='gh'; h.id='pg-'+jump.length;
-    h.innerHTML='<td colspan="6">'+(mode==='el'?esc(t(k)):by?(k==='none'?esc(t('Not tied to an LOD')):esc(t('Required from LOD'))+' '+pill(k)):(mode==='aff'?'':gico(k))+esc(t(k)))+'<span class="cnt">'+esc(pn(k))+'</span></td>';
-    x.tr.before(h);
+    h.innerHTML='<td colspan="7">'+(mode==='el'?esc(t(k)):by?(k==='none'?esc(t('Not tied to an LOD')):esc(t('Required from LOD'))+' '+pill(k)):(mode==='aff'?'':gico(k))+esc(t(k)))+'<span class="cnt">'+esc(pn(k))+'</span></td>';
+    (x.op||x.tr).before(h);
     jump.push(mode==='el'?'<option value="'+h.id+'">'+esc(t(k))+' ('+n[k]+')</option>':
       '<button type="button" data-g="'+h.id+'"'+(by&&k!=='none'?'>'+pill(k):' class="tx">'+(by||mode==='aff'?'':gico(k))+esc(t(by?'Not tied to an LOD':k)))+' <i>'+n[k]+'</i></button>') }
   $('#pj').innerHTML=jump.length<2?'':mode==='el'?'<label><span>'+esc(t('Go to element type'))+'</span> <select id="pjs"><option value="">'+esc(t('Pick one'))+'</option>'+jump.join('')+'</select></label>':jump.join('');
@@ -1272,7 +1293,7 @@ function filter(){
   // One category picked and a single element type everywhere: the element type column would only repeat it.
   const pt=$('#ptab').classList; pt.toggle('byl',by); pt.toggle('byg',mode==='group'); pt.toggle('bye',mode==='el'); pt.toggle('bya',mode==='aff');
   pt.toggle('one',!!cat&&vis.length>0&&vis.every(r=>r.one&&r.one===vis[0].one));
-  const u=new URL(location.href); [['cat',cat],['lod',lv],['region',rg],['by',mode==='aff'?'':mode],['mat',mclass]].forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));
+  const u=new URL(location.href); [['cat',cat],['lod',lv],['region',rg],['set',sc],['optional',op],['by',mode==='aff'?'':mode],['mat',mclass]].forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));
   if(u.href!==location.href) history.replaceState(null,'',u);
   $('#qn').textContent=words.length?(hits===1?t('1 match across all lists'):t('{1} matches across all lists',hits)):'';
   piPut();
@@ -1300,13 +1321,13 @@ const fh=()=>document.documentElement.style.setProperty('--fh',$('.find').offset
 if(PG==='parameters'){ const f=$('#parameters .filters'), mark=document.createComment('filters'), mq=matchMedia('(min-width:900px)');
   f.before(mark); const place=()=>{ if(mq.matches) $('.find').append(f); else mark.after(f); fh() };
   mq.addEventListener('change',place); place() }
-$('#q').addEventListener('input',filter); ['#pk','#pg','#pcat','#plod','#preg','#ps','#muse','#mcnt'].forEach(s=>$(s).addEventListener('change',filter));
+$('#q').addEventListener('input',filter); ['#pk','#pg','#pcat','#plod','#preg','#psc','#popt','#ps','#muse','#mcnt'].forEach(s=>$(s).addEventListener('change',filter));
 // A search, category, LOD, grouping or material class can come in the address: names/?q=fire, names/?cat=Ceilings&lod=300, names/?by=group, names/?mat=Wood
 const U=new URLSearchParams(location.search), q0=U.get('q'); if(q0) $('#q').value=q0;
 $('#pj').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) document.getElementById(b.dataset.g).scrollIntoView({behavior:'smooth',block:'start'}) });
 $('#pj').addEventListener('change',e=>{ if(e.target.id==='pjs'&&e.target.value) document.getElementById(e.target.value).scrollIntoView({block:'start'}) }); // instant: the list is long
 addEventListener('beforeprint',()=>document.querySelectorAll('.pe details').forEach(d=>d.open=true));
-for(const [k,s] of [['cat','#pcat'],['lod','#plod'],['region','#preg'],['by','#ps']]){ const v=U.get(k); if(v&&[...$(s).options].some(o=>o.value===v)) $(s).value=v }
+for(const [k,s] of [['cat','#pcat'],['lod','#plod'],['region','#preg'],['set','#psc'],['optional','#popt'],['by','#ps']]){ const v=U.get(k); if(v&&[...$(s).options].some(o=>o.value===v)) $(s).value=v }
 { const m=U.get('mat'), b=m&&$('#mcls').querySelector('button[data-c="'+CSS.escape(m)+'"]'); if(b){ mclass=m; $('#mcls').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')) } }
 filter();
 </script>
