@@ -42,6 +42,8 @@ jobs:
         run: python3 montreal/renovation/tools/make_building.py --check && python3 montreal/tools/plan_fr.py --check && python3 montreal/renovation/tools/make_plan.py --check
       - name: Compliance example built from its script
         run: python3 compliance/build_example.py --check
+      - name: Readiness test drawings are built into the Builder
+        run: python3 app/readiness-drawings/build.py --check
       - name: Lookup rules
         run: node translations/tools/test_i18n.js
       - name: Install a headless browser

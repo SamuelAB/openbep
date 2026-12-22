@@ -1,0 +1,15 @@
+.oqa .q-people-q{transform-box:fill-box;transform-origin:center}
+.oqa .q-people-old{opacity:.45}
+@media (prefers-reduced-motion: no-preference){
+@keyframes q-people-l{0%,4%{opacity:0}10%,95%{opacity:1}100%{opacity:0}}
+@keyframes q-people-ar{0%,40%{opacity:0}46%,95%{opacity:1}100%{opacity:0}}
+@keyframes q-people-new{0%,46%{opacity:0}52%,95%{opacity:1}100%{opacity:0}}
+@keyframes q-people-q{0%,66%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.15)}73%,95%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.oqa .q-people-l{animation:q-people-l 12s ease-in-out infinite}
+.oqa .q-people-ar{animation:q-people-ar 12s ease-in-out infinite}
+.oqa .q-people-q{animation:q-people-q 12s ease-in-out infinite}
+@keyframes q-people-old{0%,22%{transform:translateX(-76px);opacity:1}40%,95%{transform:none;opacity:.45}100%{transform:none;opacity:0}}
+@keyframes q-people-drop{0%,46%{transform:translateY(-16px)}56%,100%{transform:none}}
+.oqa .q-people-old{animation:q-people-old 12s ease-in-out infinite}
+.oqa .q-people-new{animation:q-people-new 12s ease-in-out infinite,q-people-drop 12s ease-in-out infinite}
+}
