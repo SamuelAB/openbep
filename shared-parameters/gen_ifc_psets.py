@@ -86,6 +86,12 @@ def main():
         r['IFC target'] = r['IFC target'] or IFC_TARGET.get((r['Parameter (Revit name)'], r['Element type']), '')
         if r['Shared or built-in'] != 'Shared' and r['Parameter (Revit name)'] in REVIT_TYPE: r['Data type'], r['Unit'] = REVIT_TYPE[r['Parameter (Revit name)']]
         if r['Shared or built-in'] == 'Shared' or re.fullmatch(r'[\w #]+', r['Parameter (Revit name)']): rows.append(r)
+    # Shared parameters that are not in the manifest (added to the list since): the names page has every active one.
+    have = {r['Parameter (Revit name)'] for r in rows}
+    with open(os.path.join(HERE, '..', 'names', 'openbep-parameters.csv'), encoding='utf-8-sig', newline='') as fh:
+        rows += [{'Parameter (Revit name)': r['Revit name'], 'Shared or built-in': 'Shared', 'Data type': r['Data type'], 'Unit': r['Unit'],
+                  'Instance or type': r['Instance or type'], 'IFC target': ''}
+                 for r in csv.DictReader(fh) if r['Shared or built-in'] == 'Shared' and r['Revit name'] not in have]
     own = {'instance': {}, 'type': {}}
     std = collections.OrderedDict()   # (pset, I/T, classes) -> {prop: (type, revit name)}
     mapped = set()
