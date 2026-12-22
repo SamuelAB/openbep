@@ -1,0 +1,18 @@
+/* Readiness-test drawings: one beside each question. Scoped under .oqa. Shared primitives below. */
+.oqa{float:right;width:180px;margin:2px 0 8px 16px}
+@media (max-width:600px){.oqa{float:none;width:100%;max-width:340px;margin:4px 0 10px}}
+.oqa svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.oqa .grid{fill:none;stroke:var(--line);stroke-width:.6}
+.oqa .ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.oqa .thin{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.oqa .solid{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.oqa .soft{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+.oqa .acc{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.oqa .accf{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.oqa .badf{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.6;stroke-linejoin:round}
+.oqa .warnf{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.6;stroke-linejoin:round}
+.oqa .tk{fill:var(--ink);font:700 11px var(--f-display);letter-spacing:.02em}
+.oqa .tm{fill:var(--muted);font:600 10px var(--f-body)}
+/* The question mark that ends every drawing: the reader must answer, the drawing does not. */
+.oqa .qm circle{fill:var(--accent);stroke:none}
+.oqa .qm text{fill:var(--on-accent);font:700 14px var(--f-display);text-anchor:middle}
