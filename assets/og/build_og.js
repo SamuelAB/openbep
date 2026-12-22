@@ -20,7 +20,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = __dirname;
 const W = 1200, H = 630;
-const BRAND = { en: 'OpenBEP', fr: 'PGB ouvert', ja: 'OpenBEP' };
+const BRAND = { en: 'OpenBEP', fr: 'PEB ouvert', ja: 'OpenBEP' };
 
 /* name: output file name without .png; url: page path; ill: CSS selector of the illustration (the first match
    is used, or the nth with n); frame: false when the still already carries its own cards. */
