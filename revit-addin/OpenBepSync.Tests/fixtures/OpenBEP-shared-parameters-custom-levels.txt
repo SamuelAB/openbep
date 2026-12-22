@@ -22,7 +22,7 @@ PARAM	e59a022a-9805-5752-9046-d85bc9cd9468	OB_Fenestration_GlazingBirdFriendly	Y
 PARAM	3ca1e9af-c985-51f3-a09d-816c7e0aef41	OB_CarInsideDimensions	TEXT		2	1	Car inside dimensions (mm). Clear width x depth x height of the car.	1
 PARAM	0887f971-96eb-5cf6-b0e8-3320041af1f0	OB_Ceiling_System	TEXT		2	1	Ceiling system. Ceiling system, tile and suspension type.	1
 PARAM	0aa97972-4270-57ce-b709-294cf1a9297e	OB_CurtainWall_System	TEXT		2	1	Curtain wall system. Framing system type and depth.	1
-PARAM	39668d6f-941c-578e-889e-0d56029188ad	OB_Guard_LoadLineDesign	NUMBER		2	1	Design load (kN/m). Horizontal design load on the guard. Owner property set.	1
+PARAM	e4a3b553-d55f-5364-bcf0-f39c3a3f11e1	OB_Guard_LoadLineHorizontal	LINEAR_FORCE		2	1	Design load (kN/m). Horizontal design load on the guard. Owner property set.	1
 PARAM	f2203603-9c09-598b-b51d-a72123b11122	OB_Wall_ExtendsToStructure	YESNO		2	1	Extends to structure. Wall runs to the underside of the structure above.	1
 PARAM	6578e1bb-2cdd-5833-9811-4e27bba11070	OB_Ceiling_Finish	MULTILINETEXT		2	1	Finish. Visible finish of the ceiling.	1
 PARAM	d1b197bc-ffec-5562-b4a3-9940115981d5	OB_Fenestration_FrameMaterial	TEXT		2	1	Frame material. Material of the frame.	1
@@ -35,9 +35,9 @@ PARAM	979b2f8d-6f0a-574c-8fae-9590b51015dc	OB_Window_OperationPartitioning	TEXT	
 PARAM	845aafeb-f8ac-5fbf-a8a4-4ea08ebf72a1	OB_Door_OperationType	TEXT		2	1	Operation type. Swing / sliding / folding operation.	1
 PARAM	8b39b58e-a661-5114-a361-561ab7f7996a	OB_Fenestration_PerformanceClass	TEXT		2	1	Performance class (NAFS). Performance class and grade (wind, water, structural) under NAFS and the Canadian supplement.	1
 PARAM	914c976b-e06a-5711-872a-244bf078a6da	OB_Room_AreaProgram	AREA		2	1	Program area (m2). Area required by the functional program.	1
-PARAM	2fdefe71-86bf-5bf0-ab8a-38da97216a78	OB_Elevator_LoadRated	NUMBER		2	1	Rated load (kg). Rated load of the car.	1
+PARAM	94216317-174b-59d1-9478-6587f58a2f75	OB_Elevator_CarLoadRated	MASS		2	1	Rated load (kg). Rated load of the car.	1
 PARAM	4155e959-5e7b-5118-9b83-bf0b2b8e1607	OB_Elevator_PassengersRated	NUMBER		2	1	Rated passengers. Rated number of passengers.	1
-PARAM	d5e151bd-d7df-5858-a1d3-b445088ccdd5	OB_Elevator_SpeedRated	NUMBER		2	1	Rated speed (m/s). Rated car or step speed.	1
+PARAM	f01c8f60-9d40-5743-95cb-d6eb7e781497	OB_Elevator_CarSpeedRated	HVAC_VELOCITY		2	1	Rated speed (m/s). Rated car or step speed.	1
 PARAM	4beacf1e-f633-5418-a881-de56b7639056	OB_Roof_MembraneSystem	TEXT		2	1	Roofing membrane system. Membrane type of the roof assembly.	1
 PARAM	53bf3929-1800-5520-8865-ed18b2871f96	OB_Sign_Category	TEXT		2	1	Sign category. Regulatory, warning, guide, wayfinding, room ID ...	1
 PARAM	df722f02-5e9c-5a90-84aa-d567a6cffd40	OB_Roof_SolarReflectanceIndex	NUMBER		2	1	Solar reflectance index (SRI). Initial SRI of the roof surface (heat-island credits). Owner property set.	1
@@ -50,8 +50,8 @@ PARAM	570d1278-fd4f-5ab0-bb23-a80df30d51f9	OB_Concrete_Cover	LENGTH		3	1	Concret
 PARAM	b72070d1-0b8d-5e52-8eb1-7c83901042c2	OB_Concrete_ExposureClass	TEXT		3	1	Concrete exposure class. Exposure class (CSA A23.1 in Canada).	1
 PARAM	ca57e2b2-fbeb-5c3d-b52f-3ee82d9b62f4	OB_Structure_DelegatedDesign	YESNO		3	1	Delegated (supplier) design. Element is designed by the supplier's engineer (joists, trusses, connections, precast).	1
 PARAM	3d23269b-b4ab-51ae-9f44-eee054baad64	OB_Pile_ResistanceAxialDesign	FORCE		3	1	Design axial resistance (kN). Factored axial resistance per pile.	1
-PARAM	b6390b17-cc67-5d5c-afd1-1dab02b87cfd	OB_Footing_ResistanceBearingDesign	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
-PARAM	4184e3e5-7ae3-5822-960b-2217fc11208f	OB_Floor_LoadLiveDesign	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
+PARAM	11f42c19-a0ad-5089-b7f2-a2fbd36e8293	OB_Footing_ResistanceBearingFactored	AREA_FORCE		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
+PARAM	b598e933-ea30-5513-a2d0-4b2e3e0b6994	OB_Floor_LoadLiveSpecified	AREA_FORCE		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
 PARAM	d272a21d-fb28-5c04-ac6f-7902a8d8037d	OB_Pile_DiameterSection	TEXT		3	1	Diameter / section. Pile diameter or section size.	1
 PARAM	3099b355-ea5f-5034-bb63-bd68e0647bd0	OB_RetainingWall_Drainage	MULTILINETEXT		3	1	Drainage provisions. Drainage behind the wall.	1
 PARAM	6174a702-cccb-5075-abfb-53221aa17d8a	OB_Beam_FireProtection	TEXT		3	1	Fire protection. Applied fire protection (spray, board, intumescent) and rating.	1

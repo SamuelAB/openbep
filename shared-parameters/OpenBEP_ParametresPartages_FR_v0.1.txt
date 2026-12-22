@@ -34,7 +34,7 @@ PARAM	d2b1452c-d6f9-5cc7-8e7f-c3f290b965a2	OB_Element_DateSceau	TEXT		1	1	Date d
 PARAM	a67ab9f6-47fd-5e75-b7cf-b82285f781df	OB_Element_DeclarationEnvironnementaleProduit	TEXT		1	1	Declaration environnementale de produit. Equivalent anglais : OB_Element_EPDReference.	1
 PARAM	96ce916c-7b7f-53db-a433-80f068548729	OB_Element_DegreResistanceFeu_min	INTEGER		1	1	Degre de resistance au feu (min). Equivalent anglais : OB_Element_FireResistanceRating_min.	1
 PARAM	6e759ea1-cc3b-57f4-bdc0-a7d5352dde61	OB_Element_ExactitudePosition	LENGTH		1	1	Exactitude de position (tel que construit). Equivalent anglais : OB_Element_PositionAccuracy.	1
-PARAM	aedf5365-87c5-54e2-a3bd-cf3cbc83e80a	OB_Element_PoidsBrut	NUMBER		1	1	Poids brut. Equivalent anglais : OB_Element_WeightGross.	1
+PARAM	39997b39-0fc3-5d19-831a-9db505fa9535	OB_Element_MasseBrute	MASS		1	1	Poids brut. Equivalent anglais : OB_Element_MassGross.	1
 PARAM	c9cb060d-7984-5d4b-8020-0b39f81ef07e	OB_Element_Prefabrique	YESNO		1	1	Statut de prefabrication. Equivalent anglais : OB_Element_Prefabricated.	1
 PARAM	c792f9d9-3784-5447-aa24-2cd79333b9b9	OB_Element_RepereFabrication	TEXT		1	1	Repere de fabrication. Equivalent anglais : OB_Element_FabricationMark.	1
 PARAM	f88f8a8a-bac1-5a01-a175-67bcb8ed23da	OB_Element_ScellePar	TEXT		1	1	Scelle par. Equivalent anglais : OB_Element_StampedBy.	1
@@ -64,14 +64,14 @@ PARAM	5b23a684-38f7-5f5e-bceb-51f4f931fdde	OB_Zonage_TauxImplantationMin	NUMBER	
 PARAM	3ce87fcd-f5a1-5bb1-99c3-0e279233cd4a	OB_Zonage_Usages	TEXT		1	1	Usages permis par le zonage. Equivalent anglais : OB_Zoning_Uses.	1
 PARAM	908e63dc-a3f0-5165-be14-d567c2beea8c	OB_Zonage_Zone	TEXT		1	1	Zone de zonage. Equivalent anglais : OB_Zoning_Zone.	1
 PARAM	9217940a-c1de-5534-8728-238179bb6112	OB_Ascenseur_ArretsOuvertures	TEXT		2	1	Arrets / ouvertures. Equivalent anglais : OB_Elevator_StopsOpenings.	1
-PARAM	c41002c0-3ba3-590b-89b0-16d101dd6720	OB_Ascenseur_ChargeNominale	NUMBER		2	1	Charge nominale. Equivalent anglais : OB_Elevator_LoadRated.	1
+PARAM	81cfa46c-f51b-5614-86ef-99513a764c92	OB_Ascenseur_ChargeNominaleCabine	MASS		2	1	Charge nominale. Equivalent anglais : OB_Elevator_CarLoadRated.	1
 PARAM	acdcaf94-2cbe-5f15-bd10-54c5608d0171	OB_Ascenseur_HauteurLibreCabine	LENGTH		2	1	Hauteur libre de la cabine. Equivalent anglais : OB_Elevator_CarHeightClear.	1
 PARAM	353e19a0-eb80-5be8-bc17-d05ee2766ee5	OB_Ascenseur_LargeurLibreCabine	LENGTH		2	1	Largeur libre de la cabine. Equivalent anglais : OB_Elevator_CarWidthClear.	1
 PARAM	c508604e-de86-54e2-89f3-c74cec8783d5	OB_Ascenseur_NombrePassagersNominal	NUMBER		2	1	Nombre de passagers. Equivalent anglais : OB_Elevator_PassengersRated.	1
 PARAM	0c8fbe3a-2d18-5bd1-889e-7c3379b3095c	OB_Ascenseur_NumeroEnregistrement	TEXT		2	1	Numero d'enregistrement de l'appareil. Equivalent anglais : OB_Elevator_RegulatorNumber.	1
 PARAM	f129f659-65f4-5836-8644-d390732dd9cd	OB_Ascenseur_ProfondeurLibreCabine	LENGTH		2	1	Profondeur libre de la cabine. Equivalent anglais : OB_Elevator_CarDepthClear.	1
 PARAM	4d258406-2d5e-5d9c-bb2c-1614c043d4bd	OB_Ascenseur_UsagePompiers	YESNO		2	1	Ascenseur pour pompiers. Equivalent anglais : OB_Elevator_FirefighterUse.	1
-PARAM	6cb7163d-3cbb-5dac-b7c7-f64a73e8a126	OB_Ascenseur_VitesseNominale	NUMBER		2	1	Vitesse nominale. Equivalent anglais : OB_Elevator_SpeedRated.	1
+PARAM	b5cab55c-3f79-52c6-8ca9-9a8ae10202ab	OB_Ascenseur_VitesseNominaleCabine	HVAC_VELOCITY		2	1	Vitesse nominale. Equivalent anglais : OB_Elevator_CarSpeedRated.	1
 PARAM	24813b53-9920-56f4-816e-313ccff78f6b	OB_Assemblage_ConstructionCombustible	YESNO		2	1	Construction combustible. Equivalent anglais : OB_Assembly_CombustibleConstruction.	1
 PARAM	dea60619-0338-5fa4-aab4-daaf229fa43e	OB_Assemblage_DegreResistanceFeuDessous_min	INTEGER		2	1	Degre de resistance au feu, feu par le dessous (min). Equivalent anglais : OB_Assembly_FireRatingFromBelow_min.	1
 PARAM	ce7203f9-58f3-5816-829e-50461016a3bc	OB_Assemblage_DegreResistanceFeuDessus_min	INTEGER		2	1	Degre de resistance au feu, feu par le dessus (min). Equivalent anglais : OB_Assembly_FireRatingFromAbove_min.	1
@@ -93,21 +93,21 @@ PARAM	a34b4459-4bb1-5420-a962-23a510d8f257	OB_Escalier_PartieIssue	YESNO		2	1	Fa
 PARAM	436a5f01-a97f-53a2-bfd0-8b00f39e09fc	OB_Escalier_SurfaceAntiderapante	YESNO		2	1	Surface antiderapante. Equivalent anglais : OB_Stair_NonSlipSurface.	1
 PARAM	ccbe2fd4-2090-5d02-82a6-0bc58102d3db	OB_Fenetrage_ClassePerformance	TEXT		2	1	Classe de performance (NAFS). Equivalent anglais : OB_Fenestration_PerformanceClass.	1
 PARAM	36afd7d1-9680-509e-827c-f5121999450f	OB_Fenetrage_CompositionVitrage	TEXT		2	1	Composition du vitrage. Equivalent anglais : OB_Fenestration_GlazingMakeUp.	1
+PARAM	17f78e2a-182c-5720-82d9-f0e9d898156c	OB_Fenetrage_DebitInfiltrationAir	HVAC_AIRFLOW_DENSITY		2	1	Taux d'infiltration d'air. Equivalent anglais : OB_Fenestration_AirInfiltrationRate.	1
 PARAM	81efabf4-56d6-5960-b4c3-661b8fb181f9	OB_Fenetrage_MateriauCadre	TEXT		2	1	Materiau du cadre. Equivalent anglais : OB_Fenestration_FrameMaterial.	1
-PARAM	993511ad-d825-5875-9619-e847105bcad0	OB_Fenetrage_TauxInfiltrationAir	NUMBER		2	1	Taux d'infiltration d'air. Equivalent anglais : OB_Fenestration_AirLeakageRate.	1
 PARAM	cd5314e6-cd1d-583b-babe-bf56225a70a2	OB_Fenetrage_VitrageSecuritaireOiseaux	YESNO		2	1	Vitrage securitaire pour les oiseaux. Equivalent anglais : OB_Fenestration_GlazingBirdFriendly.	1
 PARAM	61d1f558-bf2c-5775-a14b-1d16c8989d20	OB_Fenetre_Evacuation	YESNO		2	1	Fenetre d evacuation. Equivalent anglais : OB_Window_Egress.	1
 PARAM	2e3b64df-fef2-521a-986c-e04a885bbf9e	OB_Fenetre_ModeOuvertureDivision	TEXT		2	1	Mode d'ouverture. Equivalent anglais : OB_Window_OperationPartitioning.	1
 PARAM	44a12b96-7ea5-5ca2-b9fd-8ea211e3a4f1	OB_Fenetre_OuvertureLibreCoteMin	LENGTH		2	1	Ouverture libre, plus petit cote. Equivalent anglais : OB_Window_OpeningClearDimensionMin.	1
 PARAM	84c461f8-1cdb-543d-b879-e69391679f2f	OB_Fenetre_OuvertureLibreSurface	AREA		2	1	Surface d ouverture libre. Equivalent anglais : OB_Window_OpeningClearArea.	1
-PARAM	7191d85a-c5ab-5a87-8324-88a0b1729c89	OB_GardeCorps_ChargeLineaireCalcul	NUMBER		2	1	Charge de calcul. Equivalent anglais : OB_Guard_LoadLineDesign.	1
+PARAM	6d4806ea-f2ac-51d6-a04b-4a644edda6db	OB_GardeCorps_ChargeLineaireHorizontale	LINEAR_FORCE		2	1	Charge de calcul. Equivalent anglais : OB_Guard_LoadLineHorizontal.	1
 PARAM	d965d5c5-baa0-51ca-b42f-1d485503174a	OB_GardeCorps_RemplissageOuvertureMax	LENGTH		2	1	Plus grande ouverture du remplissage. Equivalent anglais : OB_Guard_InfillOpeningMax.	1
 PARAM	e72777b6-c87e-5c92-b275-767439d6cf98	OB_GardeCorps_TypeRemplissage	TEXT		2	1	Type de remplissage. Equivalent anglais : OB_Guard_InfillType.	1
 PARAM	519ba758-736a-5787-9103-f6e6fad24fd0	OB_Local_Classification	TEXT		2	1	Classification du local. Equivalent anglais : OB_Room_Classification.	1
 PARAM	5e7dd0ab-18f5-54fc-b836-baa5d4269411	OB_Local_ConsigneChauffage	HVAC_TEMPERATURE		2	1	Consigne de chauffage. Equivalent anglais : OB_Room_SetPointHeating.	1
 PARAM	fd46e685-a142-5938-9e67-c5bad0aec760	OB_Local_ConsigneClimatisation	HVAC_TEMPERATURE		2	1	Consigne de climatisation. Equivalent anglais : OB_Room_SetPointCooling.	1
 PARAM	583f2bd8-3a9e-521a-bf80-6eef9c9930c1	OB_Local_DebitAirNeuf	HVAC_AIR_FLOW		2	1	Debit d'air neuf. Equivalent anglais : OB_Room_AirflowOutdoor.	1
-PARAM	5e31a884-0f5e-52d4-b490-aacbb0bfc3f5	OB_Local_EclairementRequis	NUMBER		2	1	Eclairement requis (local). Equivalent anglais : OB_Room_IlluminanceRequired.	1
+PARAM	7d5a9f54-0a73-5f84-8f82-85361120816d	OB_Local_EclairementMaintenu	ELECTRICAL_ILLUMINANCE		2	1	Eclairement requis (local). Equivalent anglais : OB_Room_IlluminanceMaintained.	1
 PARAM	99eac421-2bec-5924-aac4-9b07793a6d91	OB_Local_LargeurLibre	LENGTH		2	1	Largeur libre (code). Equivalent anglais : OB_Room_WidthClear.	1
 PARAM	bba78b3a-7137-5316-a3a9-ea7df91b8a76	OB_Local_NombrePersonnes	NUMBER		2	1	Nombre de personnes. Equivalent anglais : OB_Room_OccupantLoad.	1
 PARAM	3c866d10-fdf6-51e1-8777-c44b124af85d	OB_Local_Sommeil	YESNO		2	1	Local ou l on dort. Equivalent anglais : OB_Room_Sleeping.	1
@@ -153,7 +153,7 @@ PARAM	e3d82269-6f66-514b-ae93-db4d756d71a5	OB_Toit_IndiceReflectanceSolaire	NUMB
 PARAM	eef275cc-7989-53df-96a4-214460a7e3b1	OB_Toit_SystemeMembrane	TEXT		2	1	Systeme de membrane de toiture. Equivalent anglais : OB_Roof_MembraneSystem.	1
 PARAM	bd72964b-016f-5de5-81c1-fc207eb4896d	OB_Zone_LocauxMembres	TEXT		2	1	Locaux membres. Equivalent anglais : OB_Zone_MemberSpaces.	1
 PARAM	fd6e564c-3e83-53ba-9e31-e181d694354c	OB_Zone_Superficie	AREA		2	1	Superficie de la zone. Equivalent anglais : OB_Zone_Area.	1
-PARAM	aa44d73a-c49f-597d-b903-532de655dd70	OB_Armature_MasseTotale	NUMBER		3	1	Masse totale. Equivalent anglais : OB_Rebar_MassTotal.	1
+PARAM	a8f4ec75-3941-5d9c-8e9c-e507c8d0771e	OB_Armature_Masse	MASS		3	1	Masse totale. Equivalent anglais : OB_Rebar_Mass.	1
 PARAM	7afaae3d-1129-57c1-ab29-b5f84e58dc96	OB_Armature_Nuance	TEXT		3	1	Nuance de l'armature. Equivalent anglais : OB_Rebar_Grade.	1
 PARAM	87769435-8068-5afa-849d-3260ca252276	OB_Armature_Revetement	TEXT		3	1	Revetement des barres. Equivalent anglais : OB_Rebar_Coating.	1
 PARAM	11db4f5c-4a2e-55e6-a858-ac3727eabada	OB_Beton_ClasseExposition	TEXT		3	1	Classe d'exposition. Equivalent anglais : OB_Concrete_ExposureClass.	1
@@ -167,10 +167,10 @@ PARAM	a16c0abd-f113-56da-869c-aaae9d332c66	OB_Pieu_ReleveMisePlace	MULTILINETEXT
 PARAM	dfce345e-aacf-5a76-aab3-007f5d8c9678	OB_Pieu_ResistanceAxialePonderee	FORCE		3	1	Resistance axiale ponderee. Equivalent anglais : OB_Pile_ResistanceAxialDesign.	1
 PARAM	2776b3fb-a99f-5ebe-8672-db7ac1d12487	OB_Plancher_IIC	INTEGER		3	1	Indice d isolation aux bruits d impact (IIC). Equivalent anglais : OB_Floor_IIC.	1
 PARAM	c140d4ad-1db3-5a49-beb3-07b544387c4b	OB_Plancher_OssatureEspacement	LENGTH		3	1	Espacement de l ossature (plancher). Equivalent anglais : OB_Floor_FramingSpacing.	1
-PARAM	1f0ff02a-aebc-582c-8098-d162f4bff48d	OB_Plancher_SurchargeUtilisation	NUMBER		3	1	Surcharge d'utilisation. Equivalent anglais : OB_Floor_LoadLiveDesign.	1
+PARAM	1c13658d-834e-5251-92af-9237491ef66a	OB_Plancher_SurchargeSpecifiee	AREA_FORCE		3	1	Surcharge d'utilisation. Equivalent anglais : OB_Floor_LoadLiveSpecified.	1
 PARAM	0c67cc7b-a2f5-5999-9226-80a7838aaa08	OB_Poutre_ProtectionIncendie	TEXT		3	1	Protection incendie. Equivalent anglais : OB_Beam_FireProtection.	1
 PARAM	d377725c-b92f-5496-9a88-8ad5b494dc50	OB_Semelle_ProfondeurProtectionGel	LENGTH		3	1	Profondeur de protection contre le gel. Equivalent anglais : OB_Footing_DepthFrostProtection.	1
-PARAM	e737c7e7-cda1-5f05-8354-6f4f30568ec4	OB_Semelle_ResistancePondereeSol	NUMBER		3	1	Resistance ponderee du sol. Equivalent anglais : OB_Footing_ResistanceBearingDesign.	1
+PARAM	32b58376-83c7-5722-9c20-7b479fa029e9	OB_Semelle_ResistancePortantePonderee	AREA_FORCE		3	1	Resistance ponderee du sol. Equivalent anglais : OB_Footing_ResistanceBearingFactored.	1
 PARAM	4475fd5c-1e0c-5079-8c6a-109b99da3abd	OB_Structure_ConceptionDeleguee	YESNO		3	1	Conception deleguee. Equivalent anglais : OB_Structure_DelegatedDesign.	1
 PARAM	c3de19d7-16b9-5c8b-be37-880b9f6bec37	OB_Structure_Portee	LENGTH		3	1	Portee. Equivalent anglais : OB_Structure_Span.	1
 PARAM	6ff7ae6d-6ce2-56fe-ac7e-63710f7f813a	OB_Structure_ProtectionAnticorrosion	TEXT		3	1	Revetement / protection anticorrosion. Equivalent anglais : OB_Structure_CorrosionProtection.	1
@@ -316,7 +316,7 @@ PARAM	9f42d4c3-ff53-5601-9485-87af3106cf87	OB_Conduite_TypeReseau	TEXT		7	1	Rese
 PARAM	b56f681b-f7cf-540f-8b78-654217a396e5	OB_CoucheChaussee_EnrobeMateriau	TEXT		7	1	Enrobe / materiau. Equivalent anglais : OB_PavementLayer_MixSpecification.	1
 PARAM	8fbbd1fe-7405-59e1-a9b0-cfe62d6344ee	OB_CoucheChaussee_Epaisseur	LENGTH		7	1	Epaisseur de la couche. Equivalent anglais : OB_PavementLayer_Thickness.	1
 PARAM	b3302de4-184d-5c42-8825-aca6793c6769	OB_CoucheChaussee_Fonction	TEXT		7	1	Fonction de la couche. Equivalent anglais : OB_PavementLayer_Function.	1
-PARAM	cd8db704-3ca8-5fe1-8b9a-7138429230c8	OB_CoucheChaussee_Masse	NUMBER		7	1	Masse de la couche. Equivalent anglais : OB_PavementLayer_Mass.	1
+PARAM	ddd26933-9874-5eef-bdca-0279240c8e62	OB_CoucheChaussee_MasseTotale	MASS		7	1	Masse de la couche. Equivalent anglais : OB_PavementLayer_MassTotal.	1
 PARAM	8274d3f4-542d-553a-a598-501c30493228	OB_CoucheChaussee_Volume	VOLUME		7	1	Volume de la couche. Equivalent anglais : OB_PavementLayer_Volume.	1
 PARAM	773da717-39d8-5d54-9ac8-0ffdc7dfaa0d	OB_GlissiereSecurite_Amovible	YESNO		7	1	Amovible. Equivalent anglais : OB_RoadBarrier_Moveable.	1
 PARAM	d9625a1c-b384-594c-b226-29618a1b93ea	OB_GlissiereSecurite_DispositifExtremite	TEXT		7	1	Extremite. Equivalent anglais : OB_RoadBarrier_EndTerminal.	1
@@ -326,7 +326,7 @@ PARAM	530dfb78-8e11-5ed6-a09d-2b407d2fd750	OB_GlissiereSecurite_SystemeNiveauEss
 PARAM	addb225f-1037-5fbd-8952-fae14671b5e8	OB_Ponceau_HauteurLibre	LENGTH		7	1	Hauteur libre du ponceau. Equivalent anglais : OB_Culvert_DepthClear.	1
 PARAM	e5a22efa-a791-5715-b06e-2d303675c46a	OB_Ponceau_LargeurInterieure	LENGTH		7	1	Largeur interieure du ponceau. Equivalent anglais : OB_Culvert_WidthInternal.	1
 PARAM	8cb80709-2351-5fe9-acea-7ee67d490a54	OB_Route_LargeurVoie	LENGTH		7	1	Largeur de voie. Equivalent anglais : OB_Road_LaneWidth.	1
-PARAM	46f284b3-50df-5e6d-acff-e4dddd51924c	OB_Route_VitesseBase	NUMBER		7	1	Vitesse de base. Equivalent anglais : OB_Road_SpeedDesign.	1
+PARAM	bb393695-a084-5ac5-84af-43e937b73ea2	OB_Route_VitesseConception	SPEED		7	1	Vitesse de base. Equivalent anglais : OB_Road_SpeedGeometricDesign.	1
 PARAM	64a23084-05ad-58a9-8eaf-38c4b579244b	OB_Site_EtudeGeotechnique	TEXT		7	1	Etude geotechnique. Equivalent anglais : OB_Site_GeotechnicalReport.	1
 PARAM	a3266ca2-3279-557f-acf2-c8457a6c5edf	OB_Site_SourceDateReleve	TEXT		7	1	Source et date du releve. Equivalent anglais : OB_Site_SurveySourceDate.	1
 PARAM	bd33ba67-0b61-5a65-8448-82c1b866f62a	OB_Site_Superficie	AREA		7	1	Superficie du terrain. Equivalent anglais : OB_Site_Area.	1
@@ -339,7 +339,7 @@ PARAM	cbe3f179-79c5-57ea-840a-292d6fa9d941	OB_Aiguillage_RayonVoieDeviee	LENGTH	
 PARAM	7a11f95d-7fd1-57d6-aa09-1683b88bd5ea	OB_Aiguillage_Rechauffeur	TEXT		8	1	Rechauffeur d'aiguillage. Equivalent anglais : OB_Turnout_SwitchHeater.	1
 PARAM	7f129224-8426-5479-8667-29ca0624d3eb	OB_Aiguillage_SensDeviation	TEXT		8	1	Sens de deviation. Equivalent anglais : OB_Turnout_Hand.	1
 PARAM	cb02ecc5-959c-5466-8921-ae55994f8454	OB_Aiguillage_Type	TEXT		8	1	Type d'aiguillage. Equivalent anglais : OB_Turnout_Type.	1
-PARAM	bb009aea-137a-59ca-9c62-c610d3ef3485	OB_Aiguillage_VitesseVoieDeviee	NUMBER		8	1	Vitesse en voie deviee. Equivalent anglais : OB_Turnout_SpeedDiverging.	1
+PARAM	32d92766-fb29-5de0-bb8d-a47f1f4b7d2f	OB_Aiguillage_VitesseVoieDevieeMax	SPEED		8	1	Vitesse en voie deviee. Equivalent anglais : OB_Turnout_SpeedDivergingMax.	1
 PARAM	81f18d36-f394-55b1-888c-bc0817fea8e8	OB_AppareilAppui_CapaciteVerticale	FORCE		8	1	Capacite verticale. Equivalent anglais : OB_BridgeBearing_CapacityVertical.	1
 PARAM	082a92dd-3bc2-574f-89ea-f52115b6fb09	OB_AppareilAppui_DeplacementLongitudinalCalcul	LENGTH		8	1	Deplacement de calcul, longitudinal. Equivalent anglais : OB_BridgeBearing_MovementLongitudinalDesign.	1
 PARAM	e3d3be6c-4f35-577c-8ea8-166e76b11a3f	OB_AppareilAppui_DeplacementPermis	YESNO		8	1	Deplacement permis. Equivalent anglais : OB_BridgeBearing_DisplacementAccommodated.	1
@@ -368,7 +368,7 @@ PARAM	dd3512f7-7e4a-5245-b98d-890fefc632ab	OB_Quai_SurfaceAvertissementTactile	Y
 PARAM	54f0c524-57cf-5298-8731-95b5a24506e7	OB_SignalFerroviaire_DistanceVisibiliteRequise	LENGTH		8	1	Distance de visibilite requise. Equivalent anglais : OB_RailSignal_DistanceSightingRequired.	1
 PARAM	e550816e-2ea2-56da-93ff-9bbefadc41fe	OB_SignalFerroviaire_NombreFeux	NUMBER		8	1	Nombre de feux. Equivalent anglais : OB_RailSignal_AspectCount.	1
 PARAM	fc4335c9-6c67-570d-bf13-503d344326f6	OB_SignalFerroviaire_Type	TEXT		8	1	Type de signal. Equivalent anglais : OB_RailSignal_Type.	1
-PARAM	6885f480-aef5-589d-8817-e6868f20c1f5	OB_SignalFerroviaire_VitesseApproche	NUMBER		8	1	Vitesse d'approche. Equivalent anglais : OB_RailSignal_SpeedApproach.	1
+PARAM	66a0f793-dafe-5167-8bf7-f4b0106b7138	OB_SignalFerroviaire_VitesseEnApproche	SPEED		8	1	Vitesse d'approche. Equivalent anglais : OB_RailSignal_SpeedOnApproach.	1
 PARAM	8982b361-5b7f-5161-a639-fad005e08fe6	OB_Tunnel_DiametreInterieur	LENGTH		8	1	Diametre interieur. Equivalent anglais : OB_Tunnel_DiameterInternal.	1
 PARAM	987ff13f-db44-5fcf-a86c-e603dea5f8fd	OB_Tunnel_EpaisseurRevetement	LENGTH		8	1	Epaisseur du revetement. Equivalent anglais : OB_Tunnel_LiningThickness.	1
 PARAM	7260f874-2151-5f81-b5b1-98efc3fa9bd9	OB_Tunnel_JointEtancheite	TEXT		8	1	Joint / etancheite. Equivalent anglais : OB_Tunnel_GasketWaterproofing.	1
@@ -383,7 +383,7 @@ PARAM	40b72026-7679-5d92-92f9-0a7a79478f55	OB_VoieFerree_LongsRailsSoudes	YESNO	
 PARAM	ffa675b0-0e0b-57a8-823b-f7f261c58ffb	OB_VoieFerree_ProfilRail	TEXT		8	1	Profil de rail. Equivalent anglais : OB_Track_RailSection.	1
 PARAM	147fefe5-c2bb-5a30-a8bd-218c59d3d8c1	OB_VoieFerree_SystemeAttache	TEXT		8	1	Systeme d'attache. Equivalent anglais : OB_Track_FasteningSystem.	1
 PARAM	b7c2e8cc-044e-58d0-85f7-60a1156519a6	OB_VoieFerree_TypeTraverse	TEXT		8	1	Type de traverse. Equivalent anglais : OB_Track_TieType.	1
-PARAM	5a51d690-b8df-5507-a5c9-d72a6a643b6a	OB_VoieFerree_VitesseLigne	NUMBER		8	1	Vitesse de la ligne. Equivalent anglais : OB_Track_SpeedLine.	1
+PARAM	67be0592-a3a8-5c80-be3d-e8aab19a3098	OB_VoieFerree_VitesseLigneMax	SPEED		8	1	Vitesse de la ligne. Equivalent anglais : OB_Track_SpeedLineMax.	1
 PARAM	87a5353d-20d5-515c-a021-62b769d5f624	OB_PasserelleEmbarquement_AeronefsDesservis	TEXT		9	1	Aeronefs desservis. Equivalent anglais : OB_BoardingBridge_AircraftServed.	1
 PARAM	04f60e74-e6bf-57e8-b029-ee69a0fe872a	OB_PasserelleEmbarquement_AirPreconditionne	YESNO		9	1	Unite d air preconditionne. Equivalent anglais : OB_BoardingBridge_PreconditionedAir.	1
 PARAM	aceaba15-305a-5006-ac47-9033da857cec	OB_PasserelleEmbarquement_GroupePuissanceSol400Hz	YESNO		9	1	Groupe de puissance au sol 400 Hz. Equivalent anglais : OB_BoardingBridge_GroundPower400Hz.	1
@@ -397,7 +397,7 @@ PARAM	0a078490-ed57-5373-b012-411cf4efad7c	OB_SystemeBagages_Fonction	TEXT		9	1	
 PARAM	255ce3d8-aad9-50d8-896f-7bcb421beacd	OB_SystemeBagages_HauteurDessusCourroie	LENGTH		9	1	Hauteur du dessus de courroie. Equivalent anglais : OB_BaggageSystem_BeltHeightTop.	1
 PARAM	e54a1f2c-1e33-5da2-bca8-545e1d41ddd4	OB_SystemeBagages_IdentifiantSectionConvoyeur	TEXT		9	1	Identifiant de section de convoyeur. Equivalent anglais : OB_BaggageSystem_ConveyorSectionIdentifier.	1
 PARAM	78c5829f-e387-51df-9f1a-7e8e6c3bd805	OB_SystemeBagages_LargeurCourroie	LENGTH		9	1	Largeur de courroie. Equivalent anglais : OB_BaggageSystem_BeltWidth.	1
-PARAM	4b16aa78-af53-5a49-b4f8-f6a0b7f115ab	OB_SystemeBagages_VitesseConvoyeur	NUMBER		9	1	Vitesse du convoyeur. Equivalent anglais : OB_BaggageSystem_ConveyorSpeed.	1
+PARAM	73bd53a9-7724-54d9-9b20-71974e94a803	OB_SystemeBagages_VitesseCourroie	HVAC_VELOCITY		9	1	Vitesse du convoyeur. Equivalent anglais : OB_BaggageSystem_BeltSpeed.	1
 PARAM	d38ef667-2b7d-59cf-892e-a0c0543723dc	OB_SystemeBagages_ZoneCommande	TEXT		9	1	Zone de commande. Equivalent anglais : OB_BaggageSystem_ControlZone.	1
 PARAM	7cd2884d-1a4b-5915-b32c-477a83ad67ef	OB_AppareillageConnexion_CourantAssigneServiceContinu	ELECTRICAL_CURRENT		10	1	Courant assigne en service continu. Equivalent anglais : OB_Switchgear_CurrentContinuousRated.	1
 PARAM	f4cd8026-1d14-5aef-a659-f4e04f860e5e	OB_AppareillageConnexion_MecanismeCommande	TEXT		10	1	Mecanisme de commande. Equivalent anglais : OB_Switchgear_OperatingMechanism.	1
@@ -423,7 +423,7 @@ PARAM	595accd3-5568-53fb-b577-cb9d32abaca0	OB_Emprise_NumeroLot	TEXT		10	1	Numer
 PARAM	70bea2cf-252a-5cca-b7f5-b6bad7263de0	OB_EquipementHT_CourantCourteDureeAdmissibleAssigne	ELECTRICAL_CURRENT		10	1	Courant de courte duree admissible assigne. Equivalent anglais : OB_HVEquipment_CurrentWithstandShortTimeRated.	1
 PARAM	993f7bba-d950-5761-aa20-7a18c3f00ddc	OB_EquipementHT_DistanceIsolementPhaseTerre	LENGTH		10	1	Distance d isolement phase-terre. Equivalent anglais : OB_HVEquipment_ClearancePhaseGround.	1
 PARAM	474fde71-3fbf-516b-a3b7-e25011d7676c	OB_EquipementHT_EcartementPhases	LENGTH		10	1	Ecartement entre phases. Equivalent anglais : OB_HVEquipment_PhaseSpacing.	1
-PARAM	9b551204-64aa-509e-92d9-cca84ed607bf	OB_EquipementHT_MasseGazIsolant	NUMBER		10	1	Masse de gaz isolant. Equivalent anglais : OB_HVEquipment_InsulatingGasMass.	1
+PARAM	5068027b-7a2b-54a1-8f2d-303b49407976	OB_EquipementHT_MasseGaz	MASS		10	1	Masse de gaz isolant. Equivalent anglais : OB_HVEquipment_GasMass.	1
 PARAM	ab380d9e-31e3-5a1e-92f6-3ade6163db08	OB_EquipementHT_MilieuIsolant	TEXT		10	1	Milieu isolant. Equivalent anglais : OB_HVEquipment_InsulatingMedium.	1
 PARAM	5b1d117c-70d1-56a3-a3a1-931ffcf256ca	OB_EquipementHT_TenueChocsFoudre	ELECTRICAL_POTENTIAL		10	1	Niveau d isolement (tenue aux chocs de foudre). Equivalent anglais : OB_HVEquipment_BasicInsulationLevel.	1
 PARAM	d2e9f698-f7f8-5898-9d82-bce15f07ab30	OB_MassifConduits_DispositionConduits	TEXT		10	1	Disposition des conduits. Equivalent anglais : OB_DuctBank_DuctArrangement.	1

@@ -109,7 +109,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Element_FinishColour` | Finish colour / Couleur de finition | Text, type | Free text; e.g. White RAL 9010 | Air Terminals, Casework, Furniture, Furniture Systems, Plumbing Fixtures | Design review / authoring, Visualisation and photometric rendering | 300 |
 | `OB_Damper_FireResistanceRating` | Fire-resistance rating / Degré de résistance au feu | Text, type | Pattern; e.g. `1.5 h`, `1 h` | Duct Accessories | Optional (off unless the owner switches it on), for tags; the requirement is the minutes parameter | 300 |
 | `OB_Element_FireResistanceRating_min` | Fire-resistance rating (min) / Degré de résistance au feu (min) | Integer, type | `0`, `20`, `30`, `45`, `60`, `90`, `120`, `180`, `240` (0 = no rating required) | Areas, Ceilings, Curtain Panels, Curtain Wall Mullions, Floors, HVAC Zones +10 | Code and accessibility compliance checking, Design review / authoring, Facility management / maintenance | 300 |
-| `OB_Element_WeightGross` | Gross weight / Poids brut | Number, type | > 0 kg; e.g. 1850 | Electrical Equipment, Floors, Food Service Equipment, Lighting Fixtures, Mechanical Equipment, Medical Equipment +5 | 3D coordination / clash avoidance, Cost estimating, Design review / authoring, Prefabrication / digital fabrication | 350 |
+| `OB_Element_MassGross` | Gross weight / Poids brut | Number, type | > 0 kg; e.g. 1850 | Electrical Equipment, Floors, Food Service Equipment, Lighting Fixtures, Mechanical Equipment, Medical Equipment +5 | 3D coordination / clash avoidance, Cost estimating, Design review / authoring, Prefabrication / digital fabrication | 350 |
 | `OB_Asset_InstallationDate` | Installation date / Date d'installation | Date (text), instance | YYYY-MM-DD; e.g. `2027-05-14` | Casework, Communication Devices, Curtain Panels, Curtain Wall Mullions, Data Devices, Doors +31 | Asset register, Facility management / maintenance, Handover / record model | 500 |
 | `OB_Element_MountingType` | Mounting type / Type de montage | Code list (text), type | `CABLESPANNED`, `FREESTANDING`, `POLE_SIDE`, `POLE_TOP`, `RECESSED`, `SURFACE`, `SUSPENDED`, `TRACKMOUNTED`, `FLATFLUSH`, `LAYIN`, `BACKTOWALL`, `COUNTERTOP` (+15 more) | Air Terminals, Lighting Fixtures, Mechanical Equipment, Plumbing Fixtures | 3D coordination / clash avoidance, Cost estimating, Design review / authoring | 300 |
 | `OB_Asset_OwnerIdentifier` | Owner asset identifier / Identifiant d'actif du propriétaire | Identifier (text), instance | Pattern; e.g. `AHU-0003`, `P-CHW-001` | Casework, Communication Devices, Curtain Panels, Curtain Wall Mullions, Data Devices, Doors +30 | Asset register, Facility management / maintenance | 500 |
@@ -150,7 +150,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `Volume` (built-in) | Volume / Volume | Volume, instance | > 0 m³; e.g. 173 | Areas, Floors, Rooms, Spaces, Structural Columns, Structural Foundations +2 | Cost estimating, Energy and load analysis, Quantity take-off | 300 |
 | `OB_Ceiling_Accessible` | Accessible (demountable) ceiling / Plafond démontable | Yes/No, type | `Yes`, `No` | Ceilings | 3D coordination / clash avoidance, Facility management / maintenance | 300 |
 | `OB_Assembly_AcousticRating` | Acoustic rating (STC / ASTC) / Indice de transmission du son | Text, type | Pattern; e.g. `STC 50`, `STC 45` | Curtain Panels, Curtain Wall Mullions, Doors, Floors, Structural Foundations, Walls +1 | Optional (off unless the owner switches it on), for tags; the requirement is `OB_Assembly_STC` | 300 |
-| `OB_Fenestration_AirLeakageRate` | Air leakage rate / Taux d'infiltration d'air | Number, type | > 0 L/(s·m²); e.g. 0.3 | Curtain Panels, Curtain Wall Mullions, Walls, Windows | Energy and load analysis | 300 |
+| `OB_Fenestration_AirInfiltrationRate` | Air leakage rate / Taux d'infiltration d'air | Number, type | > 0 L/(s·m²); e.g. 0.3 | Curtain Panels, Curtain Wall Mullions, Walls, Windows | Energy and load analysis | 300 |
 | `OB_Assembly_ASTC` | Apparent sound transmission class (ASTC) / Indice de transmission du son apparent (ITSA) | Integer, type | Whole number 20 to 80; e.g. 47 | Floors, Structural Foundations, Walls | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_Door_BarrierFree` | Barrier-free (accessible) / Sans obstacles | Yes/No, type | `Yes`, `No` | Doors | Code and accessibility compliance checking | 300 |
 | `OB_Element_BarrierFree` | Barrier-free features / Conception sans obstacles | Yes/No, type | `Yes`, `No` | Areas, Floors, Landings, Ramps, Rooms, Runs +3 | Code and accessibility compliance checking | 300 |
@@ -162,7 +162,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Ceiling_System` | Ceiling system / Système de plafond | Text, type | Free text; e.g. 600x600 mineral fibre on 24 mm grid | Ceilings | Cost estimating, Design review / authoring, Facility management / maintenance | 300 |
 | `OB_Assembly_CombustibleConstruction` | Combustible construction / Construction combustible | Yes/No, type | `Yes`, `No` | Ceilings, Walls | Code and accessibility compliance checking | 300 |
 | `OB_CurtainWall_System` | Curtain wall system / Système de mur-rideau | Text, type | Free text; e.g. Unitized, 150 mm thermally broken aluminium | Curtain Panels, Curtain Wall Mullions, Walls | Cost estimating, Design review / authoring | 300 |
-| `OB_Guard_LoadLineDesign` | Design load / Charge de calcul | Number, type | > 0 kN/m; e.g. 0.75 | Railings | Code and accessibility compliance checking, Design review / authoring | 300 |
+| `OB_Guard_LoadLineHorizontal` | Design load / Charge de calcul | Number, type | > 0 kN/m; e.g. 0.75 | Railings | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_Room_SetPointHeating` | Heating set-point / Consigne de chauffage | Number (°C), instance | e.g. `21` | Areas, Rooms, Spaces | Commissioning, Energy and load analysis | 300 |
 | `OB_Room_SetPointCooling` | Cooling set-point / Consigne de climatisation | Number (°C), instance | e.g. `24` | Areas, Rooms, Spaces | Commissioning, Energy and load analysis | 300 |
 | `OB_Wall_ExtendsToStructure` | Extends to structure / Jusqu'à la structure | Yes/No, type | `Yes`, `No` | Walls | 3D coordination / clash avoidance, Code and accessibility compliance checking, Cost estimating | 300 |
@@ -197,11 +197,11 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Stair_PartOfExit` | Part of an exit / Fait partie d'une issue | Yes/No, instance | `Yes`, `No` | Landings, Ramps, Runs, Stairs | Code and accessibility compliance checking | 300 |
 | `OB_Fenestration_PerformanceClass` | Performance class (NAFS) / Classe de performance (NAFS) | Text, type | Pattern; e.g. `CW-PG50`, `LC-PG35` | Curtain Panels, Curtain Wall Mullions, Walls, Windows | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_Room_AreaProgram` | Program area / Superficie au programme | Area, instance | > 0 m²; e.g. 65 | Areas, Rooms, Spaces | Design review / authoring, Space management | 200 |
-| `OB_Elevator_LoadRated` | Rated load / Charge nominale | Number, type | > 0 kg; e.g. 1600 | Specialty Equipment, Vertical Circulation | Code and accessibility compliance checking, Design review / authoring | 200 |
+| `OB_Elevator_CarLoadRated` | Rated load / Charge nominale | Number, type | > 0 kg; e.g. 1600 | Specialty Equipment, Vertical Circulation | Code and accessibility compliance checking, Design review / authoring | 200 |
 | `OB_Elevator_PassengersRated` | Rated passengers / Nombre de passagers | Integer, type | ≥ 1; e.g. 21 | Specialty Equipment, Vertical Circulation | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_Elevator_SpeedRated` | Rated speed / Vitesse nominale | Number, type | > 0 m/s; e.g. 1.75 | Specialty Equipment, Vertical Circulation | Design review / authoring, Energy and load analysis | 300 |
+| `OB_Elevator_CarSpeedRated` | Rated speed / Vitesse nominale | Number, type | > 0 m/s; e.g. 1.75 | Specialty Equipment, Vertical Circulation | Design review / authoring, Energy and load analysis | 300 |
 | `OB_Elevator_RegulatorNumber` | Regulator device number / Numéro d'enregistrement de l'appareil | Text, instance | Free text; e.g. TSSA-EL-004512 | Specialty Equipment, Vertical Circulation | Asset register, Facility management / maintenance, Handover / record model | 500 |
-| `OB_Room_IlluminanceRequired` | Required illuminance (space) / Éclairement requis (local) | Number, instance | > 0 lx; e.g. 500 | Areas, Rooms, Spaces | Lighting / daylighting analysis | 300 |
+| `OB_Room_IlluminanceMaintained` | Required illuminance (space) / Éclairement requis (local) | Number, instance | > 0 lx; e.g. 500 | Areas, Rooms, Spaces | Lighting / daylighting analysis | 300 |
 | `OB_Sign_RetroreflectiveSheeting` | Retroreflective sheeting / Pellicule rétroréfléchissante | Text, type | Pattern; e.g. `ASTM D4956 Type XI`, `ASTM D4956 Type III` | Generic Models, Signage, Specialty Equipment | Code and accessibility compliance checking, Cost estimating | 300 |
 | `OB_Roof_MembraneSystem` | Roofing membrane system / Système de membrane de toiture | Text, type | Free text; e.g. 2-ply SBS modified bitumen | Roofs | Cost estimating, Facility management / maintenance | 300 |
 | `OB_Door_SecurityRating` | Security rating / Cote de sécurité | Text, type | Free text; e.g. Owner level 2 | Doors | Design review / authoring, Facility management / maintenance | 350 |
@@ -248,8 +248,8 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Concrete_ExposureClass` | Concrete exposure class / Classe d'exposition | Code list (text), type | `C-XL`, `C-1`, `C-2`, `C-3`, `C-4`, `F-1`, `F-2`, `N`, `A-XL`, `A-1`, `A-2`, `A-3` (+4 more) | Floors, Structural Columns, Structural Foundations, Structural Framing, Walls | Code and accessibility compliance checking, Cost estimating, Design review / authoring | 300 |
 | `OB_Structure_DelegatedDesign` | Delegated (supplier) design / Conception déléguée | Yes/No, type | `Yes`, `No` | Structural Framing, Structural Trusses | Cost estimating, Design review / authoring | 300 |
 | `OB_Pile_ResistanceAxialDesign` | Design axial resistance / Résistance axiale pondérée | Number, type | > 0 kN; e.g. 2400 | Structural Foundations | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_Footing_ResistanceBearingDesign` | Design bearing resistance / Résistance pondérée du sol | Number, instance | > 0 kPa; e.g. 225 | Structural Foundations | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_Floor_LoadLiveDesign` | Design live load / Surcharge d'utilisation | Number, instance | > 0 kPa; e.g. 4.8 | Floors, Structural Foundations | Code and accessibility compliance checking, Design review / authoring, Facility management / maintenance | 300 |
+| `OB_Footing_ResistanceBearingFactored` | Design bearing resistance / Résistance pondérée du sol | Number, instance | > 0 kPa; e.g. 225 | Structural Foundations | Code and accessibility compliance checking, Design review / authoring | 300 |
+| `OB_Floor_LoadLiveSpecified` | Design live load / Surcharge d'utilisation | Number, instance | > 0 kPa; e.g. 4.8 | Floors, Structural Foundations | Code and accessibility compliance checking, Design review / authoring, Facility management / maintenance | 300 |
 | `OB_Pile_DiameterSection` | Diameter / section / Diamètre ou section | Text, type | Pattern; e.g. `610 dia.`, `HP310x110` | Structural Foundations | Cost estimating, Quantity take-off | 200 |
 | `OB_RetainingWall_Drainage` | Drainage provisions / Dispositif de drainage | Multiline text, type | Free text; e.g. Perforated drain and free-draining backfill | Walls | Design review / authoring, Facility management / maintenance | 300 |
 | `OB_Beam_FireProtection` | Fire protection / Protection incendie | Text, type | Free text; e.g. Intumescent, 1 h | Structural Framing | Code and accessibility compliance checking, Cost estimating | 300 |
@@ -259,7 +259,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Rebar_Grade` | Reinforcement grade / Nuance de l'armature | Text, type | Pattern; e.g. `CSA G30.18 400W`, `CSA G30.18 500W` | Structural Area Reinforcement, Structural Fabric Reinforcement, Structural Rebar | Cost estimating, Design review / authoring | 300 |
 | `OB_Concrete_ReinforcementRatio` | Reinforcement ratio / Taux d'armature | Number, type | > 0 kg/m³; e.g. 180 | Floors, Structural Area Reinforcement, Structural Columns, Structural Fabric Reinforcement, Structural Foundations, Structural Framing +2 | Cost estimating, Quantity take-off | 200 |
 | `OB_Structure_Span` | Span / Portée | Length, instance | > 0 mm; e.g. 9000 | Floors, Structural Framing | Design review / authoring | 200 |
-| `OB_Rebar_MassTotal` | Total mass / Masse totale | Number, instance | > 0 kg; e.g. 1840 | Structural Area Reinforcement, Structural Fabric Reinforcement, Structural Rebar | Cost estimating, Quantity take-off | 350 |
+| `OB_Rebar_Mass` | Total mass / Masse totale | Number, instance | > 0 kg; e.g. 1840 | Structural Area Reinforcement, Structural Fabric Reinforcement, Structural Rebar | Cost estimating, Quantity take-off | 350 |
 | `OB_RetainingWall_System` | Wall system / Type de mur de soutènement | Text, type | Free text; e.g. Cast-in-place cantilever | Walls | Cost estimating, Design review / authoring | 200 |
 
 ### 04 Mechanical (60)
@@ -441,7 +441,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Earthworks_VolumeCutFill` | Cut / fill volumes / Volumes de déblai / remblai | Volume, instance | > 0 m³; e.g. 3200 | Site, Topography, Toposolid | Cost estimating, Quantity take-off | 300 |
 | `OB_Chamber_Depth` | Depth / Profondeur | Length, instance | > 0 m; e.g. 3.4 | Generic Models, Plumbing Equipment | Cost estimating, Quantity take-off | 300 |
 | `OB_Utility_DepthCover` | Depth of cover / Profondeur de recouvrement | Length, instance | > 0 mm; e.g. 1800 | Pipes | Code and accessibility compliance checking, Design review / authoring | 300 |
-| `OB_Road_SpeedDesign` | Design speed / Vitesse de base | Number, instance | > 0 km/h; e.g. 80 |  | Code and accessibility compliance checking, Design review / authoring | 200 |
+| `OB_Road_SpeedGeometricDesign` | Design speed / Vitesse de base | Number, instance | > 0 km/h; e.g. 80 |  | Code and accessibility compliance checking, Design review / authoring | 200 |
 | `OB_Chamber_DropStructure` | Drop structure / Chute (regard de chute) | Yes/No, instance | `Yes`, `No` | Generic Models, Plumbing Equipment | Design review / authoring | 300 |
 | `OB_RoadBarrier_EndTerminal` | End terminal / Extrémité | Text, type | Free text; e.g. Energy-absorbing terminal |  | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_Utility_StructureFromTo` | From / to structure / Regard amont / aval | Text, instance | Pattern; e.g. `MH-12 to MH-13`, `CB-4 to MH-2` | Pipes | Asset register, Design review / authoring | 300 |
@@ -450,7 +450,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Chamber_ElevationInvert` | Invert elevation(s) / Élévation(s) du radier | Length, instance | any m; e.g. 97.820 | Generic Models, Plumbing Equipment | 3D coordination / clash avoidance, Design review / authoring, Handover / record model | 300 |
 | `OB_Road_LaneWidth` | Lane width / Largeur de voie | Length, instance | > 0 m; e.g. 3.5 |  | Code and accessibility compliance checking, Design review / authoring | 300 |
 | `OB_PavementLayer_Function` | Layer function / Fonction de la couche | Code list (text), type | `SURFACE_COURSE`, `BINDER_COURSE`, `BASE`, `SUBBASE`, `SUBGRADE` |  | Cost estimating, Design review / authoring | 200 |
-| `OB_PavementLayer_Mass` | Layer mass / Masse de la couche | Number, instance | > 0 t; e.g. 985 |  | Cost estimating, Quantity take-off | 300 |
+| `OB_PavementLayer_MassTotal` | Layer mass / Masse de la couche | Number, instance | > 0 t; e.g. 985 |  | Cost estimating, Quantity take-off | 300 |
 | `OB_PavementLayer_Thickness` | Layer thickness / Épaisseur de la couche | Length, type | > 0 mm; e.g. 50 |  | Cost estimating, Design review / authoring, Handover / record model | 200 |
 | `OB_PavementLayer_Volume` | Layer volume / Volume de la couche | Volume, instance | > 0 m³; e.g. 420 |  | Cost estimating, Quantity take-off | 300 |
 | `OB_PavementLayer_MixSpecification` | Mix / material specification / Enrobé / matériau | Text, type | Free text; e.g. HMA surface course, PG 58-28 |  | Cost estimating | 300 |
@@ -473,7 +473,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 
 | Parameter | Label EN / FR | Type | Accepted values | Revit categories | BIM uses | From LOD |
 | --- | --- | --- | --- | --- | --- | --- |
-| `OB_RailSignal_SpeedApproach` | Approach speed / Vitesse d'approche | Number, instance | > 0 km/h; e.g. 70 |  | Design review / authoring | 300 |
+| `OB_RailSignal_SpeedOnApproach` | Approach speed / Vitesse d'approche | Number, instance | > 0 km/h; e.g. 70 |  | Design review / authoring | 300 |
 | `OB_Track_BallastDepth` | Ballast depth / Épaisseur du ballast | Length, instance | > 0 mm; e.g. 300 |  | Cost estimating, Quantity take-off | 300 |
 | `OB_Track_Ballasted` | Ballasted track / Voie ballastée | Yes/No, instance | `Yes`, `No` |  | Cost estimating, Design review / authoring | 200 |
 | `OB_Track_Cant` | Cant (superelevation) / Dévers | Length, instance | ≥ 0 and ≤ 200 mm; e.g. 75 |  | Design review / authoring | 300 |
@@ -484,7 +484,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_BridgeBearing_MovementTransverseDesign` | Design movement, transverse / Déplacement de calcul, transversal | Number (mm), type | e.g. `10` | Generic Models, Structural Connections | Design review / authoring, Facility management / maintenance | 300 |
 | `OB_BridgeBearing_DisplacementAccommodated` | Displacement accommodated / Déplacement permis | Yes/No, type | `Yes`, `No` | Generic Models, Structural Connections | Design review / authoring | 300 |
 | `OB_Turnout_RadiusDiverging` | Diverging radius / Rayon de la voie déviée | Length, type | > 0 m; e.g. 190 |  | Design review / authoring | 300 |
-| `OB_Turnout_SpeedDiverging` | Diverging speed / Vitesse en voie déviée | Number, type | > 0 km/h; e.g. 40 |  | Design review / authoring | 300 |
+| `OB_Turnout_SpeedDivergingMax` | Diverging speed / Vitesse en voie déviée | Number, type | > 0 km/h; e.g. 40 |  | Design review / authoring | 300 |
 | `OB_Platform_EdgeOffsetTrack` | Edge offset from track / Distance du bord à l'axe de la voie | Length, instance | > 0 mm; e.g. 1600 | Floors, Structural Foundations | 3D coordination / clash avoidance, Code and accessibility compliance checking, Design review / authoring, Handover / record model | 300 |
 | `OB_Catenary_ElectricalClearance` | Electrical clearance / Distance d'isolement | Length, type | > 0 mm; e.g. 250 |  | 3D coordination / clash avoidance, Code and accessibility compliance checking | 300 |
 | `OB_Track_FasteningSystem` | Fastening system / Système d'attache | Text, type | Free text; e.g. Elastic clip on tie plate |  | Cost estimating, Facility management / maintenance | 300 |
@@ -492,7 +492,7 @@ The add-in is written but not yet built or tested. A Revit MCP tool using the sa
 | `OB_Turnout_Hand` | Hand / Sens de déviation | Code list (text), instance | `LEFTDEVIATION`, `LEFT_LEFTDEVIATION`, `LEFT_RIGHTDEVIATION`, `RIGHTDEVIATION`, `RIGHT_LEFTDEVIATION`, `RIGHT_RIGHTDEVIATION`, `SYMETRIC`, `OTHER`, `NOTKNOWN`, `UNSET` |  | Design review / authoring | 200 |
 | `OB_Bridge_InspectionElementReference` | Inspection element reference / Élément d'inspection | Text, type | Free text; e.g. OSIM 201-GIRDER | Floors, Generic Models, Structural Columns, Structural Connections, Structural Foundations, Structural Framing +1 | Asset register, Facility management / maintenance | 500 |
 | `OB_Tunnel_DiameterInternal` | Internal diameter / Diamètre intérieur | Length, type | > 0 mm; e.g. 5800 |  | Design review / authoring | 200 |
-| `OB_Track_SpeedLine` | Line speed / Vitesse de la ligne | Number, instance | > 0 km/h; e.g. 80 |  | Design review / authoring | 200 |
+| `OB_Track_SpeedLineMax` | Line speed / Vitesse de la ligne | Number, instance | > 0 km/h; e.g. 80 |  | Design review / authoring | 200 |
 | `OB_Tunnel_LiningThickness` | Lining thickness / Épaisseur du revêtement | Length, type | > 0 mm; e.g. 300 |  | Cost estimating, Design review / authoring | 200 |
 | `OB_RailSignal_AspectCount` | Number of lamps / aspects / Nombre de feux | Integer, type | ≥ 1; e.g. 3 |  | Cost estimating, Design review / authoring | 300 |
 | `OB_Platform_HeightAboveRail` | Platform height above rail / Hauteur du quai au-dessus du rail | Length, instance | > 0 mm; e.g. 915 | Floors, Structural Foundations | Code and accessibility compliance checking, Design review / authoring, Handover / record model | 300 |

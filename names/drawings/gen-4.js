@@ -496,12 +496,12 @@ P.OB_Element_Prefabricated = svg(`${p('wall', 'M6,90H154')}
   ${p('thin dash', 'M113,41h34v23h-34z')}
   ${check(30, 30, 1.4)}`);
 /* -- weights -- */
-P.OB_Element_WeightGross = svg(`
+P.OB_Element_MassGross = svg(`
   ${p('thin', 'M80,4V12M74,18a6,6 0 1 0 6,-6M80,24L48,44M80,24L112,44')}
   ${r('wall surf', 44, 44, 72, 36, null, 2)}${ci('wall', 96, 62, 11)}${ci('thin', 96, 62, 3)}${p('thin', 'M52,52h22M52,58h22M52,64h22M52,70h22')}
   ${p('hl a-fade', 'M64,84V104M59.5,99l4.5,5l4.5,-5', .3)}
   ${tok(76, 100, '1850 kg', 'hl start', .8)}`);
-P.OB_Rebar_MassTotal = svg(`${bars('hl a-draw', .1)}
+P.OB_Rebar_Mass = svg(`${bars('hl a-draw', .1)}
   ${at(128, 48, g('a-pop o-b', G.weight('hl fill-hl'), .9), 1.3)}
   ${tok(130, 78, '1840 kg', 'hl sm', 1.3)}`);
 P.Quantity = svg(`${bars('wall')}
@@ -547,9 +547,9 @@ P.OB_Pavement_Thickness = svg(`${pav([0, 3])}
   ${dimV(27, 40, 96, { ext1: [34, 22], ext2: [34, 22], d: .7 })}${tok(13, 71.4, '450', 'hl', 1.3)}`);
 P.OB_PavementLayer_Volume = svg(`${pav([0, 1])}
   ${tok(92, 16, '420 m³', 'hl', 1.2)}${p('ext a-fade', 'M92,20V30', 1.1)}`);
-P.OB_PavementLayer_Mass = svg(`${pav([0, 1])}
+P.OB_PavementLayer_MassTotal = svg(`${pav([0, 1])}
   ${at(17, 60, g('a-pop o-b', G.weight('hl fill-hl'), .9), 1.2)}
-  ${tok(17, 88, '985 t', 'hl sm', 1.3)}`);
+  ${tok(17, 88, '985 000 kg', 'hl sm', 1.3)}`);
 P.OB_Bridge_InspectionElementReference = svg(`${bridge()}
   ${g('a-fade', r('hl fill-hl', 97, 47, 14, 5) + r('hl fill-hl', 100, 52, 8, 40), .3)}
   ${p('ext a-draw', 'M108,66L122,60', .7)}

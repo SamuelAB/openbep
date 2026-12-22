@@ -37,13 +37,13 @@ PARAM	2c481dff-9bf6-5dbe-8833-9cfc9603198d	OB_Element_FinishColour	TEXT		1	1	Fin
 PARAM	13209d38-32a4-567c-8bf6-a53e967e1d0e	OB_Element_FireResistanceRating_min	INTEGER		1	1	Fire-resistance rating (min). Fire-resistance rating of the assembly, in minutes: 0 (no rating required), 20, 30, 45, 60, 90, 120, 180 or 240. Blank means not filled in.	1
 PARAM	6b06180d-f935-590a-92b3-e37dd75651c1	OB_Element_InfoSource	TEXT		1	1	Information source. Where the element's data came from: the model, drawing or survey, and the tool that converted it. Optional: asked only when the owner switches it on.	1
 PARAM	ec4558ad-ce49-56da-b40e-83fe1763f15e	OB_Element_InfoStatus	TEXT		1	1	Information status (stamped / converted / unknown). Whether the element's data was approved and stamped by its designer (STAMPED), mapped from an older model and not yet checked (CONVERTED), or of unknown origin (UNKNOWN). Optional: asked only when t	1
+PARAM	2e9316ff-4599-5e89-b95d-b3f581f770a0	OB_Element_MassGross	MASS		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
 PARAM	585b4525-988e-5c49-82f0-7b546569678d	OB_Element_MountingType	TEXT		1	1	Mounting type. How the luminaire is mounted.	1
 PARAM	a6afab28-0e85-54bc-8860-f488ed95dcda	OB_Element_PositionAccuracy	LENGTH		1	1	Positional accuracy (as-built) (mm). Stated accuracy of the recorded position at LOD 500 (see USIBD LOA).	1
 PARAM	9b8fa392-4d48-5e4b-850d-088bdd88e2cf	OB_Element_Prefabricated	YESNO		1	1	Prefabricated (true/false). Whether the element is fabricated off site.	1
 PARAM	c92c166d-e139-58e3-aa52-660eed9b2fbc	OB_Element_SpecificationSection	TEXT		1	1	Specification section. Specification section the type follows (OpenBEP addition).	1
 PARAM	ffb72067-ab25-5285-9500-f0039157b8df	OB_Element_StampedBy	TEXT		1	1	Stamped by. Designer of record who approved the element's data, and the firm. Optional: asked only when the owner switches it on.	1
 PARAM	f7c3791b-32a0-542a-8b8b-11766dd8731d	OB_Element_StampedDate	TEXT		1	1	Stamped on (date). Date the element's data was approved, written as YYYY-MM-DD. Optional: asked only when the owner switches it on.	1
-PARAM	08ef7bf2-c79a-532b-9063-f7ec8033113f	OB_Element_WeightGross	NUMBER		1	1	Gross weight (kg). Shipping / operating weight used for structure, rigging and prefab logistics.	1
 PARAM	3847ad52-db70-5c4e-94d1-0df52fca7700	OB_Equipment_AutomationReference	TEXT		1	1	Building automation (BAS) reference. Controller / point name prefix linking the element to the building automation system. Owner property set.	1
 PARAM	d6932ee8-81ba-5d18-bab1-32e48aa925b7	OB_Equipment_EnergySource	TEXT		1	1	Energy source / fuel. Fuel or energy source used by the equipment.	1
 PARAM	775843fc-63ca-551d-b4b4-73ebcbbd3425	OB_Site_FireStationDriveTime	NUMBER		1	1	Drive time from the nearest fire station (min). Road time in minutes from the nearest fire station that serves the site. Decides whether the fire department response counts as slow in the spatial separation rules (NBC 9.10.14.3 and 9.10.15.3).	1
@@ -98,15 +98,15 @@ PARAM	db6f3635-e82f-54a7-96c2-3828cf295ca0	OB_Element_BarrierFree	YESNO		2	1	Bar
 PARAM	c16bb367-ce4d-503f-8f5a-69b7aa25651d	OB_Element_SupplyInstallResponsibility	TEXT		2	1	Supply / install responsibility. Who supplies and who installs the item (owner / contractor). Owner property set.	1
 PARAM	f5bbfd41-7588-589d-b2cd-38bf1d97da43	OB_Elevator_CarDepthClear	LENGTH		2	1	Car clear depth (mm). Clear depth inside the car.	1
 PARAM	e9874fb5-2959-5250-8ee9-ddfbe2952d53	OB_Elevator_CarHeightClear	LENGTH		2	1	Car clear height (mm). Clear height inside the car.	1
+PARAM	94216317-174b-59d1-9478-6587f58a2f75	OB_Elevator_CarLoadRated	MASS		2	1	Rated load (kg). Rated load of the car.	1
+PARAM	f01c8f60-9d40-5743-95cb-d6eb7e781497	OB_Elevator_CarSpeedRated	HVAC_VELOCITY		2	1	Rated speed (m/s). Rated car or step speed.	1
 PARAM	ea8cbb13-211f-5a02-95c6-c32915739595	OB_Elevator_CarWidthClear	LENGTH		2	1	Car clear width (mm). Clear width inside the car.	1
 PARAM	806e7f01-5f53-518e-a3a4-17a34891ae92	OB_Elevator_FirefighterUse	YESNO		2	1	Firefighters' elevator. Elevator is designated for firefighter use.	1
-PARAM	2fdefe71-86bf-5bf0-ab8a-38da97216a78	OB_Elevator_LoadRated	NUMBER		2	1	Rated load (kg). Rated load of the car.	1
 PARAM	4155e959-5e7b-5118-9b83-bf0b2b8e1607	OB_Elevator_PassengersRated	NUMBER		2	1	Rated passengers. Rated number of passengers.	1
 PARAM	23430a9a-1a37-5684-abdf-347141085447	OB_Elevator_RegulatorNumber	TEXT		2	1	Regulator device number. Device number issued by the provincial regulator.	1
-PARAM	d5e151bd-d7df-5858-a1d3-b445088ccdd5	OB_Elevator_SpeedRated	NUMBER		2	1	Rated speed (m/s). Rated car or step speed.	1
 PARAM	ba84792c-fc69-56ed-a563-17e895716a3d	OB_Elevator_StopsOpenings	TEXT		2	1	Stops / openings. Number of stops and opening arrangement.	1
 PARAM	d08e8dcb-6bc5-597b-897f-d22686ba4307	OB_Equipment_UtilityConnections	MULTILINETEXT		2	1	Utility connections. Services the equipment needs.	1
-PARAM	4ed04b09-c214-58b8-90b1-c35240068349	OB_Fenestration_AirLeakageRate	NUMBER		2	1	Air leakage rate (L/(s m2)). Tested air infiltration of the assembly.	1
+PARAM	d188b2ee-e19c-5366-9c52-1f87a218acbf	OB_Fenestration_AirInfiltrationRate	HVAC_AIRFLOW_DENSITY		2	1	Air leakage rate (L/(s m2)). Tested air infiltration of the assembly.	1
 PARAM	d1b197bc-ffec-5562-b4a3-9940115981d5	OB_Fenestration_FrameMaterial	TEXT		2	1	Frame material. Material of the frame.	1
 PARAM	e59a022a-9805-5752-9046-d85bc9cd9468	OB_Fenestration_GlazingBirdFriendly	YESNO		2	1	Bird-friendly glazing. Glazing treated to reduce bird collisions (CSA A460). Owner property set.	1
 PARAM	33bd7261-596c-55f2-93f7-f89c192722ce	OB_Fenestration_GlazingMakeUp	TEXT		2	1	Glazing make-up. Glass layers, coatings, gas fill and treatment.	1
@@ -118,7 +118,7 @@ PARAM	fe453757-3caa-5f51-a145-373dbc1c84c0	OB_Furniture_DimensionsNominal	TEXT		
 PARAM	ae529ef4-ae36-5b03-b431-a5ba6f1bd3b6	OB_Furniture_SeismicRestraint	YESNO		2	1	Seismic restraint. Item is anchored for seismic loads.	1
 PARAM	6a1b3bd9-7964-5c0c-9679-07b4a0d3041d	OB_Guard_InfillOpeningMax	LENGTH		2	1	Largest opening through the infill (mm). Largest opening between balusters or through the infill. A guard must stop a 100 mm sphere (NBC 9.8.8.5).	1
 PARAM	20be391d-530e-572a-9fa6-cba0c929ef80	OB_Guard_InfillType	TEXT		2	1	Infill type. Infill between posts (pickets, glass, mesh).	1
-PARAM	39668d6f-941c-578e-889e-0d56029188ad	OB_Guard_LoadLineDesign	NUMBER		2	1	Design load (kN/m). Horizontal design load on the guard. Owner property set.	1
+PARAM	e4a3b553-d55f-5364-bcf0-f39c3a3f11e1	OB_Guard_LoadLineHorizontal	LINEAR_FORCE		2	1	Design load (kN/m). Horizontal design load on the guard. Owner property set.	1
 PARAM	c5ba4e15-94eb-54d6-a33f-cb141a895028	OB_Handrail_Diameter	LENGTH		2	1	Handrail diameter (mm). Outside diameter of the handrail (graspability).	1
 PARAM	4beacf1e-f633-5418-a881-de56b7639056	OB_Roof_MembraneSystem	TEXT		2	1	Roofing membrane system. Membrane type of the roof assembly.	1
 PARAM	df722f02-5e9c-5a90-84aa-d567a6cffd40	OB_Roof_SolarReflectanceIndex	NUMBER		2	1	Solar reflectance index (SRI). Initial SRI of the roof surface (heat-island credits). Owner property set.	1
@@ -126,7 +126,7 @@ PARAM	b6560eae-a610-559c-9e85-ba7f546ac8e4	OB_Room_AirflowOutdoor	HVAC_AIR_FLOW	
 PARAM	90894531-c866-5ff6-8829-a9b4b055d92d	OB_Room_AreaFloorGross	AREA		2	1	Gross floor area (m2). Measured gross floor area.	1
 PARAM	914c976b-e06a-5711-872a-244bf078a6da	OB_Room_AreaProgram	AREA		2	1	Program area (m2). Area required by the functional program.	1
 PARAM	1f6b2e54-f2d2-5d48-b6e4-3da96c6523a4	OB_Room_Classification	TEXT		2	1	Space classification. Owner or OmniClass space classification.	1
-PARAM	98c18fa0-2a6c-5b5c-bde6-5d4446922ca7	OB_Room_IlluminanceRequired	NUMBER		2	1	Required illuminance (space) (lx). Target maintained illuminance. Belongs to the SPACE, not the luminaire (SQI GRD lists 'Nombre de LUX' on the fixture).	1
+PARAM	3afb6118-f84e-56dc-b1c8-9d486bf76b9f	OB_Room_IlluminanceMaintained	ELECTRICAL_ILLUMINANCE		2	1	Required illuminance (space) (lx). Target maintained illuminance. Belongs to the SPACE, not the luminaire (SQI GRD lists 'Nombre de LUX' on the fixture).	1
 PARAM	e02594aa-8f93-560b-81d6-5bd606f81c6d	OB_Room_OccupantLoad	NUMBER		2	1	Occupant load. Design occupant load.	1
 PARAM	328e27c6-001d-5567-8ef1-e971fc5b5ea8	OB_Room_SetPointCooling	HVAC_TEMPERATURE		2	1	Cooling set-point ( C). Design room temperature in cooling season.	1
 PARAM	e983fce7-5343-5374-9318-a00337c1c72c	OB_Room_SetPointHeating	HVAC_TEMPERATURE		2	1	Heating set-point ( C). Design room temperature in heating season.	1
@@ -162,15 +162,15 @@ PARAM	b72070d1-0b8d-5e52-8eb1-7c83901042c2	OB_Concrete_ExposureClass	TEXT		3	1	C
 PARAM	b038ef9c-6860-5a13-9c58-b40597ef8236	OB_Concrete_ReinforcementRatio	MASS_DENSITY		3	1	Reinforcement ratio (kg/m3). Reinforcement mass per concrete volume (for cost before detailing).	1
 PARAM	f0bb0831-882f-57f1-a0cc-f1d589732a0b	OB_Floor_FramingSpacing	LENGTH		3	1	Framing spacing (floor) (mm). Centre-to-centre spacing of the studs, joists or rafters of the assembly (400, 600 mm). The fire-resistance and structural tables of the building code depend on it (NBC 9.10.3).	1
 PARAM	70f37962-7510-5085-a067-3a251cff5622	OB_Floor_IIC	INTEGER		3	1	Impact insulation class (IIC). Impact insulation class of the floor assembly, a whole number from 20 to 80.	1
-PARAM	4184e3e5-7ae3-5822-960b-2217fc11208f	OB_Floor_LoadLiveDesign	NUMBER		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
+PARAM	b598e933-ea30-5513-a2d0-4b2e3e0b6994	OB_Floor_LoadLiveSpecified	AREA_FORCE		3	1	Design live load (kPa). Specified live load used in design (NBC Part 4). Owner property set.	1
 PARAM	912f99b0-2db9-50d8-b6ad-1711d770c520	OB_Footing_DepthFrostProtection	LENGTH		3	1	Frost protection depth (mm). Minimum soil cover or insulation for frost protection. Owner property set.	1
-PARAM	b6390b17-cc67-5d5c-afd1-1dab02b87cfd	OB_Footing_ResistanceBearingDesign	NUMBER		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
+PARAM	11f42c19-a0ad-5089-b7f2-a2fbd36e8293	OB_Footing_ResistanceBearingFactored	AREA_FORCE		3	1	Design bearing resistance (kPa). Soil bearing value from the geotechnical report.	1
 PARAM	d272a21d-fb28-5c04-ac6f-7902a8d8037d	OB_Pile_DiameterSection	TEXT		3	1	Diameter / section. Pile diameter or section size.	1
 PARAM	b234954e-add0-554c-b024-1f8f2aa68684	OB_Pile_InstallationRecord	MULTILINETEXT		3	1	Installation record. As-installed length, set or refusal and test result reference.	1
 PARAM	3d23269b-b4ab-51ae-9f44-eee054baad64	OB_Pile_ResistanceAxialDesign	FORCE		3	1	Design axial resistance (kN). Factored axial resistance per pile.	1
 PARAM	e0b7d577-9272-5352-894f-66b1163f3a01	OB_Rebar_Coating	TEXT		3	1	Bar coating. Black, epoxy, galvanized or stainless.	1
 PARAM	55545201-1b83-5654-a392-0f205abce34d	OB_Rebar_Grade	TEXT		3	1	Reinforcement grade. Grade of reinforcing steel.	1
-PARAM	2074b832-f060-5a80-ab49-3d786ae1d317	OB_Rebar_MassTotal	NUMBER		3	1	Total mass (kg). Total mass of reinforcement for take-off.	1
+PARAM	cc833443-b74b-54f8-bc3d-48d87499c57e	OB_Rebar_Mass	MASS		3	1	Total mass (kg). Total mass of reinforcement for take-off.	1
 PARAM	3099b355-ea5f-5034-bb63-bd68e0647bd0	OB_RetainingWall_Drainage	MULTILINETEXT		3	1	Drainage provisions. Drainage behind the wall.	1
 PARAM	58f11950-4426-552c-8a8d-fd179878d4e3	OB_RetainingWall_System	TEXT		3	1	Wall system. Retaining system (cantilever, MSE, gabion, soldier pile ...).	1
 PARAM	69de4083-c60d-587a-8a17-14aa460136e4	OB_Roof_FramingSpacing	LENGTH		3	1	Framing spacing (roof) (mm). Centre-to-centre spacing of the studs, joists or rafters of the assembly (400, 600 mm). The fire-resistance and structural tables of the building code depend on it (NBC 9.10.3).	1
@@ -311,7 +311,7 @@ PARAM	0b2c5429-25bb-5228-ad5d-335a20311661	OB_Earthworks_VolumeCutFill	VOLUME		7
 PARAM	14bfe8a7-7a12-57a8-b6f5-286ca29aeb3a	OB_Parking_StallCount	NUMBER		7	1	Parking stalls. Number of stalls.	1
 PARAM	18aded89-9325-50af-b674-25112cb060e9	OB_Parking_Use	TEXT		7	1	Parking use. Stall use (standard, accessible, EV, visitor).	1
 PARAM	09b98d60-dbef-51c7-a81c-114d565bd476	OB_PavementLayer_Function	TEXT		7	1	Layer function. Surface, binder, base, subbase or subgrade layer.	1
-PARAM	91eb9560-30c6-5bc8-9eb2-4d5249bc4fba	OB_PavementLayer_Mass	NUMBER		7	1	Layer mass (t). Mass of the layer (asphalt tonnage).	1
+PARAM	1102ebd8-1ec4-5aca-9068-145e781d79fb	OB_PavementLayer_MassTotal	MASS		7	1	Layer mass (kg). Mass of the layer (asphalt tonnage).	1
 PARAM	f18a2d05-cde8-5aa9-8f47-17e2a2bfbf7b	OB_PavementLayer_MixSpecification	TEXT		7	1	Mix / material specification. Mix type, binder grade or aggregate gradation.	1
 PARAM	9de3f30c-cd70-587a-8658-5f38793279ab	OB_PavementLayer_Thickness	LENGTH		7	1	Layer thickness (mm). Nominal thickness of the layer.	1
 PARAM	d5a0179b-ca60-5101-9a2e-dec2dcbcffee	OB_PavementLayer_Volume	VOLUME		7	1	Layer volume (m3). Volume of the layer for take-off.	1
@@ -327,7 +327,7 @@ PARAM	ac4b9b34-dec3-5ad5-acfb-93548229f4fe	OB_RoadBarrier_PostSpacing	LENGTH		7	
 PARAM	e63529b1-bfd0-5481-a901-2db8e3e4133b	OB_RoadBarrier_SystemTestLevel	TEXT		7	1	Barrier system / test level. Barrier system and crash test level.	1
 PARAM	58c116ef-bfa3-5526-a06b-2ab532df18dd	OB_RoadBarrier_TransitionSection	YESNO		7	1	Transition section. Element is a transition between barrier systems.	1
 PARAM	b91ce417-f815-53cc-8826-458c8af29cf1	OB_Road_LaneWidth	LENGTH		7	1	Lane width (m). Through-lane width.	1
-PARAM	23ffc6f2-f68a-548d-b73e-3a56fdb4f58d	OB_Road_SpeedDesign	NUMBER		7	1	Design speed (km/h). Design speed of the road segment.	1
+PARAM	e0050249-65f3-55fb-81b6-746d8d72da81	OB_Road_SpeedGeometricDesign	SPEED		7	1	Design speed (km/h). Design speed of the road segment.	1
 PARAM	284b58a3-e6d0-5ec9-9ee7-1044f588e381	OB_Site_Area	AREA		7	1	Site area (m2). Total site area.	1
 PARAM	a11780d7-d2d9-5eb7-9c5d-ec56f0ecb5a8	OB_Site_CoordinateReferenceSystem	TEXT		7	1	Coordinate reference system. Horizontal datum and projection, and vertical datum.	1
 PARAM	a8046f31-b266-576d-816e-630dbbd3e594	OB_Site_GeotechnicalReport	TEXT		7	1	Geotechnical report. Reference of the geotechnical report and boreholes.	1
@@ -364,7 +364,7 @@ PARAM	264dbf66-2822-595c-b35e-040bc2ce63c3	OB_Platform_Length	LENGTH		8	1	Platfo
 PARAM	30c7c7c3-1e11-58b8-908d-e9dd31f6856c	OB_Platform_TactileWarningSurface	YESNO		8	1	Tactile warning surface. Platform edge has a tactile walking-surface indicator.	1
 PARAM	ba7232ab-c570-5a3e-b546-e43d8f1dc693	OB_RailSignal_AspectCount	NUMBER		8	1	Number of lamps / aspects. Number of lamps.	1
 PARAM	494fdf11-367b-5c03-b8a5-2bbfd5d8fbe0	OB_RailSignal_DistanceSightingRequired	LENGTH		8	1	Required sighting distance (m). Distance from which the aspect must be visible.	1
-PARAM	0fa773f9-346a-5c10-a049-97312de39636	OB_RailSignal_SpeedApproach	NUMBER		8	1	Approach speed (km/h). Approach speed used for sighting and braking.	1
+PARAM	41e2b68b-3e85-5fb7-9895-aed74649686c	OB_RailSignal_SpeedOnApproach	SPEED		8	1	Approach speed (km/h). Approach speed used for sighting and braking.	1
 PARAM	f3fa69cd-46df-5406-a329-0075757bb7a3	OB_RailSignal_Type	TEXT		8	1	Signal type. Signal function and indicator type.	1
 PARAM	e3d15252-5ce2-550b-9adf-9aa08844b388	OB_Track_BallastDepth	LENGTH		8	1	Ballast depth (mm). Ballast depth below the tie.	1
 PARAM	2aed055b-cdfb-5ceb-afd3-e63d02ef0e1d	OB_Track_Ballasted	YESNO		8	1	Ballasted track. Ballasted (true) or slab / embedded track (false).	1
@@ -374,7 +374,7 @@ PARAM	0e037835-6d6c-58c5-a785-97188c1e01d2	OB_Track_FasteningSystem	TEXT		8	1	Fa
 PARAM	e87155da-d0ca-57ba-9035-e18a062afb81	OB_Track_Gauge	LENGTH		8	1	Track gauge (mm). Nominal gauge.	1
 PARAM	c19b16e0-375a-511f-a2a4-32fe08fb441a	OB_Track_Identifier	TEXT		8	1	Track identifier. Track number or ID used by operations.	1
 PARAM	552a5fc5-e67e-5634-918e-d464b8ba1aef	OB_Track_RailSection	TEXT		8	1	Rail section. Rail profile designation.	1
-PARAM	8d6e7df5-1ed7-563b-bb2e-5948fc6cd854	OB_Track_SpeedLine	NUMBER		8	1	Line speed (km/h). Design or permitted speed. Owner property set.	1
+PARAM	fb32fa35-9a2c-545c-bea9-09c69a79bf65	OB_Track_SpeedLineMax	SPEED		8	1	Line speed (km/h). Design or permitted speed. Owner property set.	1
 PARAM	7452ba74-7590-598e-9e6c-1b5404873cb0	OB_Track_TieSpacing	LENGTH		8	1	Tie spacing (mm). Centre-to-centre tie spacing.	1
 PARAM	8e556cd4-bab5-58fa-9831-b09e62af58b0	OB_Track_TieType	TEXT		8	1	Tie / sleeper type. Tie type.	1
 PARAM	d35db36c-df72-587c-ad7e-5cd804269362	OB_Tunnel_DiameterInternal	LENGTH		8	1	Internal diameter (mm). Internal diameter of the lining.	1
@@ -384,14 +384,14 @@ PARAM	bc2b4763-7ae2-5304-bd39-9b0b4a65e4b7	OB_Tunnel_RingSegmentType	TEXT		8	1	R
 PARAM	a6ca1ea9-1ba2-51e6-99b6-9ca48cd0cc70	OB_Turnout_Hand	TEXT		8	1	Hand. Left or right hand.	1
 PARAM	de65821b-e12e-52ed-9faa-ae5d37252d2d	OB_Turnout_PointMachineCount	NUMBER		8	1	Point machines. Number of point machines.	1
 PARAM	9f16a2ec-38df-5d7f-b815-ee4bd5e94b22	OB_Turnout_RadiusDiverging	LENGTH		8	1	Diverging radius (m). Radius of the diverging route.	1
-PARAM	0cc867b9-1faa-5a94-8d37-1cee6cb0ca82	OB_Turnout_SpeedDiverging	NUMBER		8	1	Diverging speed (km/h). Maximum speed on the diverging route.	1
+PARAM	e356a61b-05db-5a0a-8bcb-8ee305aa8b2e	OB_Turnout_SpeedDivergingMax	SPEED		8	1	Diverging speed (km/h). Maximum speed on the diverging route.	1
 PARAM	c3685dd7-8873-580a-b06f-6a6673466f93	OB_Turnout_SwitchHeater	TEXT		8	1	Switch heater. Switch heater type (snow and ice).	1
 PARAM	527ee6d3-fbb0-5dfd-8588-02201b6697b3	OB_Turnout_Type	TEXT		8	1	Turnout type. Turnout designation.	1
 PARAM	aba1db6c-c7af-546a-8d50-998356efc560	OB_BaggageSystem_BeltHeightTop	LENGTH		9	1	Top of belt height (mm). Height of the conveying surface above finished floor, used to check clearances with structure, ceilings, doors and other services.	1
+PARAM	b180e862-f549-5c0f-aec4-9d2e37fe7476	OB_BaggageSystem_BeltSpeed	HVAC_VELOCITY		9	1	Conveyor speed (m/s). Design belt speed of the section.	1
 PARAM	eac1cd89-f8c2-52f4-b71e-03efbd874463	OB_BaggageSystem_BeltWidth	LENGTH		9	1	Belt width (mm). Width of the conveying surface.	1
 PARAM	fe52b86e-332d-5b46-ba5a-4f397ebacf90	OB_BaggageSystem_ControlZone	TEXT		9	1	Control zone. Motor control panel or control zone that powers and controls the section.	1
 PARAM	971bf4f1-ad06-5629-b1f3-e934e6773d24	OB_BaggageSystem_ConveyorSectionIdentifier	TEXT		9	1	Conveyor section ID. Identifier the controls use for the section, so the model, the control screens and the maintenance system name it the same way.	1
-PARAM	75abf27f-4ca2-59c6-8ec8-784eff61a6ca	OB_BaggageSystem_ConveyorSpeed	NUMBER		9	1	Conveyor speed (m/s). Design belt speed of the section.	1
 PARAM	85bbc28b-dec0-52d3-a830-6ed339c3b936	OB_BaggageSystem_Function	TEXT		9	1	Baggage system function. Role of the section in the baggage flow: check-in, collector, screening, sortation, make-up, early bag storage, transfer or reclaim.	1
 PARAM	22352da4-5c95-5e5f-a56a-c613c94dda2f	OB_BaggageSystem_ThroughputDesign	NUMBER		9	1	Design throughput (bags/h). Number of bags per hour the section is designed to carry.	1
 PARAM	63b59cd4-f5f9-5e0d-9430-41c1e383b265	OB_BoardingBridge_AircraftServed	TEXT		9	1	Aircraft served. Range of aircraft the bridge must reach, by aerodrome reference code letter or by aircraft model.	1
@@ -424,7 +424,7 @@ PARAM	a38ab021-be54-52fb-8f47-9fdcdc36a2c7	OB_Grounding_ResistanceMeasured	NUMBE
 PARAM	0b491de3-6466-57b3-b8cc-34944ce3641d	OB_HVEquipment_BasicInsulationLevel	ELECTRICAL_POTENTIAL		10	1	Basic insulation level (BIL) (kV). Lightning impulse withstand voltage.	1
 PARAM	11e01927-8e85-5299-ae3e-d097edc3d9e3	OB_HVEquipment_ClearancePhaseGround	LENGTH		10	1	Phase-to-ground clearance (mm). Minimum air distance between live parts and grounded parts that the design keeps.	1
 PARAM	1fe0d2a8-9ad8-56b6-ba47-62b349cb881b	OB_HVEquipment_CurrentWithstandShortTimeRated	ELECTRICAL_CURRENT		10	1	Rated short-time withstand current (kA). Fault current the equipment carries for its rated duration without damage.	1
-PARAM	cbab463b-7b88-5f60-9452-4ac931fa3f8c	OB_HVEquipment_InsulatingGasMass	NUMBER		10	1	Insulating gas mass (kg). Mass of insulating gas in the equipment as filled, for the gas inventory.	1
+PARAM	554ed9c5-eb39-51a5-bd87-092837451d43	OB_HVEquipment_GasMass	MASS		10	1	Insulating gas mass (kg). Mass of insulating gas in the equipment as filled, for the gas inventory.	1
 PARAM	12c4e41b-c491-552b-82a9-29cf27dc8bb8	OB_HVEquipment_InsulatingMedium	TEXT		10	1	Insulating medium. Gas, liquid or solid that insulates the live parts: SF6, vacuum, air, mineral oil, ester.	1
 PARAM	0462e0a2-1b64-5e73-87d1-7d973c154646	OB_HVEquipment_PhaseSpacing	LENGTH		10	1	Phase spacing (mm). Centre-to-centre distance between phases.	1
 PARAM	ea0d0329-6d8e-591d-b27b-27b171a02f09	OB_InstrumentTransformer_AccuracyClass	TEXT		10	1	Accuracy class. Metering or protection accuracy class.	1

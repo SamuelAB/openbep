@@ -209,9 +209,9 @@ P.OB_Elevator_CarWidthClear = carPlan(dimH(47, 113, 56, { text: '1600', ty: 49, 
 P.OB_Elevator_CarDepthClear = carPlan(dimV(72, 27, 83, { text: '2400', tcls: 'bare', d: .4 }));
 const carSec = (inner, sx = 30, fill = true) => `${cut(sx, 4, 8, 104)}${cut(sx + 92, 4, 8, 104)}${L('thin', `M${sx + 50},4V26M${sx + 46},4V26`)}${R('wall surf', sx + 16, 26, 68, 64)}${fill ? R('fill-hl a-fade', sx + 19, 30, 62, 56, D(.2)) : ''}${R('thin', sx + 19, 30, 62, 56)}${inner}`;
 P.OB_Elevator_CarHeightClear = svg(carSec(dimV(70, 30, 86, { text: '2400', tcls: 'bare', d: .4 })));
-P.OB_Elevator_LoadRated = svg(carSec(`<g class="a-rise"${D(.4)}>${L('hl fill-hl', 'M62,86L67,62H93L98,86Z')}${L('hl', 'M76,62a4,4 0 1 1 8,0')}</g>${tok(80, 48, '1600 kg', 'hl bare', 1.0)}${arrow(110, 62, 110, 82, 'hl', .8, 'a-fade')}`, 30, false));
+P.OB_Elevator_CarLoadRated = svg(carSec(`<g class="a-rise"${D(.4)}>${L('hl fill-hl', 'M62,86L67,62H93L98,86Z')}${L('hl', 'M76,62a4,4 0 1 1 8,0')}</g>${tok(80, 48, '1600 kg', 'hl bare', 1.0)}${arrow(110, 62, 110, 82, 'hl', .8, 'a-fade')}`, 30, false));
 P.OB_Elevator_PassengersRated = svg(carSec(`${[58, 69, 80, 91, 102].map((x, i) => person(x, 85, 'hl', ` style="--d:${n(.3 + i * .12)}s"`).replace(/class="hl"/g, 'class="hl a-pop"')).join('')}${tok(80, 49, '21', 'hl bare', 1.1)}`, 30, false));
-P.OB_Elevator_SpeedRated = svg(`${carSec(L('thin', 'M30,96V104M42,94V104M54,96V104M66,94V104M78,96V104'), 2, false)}${L('hl a-draw', 'M130,78V18', ` pathLength="1"${D(.3)}`)}${L('hl a-fade', 'M125,25L130,17L135,25', D(.8))}${tok(131, 96, '1.75 m/s', 'hl', 1.1)}`);
+P.OB_Elevator_CarSpeedRated = svg(`${carSec(L('thin', 'M30,96V104M42,94V104M54,96V104M66,94V104M78,96V104'), 2, false)}${L('hl a-draw', 'M130,78V18', ` pathLength="1"${D(.3)}`)}${L('hl a-fade', 'M125,25L130,17L135,25', D(.8))}${tok(131, 96, '1.75 m/s', 'hl', 1.1)}`);
 P.OB_Elevator_FirefighterUse = svg(`${carSec(`<g class="a-pop"${D(.5)}>${L('hl fill-hl', 'M40,72a16,17 0 0 1 32,0z')}${L('hl', 'M34,72H78M56,55v-5')}${L('hl thin', 'M51,72v-7l5,-3l5,3v7')}</g>`, 6, false)}${flame(130, 104, .8, .1)}${check(130, 46, 1.3)}`);
 // shaft section: one landing door per stop on the front side
 const stopsY = [100, 84, 68, 52, 36, 20];
@@ -237,7 +237,7 @@ P['Actual Run Width / Width'] = svg(`${cut(18, 6, 10, 100)}${cut(132, 6, 10, 100
   ${dimH(28, 132, 56, { text: '1100', ty: 50, d: .3 })}`);
 const guardSec = `${cut(8, 84, 96, 10)}${R('wall surf', 94, 30, 4, 54)}${C('wall surf', 96, 27, 3.5)}${L('thin', 'M92,84h8')}${C('thin', 96, 46, 1.6)}${C('thin', 96, 62, 1.6)}`;
 P['Railing Height'] = svg(`${guardSec}${dimV(120, 23.5, 84, { ext1: [101, 125], ext2: [106, 125], text: '1070', d: .3 })}`);
-P.OB_Guard_LoadLineDesign = svg(`${guardSec}${L('thin dash', 'M96,84L104,26')}${arrow(40, 27, 88, 27, 'hl', .3)}${L('hl thin a-fade', 'M30,20v14M24,22v10', D(.5))}${tok(60, 16, '0.75 kN/m', 'hl', 1.0)}`);
+P.OB_Guard_LoadLineHorizontal = svg(`${guardSec}${L('thin dash', 'M96,84L104,26')}${arrow(40, 27, 88, 27, 'hl', .3)}${L('hl thin a-fade', 'M30,20v14M24,22v10', D(.5))}${tok(60, 16, '0.75 kN/m', 'hl', 1.0)}`);
 P.OB_Handrail_Diameter = svg(`${cut(8, 6, 16, 100)}${L('wall', 'M24,84H70Q80,84 80,76M24,90H74Q86,90 86,76')}${C('fill-hl a-pop', 80, 56, 20, D(.2))}${C('hl', 80, 56, 20)}${L('thin', 'M76,56h8M80,52v8')}
   ${dimH(60, 100, 22, { ext1: [56, 17], ext2: [56, 17], text: '38', ty: 16, d: .5 })}`);
 const guardElev = `${cut(6, 100, 148, 7, 6)}${[22, 58, 94, 130].map(x => R('wall surf', x, 17, 6, 69)).join('')}${R('wall surf', 8, 12, 144, 5)}${R('wall surf', 8, 86, 144, 4)}${L('wall', 'M12,90V100M148,90V100')}`;

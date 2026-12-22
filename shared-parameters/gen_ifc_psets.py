@@ -25,7 +25,11 @@ REVIT = {'TEXT': 'Label', 'MULTILINETEXT': 'Text', 'YESNO': 'Boolean', 'INTEGER'
          'HVAC_TEMPERATURE': 'ThermodynamicTemperature', 'PIPING_TEMPERATURE': 'ThermodynamicTemperature',
          'ELECTRICAL_POWER': 'Power', 'HVAC_COOLING_LOAD': 'Power', 'HVAC_HEATING_LOAD': 'Power', 'ELECTRICAL_APPARENT_POWER': 'Power',
          'ELECTRICAL_CURRENT': 'ElectricCurrent', 'ELECTRICAL_POTENTIAL': 'ElectricVoltage',
-         'FORCE': 'Force', 'ANGLE': 'PlaneAngle', 'MASS_DENSITY': 'MassDensity'}
+         'FORCE': 'Force', 'ANGLE': 'PlaneAngle', 'MASS_DENSITY': 'MassDensity',
+         'MASS': 'Mass', 'SPEED': 'LinearVelocity', 'HVAC_VELOCITY': 'LinearVelocity', 'AREA_FORCE': 'PlanarForce',
+         'LINEAR_FORCE': 'LinearForce', 'ELECTRICAL_ILLUMINANCE': 'Illuminance',
+         # Air flow per area (L/s per m²) is a speed (m/s): IFC has no measure of its own for it.
+         'HVAC_AIRFLOW_DENSITY': 'LinearVelocity'}
 
 # Corrections to manifest rows, kept here because the manifest is generated.
 # The Revit name the exporter reads, where the manifest's name carries a note.
@@ -90,7 +94,8 @@ def main():
         if r['Shared or built-in'] != 'Shared' and dt == 'Real': dt = REVIT_UNIT.get(r['Unit'], dt)
         sc = 'type' if sc == 'type' else 'instance'
         own[sc][n] = dt
-        for ps, prop, tp, ents in standard(r['IFC target']):
+        # A flow per area does not fit the standard property, which is a total flow: it goes in the OpenBEP set only.
+        for ps, prop, tp, ents in standard(r['IFC target'] if r['Data type'] != 'HVAC_AIRFLOW_DENSITY' else ''):
             # Standard sets go on occurrences only, type parameters included: Revit also writes its common
             # Pset_* on the occurrence, and the same set on the type as well makes IDS checkers read the emptier copy.
             cl = classes(ents, 'instance')
