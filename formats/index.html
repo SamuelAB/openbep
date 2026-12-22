@@ -19,7 +19,7 @@
 <link rel="alternate" hreflang="fr" href="https://openbep.com/formats/fr/">
 <link rel="alternate" hreflang="ja" href="https://openbep.com/formats/ja/">
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=78f818a0">
-<link rel="stylesheet" href="../why/why.css?v=5e88d5c1">
+<link rel="stylesheet" href="../why/why.css?v=35818b28">
 <style>
   .claim{font-weight:600;margin:28px 0 4px}
   ol.steps li{margin:8px 0}
@@ -239,7 +239,7 @@
 <main class="wrap">
   <h1 data-i18n>A file format won't fix vague BIM</h1>
   <p class="lede" data-i18n><strong>An IFC or COBie file is a printout of the model. It is not a plan, and it goes stale.</strong></p>
-  <figure class="fmt-ill" aria-hidden="true">
+  <figure class="fmt-ill">
     <svg viewBox="0 0 560 260" aria-hidden="true" focusable="false">
       <defs><pattern id="fmt-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs>
       <rect width="560" height="260" fill="url(#fmt-gp)"/>
@@ -271,6 +271,7 @@
         <text class="off" x="59" y="87.5">.ifc</text><text class="off" x="95" y="87.5">v1</text>
       </g>
     </svg>
+  <figcaption data-i18n>An export is a copy of the model on one day. The model moves on to its next version; the copy stays where it was.</figcaption>
   </figure>
 <!--not:ja-->
 <!--only:fr
@@ -289,7 +290,7 @@ only:fr-->
 only:ja-->
   <p data-i18n>We agree with much of the open BIM case. We disagree with an idea we hear often: that if public owners require IFC and open tools on every project, the industry's BIM problems will go away.</p>
   <p data-i18n>In our experience, the main problem is not the file format. It is that owners ask for "the BIM" without saying what it is for. A vague model saved as IFC is still a vague model.</p>
-  <figure class="fmt-ill small" aria-hidden="true">
+  <figure class="fmt-ill small">
     <svg viewBox="0 0 420 150" aria-hidden="true" focusable="false">
       <defs><filter id="fmt-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter></defs>
       <path class="paper" d="M60 14H144L160 30V136H60Z"/><path class="paper" d="M144 14V30H160Z"/>
@@ -300,6 +301,7 @@ only:ja-->
       <text class="sym eq" x="210" y="86">=</text>
       <g class="copy"><path class="fog" filter="url(#fmt-blur)" d="M86 92V62L110 44L134 62V92Z"/><path class="vague" d="M84 94V60L110 41L136 60V94Z"/><text class="q" x="110" y="85">?</text></g>
     </svg>
+  <figcaption data-i18n>A vague model stays vague in any file format.</figcaption>
   </figure>
 
   <div class="box key">
@@ -351,7 +353,7 @@ only:fr-->
     </ul>
   </div>
   <p data-i18n>Notice what these have in common. IDS and BCF describe requirements and issues. They do not try to be the master copy of the model.</p>
-  <figure class="fmt-ill mid" aria-hidden="true">
+  <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
       <rect width="560" height="210" fill="url(#fmt-gp)"/>
       <path class="paper" d="M28 26H132L148 42V184H28Z"/><path class="paper" d="M132 26V42H148Z"/>
@@ -374,6 +376,7 @@ only:fr-->
         <line class="row" x1="464" y1="96" x2="520" y2="96"/><line class="row" x1="464" y1="110" x2="508" y2="110"/><line class="row" x1="464" y1="124" x2="516" y2="124"/></g>
       <g class="apin"><path class="pill" d="M299 108c-5-7-8-10.5-8-15a8 8 0 0 1 16 0c0 4.5-3 8-8 15z"/><circle class="hole" cx="299" cy="93" r="2.8"/></g>
     </svg>
+  <figcaption data-i18n>An IDS file lists what to check in the model. A BCF file points to a problem at an exact place in it.</figcaption>
   </figure>
 
   <h2 class="hi hi-export" data-i18n>An export is a PDF of the model</h2>
@@ -420,7 +423,7 @@ only:fr-->
     <li data-i18n>A 2021 study inspected 57 IFC models from practice, almost all in the older IFC2x3 version, which is still what much of the market exchanges. IFC's flexibility <q>allows several interpretations</q>, which <q>results in heterogeneous IFC solutions for similar situations which significantly hinders interoperability</q>. Only 8 of the 39 models checked had sufficient semantics.<sup><a href="#s11">11</a></sup></li>
     <li data-i18n>So "deliver an IFC" in a contract means little on its own. Someone has to say which version, which subset and which properties, and check that the receiving software supports them.</li>
   </ul>
-  <figure class="fmt-ill mid" aria-hidden="true">
+  <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 220" aria-hidden="true" focusable="false">
       <rect width="560" height="220" fill="url(#fmt-gp)"/>
       <line class="lead" x1="52" y1="48" x2="52" y2="64"/><circle class="dot" cx="52" cy="64" r="2.4"/>
@@ -438,6 +441,7 @@ only:fr-->
       <g class="bg2"><rect class="gap" x="350" y="149" width="26" height="23" rx="2"/><rect class="gap" x="424" y="157" width="102" height="16" rx="4"/></g>
       <text class="sym bne" x="391" y="121.5">≠</text>
     </svg>
+  <figcaption data-i18n>The same model exported with settings A and settings B gives two IFC files that are not the same: one lost a property, the other lost a window.</figcaption>
   </figure>
 
   <p class="claim" data-i18n>Geometry that does not scale.</p>
@@ -493,7 +497,7 @@ only:fr-->
     <li data-i18n><strong>Generic requirements.</strong> In Wales, a 2026 study heard: <q>We get EIRs that are either copied from old projects or so generic they're useless.</q> Participants described COBie outputs delivered as static spreadsheets late in delivery.<sup><a href="#s9">9</a></sup></li>
   </ul>
   <p data-i18n>To be fair, the 2016 article also quotes clients who valued full COBie data, such as Sandwell council for its housing.<sup><a href="#s3">3</a></sup> The difference is that those clients knew what they would do with the data.</p>
-  <figure class="fmt-ill mid" aria-hidden="true">
+  <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 200" aria-hidden="true" focusable="false">
       <rect width="560" height="200" fill="url(#fmt-gp)"/>
       <rect class="paper" x="28" y="20" width="232" height="150" rx="4"/><rect class="hd" x="28.6" y="20.6" width="230.8" height="17.4" rx="3"/>
@@ -511,6 +515,7 @@ only:fr-->
       <g class="cs2"><rect class="band" x="376" y="100" width="144" height="15" rx="3"/><path class="row strong" d="M384 108H410M422 108H458M470 108H500"/></g>
       <g class="cs3"><rect class="band" x="376" y="118" width="144" height="15" rx="3"/><path class="row strong" d="M384 126H410M422 126H458M470 126H500"/></g>
     </svg>
+  <figcaption data-i18n>COBie fills a large workbook. The maintenance team uses a few of its rows, and they don't quite fit its system.</figcaption>
   </figure>
 
   <p class="claim" data-i18n>Why it fails, in our view.</p>
@@ -601,7 +606,7 @@ only:fr-->
     <li data-i18n><strong>Checks with consequences.</strong> Check the model at each milestone and hold payment until it passes.</li>
     <li data-i18n><strong>Handover data people will use.</strong> Ask operations for the short list of asset data they actually use, in the format their system imports. Don't ask for COBie by default.</li>
   </ol>
-  <figure class="fmt-ill mid" aria-hidden="true">
+  <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
       <rect width="560" height="210" fill="url(#fmt-gp)"/>
       <circle class="numc" cx="66" cy="20" r="9"/><text class="num" x="66" y="24">1</text>
@@ -627,6 +632,7 @@ only:fr-->
       <g class="dp3"><rect class="card" x="452" y="129" width="84" height="24" rx="6"/><text class="acc mid-a" x="494" y="145.5">BCF</text></g>
       <g class="dp4"><rect class="opt" x="452" y="175" width="84" height="24" rx="6"/><text class="off mid-a" x="494" y="191.5">.ifc</text></g>
     </svg>
+  <figcaption data-i18n>Start with the uses (1), write them in the plan (2), and only then choose the files (3). IFC is asked for when a use needs it.</figcaption>
   </figure>
   <div class="box fix">
     <p data-i18n>OpenBEP does these steps in order. The owner picks the uses, and the BEP Builder turns them into the plan, the element-by-element requirements, the shared parameters, an IDS file and the milestone checks.</p>

@@ -4,12 +4,12 @@
   "lvl": "skin"
  },
  "weights": {
-  "method": 25,
+  "method": 30,
   "team": 25,
-  "capacity": 20,
+  "capacity": 25,
   "handover": 10,
-  "interfaces": 10,
-  "ai": 10
+  "interfaces": 5,
+  "ai": 5
  },
  "need": {},
  "lod": {},
@@ -39,6 +39,7 @@
   "goals": {
    "cost": true,
    "change": true,
+   "speed": true,
    "handover": true
   },
   "review": 10,
@@ -47,13 +48,19 @@
   "rfi": 10,
   "provides": {
    "drawings": true,
-   "program": true
+   "program": true,
+   "decider": true,
+   "surveys": true
   },
   "lead": {
-   "name": "",
-   "org": "",
-   "email": "",
-   "phone": ""
+   "name": "佐藤 恵",
+   "org": "発注者 施設企画部（例）",
+   "email": "m.sato@example.com",
+   "phone": "03-5555-0151",
+   "yrs": 5,
+   "cert": false,
+   "pc": "ws",
+   "vr": true
   },
   "quality": "assess",
   "tolerance": "",
@@ -61,28 +68,28 @@
   "air": {
    "classes": {
     "mech": true,
-    "elec": true
+    "elec": true,
+    "fire": true,
+    "vert": true,
+    "doors": true
    },
-   "system": "Maintenance system (example)",
    "set": "owner",
-   "who": "contractor"
+   "who": "contractor",
+   "system": "発注者の施設管理システム（例）"
   },
   "ops": {
-   "name": "",
-   "org": "",
-   "email": ""
+   "name": "吉田 学",
+   "org": "発注者 倉庫運営部（例）",
+   "email": "m.yoshida@example.com"
   },
   "design": {
    "options": 2,
-   "hours": "",
-   "rate": "",
-   "show": "milestones"
+   "hours": 200,
+   "rate": 12000,
+   "show": "biweekly"
   },
   "cap": {
-   "have": 3,
-   "advName": "岡田 誠一",
-   "advOrg": "BIMコンサルティング会社（例）",
-   "advH": 4
+   "have": 12
   }
  },
  "records": [
@@ -132,7 +139,16 @@
   "coord.cycle": true,
   "asbuilt.redlines": true,
   "handover.list": true,
-  "handover.checked": true
+  "handover.checked": true,
+  "coord.rules": true,
+  "coord.trades": true,
+  "constructability.early": true,
+  "sched.monthly": true,
+  "prefab.ident": true,
+  "prefab.status": true,
+  "prefab.codes": true,
+  "qto.5d": true,
+  "asbuilt.verified": true
  },
  "people": [
   {
@@ -140,301 +156,826 @@
    "role": "bimm",
    "firm": 0,
    "skill": "senior",
-   "pct": 15,
+   "pct": 60,
+   "yrs": 12,
+   "yrsTool": 9,
    "pc": {
-    "type": "laptop",
-    "ghz": 2.6,
-    "cores": 8,
-    "ram": 16,
-    "gpu": "内蔵グラフィックス",
-    "vram": 0,
-    "sw": "Revit、Bluebeam"
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
    },
-   "proof": "物流倉庫2件のBIMマネージャー",
+   "proof": "物流倉庫4件のBIMマネジメント",
    "email": "a.tanaka@example.com",
    "phone": "03-5555-0101",
-   "yrs": 2,
-   "yrsTool": 4,
-   "test": "",
-   "sample": "",
-   "refs": "sat"
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 28,
+   "otPeak": 55,
+   "otMonths": 2
   },
   {
    "name": "山本 純",
    "role": "coord",
    "firm": 0,
    "skill": "inter",
-   "pct": 60,
-   "pc": {
-    "type": "desktop",
-    "ghz": 3.4,
-    "cores": 12,
-    "ram": 32,
-    "gpu": "ゲーミングGPU",
-    "vram": 8,
-    "sw": "Revit、Navisworks"
-   },
-   "proof": "大型倉庫3件のBIM調整",
-   "email": "j.yamamoto@example.com",
-   "phone": "03-5555-0102",
-   "yrs": 6,
-   "yrsTool": 5,
-   "test": "",
-   "sample": "",
-   "refs": "",
-   "act": ""
-  },
-  {
-   "name": "学生1",
-   "role": "mod",
-   "firm": 0,
-   "skill": "intern",
-   "pct": 100,
-   "proof": "倉庫プロジェクトのモデル作成",
-   "email": "",
-   "phone": "",
-   "yrs": 0,
-   "yrsTool": 1,
-   "test": "",
-   "sample": "",
-   "refs": ""
-  },
-  {
-   "name": "学生2",
-   "role": "mod",
-   "firm": 0,
-   "skill": "intern",
-   "pct": 50,
-   "proof": "倉庫プロジェクトのモデル作成",
-   "email": "",
-   "phone": "",
-   "yrs": 0,
-   "yrsTool": 0,
-   "test": "",
-   "sample": "",
-   "refs": ""
-  },
-  {
-   "name": "中村 真司",
-   "role": "mod",
-   "firm": 0,
-   "skill": "inter",
-   "pct": 5,
-   "proof": "鉄骨製作図とモデル連携",
-   "email": "",
-   "phone": "",
-   "yrs": 6,
-   "yrsTool": 6,
-   "test": "",
-   "sample": "",
-   "refs": ""
-  },
-  {
-   "name": "鈴木 翔",
-   "role": "mod",
-   "firm": 1,
-   "skill": "inter",
-   "pct": 30,
-   "proof": "鉄骨BIMモデル作成",
-   "email": "s.suzuki@example.com",
-   "phone": "03-5555-0201",
-   "yrs": 8,
-   "yrsTool": 7,
-   "test": "",
-   "sample": "given",
-   "refs": ""
-  },
-  {
-   "name": "松本 涼",
-   "role": "mod",
-   "firm": 2,
-   "skill": "senior",
-   "pct": 20,
+   "pct": 70,
+   "yrs": 7,
+   "yrsTool": 4,
    "pc": {
     "type": "ws",
-    "ghz": 3.8,
+    "ghz": 3.6,
     "cores": 16,
     "ram": 64,
     "gpu": "ワークステーション用GPU",
     "vram": 16,
-    "sw": "Revit、Navisworks、Enscape"
+    "sw": "Revit, Navisworks"
    },
-   "proof": "設備BIMモデル作成（Rebro）",
-   "email": "r.matsumoto@example.com",
-   "phone": "03-5555-0301",
-   "yrs": 12,
-   "yrsTool": 10,
-   "test": "",
+   "proof": "物流倉庫3件のBIM調整",
+   "email": "j.yamamoto@example.com",
+   "phone": "03-5555-0102",
+   "test": "pass",
    "sample": "good",
-   "refs": "sat"
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 26,
+   "otPeak": 50,
+   "otMonths": 2
+  },
+  {
+   "name": "高橋 由美",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "yrs": 6,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫3件の意匠モデル作成",
+   "email": "y.takahashi@example.com",
+   "phone": "03-5555-0103",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
+  },
+  {
+   "name": "伊藤 健",
+   "role": "mod",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 100,
+   "yrs": 4,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫2件の意匠モデル作成",
+   "email": "k.ito@example.com",
+   "phone": "03-5555-0104",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
   },
   {
    "name": "石井 千尋",
    "role": "viz",
    "firm": 0,
    "skill": "inter",
-   "pct": 12,
-   "proof": "数量算出（公共建築数量積算基準）",
+   "pct": 20,
+   "yrs": 6,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫3件のレビュー資料とVR",
    "email": "c.ishii@example.com",
-   "phone": "03-5555-0103",
-   "yrs": 5,
-   "yrsTool": 4
+   "phone": "03-5555-0105",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 15,
+   "otPeak": 30,
+   "otMonths": 2
   },
   {
-   "name": "西村 直樹",
-   "role": "fm",
+   "name": "中村 真司",
+   "role": "coord",
+   "firm": 1,
+   "skill": "senior",
+   "pct": 50,
+   "yrs": 11,
+   "yrsTool": 8,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫4件の構造BIM調整",
+   "email": "s.nakamura@example.com",
+   "phone": "03-5555-0106",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 26,
+   "otPeak": 52,
+   "otMonths": 2
+  },
+  {
+   "name": "小林 直人",
+   "role": "mod",
+   "firm": 1,
+   "skill": "inter",
+   "pct": 100,
+   "yrs": 6,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫3件の構造モデル作成",
+   "email": "n.kobayashi@example.com",
+   "phone": "03-5555-0107",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
+  },
+  {
+   "name": "加藤 美咲",
+   "role": "coord",
    "firm": 2,
    "skill": "inter",
-   "pct": 20,
-   "proof": "発注者側の施設管理",
-   "email": "n.nishimura@example.com",
-   "phone": "03-5555-0302",
+   "pct": 60,
+   "yrs": 8,
+   "yrsTool": 5,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫3件の設備BIM調整",
+   "email": "m.kato@example.com",
+   "phone": "03-5555-0108",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 26,
+   "otPeak": 52,
+   "otMonths": 2
+  },
+  {
+   "name": "松本 涼",
+   "role": "mod",
+   "firm": 2,
+   "skill": "senior",
+   "pct": 100,
+   "yrs": 10,
+   "yrsTool": 7,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫5件の設備モデル作成",
+   "email": "r.matsumoto@example.com",
+   "phone": "03-5555-0109",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
+  },
+  {
+   "name": "渡辺 拓",
+   "role": "mod",
+   "firm": 2,
+   "skill": "inter",
+   "pct": 100,
+   "yrs": 5,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫2件の設備モデル作成",
+   "email": "t.watanabe@example.com",
+   "phone": "03-5555-0110",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 24,
+   "otPeak": 48,
+   "otMonths": 2
+  },
+  {
+   "name": "斎藤 隆",
+   "role": "coord",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 40,
+   "yrs": 9,
+   "yrsTool": 6,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫3件の造成・外構の調整",
+   "email": "t.saito@example.com",
+   "phone": "03-5555-0111",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 20,
+   "otPeak": 40,
+   "otMonths": 2
+  },
+  {
+   "name": "村上 遥",
+   "role": "mod",
+   "firm": 3,
+   "skill": "inter",
+   "pct": 60,
+   "yrs": 5,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫2件の外構モデル作成",
+   "email": "h.murakami@example.com",
+   "phone": "03-5555-0112",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 20,
+   "otPeak": 40,
+   "otMonths": 2
+  },
+  {
+   "name": "木村 浩",
+   "role": "bimm",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 40,
+   "yrs": 13,
+   "yrsTool": 10,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫4件の施工BIM管理",
+   "email": "h.kimura@example.com",
+   "phone": "03-5555-0113",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 29,
+   "otPeak": 58,
+   "otMonths": 2
+  },
+  {
+   "name": "清水 香織",
+   "role": "coord",
+   "firm": 4,
+   "skill": "inter",
+   "pct": 80,
    "yrs": 7,
-   "yrsTool": 5
+   "yrsTool": 4,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫3件の施工BIM調整",
+   "email": "k.shimizu@example.com",
+   "phone": "03-5555-0114",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 29,
+   "otPeak": 58,
+   "otMonths": 2
+  },
+  {
+   "name": "森 大輔",
+   "role": "sched",
+   "firm": 4,
+   "skill": "inter",
+   "pct": 40,
+   "yrs": 8,
+   "yrsTool": 5,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫3件の4D施工計画",
+   "email": "d.mori@example.com",
+   "phone": "03-5555-0115",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 27,
+   "otPeak": 52,
+   "otMonths": 2
+  },
+  {
+   "name": "藤井 玲子",
+   "role": "est",
+   "firm": 4,
+   "skill": "senior",
+   "pct": 50,
+   "yrs": 14,
+   "yrsTool": 11,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫6件のモデルからの積算",
+   "email": "r.fujii@example.com",
+   "phone": "03-5555-0116",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 22,
+   "otPeak": 45,
+   "otMonths": 2
+  },
+  {
+   "name": "原田 翼",
+   "role": "fm",
+   "firm": 4,
+   "skill": "inter",
+   "pct": 25,
+   "yrs": 6,
+   "yrsTool": 3,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫2件の資産データ整備",
+   "email": "t.harada@example.com",
+   "phone": "03-5555-0117",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 15,
+   "otPeak": 30,
+   "otMonths": 2
+  },
+  {
+   "name": "鈴木 翔",
+   "role": "mod",
+   "firm": 5,
+   "skill": "inter",
+   "pct": 60,
+   "yrs": 8,
+   "yrsTool": 5,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫4件の鉄骨製作モデル作成",
+   "email": "s.suzuki@example.com",
+   "phone": "03-5555-0118",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 28,
+   "otPeak": 55,
+   "otMonths": 2
+  },
+  {
+   "name": "岡本 亮",
+   "role": "mod",
+   "firm": 6,
+   "skill": "inter",
+   "pct": 60,
+   "yrs": 7,
+   "yrsTool": 4,
+   "pc": {
+    "type": "ws",
+    "ghz": 3.6,
+    "cores": 16,
+    "ram": 64,
+    "gpu": "ワークステーション用GPU",
+    "vram": 16,
+    "sw": "Revit, Navisworks"
+   },
+   "proof": "物流倉庫3件の設備施工図モデル作成（Rebro）",
+   "email": "r.okamoto@example.com",
+   "phone": "03-5555-0119",
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true,
+   "otAvg": 28,
+   "otPeak": 55,
+   "otMonths": 2
   }
  ],
  "firms": [
   {
-   "role": "設計施工者",
-   "name": "設計施工者（ゼネコン、例）",
-   "disc": "意匠・構造・設備の設計統括、施工、BIM統括",
+   "role": "設計施工者 建築設計部（意匠）",
+   "name": "設計施工者 建築設計部（意匠）（例）",
+   "disc": "意匠設計、設計統括、BIM統括",
    "contact": "田中 彩",
    "email": "a.tanaka@example.com",
    "phone": "03-5555-0101",
-   "stations": 3,
-   "cpu": "8コア、2019",
-   "ram": 16,
-   "gpu": "内蔵グラフィックス",
-   "tested": false,
-   "ai": "chatgpt",
-   "aiUses": {
-    "draft": true
-   },
-   "access": "read",
-   "conn": "",
-   "host": "outside",
-   "checker": "",
-   "auth": "revit"
-  },
-  {
-   "role": "構造設計者（協力会社）",
-   "name": "鉄骨ファブリケーター（協力会社、例）",
-   "disc": "鉄骨構造の設計協力、製作図、建方",
-   "contact": "鈴木 翔",
-   "email": "s.suzuki@example.com",
-   "phone": "03-5555-0201",
-   "stations": 1,
-   "cpu": "12コア、2023",
-   "ram": 32,
-   "gpu": "ワークステーション用GPU、8 GB",
+   "stations": 8,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用GPU、16 GB",
    "tested": true,
    "ai": "none",
    "aiUses": {},
    "access": "read",
    "conn": "",
-   "host": "unknown",
+   "host": "local",
    "checker": "",
-   "auth": "revit"
+   "auth": "revit",
+   "code": "ARCH"
   },
   {
-   "role": "設備サブコン（協力会社）",
-   "name": "設備サブコン（協力会社、例）",
-   "disc": "空調、衛生、電気、防災設備の設計協力と施工",
-   "contact": "松本 涼",
-   "email": "r.matsumoto@example.com",
-   "phone": "03-5555-0301",
-   "stations": 2,
-   "cpu": "16コア、2024",
+   "role": "設計施工者 構造設計部",
+   "name": "設計施工者 構造設計部（例）",
+   "disc": "構造設計、構造計算",
+   "contact": "中村 真司",
+   "email": "s.nakamura@example.com",
+   "phone": "03-5555-0106",
+   "stations": 5,
+   "cpu": "16コア、2025",
    "ram": 64,
    "gpu": "ワークステーション用GPU、16 GB",
    "tested": true,
-   "ai": "copilot",
-   "aiUses": {
-    "check": true
-   },
-   "access": "suggest",
-   "conn": "Revitアドイン",
-   "host": "canada",
-   "checker": "松本 涼",
-   "auth": "revit"
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "revit",
+   "code": "STRUCT"
+  },
+  {
+   "role": "設計施工者 設備設計部",
+   "name": "設計施工者 設備設計部（例）",
+   "disc": "空調、衛生、電気、防災設備の設計",
+   "contact": "加藤 美咲",
+   "email": "m.kato@example.com",
+   "phone": "03-5555-0108",
+   "stations": 6,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用GPU、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "revit",
+   "code": "MEP"
+  },
+  {
+   "role": "設計施工者 土木・外構設計部",
+   "name": "設計施工者 土木・外構設計部（例）",
+   "disc": "造成、外構、雨水排水、トラックヤード",
+   "contact": "斎藤 隆",
+   "email": "t.saito@example.com",
+   "phone": "03-5555-0111",
+   "stations": 3,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用GPU、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "civil3d",
+   "code": "CIVIL"
+  },
+  {
+   "role": "設計施工者 施工部門（作業所）",
+   "name": "設計施工者 施工部門（作業所）（例）",
+   "disc": "施工計画、施工図調整、積算、出来形と竣工記録",
+   "contact": "木村 浩",
+   "email": "h.kimura@example.com",
+   "phone": "03-5555-0113",
+   "stations": 6,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用GPU、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "revit",
+   "code": "CON"
+  },
+  {
+   "role": "鉄骨ファブリケーター（協力会社）",
+   "name": "鉄骨ファブリケーター（協力会社）（例）",
+   "disc": "鉄骨製作図、製作、建方",
+   "contact": "鈴木 翔",
+   "email": "s.suzuki@example.com",
+   "phone": "03-5555-0118",
+   "stations": 2,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用GPU、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "tekla",
+   "code": "STEEL"
+  },
+  {
+   "role": "設備サブコン（協力会社）",
+   "name": "設備サブコン（協力会社）（例）",
+   "disc": "設備施工図、製作、据付、試運転",
+   "contact": "岡本 亮",
+   "email": "r.okamoto@example.com",
+   "phone": "03-5555-0119",
+   "stations": 3,
+   "cpu": "16コア、2025",
+   "ram": 64,
+   "gpu": "ワークステーション用GPU、16 GB",
+   "tested": true,
+   "ai": "none",
+   "aiUses": {},
+   "access": "read",
+   "conn": "",
+   "host": "local",
+   "checker": "",
+   "auth": "rebro",
+   "code": "SUBCON"
   }
  ],
  "comm": {
-  "channel": "email",
-  "shared": false,
-  "ownerIn": false,
-  "logged": false,
-  "respH": 72,
-  "cadence": "monthly",
+  "channel": "teams",
+  "shared": true,
+  "ownerIn": true,
+  "logged": true,
+  "respH": 24,
+  "cadence": "weekly",
   "issues": "bcf",
-  "cde": "owner",
-  "cdeName": "設計施工者の共通データ環境（クラウド、例）"
+  "cde": "contractor",
+  "cdeName": "設計施工者の共通データ環境（クラウド、例）",
+  "keep": true,
+  "projAcct": true,
+  "kpNotice": 10,
+  "kpOverlap": 10,
+  "kpApprove": true,
+  "kpEqual": true,
+  "kpNote": true,
+  "holPause": true,
+  "absDays": 15,
+  "absCover": true,
+  "hol": [
+   {
+    "n": "年末年始",
+    "f": "2026-12-29",
+    "t": "2027-01-03"
+   },
+   {
+    "n": "ゴールデンウィーク",
+    "f": "2027-04-29",
+    "t": "2027-05-05"
+   },
+   {
+    "n": "お盆",
+    "f": "2027-08-11",
+    "t": "2027-08-16"
+   },
+   {
+    "n": "年末年始",
+    "f": "2027-12-29",
+    "t": "2028-01-03"
+   },
+   {
+    "n": "ゴールデンウィーク",
+    "f": "2028-04-29",
+    "t": "2028-05-05"
+   },
+   {
+    "n": "お盆",
+    "f": "2028-08-11",
+    "t": "2028-08-16"
+   },
+   {
+    "n": "年末年始",
+    "f": "2028-12-29",
+    "t": "2029-01-03"
+   }
+  ]
  },
  "practices": {
   "least": true,
-  "rollback": true
+  "harness": true,
+  "approval": true,
+  "log": true,
+  "creds": true,
+  "untrusted": true,
+  "rollback": true,
+  "sensitive": true
  },
  "ms": {
-  "start": "2026-11-02",
-  "exist": "2027-02-26",
-  "concept": "2027-04-30",
-  "prelim50": "2027-06-18",
-  "prelim100": "2027-08-27",
-  "final50": "2027-11-05",
-  "final90": "2028-01-28",
-  "final100": "2028-03-10",
-  "award": "2028-05-12",
-  "cstart": "2028-06-26",
-  "subst": "2029-08-10",
-  "handover": "2029-08-24",
-  "ops12": "2030-08-30",
-  "freeze": "2027-05-14",
-  "ops60": "2027-12-10"
+  "start": "2026-08-03",
+  "exist": "2026-09-11",
+  "concept": "2026-10-30",
+  "freeze": "2026-11-06",
+  "prelim50": "2026-12-11",
+  "prelim100": "2027-01-22",
+  "final50": "2027-03-12",
+  "ops60": "2027-03-26",
+  "final90": "2027-05-07",
+  "final100": "2027-06-04",
+  "award": "2027-07-09",
+  "cstart": "2027-08-09",
+  "subst": "2028-12-08",
+  "handover": "2029-01-12",
+  "ops12": "2029-12-14"
  },
- "award": "low",
+ "award": "qp",
  "resp": {
   "arch": {
    "des": "0",
-   "con": "0"
+   "con": "4"
   },
   "str": {
    "des": "1",
-   "con": "1"
+   "con": "5"
+  },
+  "civil": {
+   "des": "3",
+   "con": "4"
   },
   "mech": {
    "des": "2",
-   "con": "2"
+   "con": "6"
   },
   "plumb": {
    "des": "2",
-   "con": "2"
+   "con": "6"
   },
   "fire": {
    "des": "2",
-   "con": "2"
+   "con": "6"
   },
   "elec": {
    "des": "2",
-   "con": "2"
+   "con": "6"
   }
  },
  "raci": {
-  "bep": "lead",
-  "fed": "lead",
-  "qc": "disc"
+  "bep": "dbr",
+  "fed": "dbr",
+  "qc": "disc",
+  "cde": "dbr",
+  "lod": "dbr",
+  "asset": "dbr",
+  "asb": "dbr",
+  "accept": "owner"
  },
  "info": {
   "prec": "draw",
   "crs": "jgd",
   "naming": "iso",
-  "split": "One per discipline",
-  "bldgId": "SSC-0412",
+  "split": "意匠、構造、設備、外構をそれぞれ別モデルに分割し、統合モデルで調整",
+  "bldgId": "TKY-DC-03",
   "bldgReg": "発注者の物流拠点台帳",
   "siteId": "東京都内の地番（例）",
   "terIn": "基盤地図情報（国土地理院）による敷地周辺の地形データ",
   "terOut": "changed",
   "terBy": "contractor",
-  "datum": "JGD2011 平面直角座標系 第IX系、標高は東京湾平均海面（T.P.）"
+  "datum": "JGD2011 平面直角座標系 第IX系、標高は東京湾平均海面（T.P.）",
+  "ckroute": "sched",
+  "ifcWhy": {
+   "iface": true,
+   "archive": true
+  }
  },
  "locks": {
   "coords": true,
@@ -446,7 +987,26 @@
   "cdeL": true,
   "lodL": true
  },
- "mea": {},
+ "mea": {
+  "str.0": {
+   "by": {
+    "constr": "4",
+    "ops": "4"
+   }
+  },
+  "str.2": {
+   "by": {
+    "constr": "4",
+    "ops": "4"
+   }
+  },
+  "str.4": {
+   "by": {
+    "constr": "4",
+    "ops": "4"
+   }
+  }
+ },
  "abp": {
   "arch": {
    "scope": "all",
@@ -489,7 +1049,7 @@
   "fund": "capital",
   "fee": "incl",
   "hold": 0,
-  "cont": 5,
+  "cont": 3,
   "contBy": "owner",
   "priceFmt": "both",
   "coMk": 10,
@@ -500,7 +1060,7 @@
    "coItem": true,
    "coWritten": true
   },
-  "coErr": "insurer",
+  "coErr": "design",
   "pay": {
    "concept": 15,
    "prelim100": 20,
@@ -510,7 +1070,8 @@
   },
   "lev": {
    "bepPay": true,
-   "bepAcc": true
+   "bepAcc": true,
+   "licence": true
   },
   "pl": 200000000,
   "plAgg": 400000000,
@@ -530,7 +1091,7 @@
   "annex": "narrow",
   "bepSt": "binding",
   "prec": "contract",
-  "form": "発注者との設計施工一括請負契約に、本計画のBIM条項を添付",
+  "form": "日建連の設計施工契約約款による契約に、本計画のBIM条項を特約として添付（例）",
   "flowDown": true,
   "authUse": true,
   "pubOnly": true,
@@ -554,14 +1115,15 @@
   "noShift": true,
   "consist": true,
   "ownModel": true,
-  "scopeFixed": true
+  "scopeFixed": true,
+  "fundNote": "発注者の自己資金による拠点整備予算"
  },
  "lang": "ja",
  "country": "jp",
  "ud": {
   "survey": {
    "tool": "トータルステーション",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "cad": true,
     "pdf": true
@@ -573,46 +1135,46 @@
   },
   "existinfo": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "concept"
   },
   "exist": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "concept"
   },
   "site": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "concept"
   },
   "program": {
    "tool": "発注者の要求水準書（庫内レイアウト、荷捌き、トラックバース）をスプレッドシートの室データシートで管理",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "sheet": true
    },
    "qa": "モデルの室面積がプログラムの許容差内にあり、すべての室データシートが完成していること",
    "cont": "プログラムが遅れた場合は、決定記録に記載した前提条件に基づいて設計を進める",
-   "by": "lead",
+   "by": "dbr",
    "due": "concept",
    "writer": "owner",
    "pdue": "freeze",
@@ -620,77 +1182,77 @@
   },
   "authoring": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50"
   },
   "doc2d": {
    "tool": "",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "native": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50"
   },
   "review": {
    "tool": "Revizto",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "fed": true,
     "bcf": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50",
    "freq": "ms"
   },
   "vr": {
    "tool": "Enscape",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "img": true,
     "mesh": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50"
   },
   "viz": {
    "tool": "Enscape",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "img": true
    },
    "qa": "",
    "cont": "",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50"
   },
   "qto": {
    "tool": "Navisworksによる数量算出",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "sheet": true
    },
    "qa": "数量が合意した割合の範囲内で積算と整合していること",
    "cont": "",
-   "by": "cons",
+   "by": "dbr",
    "due": "prelim50",
    "freq": "ms"
   },
   "coord": {
    "tool": "Navisworks",
-   "chk": "adviser",
+   "chk": "dbr",
    "fmts": {
     "fed": true,
     "bcf": true,
@@ -698,20 +1260,20 @@
    },
    "qa": "マイルストーン時点で未解決の重大な干渉がなく、干渉レポートをBIMコーディネーターが確認済みであること",
    "cont": "ある分野がサイクルに間に合わなかった場合、その干渉は次のサイクルに持ち越され、発注者に報告される",
-   "by": "lead",
+   "by": "dbr",
    "due": "prelim50",
    "freq": "ms"
   },
   "asbuilt": {
    "tool": "CDE上での施工者による朱書き",
-   "chk": "adviser",
+   "chk": "owner",
    "fmts": {
     "native": true,
     "pdf": true
    },
    "qa": "竣工図書一式に対する発注者の抜き取り確認",
    "cont": "",
-   "by": "contractor",
+   "by": "dbr",
    "due": "handover"
   },
   "handover": {
@@ -723,25 +1285,106 @@
    },
    "qa": "受領前に資産情報要件に照らしてデータを確認",
    "cont": "",
-   "by": "contractor",
+   "by": "dbr",
    "due": "handover"
+  },
+  "constructability": {
+   "by": "dbr",
+   "chk": "dbr",
+   "due": "prelim100",
+   "fmts": {
+    "fed": true,
+    "report": true
+   }
+  },
+  "sched": {
+   "tool": "Navisworks TimeLiner",
+   "by": "dbr",
+   "chk": "dbr",
+   "due": "cstart",
+   "fmts": {
+    "fed": true,
+    "img": true
+   }
+  },
+  "prefab": {
+   "by": "disc",
+   "chk": "dbr",
+   "due": "cstart",
+   "fmts": {
+    "native": true
+   }
   }
  },
- "msName": {
-  "final100": "実施設計完了",
-  "award": "施工段階への移行",
-  "cstart": "着工",
-  "subst": "竣工（完成検査）",
-  "handover": "引渡し"
+ "hand": {
+  "early": true,
+  "cost": true,
+  "reuse": true,
+  "issues": true,
+  "onecde": true,
+  "handoff": true
+ },
+ "kpiA": {
+  "base": "past",
+  "rev": 6,
+  "ind": {
+   "co": true,
+   "rfi": true,
+   "slip": true,
+   "field": true,
+   "asset": true,
+   "fill": true,
+   "owner": true
+  }
+ },
+ "sw": {
+  "app": "both",
+  "req": {
+   "collab": true,
+   "native": true,
+   "d2": true,
+   "params": true,
+   "viewer": true,
+   "ifc": true
+  }
  },
  "jp": {
+  "perm": true,
+  "data": true,
   "mlit": true,
   "qs": true,
   "ot": true
  },
  "cls": {
   "est": {
-   "sys": "jpqs"
+   "sys": "jpcost"
   }
+ },
+ "tender": {},
+ "msName": {
+  "concept": "基本計画完了",
+  "prelim100": "基本設計完了",
+  "final90": "確認申請提出（BIM図面審査）",
+  "final100": "実施設計完了",
+  "award": "施工段階への移行",
+  "cstart": "着工",
+  "subst": "竣工（完成検査）",
+  "handover": "引渡し"
+ },
+ "elUse": {
+  "structural_member": true,
+  "pile": true,
+  "elevator": true,
+  "comm_security_device": true,
+  "structural_column": true,
+  "beam": true,
+  "footing": true,
+  "slab": true,
+  "curtain_wall": false,
+  "boiler": false,
+  "heat_exchanger": false,
+  "furniture_casework": false,
+  "chiller": false,
+  "cooling_tower": false
  }
 }

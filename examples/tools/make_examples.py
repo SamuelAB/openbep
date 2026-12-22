@@ -31,6 +31,7 @@ KANJI_MARK = '<svg class="km km-sm" viewBox="0 0 54 28" aria-hidden="true" focus
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import art
+import japan
 import profiles
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'translations', 'tools'))
 import chibi  # Japanese-only chibi scenes
@@ -591,39 +592,15 @@ def fonds():
 # ---------------------------------------------------------------- Japan (Japanese)
 @example(id='japon-entrepot', lang='ja', group='other', country='jp',
          title='設計施工一貫：東京の物流倉庫',
-         who='大手ゼネコンのBIM推進部。民間発注者の物流倉庫を設計施工一括で受注、鉄骨と設備は協力会社。',
-         story='鉄骨と設備の協力会社にBIMコーディネーターがいないため、ダッシュボードで遅れが見えます。手順7で担当者を追加して変化を確認してください。',
+         who='大手ゼネコンのBIM推進部。民間発注者の物流倉庫を設計施工一貫で受注し、鉄骨と設備の製作・施工は協力会社が担当。',
+         story='協力会社2社にはBIMコーディネーターがいません。そのため竣工時点で設備のデータが揃いません。手順7で担当者を追加して、変化を確認してください。',
          en_title='Japanese design-build contractor: logistics warehouse in Tokyo', en_who='BIM department of a large design-build contractor. Private client, steel and MEP by subcontractors.',
-         en_story='The steel and MEP subcontractors have no BIM coordinator, and the dashboard shows the delay. Add one in step 7 and watch the change.',
+         en_story='The two subcontractors have no BIM coordinator, and data on the building services is still missing at completion. Add one in step 7 and watch the change.',
          fr_title='Entrepreneur japonais en conception-construction : entrepôt logistique à Tokyo',
          fr_who='Service BIM d’un grand entrepreneur en conception-construction. Client privé; charpente d’acier et mécanique-électricité confiées à des sous-traitants.',
-         fr_story='Les sous-traitants en charpente et en mécanique-électricité n’ont pas de coordonnateur BIM, et le tableau de bord montre le retard. Ajoutez-en un à l’étape 7 et regardez la différence.')
+         fr_story='Les deux sous-traitants n’ont pas de coordonnateur BIM : à la fin des travaux, il manque encore des données sur les systèmes du bâtiment. Ajoutez un coordonnateur à l’étape 7 et regardez la différence.')
 def japon():
-    P = base('ja')
-    P['project'].update(name='例：東京都内の物流倉庫（設計施工一貫）', owner='民間発注者（物流事業者、例）', asset='industrialb', deliv='db', size='large', current='prelim', renovation=False, interfaces=False)
-    P['records'] = [rec('survey', 'civil', 'all', '2026', rel='good', madeBy='surveyor', err='2', parts='敷地測量（JGD2011、基準点は公共基準点に接続）'),
-                    rec('pdf', 'civil', 'all', '2026', rel='good', madeBy='designer', parts='地盤調査報告書（ボーリング6本）')]
-    P['firms'][0].update(role='設計施工者', name='設計施工者（ゼネコン、例）', disc='意匠・構造・設備の設計統括、施工、BIM統括')
-    P['firms'][1].update(role='構造設計者（協力会社）', name='鉄骨ファブリケーター（協力会社、例）', disc='鉄骨構造の設計協力、製作図、建方')
-    P['firms'][2].update(role='設備サブコン（協力会社）', name='設備サブコン（協力会社、例）', disc='空調、衛生、電気、防災設備の設計協力と施工')
-    P['resp'] = {'arch': {'des': '0', 'con': '0'}, 'str': {'des': '1', 'con': '1'}, 'mech': {'des': '2', 'con': '2'}, 'plumb': {'des': '2', 'con': '2'}, 'fire': {'des': '2', 'con': '2'}, 'elec': {'des': '2', 'con': '2'}}
-    P['mea'] = {}
-    ptxt = ['物流倉庫2件のBIMマネージャー', '大型倉庫3件のBIM調整', '倉庫プロジェクトのモデル作成', '倉庫プロジェクトのモデル作成', '鉄骨製作図とモデル連携', '鉄骨BIMモデル作成', '設備BIMモデル作成（Rebro）', '数量算出（公共建築数量積算基準）', '発注者側の施設管理']
-    for x, t in zip(P['people'], ptxt):
-        x['proof'] = t
-    P['comm']['cdeName'] = '設計施工者の共通データ環境（クラウド、例）'
-    P['info'].update(crs='jgd', datum='JGD2011 平面直角座標系 第IX系、標高は東京湾平均海面（T.P.）', bldgReg='発注者の物流拠点台帳', siteId='東京都内の地番（例）', terIn='基盤地図情報（国土地理院）による敷地周辺の地形データ')
-    P['contract']['form'] = '発注者との設計施工一括請負契約に、本計画のBIM条項を添付'
-    # Yen amounts, no holdback (not used in Japanese private contracts), private funding
-    P['contract'].update(fund='capital', hold=0, coLimit=3000000, pl=200000000, plAgg=400000000)
-    P['msName'] = {'final100': '実施設計完了', 'award': '施工段階への移行', 'cstart': '着工', 'subst': '竣工（完成検査）', 'handover': '引渡し'}
-    ud(P, 'program', tool='発注者の要求水準書（庫内レイアウト、荷捌き、トラックバース）をスプレッドシートの室データシートで管理')
-    ud(P, 'handover', tool='発注者の施設管理システム用テンプレート（スプレッドシート）')
-    # Japan rules the page names are ticked, and the plan is written by the design-builder (Fable review 2026-12-11).
-    P['jp'] = {'mlit': True, 'qs': True, 'ot': True}
-    P['cls'] = {'est': {'sys': 'jpqs'}}
-    P['project'].update(juris='private', view='db')
-    return P
+    return japan.build(base('ja'), rec, ud)
 
 
 # ---------------------------------------------------------------- United States (English)
@@ -1196,9 +1173,9 @@ EXTRA = {
  'fonds-immeuble': dict(art='office', custom=['Immeuble occupé : un balayage laser complet est commandé au début du mandat.',
                                              'Le carbone est un objectif du donneur d’ouvrage : l’analyse énergétique est un livrable à chaque jalon.',
                                              'Petites firmes : le plan garde peu d’usages et des exigences courtes.']),
- 'japon-entrepot': dict(art='warehouse', custom=['設計施工一貫：設計施工者が設計から引渡しまでモデルを統括し、鉄骨と設備は協力会社が担当します。',
-                                               '日本の基準を適用：公共建築数量積算基準、JGD2011、時間外労働の上限。',
-                                               '協力会社ごとにLOD表を渡し、自社の範囲だけを確認できます。']),
+ 'japon-entrepot': dict(art='warehouse', custom=['設計施工一貫：社内の意匠・構造・設備設計部が設計し、鉄骨と設備は施工段階で協力会社が引き継ぎます。',
+                                               '確認申請はBIM図面審査：同じモデルから出力したPDF図面とIFCを、実施設計90%の時点で提出します。',
+                                               '要素の表は日本の値：JISの鋼材、200 Vと100 V、JGD2011、公共建築工事内訳書標準書式、時間外労働の上限。']),
  'us-retail-store': dict(art='store', custom=['The owner’s prototype standard drives the plan: each store adapts prototype P-45 to its site.',
                                              'Design-bid-build with the owner’s own agreements; this plan’s BIM terms are attached.',
                                              'Asset data goes to the owner’s facilities template before opening day.']),

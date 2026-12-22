@@ -562,7 +562,8 @@ const TOK=window.OPENBEP_TOKENS=new Set(), tk=x=>(x&&TOK.add(x),x);
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')){const u=new URLSearchParams(location.search); u.set('lang',e.target.value); location.search='?'+u}});
 const fmt=n=>Math.round(n).toLocaleString('en-CA');
 const rv=(r,x)=>r.unit==='%'?x.toFixed(1)+' %':fmt(x)+(r.unit?' '+r.unit:'');
-const pct=(n,d=1)=>n==null||isNaN(n)?'–':n.toFixed(d)+' %';
+// Never round a miss up to 100 %: 99.96 reads 99.9 %, because the target is judged on the exact value.
+const pct=(n,d=1)=>n==null||isNaN(n)?'–':(n<100&&+n.toFixed(d)>=100?(100-10**-d).toFixed(d):n.toFixed(d))+' %';
 const dayOf=v=>v.created.slice(0,10);
 const dShort=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{month:'short',day:'numeric'}));
 const dLong=iso=>tk(new Date(iso+'T12:00:00').toLocaleDateString(LOC,{year:'numeric',month:'long',day:'numeric'}));

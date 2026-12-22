@@ -30,7 +30,7 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
       await p.goto(`${base}/app/bep-builder.html?plan=${ex.plan}&lang=${ex.lang}`); await p.waitForTimeout(1500);
       await p.locator('#steps [data-step="13"]').click(); await p.waitForTimeout(500);
       const t = await p.evaluate(() => (document.querySelector('#doc') || document.body).innerText);
-      const m = t.match(/(?:Open issues|Problèmes ouverts|未解決の課題)[^(（]*[(（](\d+)\D+(\d+)\D+(\d+)/);
+      const m = t.match(/\n\s*\d+\.\s*(?:Open issues|Problèmes ouverts|未解決の課題)[^(（]*[(（](\d+)\D+(\d+)\D+(\d+)/);
       if (!m) { fails.push(`${ex.id}: no open issues line in the BEP draft`); continue; }
       if (+m[2]) fails.push(`${ex.id}: ${m[2]} blocking issue(s)`);
       const input = await p.evaluate(() => window.openbepLiveInput());

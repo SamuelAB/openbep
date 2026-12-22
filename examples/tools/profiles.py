@@ -25,33 +25,34 @@ ORDER = ['start', 'exist', 'concept', 'freeze', 'prelim50', 'prelim100', 'final5
 SHARE = dict(exist=.12, concept=.27, freeze=.31, prelim50=.42, prelim100=.56, final50=.72, ops60=.77, final90=.91, final100=1.0)
 
 
-def friday(d):
+def friday(d, holidays=FR_HOLIDAYS):
     """The Friday of that week, moved past the summer and year-end closures."""
     d += datetime.timedelta(days=(4 - d.weekday()) % 7)
-    while any((a, b) <= (d.month, d.day) <= (c, e) for a, b, c, e in FR_HOLIDAYS):
+    while any((a, b) <= (d.month, d.day) <= (c, e) for a, b, c, e in holidays):
         d += datetime.timedelta(days=7)
     return d
 
 
-def schedule(start, design, procure, build, close=2):
+def schedule(start, design, procure, build, close=2, holidays=FR_HOLIDAYS):
     """Milestone dates from a start date and lengths in months: design, procurement, construction, close-out."""
     m = lambda x: datetime.timedelta(days=round(x * 30.44))
+    day = lambda d: friday(d, holidays)
     s = datetime.date.fromisoformat(start)
     out, last = {'start': s}, s
     for k in ORDER[1:]:
-        d = friday(s + m(design * SHARE[k]))
+        d = day(s + m(design * SHARE[k]))
         while d <= last:
-            d = friday(d + datetime.timedelta(days=1))
+            d = day(d + datetime.timedelta(days=1))
         out[k] = last = d
-    out['award'] = friday(out['final100'] + m(procure))
+    out['award'] = day(out['final100'] + m(procure))
     c = out['award'] + m(1)
     c += datetime.timedelta(days=(7 - c.weekday()) % 7)
-    while any((a, b) <= (c.month, c.day) <= (x, y) for a, b, x, y in FR_HOLIDAYS):
+    while any((a, b) <= (c.month, c.day) <= (x, y) for a, b, x, y in holidays):
         c += datetime.timedelta(days=7)
     out['cstart'] = c
-    out['subst'] = friday(c + m(build))
-    out['handover'] = friday(out['subst'] + m(close))
-    out['ops12'] = friday(out['subst'] + m(12))
+    out['subst'] = day(c + m(build))
+    out['handover'] = day(out['subst'] + m(close))
+    out['ops12'] = day(out['subst'] + m(12))
     return {k: v.isoformat() for k, v in out.items()}
 
 
@@ -255,6 +256,9 @@ BUILDERS = {
 }
 
 
+BUILDERS['ccp'] = BUILDERS['db']   # progressive design-build: same party, chosen before the design starts
+
+
 def builder(P, kind, models=True):
     """The party that builds, when it is at the table before the design is finished."""
     code, role, disc = BUILDERS[kind]
@@ -292,7 +296,7 @@ PR = {
       codes={2: 'MEP'}, money=(10000, 10, 10, 1000000, 2000000, 10, 60, 140), w=(30, 35, 15, 20, 0, 0), off=['curtain_wall', 'elevator', 'heat_exchanger']),
  'sante-bloc-operatoire': dict(area='819', sector=S['sante'], when=('2027-04-05', 15, 2, 22), award='qbs', fund=('capital', 'Quebec Infrastructure Plan (PQI)', 'Plan québécois des infrastructures (PQI)', 'ケベック州インフラ計画（PQI）'),
       codes={2: 'MEP'}, money=(30000, 10, 12, 5000000, 10000000, 10, 180, 170), w=(25, 25, 15, 20, 15, 0), on=['vav_box', 'generator', 'specialty_equipment', 'comm_security_device'], off=['curtain_wall', 'roof', 'boiler']),
- 'train-grande-vitesse': dict(area='514', sector=S['rail'], when=('2027-05-03', 30, 6, 66), close=4, award='collab', fund=('gov', 'Government appropriations, by phase', 'Crédits gouvernementaux, par phase', '政府予算（段階別）'),
+ 'train-grande-vitesse': dict(build='ccp', area='514', sector=S['rail'], when=('2027-05-03', 30, 6, 66), close=4, award='collab', fund=('gov', 'Government appropriations, by phase', 'Crédits gouvernementaux, par phase', '政府予算（段階別）'),
       codes={0: 'RAIL', 1: 'STRUCT', 2: 'SYS', 3: 'CIVIL'}, money=(100000, 10, 15, 25000000, 50000000, 20, 600, 185), w=(25, 25, 20, 10, 20, 0)),
  'promoteur-tour': dict(area='514', sector=S['tour'], when=('2027-02-15', 15, 1, 35), award='qp', fund=('capital', 'Developer’s equity and construction loan', 'Mise de fonds du promoteur et prêt à la construction', '開発事業者の自己資金と建設融資'),
       codes={2: 'MEP'}, money=(20000, 10, 5, 5000000, 5000000, 10, 100, 155), w=(30, 25, 30, 10, 0, 5), on=['pile', 'cooling_tower', 'chiller', 'generator']),
@@ -306,12 +310,12 @@ PR = {
       codes={2: 'MEP'}, build='db', money=(10000, 10, 5, 2000000, 5000000, 10, 60, 140), w=(30, 30, 25, 15, 0, 0), off=['curtain_wall', 'heat_exchanger', 'boiler', 'specialty_equipment', 'comm_security_device']),
  'universite-laboratoires': dict(area='819', sector=S['labo'], when=('2027-01-25', 17, 1.5, 27), award='collab', fund=('mixed', 'University capital budget, research grants and donations', 'Budget d’immobilisations de l’université, subventions de recherche et dons', '大学の資本予算、研究助成金、寄付'),
       codes={2: 'MEP'}, build='ipd', money=(40000, 10, 6, 5000000, 10000000, 15, 240, 165), w=(25, 30, 20, 15, 10, 0), on=['vav_box', 'chiller', 'cooling_tower', 'generator', 'specialty_equipment']),
- 'stade-toiture': dict(area='514', sector=S['stade'], when=('2027-06-07', 20, 2, 42), award='collab', fund=('gov', 'Government loan and contribution', 'Prêt et contribution du gouvernement', '政府の融資と拠出'),
+ 'stade-toiture': dict(build='ccp', area='514', sector=S['stade'], when=('2027-06-07', 20, 2, 42), award='collab', fund=('gov', 'Government loan and contribution', 'Prêt et contribution du gouvernement', '政府の融資と拠出'),
       codes={2: 'MEP', 3: 'SURV'}, money=(75000, 10, 15, 15000000, 30000000, 15, 400, 180), w=(30, 30, 20, 5, 15, 0), on=['structural_member', 'comm_security_device'],
       off=['door', 'wall_interior', 'wall_exterior', 'ceiling', 'furniture_casework', 'plumbing_fixture', 'elevator', 'water_heater', 'boiler', 'heat_exchanger', 'window', 'curtain_wall', 'air_terminal', 'ramp', 'space', 'zone', 'footing', 'slab', 'paving_parking', 'utility_pipe', 'utility_structure', 'wiring_device']),
  'ville-caserne': dict(area='450', sector=S['caserne'], when=('2027-04-12', 10, 3, 13), award='qp', fund=('mixed', 'City capital program and municipal building grant', 'Programme d’immobilisations de la Ville et subvention pour bâtiments municipaux', '市の資本計画と自治体建物の補助金'),
       codes={2: 'MEP'}, money=(8000, 10, 10, 1000000, 2000000, 10, 40, 140), w=(35, 35, 15, 15, 0, 0), on=['generator'], off=['curtain_wall', 'elevator', 'heat_exchanger', 'ramp', 'specialty_equipment'], small=True),
- 'ville-usine-eau': dict(area='450', sector=S['eau'], when=('2027-02-22', 17, 2, 32), award='qp', fund=('mixed', 'City water reserve and government water infrastructure program', 'Réserve pour l’eau de la Ville et programme gouvernemental d’infrastructures d’eau', '市の水道準備金と政府の水道インフラ事業'),
+ 'ville-usine-eau': dict(build='ccp', area='450', sector=S['eau'], when=('2027-02-22', 17, 2, 32), award='qp', fund=('mixed', 'City water reserve and government water infrastructure program', 'Réserve pour l’eau de la Ville et programme gouvernemental d’infrastructures d’eau', '市の水道準備金と政府の水道インフラ事業'),
       codes={0: 'PROC', 2: 'MEP'}, money=(35000, 10, 12, 10000000, 10000000, 15, 200, 165), w=(25, 25, 20, 15, 15, 0), on=['generator'], off=OFF_BLDG + ['ceiling', 'window', 'ramp', 'paving_parking']),
  'centre-donnees': dict(area='450', sector=S['data'], when=('2027-01-11', 9, .5, 15), close=1, award='qp', fund=('capital', 'Operator’s capital budget', 'Budget d’immobilisations de l’exploitant', '運営事業者の設備投資予算'),
       codes={2: 'MEP'}, build='db', money=(50000, 5, 5, 10000000, 25000000, 5, 200, 180), w=(20, 20, 35, 15, 10, 0), on=['generator', 'transformer', 'distribution_board', 'cable_carrier', 'chiller', 'cooling_tower', 'comm_security_device'], off=['boiler', 'water_heater', 'curtain_wall', 'window', 'furniture_casework', 'elevator', 'ramp', 'ceiling', 'stair']),
@@ -331,7 +335,6 @@ PR = {
       build='db', codes={0: 'PROC'}, money=(30000, 10, 12, 5000000, 10000000, 10, 160, 165), w=(25, 20, 25, 15, 15, 0), on=['pile', 'generator', 'pump', 'valve', 'utility_structure'], off=OFF_BLDG + ['ceiling', 'window', 'ramp', 'paving_parking', 'sprinkler']),
  'us-retail-store': dict(pool='us', area='214', sector=None, when=('2027-01-11', 5, 1.5, 8), close=1, award='low', fund=('capital', 'Owner’s store opening program', 'Programme d’ouverture de magasins du propriétaire', '発注者の出店計画'),
       bld=('TX-P45-118', 'County appraisal district parcel ID (example)'), money=(10000, 10, 4, 1000000, 2000000, 7, 24, 150), w=(20, 20, 45, 10, 0, 5), on=['vav_box'], off=['elevator', 'stair', 'ramp', 'boiler', 'heat_exchanger', 'railing', 'curtain_wall']),
- 'japon-entrepot': dict(),
 }
 
 
