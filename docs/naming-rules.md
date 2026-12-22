@@ -378,7 +378,7 @@ The series digit is the first digit of the view type of the sheet's main view (`
 
 ## Rooms
 
-The storey number, then three digits: `2015` is room 15 on the 2nd floor (`2ND-FLR`), `1003` is room 3 on the ground floor (`1ST-FLR`). Numbers run clockwise from the main entrance and leave gaps for rooms added later (proposal).
+The storey number, then three digits: `2015` is room 15 on the 2nd floor (`2ND-FLR`), `1003` is room 3 on the ground floor (`1ST-FLR`). Numbers run clockwise from the main entrance and leave gaps for rooms added later.
 
 - Two-digit storeys keep both digits: `12015` on `12TH-FLR`.
 - Basements start with `B`: `B1015` on `BSMNT-1`. Mezzanines add `M`: `1M015` on `1.5-MEZZ`. The roof uses its number: `4001` on `4-ROOF`. (Proposal: basement, mezzanine and roof numbers are to confirm.)

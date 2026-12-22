@@ -11,7 +11,12 @@
   "interfaces": 10,
   "ai": 0
  },
- "need": {},
+ "need": {
+  "bimm": 7,
+  "coord": 36,
+  "viz": 7,
+  "fm": 10
+ },
  "lod": {},
  "project": {
   "name": "Example: new patient care tower, 14 storeys",
@@ -158,7 +163,7 @@
    "role": "bimm",
    "firm": 0,
    "skill": "senior",
-   "pct": 40,
+   "pct": 15,
    "pc": {
     "type": "ws",
     "ghz": 3.8,
@@ -185,7 +190,7 @@
    "role": "coord",
    "firm": 0,
    "skill": "inter",
-   "pct": 60,
+   "pct": 30,
    "pc": {
     "type": "desktop",
     "ghz": 3.4,
@@ -312,7 +317,7 @@
    "role": "viz",
    "firm": 0,
    "skill": "inter",
-   "pct": 12,
+   "pct": 25,
    "proof": "Renderings and review sessions, 3 projects (acute care hospitals)",
    "email": "j.edwards@example.com",
    "phone": "416-555-0139",
@@ -330,7 +335,7 @@
    "role": "fm",
    "firm": 2,
    "skill": "inter",
-   "pct": 20,
+   "pct": 30,
    "proof": "Asset data, 8 projects (acute care hospitals)",
    "email": "s.johal@example.com",
    "phone": "416-555-0142",
@@ -348,7 +353,7 @@
    "role": "coord",
    "firm": 3,
    "skill": "inter",
-   "pct": 25,
+   "pct": 15,
    "proof": "BIM coordination, 7 projects (acute care hospitals)",
    "email": "d.okafor@example.com",
    "phone": "416-555-0145",
@@ -384,7 +389,7 @@
    "role": "coord",
    "firm": 1,
    "skill": "inter",
-   "pct": 40,
+   "pct": 15,
    "proof": "BIM coordination, 3 projects (acute care hospitals)",
    "email": "t.zhang@example.com",
    "phone": "416-555-0151",
@@ -402,7 +407,7 @@
    "role": "coord",
    "firm": 2,
    "skill": "inter",
-   "pct": 40,
+   "pct": 65,
    "proof": "BIM coordination, 2 projects (acute care hospitals)",
    "email": "e.gill@example.com",
    "phone": "416-555-0154",
@@ -420,7 +425,7 @@
    "role": "bimm",
    "firm": 4,
    "skill": "senior",
-   "pct": 40,
+   "pct": 15,
    "proof": "BIM management, 7 projects (acute care hospitals)",
    "email": "l.novak@example.com",
    "phone": "416-555-0157",
@@ -438,7 +443,7 @@
    "role": "coord",
    "firm": 4,
    "skill": "inter",
-   "pct": 70,
+   "pct": 20,
    "proof": "BIM coordination, 5 projects (acute care hospitals)",
    "email": "v.dhillon@example.com",
    "phone": "416-555-0160",
@@ -637,6 +642,10 @@
   "civil": {
    "des": "3",
    "con": "3"
+  },
+  "medgas": {
+   "des": "2",
+   "con": "2"
   }
  },
  "raci": {
@@ -1061,5 +1070,25 @@
   "formula": "pts",
   "model": "info",
   "prequal": true
- }
+ },
+ "discX": [
+  {
+   "id": "medgas",
+   "n": "Medical gases",
+   "el": [
+    [
+     "Sources, manifolds and alarm panels",
+     "—,200,300,350,300"
+    ],
+    [
+     "Medical gas piping and zone valves",
+     "—,—,300,350,300"
+    ],
+    [
+     "Outlets and ceiling service units",
+     "—,200,300,350,300"
+    ]
+   ]
+  }
+ ]
 }

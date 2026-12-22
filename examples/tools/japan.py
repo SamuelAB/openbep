@@ -141,4 +141,5 @@ def build(P, rec, ud):
     P['weights'] = {'method': 30, 'team': 25, 'capacity': 25, 'handover': 10, 'interfaces': 5, 'ai': 5}
     P.setdefault('elUse', {}).update({k: True for k in ('structural_member', 'pile', 'elevator', 'comm_security_device', 'structural_column', 'beam', 'footing', 'slab')})
     P['elUse'].update({k: False for k in ('curtain_wall', 'boiler', 'heat_exchanger', 'furniture_casework', 'chiller', 'cooling_tower')})
+    profiles.staff(P, 'japon-entrepot')
     return P

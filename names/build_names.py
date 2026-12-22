@@ -281,7 +281,7 @@ def shown_in_english(P, G, F, N, page, C=(), AC=()):
     for p in P:
         out += [p['kind'], p['note'], p['group'], p.get('aff', '')] + p['els'] + ([p['fmt']] if p.get('fmt') and not p.get('vals') else [])
         out += [p.get('fill', ''), p.get('part', '')] + [a for a, _ in p.get('list', [])]
-    out += [x['story'] for x in N['levels']] + [x['by'] for x in N['browser']] + [N['room'], 'Deleted']
+    out += [x['story'] for x in N['levels']] + [x['by'] for x in N['browser']] + ['Sort', '{1} (OpenBEP shared parameter)'] + [x['p'] for x in N['browser'] if 'OpenBEP shared' not in x['p']] + [N['room'], 'Deleted']
     for x in N['pfilters']:
         out += [x['shows'], x['use'], x['keep']] + x['st']
     for x in N['poverrides']:
