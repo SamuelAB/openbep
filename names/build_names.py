@@ -360,6 +360,7 @@ def japanese(P, G, F, N, C, page, master='names/index.html'):
         out = out[:k] + fig + out[e:]
     # The naming-rules CSV of this edition sits beside the page.
     out = out.replace('href="../openbep-naming-rules.csv"', 'href="openbep-naming-rules.csv"')
+    out = out.replace('href="../../names/openbep-naming-rules.csv"', 'href="../../names/ja/openbep-naming-rules.csv"')
     return out, naming_csv(Nj, 'Label (JA)'), sorted(missing)
 
 
@@ -489,11 +490,16 @@ def variant(page, key):
     page = re.sub(r'<!--page:(\w+)-->(.*?)<!--/page:\1-->', lambda m: m.group(2) if m.group(1) == key else '', page, flags=re.S)
     page = page.replace('<html lang="en">', '<html lang="en" data-page="%s">' % key, 1)
     if key != 'names':
+        page = page.replace('href="openbep-', 'href="../names/openbep-')  # the lists live in names/
         nav = '<a href="./" aria-current="page" data-i18n>Naming standards</a>'
         page = page.replace(nav, '<a href="../names/" data-i18n>Naming standards</a><a href="./" aria-current="page" data-i18n>Parameters</a>', 1)
         h = page.index('</head>')
         page = page[:h].replace('https://openbep.com/names/', 'https://openbep.com/%s/' % key) + page[h:]
     return page
+
+
+COUNTED = {'index.html': '<strong>%s</strong><span>shared parameters', 'fr/index.html': '<strong>%s</strong><span>paramètres partagés',
+           'ja/index.html': '<strong>%s</strong><span>個の共有パラメータ', 'one-model/index.html': '%s Revit shared parameters'}
 
 
 def main():
@@ -508,6 +514,11 @@ def main():
             stale.append(name)
             if not check:
                 path.write_text(text, encoding='utf-8', newline='')
+    # Pages written by hand that state how many shared parameters there are.
+    shared = str(json.loads((ROOT / 'names/openbep-parameters.json').read_text(encoding='utf-8'))['counts']['shared'])
+    wrong = [p for p, before in COUNTED.items() if before % shared not in (ROOT / p).read_text(encoding='utf-8')]
+    if check and wrong:
+        sys.exit('These pages do not say %s shared parameters: %s' % (shared, ', '.join(wrong)))
     for m in missing:
         print('  no French in translations/canbim_strings.csv: ' + m[:120])
     for m in missing_ja:

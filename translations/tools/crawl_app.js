@@ -50,7 +50,7 @@ await walk();
 // Outside Canada the app swaps Canadian references for neutral wording; record that wording too.
 if (await page.locator('#ctrySel').count()) {
   await page.evaluate(() => { localStorage.clear(); }); await page.reload();
-  await page.selectOption('#ctrySel', 'jp'); await walk();
+  await page.locator('[data-ex="school"]').first().click(); await page.waitForTimeout(200); await page.selectOption('#ctrySel', 'jp'); await walk();
   // Japan and design-build choices, new BIM use options, overtime and AR fields, so their wording is recorded too.
   const go = async i => { await page.locator(`#steps [data-step="${i}"]`).click(); await page.waitForTimeout(150); await openAll(); await page.waitForTimeout(150); };
   const tick = q => page.evaluate(q => document.querySelectorAll(q).forEach(x => { if (!x.checked) x.click(); }), q);

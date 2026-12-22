@@ -124,6 +124,7 @@
     var P=LL.info(key), have=P&&(P.f||P.q||P.o)||[];
     if(have.indexOf(l)<0) return new URL(l==='en'?'':l+'/',LL.root).href;
     var u=new URL(location.href), n;
+    if(P.o) return new URL(key,LL.root).href;
     if(P.q){n=new URL(u.href); n.searchParams.set('lang',l); return n.href}
     n=new URL(key+(l!=='en'?l+'/':''),LL.root); n.hash=u.hash; return n.href}
   function a(href,text,cls){var e=document.createElement('a'); e.href=href; e.textContent=text; if(cls) e.className=cls; return e}
@@ -143,6 +144,9 @@
         ev.preventDefault(); s.value=x[0]; s.dispatchEvent(new Event('change',{bubbles:true})); setTimeout(build,50)});
       lg.appendChild(e)});
     if(!bar){bar=nav; document.body.insertBefore(nav,document.body.firstChild)}
+    // On a phone the links scroll sideways: the edge fades, with an arrow, as long as there is more to the right.
+    var hint=function(){inn.classList.toggle('ob-more',links.scrollWidth-links.clientWidth-links.scrollLeft>8)};
+    links.addEventListener('scroll',hint,{passive:true}); nav._hint=hint; setTimeout(hint,0); setTimeout(hint,600);
     tidy()}
   // Hide what the page's own header repeats from the bar; hide that header when nothing of its own is left.
   function tidy(){
@@ -161,8 +165,10 @@
   // The bar spans the window even when the page's body has padding or a maximum width.
   function bleed(){if(!bar) return; bar.style.marginLeft=bar.style.marginRight='0'; bar.style.width='';
     var r=bar.getBoundingClientRect(), W=document.documentElement.clientWidth; if(r.left||Math.round(r.width)!==W){bar.style.marginLeft=(-r.left)+'px'; bar.style.width=W+'px'}}
-  window.addEventListener('resize',function(){bleed()});
-  function start(){build(); new MutationObserver(function(){build()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
+  window.addEventListener('resize',function(){bleed(); if(bar&&bar._hint) bar._hint()});
+  // Two footnote numbers side by side read 3,7 and not 37; numbers with words between them get no comma.
+  function notes(){[].forEach.call(document.querySelectorAll('sup + sup'),function(e){var p=e.previousSibling; if(p&&(p.nodeType===1||!p.textContent.trim()&&p.previousSibling===e.previousElementSibling)) e.classList.add('nx')})}
+  function start(){build(); notes(); new MutationObserver(function(){build()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 
