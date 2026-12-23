@@ -3753,9 +3753,11 @@ function openbepSheet0(){const st=stagesOn(), R=req(), ms=msOn(), dt=S.ms||{}, T
     stages:st.map(s=>T(s.n)),
     lod:discs().map(d=>({n:T(DISC[d].n),rows:DISC[d].el.map((e,i)=>({k:d+'.'+i,n:T(e[0]),cells:st.map(s=>{const v=lodCell(d,i,s.id).v, a=v==='—'?'':meaAt(d,i,s.id); return [v,a]})})).filter(r=>{const m=LB.C.filter(c=>c.m===r.k); return !m.length||m.some(c=>spElOn(c.id))})})).filter(g=>g.rows.length),
     lodreq:(()=>{const tx=[], ix=new Map(), id=t=>{if(!ix.has(t)){ix.set(t,tx.length); tx.push(t)} return ix.get(t)}, pn=r=>r.pid?T(lbPName(r)):lbPName(r);
+      // Parameters as [Revit name, label]: the page shows the name a modeller types in Revit and opens what the parameters page says about it.
+      const pm=[], px=new Map(), pi=r=>{const n=r.pid?(LB.P[r.pid].rn||''):((r.custom||{}).n||''), l=pn(r), k=n||l; if(!k) return -1; if(!px.has(k)){px.set(k,pm.length); pm.push([n,l])} return px.get(k)};
       const rows={}; discs().forEach(d=>DISC[d].el.forEach((e,i)=>{const ets=LB.C.filter(c=>c.m===d+'.'+i&&spElOn(c.id)); if(!ets.length) return;
-        rows[d+'.'+i]=ets.map(c=>{const lv=st.map(s=>elCell(c.id,s.id).v), by={}; [...new Set(lv)].filter(isLv).forEach(v=>{const m=lodMicro(c.id,v); by[v]={g:m.g.map(x=>id(x.k?T(x.t):x.t)),p:[...new Set(m.p.map(pn).filter(Boolean))].map(id)}}); return {n:T(c.n),lv,by,d2:c.d2?T(c.d2):''}})}));
-      return {tx,rows}})(),
+        rows[d+'.'+i]=ets.map(c=>{const lv=st.map(s=>elCell(c.id,s.id).v), by={}; [...new Set(lv)].filter(isLv).forEach(v=>{const m=lodMicro(c.id,v); by[v]={g:m.g.map(x=>id(x.k?T(x.t):x.t)),p:[...new Set(m.p.map(pi).filter(i=>i>=0))]}}); return {n:T(c.n),id:c.id,lv,by,d2:c.d2?T(c.d2):''}})}));
+      return {tx,pm,rows}})(),
     lodcol:LODCOL,lodtxt:Object.fromEntries(Object.entries(LODTXT).map(([k,v])=>[k,T(v)])),
     firms:F.map(x=>({v:x.v,code:firmCode(x.v),name:pkName(x.v),col:firmCol(x.v),rows:x.rows,types:packCids(x.v).size})),
     ntypes:LB.C.filter(c=>spElOn(c.id)).length,

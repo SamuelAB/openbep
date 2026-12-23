@@ -20,6 +20,8 @@ Writes:
   translations/canbim_strings.csv, plus names/japan.json: what Japan does differently (MLIT level codes 1F, B1F, RF,
   P1F, the example building, labels for list items whose French lives in docs/, text adapted to Japanese practice).
   Codes stay English. --check fails on a string with no Japanese too.
+- parameters/card.json, fr/card.json, ja/card.json: each parameter as the parameters page shows it, for the LOD panel of
+  the example pages
 - names/openbep-naming-rules.csv, openbep-parameters.csv, openbep-materials.csv, openbep-lines.csv, openbep-text.csv, openbep-families.csv
 
 Run `python3 names/build_names.py` after changing a source, or `--check` (CI) to fail when out of date.
@@ -480,6 +482,74 @@ def formats(P):
         p['reg'] = g.get(p['name'], 'World')
 
 
+REVNOTE = re.compile(r' \((?:names vary by Revit version - verify|map to IFC Status on export)\)$')
+
+
+def card_data(P, page):
+    """parameters/card.json (+ fr/, ja/): what the parameters page says about each parameter, keyed by the Revit name
+    lod/spec.json gives it, in each language. The example pages open it under a parameter of their LOD panel."""
+    with open(ROOT / 'translations' / 'canbim_strings.csv', encoding='utf-8-sig', newline='') as fh:
+        rows = list(csv.DictReader(fh))
+    J = json.loads((OUT / 'japan.json').read_text(encoding='utf-8'))
+    tab = {'fr': {build_pages.norm(r['en']): r['fr'] for r in rows if r.get('fr')},
+           'ja': {build_pages.norm(r['en']): r['ja'] for r in rows if r.get('ja')}}
+    for d in (J['labels'], J['text']):
+        tab['ja'].update({build_pages.norm(k): v for k, v in d.items()})
+    typn = json.loads(re.search(r'^const TYPN=(\{.*?\});', page, re.M).group(1))
+    spec = json.loads((ROOT / 'lod' / 'spec.json').read_text(encoding='utf-8'))
+    drawn = set(json.loads((ROOT / 'assets' / 'param-drawings.json').read_text(encoding='utf-8')))
+    by = {}
+    for p in P:
+        by.setdefault(p['name'], p)
+        by.setdefault(REVNOTE.sub('', p['name']), p)
+        by.setdefault(p['name'].split(' (')[0], p)
+    out = {}
+    for L, li in (('en', 0), ('fr', 1), ('ja', 2)):
+        tr = (lambda x: x) if L == 'en' else (lambda x, t=tab[L]: t.get(build_pages.norm(x or '')) if x else '')
+        C = {}
+        for key, v in spec['P'].items():
+            rn = v.get('rn')
+            if not rn or rn in C:
+                continue
+            p = by.get(rn) or by.get(rn.split(' (')[0])
+            c = {}
+            if p:
+                shared = p['kind'] == 'Shared'
+                if L == 'fr' and p.get('frn'):
+                    c['n'], c['g'] = p['frn'], p['frg']
+                    if p['frn'] != p['name']: c['a'] = p['name']
+                else:
+                    c['n'], c['g'] = REVNOTE.sub('', p['name']), p['guid'] if shared else ''
+                    if L == 'en' and p.get('frn') and p['frn'] != p['name']: c['a'] = p['frn']
+                c['b'] = 0 if shared else 1
+                c['l'] = p['en'] if L == 'en' else (p['fr'] if L == 'fr' else tr(p['en'])) or tr(p['en'])
+                c['d'] = tr(p.get('note', ''))
+                c['t'] = typn.get(p['type'], [p['type']] * 3)[li] if p['type'] else ''
+                c['u'] = p['unit']
+                c['s'] = p['scope']
+                c['gr'] = tr(p['group'])
+                if p.get('fill'): c['fill'] = tr(p['fill'])
+                if p.get('list'): c['list'] = [[tr(a), v2] for a, v2 in p['list']]
+                if p.get('vals'):
+                    c['vals'], c['many'] = p['vals'], p['many']
+                    if p.get('part'): c['part'] = tr(p['part'])
+                elif p.get('fmt'):
+                    c['fmt'] = tr(p['fmt'])
+                if p.get('ex'): c['ex'] = p['ex']
+                if p.get('opt'): c['opt'] = 1
+                if p['name'] in drawn: c['pi'] = p['name']
+            else:
+                # A Revit built-in the lists don't carry yet: what the LOD specification says about it.
+                c['n'], c['b'] = rn, 1
+                c['l'] = v['l'] if L == 'en' else (v.get('lf') if L == 'fr' else tr(v['l'])) or tr(v['l'])
+                c['d'] = tr(v.get('d', ''))
+                c['s'] = v.get('sc') or ''
+                if v.get('ex'): c['ex'] = v['ex']
+            C[rn] = {k: x for k, x in c.items() if x not in ('', None)}
+        out[L] = json.dumps(C, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
+    return out
+
+
 def build():
     P, G, F, N = parameters(), graphics(), families(), naming()
     affects(P)
@@ -517,6 +587,8 @@ def build():
             ['Family', 'Family (FR)', 'Element type', 'Template', 'Types'],
             [[f['name'], f['fr'], f['el'], f['tpl'], '; '.join(f['types'])] for f in F]),
     }
+    for L, text in card_data(P, (OUT / 'template.html').read_text(encoding='utf-8')).items():
+        files['../parameters/' + ('' if L == 'en' else L + '/') + 'card.json'] = text
     AC = assembly_codes()
     P = [{k: v for k, v in p.items() if k not in ('desc', 'pat') and not (k == 'fmt' and p.get('vals'))} for p in P]
     data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))

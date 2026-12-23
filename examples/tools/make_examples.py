@@ -1321,7 +1321,23 @@ table.lodx tr.lreq>td{white-space:normal;background:var(--bg);padding:0;border-b
 .lq{padding:12px 14px 14px;border-left:4px solid var(--ink)}.lq-h{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;font-size:.98rem;margin-bottom:8px}.lq-h span{color:var(--muted)}
 .lq-x{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:3px 9px;cursor:pointer;white-space:nowrap}
 .lq-et{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}.lq-et h4{margin:0 0 6px;font-size:1rem}.lq-et h5{margin:0 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.lq-et h5 b{color:var(--ink)}
-.lq-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:8px 24px}.lq-et ul{margin:0;padding-left:1.1rem;font-size:.92rem}.lq-et li{margin:2px 0}.lq-g{margin:6px 0 2px;font-size:.85rem;font-weight:600;color:var(--muted)}.lq-g.nw{color:var(--ink)}.lq-g.nw::before{content:'';display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--accent);margin-right:6px}
+.lq-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:8px 28px}.lq-et ul{margin:0;padding-left:1.1rem;font-size:.92rem}.lq-et li{margin:2px 0}
+.lq-et h5{display:flex;align-items:center;gap:8px;padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.lq-n{display:inline-block;min-width:1.6em;padding:0 .45em;border-radius:999px;background:var(--sunk,var(--line));border:1px solid var(--line);color:var(--ink);font:700 .75rem/1.45 var(--f-body,system-ui);text-align:center;letter-spacing:0;text-transform:none}
+.lq-g{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:.86rem;font-weight:600}.lq-g .lq-n{margin-left:auto}.lq-g.old{color:var(--muted)}ul.old{color:var(--muted)}
+table.lodx .lq .lv{display:inline-block;margin:0;width:auto}
+.lq-hint{margin:0 0 4px;font-size:.82rem;color:var(--muted)}
+ul.lq-lp{list-style:none;padding:0}ul.lq-lp li{margin:1px 0}
+.lq-pb{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:3px 6px 3px 3px;font:inherit;color:inherit;cursor:pointer}
+button.lq-pb:hover,.lq-pb[aria-expanded=true]{border-color:var(--line);background:var(--bg)}button.lq-pb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lq-pb .lq-th{flex:none;width:58px;height:41px;padding:1px;border-radius:4px;background:var(--surface);border:1px solid var(--line);overflow:hidden}.lq-pb .lq-th svg{display:block;width:100%;height:100%}
+.lq-pt{display:flex;flex-direction:column;min-width:0;line-height:1.3}.lq-pt code{font-size:.8rem;font-weight:600;overflow-wrap:anywhere}.lq-pl{font-size:.86rem}ul.old .lq-pt code{font-weight:500}
+.lq-card{display:flex;flex-wrap:wrap;gap:12px 16px;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--bg);font-size:.88rem;color:var(--ink)}
+.lq-card>div{flex:1 1 13rem;min-width:0}.lq-card p{margin:3px 0}.lq-card code{overflow-wrap:anywhere}.lq-big{flex:none}.lq-big svg{display:block;width:160px;height:112px}
+.lq-cn code{font-size:.9rem;font-weight:700}.lq-cn small,.lq-guid{color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}.lq-cl{font-weight:600}.lq-opt,.lq-fill{color:var(--muted)}
+.lq-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0}.lq-card dt{color:var(--muted)}.lq-card dd{margin:0}
+.lq-vals code{display:inline-block;margin:1px 2px 1px 0;padding:0 5px;border:1px solid var(--line);border-radius:4px;font-size:.8rem}.lq-go a{font-weight:600}
+.lq-sk{margin:2px 0 8px;width:170px}.lq-sk svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 .lq-no,.lq-same{color:var(--muted);font-size:.92rem;margin:2px 0}
 @media print{.fig.live{width:auto;left:0;transform:none}.fig.live iframe{display:none}.fig.live.on>svg{display:block}.lq-x{display:none}}
 .narrow{display:none}
@@ -1376,7 +1392,7 @@ SHEET = {
    p_zoom='Loading the timeline you can zoom…', t_time='Project timeline, with zoom', t_deliv='Delivery timeline, with zoom',
    lod_hint='Click a level in the table to see what it requires for that element: what must be drawn in 3D and which Revit parameters must be filled in.',
    l_draw='What must be drawn in 3D', l_par='Revit parameters to fill in', l_new='New at this stage', l_none='Not modelled at this stage', l_2d='2D drawing only: nothing to model in 3D',
-   l_sym='A symbol or an allowance is enough: no measured 3D geometry yet', l_close='Close', l_by='Modelled by', l_noet='The plan lists no element type under this line.', l_nothing='Nothing more', l_same='Same level as the stage before: nothing new to add.', l_old='Already required at the stage before'),
+   l_sym='A symbol or an allowance is enough: no measured 3D geometry yet', l_close='Close', l_by='Modelled by', l_noet='The plan lists no element type under this line.', l_nothing='Nothing more', l_same='Same level as the stage before: nothing new to add.', l_old='Kept from the stage before', l_lvl='LOD', q_hint='Click a parameter to see what it means and how to fill it in.', q_bi='Built into Revit', q_sh='OpenBEP shared parameter', q_dt='Data type', q_sc='Set on', q_t='Type', q_i='Instance', q_grp='Group', q_vals='Allowed values, type one exactly as shown', q_valsm='Allowed values, type one or more, joined with " / "', q_fmt='Exact format', q_eg='For example:', q_list="Pick from Revit's own list", q_open='Open on the parameters page', q_alt='In French:', q_opt='Optional: asked only when the owner switches it on.'),
  'fr': dict(htmllang='fr-CA', back='Tous les exemples', open='Ouvrir dans le générateur et le modifier', dash='Voir son tableau de bord', builder='Ouvrir le générateur de plan',
    sim='Un donneur d’ouvrage et un projet fictifs. Les firmes, les maquettes et les chiffres du tableau de bord sont simulés à partir du plan; aucun projet réel n’a été mesuré.',
    h_cust='Ce qui a été adapté à ce donneur d’ouvrage', h_facts='Le plan en bref', ms_names='Jalons nommés à la façon du donneur d’ouvrage',
@@ -1389,7 +1405,7 @@ SHEET = {
    p_zoom='Chargement de l’échéancier avec zoom…', t_time='Échéancier du projet, avec zoom', t_deliv='Échéancier des livrables, avec zoom',
    lod_hint='Cliquez sur un niveau dans le tableau pour voir ce qu’il exige pour cet élément : ce qui doit être dessiné en 3D et les paramètres Revit à remplir.',
    l_draw='Ce qui doit être dessiné en 3D', l_par='Paramètres Revit à remplir', l_new='Nouveau à cette étape', l_none='Non modélisé à cette étape', l_2d='Dessin 2D seulement : rien à modéliser en 3D',
-   l_sym='Un symbole ou une provision suffit : pas encore de géométrie 3D mesurable', l_close='Fermer', l_by='Modélisé par', l_noet='Le plan ne liste aucun type d’élément sous cette ligne.', l_nothing='Rien de plus', l_same='Même niveau qu’à l’étape précédente : rien de nouveau à ajouter.', l_old='Déjà exigé à l’étape précédente'),
+   l_sym='Un symbole ou une provision suffit : pas encore de géométrie 3D mesurable', l_close='Fermer', l_by='Modélisé par', l_noet='Le plan ne liste aucun type d’élément sous cette ligne.', l_nothing='Rien de plus', l_same='Même niveau qu’à l’étape précédente : rien de nouveau à ajouter.', l_old='Repris de l’étape précédente', l_lvl='LOD', q_hint='Cliquez sur un paramètre pour voir ce qu’il veut dire et comment le remplir.', q_bi='Intégré à Revit', q_sh='Paramètre partagé PEB ouvert', q_dt='Type de donnée', q_sc='Se remplit sur', q_t='Type', q_i='Occurrence', q_grp='Groupe', q_vals='Valeurs permises, en écrire une exactement comme ci-dessous', q_valsm='Valeurs permises, en écrire une ou plusieurs, séparées par « / »', q_fmt='Format exact', q_eg='Par exemple :', q_list='Choisir dans la liste de Revit (noms anglais)', q_open='Ouvrir dans la page des paramètres', q_alt='En anglais :', q_opt='Facultatif : demandé seulement si le donneur d’ouvrage l’active.'),
  'ja': dict(htmllang='ja', back='すべての例', open='Builderで開いて編集する', dash='ダッシュボードを見る', builder='BEP Builderを開く',
    sim='架空の発注者とプロジェクトです。会社、モデル、ダッシュボードの数値は計画からシミュレーションしたもので、実際のプロジェクトを測定したものではありません。',
    h_cust='この発注者に合わせた点', h_facts='計画の概要', ms_names='発注者独自のマイルストーン名',
@@ -1402,7 +1418,7 @@ SHEET = {
    p_zoom='拡大できる工程表を読み込んでいます…', t_time='プロジェクト工程（拡大可）', t_deliv='成果物の工程（拡大可）',
    lod_hint='表のレベルをクリックすると、その要素に求められる内容（3Dで作図するものと、入力するRevitパラメータ）が表示されます。',
    l_draw='3Dで作図するもの', l_par='入力するRevitパラメータ', l_new='この段階で追加', l_none='この段階ではモデル化しません', l_2d='2D図面のみ：3Dモデルは不要',
-   l_sym='記号または概算で足ります：寸法のある3D形状はまだ不要', l_close='閉じる', l_by='モデル作成', l_noet='この行に要素タイプはありません。', l_nothing='追加なし', l_same='前の段階と同じレベルです。追加はありません。', l_old='前の段階から引き続き必要'),
+   l_sym='記号または概算で足ります：寸法のある3D形状はまだ不要', l_close='閉じる', l_by='モデル作成', l_noet='この行に要素タイプはありません。', l_nothing='追加なし', l_same='前の段階と同じレベルです。追加はありません。', l_old='前の段階から継続', l_lvl='LOD', q_hint='パラメータをクリックすると、意味と入力方法が表示されます。', q_bi='Revit に組み込み', q_sh='OpenBEP 共有パラメータ', q_dt='データ型', q_sc='入力先', q_t='タイプ', q_i='インスタンス', q_grp='グループ', q_vals='使用できる値（1つを表記どおりに入力）', q_valsm='使用できる値（1つ以上を「 / 」でつないで入力）', q_fmt='書式', q_eg='例：', q_list='Revit標準のリストから選択（英語名）', q_open='パラメータのページで開く', q_alt='', q_opt='任意：発注者が有効にした場合のみ求められます。'),
 }
 
 
@@ -1417,7 +1433,7 @@ def esc(t):
     return str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 
-def head(lang, title, desc, up, canonical):
+def head(lang, title, desc, up, canonical, extra=''):
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1432,7 +1448,7 @@ def head(lang, title, desc, up, canonical):
 <link rel="stylesheet" href="{up}assets/fonts/fonts.css?v={css_v('assets/fonts/fonts.css')}">
 <link rel="stylesheet" href="{up}why/why.css?v={css_v()}">
 <link rel="stylesheet" href="{up}examples/examples.css?v={css_v(text=EX_CSS + art.CSS)}">
-<link rel="stylesheet" href="{up}assets/icons.css?v={css_v('assets/icons.css')}">
+<link rel="stylesheet" href="{up}assets/icons.css?v={css_v('assets/icons.css')}">{extra}
 </head>"""
 
 
@@ -1546,22 +1562,53 @@ var D=JSON.parse(document.getElementById('lodreq').textContent),T=D.T,tbl=docume
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function chip(v){var c=D.lodcol[v]||['transparent','inherit'];return '<span class="lv" style="background:'+c[0]+';color:'+c[1]+';border-color:'+(D.lodcol[v]?c[0]:'var(--line)')+'">'+esc(v)+'</span>'}
 function isLv(v){return /^\d+$/.test(v)}
-function list(ids,old,none){if(!ids.length)return '<p class="lq-no">'+esc(none)+'</p>';var seen={};(old||[]).forEach(function(i){seen[i]=1});
+// Parameters: the Revit name a modeller types, its label, a drawing of what it means; a click opens what the parameters page says about it.
+var CARD=null,DRAW=null,asked=0,IL=window.OPENBEP_LOD_ILL;
+function loadP(){if(asked)return;asked=1;
+  fetch(D.card).then(function(r){return r.json()}).then(function(c){CARD=c;fillP()}).catch(function(){});
+  fetch(D.draw).then(function(r){return r.json()}).then(function(c){DRAW=c;fillP()}).catch(function(){})}
+function pic(c){return DRAW&&c&&c.pi&&DRAW[c.pi]||''}
+function fillP(){if(!open)return;[].forEach.call(open.tr.querySelectorAll('.lq-pb'),function(b){var m=D.pm[b.dataset.p],c=CARD&&CARD[m[0]],th=b.querySelector('.lq-th');
+  if(c)b.querySelector('code').textContent=c.n;
+  if(th&&!th.firstChild&&pic(c)){th.innerHTML=pic(c);th.classList.add('go')}
+  var x=b.nextElementSibling;if(x&&x.classList.contains('lq-card')&&x.dataset.ok!=='1')x.outerHTML=card(m[0])})}
+function cnt(n){return '<span class="lq-n">'+n+'</span>'}
+function codes(a){return '<span class="lq-vals">'+a.map(function(x){return '<code>'+esc(x)+'</code>'}).join(' ')+'</span>'}
+function card(n){var c=CARD&&CARD[n];if(!c)return '<div class="lq-card" data-ok="0"><p class="lq-no">…</p></div>';
+  var how=(c.fill?'<p class="lq-fill">'+esc(c.fill)+'</p>':'')+
+    (c.list?'<p><b>'+esc(T.q_list)+'</b></p>'+c.list.map(function(x){return '<p>'+esc(x[0])+': '+codes(x[1])+'</p>'}).join(''):'')+
+    (c.vals?'<p><b>'+esc(c.many?T.q_valsm:T.q_vals)+'</b>'+(c.part?' '+esc(c.part):'')+'</p><p>'+codes(c.vals)+'</p>':
+     c.fmt?'<p><b>'+esc(T.q_fmt)+'</b> '+esc(c.fmt)+'</p>':'')+
+    (c.ex&&!c.vals?'<p>'+esc(T.q_eg)+' <code>'+esc(c.ex)+'</code></p>':'');
+  var sc=c.s==='both'?T.q_t+' / '+T.q_i:c.s==='type'?T.q_t:c.s==='instance'?T.q_i:'';
+  return '<div class="lq-card" data-ok="1">'+(pic(c)?'<span class="lq-big pi go">'+pic(c)+'</span>':'')+'<div>'+
+    '<p class="lq-cn"><code>'+esc(c.n)+'</code> <small>'+esc(c.b?T.q_bi:T.q_sh)+'</small></p>'+
+    (c.g?'<p class="lq-guid">GUID '+esc(c.g)+'</p>':'')+(c.a&&T.q_alt?'<p class="lq-guid">'+esc(T.q_alt)+' '+esc(c.a)+'</p>':'')+
+    '<p class="lq-cl">'+esc(c.l)+'</p>'+(c.d?'<p>'+esc(c.d)+'</p>':'')+(c.opt?'<p class="lq-opt">'+esc(T.q_opt)+'</p>':'')+
+    '<dl>'+(c.t?'<dt>'+esc(T.q_dt)+'</dt><dd>'+esc(c.t)+(c.u?' ('+esc(c.u)+')':'')+'</dd>':'')+(sc?'<dt>'+esc(T.q_sc)+'</dt><dd>'+esc(sc)+'</dd>':'')+(c.gr?'<dt>'+esc(T.q_grp)+'</dt><dd>'+esc(c.gr)+'</dd>':'')+'</dl>'+how+
+    '<p class="lq-go"><a href="'+esc(D.pp+'?q='+encodeURIComponent(c.n))+'">'+esc(T.q_open)+' →</a></p></div></div>'}
+function item(i,kind){if(kind==='g')return '<li>'+esc(D.tx[i])+'</li>';var m=D.pm[i]||['',''],c=CARD&&CARD[m[0]];
+  if(!m[0])return '<li><span class="lq-pb lq-own"><span class="lq-th"></span><span class="lq-pt"><span class="lq-pl">'+esc(m[1])+'</span></span></span></li>';
+  return '<li><button type="button" class="lq-pb" data-p="'+i+'" aria-expanded="false"><span class="pi lq-th'+(pic(c)?' go':'')+'" aria-hidden="true">'+pic(c)+'</span><span class="lq-pt"><code>'+esc(c?c.n:m[0])+'</code><span class="lq-pl">'+esc(m[1])+'</span></span></button></li>'}
+function list(ids,old,none,kind,v,p){if(!ids.length)return '<p class="lq-no">'+esc(none)+'</p>';var seen={};(old||[]).forEach(function(i){seen[i]=1});
   var nw=ids.filter(function(i){return old&&!seen[i]}),rest=ids.filter(function(i){return !old||seen[i]});
-  function ul(a){return '<ul>'+a.map(function(i){return '<li>'+esc(D.tx[i])+'</li>'}).join('')+'</ul>'}
+  function ul(a,o){return '<ul class="lq-l'+kind+(o?' old':'')+'">'+a.map(function(i){return item(i,kind)}).join('')+'</ul>'}
   if(!old||!nw.length||!rest.length)return ul(ids);
-  return '<p class="lq-g nw">'+esc(T.l_new)+' <b>'+nw.length+'</b></p>'+ul(nw)+'<p class="lq-g">'+esc(T.l_old)+' <b>'+rest.length+'</b></p>'+ul(rest)}
+  return '<p class="lq-g nw">'+chip(v)+'<span>'+esc(T.l_new)+'</span>'+cnt(nw.length)+'</p>'+ul(nw)+'<p class="lq-g old">'+chip(p)+'<span>'+esc(T.l_old)+'</span>'+cnt(rest.length)+'</p>'+ul(rest,1)}
+function sketch(e,v){if(!IL||!e.id||!IL.of(e.id))return '';return '<figure class="lq-sk" aria-hidden="true">'+IL.svg(IL.of(e.id),v).replace(/ role="img" aria-label="[^"]*"/,'')+'</figure>'}
 function panel(k,s){var ets=D.rows[k]||[],by=(D.by[k]||[])[s],v0=null;
   var cards=ets.map(function(e){var v=e.lv[s],p=null;for(var j=s-1;j>=0;j--){if(isLv(e.lv[j])){p=e.lv[j];break}}
     var h='<section class="lq-et"><h4>'+esc(e.n)+' '+chip(v)+'</h4>';
     if(!isLv(v))return h+'<p class="lq-no">'+esc(v==='2D'?T.l_2d:T.l_none)+'</p>'+(e.d2&&v==='2D'?'<p class="lq-no">'+esc(e.d2)+'</p>':'')+'</section>';
     var a=e.by[v]||{g:[],p:[]},o=p&&p!==v?e.by[p]:null,same=p===v;
-    return h+(same?'<p class="lq-same">'+esc(T.l_same)+'</p>':'')+'<div class="lq-two"><div><h5>'+esc(T.l_draw)+' <b>'+a.g.length+'</b></h5>'+list(a.g,o&&o.g,+v<=100?T.l_sym:T.l_nothing)+'</div><div><h5>'+esc(T.l_par)+' <b>'+a.p.length+'</b></h5>'+list(a.p,o&&o.p,T.l_nothing)+'</div></div></section>'}).join('');
+    return h+(same?'<p class="lq-same">'+esc(T.l_same)+'</p>':'')+'<div class="lq-two"><div><h5><span>'+esc(T.l_draw)+'</span>'+cnt(a.g.length)+'</h5>'+sketch(e,v)+list(a.g,o&&o.g,+v<=100?T.l_sym:T.l_nothing,'g',v,p)+
+      '</div><div><h5><span>'+esc(T.l_par)+'</span>'+cnt(a.p.length)+'</h5>'+(a.p.length?'<p class="lq-hint">'+esc(T.q_hint)+'</p>':'')+list(a.p,o&&o.p,T.l_nothing,'p',v,p)+'</div></div></section>'}).join('');
   var btn=tbl.querySelector('.lvb[data-r="'+k+'"][data-s="'+s+'"]'),v=btn?btn.dataset.v:'';
   return '<div class="lq"><div class="lq-h"><div><b>'+esc(D.names[k])+'</b> · '+esc(D.stages[s])+' · '+chip(v)+' <span>'+esc(D.lodtxt[v]||'')+'</span>'+(by?' · <span>'+esc(T.l_by)+' '+esc(by)+'</span>':'')+'</div><button type="button" class="lq-x">'+esc(T.l_close)+' ×</button></div>'+(ets.length?cards:'<p class="lq-no">'+esc(T.l_noet)+'</p>')+'</div>'}
 function shut(){if(!open)return;open.tr.remove();open.b.setAttribute('aria-expanded','false');open.b.classList.remove('on');open=null}
-function show(b){var same=open&&open.b===b;shut();if(same)return;var row=b.closest('tr'),tr=document.createElement('tr');tr.className='lreq';tr.innerHTML='<td colspan="'+row.children.length+'">'+panel(b.dataset.r,+b.dataset.s)+'</td>';row.after(tr);b.setAttribute('aria-expanded','true');b.classList.add('on');open={tr:tr,b:b}}
-tbl.addEventListener('click',function(e){var b=e.target.closest('.lvb');if(b){show(b);return}if(e.target.closest('.lq-x')){var f=open&&open.b;shut();if(f)f.focus()}});
+function show(b){var same=open&&open.b===b;shut();if(same)return;var row=b.closest('tr'),tr=document.createElement('tr');tr.className='lreq';tr.innerHTML='<td colspan="'+row.children.length+'">'+panel(b.dataset.r,+b.dataset.s)+'</td>';row.after(tr);b.setAttribute('aria-expanded','true');b.classList.add('on');open={tr:tr,b:b};loadP();fillP()}
+tbl.addEventListener('click',function(e){var b=e.target.closest('.lvb');if(b){show(b);return}
+  var q=e.target.closest('.lq-pb[data-p]');if(q){var x=q.nextElementSibling,on=q.getAttribute('aria-expanded')==='true';if(x&&x.classList.contains('lq-card'))x.remove();q.setAttribute('aria-expanded',String(!on));if(!on)q.insertAdjacentHTML('afterend',card(D.pm[q.dataset.p][0]));return}if(e.target.closest('.lq-x')){var f=open&&open.b;shut();if(f)f.focus()}});
 addEventListener('message',function(e){if(e.origin!==location.origin||!e.data)return;var d=e.data;
   if(d.openbepEmbed){var f=document.querySelector('.fig.live[data-view="'+d.openbepEmbed+'"]'),fr=f&&f.querySelector('iframe');if(fr&&d.h>60){fr.style.height=d.h+'px';f.classList.add('on')}}
   if(d.openbepLod){var cs=[].slice.call(tbl.querySelectorAll('.lvb[data-s="'+d.stage+'"][data-v="'+d.openbepLod+'"]'));if(!cs.length)cs=[].slice.call(tbl.querySelectorAll('.lvb[data-v="'+d.openbepLod+'"]'));
@@ -1616,7 +1663,9 @@ def sheet_page(ex, sh, L):
     data = json.dumps({'tx': req['tx'], 'rows': req['rows'], 'stages': sh['stages'], 'lodtxt': sh['lodtxt'], 'lodcol': lc,
                        'names': {r['k']: r['n'] for d in sh['lod'] for r in d['rows']},
                        'by': {r['k']: [(fcol.get(c[1]) or {}).get('name', '') for c in r['cells']] for d in sh['lod'] for r in d['rows']},
-                       'T': {k: T[k] for k in ('l_draw', 'l_par', 'l_new', 'l_none', 'l_2d', 'l_sym', 'l_close', 'l_by', 'l_noet', 'l_nothing', 'l_same', 'l_old')}},
+                       'pm': req.get('pm', []), 'card': up + 'parameters/' + ('' if L == 'en' else L + '/') + 'card.json', 'draw': up + 'assets/param-drawings.json',
+                       'pp': up + 'parameters/' + ('' if L == 'en' else L + '/'),
+                       'T': {k: v for k, v in T.items() if k.startswith(('l_', 'q_'))}},
                       ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
     rows = ''.join(f'<tr class="d"><td colspan="{len(sh["stages"]) + 1}">{esc(d["n"])}</td></tr>'
@@ -1637,7 +1686,8 @@ def sheet_page(ex, sh, L):
         msl += f'<li><b>{esc(d) if d else "–"}</b><span>{esc(n)}</span></li>'
     dvl = ''.join(f'<li><span>{esc(n)}</span>' + (f'<small>{esc(" · ".join(x for x in (m, by) if x))}</small>' if m or by else '') + '</li>' for n, m, by in sh.get('deliv', []))
     cust = ''.join(f'<li>{esc(c)}</li>' for c in custom(ex, L))
-    return head(T['htmllang'], t, w, up, page_path(ex, L)) + f"""
+    pd = f'\n<link rel="stylesheet" href="{up}assets/param-drawings.css?v={css_v("assets/param-drawings.css")}">'
+    return head(T['htmllang'], t, w, up, page_path(ex, L), pd) + f"""
 <body>
 <header class="top">
   <div class="wrap">
@@ -1695,6 +1745,7 @@ def sheet_page(ex, sh, L):
   <p class="acts"><a class="btn pri" href="{esc(b)}">{T['open']}</a> <a class="btn" href="{esc(b + '&view=dashboard')}">{T['dash']}</a> <a class="btn" href="{gal}">{T['back']}</a></p>
 </main>
 <script type="application/json" id="lodreq">{data}</script>
+<script src="{up}lod/illustrations.js"></script>
 <script>{SHEET_JS}</script>
 <script src="{up}assets/langlinks.js" defer></script>
 </body>
