@@ -45,10 +45,20 @@ namespace OpenBepSync
                             var own = type.GetCompoundStructure();
                             if (own != null) { try { cs.EndCap = own.EndCap; cs.OpeningWrapping = own.OpeningWrapping; } catch (Exception ex) { log.Add($"{c.Name}: end cap: {ex.Message}"); } }
                         }
-                        if (!cs.IsValid(doc, out var errs, out var pairErrs))
+                        bool valid = cs.IsValid(doc, out var errs, out var pairErrs);
+                        if (!valid && errs != null && errs.Values.Contains(CompoundStructureError.BadShellOrder))
                         {
-                            var why = string.Join("; ", errs.Select(e => (e.Key < 0 ? "structure" : "layer " + (e.Key + 1)) + " " + e.Value));
-                            log.Add($"{c.Name}: Revit refused the layers ({errs.Count + pairErrs.Count} problems: {why}); skipped.");
+                            // Revit wants layer priorities to rise from the core to each face (Structure 1, Substrate 2, Insulation 3,
+                            // finishes 4 and 5). A slab on insulation over gravel breaks that, so the core takes in every layer instead.
+                            cs.SetNumberOfShellLayers(ShellLayerType.Exterior, 0);
+                            cs.SetNumberOfShellLayers(ShellLayerType.Interior, 0);
+                            valid = cs.IsValid(doc, out errs, out pairErrs);
+                            if (valid) log.Add($"{c.Name}: layer order breaks Revit's shell rule, so the core holds every layer.");
+                        }
+                        if (!valid)
+                        {
+                            var why = string.Join("; ", (errs ?? new Dictionary<int, CompoundStructureError>()).Select(e => (e.Key < 0 ? "structure" : "layer " + (e.Key + 1)) + " " + e.Value));
+                            log.Add($"{c.Name}: Revit refused the layers ({(errs?.Count ?? 0) + (pairErrs?.Count ?? 0)} problems: {why}); skipped.");
                             continue;
                         }
                         type.SetCompoundStructure(cs);
