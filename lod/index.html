@@ -423,7 +423,7 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
     return `<tr class="k"><td colspan="${LV.length+2}">${esc(n)}</td></tr>`+its.map(x=>`<tr><td class="req">${esc(x.t)}</td>${cells(x.f,g500(x))}<td>${tags(x.u||[])}</td></tr>`).join('')}).join('');
   const accV=p=>p.vr&&p.vr.allowed&&typeof p.vr.allowed[0]==='string'?`<small><span>Accepted values:</span> <span class="pc-vals" data-notr>${p.vr.allowed.map(v=>`<code>${esc(v)}</code>`).join(' ')}</span></small>`:'';
   // The parameter's Revit name comes first: a click opens what the parameters page says about it, under the row.
-  const pName=(r,row)=>r.p.rn?`<button type="button" class="pcb" data-pc="${esc(r.p.rn)}"${row?' data-pcrow':''} aria-expanded="false"><span class="pc-th" data-pcth="${esc(r.p.rn)}" aria-hidden="true"></span><span class="pc-nm"><code data-notr>${esc(r.p.rn)}</code><b>${esc(r.p.l)}</b><span class="pc-more">Show what it means ›</span></span></button>`:`<b>${esc(r.p.l)}</b>`;
+  const pName=(r,row)=>r.p.rn?`<button type="button" class="pcb" data-pc="${esc(r.p.rn)}"${row?' data-pcrow':''} aria-expanded="false"><span class="pc-th" data-pcth="${esc(r.p.rn)}" aria-hidden="true"></span><span class="pc-nm"><code data-notr data-pcn="${esc(r.p.rn)}">${esc(r.p.rn)}</code><b>${esc(r.p.l)}</b><span class="pc-more">Show what it means ›</span></span></button>`:`<b>${esc(r.p.l)}</b>`;
   const scPill=r=>`<span class="pc-sc">${r.p.sc==='type'?'Type parameter':'Instance parameter'}</span>`;
   const pRow=r=>`<tr><td class="req">${pName(r,1)}${scPill(r)}${(r.mk||[]).map(m=>` <span class="chip">${esc(m)}</span>`).join('')}${r.p.d?`<small>${esc(r.p.d)}</small>`:''}${r.x?`<small>${esc(r.x)}</small>`:''}${exOf(r,c)?`<small><span>Example:</span> ${r.p.exl?`<span>${esc(r.p.exl+' ('+r.p.ex+')')}</span>`:`<span${/^[A-Z][a-z]+( [a-z0-9]+){3,}/.test(exOf(r,c))?'':' data-notr'}>${esc(exOf(r,c))}${r.p.u?' '+esc(r.p.u):''}</span>`}</small>`:''}${accV(r.p)}</td>${cells(r.f,r.k5??p500(c,r.id))}<td>${tags(r.u)}</td><td class="rv">${rvCell(r.p,1)}${st.ifc?`<div class="ifc"><span class="rk ifck">IFC export</span> ${ifcCell(r.p)}</div>`:''}</td></tr>`;
   // Phones: the same rows as cards. "From LOD 200 · kept at LOD 500" replaces the level columns.
@@ -456,7 +456,7 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   ${(c.nx||[]).length?`<h3>Not expected in the model</h3><ul class="nx">${c.nx.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul>`:''}
   ${(c.notes||[]).length?`<h3>Notes</h3><ul class="nx">${c.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   <div class="actions"><button class="btn" type="button" id="csvEl">Download this element (CSV)</button><button class="btn" type="button" id="csvAll">Download the whole specification (CSV)</button><button class="btn" type="button" id="print">Print</button></div>`;
-  if(window.OBPC){OBPC.lang=lang(); OBPC.paint()}
+  if(window.OBPC) OBPC.paint()
 }
 
 function projBanner(){$('#proj').innerHTML=PJ&&PJ.el?`<div class="proj"><span>Showing the levels of</span> <b>${esc(PJ.name||'Your project')}</b> <span>from the BEP Builder in this browser.</span> <a href="../app/bep-builder.html">Change them in the BEP Builder</a></div>`:`<div class="proj"><span>Set the level of each element type at each stage in the BEP Builder's LOD matrix; this page then shows your project's levels too.</span> <a href="../app/bep-builder.html">Open the BEP Builder</a></div>`}
