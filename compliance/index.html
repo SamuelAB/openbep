@@ -421,6 +421,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
       <span><label for="cmpV">Compare with</label><select id="cmpV"></select></span>
       <span><label for="firmF">Firm</label><select id="firmF"></select></span>
       <label class="btn" for="fileIn" style="display:inline-flex;align-items:center;text-transform:none;letter-spacing:0;color:var(--ink);font-size:13px;margin:0">Open a series file</label><input type="file" id="fileIn" accept=".json,application/json" hidden>
+      <a class="btn" href="check/" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Check your own model</a>
       <button class="btn" type="button" id="exBtn">Load the example</button>
       <button class="btn" type="button" id="printBtn">Print this version</button>
     </div>
@@ -539,6 +540,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
       <li><b>Holidays:</b> weeks inside the agreed holidays in the plan have no version and are left out of every count, as on the Scorecard. They never count as a slow week.</li>
       <li><b>A gap is never a zero:</b> a version that could not be checked keeps its place with the reason, and the line breaks there.</li>
       <li><b>Where the data would come from:</b> one version per week on a checking platform (VIM Server or any other that reads the same files), each built from the Revit models the firms uploaded, checked against the requirement file the BEP Builder exports.</li>
+      <li><b>Your own models:</b> <a href="check/">Check your own model</a> reads the .vim files or OpenBEP add-in snapshots exported from Revit, checks them against your plan in this browser and opens them here. No file is uploaded.</li>
       <li id="exFile"><b>Example file:</b> <a href="example-school.json">example-school.json</a></li>
       <li><b>Look:</b> colours, type and sizes follow VIM's public style tokens in its open-source web viewer (<a href="https://github.com/vimaec/vim-web">vimaec/vim-web</a>, MIT licence). VIM does not publish a component library for web dashboards, so the parts here are built to match that style. The layout follows the VIM Flex model-check screen design in this repository's docs/model-check-screen. The founder of OpenBEP works at VIM.</li>
       <li><b>What other dashboards do:</b> the second round of this page took ideas from model-checking and software-quality dashboards. The notes and sources are in <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/RESEARCH.md">compliance/RESEARCH.md</a>.</li>
@@ -547,6 +549,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
   </footer>
 </main>
 
+<script src="check/store.js"></script>
 <script src="../translations/strings.js"></script>
 <script src="../translations/i18n.js"></script>
 <script src="series.js"></script>
@@ -609,7 +612,14 @@ function liveStart(){$('#exBtn').hidden=true; $('label[for="fileIn"]').style.dis
   try{liveSet(JSON.parse(localStorage.getItem('openbep-live-input')))}catch(e){}
   try{const bc=new BroadcastChannel('openbep-live'); bc.onmessage=ev=>{if(!ev.data) return; if(ev.data.type==='plan') liveSet(ev.data.input); else if(ev.data.type==='builder') bc.postMessage({type:'hello'})}; bc.postMessage({type:'hello'})}catch(e){}
   if(!LV.input){liveBar('none'); $('#pName').textContent='Waiting for a plan'}}
-if(LIVE){$('#exFile').remove(); liveStart()} else load(q&&sameSite(q)?q:'example-school.json');
+// Local mode (?local=1): the last check of the person's own model files on check/, kept in this browser (check/store.js).
+const LOCAL=new URLSearchParams(location.search).get('local');
+function localStart(){$('#exBtn').hidden=true; $('#exFile').remove();
+  self.openbepCheckStore.get().then(r=>{if(!r||!r.series) return fail(['No model files have been checked in this browser yet. Open check/ ("Check your own model"), add your .vim or snapshot files, then come back.']);
+    init(r.series); document.querySelectorAll('a[href^="model/"]').forEach(a=>a.href='model/?local=1');
+    const b=$('#liveBar'); b.hidden=false; b.innerHTML=`<div class="lt"><span class="tag">Your models</span><span><span>Your own model files, checked in this browser.</span> <span class="num">${esc(String(r.made).slice(0,16).replace('T',' '))}</span> <span>Nothing was uploaded.</span> <a href="check/">Add or change files</a></span></div>`})
+  .catch(e=>fail(['This browser could not read the last check ('+(e&&e.message||e)+').']))}
+if(LIVE){$('#exFile').remove(); liveStart()} else if(LOCAL) localStart(); else load(q&&sameSite(q)?q:'example-school.json');
 
 const checked=v=>v&&v.state==='checked';
 let F=null; // one role code, or null for all firms
@@ -1034,7 +1044,8 @@ function tiles(){
 let OV=null;
 function lineChart(el,{series,height,yMin,yMax=100,showMs=true,tipFn,compact=false,tick,marks}){
   const W=Math.max(280,el.clientWidth||600), H=height, padL=compact?30:(tick?52:38), padR=compact?10:(showFirms?66:16), padT=compact?8:28, padB=compact?20:26;
-  const days=V.map(dayOf), t0=+new Date(days[0]), t1=+new Date(days[days.length-1]);
+  const days=V.map(dayOf); let t0=+new Date(days[0]), t1=+new Date(days[days.length-1]);
+  if(t1<=t0){t0-=7*864e5; t1+=7*864e5}   // one version only (a single export checked on check/): put it in the middle
   const x=iso=>padL+(W-padL-padR)*((+new Date(iso))-t0)/(t1-t0);
   const y=p=>padT+(H-padT-padB)*(1-(p-yMin)/(yMax-yMin));
   let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(el.dataset.label||'')}"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="${css('--hatch')}" stroke-width="2"/></pattern></defs>`;

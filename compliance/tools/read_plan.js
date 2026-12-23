@@ -3,9 +3,10 @@
 // The OpenBepSync add-in's own reader is tested against this list (revit-addin/docs/continuous-check.md).
 // Usage: node compliance/tools/read_plan.js <requirements.json> <out.json> [--check]
 'use strict';
-const fs = require('node:fs');
-const { norm } = require('./reqeval.js');
-const { namesFor } = require('./snapshots_to_series.js');
+{ // a block, so these names stay out of the page's global scope when loaded as a <script>
+const NODE = typeof module !== 'undefined' && !!module.exports;   // also runs in the browser (compliance/check/), after reqeval.js and snapshots_to_series.js
+const { norm } = NODE ? require('./reqeval.js') : self.OpenbepReqeval;
+const { namesFor } = NODE ? require('./snapshots_to_series.js') : self.OpenbepSeries;
 
 function readPlan(F) {
   const cats = new Map();
@@ -33,11 +34,13 @@ function readPlan(F) {
   return { format: 'openbep-snapshot-read-plan', formatVersion: '0.1', plan: F.plan.name, fingerprint: F.plan.fingerprint,
     categories: [...cats.values()].filter(c => c.elementTypes.length).map(c => ({ ...c, parameters: [...c.parameters] })) };
 }
-module.exports = { readPlan };
+if (NODE) module.exports = { readPlan }; else self.OpenbepReadPlan = { readPlan };
 
-if (require.main === module) {
+if (NODE && require.main === module) {
+  const fs = require('node:fs');
   const [rq, out] = process.argv.slice(2);
   const text = JSON.stringify(readPlan(JSON.parse(fs.readFileSync(rq, 'utf8'))), null, 1) + '\n';
   if (process.argv.includes('--check')) { if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) { console.error(out + ' is out of date: run node compliance/tools/read_plan.js ' + rq + ' ' + out); process.exit(1); } console.log(out + ' is up to date'); }
   else { fs.writeFileSync(out, text); console.log('wrote ' + out); }
+}
 }

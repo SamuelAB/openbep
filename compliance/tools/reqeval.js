@@ -10,6 +10,7 @@
 // test/test_reqeval.js proves that the percentages added up from these states equal the reference evaluator in
 // translations/tools/reqfile_parity.js (itself proven equal to the Builder) on every milestone.
 'use strict';
+{ // a block, so these names stay out of the page's global scope when loaded as a <script>
 
 const norm = x => String(x || '').toLowerCase().replace(/[\s_\-]/g, '').replace(/\(.*$/, '');
 
@@ -110,4 +111,6 @@ function percentages(F, E, mid) {
   });
 }
 
-module.exports = { norm, holds, stateOf, place, elementStates, percentages };
+const API = { norm, holds, stateOf, place, elementStates, percentages };
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else self.OpenbepReqeval = API;   // also runs in the browser (compliance/check/)
+}

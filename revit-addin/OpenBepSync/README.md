@@ -139,7 +139,8 @@ Writes what the model holds for each value the plan asks, as one small JSON file
 
 1. Pick the plan's **requirement file** (BEP Builder, step Element requirements), the **folder** the snapshots go to (the plan names it, usually in the CDE) and this model's **role code** (ARCH, STRUCT, MEP...).
 2. **Export now** writes `<model>__<yyyy-MM-ddTHHmm>__<ROLE>.snapshot.json` and says how many elements of each category it read.
-3. Optional: **export after each sync with central** or **after each save**, at most once every N minutes (60 by default). Automatic exports never show a dialog; they write one line each in `openbep-snapshot.log` in the same folder.
+3. To see it: drop the file on [openbep.com/compliance/check/](https://openbep.com/compliance/check/) with the plan open in the BEP Builder (or its requirement file). It opens on the compliance dashboard and the model page, in the browser, with nothing uploaded. A .vim of the same model, exported with VIM's Revit exporter, works there too and adds the 3D view.
+4. Optional: **export after each sync with central** or **after each save**, at most once every N minutes (60 by default). Automatic exports never show a dialog; they write one line each in `openbep-snapshot.log` in the same folder.
 
 The settings are saved beside the central model (`<model>.openbep-snapshot.json`), so the whole team shares them, or in `%AppData%\OpenBEP` when that folder can't be written.
 
