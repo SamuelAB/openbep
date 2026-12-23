@@ -114,6 +114,18 @@
     ['parameters/',{en:'Parameters',fr:'Paramètres',ja:'パラメータ'}],
     ['training/',{en:'Owner training',fr:'Formation',ja:'発注者向け研修'}],
     ['app/scorecard.html',{en:'Project scorecard',fr:'Suivi du projet',ja:'プロジェクト・スコアカード'}]];
+  // Every page, at the foot of every page: the bar shows only the main ones.
+  var ALL=[[{en:'Tools',fr:'Outils',ja:'ツール'},MENU.concat([
+      ['compliance/',{en:'Compliance over time',fr:'Conformité dans le temps',ja:'適合率の推移'}],
+      ['maturity/',{en:'Owner BIM maturity self-assessment',fr:'Autoévaluation de la maturité BIM du donneur d’ouvrage',ja:'発注者のBIM成熟度 自己評価'}]])],
+    [{en:'Read',fr:'À lire',ja:'読む'},[
+      ['why/',{en:'Why OpenBEP',fr:'Pourquoi PEB ouvert',ja:'OpenBEPが必要な理由'}],
+      ['formats/',{en:'Formats won’t fix vague BIM',fr:'Les formats ne régleront pas le BIM flou',ja:'ファイル形式では曖昧なBIMは直らない'}],
+      ['model-ownership/',{en:'Whoever pays for the building gets the model',fr:'Qui paie le bâtiment reçoit la maquette',ja:'建物の費用を払う者がモデルを受け取る'}],
+      ['one-model/',{en:'One shared model of the world',fr:'Une maquette commune du monde',ja:'世界でひとつの共有モデル'}],
+      ['ai/',{en:'AI on BIM projects',fr:'L’IA dans les projets BIM',ja:'BIMプロジェクトでのAI'}],
+      ['montreal/',{en:'Montréal case study',fr:'Étude de cas : Montréal',ja:'モントリオールの事例'}]]]];
+  var MORE={en:'All pages',fr:'Toutes les pages',ja:'すべてのページ'};
   var KEYS=MENU.map(function(m){return m[0]}).concat(['']);
   var LANGS=[['en','English'],['fr','Français'],['ja','日本語']];
   var ARIA={en:'OpenBEP pages',fr:'Pages de PEB ouvert',ja:'OpenBEPのページ'};
@@ -138,6 +150,7 @@
     var links=document.createElement('div'); links.className='ob-links'; inn.appendChild(links);
     MENU.forEach(function(m){var t=LL.target(new URL(m[0],LL.root).href,l), e=a(t?t.href:new URL(m[0],LL.root).href,m[1][l]);
       if(key===m[0]) e.setAttribute('aria-current','page'); links.appendChild(e)});
+    var al=a('#ob-all',MORE[l]+' ↓','ob-alllink'); inn.appendChild(al);
     var lg=document.createElement('div'); lg.className='ob-lang'; inn.appendChild(lg);
     LANGS.forEach(function(x){var e=a(langHref(key,x[0]),x[1]); e.setAttribute('hreflang',x[0]); e.setAttribute('lang',x[0]);
       if(x[0]===l) e.setAttribute('aria-current','true');
@@ -145,10 +158,36 @@
         ev.preventDefault(); s.value=x[0]; s.dispatchEvent(new Event('change',{bubbles:true})); setTimeout(build,50)});
       lg.appendChild(e)});
     if(!bar){bar=nav; document.body.insertBefore(nav,document.body.firstChild)}
+    foot(l,key); next(l,key);
     // On a phone the links scroll sideways: the edge fades, with an arrow, as long as there is more to the right.
     var hint=function(){inn.classList.toggle('ob-more',links.scrollWidth-links.clientWidth-links.scrollLeft>8)};
     links.addEventListener('scroll',hint,{passive:true}); nav._hint=hint; setTimeout(hint,0); setTimeout(hint,600);
     tidy()}
+  function foot(l,key){var f=document.getElementById('ob-all'); if(!f){f=document.createElement('nav'); f.id='ob-all'; f.className='ob-foot'; f.setAttribute('data-notr','1'); document.body.appendChild(f)}
+    f.setAttribute('aria-label',MORE[l]); f.innerHTML='';
+    var inn=document.createElement('div'); inn.className='ob-in'; f.appendChild(inn);
+    ALL.forEach(function(g){var c=document.createElement('div'); var h=document.createElement('h2'); h.textContent=g[0][l]; c.appendChild(h); var ul=document.createElement('ul');
+      g[1].forEach(function(m){var t=LL.target(new URL(m[0],LL.root).href,l); var li=document.createElement('li'), e=a(t?t.href:new URL(m[0],LL.root).href,m[1][l]+(t&&t.missing?({fr:' (en anglais)',ja:'（英語）'})[l]||'':''));
+        if(key===m[0]) e.setAttribute('aria-current','page'); li.appendChild(e); ul.appendChild(li)}); c.appendChild(ul); inn.appendChild(c)})}
+  // The end of each reading page: one thing to do next, and the next page to read.
+  var B='app/bep-builder.html';
+  var NEXT={
+    'why/':[[B,'',{en:'Start a plan in the BEP Builder',fr:'Commencer un plan dans le générateur de PEB',ja:'BEP Builderで計画を始める'}],'formats/'],
+    'formats/':[[B,'8',{en:'Set formats and software in the BEP Builder, step 8',fr:'Choisir formats et logiciels dans le générateur de PEB, étape 8',ja:'BEP Builderのステップ8で形式とソフトウェアを決める'}],'model-ownership/'],
+    'model-ownership/':[[B,'11',{en:'Put these rules in your contract: BEP Builder, step 11',fr:'Mettre ces règles dans votre contrat : générateur de PEB, étape 11',ja:'これらのルールを契約に入れる（BEP Builder ステップ11）'}],'one-model/'],
+    'one-model/':[['parameters/','',{en:'See the shared parameters every model uses',fr:'Voir les paramètres partagés que chaque maquette utilise',ja:'すべてのモデルが使う共有パラメータを見る'}],'ai/'],
+    'ai/':[[B,'10',{en:'Set the AI rules for your project: BEP Builder, step 10',fr:'Fixer les règles sur l’IA de votre projet : générateur de PEB, étape 10',ja:'プロジェクトのAIルールを決める（BEP Builder ステップ10）'}],'training/'],
+    'training/':[[B,'2',{en:'Take the owner readiness test: BEP Builder, step 2',fr:'Faire le test de préparation du donneur d’ouvrage : générateur de PEB, étape 2',ja:'発注者準備度テストを受ける（BEP Builder ステップ2）'}],'maturity/'],
+    'maturity/':[['training/','',{en:'Prepare with the owner training',fr:'Se préparer avec la formation des donneurs d’ouvrage',ja:'発注者向け研修で準備する'}],'why/'],
+    'montreal/':[['examples/montreal/','',{en:'Open the Montréal plan as an example',fr:'Ouvrir le plan de Montréal comme exemple',ja:'モントリオールの計画を例として開く'}],'examples/']};
+  var NX={en:['Next step','Next to read'],fr:['Prochaine étape','À lire ensuite'],ja:['次にすること','次に読む']};
+  function title(k,l){var r=null; ALL.forEach(function(g){g[1].forEach(function(m){if(m[0]===k) r=m[1][l]})}); if(!r&&k==='examples/') r=MENU[1][1][l]; return r}
+  function next(l,key){var n=NEXT[key], old=document.getElementById('ob-next'); if(old) old.remove(); if(!n) return; var main=document.querySelector('main')||document.body;
+    var box=document.createElement('nav'); box.id='ob-next'; box.className='ob-next'; box.setAttribute('data-notr','1'); box.setAttribute('aria-label',NX[l][0]);
+    var t=LL.target(new URL(n[0][0],LL.root).href,l), u=new URL(t?t.href:new URL(n[0][0],LL.root).href); if(n[0][1]) u.searchParams.set('step',n[0][1]);
+    var go=a(u.href,n[0][2][l]+' →','ob-go'); var c1=document.createElement('div'); var h1=document.createElement('span'); h1.textContent=NX[l][0]; c1.appendChild(h1); c1.appendChild(go); box.appendChild(c1);
+    var t2=LL.target(new URL(n[1],LL.root).href,l), nm=title(n[1],l); if(nm){var c2=document.createElement('div'); var h2=document.createElement('span'); h2.textContent=NX[l][1]; c2.appendChild(h2); c2.appendChild(a(t2?t2.href:new URL(n[1],LL.root).href,nm+(t2&&t2.missing?({fr:' (en anglais)',ja:'（英語）'})[l]||'':''),'ob-rd')); box.appendChild(c2)}
+    main.appendChild(box)}
   // Hide what the page's own header repeats from the bar; hide that header when nothing of its own is left.
   function tidy(){
     document.documentElement.classList.add('ob-on');

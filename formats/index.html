@@ -213,9 +213,15 @@
   @keyframes fmt-dp2{0%,68%{opacity:0}74%,92%{opacity:1}97%,100%{opacity:0}}
   @keyframes fmt-dp3{0%,72%{opacity:0}78%,92%{opacity:1}97%,100%{opacity:0}}
   @keyframes fmt-dp4{0%,76%{opacity:0}82%,92%{opacity:1}97%,100%{opacity:0}}
+/* At a glance: one row per file, under the argument in short. */
+table.fmt-at{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:.95rem}
+table.fmt-at th,table.fmt-at td{border-bottom:1px solid var(--line,#d9dee7);padding:9px 10px;text-align:left;vertical-align:top}
+table.fmt-at thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#5b6675)}
+table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.no th{color:var(--muted,#5b6675)}table.fmt-at td .lb{display:none}
+@media (max-width:700px){table.fmt-at thead{display:none}table.fmt-at,table.fmt-at tbody,table.fmt-at tr,table.fmt-at th,table.fmt-at td{display:block}table.fmt-at tr{padding:8px 0;border-bottom:1px solid var(--line,#d9dee7)}table.fmt-at th,table.fmt-at td{border:0;padding:2px 0}table.fmt-at td .lb{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#5b6675)}}
 </style>
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
-<link rel="stylesheet" href="../assets/icons.css?v=d507f720">
+<link rel="stylesheet" href="../assets/icons.css?v=cead05f0">
 </head>
 <body>
 <!-- English is the master. Other languages are generated from the dictionary,
@@ -314,6 +320,19 @@ only:ja-->
       <li data-i18n><strong>Some open standards are genuinely good.</strong> IDS for requirements and BCF for issues are worth requiring.</li>
     </ul>
   </div>
+
+  <h2 class="hi hi-layers" data-i18n>Which file for what</h2>
+  <table class="fmt-at">
+    <thead><tr><th data-i18n>File</th><th data-i18n>Good for</th><th data-i18n>Ask for it when</th><th data-i18n>Don't use it as</th></tr></thead>
+    <tbody>
+      <tr><th data-i18n>Native files (.rvt, with their families)</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>The contract master: the next team and the next renovation keep working in it</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>At every milestone and at handover, always</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>—</span></td></tr>
+      <tr><th data-i18n>PDF sheets</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Reading, permits, signatures</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>For anything that is signed or stamped</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>The model's data</span></td></tr>
+      <tr><th data-i18n>IDS</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Requirements a checking tool can test</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>Always, with the requirements</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>A model</span></td></tr>
+      <tr><th data-i18n>BCF</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Coordination issues, with their viewpoints</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>Whenever teams coordinate in different tools</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>Meeting minutes</span></td></tr>
+      <tr><th data-i18n>IFC</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>A named party that has no authoring software: a checker, a reviewer, an operations system</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>When a BIM use needs it; say which version and which properties</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>The master file, or the file for the next renovation</span></td></tr>
+      <tr class="no"><th data-i18n>COBie</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Little: hard to check and to trace back to the model</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>Only if the operations system imports nothing else</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>Default handover data: ask operations for the short list they use</span></td></tr>
+    </tbody>
+  </table>
 
 <!--only:fr
   <p class="note" data-i18n>This is a disagreement about priorities and order, not about anyone's good faith. The guide itself calls open BIM "naturally desirable" and sets no obligation or date.<sup><a href="#s1">1</a></sup> Quotes from French, Dutch and Japanese sources are our translations.</p>

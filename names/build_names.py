@@ -139,6 +139,12 @@ def categories():
     return out
 
 
+def element_ids():
+    """Element type name -> its id on the LOD page (lod/#door), so the parameters page can link each element type."""
+    spec = json.loads((ROOT / 'lod' / 'spec.json').read_text(encoding='utf-8'))
+    return {c['n']: c['id'] for c in spec['C']}
+
+
 def tables_after(md, heading):
     """Rows (list of dicts) of the first Markdown table after an exact heading line."""
     lines = md.splitlines()
@@ -360,7 +366,7 @@ def japanese(P, G, F, N, C, page, master='names/index.html'):
     Fj = [dict(f, fr='') for f in F]
     Cj = [dict(c, fr='', layers=[dict(l, fr='') for l in c['layers']]) for c in C]
     AC = assembly_codes()
-    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'C': Cj, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'EI': element_ids(), 'C': Cj, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
     page = page[:i] + 'const D=' + data + ';' + page[j:]
@@ -591,7 +597,7 @@ def build():
         files['../parameters/' + ('' if L == 'en' else L + '/') + 'card.json'] = text
     AC = assembly_codes()
     P = [{k: v for k, v in p.items() if k not in ('desc', 'pat') and not (k == 'fmt' and p.get('vals'))} for p in P]
-    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'C': C, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'EI': element_ids(), 'C': C, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
     page = (OUT / 'template.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)

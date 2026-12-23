@@ -107,6 +107,18 @@ a.btn[href*="bep-builder.html"]{--ic:url(icons/plan.svg)}
 .ob-site a{color:var(--accent,#1C55C9);text-decoration:none}
 .ob-site a:hover{text-decoration:underline}
 .ob-site .ob-links a[aria-current]{color:var(--ink,#16202c);font-weight:600}
+.ob-site .ob-alllink{font-size:.88em;white-space:nowrap;color:var(--accent,#1C55C9)}.ob-site .ob-alllink::before{display:none!important}
+/* Every page, at the foot of every page (assets/langlinks.js). */
+.ob-foot{margin-top:48px;border-top:1px solid var(--line,#d9dee7);background:var(--surface,#fff);font-size:14px}
+.ob-foot .ob-in{max-width:80rem;margin:0 auto;padding:22px 20px 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 40px}
+.ob-foot h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5b6675);margin:0 0 6px;font-weight:600}
+.ob-foot ul{list-style:none;margin:0;padding:0;columns:2 200px;column-gap:24px}.ob-foot li{break-inside:avoid;padding:3px 0}
+.ob-foot a{color:var(--accent,#1C55C9);text-decoration:none}.ob-foot a:hover{text-decoration:underline}.ob-foot a[aria-current]{color:var(--ink,#16202c);font-weight:600}
+.ob-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:40px 0 8px;clear:both}
+.ob-next>div{border:1px solid var(--line,#d9dee7);border-radius:10px;padding:16px 18px;background:var(--surface,#fff)}
+.ob-next span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5b6675);margin-bottom:6px;font-weight:600}
+.ob-next a{font-size:17px;font-weight:600;color:var(--accent,#1C55C9);text-decoration:none;line-height:1.35}.ob-next a:hover{text-decoration:underline}.ob-next>div:first-child{border-color:var(--accent,#1C55C9);border-width:2px}
+@media print{.ob-foot,.ob-next,.ob-site .ob-alllink{display:none}}
 .ob-site .ob-lang{display:flex;align-items:center;gap:12px;padding-left:16px;border-left:1px solid var(--line,#d9dee7)}
 .ob-site .ob-lang a::before,.ob-site .ob-brand::before{display:none!important}
 .ob-site .ob-lang::before{content:'';width:1.1em;height:1.1em;background:var(--accent,#1C55C9);-webkit-mask:url(icons/globe.svg) center/contain no-repeat;mask:url(icons/globe.svg) center/contain no-repeat}
