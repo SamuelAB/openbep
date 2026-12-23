@@ -20,6 +20,23 @@ snapshots of every export ──────────────────
 - Worked example: the Montreal simulation (`montreal/tools/simulate.js`) invents Revit exports for a whole project and
   runs them through this path. A real snapshot shape is in `montreal/data/sample-snapshot-STRUCT.json`.
 
+## Two ways out of Revit, one check
+
+A firm sends either file; both become the same snapshot and are checked the same way.
+
+- **OpenBepSync's Export snapshot** writes the snapshot itself (`revit-addin/OpenBepSync/README.md#export-snapshot`).
+- **A .vim file** exported with VIM's Revit exporter. `compliance/tools/vim_snapshot.js` reads the parameters the .vim
+  carries with VIM's own open reader ([vim-format](https://www.npmjs.com/package/vim-format), MIT) and the same read
+  plan as the add-in (`compliance/tools/read_plan.js`), and writes one snapshot per Revit document in the file (a .vim
+  can hold linked models). What a .vim cannot tell is left out and named in `source.notMeasured`: whether a CAD file
+  was imported or linked. Values are written as Revit shows them (a .vim stores `raw|shown` for numbers and yes/no).
+
+[openbep.com/compliance/check/](https://openbep.com/compliance/check/) does the whole path in the browser: it takes
+the plan open in the BEP Builder (or its requirement file) and any mix of .vim and snapshot files, builds the series
+header from the plan (`compliance/tools/auto_header.js`), runs `snapshots_to_series.js`, and opens the dashboard and
+the model page (`?local=1`, kept in the browser's IndexedDB, with the .vim for the 3D view). No file is uploaded.
+Tested by `compliance/test/test_check.js`.
+
 ## Snapshot: `openbep-model-snapshot` 0.1 (draft)
 
 One file per Revit document per export.

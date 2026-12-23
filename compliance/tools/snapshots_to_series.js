@@ -9,9 +9,9 @@
 //           versions.json: [{ label, tag, created, snapshots: [<snapshot file path or object>...], notChecked? }]
 // Formats: compliance/SNAPSHOT.md (snapshot, header) and compliance/FORMAT.md (series, element file).
 'use strict';
-const fs = require('node:fs');
-const path = require('node:path');
-const { norm, elementStates } = require('./reqeval.js');
+{ // a block, so these names stay out of the page's global scope when loaded as a <script>
+const NODE = typeof module !== 'undefined' && !!module.exports;   // also runs in the browser (compliance/check/), after reqeval.js
+const { norm, elementStates } = NODE ? require('./reqeval.js') : self.OpenbepReqeval;
 
 // ---- Tables from the snapshots of one version: one per Revit category, one row per element. ----
 // A Revit schedule lists one category; so does each table here. Columns: Category, every value name found on those
@@ -214,9 +214,11 @@ function buildElements(F, H, vin, reqMid, meta) {
 }
 function labelOf(F, id) { for (const t of F.elementTypes) for (const q of t.requirements) if (q.id === id) return q.revitParameter || q.label; return null; }
 
-module.exports = { snapshotTables, versionStates, namesFor, buildSeries, buildElements, measureRules, ruleList, checkOf };
+const API = { snapshotTables, versionStates, namesFor, buildSeries, buildElements, measureRules, ruleList, checkOf };
+if (NODE) module.exports = API; else self.OpenbepSeries = API;
 
-if (require.main === module) {
+if (NODE && require.main === module) {
+  const fs = require('node:fs'), path = require('node:path');
   const [rq, hd, vs, outS, outE] = process.argv.slice(2);
   if (!outS) { console.error('usage: node snapshots_to_series.js <requirements.json> <header.json> <versions.json> <out-series.json> [<out-elements.json>]'); process.exit(2); }
   const J = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -228,4 +230,5 @@ if (require.main === module) {
   if (outE) { const v = versions[versions.length - 1], m = H.plan.milestones.find(x => isoDay(v.created) <= x.date) || H.plan.milestones.at(-1);
     fs.writeFileSync(outE, JSON.stringify(buildElements(F, H, v, m.requirements || m.id, { model: { name: H.model.source, format: 'vim', workshared: true }, version: { label: v.label, date: isoDay(v.created) } })) + '\n');
     console.log(`wrote ${outE}`); }
+}
 }

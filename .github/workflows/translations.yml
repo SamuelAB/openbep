@@ -55,6 +55,8 @@ jobs:
         run: node montreal/tools/simulate.js --check && node compliance/tools/read_plan.js montreal/plan/OpenBEP-requirements-montreal.json revit-addin/OpenBepSync/test/snapshot-read-plan-montreal.json --check
       - name: School add-in read list built from its script
         run: node compliance/tools/read_plan.js revit-addin/OpenBepSync/test/OpenBEP-requirements-school-example.json revit-addin/OpenBepSync.Tests/fixtures/snapshot-read-plan-school.json --check
+      - name: Check your own model (.vim and snapshot files to the dashboard)
+        run: node compliance/test/test_check.js
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
