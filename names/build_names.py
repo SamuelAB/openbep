@@ -551,6 +551,9 @@ def card_data(P, page):
                 c['d'] = tr(v.get('d', ''))
                 c['s'] = v.get('sc') or ''
                 if v.get('ex'): c['ex'] = v['ex']
+            # These examples describe one light fixture; the card shows on doors, walls and every other element too.
+            if key in ('type_name', 'description', 'manufacturer') and c.get('ex'):
+                c['ex'] += ' (' + tr('for a light fixture') + ')'
             C[rn] = {k: x for k, x in c.items() if x not in ('', None)}
         out[L] = json.dumps(C, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
     return out
