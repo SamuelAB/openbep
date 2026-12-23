@@ -107,7 +107,7 @@ const doc = Object.fromEntries(Object.entries(T).map(([k, v]) => [k, { getAll: a
       await p.waitForSelector('#out .ok, #out .err', { timeout: 60000 });
       const out = await p.textContent('#out');
       assert.ok(/Checked\. 2 versions, 2 files/.test(out), 'page result: ' + out.slice(0, 300));
-      const wide = await p.evaluate(() => { const W = document.documentElement.clientWidth; if (document.documentElement.scrollWidth <= W) return '';
+      const wide = await p.evaluate(() => { const W = innerWidth; if (document.documentElement.scrollWidth <= W + 1) return '';   // 1 px of rounding, as in test_page.js
         return [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > W + 1 && !e.closest('.ob-links')).slice(0, 5).map(e => e.tagName + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().right)).join(', ') || 'width ' + document.documentElement.scrollWidth; });
       assert.ok(!wide, 'sideways scroll at ' + vp.width + ': ' + wide);
       await p.goto(base + '/compliance/?local=1'); await p.waitForSelector('#liveBar:not([hidden])');
