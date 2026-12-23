@@ -46,7 +46,9 @@
   function paint(){
     if(DRAW) [].forEach.call(document.querySelectorAll('[data-pcth]'),function(s){if(s.firstChild) return; var c=get(s.dataset.pcth)||{pi:s.dataset.pcth}; var p=pic(c); if(p){s.innerHTML=p; s.classList.add('on','pi')}});
     [].forEach.call(document.querySelectorAll('[data-pc][aria-expanded="true"]'),function(b){var cur=slot(b); if(!cur) return; var k=cur.querySelector('.pc-card')||cur; if(k.dataset.pcok!=='1'&&CARD[L()]) k.outerHTML=card(b.dataset.pc)});
-    if(document.querySelector('[data-pcth]')) load()}
+    // A name marked data-pcn shows the parameter's name in the page language (the French list on French pages).
+    [].forEach.call(document.querySelectorAll('[data-pc] code[data-pcn]'),function(k){var c=get(k.closest('[data-pc]').dataset.pc); var n=c&&c.n||k.dataset.pcn; if(k.textContent!==n) k.textContent=n});
+    if(document.querySelector('[data-pcth],[data-pcn]')) load()}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pc]'); if(!b||e.target.closest('a')) return; e.preventDefault(); e.stopPropagation(); toggle(b)},true);
   var css='.pc-card{display:flex;flex-wrap:wrap;gap:12px 16px;margin:6px 0 10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--bg);font-size:.88rem;color:var(--ink);text-align:left;font-weight:400;white-space:normal}'+
     '.pc-card>div{flex:1 1 13rem;min-width:0}.pc-card p{margin:3px 0}.pc-card code{overflow-wrap:anywhere;font-family:var(--f-mono,ui-monospace,monospace)}.pc-big{flex:none}.pc-big svg{display:block;width:160px;height:112px}'+
@@ -64,5 +66,7 @@
   if(!document.querySelector('link[href*="param-drawings.css"]')){var lk=document.createElement('link'); lk.rel='stylesheet'; lk.href=ROOT+'assets/param-drawings.css'; document.head.appendChild(lk)}
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   window.OBPC={lang:null,paint:paint,card:card,load:load,T:T};
+  // Pages that switch language after loading (translations/i18n.js sets <html lang>) get their cards and names again.
+  new MutationObserver(function(){if(!OBPC.lang) paint()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
 })();
