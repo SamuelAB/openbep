@@ -60,6 +60,7 @@ button,select,input{font:inherit;color:inherit}
 table{border-collapse:collapse;width:100%;margin-top:12px}
 th,td{text-align:left;vertical-align:middle;padding:7px 8px 7px 0;border-top:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:500;border-top:0}
+input[type=file]{max-width:100%}
 td input,td select,.sel{min-height:var(--ctl);border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--surface);padding:0 8px;max-width:100%}
 td input.role{width:96px;text-transform:uppercase}
 td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
@@ -83,7 +84,9 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
   .how{grid-template-columns:1fr}
   .top nav{margin-left:0}
   table.files thead{display:none}
-  table.files tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
+  table.files td input{width:100%;min-width:0}
+  .sel{width:100%}
+  table.files tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
   table.files td{border:0;padding:0}
   table.files td.fn{grid-column:1 / -1}
   table.files td[data-l]:before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
