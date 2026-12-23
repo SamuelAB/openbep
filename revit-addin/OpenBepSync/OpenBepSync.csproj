@@ -2,13 +2,14 @@
   <!--
     Build for one Revit version at a time:
       dotnet build -c Release -p:RevitVersion=2025
-    Revit 2025 and later run on .NET 8; Revit 2022 to 2024 run on .NET Framework 4.8.
+    Revit 2027 runs on .NET 10, Revit 2025 and 2026 on .NET 8, Revit 2022 to 2024 on .NET Framework 4.8.
     RevitAPI.dll and RevitAPIUI.dll are referenced from the local Revit install and not copied.
   -->
   <PropertyGroup>
     <RevitVersion Condition="'$(RevitVersion)' == ''">2025</RevitVersion>
     <RevitDir>C:\Program Files\Autodesk\Revit $(RevitVersion)</RevitDir>
-    <TargetFramework Condition="'$(RevitVersion)' &gt;= '2025'">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitVersion)' &gt;= '2027'">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitVersion)' &gt;= '2025' And '$(RevitVersion)' &lt; '2027'">net8.0-windows</TargetFramework>
     <TargetFramework Condition="'$(RevitVersion)' &lt; '2025'">net48</TargetFramework>
     <UseWPF>true</UseWPF>
     <LangVersion>latest</LangVersion>
@@ -19,6 +20,10 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <OutputPath>bin\$(Configuration)\Revit$(RevitVersion)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Lets RevitCompat.cs pick the API name each version has. -->
+    <DefineConstants Condition="'$(RevitVersion)' &gt;= '2024'">$(DefineConstants);REVIT2024_OR_GREATER</DefineConstants>
+    <DefineConstants Condition="'$(RevitVersion)' &gt;= '2026'">$(DefineConstants);REVIT2026_OR_GREATER</DefineConstants>
+    <DefineConstants Condition="'$(RevitVersion)' &gt;= '2027'">$(DefineConstants);REVIT2027_OR_GREATER</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="RevitAPI"><HintPath>$(RevitDir)\RevitAPI.dll</HintPath><Private>false</Private></Reference>

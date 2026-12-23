@@ -40,7 +40,7 @@ namespace OpenBepSync
                         if (structural >= 0) { try { cs.StructuralMaterialIndex = structural; } catch { } }
                         if (!cs.IsValid(doc, out var errs, out var pairErrs)) { log.Add($"{c.Name}: Revit refused the layers ({errs.Count + pairErrs.Count} problems); skipped."); continue; }
                         type.SetCompoundStructure(cs);
-                        Set(type, BuiltInParameter.UNIFORMAT_CODE, c.AssemblyCode);
+                        Set(type, RevitCompat.AssemblyCode, c.AssemblyCode);
                         Set(type, BuiltInParameter.ALL_MODEL_DESCRIPTION, c.Description);
                         Set(type, BuiltInParameter.ALL_MODEL_TYPE_COMMENTS, c.NameFr);
                         if (c.Kind == "Wall")
