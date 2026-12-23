@@ -231,7 +231,7 @@ For developers only; nothing happens unless `%AppData%\OpenBEP\autotest.json` ex
 9. if `bindings` is set: on the OpenBEP door family, deletes the placed doors of all but one type, adds a `Test_Junk` text parameter, runs Clean up families on it (originals in `out/originals`), and logs the plan, the run and the family read again (one type left, `Test_Junk` gone);
 10. saves the project, writes `autotest.log` and `autotest-done.txt` in `out`, and closes Revit (unless `"exit": "no"`).
 
-Every Revit dialog is answered automatically ("save?" questions with No) and logged.
+While the test runs, every Revit dialog is answered automatically ("save?" questions with No) and logged. Before and after the run, dialogs are only logged and left for a person to answer, since they may be about someone else's model. If Revit already has a document open when the test would start, it does not run at all (log line `NOT RUN`) and leaves Revit open. Start Revit with nothing open, and never close a Revit you did not start.
 
 ```json
 { "familiesCsv": "C:\\path\\openbep\\library\\families.csv",

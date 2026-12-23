@@ -29,6 +29,7 @@ namespace OpenBepSync
         static string outDir;
         static StreamWriter log;
         static bool started;
+        static bool running;   // true only between the start and the end of Run
 
         public static void Hook(UIControlledApplication app)
         {
@@ -56,7 +57,10 @@ namespace OpenBepSync
         {
             string text = e is TaskDialogShowingEventArgs td ? td.Message : e is MessageBoxShowingEventArgs mb ? mb.Message : "";
             Log($"DIALOG {e.DialogId}: {text?.Replace("\n", " | ")}");
-            // Only the test project is ever open, so a "save changes?" question is answered No; everything else OK.
+            // Answer only while the test runs, when only its own project is open. Before or after it, the dialog may be about
+            // someone else's model (a person or another tool using the same Revit), so it is left for them to answer.
+            if (!running) { Log("  left unanswered: the test is not running"); return; }
+            // A "save changes?" question is answered No; everything else OK.
             int r = e.DialogId.IndexOf("Save", StringComparison.OrdinalIgnoreCase) >= 0 ? (int)TaskDialogResult.No : (int)TaskDialogResult.Ok;
             try { e.OverrideResult(r); } catch (Exception ex) { Log("could not answer the dialog: " + ex.Message); }
         }
@@ -67,12 +71,26 @@ namespace OpenBepSync
             started = true;
             var uiapp = (UIApplication)sender;
             uiapp.Idling -= OnIdling;
+            var open = uiapp.Application.Documents.Cast<Document>().Select(d => d.Title).ToList();
+            if (open.Count > 0)
+            {
+                // Someone is already working in this Revit: never risk their model. Stop without running and without closing Revit.
+                Log("NOT RUN: Revit already has open documents (" + string.Join(", ", open) + "). Start Revit with nothing open.");
+                try { File.WriteAllText(Path.Combine(outDir, "autotest-done.txt"), DateTime.Now.ToString("s") + " not run"); } catch { }
+                return;
+            }
+            running = true;
             try { Run(uiapp); }
             catch (Exception ex) { Log("FAILED: " + ex); }
+            running = false;
             Log("done");
+            var left = uiapp.Application.Documents.Cast<Document>().Select(d => d.Title).ToList();
             try { File.WriteAllText(Path.Combine(outDir, "autotest-done.txt"), DateTime.Now.ToString("s")); } catch { }
             if (Get("exit") != "no")
             {
+                // Revit's own exit asks about each open document; these are the test's, so the answers stay automatic.
+                Log("exiting Revit; open documents: " + (left.Count == 0 ? "none" : string.Join(", ", left)));
+                running = true;
                 try { uiapp.PostCommand(RevitCommandId.LookupPostableCommandId(PostableCommand.ExitRevit)); }
                 catch (Exception ex) { Log("could not exit Revit: " + ex.Message); }
             }
