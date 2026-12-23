@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.DB;
@@ -38,7 +38,19 @@ namespace OpenBepSync
                         if (first >= 0) { cs.SetNumberOfShellLayers(ShellLayerType.Exterior, first); cs.SetNumberOfShellLayers(ShellLayerType.Interior, c.Layers.Count - 1 - last); }
                         int structural = c.Layers.FindIndex(l => l.Function == "Structure");
                         if (structural >= 0) { try { cs.StructuralMaterialIndex = structural; } catch { } }
-                        if (!cs.IsValid(doc, out var errs, out var pairErrs)) { log.Add($"{c.Name}: Revit refused the layers ({errs.Count + pairErrs.Count} problems); skipped."); continue; }
+                        if (c.Kind == "Floor" || c.Kind == "Ceiling")
+                        {
+                            // Floors and ceilings have no end caps or opening wrapping; Revit 2027 refuses the wall defaults that
+                            // CreateSimpleCompoundStructure gives ("wrong EndCap condition"), so keep the type's own settings.
+                            var own = type.GetCompoundStructure();
+                            if (own != null) { try { cs.EndCap = own.EndCap; cs.OpeningWrapping = own.OpeningWrapping; } catch (Exception ex) { log.Add($"{c.Name}: end cap: {ex.Message}"); } }
+                        }
+                        if (!cs.IsValid(doc, out var errs, out var pairErrs))
+                        {
+                            var why = string.Join("; ", errs.Select(e => (e.Key < 0 ? "structure" : "layer " + (e.Key + 1)) + " " + e.Value));
+                            log.Add($"{c.Name}: Revit refused the layers ({errs.Count + pairErrs.Count} problems: {why}); skipped.");
+                            continue;
+                        }
                         type.SetCompoundStructure(cs);
                         Set(type, RevitCompat.AssemblyCode, c.AssemblyCode);
                         Set(type, BuiltInParameter.ALL_MODEL_DESCRIPTION, c.Description);
