@@ -1,4 +1,4 @@
-# OpenBEP Sync: Revit add-in (v0.1, built for Revit 2022, first run in Revit pending)
+# OpenBEP Sync: Revit add-in (v0.1, builds for Revit 2022 to 2027, first run in Revit 2027 pending)
 
 This add-in adds an **OpenBEP** tab to Revit with seven buttons: **Sync parameters**, **Build family library** (see [`library/`](../../library/)), **Clean up families** (see [below](#clean-up-families)), **Replace materials** (see [below](#replace-materials)), **Create views** (see [below](#create-views)), **Set up project** (see [below](#set-up-project)) and **Export snapshot** (see [below](#export-snapshot)). Sync parameters makes a model's shared parameters match the plan written in the BEP Builder.
 
@@ -155,13 +155,15 @@ Not done yet: a scheduled export (every Friday at 15:00) without anyone pressing
 
 ## Build
 
-Requires Windows, Revit 2022 or later, and the .NET SDK 8 or later.
+Requires Windows, Revit 2022 or later, and the .NET SDK 10 (for Revit 2027) or 8 (for older versions).
 
 ```
-dotnet build -c Release -p:RevitVersion=2025
+dotnet build -c Release -p:RevitVersion=2027
 ```
 
-- Revit 2025 to 2027 build for .NET 8; Revit 2022 to 2024 build for .NET Framework 4.8.
+- Revit 2027 builds for .NET 10, Revit 2025 and 2026 for .NET 8, Revit 2022 to 2024 for .NET Framework 4.8.
+- The few API names that changed between versions are in `RevitCompat.cs`: `ElementId.IntegerValue` was removed in 2026 (the add-in uses `Value`, from 2024), and the Assembly Code parameter was renamed `UNIFORMAT_CODE` to `ASSEMBLY_CODE` in 2026. In Revit 2027 the autotest imports the IFC property set file into the model before export, because 2027 ignores the file named in the export options; give it the 2027 file ([`shared-parameters/OpenBEP_IFC_PropertySets_Revit2027_v0.1.txt`](../../shared-parameters/OpenBEP_IFC_PropertySets_Revit2027_v0.1.txt)), as 2027 reserves set names that start with `Pset`.
+- Compile check without Revit (CI runs it for 2022, 2025 and 2027): `dotnet build revit-addin/OpenBepSync.CompileCheck -p:RevitVersion=2027`.
 - Built for Revit 2022 (`-p:RevitVersion=2022`) on 2026-10-20 with the .NET SDK 9: no source changes, 0 warnings.
 - `RevitAPI.dll` and `RevitAPIUI.dll` are referenced from `C:\Program Files\Autodesk\Revit <version>`.
 
@@ -175,7 +177,7 @@ dotnet test revit-addin/OpenBepSync.Tests
 
 ## Install (per user, no admin rights)
 
-1. Copy `OpenBepSync.addin` to `%APPDATA%\Autodesk\Revit\Addins\<version>\`.
+1. Copy `OpenBepSync.addin` to `%APPDATA%\Autodesk\Revit\Addins\<version>\`. (For all users from Revit 2027 on, the folder is `C:\Program Files\Autodesk\Revit\Addins\<version>\`; Revit 2027 no longer reads `ProgramData`.)
 2. Copy the build output (`OpenBepSync.dll`) to `%APPDATA%\Autodesk\Revit\Addins\<version>\OpenBepSync\`.
 3. Restart Revit. Revit asks once whether to load the add-in.
 

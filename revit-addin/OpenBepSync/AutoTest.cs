@@ -442,7 +442,7 @@ namespace OpenBepSync
                 // Walls get a UniFormat code the way an office standard's wall types would carry one.
                 foreach (var wt in walls.Select(w => w.WallType).Distinct(new IdEq()))
                 {
-                    var ac = wt.get_Parameter(BuiltInParameter.UNIFORMAT_CODE);
+                    var ac = wt.get_Parameter(RevitCompat.AssemblyCode);
                     if (ac != null && !ac.IsReadOnly && string.IsNullOrEmpty(ac.AsString())) { try { ac.Set("B2010"); n++; } catch (Exception ex) { Log("Assembly Code on " + wt.Name + ": " + ex.Message); } }
                 }
                 var elems = insts.Cast<Element>().Concat(insts.Select(i => (Element)i.Symbol))
@@ -463,7 +463,7 @@ namespace OpenBepSync
                         if (!number && !(p.IsShared && OpenBepNames.IsOpenBep(name)) && !(p.StorageType == StorageType.String && TestBuiltIns.Contains(name))) continue;
                         try
                         {
-                            if (p.StorageType == StorageType.String) p.Set("test " + name + " " + e.Id.IntegerValue);   // unique, so no duplicate-mark warning
+                            if (p.StorageType == StorageType.String) p.Set("test " + name + " " + e.Id.IdValue());   // unique, so no duplicate-mark warning
                             else if (p.StorageType == StorageType.Integer) p.Set(1);
                             else if (p.StorageType == StorageType.Double) p.Set(1.0);
                             else continue;
@@ -515,11 +515,27 @@ namespace OpenBepSync
         class IdEq : IEqualityComparer<Element>
         {
             public bool Equals(Element a, Element b) => a.Id == b.Id;
-            public int GetHashCode(Element e) => e.Id.IntegerValue;
+            public int GetHashCode(Element e) => e.Id.GetHashCode();
         }
 
         static void ExportIfc(Document doc, string psets)
         {
+#if REVIT2027_OR_GREATER
+            // Revit 2027 ignores the file named in the export options: user-defined property sets are now kept in the document,
+            // so they are imported first (a second import replaces the first). Names starting with "Pset" are reserved there,
+            // so use the 2027 file that holds the OpenBEP set only.
+            using (var t = new Transaction(doc, "OpenBEP: import IFC property sets"))
+            {
+                t.Start();
+                try
+                {
+                    IFCUserDefinedPropertySet.ImportFromFile(doc, psets, out bool valid);
+                    t.Commit();
+                    Log($"IFC property sets imported from {psets} (valid file: {valid})");
+                }
+                catch (Exception ex) { t.RollBack(); Log("IFC property set import failed: " + ex.Message); }
+            }
+#endif
             var o = new IFCExportOptions { FileVersion = IFCVersion.IFC4, ExportBaseQuantities = true, WallAndColumnSplitting = false };
             o.AddOption("ExportUserDefinedPsets", "true");
             o.AddOption("ExportUserDefinedPsetsFileName", psets);

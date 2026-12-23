@@ -395,7 +395,7 @@ namespace OpenBepSync
                         if (i == 0) { try { fm.RenameCurrentType(ty.Name); } catch { } }
                         else fm.NewType(ty.Name);
                         Set(fm, pW, Mm(ty.W)); Set(fm, pD, Mm(ty.D)); Set(fm, pH, Mm(ty.H));
-                        SetText(fm, fm.get_Parameter(BuiltInParameter.UNIFORMAT_CODE), f.AssemblyCode);
+                        SetText(fm, fm.get_Parameter(RevitCompat.AssemblyCode), f.AssemblyCode);
                         SetText(fm, fm.get_Parameter(BuiltInParameter.ALL_MODEL_DESCRIPTION), f.Description);
                         SetText(fm, fm.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_COMMENTS), "OpenBEP generic family. Placeholder size; not a product.");
                         if (f.IfcExportAs != "") SetText(fm, IfcParam(fm, "IFC_EXPORT_ELEMENT_TYPE_AS", "IfcExportAs", notes), f.IfcExportAs);
@@ -425,7 +425,7 @@ namespace OpenBepSync
             if (f.IfcExportAs != "IfcPump" && f.IfcExportAs != "IfcFan" && f.CategoryId != "OST_ElectricalEquipment") return;
             d.Regenerate();
             // The newest extrusion is the box drawn above; a face-based template's own host extrusion comes first and gives no face reference.
-            var ext = new FilteredElementCollector(d).OfClass(typeof(Extrusion)).OrderByDescending(x => x.Id.IntegerValue).FirstOrDefault();
+            var ext = new FilteredElementCollector(d).OfClass(typeof(Extrusion)).OrderByDescending(x => x.Id.IdValue()).FirstOrDefault();
             var face = ext == null ? null : Faces(ext).FirstOrDefault(x => x.FaceNormal.IsAlmostEqualTo(XYZ.BasisX) && x.Reference != null);
             if (face == null) { notes.Add("no face for a connector"); return; }
             if (f.IfcExportAs == "IfcPump")

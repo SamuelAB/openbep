@@ -21,7 +21,7 @@ namespace OpenBepSync
         /// </summary>
         internal static readonly Dictionary<string, string[]> BuiltIns = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
         {
-            ["Assembly Code"] = new[] { "UNIFORMAT_CODE" },
+            ["Assembly Code"] = new[] { "ASSEMBLY_CODE", "UNIFORMAT_CODE" },
             ["Description"] = new[] { "ALL_MODEL_DESCRIPTION" },
             ["Manufacturer"] = new[] { "ALL_MODEL_MANUFACTURER" },
             ["Model"] = new[] { "ALL_MODEL_MODEL" },
@@ -50,7 +50,7 @@ namespace OpenBepSync
             ["Unconnected Height"] = new[] { "WALL_USER_HEIGHT_PARAM" },
             ["Default Thickness"] = new[] { "FLOOR_ATTR_DEFAULT_THICKNESS_PARAM", "ROOF_ATTR_DEFAULT_THICKNESS_PARAM" },
             ["Thermal Resistance (R)"] = new[] { "ANALYTICAL_THERMAL_RESISTANCE" },
-            ["Thermal Transmittance (U)"] = new[] { "ANALYTICAL_HEAT_TRANSFER_COEFFICIENT" },
+            ["Thermal Transmittance (U)"] = new[] { "ANALYTICAL_THERMAL_TRANSMITTANCE", "ANALYTICAL_HEAT_TRANSFER_COEFFICIENT" },
             ["Size"] = new[] { "RBS_CALCULATED_SIZE" },
             ["System Classification"] = new[] { "RBS_SYSTEM_CLASSIFICATION_PARAM" },
             ["System Name"] = new[] { "RBS_SYSTEM_NAME_PARAM" },
@@ -142,7 +142,7 @@ namespace OpenBepSync
                     if (tid != ElementId.InvalidElementId && !types.TryGetValue(tid, out type)) { type = doc.GetElement(tid); types[tid] = type; }
                     var x = new SnapshotElement
                     {
-                        Id = e.Id.IntegerValue,
+                        Id = e.Id.IdValue(),
                         UniqueId = e.UniqueId,
                         Category = e.Category.Name,
                         CategoryId = cat.RevitId,
@@ -177,7 +177,7 @@ namespace OpenBepSync
                 m.Warnings = warnings.Count;
                 foreach (var w in warnings)
                     if (w.GetFailureDefinitionId() == BuiltInFailures.OverlapFailures.DuplicateInstances)
-                        foreach (var id in w.GetFailingElements()) if (!m.IdenticalInstances.Contains(id.IntegerValue)) m.IdenticalInstances.Add(id.IntegerValue);
+                        foreach (var id in w.GetFailingElements()) if (!m.IdenticalInstances.Contains(id.IdValue())) m.IdenticalInstances.Add(id.IdValue());
             }
             catch (Exception ex) { notes.Add("warnings: " + ex.Message); }
             foreach (var l in new FilteredElementCollector(doc).OfClass(typeof(Level)).Cast<Level>().OrderBy(l => l.Elevation))

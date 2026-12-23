@@ -62,7 +62,7 @@ namespace OpenBepSync
 
         static string CategoryId(Category c)
         {
-            try { return ((BuiltInCategory)c.Id.IntegerValue).ToString(); } catch { return ""; }
+            try { return ((BuiltInCategory)c.Id.IdValue()).ToString(); } catch { return ""; }
         }
 
         static void ReadFamilyDocument(Document doc, Family f, FamilyFacts facts)
@@ -85,7 +85,7 @@ namespace OpenBepSync
                 foreach (FamilyParameter p in fm.Parameters)
                 {
                     var def = p.Definition as InternalDefinition;
-                    bool builtIn = p.Id.IntegerValue < 0;
+                    bool builtIn = p.Id.IdValue() < 0;
                     var pf = new FamilyParamFacts
                     {
                         Name = builtIn && def != null ? EnglishName(def.BuiltInParameter) ?? p.Definition.Name : p.Definition.Name,
@@ -168,7 +168,7 @@ namespace OpenBepSync
                         {
                             var p = Find(fm, l.Current);
                             if (p == null) { report.Add($"{g.Key}: parameter {l.Current} not found."); continue; }
-                            if (p.Id.IntegerValue < 0) { report.Add($"{g.Key}: {l.Current} is built-in and can't be removed."); continue; }
+                            if (p.Id.IdValue() < 0) { report.Add($"{g.Key}: {l.Current} is built-in and can't be removed."); continue; }
                             fm.RemoveParameter(p);
                             report.Add($"{g.Key}: {(l.Action == CleanupAction.MakeStatic ? "froze " + l.Current + " at " + l.New : "removed " + l.Current)}");
                         }
@@ -218,7 +218,7 @@ namespace OpenBepSync
             foreach (FamilyParameter p in fm.Parameters)
             {
                 if (p.Definition.Name == name) return p;
-                if (p.Id.IntegerValue < 0 && p.Definition is InternalDefinition d && EnglishName(d.BuiltInParameter) == name) return p;
+                if (p.Id.IdValue() < 0 && p.Definition is InternalDefinition d && EnglishName(d.BuiltInParameter) == name) return p;
             }
             return null;
         }
