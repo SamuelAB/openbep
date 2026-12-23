@@ -227,6 +227,7 @@ namespace OpenBepSync
                 var fam = new FilteredElementCollector(doc).OfClass(typeof(Family)).Cast<Family>().FirstOrDefault(f => f.Name.StartsWith("OpenBEP_Door"));
                 if (fam == null) { Log("CLEANUP no OpenBEP door family in the project"); return; }
                 var symbols = fam.GetFamilySymbolIds().ToList();
+                var famName = fam.Name;   // read now: reloading the edited family below can replace the Family element (Revit 2027)
                 using (var t = new Transaction(doc, "OpenBEP autotest: keep one door type placed"))
                 {
                     t.Start();
@@ -245,13 +246,13 @@ namespace OpenBepSync
                 fd.LoadFamily(doc, new AutoLoadOptions());
                 fd.Close(false);
                 var keep = KeepList.FromBindingList(File.ReadAllText(bindings, Encoding.UTF8));
-                var facts = FamilyCleanup.Read(doc, null, new[] { fam.Name });
+                var facts = FamilyCleanup.Read(doc, null, new[] { famName });
                 var lines = facts.SelectMany(f => CleanupRules.Plan(f, keep)).ToList();
                 foreach (var f in facts) Log("CLEANUP before: " + CleanupRules.Summary(f, lines) + (f.ReadError != null ? " read error " + f.ReadError : ""));
                 foreach (var l in lines) Log($"  cleanup {l.Kind} {l.Action} '{l.Current}' {(l.New != "" ? "> '" + l.New + "' " : "")}{l.Used}; {l.Rule} {l.Note}");
                 var report = FamilyCleanup.Apply(doc, lines, Path.Combine(outDir, "originals"));
                 foreach (var r in report) Log("  cleanup run " + r);
-                var after = FamilyCleanup.Read(doc, null, new[] { fam.Name });
+                var after = FamilyCleanup.Read(doc, null, new[] { famName });
                 foreach (var f in after) Log($"CLEANUP after: {f.Name} {f.Types.Count} types ({string.Join(", ", f.Types.Select(x => x.name + " " + x.placed))}), {f.Parameters.Count(p => !p.BuiltIn)} own parameters, junk {(f.Parameters.Any(p => p.Name == "Test_Junk") ? "still there" : "gone")}");
             }
             catch (Exception ex) { Log("CLEANUP failed: " + ex); }
