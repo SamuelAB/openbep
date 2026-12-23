@@ -32,7 +32,7 @@
       (c.g?'<p class="pc-guid">GUID '+esc(c.g)+'</p>':'')+(c.a&&t.alt?'<p class="pc-guid">'+esc(t.alt)+' '+esc(c.a)+'</p>':'')+
       '<p class="pc-cl">'+esc(c.l)+'</p>'+(c.d?'<p>'+esc(c.d)+'</p>':'')+(c.opt?'<p class="pc-opt">'+esc(t.opt)+'</p>':'')+
       '<dl>'+(c.t?'<dt>'+esc(t.dt)+'</dt><dd>'+esc(c.t)+(c.u?' ('+esc(c.u)+')':'')+'</dd>':'')+(sc?'<dt>'+esc(t.sc)+'</dt><dd>'+esc(sc)+'</dd>':'')+(c.gr?'<dt>'+esc(t.grp)+'</dt><dd>'+esc(c.gr)+'</dd>':'')+'</dl>'+how+
-      '<p class="pc-go"><a href="'+esc(ROOT+'parameters/'+(L()==='en'?'':L()+'/')+'?q='+encodeURIComponent(c.n))+'" target="_blank" rel="noopener">'+esc(t.open)+' →</a></p></div></div>'}
+      '<p class="pc-go"><a href="'+esc(ROOT+'parameters/'+(L()==='en'?'':L()+'/')+'#'+encodeURIComponent(c.n))+'" target="_blank" rel="noopener">'+esc(t.open)+' →</a></p></div></div>'}
   // The card that belongs to a trigger: the next sibling, or the next table row.
   function slot(b){var tr=b.hasAttribute('data-pcrow')&&b.closest('tr'); if(tr){var nx=tr.nextElementSibling; return nx&&nx.classList.contains('pc-row')&&nx.dataset.pcfor===b.dataset.pc?nx:null}
     var x=b.nextElementSibling; return x&&x.classList.contains('pc-card')?x:null}
