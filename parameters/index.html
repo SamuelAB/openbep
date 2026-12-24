@@ -421,6 +421,18 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 @media print{.side,.tiles,.chips{display:none}.layout{display:block}.card.hide{display:flex}}
 /* names/ and parameters/ are one template: each page shows its own sections. The parameter list uses the whole screen,
    and on a wide screen its filters stay in the frozen bar with the search, above the frozen table header. */
+.rv{border:1px solid var(--line,#dfe3ea);border-radius:10px;background:#fff;padding:14px 16px;margin:14px 0}
+.rv h3{margin:0 0 4px}.rv-pick{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:10px 0}.rv-pick label{display:flex;flex-direction:column;gap:3px;font-size:13px}.rv-pick label.rv-ck{flex-direction:row;align-items:center}
+.rv-sum{font-weight:600;margin:6px 0}.rv-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rv-pane{border:1px solid #c9ced6;border-radius:4px;background:#fbfbfc;font-size:13px;min-width:0}
+.rv-t{background:#e9edf2;padding:6px 10px;border-bottom:1px solid #c9ced6;display:flex;flex-direction:column}.rv-t small{color:#5b6474}
+.rv-g{background:#f0f2f5;font-weight:600;padding:3px 10px;border-top:1px solid #dde1e7;font-size:12px}
+a.rv-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 10px;border-top:1px solid #eceef2;color:inherit;text-decoration:none}
+a.rv-r:hover{background:#eef4ff}.rv-n{display:flex;flex-direction:column;min-width:0}.rv-n .nm{font-family:var(--f-mono,monospace);font-size:12px;overflow-wrap:anywhere}.rv-n small{color:#5b6474}
+.rv-v{overflow-wrap:anywhere}.rv-v .ex{color:#5b6474;font-family:var(--f-mono,monospace);font-size:12px}.rv-v code{font-size:11.5px}
+a.rv-r.em .nm{text-decoration:line-through;color:#8a929e}.lv-e{color:#b23a48;font-weight:600}
+a.rv-r.lt{opacity:.5}
+@media (max-width:760px){.rv-two{grid-template-columns:1fr}a.rv-r{grid-template-columns:minmax(0,1fr) auto}a.rv-r .rv-v{grid-column:1/2;grid-row:2}}
 [data-page="names"] #parameters,[data-page="parameters"] main>section:not(#parameters),[data-page="parameters"] #tiles{display:none}
 [data-page="parameters"] #parameters{padding-top:6px}
 [data-page="parameters"] #parameters .shead h2{display:none}
@@ -653,6 +665,12 @@ only:fr-->
       <a class="btn dl" href="../names/openbep-parameters.csv" download data-i18n>Parameter list (.csv)</a>
       <a class="btn" href="../shared-parameters/OpenBEP_Parameters_Manifest_v0.1.csv" download data-i18n>Full manifest, one row per element type (.csv)</a>
     </div>
+  </div>
+  <div class="rv" id="rv">
+    <h3 data-i18n>One element, as Revit shows it</h3>
+    <p class="note" data-i18n>Pick an element type and a level of development. You get the parameters it must carry, split the way Revit splits them: Type Properties (the same for every door of a type) and Properties (each placed door). Struck-out rows stay empty: the value goes in the field the arrow names. Click a row for everything about it.</p>
+    <div class="rv-pick"><label><span data-i18n>Element type</span> <select id="rvEl"></select></label><label><span data-i18n>Level of development</span> <select id="rvLod"></select></label><label class="rv-ck"><input type="checkbox" id="rvLater" checked> <span data-i18n>Show what comes at later levels</span></label></div>
+    <div class="rv-panes" id="rvOut"></div>
   </div>
   <details class="pfilt" open><summary data-i18n>Filters</summary>
   <div class="filters">
@@ -1379,6 +1397,25 @@ for(const [k,s] of [['cat','#pcat'],['lod','#plod'],['region','#preg'],['set','#
 { const m=U.get('mat'), b=m&&$('#mcls').querySelector('button[data-c="'+CSS.escape(m)+'"]'); if(b){ mclass=m; $('#mcls').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')) } }
 filter();
 // A link to one parameter (parameters/#OB_Door_HardwareSet, or its French name): show it whatever the filters, and mark it.
+// One element as Revit shows it: Type Properties and Properties side by side, at one LOD. Rows a later LOD adds are faded;
+// rows to leave empty are struck out and point to the field that holds the value. Each row links to its full entry below.
+if(PG==='parameters'&&$('#rv')){
+  const ELS=[...new Set(D.P.flatMap(p=>p.els))].sort((a,b)=>t(a).localeCompare(t(b))), LODS=['100','200','300','350','400','500'];
+  const sE=$('#rvEl'), sL=$('#rvLod'), sX=$('#rvLater');
+  sE.innerHTML=ELS.map(e=>'<option value="'+esc(e)+'"'+(e==='Doors'?' selected':'')+'>'+esc(t(e))+'</option>').join('');
+  sL.innerHTML=LODS.map(l=>'<option value="'+l+'"'+(l==='300'?' selected':'')+'>LOD '+l+'</option>').join('');
+  const empt=p=>/^Leave this one empty/.test(p.fill||'');
+  // The field that holds the value instead: one this element carries whose note names this one, else the first one named here that it carries.
+  const repl=(p,e)=>{const q=D.P.find(q=>q!==p&&q.els.includes(e)&&/^Fill this one/.test(q.fill||'')&&(q.fill||'').includes(p.name.startsWith('OB_')?p.name:"Revit's own "+p.name)); if(q) return q.name; const m=(p.fill||'').match(/OB_\w+/g)||[]; return m.find(n=>D.P.some(x=>x.name===n&&x.els.includes(e)))||m[0]||''};
+  const exOk=p=>p.ex&&!(p.kind==='Built-in'&&/^01/.test(p.group));
+  const draw=()=>{const e=sE.value, l=sL.value, at=p=>(p.items.find(([x])=>x===e)||[])[1]||'';
+    const all=D.P.filter(p=>at(p)&&(lk(at(p))<=lk(l)||sX.checked));
+    const pane=(sc,title,sub)=>{const rs=all.filter(p=>p.scope===sc), by={}; rs.forEach(p=>(by[p.group]=by[p.group]||[]).push(p));
+      return '<div class="rv-pane"><div class="rv-t"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'+(rs.length?Object.keys(by).sort().map(g=>'<div class="rv-g">'+esc(t(g))+'</div>'+by[g].sort((a,b)=>lk(at(a))-lk(at(b))||a.name.localeCompare(b.name)).map(p=>{const lt=lk(at(p))>lk(l), em=empt(p), r=em?repl(p,e):'';
+        return '<a class="rv-r'+(em?' em':'')+(lt?' lt':'')+'" href="#'+esc(p.name)+'"><span class="rv-n"><span class="nm">'+esc(revName(p.name))+'</span><small>'+esc(L(p.en,p.fr))+'</small></span><span class="rv-v">'+(em?'<span class="lv-e">'+esc(t('Leave empty'))+'</span>'+(r?' → <code>'+esc(r)+'</code>':''):lt?'<small>'+esc(t('From LOD {1}',at(p)))+'</small>':exOk(p)?'<span class="ex">'+esc(p.ex)+'</span>':'')+'</span>'+pill(at(p))+'</a>'}).join('')).join(''):'<p class="note">'+esc(t('Nothing at this level.'))+'</p>')+'</div>'};
+    const n=all.filter(p=>lk(at(p))<=lk(l)&&!empt(p)).length;
+    $('#rvOut').innerHTML='<p class="rv-sum">'+esc(t('{1} at LOD {2}: {3} parameters to fill',t(e),l,n))+'</p><div class="rv-two">'+pane('type',t('Type Properties'),t('Same for every element of the type'))+pane('instance',t('Properties'),t('Each placed element'))+'</div>'};
+  [sE,sL,sX].forEach(x=>x.addEventListener('change',draw)); draw()}
 function goHash(){ if(PG!=='parameters') return; const h=decodeURIComponent(location.hash.slice(1)); if(!/^[\w .\/()-]+$/.test(h)) return;
   const tr=document.getElementById(h)||[...$('#pt').rows].find(r=>r.dataset.alt===h); if(!tr||tr.tagName!=='TR') return;
   if(tr.classList.contains('hide')){ $('#q').value=''; ['#pk','#pg','#pcat','#plod','#preg','#psc','#popt'].forEach(s=>$(s).value=''); filter() }
