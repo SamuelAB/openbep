@@ -2,7 +2,7 @@
 
 `OpenBEP/` is a workflow for VIM Flex (VIM's desktop viewer for Revit models). It shows how far a model is from the BIM plan, inside VIM Flex, on the model itself:
 
-- the model is coloured green (every value the plan asks of the element is filled), yellow (half or more) or red (less than half);
+- the model is coloured green (every check of the plan is met on the element: all the values it asks are filled), yellow (half or more) or red (less than half);
 - lists by category, level, workset, family, type or model, worst first; a click selects those elements in 3D;
 - one check of the plan at a time, or all of them;
 - **Export CSV…** writes one line per element for Excel or Power BI;
