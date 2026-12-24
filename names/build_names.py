@@ -26,6 +26,7 @@ Writes:
 
 Run `python3 names/build_names.py` after changing a source, or `--check` (CI) to fail when out of date.
 """
+import collections
 import csv, io, json, re, sys
 from pathlib import Path
 
@@ -509,6 +510,16 @@ def card_data(P, page):
         by.setdefault(p['name'], p)
         by.setdefault(REVNOTE.sub('', p['name']), p)
         by.setdefault(p['name'].split(' (')[0], p)
+    # One Revit name can hold different things on different elements (Width is a door's width and a wall's thickness).
+    # Such a card says so element by element, instead of showing one element's meaning and drawing everywhere.
+    els_of = collections.defaultdict(list)
+    for c0 in spec['C']:
+        for row in c0.get('r', []):
+            if c0['n'] not in els_of[row[0]]: els_of[row[0]].append(c0['n'])
+    by_rn = collections.defaultdict(list)
+    for key, v in spec['P'].items():
+        if v.get('rn') and els_of.get(key): by_rn[v['rn']].append(key)
+    multi = {rn: ks for rn, ks in by_rn.items() if len({spec['P'][k]['d'] for k in ks}) > 1}
     out = {}
     for L, li in (('en', 0), ('fr', 1), ('ja', 2)):
         tr = (lambda x: x) if L == 'en' else (lambda x, t=tab[L]: t.get(build_pages.norm(x or '')) if x else '')
@@ -554,6 +565,20 @@ def card_data(P, page):
             # These examples describe one light fixture; the card shows on doors, walls and every other element too.
             if key in ('type_name', 'description', 'manufacturer') and c.get('ex'):
                 c['ex'] += ' (' + tr('for a light fixture') + ')'
+            if key in ('type_name', 'spec_section') and c.get('ex'):
+                c['ex'] = {'type_name': 'Single Flush 915 x 2134', 'spec_section': '08 14 16'}[key] + ' (' + tr('for a door') + '), ' + c['ex'] + ('' if key == 'type_name' else ' (' + tr('for a light fixture') + ')')
+            if rn in multi:
+                per = []
+                for k in multi[rn]:
+                    v2 = spec['P'][k]
+                    els = els_of[k] if L != 'fr' else [next((c0.get('nf') or c0['n'] for c0 in spec['C'] if c0['n'] == e), e) for e in els_of[k]]
+                    if L == 'ja': els = [tr(e) or e for e in els]
+                    d = tr(v2.get('d', '')) or v2.get('d', '')
+                    ex = (v2.get('jx') if L == 'ja' and v2.get('jx') else v2.get('ex')) or ''
+                    per.append([', '.join(els), d, (ex + (' ' + v2['u'] if v2.get('u') else '')) if ex else ''])
+                c['per'] = per
+                c['l'] = rn if L == 'en' else (tr(rn) or rn)
+                for k2 in ('d', 'ex', 'pi'): c.pop(k2, None)
             C[rn] = {k: x for k, x in c.items() if x not in ('', None)}
         out[L] = json.dumps(C, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
     return out

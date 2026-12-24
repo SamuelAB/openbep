@@ -582,7 +582,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LANG=window.openbepLang?window.openbepLang():'en', LOC={fr:'fr-CA',ja:'ja-JP'}[LANG]||'en-CA';
 const TOK=window.OPENBEP_TOKENS=new Set(), tk=x=>(x&&TOK.add(x),x);
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')){const u=new URLSearchParams(location.search); u.set('lang',e.target.value); location.search='?'+u}});
-const fmt=n=>Math.round(n).toLocaleString('en-CA');
+const fmt=n=>(Math.round(n)||0).toLocaleString('en-CA');
 const rv=(r,x)=>r.unit==='%'?x.toFixed(1)+' %':fmt(x)+(r.unit?' '+r.unit:'');
 // Never round a miss up to 100 %: 99.96 reads 99.9 %, because the target is judged on the exact value.
 const pct=(n,d=1)=>n==null||isNaN(n)?'–':(n<100&&+n.toFixed(d)>=100?(100-10**-d).toFixed(d):n.toFixed(d))+' %';
@@ -999,6 +999,7 @@ function firmSummary(all){
 // What is missing, parameter by parameter: element types against the real Revit parameter names of one value check, each cell the
 // share filled. Series 0.7 keeps it for the last checked version only ("missing"). A click opens the parameter's card in place.
 let MX={key:null,open:null,all:false};
+const dpct=x=>{const t=pct(x,x>99&&x<100?1:0);return window.openbepLang&&openbepLang()==='fr'?t.replace('.',','):t};
 function missInner(id,c){
   const M=D.missing,X=M&&M.checks&&M.checks[id];if(!X) return '';
   const key=id+'|'+(c||'');if(MX.key!==key){MX={key,open:null,all:false}}
@@ -1013,18 +1014,18 @@ function missInner(id,c){
   const shown=MX.all?cols:cols.slice(0,8),tot=cm.reduce((a,b)=>a+b,0);
   const tone=x=>x>=tg?'g':x>=Math.max(0,tg-25)?'w':'b';
   const nm=n=>String(n).split(' + ')[0].split(' / ')[0];
-  const th=j=>`<th class="mxh"><button type="button" data-mx="h:${j}" aria-expanded="${MX.open==='h:'+j}"><code data-notr>${esc(X.params[j])}</code><small>${cm[j]?fmt(cm[j])+' missing':'✓ all filled'}</small></button></th>`;
+  const th=j=>`<th class="mxh"><button type="button" data-mx="h:${j}" aria-expanded="${MX.open==='h:'+j}"><code data-notr>${esc(X.params[j])}</code><small>${cm[j]===1?'One missing':cm[j]?fmt(cm[j])+' missing':'✓ all filled'}</small></button></th>`;
   const td=(r,i,j)=>{const q=r.cells[j];if(!q) return '<td class="mxn">·</td>';const x=100*q[1]/q[0],k=`c:${i}:${j}`;
-    return `<td><button type="button" data-notr class="mxc ${tone(x)}" data-mx="${k}" aria-expanded="${MX.open===k}" aria-label="${esc(X.params[j])} on ${esc(r.name)}: ${pct(x,0)} filled">${pct(x,x>99&&x<100?1:0)}</button></td>`};
+    return `<td><button type="button" data-notr class="mxc ${tone(x)}" data-mx="${k}" aria-expanded="${MX.open===k}" aria-label="${esc(X.params[j])} on ${esc(r.name)}: ${dpct(x)} filled">${dpct(x)}</button></td>`};
   let pan='';
   if(MX.open){const [t,a,b]=MX.open.split(':'),j=+(t==='h'?a:b),p=X.params[j];
     let what;
     if(t==='h'){const per=rs.filter(r=>ms(r.cells[j])).map(r=>`${esc(r.name)}${c?'':' '+chip(r.role)}: ${fmt(ms(r.cells[j]))}`);
       what=cm[j]?`<span>${per.length===1?`Missing on ${fmt(cm[j])} elements, in one element type:`:`Missing on ${fmt(cm[j])} elements, in ${per.length} element types:`}</span> <span data-notr>${per.join(' · ')}</span>`:'<span>Filled on every element that needs it.</span>'}
-    else{const r=rs[+a],q=r.cells[j];what=`<b data-notr>${esc(r.name)}</b>${c?'':' '+chip(r.role)} · <span>Filled on ${fmt(q[1])} of ${fmt(q[0])} elements.</span>${ms(q)?` <b>Fill it on the other ${fmt(ms(q))}.</b>`:''}`}
+    else{const r=rs[+a],q=r.cells[j];what=`<b data-notr>${esc(r.name)}</b>${c?'':' '+chip(r.role)} · <span>Filled on ${fmt(q[1])} of ${fmt(q[0])} elements.</span>${!ms(q)?'':!q[1]?` <b>Fill it on all ${fmt(q[0])}.</b>`:ms(q)===1?' <b>Fill it on the last one.</b>':` <b>Fill it on the other ${fmt(ms(q))}.</b>`}`}
     pan=`<div class="mxp" role="region" aria-label="${esc(p)}"><p>${what} <button class="lnk" type="button" data-mx="x">Close</button></p><span data-pc="${esc(nm(p))}" aria-expanded="true" hidden></span>${window.OBPC?OBPC.card(nm(p)):''}</div>`}
   setTimeout(()=>{if(window.OBPC){OBPC.lang=(window.openbepLang&&openbepLang())||null;OBPC.load()}},0);
-  return sh+`<div class="mxw"><table class="mx"><thead><tr><th class="mxt">Element type${c?'':' and firm'}<small>${fmt(tot)} missing in all</small></th>${shown.map(th).join('')}</tr></thead><tbody>${rs.map((r,i)=>`<tr><th scope="row" class="mxt"><span data-notr>${esc(r.name)}</span>${c?'':' '+chip(r.role)}<small>${rm(r)?fmt(rm(r))+' missing':'✓ complete'}</small></th>${shown.map(j=>td(r,i,j)).join('')}</tr>`).join('')}</tbody></table></div>
+  return sh+`<div class="mxw"><table class="mx"><thead><tr><th class="mxt">Element type${c?'':' and firm'}<small>${fmt(tot)} missing in all</small></th>${shown.map(th).join('')}</tr></thead><tbody>${rs.map((r,i)=>`<tr><th scope="row" class="mxt"><span data-notr>${esc(r.name)}</span>${c?'':' '+chip(r.role)}<small>${rm(r)===1?'One missing':rm(r)?fmt(rm(r))+' missing':'✓ complete'}</small></th>${shown.map(j=>td(r,i,j)).join('')}</tr>`).join('')}</tbody></table></div>
     ${cols.length>shown.length?`<p class="note" style="margin:6px 2px 0">The ${shown.length} parameters with the most missing values. <button class="lnk" type="button" data-mx="all">Show all ${cols.length}</button></p>`:MX.all&&cols.length>8?`<p class="note" style="margin:6px 2px 0"><button class="lnk" type="button" data-mx="few">Show fewer</button></p>`:''}
     <p class="legend mxl"><span><i class="mxc g"></i>At the target (${tg} %)</span><span><i class="mxc w"></i>Up to 25 points below</span><span><i class="mxc b"></i>Further below</span><span><i class="mxn">·</i>Not asked on that type</span></p>${pan}`;
 }
