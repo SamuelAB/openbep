@@ -363,6 +363,24 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 .live .why .neg{color:var(--bad,#c62828)}
 .live .meter{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin:4px 0}
 .live .meter i{display:block;height:100%;background:var(--accent)}
+.mxw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface,var(--bg))}
+table.mx{text-transform:none;letter-spacing:0;border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.mx th,.mx td{text-transform:none;letter-spacing:0;padding:4px 6px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.mx .mxt{position:sticky;left:0;z-index:1;background:var(--surface,var(--bg));text-align:left;min-width:150px;max-width:220px;font-weight:600}
+.mx .mxt small,.mx .mxh small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.mxh{min-width:118px;max-width:160px;vertical-align:bottom}
+.mxh button{all:unset;box-sizing:border-box;cursor:pointer;display:block;max-width:100%;white-space:normal;padding:2px 4px;border-radius:6px;text-align:center}
+.mxh button:hover,.mxh button[aria-expanded=true]{background:var(--bg);outline:1px solid var(--line)}
+.mxh code{display:block;word-break:normal;font-size:11.5px;font-weight:700;color:var(--accent);overflow-wrap:anywhere;font-family:var(--f-mono,ui-monospace,monospace)}
+.mxh button:focus-visible,.mxc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mxc{display:inline-block;min-width:52px;padding:4px 6px;border-radius:5px;border:1px solid transparent;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--ink)}
+.mxc.g{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 35%,transparent)}
+.mxc.w{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.mxc.b{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent);font-weight:700}
+.mxc[aria-expanded=true]{outline:2px solid var(--accent)}
+.mxn{color:var(--muted)}
+.mxl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:8px 2px 0}.mxl span{display:inline-flex;align-items:center;gap:5px}.mxl i.mxc{min-width:14px;height:12px;padding:0;cursor:default}.mxl i.mxn{font-style:normal}
+.mxp{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface,var(--bg))}.mxp>p{margin:0 0 4px}
 </style>
 <link rel="stylesheet" href="../assets/icons.css?v=cead05f0">
 
@@ -553,6 +571,7 @@ details>summary{cursor:pointer;color:var(--accent-ink);font-size:13px;margin-top
 <script src="../translations/strings.js"></script>
 <script src="../translations/i18n.js"></script>
 <script src="series.js"></script>
+<script src="../assets/param-card.js"></script>
 <script>
 (function(){
 'use strict';
@@ -977,6 +996,41 @@ function firmSummary(all){
     <div class="big"><span class="mv">${pct(s.now)} <small>against ${m.targetPercent} %</small></span>${spark(s.hist,fc(F))}${dlHtml(s.dl)}</div>
     <ul>${facts.map(([ok,t])=>`<li><span class="${ok?'ok':ok===false?'no':''}">${ok?'✓':ok===false?'✕':'•'}</span><span>${t}</span></li>`).join('')}</ul></div>`;
 }
+// What is missing, parameter by parameter: element types against the real Revit parameter names of one value check, each cell the
+// share filled. Series 0.7 keeps it for the last checked version only ("missing"). A click opens the parameter's card in place.
+let MX={key:null,open:null,all:false};
+function missInner(id,c){
+  const M=D.missing,X=M&&M.checks&&M.checks[id];if(!X) return '';
+  const key=id+'|'+(c||'');if(MX.key!==key){MX={key,open:null,all:false}}
+  const vi=V.findIndex(u=>u.order===M.version),v=V[sel],tg=msOf(v).targetPercent;
+  const sh=`<div class="sh"><h2>What is missing</h2><span class="note">Each element type against the Revit parameters this check reads. Click a parameter or a cell to see what to fill.</span></div>`;
+  if(vi<0) return '';
+  if(vi!==sel) return sh+`<div class="panel"><p class="note" style="margin:0"><span>Parameter by parameter is kept for the latest checked version only:</span> <b data-notr>${esc(V[vi].label)}</b>. <button class="lnk" type="button" data-ver="${vi}">Go to that version</button></p></div>`;
+  const rows=X.rows.filter(r=>!c||r.role===c);if(!rows.length) return '';
+  const ms=q=>q?q[0]-q[1]:0,cm=X.params.map((_,j)=>rows.reduce((a,r)=>a+ms(r.cells[j]),0));
+  const cols=X.params.map((_,j)=>j).filter(j=>rows.some(r=>r.cells[j])).sort((a,b)=>cm[b]-cm[a]||a-b);
+  const rm=r=>r.cells.reduce((a,q)=>a+ms(q),0),rs=[...rows].sort((a,b)=>rm(b)-rm(a)||a.name.localeCompare(b.name));
+  const shown=MX.all?cols:cols.slice(0,8),tot=cm.reduce((a,b)=>a+b,0);
+  const tone=x=>x>=tg?'g':x>=Math.max(0,tg-25)?'w':'b';
+  const nm=n=>String(n).split(' + ')[0].split(' / ')[0];
+  const th=j=>`<th class="mxh"><button type="button" data-mx="h:${j}" aria-expanded="${MX.open==='h:'+j}"><code data-notr>${esc(X.params[j])}</code><small>${cm[j]?fmt(cm[j])+' missing':'✓ all filled'}</small></button></th>`;
+  const td=(r,i,j)=>{const q=r.cells[j];if(!q) return '<td class="mxn">·</td>';const x=100*q[1]/q[0],k=`c:${i}:${j}`;
+    return `<td><button type="button" data-notr class="mxc ${tone(x)}" data-mx="${k}" aria-expanded="${MX.open===k}" aria-label="${esc(X.params[j])} on ${esc(r.name)}: ${pct(x,0)} filled">${pct(x,x>99&&x<100?1:0)}</button></td>`};
+  let pan='';
+  if(MX.open){const [t,a,b]=MX.open.split(':'),j=+(t==='h'?a:b),p=X.params[j];
+    let what;
+    if(t==='h'){const per=rs.filter(r=>ms(r.cells[j])).map(r=>`${esc(r.name)}${c?'':' '+chip(r.role)}: ${fmt(ms(r.cells[j]))}`);
+      what=cm[j]?`<span>${per.length===1?`Missing on ${fmt(cm[j])} elements, in one element type:`:`Missing on ${fmt(cm[j])} elements, in ${per.length} element types:`}</span> <span data-notr>${per.join(' · ')}</span>`:'<span>Filled on every element that needs it.</span>'}
+    else{const r=rs[+a],q=r.cells[j];what=`<b data-notr>${esc(r.name)}</b>${c?'':' '+chip(r.role)} · <span>Filled on ${fmt(q[1])} of ${fmt(q[0])} elements.</span>${ms(q)?` <b>Fill it on the other ${fmt(ms(q))}.</b>`:''}`}
+    pan=`<div class="mxp" role="region" aria-label="${esc(p)}"><p>${what} <button class="lnk" type="button" data-mx="x">Close</button></p><span data-pc="${esc(nm(p))}" aria-expanded="true" hidden></span>${window.OBPC?OBPC.card(nm(p)):''}</div>`}
+  setTimeout(()=>{if(window.OBPC){OBPC.lang=(window.openbepLang&&openbepLang())||null;OBPC.load()}},0);
+  return sh+`<div class="mxw"><table class="mx"><thead><tr><th class="mxt">Element type${c?'':' and firm'}<small>${fmt(tot)} missing in all</small></th>${shown.map(th).join('')}</tr></thead><tbody>${rs.map((r,i)=>`<tr><th scope="row" class="mxt"><span data-notr>${esc(r.name)}</span>${c?'':' '+chip(r.role)}<small>${rm(r)?fmt(rm(r))+' missing':'✓ complete'}</small></th>${shown.map(j=>td(r,i,j)).join('')}</tr>`).join('')}</tbody></table></div>
+    ${cols.length>shown.length?`<p class="note" style="margin:6px 2px 0">The ${shown.length} parameters with the most missing values. <button class="lnk" type="button" data-mx="all">Show all ${cols.length}</button></p>`:MX.all&&cols.length>8?`<p class="note" style="margin:6px 2px 0"><button class="lnk" type="button" data-mx="few">Show fewer</button></p>`:''}
+    <p class="legend mxl"><span><i class="mxc g"></i>At the target (${tg} %)</span><span><i class="mxc w"></i>Up to 25 points below</span><span><i class="mxc b"></i>Further below</span><span><i class="mxn">·</i>Not asked on that type</span></p>${pan}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mx]');if(!b) return;const k=b.dataset.mx,box=$('#missBox');if(!box) return;
+  if(k==='all') MX.all=true;else if(k==='few') MX.all=false;else if(k==='x') MX.open=null;else MX.open=MX.open===k?null:k;
+  const [id,c]=MX.key.split('|');box.innerHTML=missInner(id,c||null);const f=k!=='x'&&box.querySelector(`[data-mx="${k}"]`);if(f) f.focus();else if(MX.open){const p=box.querySelector('.mxp');if(p) p.scrollIntoView({block:'nearest'})}});
 // Level 3: one item, with everything known about it.
 function itemView(all){
   const el=$('#item');if(!ITEM){el.innerHTML='';return}
@@ -1006,6 +1060,7 @@ function itemView(all){
     <section><div class="sh"><h2>Over time</h2><span class="note">${kind==='v'?'Share of the required values that are filled. The dashed line is the target of the milestone in force.':`The rule's value at each version. The dashed line is the limit, ${esc(def.limitText)}.`}</span></div><div class="panel"><div class="chart" id="chItem" data-label="${esc(def.label)} by version"></div></div></section>
     ${d?`<section><div class="sh"><h2>Timeline</h2><span class="note">Thick bar: how long it has been open. Upright line: this version. Diamond: ${esc(m.name)}. Dashed: until it closes at this pace. Red triangle: a milestone it was open through.</span></div><div class="panel">${tline(d,{a:Date.parse(dayOf(V[d.since])),b:Math.max(Date.parse(m.date),Date.parse(now()))+Math.max(28*864e5,.25*(Math.max(Date.parse(m.date),Date.parse(now()))-Date.parse(dayOf(V[d.since])))),m:m.date}).replace('class="tl"','class="tl big"')}</div></section>`:''}
     ${past.length?`<section><div class="sh"><h2>At each milestone</h2></div><div class="tw"><table><thead><tr><th>Milestone</th><th>Date</th><th class="num">${kind==='v'?'Filled':'Value'}</th><th class="num">${kind==='v'?'Target':'Limit'}</th><th>Result</th></tr></thead><tbody>${past.map(q=>`<tr><td>${esc(q.x.name)}</td><td>${dShort(q.x.date)}</td><td class="num">${kind==='v'?pct(val(q.u)):rv(def,val(q.u))}</td><td class="num">${kind==='v'?q.x.targetPercent+' %':esc(def.limitText)}</td><td>${okAt(q.u)?'<span class="status good">✓ Met</span>':'<span class="status bad">✕ Missed</span>'}</td></tr>`).join('')}</tbody></table></div></section>`:''}
+    ${kind==='v'?`<section id="missBox">${missInner(id,c)}</section>`:''}
     <section><div class="sh"><h2>Every version</h2><span class="note">Newest first.</span></div><div class="tw" style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Version</th><th>Date</th>${kind==='v'?'<th class="num">Required</th><th class="num">Filled</th><th class="num">Share</th><th class="num">Target</th><th class="num">Missing</th>':`<th class="num">Value</th>${mine(v)!=null?`<th class="num">Failing elements of ${esc(c)}</th>`:''}<th>Result</th>`}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
   if(cur==null) return;
   const xs=V.map(val).filter(x=>x!=null),ch=$('#chItem'),h=ch.clientWidth<520?240:300,tip=u=>`<div class="h">${esc(u.label)} · ${dShort(dayOf(u))}</div>${val(u)==null?`<div>${checked(u)?'Not on the project yet':'Not checked. '+esc(u.reason)}</div>`:kind==='v'?`<div class="r"><span>Filled</span><b class="num">${pct(val(u))}</b></div><div class="r"><span>Target</span><span class="num">${msOf(u).targetPercent} %</span></div><div class="r"><span>Filled of required</span><span class="num">${fmt(pair(u)[1])} of ${fmt(pair(u)[0])}</span></div>`:`<div class="r"><span>Value</span><b class="num">${rv(def,val(u))}</b></div><div class="r"><span>Limit</span><span class="num">${esc(def.limitText)}</span></div>`}`;
