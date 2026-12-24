@@ -182,7 +182,7 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
         <ol>
           <li>Once, add the OpenBEP workflow: download <a href="../../vim-flex/OpenBEP/OpenBEP.vxwf" download>OpenBEP.vxwf</a>, <a href="../../vim-flex/OpenBEP/index.html" download="index.html">index.html</a> and <a href="../../vim-flex/OpenBEP/openbep-flex.js" download>openbep-flex.js</a> into a folder named <code>OpenBEP</code>, inside the user workflows folder that <b>Workflows › Manage Workflows</b> shows. Restart VIM Flex or rescan.</li>
           <li>After a check here, press <b>Results for VIM Flex</b>.</li>
-          <li>In VIM Flex, open the same .vim, then <b>Workflows › OpenBEP compliance</b> and <b>Open results…</b>. The model turns green, yellow or red; click a category, level or check to select its elements in 3D.</li>
+          <li>In VIM Flex, open the same .vim, then <b>Workflows › OpenBEP compliance</b> and <b>Open results…</b>. Each element turns green (every check met), yellow (half or more) or red; click a category, level or check to select its elements in 3D.</li>
         </ol>
         <p class="note">User workflows need a VIM Flex Pro licence. Nothing goes online: VIM Flex reads the file from your disk. Source and details: <a href="https://github.com/SamuelAB/openbep/tree/main/vim-flex">vim-flex on GitHub</a>.</p>
       </div>
@@ -190,8 +190,8 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
         <h3>In Excel or Power BI</h3>
         <ol>
           <li>After a check here, press <b>Table for Excel or Power BI</b>.</li>
-          <li>You get one line per element: Revit element id, model, workset, category, family, type, level, values required and filled, and which checks are missing.</li>
-          <li>Join it to your other data on <b>ElementId</b> and <b>Model</b> (the Revit document title), the key VIM's Power BI connector and VIM Flex exports also carry.</li>
+          <li>You get one line per element: Revit element id, model, workset, category, family, type, level, how many of the plan's checks apply and are met, and which are missing.</li>
+          <li>Join it to your other data on <b>ElementId</b> and <b>Model</b> (the Revit document title). VIM Flex's element export carries the same two.</li>
         </ol>
         <p class="note">VIM Flex's own <b>Export CSV…</b> in the OpenBEP workflow writes the same table.</p>
       </div>

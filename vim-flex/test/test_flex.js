@@ -37,9 +37,9 @@ assert.deepStrictEqual(OB.checks(R).map(c => [c.label, c.required, c.filled]), [
 assert.strictEqual(OB.matchKey('LINK-STRUCT.rvt', 300), OB.matchKey('link-struct', 300), 'document titles match with or without .rvt');
 const csv = OB.toCsv(R).replace(/^\uFEFF/, '').trim().split('\r\n');
 assert.strictEqual(csv.length, 6);
-assert.strictEqual(csv[0], 'ElementId,Model,Workset,Category,Family,Type,Level,Required values,Filled values,Compliance %,State,Missing');
-assert.strictEqual(csv[2], '101,HOST-ARCH,Shell,Doors,Single door,D1,1ST-FLR,2,1,50.0,Half or more filled,Fire rating');
-assert.strictEqual(csv[3], '102,HOST-ARCH,Shell,Doors,Single door,D1,,3,0,0.0,Less than half filled,Mark; Fire rating; Assembly code');
+assert.strictEqual(csv[0], 'ElementId,Model,Workset,Category,Family,Type,Level,Checks required,Checks met,Compliance %,State,Missing');
+assert.strictEqual(csv[2], '101,HOST-ARCH,Shell,Doors,Single door,D1,1ST-FLR,2,1,50.0,Half or more met,Fire rating');
+assert.strictEqual(csv[3], '102,HOST-ARCH,Shell,Doors,Single door,D1,,3,0,0.0,Less than half met,Mark; Fire rating; Assembly code');
 console.log('results logic: OK');
 
 // ---- 2. The page, in a stand-in VIM Flex.
@@ -114,7 +114,7 @@ const MOCK_FLEX = `
     assert.deepStrictEqual(by[OB.COLOURS.part.join(',')], [1]);
     assert.deepStrictEqual(by[OB.COLOURS.bad.join(',')], [2]);
     const stats = await page.$$eval('.stat', s => Object.fromEntries(s.map(x => [x.dataset.label, x.querySelector('.v').textContent])));
-    assert.deepStrictEqual(stats, { 'Required values filled': '44.4', 'Elements checked': '5', 'Values missing': '5', 'Not in this model': '1' });
+    assert.deepStrictEqual(stats, { 'Checks met': '44.4', 'Elements checked': '5', 'Checks missing': '5', 'Not in this model': '1' });
     assert.match(await page.textContent('.banner'), /1 elements of the results are not in this model/);
     // A category row selects its elements in 3D; a check row selects the elements missing that check.
     await page.click('table.table:nth-of-type(1) tr.row >> text=Doors');
