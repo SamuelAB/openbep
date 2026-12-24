@@ -24,7 +24,7 @@
     const OB = window.OpenbepFlex;
     const KEY = "openbep/resultsPath", GROUP = "openbep";
     const BY_LABEL = { category: "Category", level: "Level", workset: "Workset", family: "Family", type: "Type", model: "Model" };
-    const STATE_LABEL = { ok: "Every required value filled", part: "Half or more filled", bad: "Less than half filled" };
+    const STATE_LABEL = { ok: "Every check met", part: "Half or more met", bad: "Less than half met" };
     const rgb = c => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
     const fmt = n => Number(n).toLocaleString();
     const pct = (f, q) => (q ? 100 * f / q : 100).toFixed(1) + " %";
@@ -126,9 +126,9 @@
       DS.createLabel(box, { variant: "eyebrow", text: [D.project && D.project.name, D.version && (D.version.label || D.version.date)].filter(Boolean).join(" · ") || "OpenBEP results" });
 
       const sm = OB.summary(D, S.mask), band = document.createElement("div"); band.className = "ds-stat-band"; box.append(band);
-      DS.createStat(band, { label: "Required values filled", value: sm.pct.toFixed(1), unit: "%", tone: sm.pct >= 95 ? "good" : sm.pct >= 50 ? "warn" : "bad" });
+      DS.createStat(band, { label: "Checks met", value: sm.pct.toFixed(1), unit: "%", tone: sm.pct >= 95 ? "good" : sm.pct >= 50 ? "warn" : "bad" });
       DS.createStat(band, { label: "Elements checked", value: fmt(sm.elements) });
-      DS.createStat(band, { label: "Values missing", value: fmt(sm.missing) });
+      DS.createStat(band, { label: "Checks missing", value: fmt(sm.missing) });
       if (S.unmatched) DS.createStat(band, { label: "Not in this model", value: fmt(S.unmatched), tone: "warn" });
       if (S.unmatched === D.elements.length) DS.createBanner(box, { tone: "bad", text: "None of these elements are in the loaded model. Open the .vim of the same model and export as the results." });
       else if (S.unmatched) DS.createBanner(box, { tone: "warn", text: `${fmt(S.unmatched)} elements of the results are not in this model: a newer export, or another model of the project.` });

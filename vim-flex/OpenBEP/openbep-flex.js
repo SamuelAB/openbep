@@ -3,7 +3,8 @@
 // for its CSV download. No VIM Flex call in here, so it runs the same in Node, a browser and VIM Flex.
 //
 //   parse(text)                -> { data } or { error }
-//   stateOf(data, row, mask)   -> 'ok' | 'part' | 'bad' | 'none'   (every value filled / half or more / less / nothing asked)
+//   stateOf(data, row, mask)   -> 'ok' | 'part' | 'bad' | 'none'   (every check met / half or more / less / nothing asked)
+//   A check is met on an element when every value of it the plan asks of that element is filled (one bit per check).
 //   groups(data, by, mask)     -> [{ name, rows: [row index], elements, required, filled, missing }]
 //   checks(data)               -> [{ index, label, parameter, required, filled, missing }]
 //   summary(data, mask)        -> { elements, required, filled, missing, pct, byState }
@@ -69,8 +70,8 @@
   }
   const cell = v => { const s = String(v == null ? '' : v); return /[",\r\n]/.test(s) || /^[=+\-@]/.test(s) ? '"' + (/^[=+\-@]/.test(s) ? "'" : '') + s.replace(/"/g, '""') + '"' : s; };
   function toCsv(d) {
-    const head = ['ElementId', 'Model', 'Workset', 'Category', 'Family', 'Type', 'Level', 'Required values', 'Filled values', 'Compliance %', 'State', 'Missing'];
-    const word = { ok: 'All filled', part: 'Half or more filled', bad: 'Less than half filled' }, mask = allMask(d);
+    const head = ['ElementId', 'Model', 'Workset', 'Category', 'Family', 'Type', 'Level', 'Checks required', 'Checks met', 'Compliance %', 'State', 'Missing'];
+    const word = { ok: 'Every check met', part: 'Half or more met', bad: 'Less than half met' }, mask = allMask(d);
     const lines = [head.join(',')];
     d.elements.forEach((r, i) => {
       const q = pop(r[7]), f = pop(r[8] & r[7]);
