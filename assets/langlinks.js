@@ -124,6 +124,8 @@
       ['model-ownership/',{en:'Whoever pays for the building gets the model',fr:'Qui paie le bâtiment reçoit la maquette',ja:'建物の費用を払う者がモデルを受け取る'}],
       ['one-model/',{en:'One shared model of the world',fr:'Une maquette commune du monde',ja:'世界でひとつの共有モデル'}],
       ['ai/',{en:'AI on BIM projects',fr:'L’IA dans les projets BIM',ja:'BIMプロジェクトでのAI'}],
+      ['ai/local/',{en:'Setting up local AI in a firm',fr:'Mettre en place l’IA locale dans une firme',ja:'社内にローカルAIを導入する'}],
+      ['fr/gouvernement/',{fr:'Le BIM dans les projets publics : une règle commune'},['fr']],
       ['montreal/',{en:'Montréal case study',fr:'Étude de cas : Montréal',ja:'モントリオールの事例'}]]]];
   var MORE={en:'All pages',fr:'Toutes les pages',ja:'すべてのページ'};
   var KEYS=MENU.map(function(m){return m[0]}).concat(['']);
@@ -167,7 +169,7 @@
     f.setAttribute('aria-label',MORE[l]); f.innerHTML='';
     var inn=document.createElement('div'); inn.className='ob-in'; f.appendChild(inn);
     ALL.forEach(function(g){var c=document.createElement('div'); var h=document.createElement('h2'); h.textContent=g[0][l]; c.appendChild(h); var ul=document.createElement('ul');
-      g[1].forEach(function(m){var t=LL.target(new URL(m[0],LL.root).href,l); var li=document.createElement('li'), e=a(t?t.href:new URL(m[0],LL.root).href,m[1][l]+(t&&t.missing?({fr:' (en anglais)',ja:'（英語）'})[l]||'':''));
+      g[1].forEach(function(m){if(m[2]&&m[2].indexOf(l)<0) return; var t=LL.target(new URL(m[0],LL.root).href,l); var li=document.createElement('li'), e=a(t?t.href:new URL(m[0],LL.root).href,m[1][l]);   /* fix() adds the '(English)' note once */
         if(key===m[0]) e.setAttribute('aria-current','page'); li.appendChild(e); ul.appendChild(li)}); c.appendChild(ul); inn.appendChild(c)})}
   // The end of each reading page: one thing to do next, and the next page to read.
   var B='app/bep-builder.html';
@@ -186,7 +188,7 @@
     var box=document.createElement('nav'); box.id='ob-next'; box.className='ob-next'; box.setAttribute('data-notr','1'); box.setAttribute('aria-label',NX[l][0]);
     var t=LL.target(new URL(n[0][0],LL.root).href,l), u=new URL(t?t.href:new URL(n[0][0],LL.root).href); if(n[0][1]) u.searchParams.set('step',n[0][1]);
     var go=a(u.href,n[0][2][l]+' →','ob-go'); var c1=document.createElement('div'); var h1=document.createElement('span'); h1.textContent=NX[l][0]; c1.appendChild(h1); c1.appendChild(go); box.appendChild(c1);
-    var t2=LL.target(new URL(n[1],LL.root).href,l), nm=title(n[1],l); if(nm){var c2=document.createElement('div'); var h2=document.createElement('span'); h2.textContent=NX[l][1]; c2.appendChild(h2); c2.appendChild(a(t2?t2.href:new URL(n[1],LL.root).href,nm+(t2&&t2.missing?({fr:' (en anglais)',ja:'（英語）'})[l]||'':''),'ob-rd')); box.appendChild(c2)}
+    var t2=LL.target(new URL(n[1],LL.root).href,l), nm=title(n[1],l); if(nm){var c2=document.createElement('div'); var h2=document.createElement('span'); h2.textContent=NX[l][1]; c2.appendChild(h2); c2.appendChild(a(t2?t2.href:new URL(n[1],LL.root).href,nm,'ob-rd')); box.appendChild(c2)}
     main.appendChild(box)}
   // Hide what the page's own header repeats from the bar; hide that header when nothing of its own is left.
   function tidy(){

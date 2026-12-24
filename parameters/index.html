@@ -65,6 +65,7 @@ button,input,select{font:inherit;color:inherit}
 .find{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .find input{flex:1 1 320px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:15px}
 .find .note{flex:1 1 220px}
+.tocsel{display:none;flex:1 1 100%;max-width:100%;margin:4px 0}
 .toc{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px}.toc a{color:var(--ink)}.toc a:hover{color:var(--accent)}
 section{padding-top:30px;scroll-margin-top:calc(var(--fh,64px) + 8px)}
 .shead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
@@ -233,7 +234,7 @@ code{font-family:var(--f-mono);font-size:.9em;overflow-wrap:anywhere}
   .find .toc{display:none}
 }
 h2[id],h3[id]{scroll-margin-top:calc(var(--fh,64px) + 12px)}
-@media (max-width:700px){.find .toc{display:none}.filters select{max-width:100%}.filters label{max-width:100%;flex-wrap:wrap}td.n{min-width:0;word-break:break-all}}
+@media (max-width:700px){.find .toc{display:none}.filters select{max-width:100%}.filters label{max-width:100%;flex-wrap:wrap}td.n{min-width:0;word-break:normal;overflow-wrap:break-word}.find .tocsel{display:block}}
 @media (max-width:560px){.life{grid-template-columns:max-content minmax(0,1fr)}.life .note{grid-column:1/-1;margin-bottom:6px}}
 @media (min-width:1100px){.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.duo>.fig{margin:0}.tw.slim{max-width:880px}}
 .side{display:none}
@@ -422,6 +423,7 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 /* names/ and parameters/ are one template: each page shows its own sections. The parameter list uses the whole screen,
    and on a wide screen its filters stay in the frozen bar with the search, above the frozen table header. */
 .rv{border:1px solid var(--line,#dfe3ea);border-radius:10px;background:#fff;padding:14px 16px;margin:14px 0}
+.rv-pick label,.rv-pick select{max-width:100%}.rv-pick select{min-width:0}.rv-r{cursor:pointer}.rv-pane .pc-card{margin:4px 0 10px}
 .rv h3{margin:0 0 4px}.rv-pick{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:10px 0}.rv-pick label{display:flex;flex-direction:column;gap:3px;font-size:13px}.rv-pick label.rv-ck{flex-direction:row;align-items:center}
 .rv-sum{font-weight:600;margin:6px 0}.rv-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .rv-pane{border:1px solid #c9ced6;border-radius:4px;background:#fbfbfc;font-size:13px;min-width:0}
@@ -1412,19 +1414,29 @@ if(PG==='parameters'&&$('#rv')){
     const all=D.P.filter(p=>at(p)&&(lk(at(p))<=lk(l)||sX.checked));
     const pane=(sc,title,sub)=>{const rs=all.filter(p=>p.scope===sc), by={}; rs.forEach(p=>(by[p.group]=by[p.group]||[]).push(p));
       return '<div class="rv-pane"><div class="rv-t"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'+(rs.length?Object.keys(by).sort().map(g=>'<div class="rv-g">'+esc(t(g))+'</div>'+by[g].sort((a,b)=>lk(at(a))-lk(at(b))||a.name.localeCompare(b.name)).map(p=>{const lt=lk(at(p))>lk(l), em=empt(p), r=em?repl(p,e):'';
-        return '<a class="rv-r'+(em?' em':'')+(lt?' lt':'')+'" href="#'+esc(p.name)+'"><span class="rv-n"><span class="nm">'+esc(revName(p.name))+'</span><small>'+esc(L(p.en,p.fr))+'</small></span><span class="rv-v">'+(em?'<span class="lv-e">'+esc(t('Leave empty'))+'</span>'+(r?' → <code>'+esc(r)+'</code>':''):lt?'<small>'+esc(t('From LOD {1}',at(p)))+'</small>':exOk(p)?'<span class="ex">'+esc(p.ex)+'</span>':'')+'</span>'+pill(at(p))+'</a>'}).join('')).join(''):'<p class="note">'+esc(t('Nothing at this level.'))+'</p>')+'</div>'};
+        return '<div class="rv-r'+(em?' em':'')+(lt?' lt':'')+'" data-pc="'+esc(p.name)+'" role="button" tabindex="0" aria-label="'+esc(revName(p.name))+'"><span class="rv-n"><span class="nm">'+esc(revName(p.name))+'</span><small>'+esc(L(p.en,p.fr))+'</small></span><span class="rv-v">'+(em?'<span class="lv-e">'+esc(t('Leave empty'))+'</span>'+(r?' → <code>'+esc(r)+'</code>':''):lt?'<small>'+esc(t('From LOD {1}',at(p)))+'</small>':exOk(p)?'<span class="ex">'+esc(p.ex)+'</span>':'')+'</span>'+pill(at(p))+'</div>'}).join('')).join(''):'<p class="note">'+esc(t('Nothing at this level.'))+'</p>')+'</div>'};
     const n=all.filter(p=>lk(at(p))<=lk(l)&&!empt(p)).length;
     $('#rvOut').innerHTML='<p class="rv-sum">'+esc(t('{1} at LOD {2}: {3} parameters to fill',t(e),l,n))+'</p><div class="rv-two">'+pane('type',t('Type Properties'),t('Same for every element of the type'))+pane('instance',t('Properties'),t('Each placed element'))+'</div>'};
-  [sE,sL,sX].forEach(x=>x.addEventListener('change',draw)); draw()}
+  // The element and level are kept in the address (?el=Doors&at=300), so a sheet can be sent to a modeller.
+  {const u=new URLSearchParams(location.search), e0=u.get('el'), l0=u.get('at'); if(e0&&ELS.includes(e0)) sE.value=e0; if(l0&&LODS.includes(l0)) sL.value=l0}
+  const keep=()=>{const u=new URL(location.href); u.searchParams.set('el',sE.value); u.searchParams.set('at',sL.value); history.replaceState(null,'',u)};
+  [sE,sL,sX].forEach(x=>x.addEventListener('change',()=>{draw(); keep(); if(window.OBPC) OBPC.paint()}));
+  $('#rvOut').addEventListener('keydown',ev=>{const r=ev.target.closest('.rv-r'); if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault(); r.click()}});
+  draw()}
 function goHash(){ if(PG!=='parameters') return; const h=decodeURIComponent(location.hash.slice(1)); if(!/^[\w .\/()-]+$/.test(h)) return;
   const tr=document.getElementById(h)||[...$('#pt').rows].find(r=>r.dataset.alt===h); if(!tr||tr.tagName!=='TR') return;
   if(tr.classList.contains('hide')){ $('#q').value=''; ['#pk','#pg','#pcat','#plod','#preg','#psc','#popt'].forEach(s=>$(s).value=''); filter() }
   tr.classList.remove('fold'); piPut(); tr.classList.add('hit'); setTimeout(()=>tr.classList.remove('hit'),2500); tr.scrollIntoView({block:'start'}) }
 addEventListener('hashchange',goHash); setTimeout(goHash,50);
+// Phones: the contents list is hidden, so a "Jump to" menu beside the search does its job.
+{const toc=document.querySelector('.find .toc'), links=toc?[...toc.querySelectorAll('a[href^="#"]')]:[]; if(links.length){const sel=document.createElement('select'); sel.className='tocsel'; sel.setAttribute('aria-label',t('Jump to'));
+  sel.innerHTML='<option value="">'+esc(t('Jump to'))+'…</option>'+links.map(a=>'<option value="'+esc(a.getAttribute('href'))+'">'+esc(a.textContent.trim())+'</option>').join('');
+  sel.addEventListener('change',()=>{const h=sel.value; if(h){const el=document.getElementById(decodeURIComponent(h.slice(1))); if(el) el.scrollIntoView({block:'start'}); sel.value=''}}); toc.after(sel)}}
 $('#pt').addEventListener('click',e=>{ const b=e.target.closest('.plink'); if(!b) return; const u=new URL(location.href); u.search=''; u.hash=b.dataset.pl;
   const done=()=>{ const o=b.textContent; b.textContent=t('Link copied'); setTimeout(()=>b.textContent=o,1500) };
   history.replaceState(null,'',u); if(navigator.clipboard) navigator.clipboard.writeText(u.href).then(done,done); else done() });
 </script>
+<script src="../assets/param-card.js"></script>
 <script src="../assets/langlinks.js" defer></script>
 </body>
 </html>

@@ -129,6 +129,7 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
         <span class="note">or</span> <label class="btn" for="modIn">Choose files</label>
         <input type="file" id="modIn" accept=".vim,.json,application/json" multiple hidden>
         <p class="note" style="margin:8px 0 0">One file per model per export. Files from different dates become versions on the timeline.</p>
+        <p style="margin:10px 0 0"><button class="btn" type="button" id="trySample">Try with a sample model</button> <span class="note">The Montréal aquatic centre plan and its structure model, exported by the Revit add-in.</span></p>
       </div>
       <table class="files" id="files" hidden>
         <thead><tr><th>File</th><th>Model</th><th>Role</th><th>Exported</th><th></th></tr></thead>
@@ -219,6 +220,8 @@ const toLocal=iso=>{const d=new Date(iso);if(isNaN(d)) return '';const p=n=>Stri
 const fromLocal=v=>{const d=new Date(v);return isNaN(d)?null:d.toISOString()};
 
 // ---- 1. The plan: the one open in the BEP Builder in this browser, or a requirement file.
+// An open BEP Builder tab answers 'hello' with its plan (the same channel the dashboard uses).
+try{const bc=new BroadcastChannel('openbep-live'); bc.onmessage=ev=>{if(ev.data&&ev.data.type==='plan'&&ev.data.input){try{localStorage.setItem('openbep-live-input',JSON.stringify(ev.data.input))}catch(e){} const had=!!S.live; planUi(); if(!had&&S.live) pickPlan()}}; bc.postMessage({type:'hello'})}catch(e){}
 function readLive(){try{const x=JSON.parse(localStorage.getItem('openbep-live-input'));return x&&x.format==='openbep-live-input'&&x.F?x:null}catch(e){return null}}
 function planUi(){S.live=readLive();const box=$('#planOpts');
   box.innerHTML=S.live?`<label class="opt"><input type="radio" name="plan" value="live" id="pLive"><span><b>The plan open in your BEP Builder</b><br><span class="note">${esc(S.live.plan.name||'Untitled plan')}, saved ${esc(new Date(S.live.made).toLocaleString('en-CA').replace(/\.$/,''))}. Its milestones, dates, firms and role codes are used.</span></span></label>`
@@ -270,6 +273,10 @@ $('#files').addEventListener('input',e=>{const tr=e.target.closest('tr'),x=tr&&S
 $('#files').addEventListener('change',e=>{if(e.target.dataset.k==='role') e.target.value=e.target.value.trim().toUpperCase()});
 $('#files').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b) return;S.files=S.files.filter(x=>x.id!==+b.dataset.rm);files();ready()});
 $('#modIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+// A sample to try the page with: the Montréal plan's requirement file and one structure snapshot from the site.
+$('#trySample').onclick=async()=>{const get=async(u,n)=>new File([await (await fetch(u)).blob()],n,{type:'application/json'});
+  try{const [r,m]=await Promise.all([get('../../montreal/plan/OpenBEP-requirements-montreal.json','OpenBEP-requirements-montreal.json'),get('../../montreal/data/sample-snapshot-STRUCT.json','sample-snapshot-STRUCT.json')]);
+    S.reqF=JSON.parse(await r.text()); $('#pFile').checked=true; pickPlan(); addFiles([m])}catch(e){$('#fileMsg').textContent='The sample could not be loaded.'}};
 const drop=$('#drop');
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
@@ -322,7 +329,8 @@ function showResult(series,errs,has3d,items,elements){const v=[...series.version
   const cards=v?Object.entries(v.byRole).map(([c,r])=>{const p=r.required?100*r.met/r.required:100,w=r.required?100*r.wrong/r.required:0,rl=series.plan.roles.find(x=>x.code===c)||{};
     return `<div class="f"><div class="c">${esc(c)}${rl.firm?` <span class="note">${esc(rl.firm)}</span>`:''}</div><div class="p">${p.toFixed(1)} %</div><div class="bar" aria-hidden="true"><i style="width:${p}%;background:var(--st-ok)"></i><i style="width:${w}%;background:var(--st-part)"></i></div>
       <div class="note">${fmt(r.met)} of ${fmt(r.required)} required values filled${r.wrong?`, ${fmt(r.wrong)} with a placeholder`:''} · ${fmt(r.elements)} elements</div></div>`}).join(''):'';
-  const rules=v?series.rules.map(r=>{const x=v.rules[r.id];return x?`<li>${x.pass?'✓':'✗'} ${esc(r.label)}: <span class="num">${esc(x.value)}${esc(r.unit||'')}</span> (${esc(r.limitText)})</li>`:''}).join(''):'';
+  const rules=v?series.rules.map(r=>{const x=v.rules[r.id];if(!x) return ''; const lim=+r.limit, met=r.limit==null||isNaN(lim)?x.pass:r.direction==='higherIsBetter'?+x.value>=lim:r.direction==='lowerIsBetter'?+x.value<=lim:x.pass, mk=!x.pass?'✗':met?'✓':'–'; /* a value that misses the limit but passes is not required yet at this date */
+    return `<li>${mk} ${esc(r.label)}: <span class="num">${esc(x.value)}${esc(r.unit||'')}</span> (${esc(r.limitText)})${x.pass&&!met?` <span class="note">${esc('not required yet')}</span>`:''}</li>`}).join(''):'';
   status(`<div class="ok" role="status"><b>Checked.</b> ${fmt(series.versions.length)} version${series.versions.length>1?'s':''}, ${fmt(items.length)} file${items.length>1?'s':''}. ${ms?`Requirements of <b>${esc(ms.name)}</b>.`:''}</div>
     ${errs.length?`<div class="err"><b>Read with warnings</b><ul>${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
     <div class="res">${cards}</div>${rules?`<p class="note" style="margin:12px 0 0">Model rules the plan switches on:</p><ul class="note" style="margin:4px 0 0">${rules}</ul>`:''}

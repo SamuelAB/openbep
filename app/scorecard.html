@@ -282,7 +282,7 @@ svg.spark .dot.ok{fill:var(--good)} svg.spark .dot.warn{fill:var(--warn)} svg.sp
 
 <div class="tiles" id="tiles"></div>
 
-<section><div class="sh"><h2>Parties</h2><span class="note">Share of each party's commitments on target this month, the last six months, the escalation step reached, and the party's reply.</span></div><div class="parties" id="parties"></div></section>
+<section><div class="sh"><h2>Parties</h2><span class="note">Share of each party's commitments on target this month, the last six months, the escalation step reached, and the party's reply.</span></div><div class="parties" id="parties"></div><form class="addf" id="pForm"><div class="f"><label for="pN">New party</label><input id="pN" placeholder="e.g. Structural engineer" required></div><button class="btn" type="submit">Add party</button></form></section>
 
 <section><div class="sh"><h2>What is holding the project back?</h2><span class="note">Computed from the decision log below, for the selected month and the two before it.</span></div><div id="verdict"></div></section>
 
@@ -320,6 +320,7 @@ function mLabel(m){const [y,mo]=m.split('-').map(Number), L=pgLang();return new 
 // A sentence with plan data in it ("Reply from [p] for [m]"): translate the template, then put the data in.
 function tS(t,o){const L=pgLang(), T=(window.OPENBEP_STRINGS||{})[L]; let r=(L!=='en'&&T&&typeof trText==='function'&&trText(t,T,L))||t; Object.entries(o||{}).forEach(([k,v])=>{r=r.split('['+k+']').join(v)}); return r}
 const pct=v=>v==null?'–':v+(pgLang()==='fr'?'\u00a0%':'%'), col=()=>pgLang()==='fr'?'\u00a0: ':': ';
+let MERGEMSG='';
 function thisMonth(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function uid(){return Math.random().toString(36).slice(2,8)}
 
@@ -417,12 +418,32 @@ function render(){
 }
 
 /* ---------- import, export ---------- */
-function fromBep(S){const sc=S._score||{}, firms=S.firms||[];
-  const parties=[{id:'owner',n:(S.project||{}).owner||'Owner',kind:'owner'},...firms.map((f,i)=>({id:'f'+i,n:f.name||f.role||`Firm ${i+1}`,kind:'firm'}))];
+// A Builder project file becomes a scorecard: one row per commitment and per firm that carries it. Coordinator hours go to
+// each firm with the hours its own coordinators give (step 7), or the plan's need shared out before award. Owner rows go to the owner.
+function fromBep(S){const sc=S._score||{}, firms=S.firms||[], ppl=S.people||[], hrs=S.country&&S.country!=='ca'?40:37.5;
+  const parties=[{id:'owner',n:(S.project||{}).owner||'Owner',kind:'owner'},...firms.map((f,i)=>({id:'f'+i,n:f.name||f.role||`Firm ${i+1}`,kind:'firm'})).filter((x,i)=>!/owner|donneur|発注/i.test(firms[i].role||''))]; /* the owner's own row in Roles and firms is the owner, not a second party */
   const autoOf=t=>Object.entries(AUTO).find(([,n])=>n===t)?.[0]||'';
-  const kpis=(sc.kpis||[]).map(k=>({id:uid(),t:k.t,u:k.u,target:k.target,hi:k.hi,party:k.owner||autoOf(k.t)==='ownrev'||autoOf(k.t)==='resp'?'owner':(parties[1]?parties[1].id:''),src:autoOf(k.t)?'log':'',auto:autoOf(k.t),vals:{}}));
-  const m=thisMonth();
+  const ownerRow=k=>k.owner||autoOf(k.t)==='ownrev'||autoOf(k.t)==='resp'||/owner changes/i.test(k.t);
+  // Firms that model something: a firm with people, or every firm when nobody is named yet.
+  const modelers=firms.map((f,i)=>i).filter(i=>!/owner|donneur|発注/i.test(firms[i].role||''));
+  const coordH=i=>Math.round(ppl.filter(p=>+p.firm===i&&p.role==='coord').reduce((a,p)=>a+(+p.pct||0)*hrs/100,0)*10)/10;
+  const kpis=[];
+  (sc.kpis||[]).forEach(k=>{const base={t:k.t,u:k.u,hi:k.hi,src:autoOf(k.t)?'log':'',auto:autoOf(k.t),vals:{}};
+    if(ownerRow(k)){kpis.push({...base,id:uid(),target:k.target,party:'owner'});return}
+    if(/coordinator hours/i.test(k.t)){const got=modelers.map(i=>[i,coordH(i)]), any=got.some(x=>x[1]>0);
+      got.forEach(([i,h])=>{const tg=any?h:Math.round(k.target/Math.max(1,modelers.length)*10)/10; if(tg>0) kpis.push({...base,id:uid(),target:tg,party:'f'+i})}); return}
+    (modelers.length?modelers:[0]).forEach(i=>kpis.push({...base,id:uid(),target:k.target,party:'f'+i}))});
+  // The first month is the plan's first dated milestone when it is still ahead, else this month.
+  const first=Object.values(S.ms||{}).filter(Boolean).sort()[0], now=thisMonth(), m=first&&first.slice(0,7)>now?first.slice(0,7):now;
   return {v:1,fromBep:true,project:{name:(S.project||{}).name||'Untitled project',owner:(S.project||{}).owner||''},commit:{review:(sc.commit||{}).review||(S.owner||{}).review||10},months:[m],cur:m,parties,kpis,log:[],replies:{}}}
+// Opening the plan again keeps what was logged: months, values, the decision log and replies stay; new commitments are added,
+// commitments no longer in the plan are kept and marked. Returns the merged scorecard and a short list of what changed.
+function mergeBep(old,nu){if(!old||!old.fromBep||(old.project||{}).name!==nu.project.name) return [nu,null];
+  const key=k=>k.party+'|'+k.t, have=new Map(old.kpis.map(k=>[key(k),k])), out=[], ch={added:0,changed:0,kept:0};
+  nu.kpis.forEach(k=>{const o=have.get(key(k)); if(o){if(o.target!==k.target){ch.changed++; o.target=k.target} out.push(o); have.delete(key(k))} else {ch.added++; out.push(k)}});
+  have.forEach(o=>{ch.kept++; o.gone=true; out.push(o)});
+  const parties=[...nu.parties,...old.parties.filter(p=>!nu.parties.some(q=>q.id===p.id))];
+  return [{...old,parties,kpis:out,commit:nu.commit},ch]}
 async function saveFile(name,data){try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null; if(dl){await dl.save({filename:name,data}); $('#msg').textContent='Saved.'; return}}catch(e){if(e&&e.code==='declined'){$('#msg').textContent='Not saved.';return}}
   try{const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:/\.json$/.test(name)?'application/json':'text/markdown'})); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); $('#msg').textContent='Saved.'}
   catch(e){$('#msg').textContent='Saving is not available in this view.'}}
@@ -431,7 +452,7 @@ function report(){const m=D.cur, V=verdict(m), L=[], add=(...x)=>L.push(...x), s
   add(`# ${T('BIM scorecard: [p]',{p:T(D.project.name||'')})}`,T('Month: [m] · Generated [d] with the OpenBEP Project Scorecard',{m:mLabel(m),d:new Date().toISOString().slice(0,10)}),'');
   add(`## ${T('Summary')}`,T('Measured commitments on target: [a] of [b]. Main cause of delay: [c].',{a:D.kpis.filter(k=>st(k,val(k,m))==='ok').length,b:D.kpis.filter(k=>st(k,val(k,m))).length,c:V.short.split(' + ').map(x=>T(x)).map(x=>pgLang()==='fr'?x.charAt(0).toLowerCase()+x.slice(1):x).join(' + ')}),'');
   add(`## ${T('Parties')}`,`| ${T('Party')} | ${T('On target')} | ${T('Escalation step')} | ${T('Reply')} |`,'|---|---|---|---|');
-  D.parties.forEach(p=>{const sc=pScore(p.id,m), ks=D.kpis.filter(k=>k.party===p.id), lvl=Math.min(3,Math.max(0,...ks.map(k=>streak(k,m))));add(`| ${cell(T(p.n))} | ${sc?T('[a] of [b]',{a:sc.ok,b:sc.n}):'–'} | ${T((p.kind==='owner'?OLAD:FLAD)[lvl])} | ${cell(((D.replies||{})[p.id]||{})[m]||'–')} |`)});
+  D.parties.forEach(p=>{const sc=pScore(p.id,m), ks=D.kpis.filter(k=>k.party===p.id), lvl=Math.min(3,Math.max(0,...ks.map(k=>streak(k,m))));add(`| ${cell(T(p.n))} | ${sc?T('[a] of [b]',{a:sc.ok,b:sc.n}):'–'} | ${sc||lvl?T((p.kind==='owner'?OLAD:FLAD)[lvl]):T('Not measured')} | ${cell(((D.replies||{})[p.id]||{})[m]||'–')} |`)});
   add('',`## ${T('Commitments')}`,`| ${T('Party')} | ${T('Commitment')} | ${T('Target')} | ${T('Value')} | ${T('Status')} | ${T('Months off target')} | ${T('Evidence')} |`,'|---|---|---|---|---|---|---|');
   D.kpis.forEach(k=>{const v=val(k,m), s=st(k,v);add(`| ${cell(T(partyOf(k.party).n))} | ${cell(T(k.t))} | ${k.hi?'≥':'≤'} ${k.target}${k.u==='%'?'':' '}${T(k.u)} | ${v??'–'} | ${T(s?{ok:'On target',warn:'Slipping',bad:'Off target'}[s]:'No value')} | ${streak(k,m)||0} | ${T(SRC[k.src||''])} |`)});
   const s=logStats(win3(m)); add('',`## ${T('Decision log, last three months')}`,T('[n] submissions; [a]% accepted at first review; [r] revisions (design [d], owner [o]); owner reviews on time [t]%.',{n:s.n,a:s.acc??'–',r:s.revs,d:s.des,o:s.own,t:s.resp??'–'}));
@@ -441,7 +462,7 @@ function report(){const m=D.cur, V=verdict(m), L=[], add=(...x)=>L.push(...x), s
 /* ---------- events ---------- */
 document.addEventListener('change',e=>{const t=e.target, d=t.dataset;
   if(t.id==='monthSel'){D.cur=t.value;save();render();return}
-  if(t.id==='fileIn'&&t.files[0]){const r=new FileReader();r.onload=()=>{const old=D; try{const x=JSON.parse(r.result); if(x&&Array.isArray(x.kpis)&&Array.isArray(x.parties)) D=Object.assign({months:[],log:[],replies:{},project:{},commit:{}},x); else if(x&&x.project&&Array.isArray(x.firms)) D=fromBep(x); else throw 0; if(!D.months.length){D.months=[thisMonth()]} if(!D.cur) D.cur=D.months[D.months.length-1]; try{render()}catch(e){D=old; render(); throw e} save();$('#msg').textContent=tS('Opened [f].',{f:t.files[0].name})}catch(err){$('#msg').textContent='This file is neither a BEP project file nor a scorecard file.'} t.value=''};r.readAsText(t.files[0]);return}
+  if(t.id==='fileIn'&&t.files[0]){const r=new FileReader();r.onload=()=>{const old=D; try{const x=JSON.parse(r.result); if(x&&Array.isArray(x.kpis)&&Array.isArray(x.parties)) D=Object.assign({months:[],log:[],replies:{},project:{},commit:{}},x); else if(x&&x.project&&Array.isArray(x.firms)){const [mD,ch]=mergeBep(old,fromBep(x)); D=mD; if(ch) MERGEMSG=tS('Updated from the plan: [a] new, [b] changed targets, [c] no longer in the plan (kept). Months and values are kept.',{a:ch.added,b:ch.changed,c:ch.kept}); else MERGEMSG=''} else throw 0; if(!D.months.length){D.months=[thisMonth()]} if(!D.cur) D.cur=D.months[D.months.length-1]; try{render()}catch(e){D=old; render(); throw e} save();$('#msg').textContent=MERGEMSG||tS('Opened [f].',{f:t.files[0].name}); MERGEMSG=''}catch(err){$('#msg').textContent='This file is neither a BEP project file nor a scorecard file.'} t.value=''};r.readAsText(t.files[0]);return}
   if(d.kparty){const k=D.kpis.find(x=>x.id===d.kparty);k.party=t.value;save();render();return}
   if(d.ksrc){D.kpis.find(x=>x.id===d.ksrc).src=t.value;save();return}
   if(d.log){const x=D.log.find(y=>y.id===d.log);x[d.k]=t.value;save();render();return}
@@ -464,6 +485,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.dataset.logdel){const i=D.log.findIndex(x=>x.id===t.dataset.logdel); if(i<0) return; const x=D.log[i], L=D.log; L.splice(i,1); save(); render(); toast('Submission removed.',()=>L.splice(i,0,x)); return}
   if(t.dataset.kdel){const i=D.kpis.findIndex(x=>x.id===t.dataset.kdel); if(i<0) return; const k=D.kpis[i], K=D.kpis; K.splice(i,1); save(); render(); toast('Commitment removed.',()=>K.splice(i,0,k)); return}
 });
+$('#pForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#pN').value.trim(); if(!n) return; D.parties.push({id:'p'+uid(),n,kind:'firm'});e.target.reset();save();render()});
 $('#kForm').addEventListener('submit',e=>{e.preventDefault();D.kpis.push({id:uid(),t:$('#kN').value.trim(),u:$('#kU').value.trim(),target:+$('#kT').value,hi:$('#kH').value==='1',party:$('#kP').value,src:'',auto:'',vals:{}});e.target.reset();save();render()});
 render();
 })();
