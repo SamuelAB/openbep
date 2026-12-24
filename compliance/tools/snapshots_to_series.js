@@ -54,6 +54,26 @@ function versionStates(F, snaps, mid) {
   return out;
 }
 
+// What is missing, parameter by parameter, at one version: for each value check, the element types (rows) and the real Revit
+// parameter names (columns), each cell [values required, values filled]. Rows carry the firm whose elements they are.
+// Series 0.7 keeps it for the last checked version only, as "missing" (the dashboard's "What is missing" matrix).
+function missingBy(F, H, snaps, mid) {
+  const cOf = checkOf(F, H), name = new Map(), tname = new Map(F.elementTypes.map(t => [t.id, t.name || t.label || t.id]));
+  const pn = q => q.revitParameter || (Array.isArray(q.revitParameters) && q.revitParameters.join(' + ')) || q.label || q.id;
+  for (const t of F.elementTypes) for (const q of t.requirements) name.set(q.id, pn(q));
+  for (const g of F.requirementGroups || []) for (const q of g.requirements) if (!name.has(q.id)) name.set(q.id, pn(q));
+  const out = {};
+  for (const { T, who } of snapshotTables(F, snaps)) { const E = elementStates(F, T, mid);
+    for (const t of E.types) for (const row of t.rows) { const cid = cOf.get(row.id); if (!cid) continue;
+      for (const [i, st] of row.states) { if (st === 'none') continue;
+        const c = out[cid] = out[cid] || { params: [], rows: new Map() }, n = name.get(row.id) || row.label;
+        let j = c.params.indexOf(n); if (j < 0) { j = c.params.length; c.params.push(n); }
+        const k = t.id + '|' + who[i].role; if (!c.rows.has(k)) c.rows.set(k, { type: t.id, name: tname.get(t.id) || t.id, role: who[i].role, cells: {} });
+        const cell = c.rows.get(k).cells[j] = c.rows.get(k).cells[j] || [0, 0]; cell[0]++; if (st === 'real') cell[1]++; } } }
+  for (const [cid, c] of Object.entries(out)) out[cid] = { params: c.params, rows: [...c.rows.values()].map(r => ({ ...r, cells: c.params.map((_, j) => r.cells[j] || null) })) };
+  return out;
+}
+
 const D = s => new Date(s + 'T12:00:00Z');
 const isoDay = s => String(s).slice(0, 10);
 
@@ -135,7 +155,7 @@ function buildSeries(F, H, versionsIn, opt = {}) {
   //               base: { snaps, keys: Map(doc|id|req|group -> state), elements } of the last checked version }
   const last = {};
   const out = [];
-  let n = 0;
+  let n = 0, lastSnaps = null;
   const intake = fresh => { for (const [c, list] of Object.entries(fresh)) last[c] = { ...(last[c] || { base: null }), snaps: list, pending: true }; };
   const bucket = vin => { const fresh = {};
     for (const s of vin.snapshots || []) { const c = s.document.role; if (!roles.includes(c)) throw new Error(`Snapshot ${s.document.title}: role "${c}" is not in the header's roles.`); (fresh[c] = fresh[c] || []).push(s); }
@@ -151,7 +171,7 @@ function buildSeries(F, H, versionsIn, opt = {}) {
     intake(fresh);
     if (vin.notChecked) { v.state = 'notChecked'; v.reason = vin.notChecked; out.push(v); continue; }
     const snaps = roles.flatMap(c => last[c] ? last[c].snaps : []);
-    const VS = versionStates(F, snaps, reqMid);
+    const VS = versionStates(F, snaps, reqMid); lastSnaps = { snaps, reqMid };
     const byRole = {}, vc = {}, keyNow = {};
     for (const c of roles) if (last[c]) { byRole[c] = { elements: 0, required: 0, met: 0, wrong: 0, uploaded: !!fresh[c], elementsAdded: 0, valuesFixed: 0, valuesBroken: 0, newRequired: 0, newMet: 0 }; keyNow[c] = new Map(); }
     for (const s of snaps) byRole[s.document.role].elements += s.elements.length;
@@ -185,8 +205,10 @@ function buildSeries(F, H, versionsIn, opt = {}) {
     v.rules = measureRules(F, H, snaps, reqMid);
     out.push(v);
   }
+  const lastV = [...out].reverse().find(v => v.state === 'checked');
+  const missing = lastV && lastSnaps && opt.missing !== false ? { version: lastV.order, checks: missingBy(F, H, lastSnaps.snaps, lastSnaps.reqMid) } : null;
   return {
-    format: 'openbep-compliance-series', formatVersion: '0.6', ...(H.example ? { example: true } : {}), ...(H.note ? { note: H.note } : {}),
+    format: 'openbep-compliance-series', formatVersion: '0.7', ...(H.example ? { example: true } : {}), ...(H.note ? { note: H.note } : {}),
     plan: { name: H.plan.name, owner: H.plan.owner, delivery: H.plan.delivery, goals: H.plan.goals,
       milestones: ms.map(({ id, name, date, targetPercent }) => ({ id, name, date, targetPercent })), holidays: H.plan.holidays || [], roles: H.plan.roles,
       ...(H.plan.escalation ? { escalation: H.plan.escalation } : {}) },
@@ -194,6 +216,7 @@ function buildSeries(F, H, versionsIn, opt = {}) {
     valueChecks: H.valueChecks.map(({ id, goal, label, icon, usedBy, help }) => ({ id, goal, label, ...(icon ? { icon } : {}), ...(usedBy ? { usedBy } : {}), ...(help ? { help } : {}) })),
     rules: ruleList(F, H),
     versions: out,
+    ...(missing ? { missing } : {}),
   };
 }
 
@@ -214,7 +237,7 @@ function buildElements(F, H, vin, reqMid, meta) {
 }
 function labelOf(F, id) { for (const t of F.elementTypes) for (const q of t.requirements) if (q.id === id) return q.revitParameter || q.label; return null; }
 
-const API = { snapshotTables, versionStates, namesFor, buildSeries, buildElements, measureRules, ruleList, checkOf };
+const API = { snapshotTables, versionStates, missingBy, namesFor, buildSeries, buildElements, measureRules, ruleList, checkOf };
 if (NODE) module.exports = API; else self.OpenbepSeries = API;
 
 if (NODE && require.main === module) {

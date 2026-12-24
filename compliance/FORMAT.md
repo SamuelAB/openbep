@@ -6,7 +6,7 @@ results are shown over time, and fixes the contract so that **a different plan n
 The page at `/compliance/` contains no project name, no goal, no firm, no rule and no milestone. It reads all of
 them from one file. A VIM Flex page, or any other screen, can read the same file and follow the same rules.
 
-- Format name: `openbep-compliance-series`, version `0.6` (draft). 0.2 added three optional counts per role; 0.3 the plan's escalation steps and the owner of a failing rule; 0.4 an icon per check; 0.5 the roles that use each check's data; 0.6 a plain-words sentence per check. All optional. Older files still load.
+- Format name: `openbep-compliance-series`, version `0.7` (draft). 0.2 added three optional counts per role; 0.3 the plan's escalation steps and the owner of a failing rule; 0.4 an icon per check; 0.5 the roles that use each check's data; 0.6 a plain-words sentence per check; 0.7 `missing`, what is missing parameter by parameter at the last checked version. All optional. Older files still load.
 - Example: [example-school.json](example-school.json), simulated, written by `build_example.py`.
 - Validator: [series.js](series.js), `validateSeries(doc)` returns a list of problems in plain words. The page
   runs it on every file and refuses a file that fails, with the reasons.
@@ -190,3 +190,18 @@ Rules the page applies, the same for every file:
 - Without `model.url` the lists still work; there is no 3D view.
 
 The 3D view is VIM's open web viewer (github.com/vimaec/vim-web, MIT), loaded from a public CDN only when the model is shown. The example file is built once by `compliance/model/tools/build_residence.js` from real values in VIM's public sample model. Open gaps: a real file needs VIM Server (or another checker) to export one row per element, which the result file 1.1 does not carry yet. One file is one version; change over time per element is not in the format yet.
+
+## What is missing, parameter by parameter (0.7, optional)
+
+`missing` holds, for the last checked version only, each value check broken down by element type and real Revit parameter name.
+The dashboard draws it as the "What is missing" matrix of a check; a file without it simply has no matrix.
+
+```
+missing: { version: <order of the last checked version>,
+           checks: { <check id>: { params: ["Assembly Code", "OB_Door_LeafMaterial", ...],
+                                   rows: [ { type: "door", name: "Doors", role: "ARCH", cells: [[required, filled] | null, ...] } ] } } }
+```
+
+`cells` follows `params`: one pair per parameter, or null when that parameter is not asked on that element type. A row is one element
+type of one firm (the same element type modelled by two firms gives two rows). Parameters with several Revit names are joined with " + ".
+
