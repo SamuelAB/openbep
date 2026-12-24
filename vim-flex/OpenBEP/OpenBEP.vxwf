@@ -1,0 +1,21 @@
+{
+  "$schema": "../vxwf.schema.json",
+  "name": "OpenBEP compliance",
+  "version": "0.1.0",
+  "author": "OpenBEP",
+  "company": "openbep.com",
+  "menu": "OpenBEP compliance",
+  "entry": "index.html",
+  "mcpTools": [
+    {
+      "name": "openbep_compliance",
+      "description": "Read the OpenBEP compliance results open in the OpenBEP compliance workflow: how much of the BIM plan's required values the loaded model has filled (overall, per check of the plan, and grouped by category, level, workset, family, type or model), how many elements are in each state (every value filled, half or more, less than half) and how many elements of the results are not in the loaded model. Open Workflows > OpenBEP compliance and its results file first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "groupBy": { "type": "string", "enum": ["category", "level", "workset", "family", "type", "model"], "description": "How to group the elements (default category)." }
+        }
+      }
+    }
+  ]
+}

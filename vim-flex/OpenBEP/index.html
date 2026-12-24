@@ -1,0 +1,211 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>OpenBEP compliance</title>
+  <!-- A VIM Flex workflow (folder name = workflow id). It opens the element results that openbep.com/compliance/check/
+       writes ("Results for VIM Flex"), colours the loaded model by how much of the BIM plan each element meets, and
+       lists the gaps by category, level, workset, family, type or model. Source: github.com/SamuelAB/openbep/vim-flex -->
+  <link rel="stylesheet" href="vimflex://shell/ds.css" />
+  <style>
+    #panel { display: flex; }
+    .ob { display: flex; flex-direction: column; gap: 14px; padding: 12px; }
+    .ob-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+    .ob-row > * { flex: 1 1 140px; min-width: 0; }
+    .ob-note { margin: 0; }
+  </style>
+</head>
+<body class="ds-root">
+  <aside id="panel"></aside>
+  <script src="openbep-flex.js"></script>
+  <script type="module">
+    import * as DS from "vimflex://shell/components/ds/ds.js";
+    import * as Widgets from "vimflex://shell/components/widgets.js";
+    const OB = window.OpenbepFlex;
+    const KEY = "openbep/resultsPath", GROUP = "openbep";
+    const BY_LABEL = { category: "Category", level: "Level", workset: "Workset", family: "Family", type: "Type", model: "Model" };
+    const STATE_LABEL = { ok: "Every required value filled", part: "Half or more filled", bad: "Less than half filled" };
+    const rgb = c => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+    const fmt = n => Number(n).toLocaleString();
+    const pct = (f, q) => (q ? 100 * f / q : 100).toFixed(1) + " %";
+
+    const layout = Widgets.createLayout(document.body, {
+      reserveTitlebar: true,
+      content: Widgets.SplitLeftRight({
+        min: 300, max: 720, initial: "400px",
+        first: { id: "panel", adopt: "#panel" },
+        second: { id: "stage", viewport: true },
+      }),
+    });
+    const panel = DS.createPanel(document.querySelector("#panel"), { title: "OpenBEP compliance", subtitle: "no model", fill: true });
+
+    // S.data: the results file. S.hits[row]: element indices of the loaded model for that row (by document title + Revit id).
+    const S = { vp: null, data: null, path: "", hits: [], unmatched: 0, mask: 0, by: "category" };
+
+    const q = (sql, params) => VimFlex.data.query(sql, { viewportId: S.vp.id, params });
+    async function remember(path) { try { await VimFlex.project.data.set(KEY, path); } catch (e) { /* no project open: nothing to keep it in */ } }
+    async function remembered() { try { return (await VimFlex.project.data.get(KEY)) || ""; } catch (e) { return ""; } }
+
+    // DuckDB inside VIM Flex reads the file from disk; a page has no other file access.
+    async function readText(path) {
+      const p = path.replace(/\\/g, "/");
+      let t;
+      try { t = await q("SELECT content FROM read_text(?)", [p]); }
+      catch (e) { t = await q("SELECT content FROM read_text('" + p.replace(/'/g, "''") + "')"); }   // a DuckDB that won't bind a path parameter
+      if (!t.rowCount) throw new Error("The file could not be read: " + path);
+      return String(t.column("content").get(0));
+    }
+
+    async function openResults(path) {
+      if (!S.vp) { shell.setStatus("Open a .vim first, then the OpenBEP results for it."); return; }
+      if (!path) path = await VimFlex.app.pickFile({ extension: "json", formatName: "OpenBEP results" });
+      if (!path) return;
+      shell.setStatus("Reading " + path + " …");
+      let r;
+      try { r = OB.parse(await readText(path)); } catch (e) { r = { error: String(e && e.message || e) }; }
+      if (r.error) { S.data = null; render(r.error); shell.setStatus(r.error); return; }
+      S.data = r.data; S.path = path; S.mask = OB.allMask(S.data);
+      await remember(path);
+      await match();
+      await paint();
+      render();
+      shell.setStatus(`OpenBEP results: ${fmt(S.data.elements.length)} elements, ${fmt(S.unmatched)} not in this model`);
+    }
+
+    // Tie each row of the results to the loaded model: Revit element id within its Revit document (title).
+    async function match() {
+      const t = await q(`SELECT e."index" AS ix, e.id AS id, coalesce(d.title, '') AS doc
+                         FROM Elements e LEFT JOIN BimDocuments d ON d."index" = e.bimDocumentIndex
+                         WHERE e.id IS NOT NULL`);
+      const ix = t.column("ix"), id = t.column("id"), doc = t.column("doc"), byKey = new Map(), byId = new Map(), docs = new Set();
+      for (let i = 0; i < t.rowCount; i++) {
+        const d = OB.normDoc(doc.get(i)), k = OB.matchKey(d, id.getNumber(i)), x = ix.getNumber(i);
+        docs.add(d);
+        if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(x);
+        const n = String(id.getNumber(i)); if (!byId.has(n)) byId.set(n, []); byId.get(n).push(x);
+      }
+      const D = S.data, fileDocs = new Set(D.elements.map(r => OB.normDoc(D.strings[r[1]])));
+      // One model in the file and one in VIM Flex, under different titles (a renamed copy): the id alone is enough.
+      const idOnly = fileDocs.size === 1 && docs.size === 1 && !docs.has([...fileDocs][0]);
+      S.hits = D.elements.map(r => (idOnly ? byId.get(String(r[0])) : byKey.get(OB.matchKey(D.strings[r[1]], r[0]))) || []);
+      S.unmatched = S.hits.filter(h => !h.length).length;
+    }
+
+    function rowsIn(state) { const out = []; S.data.elements.forEach((_, i) => { if (OB.stateOf(S.data, i, S.mask) === state) out.push(...S.hits[i]); }); return out; }
+    async function paint() {
+      if (!S.vp) return;
+      if (!S.data) { await VimFlex.scene.colors.clear({ viewportId: S.vp.id, group: GROUP }); return; }
+      const buckets = ["ok", "part", "bad"].map(s => ({ color: OB.COLOURS[s], elements: rowsIn(s) })).filter(b => b.elements.length);
+      if (buckets.length) await VimFlex.scene.colors.set(buckets, { viewportId: S.vp.id, group: GROUP });
+      else await VimFlex.scene.colors.clear({ viewportId: S.vp.id, group: GROUP });
+    }
+    async function select(elements) {
+      if (!elements.length) { shell.setStatus("None of these elements are in the loaded model."); return; }
+      await VimFlex.scene.selection.setElements({ viewportId: S.vp.id, elements, gesture: "openbep" });
+      await VimFlex.scene.camera.frameSelection({ viewportId: S.vp.id });
+    }
+    const hitsOf = rows => rows.flatMap(i => S.hits[i]);
+
+    async function exportCsv() {
+      if (!S.data) return;
+      const base = String(S.data.project && S.data.project.name || "openbep").replace(/[\\/:*?"<>|]/g, "_");
+      const path = await VimFlex.app.saveTextFile({ defaultName: `${base} OpenBEP compliance ${S.data.version && S.data.version.date || ""}.csv`.trim(), content: OB.toCsv(S.data), ext: "csv", filterLabel: "CSV files" });
+      if (path) shell.setStatus("Saved " + path + ". In Excel or Power BI, join on ElementId and Model.");
+    }
+
+    function render(error) {
+      const body = panel.body; body.replaceChildren();
+      if (!S.vp) { DS.createEmpty(body, { title: "No model open", hint: "Open the .vim of the model you checked, then its OpenBEP results.", fill: true }); return; }
+      if (!S.data) {
+        DS.createEmpty(body, { title: error ? "This file can't be used" : "No OpenBEP results open", fill: true,
+          hint: error || "On openbep.com/compliance/check/, check this model against your BIM plan and press \"Results for VIM Flex\". Then open that file here.",
+          action: { label: "Open results…", onClick: () => openResults() } });
+        return;
+      }
+      const D = S.data, box = document.createElement("div"); box.className = "ob"; body.append(box);
+      DS.createLabel(box, { variant: "eyebrow", text: [D.project && D.project.name, D.version && (D.version.label || D.version.date)].filter(Boolean).join(" · ") || "OpenBEP results" });
+
+      const sm = OB.summary(D, S.mask), band = document.createElement("div"); band.className = "ds-stat-band"; box.append(band);
+      DS.createStat(band, { label: "Required values filled", value: sm.pct.toFixed(1), unit: "%", tone: sm.pct >= 95 ? "good" : sm.pct >= 50 ? "warn" : "bad" });
+      DS.createStat(band, { label: "Elements checked", value: fmt(sm.elements) });
+      DS.createStat(band, { label: "Values missing", value: fmt(sm.missing) });
+      if (S.unmatched) DS.createStat(band, { label: "Not in this model", value: fmt(S.unmatched), tone: "warn" });
+      if (S.unmatched === D.elements.length) DS.createBanner(box, { tone: "bad", text: "None of these elements are in the loaded model. Open the .vim of the same model and export as the results." });
+      else if (S.unmatched) DS.createBanner(box, { tone: "warn", text: `${fmt(S.unmatched)} elements of the results are not in this model: a newer export, or another model of the project.` });
+
+      DS.createLegend(box, { rows: ["ok", "part", "bad"].map(s => ({ label: STATE_LABEL[s], color: rgb(OB.COLOURS[s]), count: sm.byState[s] })),
+        onActivate: (row, i) => select(rowsIn(["ok", "part", "bad"][i])) });
+
+      const ck = OB.checks(D), controls = document.createElement("div"); controls.className = "ob-row"; box.append(controls);
+      const f1 = DS.createField(controls, { label: "Check" });
+      DS.createSelect(f1.body, { block: true, value: String(S.mask === OB.allMask(D) ? "all" : Math.log2(S.mask)),
+        options: [{ id: "all", label: "Every check of the plan" }, ...ck.map(c => ({ id: String(c.index), label: c.label, hint: pct(c.filled, c.required) }))],
+        onChange: async v => { S.mask = v === "all" ? OB.allMask(D) : 1 << Number(v); await paint(); render(); } });
+      const f2 = DS.createField(controls, { label: "Group by" });
+      DS.createSelect(f2.body, { block: true, value: S.by, options: Object.entries(BY_LABEL).map(([id, label]) => ({ id, label })),
+        onChange: v => { S.by = v; render(); } });
+
+      DS.createLabel(box, { variant: "eyebrow", text: "Where values are missing (click a row to select it in 3D)" });
+      const g = OB.groups(D, S.by, S.mask);
+      DS.createTable(box, {
+        columns: [
+          { id: "name", label: BY_LABEL[S.by], sortable: true },
+          { id: "elements", label: "Elements", numeric: true, sortable: true },
+          { id: "pct", label: "Filled", numeric: true, sortable: true, format: v => Number(v).toFixed(1) + " %", total: false },
+          { id: "missing", label: "Missing", numeric: true, sortable: true },
+        ],
+        rows: g.map((x, i) => ({ key: String(i), name: x.name || "(none)", elements: x.elements, pct: x.required ? 100 * x.filled / x.required : 100, missing: x.missing })),
+        rowKey: r => r.key, select: { mode: "single" }, maxHeight: 320,
+        onSelect: rows => { if (rows[0]) select(hitsOf(g[Number(rows[0].key)].rows)); },
+      });
+
+      if (S.mask === OB.allMask(D) && ck.length > 1) {
+        DS.createLabel(box, { variant: "eyebrow", text: "By check (click to select the elements missing it)" });
+        DS.createTable(box, {
+          columns: [
+            { id: "label", label: "Check", sortable: true },
+            { id: "pct", label: "Filled", numeric: true, sortable: true, format: v => Number(v).toFixed(1) + " %", total: false },
+            { id: "missing", label: "Missing", numeric: true, sortable: true },
+          ],
+          rows: ck.map(c => ({ key: String(c.index), label: c.label, pct: 100 * c.filled / c.required, missing: c.missing })),
+          rowKey: r => r.key, select: { mode: "single" }, maxHeight: 260,
+          onSelect: rows => { if (!rows[0]) return; const b = Number(rows[0].key);
+            select(hitsOf(D.elements.map((_, i) => i).filter(i => (D.elements[i][7] >> b) & 1 && !((D.elements[i][8] >> b) & 1)))); },
+        });
+      }
+      const p = document.createElement("p"); p.className = "ob-note"; box.append(p);
+      DS.createLabel(p, { variant: "dim", text: `From ${S.path}. Checked on openbep.com against the plan's requirements${D.version && D.version.date ? " for " + D.version.date : ""}. Export the model again and check it again to refresh.` });
+    }
+
+    DS.createButton(panel.actions, { label: "Open results…", onClick: () => openResults() });
+    DS.createButton(panel.actions, { label: "Reload", variant: "ghost", onClick: () => S.path && openResults(S.path) });
+    DS.createButton(panel.actions, { label: "Export CSV…", variant: "ghost", onClick: exportCsv });
+
+    const shell = Widgets.createWorkflowShell({
+      viewport: layout.viewport,
+      controlBar: true,
+      contextMenu: true,
+      onModelLoaded: async (vp) => {
+        S.vp = vp; panel.setSubtitle("model loaded");
+        const p = S.path || await remembered();
+        if (p) await openResults(p); else render();
+      },
+      onModelEmpty: () => { S.vp = null; S.hits = []; panel.setSubtitle("no model"); render(); shell.setStatus("no model — open a .vim to begin"); },
+    });
+    render();
+
+    // For an AI client connected to VIM Flex (MCP): the same numbers the panel shows.
+    VimFlex.mcp.registerTool({ name: "openbep_compliance" }, async (args) => {
+      if (!S.data) return { error: "No OpenBEP results are open. Open Workflows > OpenBEP compliance, then Open results…" };
+      const D = S.data, by = OB.BY[args && args.groupBy] ? args.groupBy : "category", sm = OB.summary(D, OB.allMask(D));
+      return {
+        file: S.path, project: D.project && D.project.name, version: D.version, model: D.model && D.model.name,
+        filledPct: Number(sm.pct.toFixed(1)), elements: sm.elements, required: sm.required, missing: sm.missing, notInLoadedModel: S.unmatched,
+        byState: sm.byState,
+        checks: OB.checks(D).map(c => ({ label: c.label, parameter: c.parameter, filledPct: Number((100 * c.filled / c.required).toFixed(1)), missing: c.missing })),
+        groupedBy: by, groups: OB.groups(D, by, OB.allMask(D)).slice(0, 50).map(x => ({ name: x.name, elements: x.elements, filledPct: Number((100 * x.filled / x.required).toFixed(1)), missing: x.missing })),
+      };
+    });
+  </script>
+</body>
+</html>
