@@ -1,5 +1,5 @@
 /* Sketches of what changes from one LOD to the next, one per family of element: hosted openings
-   (door), walls, slabs, structural frame, foundations, stairs, point devices (fixture), rooms,
+   (door), glazing (windows, curtain walls), walls, slabs, structural frame, foundations, stairs, point devices (fixture), rooms,
    site surfaces, track, linear systems (duct) and equipment. Each element type maps to one family.
    Each part is drawn from one level and, if it is replaced later, until another;
    parts new at the level shown take that level's colour, earlier parts are grey.
@@ -24,6 +24,21 @@
       ['350','','<rect x="40" y="16" width="80" height="44" fill="{c}" opacity=".12" stroke="{c}" stroke-dasharray="4 3"/><rect x="40" y="80" width="80" height="0.1" stroke="none"/><rect x="64" y="30" width="8" height="4" fill="{c}"/><path d="M53 66l3 3M53 74l3-3M107 66l-3 3M107 74l-3-3" stroke="{c}" stroke-width="1.5"/>'],
       ['400','','<path d="M56 62h5v4h-2v8h2v4h-5z" fill="#fff" stroke="{c}" stroke-width="1.2"/><path d="M104 62h-5v4h2v8h-2v4h5z" fill="#fff" stroke="{c}" stroke-width="1.2"/><rect x="61" y="44" width="3" height="5" fill="{c}"/><rect x="61" y="30" width="3" height="3" fill="{c}"/>'],
       ['500','','<g stroke="{c}" fill="none"><circle cx="58" cy="70" r="5"/><path d="M50 70h16M58 62v16"/><circle cx="102" cy="70" r="5"/><path d="M94 70h16M102 62v16"/></g><text x="80" y="116" font-size="8" text-anchor="middle" fill="{c}" font-family="monospace">± tolerance</text>']]},
+    glazing:{cap:{
+      '100':'Glazed opening allowance or symbol only',
+      '200':'Generic glazing at approximate size and position',
+      '300':'Designed frame, mullions and glass; sizes measurable',
+      '350':'Sill, flashing and wall interface zones',
+      '400':'Frame and mullion profiles from shop drawings',
+      '500':'Installed position checked on site to the stated tolerance'},
+    parts:[
+      ['100','200','<rect x="10" y="62" width="140" height="16" fill="none" stroke="{c}" stroke-width="1.5"/><circle cx="80" cy="70" r="9" fill="#fff" stroke="{c}" stroke-dasharray="3 2"/><text x="80" y="74" font-size="10" text-anchor="middle" fill="{c}" font-family="monospace">W</text>'],
+      ['200','','<path d="M10 62H46V78H10ZM114 62H150V78H114Z" fill="none" stroke="{c}" stroke-width="1.5"/>'],
+      ['200','300','<rect x="46" y="68" width="68" height="4" fill="{c}" opacity=".5"/>'],
+      ['300','','<rect x="46" y="62" width="5" height="16" fill="{c}"/><rect x="109" y="62" width="5" height="16" fill="{c}"/><rect x="77.5" y="62" width="5" height="16" fill="{c}"/><path d="M51 69H77.5M51 71H77.5M82.5 69H109M82.5 71H109" stroke="{c}"/><path d="M46 92H114M46 88V96M114 88V96" stroke="{c}"/><text x="80" y="104" font-size="8" text-anchor="middle" fill="{c}" font-family="monospace">frame width</text>'],
+      ['350','','<rect x="40" y="78" width="80" height="8" fill="{c}" opacity=".15" stroke="{c}" stroke-dasharray="4 3"/><path d="M40 58H120" stroke="{c}" stroke-dasharray="3 2"/><text x="80" y="54" font-size="7" text-anchor="middle" fill="{c}" font-family="monospace">flashing</text>'],
+      ['400','','<path d="M46 62h5v5h-2v6h2v5h-5z" fill="#fff" stroke="{c}" stroke-width="1.2"/><path d="M114 62h-5v5h2v6h-2v5h5z" fill="#fff" stroke="{c}" stroke-width="1.2"/><path d="M77.5 62h5v4h-1v8h1v4h-5v-4h1v-8h-1z" fill="#fff" stroke="{c}" stroke-width="1.2"/>'],
+      ['500','','<g stroke="{c}" fill="none"><circle cx="48" cy="70" r="5"/><path d="M40 70h16M48 62v16"/><circle cx="112" cy="70" r="5"/><path d="M104 70h16M112 62v16"/></g><text x="80" y="116" font-size="8" text-anchor="middle" fill="{c}" font-family="monospace">± tolerance</text>']]},
     duct:{cap:{
       '100':'Service zone reserved, no duct drawn',
       '200':'Generic duct at approximate size and height',
@@ -180,7 +195,7 @@
       ['500','','<g stroke="{c}" fill="none"><circle cx="34" cy="38" r="5"/><path d="M26 38h16M34 30v16"/><circle cx="126" cy="72" r="5"/><path d="M118 72h16M126 64v16"/></g>']]}
   };
   // Which element types each sketch stands for.
-  const OF={door:'door',window:'door',curtain_wall:'door',
+  const OF={door:'door',window:'glazing',curtain_wall:'glazing',
     wall_interior:'wall',wall_exterior:'wall',tunnel_lining:'wall',road_barrier:'wall',
     slab:'slab',roof:'slab',ceiling:'slab',bridge_superstructure:'slab',rail_platform:'slab',
     structural_column:'frame',beam:'frame',structural_member:'frame',bridge_substructure:'frame',bridge_bearing:'frame',ocs_support:'frame',

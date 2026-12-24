@@ -7,9 +7,9 @@
 (function(){
   var ROOT=(function(){var s=document.currentScript&&document.currentScript.src||''; return s?s.replace(/assets\/param-card\.js.*$/,''):'/'})();
   var T={
-    en:{bi:'Built into Revit',sh:'OpenBEP shared parameter',dt:'Data type',sc:'Set on',t:'Type',i:'Instance',grp:'Group',vals:'Allowed values, type one exactly as shown',valsm:'Allowed values, type one or more, joined with " / "',fmt:'Exact format',eg:'For example:',list:"Pick from Revit's own list",open:'Open on the parameters page',alt:'In French:',opt:'Optional: asked only when the owner switches it on.',show:'Show what it means',hide:'Close',none:'Not on the OpenBEP parameter list. The owner or the team describes it in the plan.'},
-    fr:{bi:'Intégré à Revit',sh:'Paramètre partagé PEB ouvert',dt:'Type de donnée',sc:'Se remplit sur',t:'Type',i:'Occurrence',grp:'Groupe',vals:'Valeurs permises, en écrire une exactement comme ci-dessous',valsm:'Valeurs permises, en écrire une ou plusieurs, séparées par « / »',fmt:'Format exact',eg:'Par exemple :',list:'Choisir dans la liste de Revit (noms anglais)',open:'Ouvrir dans la page des paramètres',alt:'En anglais :',opt:'Facultatif : demandé seulement si le donneur d’ouvrage l’active.',show:'Voir ce qu’il veut dire',hide:'Fermer',none:'Pas dans la liste de paramètres PEB ouvert. Le donneur d’ouvrage ou l’équipe le décrit dans le plan.'},
-    ja:{bi:'Revit に組み込み',sh:'OpenBEP 共有パラメータ',dt:'データ型',sc:'入力先',t:'タイプ',i:'インスタンス',grp:'グループ',vals:'使用できる値（1つを表記どおりに入力）',valsm:'使用できる値（1つ以上を「 / 」でつないで入力）',fmt:'書式',eg:'例：',list:'Revit標準のリストから選択（英語名）',open:'パラメータのページで開く',alt:'',opt:'任意：発注者が有効にした場合のみ求められます。',show:'意味を見る',hide:'閉じる',none:'OpenBEP のパラメータ一覧にはありません。発注者またはチームが計画書で説明します。'}};
+    en:{col:': ',per:'What it holds depends on the element',bi:'Built into Revit',sh:'OpenBEP shared parameter',dt:'Data type',sc:'Set on',t:'Type',i:'Instance',grp:'Group',vals:'Allowed values, type one exactly as shown',valsm:'Allowed values, type one or more, joined with " / "',fmt:'Exact format',eg:'For example:',list:"Pick from Revit's own list",open:'Open on the parameters page',alt:'In French:',opt:'Optional: asked only when the owner switches it on.',show:'Show what it means',hide:'Close',none:'Not on the OpenBEP parameter list. The owner or the team describes it in the plan.'},
+    fr:{col:'\u00a0: ',per:'Ce qu’il contient dépend de l’élément',bi:'Intégré à Revit',sh:'Paramètre partagé PEB ouvert',dt:'Type de donnée',sc:'Se remplit sur',t:'Type',i:'Occurrence',grp:'Groupe',vals:'Valeurs permises, en écrire une exactement comme ci-dessous',valsm:'Valeurs permises, en écrire une ou plusieurs, séparées par « / »',fmt:'Format exact',eg:'Par exemple :',list:'Choisir dans la liste de Revit (noms anglais)',open:'Ouvrir dans la page des paramètres',alt:'En anglais :',opt:'Facultatif : demandé seulement si le donneur d’ouvrage l’active.',show:'Voir ce qu’il veut dire',hide:'Fermer',none:'Pas dans la liste de paramètres PEB ouvert. Le donneur d’ouvrage ou l’équipe le décrit dans le plan.'},
+    ja:{col:'：',per:'入力内容は要素によって異なります',bi:'Revit に組み込み',sh:'OpenBEP 共有パラメータ',dt:'データ型',sc:'入力先',t:'タイプ',i:'インスタンス',grp:'グループ',vals:'使用できる値（1つを表記どおりに入力）',valsm:'使用できる値（1つ以上を「 / 」でつないで入力）',fmt:'書式',eg:'例：',list:'Revit標準のリストから選択（英語名）',open:'パラメータのページで開く',alt:'',opt:'任意：発注者が有効にした場合のみ求められます。',show:'意味を見る',hide:'閉じる',none:'OpenBEP のパラメータ一覧にはありません。発注者またはチームが計画書で説明します。'}};
   var CARD={}, DRAW=null, asked={}, askedD=0;
   function L(){var l=OBPC.lang||(document.documentElement.lang||'en').slice(0,2); return T[l]?l:'en'}
   function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -26,7 +26,8 @@
     var how=(c.fill?'<p class="pc-fill">'+esc(c.fill)+'</p>':'')+
       (c.list?'<p><b>'+esc(t.list)+'</b></p>'+c.list.map(function(x){return '<p>'+esc(x[0])+': '+codes(x[1])+'</p>'}).join(''):'')+
       (c.vals?'<p><b>'+esc(c.many?t.valsm:t.vals)+'</b>'+(c.part?' '+esc(c.part):'')+'</p><p>'+codes(c.vals)+'</p>':c.fmt?'<p><b>'+esc(t.fmt)+'</b> '+esc(c.fmt)+'</p>':'')+
-      (c.ex&&!c.vals?'<p>'+esc(t.eg)+' <code>'+esc(c.ex)+'</code></p>':'');
+      (c.ex&&!c.vals?'<p>'+esc(t.eg)+' <code>'+esc(c.ex)+'</code></p>':'')+
+      (c.per?'<p><b>'+esc(t.per)+'</b></p><ul class="pc-per">'+c.per.map(function(x){return '<li><b>'+esc(x[0])+'</b>'+t.col+esc(x[1])+(x[2]?' <code>'+esc(x[2])+'</code>':'')+'</li>'}).join('')+'</ul>':'');
     return '<div class="pc-card" data-pcok="1" data-notr>'+(pic(c)?'<span class="pc-big pi">'+pic(c)+'</span>':'')+'<div>'+
       '<p class="pc-cn"><code>'+esc(c.n)+'</code> <small>'+esc(c.b?t.bi:t.sh)+'</small></p>'+
       (c.g?'<p class="pc-guid">GUID '+esc(c.g)+'</p>':'')+(c.a&&t.alt?'<p class="pc-guid">'+esc(t.alt)+' '+esc(c.a)+'</p>':'')+
@@ -54,6 +55,7 @@
     '.pc-card>div{flex:1 1 13rem;min-width:0}.pc-card p{margin:3px 0}.pc-card code{overflow-wrap:anywhere;font-family:var(--f-mono,ui-monospace,monospace)}.pc-big{flex:none}.pc-big svg{display:block;width:160px;height:112px}'+
     '.pc-cn code{font-size:.92rem;font-weight:700}.pc-cn small,.pc-guid{color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}.pc-cl{font-weight:600}.pc-opt,.pc-fill{color:var(--muted)}.pc-fill{font-weight:600;color:var(--ink)}'+
     '.pc-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0}.pc-card dt{color:var(--muted)}.pc-card dd{margin:0}'+
+    '.pc-per{margin:4px 0 6px;padding-left:18px}.pc-per li{margin:2px 0}'+
     '.pc-vals code{display:inline-block;margin:1px 2px 1px 0;padding:0 5px;border:1px solid var(--line);border-radius:4px;font-size:.8rem}.pc-go a{font-weight:600}.pc-no{color:var(--muted)}'+
     'tr.pc-row>td{background:var(--sunk,var(--bg));padding:4px 8px}'+
     '.pcb{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:2px 4px 2px 2px;font:inherit;color:inherit;cursor:pointer}'+

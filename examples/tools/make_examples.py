@@ -972,16 +972,16 @@ def on_hospital():
 @example(id='bc-school-timber', lang='en', group='canada', art='school',
          title='British Columbia school district: mass timber elementary school',
          who='Capital projects team of a school district. Mass timber structure fabricated off site, construction management, seismic design.',
-         story='The timber is cut by machine from the model, so the structure is at LOD 400 before fabrication and the trades coordinate every hole before it is drilled. The timber fabricator gets its own LOD table with its tender package.',
+         story='The timber is cut by machine from the model, so the structure is at LOD 400 before fabrication and the trades coordinate every hole before it is drilled.',
          custom=['Mass timber: columns, beams and floor panels reach LOD 400 in construction, because the fabricator’s machines cut them from the model.',
                  'Construction management: the manager joins at preliminary design and runs 3D coordination with the timber, mechanical and electrical trades.',
                  'Energy and carbon analysis is a contract deliverable at each design milestone.',
                  'Maintenance data is limited to what the district’s small facilities team will use.'],
          en_title='British Columbia school district: mass timber elementary school', en_who='Capital projects team of a school district. Mass timber structure fabricated off site, construction management, seismic design.',
-         en_story='The timber is cut by machine from the model, so the structure is at LOD 400 before fabrication and the trades coordinate every hole before it is drilled. The timber fabricator gets its own LOD table with its tender package.',
+         en_story='The timber is cut by machine from the model, so the structure is at LOD 400 before fabrication and the trades coordinate every hole before it is drilled.',
          fr_title='Conseil scolaire de la Colombie-Britannique : école primaire en bois massif',
          fr_who='Équipe des projets d’immobilisations d’un conseil scolaire. Structure de bois massif préfabriquée, gérance de construction, conception parasismique.',
-         fr_story='Le bois est taillé à la machine à partir de la maquette : la structure est donc au LOD 400 avant la fabrication, et les corps de métier coordonnent chaque percement à l’avance. Le fabricant de bois reçoit son propre tableau LOD avec son lot.')
+         fr_story='Le bois est taillé à la machine à partir de la maquette : la structure est donc au LOD 400 avant la fabrication, et les corps de métier coordonnent chaque percement à l’avance.')
 def bc_school():
     P = base('en')
     P['project'].update(name='Example: 450-seat elementary school in mass timber', juris='bc', asset='school', deliv='cm', size='medium', current='prelim', renovation=False, interfaces=False)
@@ -992,8 +992,9 @@ def bc_school():
             ['BIM manager on 3 schools', 'Coordination on 2 mass timber buildings', 'Modelling on school projects', 'Modelling on school projects', 'Envelope modelling', 'Timber connection models for fabrication',
              'MEP models for 5 schools', 'Renderings for community consultation', 'Facilities data for a school district'])
     P['records'] = [rec('survey', 'civil', 'all', '2026', rel='good', madeBy='surveyor', err='2', parts='Topographic survey of the school site'), rec('pdf', 'civil', 'all', '2026', rel='good', madeBy='designer', parts='Geotechnical report with seismic site class')]
-    uses(P, add=['prefab.codes', 'prefab.status'])
+    uses(P, add=['prefab.codes', 'prefab.status', 'energy.each'])
     P['people'][1]['pct'] = 85
+    P['people'].append(dict(copy.deepcopy(P['people'][0]), role='energy', firm=0, skill='senior', proof='Energy and carbon models, 6 projects (schools)'))   # the energy and carbon analysis the story promises
     P['lod'].update({'str.1.constr': '400', 'str.2.constr': '400'})
     P['comm']['cdeName'] = 'The construction manager’s cloud platform; the district keeps a copy at each milestone (example)'
     P['info'].update(bldgReg='The district’s facility register', siteId='Parcel identifier (PID) of the site (example)', terIn='Public lidar terrain data for the site and 100 m around', crs='utm', datum='CGVD2013, NAD83(CSRS) UTM zone 10', bldgId='SD-ELEM-27')

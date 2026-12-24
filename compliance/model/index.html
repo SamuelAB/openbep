@@ -256,7 +256,7 @@ select{min-height:var(--ctl);border:1px solid var(--line2);border-radius:var(--r
       <input type="file" id="fileIn" accept=".json,application/json">
     </details>
     <footer class="foot"><ul>
-      <li><b>Compliance</b> is the required values that are filled, out of the required values. A value is required on an element only where the plan asks for it.</li>
+      <li><b>Compliance</b> is the checks that pass, out of the checks required. A check is one thing the plan asks of an element, such as its cost code or its fire rating, and it passes when every value it needs is filled. The dashboards count single values, so their totals are larger.</li>
       <li><b>Colours:</b> green, every required value on the element is filled. Yellow, at least half. Red, less than half. Grey, nothing is asked of that element by the check you are looking at.</li>
       <li><b>Order of the levels:</b> model, workset, category, family, type, element, then each required value on that element. A level with only one group is passed through and shown in the path.</li>
       <li>OpenBEP writes the plan. It does not check models. The 3D view is VIM's open web viewer (<a href="https://github.com/vimaec/vim-web">vim-web</a>, MIT licence) and the results come from the file.</li>
@@ -342,7 +342,7 @@ function render(){const {rows,auto,keys}=scope(),M=mask(),all=tally(ROWS,(1<<D.c
   // Level 0: one verdict for the whole model.
   const worst=D.checks.map((c,i)=>({c,t:tally(ROWS,1<<i)})).filter(x=>x.t.req).sort((a,b)=>(b.t.req-b.t.met)-(a.t.req-a.t.met))[0];
   const share=all.req?all.met/all.req:1;
-  $('#verdict').innerHTML=`<div class="verdict ${share>=1?'v-ok':share>=.5?'v-part':''}"><div class="gt">${pct(all.met,all.req)} of the required values are filled</div><div>${fmt(all.req-all.met)} values are missing on ${fmt(all.n-all.ok-all.none)} of ${fmt(all.n)} elements.${worst&&worst.t.req>worst.t.met?` The biggest gap: <button class="lnk" type="button" data-check="${esc(worst.c.id)}">${esc(worst.c.label)}</button>, ${fmt(worst.t.met)} of ${fmt(worst.t.req)} filled.`:''}</div></div>`;
+  $('#verdict').innerHTML=`<div class="verdict ${share>=1?'v-ok':share>=.5?'v-part':''}"><div class="gt">${pct(all.met,all.req)} of the required checks pass</div><div>${fmt(all.req-all.met)} checks are missing a value on ${fmt(all.n-all.ok-all.none)} of ${fmt(all.n)} elements.${worst&&worst.t.req>worst.t.met?` The biggest gap: <button class="lnk" type="button" data-check="${esc(worst.c.id)}">${esc(worst.c.label)}</button>, ${fmt(worst.t.met)} of ${fmt(worst.t.req)} filled.`:''}</div></div>`;
   // Path.
   const cr=[`<span class="c"><span class="lv">All</span>${path.length||el!=null?`<button class="lnk" type="button" data-depth="0">Whole model</button>`:'<b>Whole model</b>'}</span>`];
   path.forEach((p,i)=>{const last=i===path.length-1&&el==null;
@@ -385,7 +385,7 @@ function read(){const q=new URLSearchParams(location.search);by=ORDERS[q.get('by
   const e=Number(q.get('el'));el=q.has('el')&&ROWS.some(r=>r[C.id]===e)?e:null;if(el!=null) pathTo(el)}
 function pathTo(id){const r=ROWS.find(x=>x[C.id]===id);if(r) path=ORDERS[by].keys.map(k=>nameOf(k,r[C[k]]))}
 let PUSH=false;
-function url(){const q=new URLSearchParams(location.search),keep=q.get('file');const n=new URLSearchParams();if(keep) n.set('file',keep);if(q.get('live')) n.set('live',q.get('live'));if(q.get('local')) n.set('local',q.get('local'));if(by!=='model') n.set('by',by);
+function url(){const q=new URLSearchParams(location.search),keep=q.get('file');const n=new URLSearchParams();if(keep) n.set('file',keep);if(q.get('live')) n.set('live',q.get('live'));if(q.get('local')) n.set('local',q.get('local'));if(q.get('lang')) n.set('lang',q.get('lang'));if(by!=='model') n.set('by',by);
   if(el!=null) n.set('el',el);else path.forEach(p=>n.append('p',p));if(check) n.set('check',check);
   const u=location.pathname+(n.toString()?'?'+n:'');if(u!==location.pathname+location.search) history[PUSH?'pushState':'replaceState'](null,'',u);PUSH=false}
 addEventListener('popstate',()=>{if(D){read();showAll=false;render()}});
