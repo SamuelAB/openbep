@@ -126,12 +126,15 @@ a.btn[href*="bep-builder.html"]{--ic:url(icons/plan.svg)}
 [data-ob-dup],[data-ob-empty]{display:none!important}
 html.ob-on header h1::before{content:none!important}
 .ob-site{box-sizing:border-box;max-width:none}
+.ob-site .ob-morebtn{display:none}
 @media (max-width:760px){
   .ob-site .ob-in{padding:8px 14px;gap:6px 14px;min-width:0;width:100%;box-sizing:border-box}
   .ob-site .ob-links{order:3;width:100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
   .ob-site .ob-links a{white-space:nowrap}
   .ob-site .ob-in{position:relative}
   .ob-site .ob-more .ob-links{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent calc(100% - 22px));mask-image:linear-gradient(to right,#000 calc(100% - 64px),transparent calc(100% - 22px))}
-  .ob-site .ob-more::after{content:'';position:absolute;right:16px;bottom:19px;width:7px;height:7px;border:solid var(--accent,#1C55C9);border-width:2px 2px 0 0;transform:rotate(45deg);pointer-events:none}
+  .ob-site .ob-more .ob-morebtn{display:block;position:absolute;right:4px;bottom:6px;width:40px;height:34px;padding:0;border:0;border-radius:8px;background:var(--surface,#fff);cursor:pointer}
+  .ob-site .ob-morebtn::before{content:'';position:absolute;left:14px;top:13px;width:8px;height:8px;border:solid var(--accent,#1C55C9);border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .ob-site .ob-morebtn:focus-visible{outline:2px solid var(--accent,#1C55C9);outline-offset:1px}
   .ob-site .ob-lang{padding-left:0;border-left:0}}
 @media print{.ob-site{display:none!important}}
