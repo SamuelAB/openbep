@@ -24,7 +24,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..', '..');
 const LANGS = ['en', 'fr', 'ja'];
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'test', 'build', 'assets', 'translations', 'docs', 'revit-addin', 'shared-parameters', 'classifications', 'library']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'tools', 'test', 'build', 'assets', 'translations', 'docs', 'revit-addin', 'shared-parameters', 'classifications', 'library', 'vim-flex']);
 
 // The site, from the files: a folder with index.html is a page; its fr/ and ja/ subfolders are its
 // translations. A page that loads translations/i18n.js (or the Builder) translates itself and reads ?lang=.

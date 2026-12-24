@@ -57,6 +57,8 @@ jobs:
         run: node compliance/tools/read_plan.js revit-addin/OpenBepSync/test/OpenBEP-requirements-school-example.json revit-addin/OpenBepSync.Tests/fixtures/snapshot-read-plan-school.json --check
       - name: Check your own model (.vim and snapshot files to the dashboard)
         run: node compliance/test/test_check.js
+      - name: OpenBEP workflow for VIM Flex
+        run: node vim-flex/test/test_flex.js
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |

@@ -173,6 +173,30 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
     </div>
     <p class="note" style="margin-top:12px">OpenBEP writes the plan; it does not certify models. This page counts, element by element, which values the plan asks for are filled, with the same rules as the BEP Builder's "Check a model now". VIM Server or any other platform can run the same check on the same files.</p>
   </section>
+
+  <section class="card" aria-labelledby="flext">
+    <h2 id="flext">The same results in VIM Flex, Excel or Power BI</h2>
+    <div class="how" style="margin-top:10px">
+      <div>
+        <h3>In VIM Flex</h3>
+        <ol>
+          <li>Once, add the OpenBEP workflow: download <a href="../../vim-flex/OpenBEP/OpenBEP.vxwf" download>OpenBEP.vxwf</a>, <a href="../../vim-flex/OpenBEP/index.html" download="index.html">index.html</a> and <a href="../../vim-flex/OpenBEP/openbep-flex.js" download>openbep-flex.js</a> into a folder named <code>OpenBEP</code>, inside the user workflows folder that <b>Workflows › Manage Workflows</b> shows. Restart VIM Flex or rescan.</li>
+          <li>After a check here, press <b>Results for VIM Flex</b>.</li>
+          <li>In VIM Flex, open the same .vim, then <b>Workflows › OpenBEP compliance</b> and <b>Open results…</b>. The model turns green, yellow or red; click a category, level or check to select its elements in 3D.</li>
+        </ol>
+        <p class="note">User workflows need a VIM Flex Pro licence. Nothing goes online: VIM Flex reads the file from your disk. Source and details: <a href="https://github.com/SamuelAB/openbep/tree/main/vim-flex">vim-flex on GitHub</a>.</p>
+      </div>
+      <div>
+        <h3>In Excel or Power BI</h3>
+        <ol>
+          <li>After a check here, press <b>Table for Excel or Power BI</b>.</li>
+          <li>You get one line per element: Revit element id, model, workset, category, family, type, level, values required and filled, and which checks are missing.</li>
+          <li>Join it to your other data on <b>ElementId</b> and <b>Model</b> (the Revit document title), the key VIM's Power BI connector and VIM Flex exports also carry.</li>
+        </ol>
+        <p class="note">VIM Flex's own <b>Export CSV…</b> in the OpenBEP workflow writes the same table.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script src="../tools/reqeval.js"></script>
@@ -182,6 +206,7 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
 <script src="../tools/auto_header.js"></script>
 <script src="../series.js"></script>
 <script src="store.js"></script>
+<script src="../../vim-flex/OpenBEP/openbep-flex.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -290,10 +315,10 @@ $('#runBtn').onclick=async()=>{const F=S.F,ok=S.files.filter(x=>x.state==='ok');
     const elements=self.OpenbepSeries.buildElements(F,H,last,ms.requirements||ms.id,{model:{name:vimItem?vimItem.x.name:last.snapshots.map(s=>s.document.title).join(', '),format:'vim',...(vimItem?{url:'local',local:true,sizeMB:Math.round(vimItem.buf.byteLength/1048576)}:{}),workshared:last.snapshots.some(s=>s.document.workshared)},version:{label:last.label,date:day(last.created)}});
     elements.note=series.note;
     await self.openbepCheckStore.put({series,elements,vim:vimItem?{name:vimItem.x.name,buffer:vimItem.buf}:null,snapshots:items.flatMap(i=>i.snaps.map(s=>({name:i.x.name,snap:s}))),made:new Date().toISOString()});
-    S.result={series,items};showResult(series,errs,!!vimItem,items)}
+    S.result={series,items,elements};showResult(series,errs,!!vimItem,items,elements)}
   catch(e){status(`<div class="err" role="alert"><b>The check could not run.</b><ul><li>${esc(e.message||e)}</li>${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`)}
   finally{ready()}};
-function showResult(series,errs,has3d,items){const v=[...series.versions].reverse().find(x=>x.state==='checked'),ms=series.plan.milestones.find(m=>m.id===(v&&v.milestone));
+function showResult(series,errs,has3d,items,elements){const v=[...series.versions].reverse().find(x=>x.state==='checked'),ms=series.plan.milestones.find(m=>m.id===(v&&v.milestone));
   const cards=v?Object.entries(v.byRole).map(([c,r])=>{const p=r.required?100*r.met/r.required:100,w=r.required?100*r.wrong/r.required:0,rl=series.plan.roles.find(x=>x.code===c)||{};
     return `<div class="f"><div class="c">${esc(c)}${rl.firm?` <span class="note">${esc(rl.firm)}</span>`:''}</div><div class="p">${p.toFixed(1)} %</div><div class="bar" aria-hidden="true"><i style="width:${p}%;background:var(--st-ok)"></i><i style="width:${w}%;background:var(--st-part)"></i></div>
       <div class="note">${fmt(r.met)} of ${fmt(r.required)} required values filled${r.wrong?`, ${fmt(r.wrong)} with a placeholder`:''} · ${fmt(r.elements)} elements</div></div>`}).join(''):'';
@@ -302,11 +327,15 @@ function showResult(series,errs,has3d,items){const v=[...series.versions].revers
     ${errs.length?`<div class="err"><b>Read with warnings</b><ul>${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
     <div class="res">${cards}</div>${rules?`<p class="note" style="margin:12px 0 0">Model rules the plan switches on:</p><ul class="note" style="margin:4px 0 0">${rules}</ul>`:''}
     <div class="go"><a class="btn pri" href="../?local=1">Open the compliance dashboard</a><a class="btn" href="../model/?local=1">${has3d?'See where in the model, in 3D':'See where in the model'}</a>
-      <button class="btn" type="button" id="dlSeries">Download the results (series file)</button>${items.some(i=>i.x.kind==='vim')?'<button class="btn" type="button" id="dlSnaps">Download the snapshots read from the .vim files</button>':''}</div>
+      <button class="btn" type="button" id="dlFlex">Results for VIM Flex</button><button class="btn" type="button" id="dlCsv">Table for Excel or Power BI</button><button class="btn" type="button" id="dlSeries">Download the results (series file)</button>${items.some(i=>i.x.kind==='vim')?'<button class="btn" type="button" id="dlSnaps">Download the snapshots read from the .vim files</button>':''}</div>
     ${has3d?'':'<p class="note">No .vim file in the latest version, so the model page shows the lists without a 3D view. Add the .vim of the same export to see it in 3D.</p>'}`);
   $('#dlSeries').onclick=()=>save('openbep-compliance-series.json',series);
+  const base=`${series.plan&&series.plan.name||'OpenBEP'} OpenBEP results ${elements.version.date}`;
+  $('#dlFlex').onclick=()=>save(base+'.json',elements);
+  $('#dlCsv').onclick=()=>saveText(base+'.csv',self.OpenbepFlex.toCsv(elements),'text/csv');
   const d=$('#dlSnaps');if(d) d.onclick=()=>items.filter(i=>i.x.kind==='vim').forEach(i=>i.snaps.forEach(s=>save(`${s.document.title}__${day(s.exported)}__${s.document.role}.snapshot.json`,s)))}
-function save(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:'application/json'}));a.download=name.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function save(name,obj){saveText(name,JSON.stringify(obj,null,1),'application/json')}
+function saveText(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 
 planUi();planDone();
 // The Builder saves as you edit: follow it while both pages are open.
