@@ -445,9 +445,74 @@ namespace OpenBepSync
         static readonly string[] Watch = { "Light Source", "Initial Color", "Visual Light Transmittance", "Define Thermal Properties by", "Assembly Code", "Part Type",
             "Mains", "MCB Rating", "Mounting", "Max #1 Pole Breakers", "Short Circuit Rating", "Number of Poles", "Voltage", "Flow", "System Name" };
 
+        /// <summary>A value rule from the requirement file: accepted values, bounds and the plan's example.</summary>
+        class Rule { public List<object> Allowed; public double? Min, Max; public string Example, Check; }
+
+        /// <summary>Rules by Revit parameter name, from the requirement file, so test values pass the IDS (a fire rating of 60, an STC of 50).</summary>
+        static Dictionary<string, Rule> ReadRules(string file)
+        {
+            var rules = new Dictionary<string, Rule>(StringComparer.OrdinalIgnoreCase);
+            if (file == null || !File.Exists(file)) return rules;
+            try
+            {
+                var root = Json.Parse(File.ReadAllText(file, Encoding.UTF8));
+                foreach (var et in Json.Arr(root, "elementTypes") ?? new List<object>())
+                    foreach (var r in Json.Arr(et, "requirements") ?? new List<object>())
+                    {
+                        var name = Json.Str(r, "revitParameter");
+                        var vr = Json.Obj(r, "valueRule");
+                        if (string.IsNullOrEmpty(name) || vr == null || rules.ContainsKey(name)) continue;
+                        rules[name] = new Rule
+                        {
+                            Allowed = Json.Arr(vr, "allowed"),
+                            Min = Json.Has(vr, "min") ? Convert.ToDouble(vr["min"], System.Globalization.CultureInfo.InvariantCulture) : (double?)null,
+                            Max = Json.Has(vr, "max") ? Convert.ToDouble(vr["max"], System.Globalization.CultureInfo.InvariantCulture) : (double?)null,
+                            Example = Json.Str(r, "example"),
+                            Check = Json.Str(vr, "check"),
+                        };
+                    }
+            }
+            catch (Exception ex) { Log("could not read the rules in " + file + ": " + ex.Message); }
+            return rules;
+        }
+
+        /// <summary>Sets a value the rule accepts when the current one doesn't pass it. True when it set something.</summary>
+        static bool SetValid(Parameter p, Rule r)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var allowedNums = r.Allowed?.OfType<double>().ToList() ?? new List<double>();
+            var allowedText = r.Allowed?.OfType<string>().ToList() ?? new List<string>();
+            double? exampleNum = null;
+            var m = Regex.Match(r.Example ?? "", @"-?\d+(\.\d+)?");
+            if (m.Success) exampleNum = double.Parse(m.Value, inv);
+            bool Ok(double v) => allowedNums.Count > 0 ? allowedNums.Contains(v) : (r.Min == null || v >= r.Min) && (r.Max == null || v <= r.Max) && (r.Min != null || r.Max != null || v != 0);
+            double Pick() => allowedNums.Count > 0 ? (allowedNums.FirstOrDefault(v => v != 0) is double a && a != 0 ? a : allowedNums[0])
+                : exampleNum is double e && (r.Min == null || e >= r.Min) && (r.Max == null || e <= r.Max) ? e
+                : r.Min != null && r.Max != null ? Math.Round((r.Min.Value + r.Max.Value) / 2) : r.Min ?? r.Max ?? 1;
+            switch (p.StorageType)
+            {
+                case StorageType.Integer:
+                    if (p.HasValue && Ok(p.AsInteger())) return false;
+                    p.Set((int)Pick()); return true;
+                case StorageType.Double:
+                    if (p.HasValue && p.AsDouble() != 0) return false;
+                    return p.SetValueString(Pick().ToString(inv));   // in the project's display units, as the plan writes them
+                case StorageType.String:
+                    var cur = p.AsString() ?? "";
+                    if (allowedText.Count > 0)
+                    {
+                        if (allowedText.Contains(cur, StringComparer.OrdinalIgnoreCase)) return false;
+                        p.Set(allowedText[0]); return true;
+                    }
+                    return false;   // free text: the general fill below writes a unique test value
+                default: return false;
+            }
+        }
+
         static void FillTestValues(Document doc)
         {
-            int n = 0;
+            int n = 0, ruled = 0;
+            var rules = ReadRules(Get("requirements"));
             using (var t = new Transaction(doc, "OpenBEP: test values"))
             {
                 var notes = new List<string>();
@@ -477,6 +542,12 @@ namespace OpenBepSync
                     {
                         if (p.IsReadOnly) continue;
                         string name = p.Definition.Name;
+                        if (rules.TryGetValue(name, out var rule))
+                        {
+                            try { if (SetValid(p, rule)) { n++; ruled++; continue; } }
+                            catch (Exception ex) { Log($"  could not set {name} by its rule on {Describe(e)}: {ex.Message}"); }
+                            if (p.StorageType != StorageType.String || !string.IsNullOrEmpty(p.AsString())) continue;
+                        }
                         bool number = TestNumbers.Contains(name) && (p.StorageType == StorageType.Double && p.AsDouble() == 0 || p.StorageType == StorageType.Integer && p.AsInteger() == 0);
                         if (!number && p.HasValue && (p.StorageType != StorageType.String || p.AsString() != "")) continue;
                         if (!number && !(p.IsShared && OpenBepNames.IsOpenBep(name)) && !(p.StorageType == StorageType.String && TestBuiltIns.Contains(name))) continue;
@@ -492,7 +563,7 @@ namespace OpenBepSync
                     }
                 }
                 var r = t.Commit();
-                Log($"TEST VALUES: {n} empty OpenBEP and built-in parameters filled, {r}" + string.Concat(notes.Select(x => "; " + x)));
+                Log($"TEST VALUES: {n} empty OpenBEP and built-in parameters filled ({ruled} by the requirement file's rules, {rules.Count} rules read), {r}" + string.Concat(notes.Select(x => "; " + x)));
             }
         }
 
@@ -511,7 +582,7 @@ namespace OpenBepSync
             catch (Exception ex) { Log("TOPOGRAPHY failed: " + ex.Message); }
         }
 
-        // Pumps and fans join a piping or duct system, so they get a System Name.
+        // Equipment with a pipe or duct connector joins a system of its own, so it gets a System Name.
         static void Systems(Document doc)
         {
             var eq = new FilteredElementCollector(doc).OfClass(typeof(FamilyInstance)).Cast<FamilyInstance>()
@@ -523,8 +594,9 @@ namespace OpenBepSync
                     var set = new ConnectorSet(); set.Insert(c);
                     try
                     {
-                        MEPSystem s = c.Domain == Domain.DomainHvac ? (MEPSystem)doc.Create.NewMechanicalSystem(null, set, DuctSystemType.SupplyAir)
-                            : c.Domain == Domain.DomainPiping ? doc.Create.NewPipingSystem(null, set, PipeSystemType.SupplyHydronic) : null;
+                        // The system type follows the connector's own (a sprinkler's is Wet Fire Protection).
+                        MEPSystem s = c.Domain == Domain.DomainHvac ? (MEPSystem)doc.Create.NewMechanicalSystem(null, set, c.DuctSystemType)
+                            : c.Domain == Domain.DomainPiping ? doc.Create.NewPipingSystem(null, set, c.PipeSystemType) : null;
                         if (s != null) Log($"SYSTEM {s.Name} for {Describe(i)}");
                     }
                     catch (Exception ex) { Log($"SYSTEM for {Describe(i)} failed: {ex.Message}"); }
@@ -559,6 +631,7 @@ namespace OpenBepSync
             o.AddOption("ExportUserDefinedPsets", "true");
             o.AddOption("ExportUserDefinedPsetsFileName", psets);
             o.AddOption("ExportIFCCommonPropertySets", "true");
+            o.AddOption("ExportBaseQuantities", "true");   // the property alone did not give Qto_* sets in Revit 2027
             o.AddOption("ExportInternalRevitPropertySets", "false");
             o.AddOption("ExportSchedulesAsPsets", "false");
             o.AddOption("IncludeSiteElevation", "false");

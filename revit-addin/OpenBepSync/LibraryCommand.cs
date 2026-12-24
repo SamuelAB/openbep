@@ -422,25 +422,37 @@ namespace OpenBepSync
                 else ls.Set(1);
                 return;
             }
-            if (f.IfcExportAs != "IfcPump" && f.IfcExportAs != "IfcFan" && f.CategoryId != "OST_ElectricalEquipment") return;
+            // Equipment on a pipe or duct system: the connector lets the project put it in a system, which gives it System Name and
+            // System Classification. Pumps and fans also get a Flow that drives their connector.
+            string[] piped = { "IfcPump", "IfcBoiler", "IfcChiller", "IfcCoolingTower", "IfcHeatExchanger", "IfcValve", "IfcFireSuppressionTerminal" };
+            string[] ducted = { "IfcFan", "IfcDamper", "IfcAirTerminalBox", "IfcAirTerminal" };
+            bool pipe = piped.Contains(f.IfcExportAs), duct = ducted.Contains(f.IfcExportAs);
+            if (!pipe && !duct && f.CategoryId != "OST_ElectricalEquipment") return;
             d.Regenerate();
             // The newest extrusion is the box drawn above; a face-based template's own host extrusion comes first and gives no face reference.
             var ext = new FilteredElementCollector(d).OfClass(typeof(Extrusion)).OrderByDescending(x => x.Id.IdValue()).FirstOrDefault();
             var face = ext == null ? null : Faces(ext).FirstOrDefault(x => x.FaceNormal.IsAlmostEqualTo(XYZ.BasisX) && x.Reference != null);
             if (face == null) { notes.Add("no face for a connector"); return; }
-            if (f.IfcExportAs == "IfcPump")
+            if (pipe)
             {
-                var c = ConnectorElement.CreatePipeConnector(d, Autodesk.Revit.DB.Plumbing.PipeSystemType.SupplyHydronic, face.Reference);
-                c.get_Parameter(BuiltInParameter.RBS_PIPE_FLOW_CONFIGURATION_PARAM)?.Set((int)Autodesk.Revit.DB.Plumbing.PipeFlowConfigurationType.Preset);
-                Drive(fm, c.get_Parameter(BuiltInParameter.RBS_PIPE_FLOW_PARAM), "Flow", GroupTypeId.Plumbing, SpecTypeId.Flow, true,
-                    UnitUtils.ConvertToInternalUnits(5, UnitTypeId.LitersPerSecond), notes);
+                var sys = f.IfcExportAs == "IfcFireSuppressionTerminal" ? Autodesk.Revit.DB.Plumbing.PipeSystemType.FireProtectWet : Autodesk.Revit.DB.Plumbing.PipeSystemType.SupplyHydronic;
+                var c = ConnectorElement.CreatePipeConnector(d, sys, face.Reference);
+                if (f.IfcExportAs == "IfcPump")
+                {
+                    c.get_Parameter(BuiltInParameter.RBS_PIPE_FLOW_CONFIGURATION_PARAM)?.Set((int)Autodesk.Revit.DB.Plumbing.PipeFlowConfigurationType.Preset);
+                    Drive(fm, c.get_Parameter(BuiltInParameter.RBS_PIPE_FLOW_PARAM), "Flow", GroupTypeId.Plumbing, SpecTypeId.Flow, true,
+                        UnitUtils.ConvertToInternalUnits(5, UnitTypeId.LitersPerSecond), notes);
+                }
             }
-            else if (f.IfcExportAs == "IfcFan")
+            else if (duct)
             {
                 var c = ConnectorElement.CreateDuctConnector(d, Autodesk.Revit.DB.Mechanical.DuctSystemType.SupplyAir, ConnectorProfileType.Round, face.Reference);
-                c.get_Parameter(BuiltInParameter.RBS_DUCT_FLOW_CONFIGURATION_PARAM)?.Set((int)Autodesk.Revit.DB.Mechanical.DuctFlowConfigurationType.Preset);
-                Drive(fm, c.get_Parameter(BuiltInParameter.RBS_DUCT_FLOW_PARAM), "Flow", GroupTypeId.MechanicalAirflow, SpecTypeId.AirFlow, true,
-                    UnitUtils.ConvertToInternalUnits(1000, UnitTypeId.LitersPerSecond), notes);
+                if (f.IfcExportAs == "IfcFan" || f.IfcExportAs == "IfcAirTerminalBox")
+                {
+                    c.get_Parameter(BuiltInParameter.RBS_DUCT_FLOW_CONFIGURATION_PARAM)?.Set((int)Autodesk.Revit.DB.Mechanical.DuctFlowConfigurationType.Preset);
+                    Drive(fm, c.get_Parameter(BuiltInParameter.RBS_DUCT_FLOW_PARAM), "Flow", GroupTypeId.MechanicalAirflow, SpecTypeId.AirFlow, true,
+                        UnitUtils.ConvertToInternalUnits(f.IfcExportAs == "IfcFan" ? 1000 : 250, UnitTypeId.LitersPerSecond), notes);
+                }
             }
             else
             {
