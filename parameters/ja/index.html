@@ -1396,17 +1396,20 @@ if(PG==='parameters'&&$('#rv')){
   // The field that holds the value instead: one this element carries whose note names this one, else the first one named here that it carries.
   const repl=(p,e)=>{const q=D.P.find(q=>q!==p&&q.els.includes(e)&&/^Fill this one/.test(q.fill||'')&&(q.fill||'').includes(p.name.startsWith('OB_')?p.name:"Revit's own "+p.name)); if(q) return q.name; const m=(p.fill||'').match(/OB_\w+/g)||[]; return m.find(n=>D.P.some(x=>x.name===n&&x.els.includes(e)))||m[0]||''};
   const exOk=p=>p.ex&&!(p.kind==='Built-in'&&/^01/.test(p.group));
+  // A parameter that means something else on each element (Width: a door's leaf, a wall's thickness) shows this element's own meaning and example, from card.json.
+  let PER=null; const per=(p,e)=>{const c=PER&&(PER[p.name]||PER[revName(p.name)]); return c&&c.per&&c.per.find(x=>{const a=x[0].split(', '); return a.includes(t(e))||a.includes(e)})||null};
   const draw=()=>{const e=sE.value, l=sL.value, at=p=>(p.items.find(([x])=>x===e)||[])[1]||'';
     const all=D.P.filter(p=>at(p)&&(lk(at(p))<=lk(l)||sX.checked));
     const pane=(sc,title,sub)=>{const rs=all.filter(p=>p.scope===sc), by={}; rs.forEach(p=>(by[p.group]=by[p.group]||[]).push(p));
       return '<div class="rv-pane"><div class="rv-t"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div>'+(rs.length?Object.keys(by).sort().map(g=>'<div class="rv-g">'+esc(t(g))+'</div>'+by[g].sort((a,b)=>lk(at(a))-lk(at(b))||a.name.localeCompare(b.name)).map(p=>{const lt=lk(at(p))>lk(l), em=empt(p), r=em?repl(p,e):'';
-        return '<div class="rv-r'+(em?' em':'')+(lt?' lt':'')+'" data-pc="'+esc(p.name)+'" role="button" tabindex="0" aria-label="'+esc(revName(p.name))+'"><span class="rv-n"><span class="nm">'+esc(revName(p.name))+'</span><small>'+esc(L(p.en,p.fr))+'</small></span><span class="rv-v">'+(em?'<span class="lv-e">'+esc(t('Leave empty'))+'</span>'+(r?' → <code>'+esc(r)+'</code>':''):lt?'<small>'+esc(t('From LOD {1}',at(p)))+'</small>':exOk(p)?'<span class="ex">'+esc(p.ex)+'</span>':'')+'</span>'+pill(at(p))+'</div>'}).join('')).join(''):'<p class="note">'+esc(t('Nothing at this level.'))+'</p>')+'</div>'};
+        const pe=per(p,e); return '<div class="rv-r'+(em?' em':'')+(lt?' lt':'')+'" data-pc="'+esc(p.name)+'" role="button" tabindex="0" aria-label="'+esc(revName(p.name))+'"><span class="rv-n"><span class="nm">'+esc(revName(p.name))+'</span><small>'+esc(pe?pe[1].replace(/[.。]$/,''):L(p.en,p.fr))+'</small></span><span class="rv-v">'+(em?'<span class="lv-e">'+esc(t('Leave empty'))+'</span>'+(r?' → <code>'+esc(r)+'</code>':''):lt?'<small>'+esc(t('From LOD {1}',at(p)))+'</small>':pe&&pe[2]?'<span class="ex">'+esc(pe[2])+'</span>':exOk(p)?'<span class="ex">'+esc(p.ex)+'</span>':'')+'</span>'+pill(at(p))+'</div>'}).join('')).join(''):'<p class="note">'+esc(t('Nothing at this level.'))+'</p>')+'</div>'};
     const n=all.filter(p=>lk(at(p))<=lk(l)&&!empt(p)).length;
     $('#rvOut').innerHTML='<p class="rv-sum">'+esc(t('{1} at LOD {2}: {3} parameters to fill',t(e),l,n))+'</p><div class="rv-two">'+pane('type',t('Type Properties'),t('Same for every element of the type'))+pane('instance',t('Properties'),t('Each placed element'))+'</div>'};
   // The element and level are kept in the address (?el=Doors&at=300), so a sheet can be sent to a modeller.
   {const u=new URLSearchParams(location.search), e0=u.get('el'), l0=u.get('at'); if(e0&&ELS.includes(e0)) sE.value=e0; if(l0&&LODS.includes(l0)) sL.value=l0}
   const keep=()=>{const u=new URL(location.href); u.searchParams.set('el',sE.value); u.searchParams.set('at',sL.value); history.replaceState(null,'',u)};
   [sE,sL,sX].forEach(x=>x.addEventListener('change',()=>{draw(); keep(); if(window.OBPC) OBPC.paint()}));
+  fetch('card.json').then(r=>r.json()).then(c=>{PER=c; draw(); if(window.OBPC) OBPC.paint()}).catch(()=>{});
   $('#rvOut').addEventListener('keydown',ev=>{const r=ev.target.closest('.rv-r'); if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault(); r.click()}});
   draw()}
 function goHash(){ if(PG!=='parameters') return; const h=decodeURIComponent(location.hash.slice(1)); if(!/^[\w .\/()-]+$/.test(h)) return;
