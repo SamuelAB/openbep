@@ -388,6 +388,8 @@ table.lod select{min-width:62px}
 .tlsvg{display:block}.tl-axn{font-size:12px;font-weight:600;fill:var(--muted,#555)}.tl-lane{font-size:14px;font-weight:700;fill:var(--ink,#111)}.tl-ms{font-size:12px;fill:var(--muted,#555)}.tl-row{font-size:13px;fill:var(--ink,#111)}.tl-fmt{font-size:11px;fill:var(--muted,#555);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
 @media (max-width:600px){table.lodg:not(.aiT){font-size:12px}table.lodg:not(.aiT) td:first-child{min-width:0;max-width:110px;width:110px;padding:3px 4px}table.lodg:not(.aiT) thead th:not(:first-child){writing-mode:vertical-rl;transform:rotate(180deg);text-transform:none;letter-spacing:0;font-size:11.5px;line-height:1.2;padding:6px 2px;max-height:150px;vertical-align:middle;text-align:left;white-space:normal}table.lodg:not(.aiT) td{padding:2px 1px}table.lodg:not(.aiT) .lvb{min-width:2.5em;padding:3px 2px;font-size:12px}table.lodg:not(.aiT) .lvf{display:none}html[lang=ja] table.lodg:not(.aiT) thead th:not(:first-child){writing-mode:horizontal-tb;transform:none;max-height:none;font-size:10.5px;vertical-align:bottom}table.lodg:not(.aiT) thead th{position:static;top:auto}}
 .fsum{display:none;margin:-4px 0 6px;font-size:13px;color:var(--muted)}#main .sec.fold>p.fsum{display:block}
+@media (max-width:600px){#main .otp{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}#main .otp>*{flex:none}#main .otp .otpa{margin-left:6px}}
+#toTop{position:fixed;right:14px;bottom:70px;z-index:49;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;display:none}#toTop.on{display:block}@media print{#toTop{display:none!important}}
 @media (max-width:600px){#online{gap:6px;margin:4px 0 8px;padding-bottom:8px}#online>span:first-child,#online #onStat{display:none}#online .onmore{display:none}#startBar{padding:6px 8px;margin:6px 0}#startBar #bannerSub{display:none}}
 .mrt .mrt-r{min-width:200px}.mrt select{max-width:150px}.mrt td input:not([type=checkbox]){max-width:170px}
 .tl-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:6px 0}.tl-leg i{display:inline-block;width:10px;height:10px;transform:rotate(45deg);margin-right:6px}.tl-leg i.own{border:2px solid #f2a65a;background:#16233a}.tl-leg i.bar{transform:none;width:22px;height:8px;border-radius:4px;background:#2e9e8f;opacity:.4}.tl-leg i.red{border:2px solid #d33;background:#fff}
@@ -730,6 +732,7 @@ header.top:not(.hopen) .hctl,header.top:not(.hopen) .brand .tag{display:none}
   <nav class="rail" aria-label="Steps"><button type="button" class="steptog" id="stepTog" aria-expanded="false" aria-controls="steps"></button><ol class="steps" id="steps"></ol></nav>
   <main class="main" id="main"></main>
   <aside class="ledger" id="ledger" aria-label="What your choices require"></aside>
+  <button type="button" id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 </div>
 <script>/*ILL*/
 /* Sketches of what changes from one LOD to the next, one per family of element: hosted openings
@@ -1712,10 +1715,12 @@ const MS_NOBID={final100:['Final design 100% (issued for construction)','Signed 
 const msNoBid=()=>['db','ccp','ipd','ppp','pppm'].includes((S.project||{}).deliv);
 function msSync(){const n=S.msName||{}, nb=msNoBid(); STAGES.find(s=>s.id==='final').n=nb?'Final design':'Final design and tender'; MS.forEach(m=>{if(m[4]==null){m[4]=m[1]; m[5]=m[3]} const x=nb&&MS_NOBID[m[0]]; m[1]=msClean(n[m[0]])||(x?x[0]:m[4]); m[3]=x?x[1]:m[5]})}
 // Empty milestones between two dated ones, filled in even steps by position.
+// Typical month of each milestone on a public building, so empty dates are spread by stage length (construction is the longest), not evenly.
+const MSW={start:0,exist:1.5,concept:3,freeze:4,prelim50:6,prelim100:8,final50:11,ops60:12,final90:14,final100:15.5,award:18,cstart:19,subst:38,handover:40,ops12:52};
 function msGaps(){const L=msOn().map(m=>m[0]), D=S.ms||{}, out={};
   const set=L.map((id,i)=>[i,D[id]]).filter(x=>x[1]&&!isNaN(Date.parse(x[1])));
   for(let k=0;k+1<set.length;k++){const [i0,a]=set[k],[i1,b]=set[k+1], ta=Date.parse(a), tb=Date.parse(b); if(tb<=ta) continue;
-    for(let i=i0+1;i<i1;i++) if(!D[L[i]]) out[L[i]]=new Date(ta+(tb-ta)*(i-i0)/(i1-i0)).toISOString().slice(0,10)}
+    const w=i=>MSW[L[i]]??i, w0=w(i0), w1=w(i1); for(let i=i0+1;i<i1;i++) if(!D[L[i]]) out[L[i]]=new Date(ta+(tb-ta)*(w1>w0?(w(i)-w0)/(w1-w0):(i-i0)/(i1-i0))).toISOString().slice(0,10)}
   return out}
 function msSpreadable(){return Object.keys(msGaps()).length>0}
 function msOn(){return MS.filter(([id,n,st])=>S.project.stages[st]&&(id!=='exist'||S.project.renovation))}
@@ -2607,8 +2612,8 @@ function vLodB(){
   const head=`<thead><tr><th></th><th>Parameter</th><th>Needed for</th><th class="num">From LOD</th><th>What a valid value looks like</th></tr></thead>`;
   const chk=[['prelim100','Preliminary design 100%','200',100],['final50','Final design 50%',t.fin,50],['final90','Final design 90%',t.fin,90],['final100','Final design 100%',t.fin,100]].concat(t.ho?[['handover','Asset information handover',t.ho,100]]:[]);
   return `<h2>Element requirements</h2><p class="lead"><span>The heart of the contract: for each kind of element, what must be modelled and which data it must carry at each level of development.</span> <span>The list follows from the BIM uses you chose. For example, accurate lighting makes light fixtures ask for lumen output and the photometric file.</span>${LODS.includes('500')?` <span>A field-verified as-built adds the installed model and serial number at LOD 500.</span>`:''} <span>You can remove suggestions or add your own.</span></p>
-  <p class="note">${LB.C.length} element types, ${Object.keys(LB.P).length} parameters. Parameter names come from IFC 4.3 property sets and COBie field names. LOD descriptions are our own wording, organized like the BIMForum LOD Specification (which may be cited but not copied). Which BIM use needs which parameter is our own judgement, still to be validated with practitioners.</p>
-  <div class="sec" id="lbTop"><h3>What you decide here</h3><p class="sub">Nothing, unless you want to. These requirements already follow from your BIM uses in step 4 and the levels in step 5. Open an element type below only to change what it must carry.</p>${sumLodB()}</div>
+  <details class="more lbsrc"><summary>Where these requirements come from</summary><p class="note">${LB.C.length} element types, ${Object.keys(LB.P).length} parameters. Parameter names come from IFC 4.3 property sets and COBie field names. LOD descriptions are our own wording, organized like the BIMForum LOD Specification (which may be cited but not copied). Which BIM use needs which parameter is our own judgement, still to be validated with practitioners.</p></details>
+  <div class="sec" id="lbTop"><h3>What you decide here</h3><p class="sub">Nothing, unless you want to. These requirements already follow from your BIM uses in step 4 and the levels in step 5. Open an element type below only to change what it must carry.</p>${sumLodB(true)}</div>
   <div class="lbsplit"><aside class="lbside" aria-label="Element types">${lbSide()}</aside><div class="lbmain" id="lbMain">
   ${(()=>{const o=lbOrder(), k=o.findIndex(x=>x.id===L.cat), pv=k>0?o[k-1]:null, nx=k>=0&&k<o.length-1?o[k+1]:null; return `<p class="crumb lbnav" id="lbNav">${pv?`<button type="button" class="linkbtn" data-lbnx="${pv.id}"><span>Previous:</span> <span>${esc(pv.n)}</span></button>`:''}${nx?` · <button type="button" class="linkbtn" data-lbnx="${nx.id}"><span>Next:</span> <span>${esc(nx.n)}</span> ›</button>`:''}</p>`})()}
   <p class="crumb"><span>Selected:</span> <b>${esc(c.n)}</b>${t.row?` · <span>Its row in the LOD matrix:</span> <button type="button" class="linkbtn" data-step="5"><span>${esc(t.row.dn)}</span> › <span>${esc(t.row.en)}</span></button>`:''}${lbEdits(L.cat)?` · <span class="chip on">${lbEdits(L.cat)} edits</span> <button type="button" class="linkbtn" id="lbResetAll">Back to the OpenBEP defaults</button>`:''}</p>
@@ -3281,11 +3286,11 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.lcell!=null){const k=t.dataset.lcell; LCELL=(LCELL===k&&!t.dataset.lckeep)?'':k; render(true); return}
   if(t.dataset.lcset!=null){const [k,v]=t.dataset.lcset.split(':'); lcSet(k,v); save(); render(true); return}
   if(t.dataset.lcuse){S.step=4; save(); render(); setTimeout(()=>goId('use-'+t.dataset.lcuse),50)}});
-function sumLodB(){let P; try{P=spProject()}catch(e){return ''} const by={}; const add=(x,k)=>{const c=x.c, o=by[c.id]=by[c.id]||{c,n:0,u:0}; o[k]++}; P.out.forEach(x=>add(x,'n')); P.cus.forEach(x=>add(x,'u'));
+function sumLodB(inPage){let P; try{P=spProject()}catch(e){return ''} const by={}; const add=(x,k)=>{const c=x.c, o=by[c.id]=by[c.id]||{c,n:0,u:0}; o[k]++}; P.out.forEach(x=>add(x,'n')); P.cus.forEach(x=>add(x,'u'));
   // A compact view of every element type (none hidden): name and how many parameters it carries; each one opens it in the split view above.
   const E=Object.values(by).sort((a,b)=>(b.n+b.u)-(a.n+a.u)||tr_(a.c.n).localeCompare(tr_(b.c.n))), tot=E.reduce((x,e)=>x+e.n+e.u,0), own=E.reduce((x,e)=>x+e.u,0), ed=E.filter(e=>lbEdits(e.c.id)).length, cur=lbState().cat;
   return E.length?`<div class="gtiles"><div class="gtile"><b>${E.length}</b><span>Element types</span></div><div class="gtile"><b>${tot}</b><span>Parameters to deliver, all element types</span></div><div class="gtile${own?' good':''}"><b>${own}</b><span>Added by this project</span></div><div class="gtile"><b>${ed}</b><span>Element types edited</span></div></div>
-  <p class="glab">Parameters each element type must carry at its target LOD. Click one to see and edit it.</p><div class="lbgl">${E.map(e=>`<button type="button" class="lbgi${e.c.id===cur?' on':''}" data-lbsel="${e.c.id}"><span>${esc(e.c.n)}</span><b class="mono">${e.n+e.u}</b></button>`).join('')}</div>`:'<p class="empty">No element requirements yet.</p>'}
+  ${inPage?'':`<p class="glab">Parameters each element type must carry at its target LOD. Click one to see and edit it.</p><div class="lbgl">${E.map(e=>`<button type="button" class="lbgi${e.c.id===cur?' on':''}" data-lbsel="${e.c.id}"><span>${esc(e.c.n)}</span><b class="mono">${e.n+e.u}</b></button>`).join('')}</div>`}`:'<p class="empty">No element requirements yet.</p>'}
 function sumTeam(){return preAward()?'':orgChart()} /* before award the role chart above is the only chart */
 function sumInfo(){const N=expNeeds(), sw=(S.sw||{}).rows||{}, c=S.comm||{};
   return `<div class="flow"><div class="fmaster"><b>Native models</b><span>The contractual master</span></div><div class="farrow" aria-hidden="true"></div>
@@ -5639,6 +5644,9 @@ function foldSecs(){const secs=[...document.querySelectorAll('#main > .sec')].fi
     if(fs.length) bits.push(trf('[a] of [b] filled',{a:fill,b:fs.length})); if(cb.length) bits.push(trf('[a] of [b] ticked',{a:tk,b:cb.length}));
     if(bits.length){const p=document.createElement('p'); p.className='fsum'; p.setAttribute('data-notr','1'); p.textContent=bits.join(' · '); h.after(p)}})}
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('h3.fh'); if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); setFold(h,!h.parentElement.classList.contains('fold'))}});
+// Long steps (4, 6, 7 run past 10,000 px on a phone): a round button brings you back to the step's top.
+window.addEventListener('scroll',()=>{const b=document.getElementById('toTop'); if(b) b.classList.toggle('on',window.scrollY>1600)},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#toTop')){const m=document.getElementById('main'); window.scrollTo({top:m?Math.max(0,m.getBoundingClientRect().top+window.scrollY-60):0,behavior:'smooth'})}});
 function setFold(h,closed){S.fold=S.fold||{}; S.fold[h.dataset.fk]=closed; h.parentElement.classList.toggle('fold',closed); h.setAttribute('aria-expanded',String(!closed)); save(); if(!closed) wrapSels()}
 // A table that fits its width grows with the page, so its header sticks to the page; a wider one scrolls sideways.
 let TFO=null; // Phone: edit tables become one card per row; each cell carries its (translated) column name for the label above it.
