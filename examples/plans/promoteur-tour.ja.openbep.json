@@ -246,7 +246,7 @@
    "role": "coord",
    "firm": 0,
    "skill": "senior",
-   "pct": 50,
+   "pct": 100,
    "proof": "BIMコーディネーション4件（高層住宅）",
    "email": "i.plourde@example.com",
    "phone": "514-555-0157",
@@ -271,7 +271,7 @@
    "role": "coord",
    "firm": 2,
    "skill": "inter",
-   "pct": 100,
+   "pct": 15,
    "proof": "BIMコーディネーション2件（高層住宅）",
    "email": "r.vezina@example.com",
    "phone": "514-555-0160",
@@ -297,7 +297,7 @@
    "firm": 0,
    "skill": "inter",
    "pct": 100,
-   "proof": "モデル作成8件（高層住宅）",
+   "proof": "モデル作成2件（高層住宅）",
    "email": "",
    "phone": "",
    "yrs": 5,
@@ -329,7 +329,7 @@
    "firm": 2,
    "skill": "inter",
    "pct": 100,
-   "proof": "モデル作成4件（高層住宅）",
+   "proof": "モデル作成3件（高層住宅）",
    "email": "",
    "phone": "",
    "yrs": 6,
@@ -361,7 +361,7 @@
    "firm": 2,
    "skill": "senior",
    "pct": 50,
-   "proof": "エネルギー・気候の検討8件（高層住宅）",
+   "proof": "エネルギー解析5件（高層住宅）",
    "email": "s.desrosiers@example.com",
    "phone": "514-555-0169",
    "yrs": 10,
@@ -425,7 +425,7 @@
    "firm": 0,
    "skill": "inter",
    "pct": 10,
-   "proof": "レンダリングとレビュー8件（高層住宅）",
+   "proof": "レンダリングとレビュー3件（高層住宅）",
    "email": "e.guay@example.com",
    "phone": "514-555-0181",
    "yrs": 6,
@@ -441,7 +441,7 @@
    "firm": 6,
    "skill": "senior",
    "pct": 45,
-   "proof": "資産データ7件（高層住宅）",
+   "proof": "資産データ5件（高層住宅）",
    "email": "l.marcoux@example.com",
    "phone": "514-555-0184",
    "yrs": 11,
@@ -457,7 +457,7 @@
    "firm": 2,
    "skill": "inter",
    "pct": 25,
-   "proof": "資産データ5件（高層住宅）",
+   "proof": "資産データ3件（高層住宅）",
    "email": "v.rahmani@example.com",
    "phone": "514-555-0187",
    "yrs": 7,
@@ -505,7 +505,7 @@
    "firm": 1,
    "skill": "inter",
    "pct": 25,
-   "proof": "BIMコーディネーション7件（高層住宅）",
+   "proof": "BIMコーディネーション3件（高層住宅）",
    "email": "y.simard@example.com",
    "phone": "514-555-0196",
    "yrs": 6,
@@ -521,10 +521,26 @@
    "firm": 3,
    "skill": "inter",
    "pct": 25,
-   "proof": "BIMコーディネーション5件（高層住宅）",
+   "proof": "BIMコーディネーション3件（高層住宅）",
    "email": "g.poirier@example.com",
    "phone": "514-555-0199",
    "yrs": 6,
+   "yrsTool": 6,
+   "test": "pass",
+   "sample": "good",
+   "refs": "sat",
+   "cv": true
+  },
+  {
+   "name": "N. Girard",
+   "role": "coord",
+   "firm": 0,
+   "skill": "inter",
+   "pct": 40,
+   "proof": "BIMコーディネーション3件（高層住宅）",
+   "email": "n.girard@example.com",
+   "phone": "514-555-0102",
+   "yrs": 7,
    "yrsTool": 6,
    "test": "pass",
    "sample": "good",
@@ -601,7 +617,7 @@
   {
    "role": "土木技術者",
    "name": "土木設計会社（例）",
-   "disc": "外構、キャンパスのインフラへの接続、雨水",
+   "disc": "外構、自治体のインフラへの接続、雨水",
    "contact": "N. Thibault",
    "email": "n.thibault@example.com",
    "phone": "514-555-0139",
@@ -1112,17 +1128,6 @@
     "ifc": true
    }
   },
-  "interfaces": {
-   "tool": "自治体、配電事業者、通信事業者とのインターフェース台帳。各サイクルでモデル上で確認",
-   "by": "f3",
-   "chk": "owner",
-   "due": "prelim50",
-   "qa": "各インターフェースに担当者、期日、関係するモデル要素を設定する",
-   "cont": "",
-   "fmts": {
-    "native": true
-   }
-  },
   "commission": {
    "tool": "共通データ環境上で設備システムに紐づけた試験報告書",
    "by": "f5",
@@ -1146,7 +1151,7 @@
    }
   },
   "asbuilt": {
-   "tool": "施工者の変更から作成した記録モデル。壁と天井を閉じる前に隠蔽部の設備を確認",
+   "tool": "施工者の変更を反映した竣工モデル。壁と天井を閉じる前に隠蔽部の設備を確認",
    "by": "contractor",
    "chk": "owner",
    "due": "subst",
@@ -1186,28 +1191,6 @@
    "chk": "owner",
    "due": "handover",
    "qa": "実施設計90%の前に、運用担当者がモデル上で保守動線を確認する",
-   "cont": "",
-   "fmts": {
-    "native": true
-   }
-  },
-  "monitor": {
-   "tool": "メーターの位置と名称をモデルに記載",
-   "by": "f2",
-   "chk": "owner",
-   "due": "handover",
-   "qa": "",
-   "cont": "",
-   "fmts": {
-    "native": true
-   }
-  },
-  "security": {
-   "tool": "消防署向けに表示した人命安全関連の要素",
-   "by": "f2",
-   "chk": "owner",
-   "due": "handover",
-   "qa": "",
    "cont": "",
    "fmts": {
     "native": true

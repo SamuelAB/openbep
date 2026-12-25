@@ -127,7 +127,7 @@ def titled_org(P, who, org):
 
 PROOF = {   # role: the kind of experience, in three languages
     'bimm': ('BIM management', 'Gestion BIM', 'BIMマネジメント'), 'coord': ('BIM coordination', 'Coordination BIM', 'BIMコーディネーション'),
-    'mod': ('Modelling', 'Modélisation', 'モデル作成'), 'energy': ('Energy or climate studies', 'Études d’énergie ou de climat', 'エネルギー・気候の検討'),
+    'mod': ('Modelling', 'Modélisation', 'モデル作成'), 'energy': ('Energy modelling', 'Modélisation énergétique', 'エネルギー解析'),
     'code': ('Code reviews', 'Analyses de code', '法規の確認'), 'est': ('Estimates from the model', 'Estimations tirées de la maquette', 'モデルからの積算'),
     'integ': ('Commissioning', 'Mise en service', 'コミッショニング'), 'viz': ('Renderings and review sessions', 'Rendus et séances de revue', 'レンダリングとレビュー'),
     'fm': ('Asset data', 'Données d’actifs', '資産データ'), 'sec': ('Information security', 'Sécurité de l’information', '情報セキュリティ'),
@@ -136,8 +136,11 @@ PROOF = {   # role: the kind of experience, in three languages
 
 def proof(P, x, sector, k):
     r = PROOF[x['role']]
-    n = 2 + (k * 5 + k // 3 + len(sector[0])) % 7
-    return t3(P['lang'], f'{r[0]}, {n} projects ({sector[0]})', f'{r[1]}, {n} projets ({sector[1]})', f'{r[2]}{n}件（{sector[2]}）')
+    # A count a reader can believe: it grows with the person's years, and nobody has more than one project every two years.
+    n = min(2 + (k * 5 + k // 3 + len(sector[0])) % 7, max(1, (x.get('yrs') or 4) // 2))
+    if x.get('skill') == 'junior' and x.get('proof'):
+        return x['proof']   # a junior keeps the line written for them ("Première coordination BIM")
+    return t3(P['lang'], f'{r[0]}, {n} project{"s" if n > 1 else ""} ({sector[0]})', f'{r[1]}, {n} projet{"s" if n > 1 else ""} ({sector[1]})', f'{r[2]}{n}件（{sector[2]}）')
 
 
 def cast_people(P, pr, ex):
@@ -173,6 +176,11 @@ def cast_people(P, pr, ex):
         if team and ex in TEAMS:
             x['name'] = t3(P['lang'], *TEAMS[ex][0 if x['firm'] == 0 else 1])
         x['phone'] = '' if team else c.phone()
+        # Experience that adds up: never more years on the tool than in the trade, and a senior has at least eight years.
+        if x.get('yrsTool', 0) > x.get('yrs', 0):
+            x['yrs'] = x['yrsTool'] + 2
+        if x.get('skill') == 'senior' and 0 < x.get('yrs', 0) < 8:
+            x['yrs'] = 8 + k % 5
         if pr.get('sector') and ex not in KEEP_PROOF:
             x['proof'] = proof(P, x, pr['sector'], k)
         if P['project'].get('sensitivity') not in (None, 'public', 'normal'):
@@ -340,6 +348,11 @@ PR = {
 }
 
 
+# What the gallery card of an example says about its people; staff() must not repair it (examples/tools/check_stories.py checks both ways).
+NO_COORD = {'electricite-poste': (2,), 'transports-pont': (1,)}   # "has modellers but no BIM coordinator": the firm's index
+COORD_PCT = {('promoteur-tour', 2): 15}                          # "only 6 hours a week of BIM coordination"
+
+
 def staff(P, ex):
     """Weekly hours that answer the plan's own estimate, instead of one team's hours copied everywhere.
 
@@ -363,7 +376,7 @@ def staff(P, ex):
     have = {str(x['firm']) for x in ppl if x['role'] == 'coord'}
     if ex != 'us-retail-store':
         for i in range(len(P['firms'])):
-            if share(i, 'des') and str(i) not in have:
+            if share(i, 'des') and str(i) not in have and i not in NO_COORD.get(ex, ()):
                 add_person(P, i, 'coord', 10)
     for x in ppl:
         if x['firm'] == 'c' and x['role'] == 'scan':   # the surveyor works for the civil or survey firm, not for a contractor yet to be named
@@ -374,6 +387,9 @@ def staff(P, ex):
     for x in list(ppl):
         if x['role'] != 'coord' or (ex, x['skill']) == ('css-ecole', 'junior'):   # the story: one day a week
             continue
+        if (ex, x['firm']) in COORD_PCT:   # the story: this firm gives too few hours
+            x['pct'] = COORD_PCT[(ex, x['firm'])]
+            continue
         s = share(x['firm'], 'des')
         if ex == 'us-retail-store' and x['firm'] == 0:   # the story: the architect coordinates for the engineers too
             s += share(1, 'des') + share(2, 'des')
@@ -383,6 +399,18 @@ def staff(P, ex):
             add_person(P, x['firm'], 'coord', up(h / 2))
             h /= 2
         x['pct'] = up(h) if s else 20   # the builder's own coordinator checks the others
+    if ex in NO_COORD or any(k[0] == ex for k in COORD_PCT):
+        # The hours the short firm does not give are carried by the lead firm's coordinators, so the plan still covers its own estimate.
+        short = 1.1 * (need.get('coord', 0) + extra) - sum(x['pct'] * hrs / 100 for x in ppl if x['role'] == 'coord')
+        lead = [x for x in ppl if x['role'] == 'coord' and x['firm'] == 0]
+        while short > 0 and lead:
+            for x in lead:
+                add = min(100 - x['pct'], up(short / len(lead), 5))
+                x['pct'] += add
+                short -= add * hrs / 100
+            if short > 0:
+                add_person(P, 0, 'coord', 5)
+                lead = [ppl[-1]]
     for r in {x['role'] for x in ppl} - {'coord', 'mod'}:
         who = [x for x in ppl if x['role'] == r]
         tot = sum(x['pct'] for x in who) or 1
