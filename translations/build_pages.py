@@ -247,7 +247,9 @@ def main():
         master = open(os.path.join(ROOT, p), encoding='utf-8').read()
         for lang in langs:
             table = {norm(r['en']): r[lang] for r in rows if r.get(lang)}
-            us = [k for k in units(master) if k]
+            # Count only what this language's page shows: blocks marked not:<lang> (English first) stay out.
+            shown = re.sub(r'<!--not:%s-->.*?<!--/not:%s-->' % (lang, lang), '', master, flags=re.S)
+            us = [k for k in units(shown) if k]
             if sum(k in table for k in us) * 2 < len(us):
                 continue  # language column not started for this page (a few strings shared with other pages don't count)
             missing = set()
