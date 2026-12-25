@@ -127,7 +127,7 @@ def titled_org(P, who, org):
 
 PROOF = {   # role: the kind of experience, in three languages
     'bimm': ('BIM management', 'Gestion BIM', 'BIMマネジメント'), 'coord': ('BIM coordination', 'Coordination BIM', 'BIMコーディネーション'),
-    'mod': ('Modelling', 'Modélisation', 'モデル作成'), 'energy': ('Energy or climate studies', 'Études d’énergie ou de climat', 'エネルギー・気候の検討'),
+    'mod': ('Modelling', 'Modélisation', 'モデル作成'), 'energy': ('Energy modelling', 'Modélisation énergétique', 'エネルギー解析'),
     'code': ('Code reviews', 'Analyses de code', '法規の確認'), 'est': ('Estimates from the model', 'Estimations tirées de la maquette', 'モデルからの積算'),
     'integ': ('Commissioning', 'Mise en service', 'コミッショニング'), 'viz': ('Renderings and review sessions', 'Rendus et séances de revue', 'レンダリングとレビュー'),
     'fm': ('Asset data', 'Données d’actifs', '資産データ'), 'sec': ('Information security', 'Sécurité de l’information', '情報セキュリティ'),
@@ -136,8 +136,11 @@ PROOF = {   # role: the kind of experience, in three languages
 
 def proof(P, x, sector, k):
     r = PROOF[x['role']]
-    n = 2 + (k * 5 + k // 3 + len(sector[0])) % 7
-    return t3(P['lang'], f'{r[0]}, {n} projects ({sector[0]})', f'{r[1]}, {n} projets ({sector[1]})', f'{r[2]}{n}件（{sector[2]}）')
+    # A count a reader can believe: it grows with the person's years, and nobody has more than one project every two years.
+    n = min(2 + (k * 5 + k // 3 + len(sector[0])) % 7, max(1, (x.get('yrs') or 4) // 2))
+    if x.get('skill') == 'junior' and x.get('proof'):
+        return x['proof']   # a junior keeps the line written for them ("Première coordination BIM")
+    return t3(P['lang'], f'{r[0]}, {n} project{"s" if n > 1 else ""} ({sector[0]})', f'{r[1]}, {n} projet{"s" if n > 1 else ""} ({sector[1]})', f'{r[2]}{n}件（{sector[2]}）')
 
 
 def cast_people(P, pr, ex):
@@ -173,6 +176,11 @@ def cast_people(P, pr, ex):
         if team and ex in TEAMS:
             x['name'] = t3(P['lang'], *TEAMS[ex][0 if x['firm'] == 0 else 1])
         x['phone'] = '' if team else c.phone()
+        # Experience that adds up: never more years on the tool than in the trade, and a senior has at least eight years.
+        if x.get('yrsTool', 0) > x.get('yrs', 0):
+            x['yrs'] = x['yrsTool'] + 2
+        if x.get('skill') == 'senior' and 0 < x.get('yrs', 0) < 8:
+            x['yrs'] = 8 + k % 5
         if pr.get('sector') and ex not in KEEP_PROOF:
             x['proof'] = proof(P, x, pr['sector'], k)
         if P['project'].get('sensitivity') not in (None, 'public', 'normal'):

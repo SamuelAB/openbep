@@ -85,6 +85,8 @@ jobs:
         run: node montreal/tools/test_plan.js && node montreal/tools/test_plan.js --plan bibliotheque
       - name: Example plans are up to date with their generator
         run: python3 examples/tools/make_examples.py --check
+      - name: Each example's story holds together (dates, people, firms, card claims, three languages)
+        run: python3 examples/tools/check_stories.py --check
       - name: Every example plan opens with 0 blocking issues and simulates a dashboard
         run: node examples/tools/test_examples.js
       - name: Example pages show what their plans say (facts, LOD matrix, teams)
