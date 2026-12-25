@@ -19,6 +19,52 @@
 <link rel="stylesheet" href="../../why/why.css?v=35818b28">
 <link rel="stylesheet" href="../ai.css?v=e5e448b1">
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
+<style>
+/* /ai/ additions of 25 Dec 2026. Classes prefixed aix-. */
+.aix-clauses{list-style:none;counter-reset:aixc;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.aix-clauses>li{counter-increment:aixc;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.aix-clauses h3{margin:0;font-size:1.02rem;line-height:1.3}
+.aix-clauses h3::before{content:counter(aixc) ". ";color:var(--accent)}
+.aix-clauses p{margin:0}
+.aix-clauses details{font-size:.92rem;color:var(--muted)}
+.aix-clauses summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
+.aix-clauses .aix-go{margin-top:auto;padding-top:6px;font-weight:600;font-size:.95rem}
+.aix-ex{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);background:var(--surface)}
+.aix-ex>h4{margin:0 0 8px;font-size:1rem}
+.aix-ex p{margin:8px 0}
+.aix-say{margin:8px 0;padding:10px 12px;border-radius:var(--r);background:var(--sunk)}
+.aix-say b{display:block;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.aix-say.aix-wrong{background:var(--bad-soft)}
+.aix-ex table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+.aix-ex .tbl-wrap{overflow-x:auto;max-width:100%}
+.aix-ex{min-width:0;overflow:hidden}
+.aix-ex th,.aix-ex td{text-align:left;vertical-align:top;padding:6px 6px;border-bottom:1px solid var(--line)}
+.aix-ex th{font-weight:600;background:var(--sunk)}
+.aix-no{color:var(--bad);font-weight:600}
+.aix-yes{color:var(--good);font-weight:600}
+.aix-stops{margin:10px auto 20px;max-width:680px}
+.aix-stops li{margin:6px 0}
+.ai-ill .aix-firm{fill:var(--sunk);stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5}
+.ai-ill .aix-rt{fill:none;stroke:var(--bad);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.ai-ill .aix-rt.aix-maybe{stroke-dasharray:3 3.4}
+.ai-ill .aix-copy rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.ai-ill .aix-copy path{fill:none;stroke:var(--bad);stroke-width:1.2}
+.ai-ill .aix-nb circle{fill:var(--ink)}
+.ai-ill.aix-path .aix-nb text{fill:var(--surface);font-size:16px;font-weight:700}
+.ai-ill.aix-path text{font-size:17px}
+@media (prefers-reduced-motion: no-preference){
+  .ai-ill .aix-r1{animation:aix-r1 14s linear infinite}
+  .ai-ill .aix-r4{animation:aix-r4 14s linear infinite}
+  .ai-ill .aix-c3{animation:aix-c3 14s linear infinite}
+  .ai-ill .aix-c4{animation:aix-c4 14s linear infinite}
+  .ai-ill .aix-c5{animation:aix-c5 14s linear infinite}
+}
+@keyframes aix-r1{0%,6%{stroke-dashoffset:100}32%,100%{stroke-dashoffset:0}}
+@keyframes aix-r4{0%,38%{stroke-dashoffset:100}52%,100%{stroke-dashoffset:0}}
+@keyframes aix-c3{0%,32%{opacity:0}37%,100%{opacity:1}}
+@keyframes aix-c4{0%,52%{opacity:0}57%,100%{opacity:1}}
+@keyframes aix-c5{0%,62%{opacity:0}70%,100%{opacity:1}}
+</style>
 </head>
 <body>
 <!-- English is the master. Translate only after Sam has reviewed the English (see ai/README.md). -->
@@ -257,7 +303,8 @@
       <tr><td data-i18n><b>Adobe Acrobat</b></td><td data-i18n>Assistant IA et résumés génératifs, activés par défaut.<sup><a href="#s13">13</a></sup></td><td data-i18n>Non précisé dans les pages consultées.</td><td data-i18n><b>Par utilisateur, oui; par projet, non documenté.</b> Chaque utilisateur peut décocher l’option des fonctions d’IA générative dans les préférences. Adobe indique que les administrateurs peuvent retirer l’accès à des équipes ou à des organisations, mais la page consultée ne donne pas la marche à suivre.<sup><a href="#s13">13</a></sup></td></tr>
       <tr><td data-i18n><b>Microsoft 365 Copilot</b> (Teams, SharePoint, Word, Outlook)</td><td data-i18n>Copilot Chat, les agents, Copilot dans les réunions Teams et Copilot dans les applications de bureautique.<sup><a href="#s15">15</a></sup></td><td data-i18n>Les services infonuagiques de Microsoft. Certains modèles viennent de fournisseurs externes : certains fonctionnent selon les conditions de protection des données de Microsoft, d’autres selon leurs propres conditions. Un administrateur gère l’accès aux deux.<sup><a href="#s15">15</a></sup></td><td data-i18n><b>Par site SharePoint, en partie.</b> Le réglage « Restrict content from Microsoft Copilot » garde les fichiers d’un site hors des réponses de Copilot et de la recherche à l’échelle de l’organisation, et retire les boutons Copilot du site. Il ne change pas qui peut ouvrir les fichiers, et Copilot peut quand même résumer un fichier qu’un utilisateur a ouvert. Il exige une licence Copilot et SharePoint Advanced Management. Si chaque projet a son propre site, c’est ce qui se rapproche le plus d’un réglage par projet, mais Microsoft le présente comme un contrôle temporaire pendant la révision des autorisations, et sur de très grands sites, il peut prendre plus d’une semaine à s’appliquer.<sup><a href="#s14">14</a></sup></td></tr>
       <tr><td data-i18n><b>Procore</b></td><td data-i18n>Procore AI et ses agents, qui lisent les documents et les outils du projet.<sup><a href="#s16">16</a></sup></td><td data-i18n>Non précisé dans la page consultée.<sup><a href="#s16">16</a></sup></td><td data-i18n><b>Par projet, au choix d’un administrateur.</b> Un administrateur de l’entreprise active Procore AI et choisit les projets qu’il indexe. Procore précise qu’une fois un projet indexé, « ça ne peut pas être annulé ». La page consultée ne décrit pas comment le désactiver par la suite.<sup><a href="#s16">16</a></sup></td></tr>
-      <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><td data-i18n>Assistant IA, en version bêta.<sup><a href="#s17">17</a></sup></td><td data-i18n>Un service infonuagique; l’endroit où il s’exécute n’est pas précisé.<sup><a href="#s17">17</a></sup></td><td data-i18n><b>Non documenté.</b> L’Assistant fonctionne seulement avec les licences par abonnement liées à un Graphisoft ID; les licences perpétuelles à clé ne l’ont pas.<sup><a href="#s17">17</a></sup></td></tr>
+      <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><td data-i18n>Assistant IA, en version bêta.<sup><a href="#s17">17</a></sup></td>
+<td data-i18n>Un service infonuagique; l’endroit où il s’exécute n’est pas précisé.<sup><a href="#s17">17</a></sup></td><td data-i18n><b>Non documenté.</b> L’Assistant fonctionne seulement avec les licences par abonnement liées à un Graphisoft ID; les licences perpétuelles à clé ne l’ont pas.<sup><a href="#s17">17</a></sup></td></tr>
     </tbody>
   </table>
   </div>
@@ -317,7 +364,7 @@
   </svg>
   <figcaption data-i18n>L’IA locale : une exportation va du poste de travail à la machine d’IA de la firme et revient, sans jamais quitter le bâtiment. Une personne vérifie le résultat.</figcaption></figure>
 
-  <h2 class="hi hi-plan" id="clauses" data-i18n>Ce que le plan d’exécution BIM devrait dire</h2>
+  <h2 class="hi hi-plan" id="clauses" data-nofold data-i18n>Ce que le plan d’exécution BIM devrait dire</h2>
   <p data-i18n>Voici la formulation de PEB ouvert. Adaptez-la avec votre avocat. Le <a href="../../app/bep-builder.html?lang=fr">générateur de PEB</a> présente chacune de ces clauses comme une case à cocher dans Contrat et finances, sous « Utilisation de l’IA sur les données du projet », et imprime dans le plan celles que vous choisissez.</p>
   <figure class="ai-ill ai-clauses">
   <svg aria-hidden="true" viewBox="0 0 520 244" role="presentation">

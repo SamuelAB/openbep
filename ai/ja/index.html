@@ -19,6 +19,52 @@
 <link rel="stylesheet" href="../../why/why.css?v=35818b28">
 <link rel="stylesheet" href="../ai.css?v=e5e448b1">
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
+<style>
+/* /ai/ additions of 25 Dec 2026. Classes prefixed aix-. */
+.aix-clauses{list-style:none;counter-reset:aixc;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.aix-clauses>li{counter-increment:aixc;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.aix-clauses h3{margin:0;font-size:1.02rem;line-height:1.3}
+.aix-clauses h3::before{content:counter(aixc) ". ";color:var(--accent)}
+.aix-clauses p{margin:0}
+.aix-clauses details{font-size:.92rem;color:var(--muted)}
+.aix-clauses summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
+.aix-clauses .aix-go{margin-top:auto;padding-top:6px;font-weight:600;font-size:.95rem}
+.aix-ex{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);background:var(--surface)}
+.aix-ex>h4{margin:0 0 8px;font-size:1rem}
+.aix-ex p{margin:8px 0}
+.aix-say{margin:8px 0;padding:10px 12px;border-radius:var(--r);background:var(--sunk)}
+.aix-say b{display:block;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.aix-say.aix-wrong{background:var(--bad-soft)}
+.aix-ex table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+.aix-ex .tbl-wrap{overflow-x:auto;max-width:100%}
+.aix-ex{min-width:0;overflow:hidden}
+.aix-ex th,.aix-ex td{text-align:left;vertical-align:top;padding:6px 6px;border-bottom:1px solid var(--line)}
+.aix-ex th{font-weight:600;background:var(--sunk)}
+.aix-no{color:var(--bad);font-weight:600}
+.aix-yes{color:var(--good);font-weight:600}
+.aix-stops{margin:10px auto 20px;max-width:680px}
+.aix-stops li{margin:6px 0}
+.ai-ill .aix-firm{fill:var(--sunk);stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5}
+.ai-ill .aix-rt{fill:none;stroke:var(--bad);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.ai-ill .aix-rt.aix-maybe{stroke-dasharray:3 3.4}
+.ai-ill .aix-copy rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.ai-ill .aix-copy path{fill:none;stroke:var(--bad);stroke-width:1.2}
+.ai-ill .aix-nb circle{fill:var(--ink)}
+.ai-ill.aix-path .aix-nb text{fill:var(--surface);font-size:16px;font-weight:700}
+.ai-ill.aix-path text{font-size:17px}
+@media (prefers-reduced-motion: no-preference){
+  .ai-ill .aix-r1{animation:aix-r1 14s linear infinite}
+  .ai-ill .aix-r4{animation:aix-r4 14s linear infinite}
+  .ai-ill .aix-c3{animation:aix-c3 14s linear infinite}
+  .ai-ill .aix-c4{animation:aix-c4 14s linear infinite}
+  .ai-ill .aix-c5{animation:aix-c5 14s linear infinite}
+}
+@keyframes aix-r1{0%,6%{stroke-dashoffset:100}32%,100%{stroke-dashoffset:0}}
+@keyframes aix-r4{0%,38%{stroke-dashoffset:100}52%,100%{stroke-dashoffset:0}}
+@keyframes aix-c3{0%,32%{opacity:0}37%,100%{opacity:1}}
+@keyframes aix-c4{0%,52%{opacity:0}57%,100%{opacity:1}}
+@keyframes aix-c5{0%,62%{opacity:0}70%,100%{opacity:1}}
+</style>
 </head>
 <body>
 <!-- English is the master. Translate only after Sam has reviewed the English (see ai/README.md). -->
@@ -127,10 +173,12 @@
   </svg>
   <figcaption data-i18n>ばらばらな名前がひとつのOpenBEPパラメータに対応付けられます。人が各行にチェックを付け、自信のない行は対応付けないままです。</figcaption></figure>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-info" data-i18n>AIが単独でしてはいけないこと</h2>
   <ul>
     <li data-i18n>成果物の承認、署名、押印、マイルストーンの受け入れ。</li>
     <li data-i18n>耐火性能、荷重、製品の型番など、どの文書にも裏付けのない値をモデルに書き込むこと。</li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n>指名された人の承認なしに共有モデルを変更したり、CDEに公開したりすること。</li>
     <li data-i18n>自分が書いたDynamoやPythonなどのスクリプトを中央モデルで実行すること。指名された人がスクリプトを読み、まず切り離したコピーで実行します。</li>
     <li data-i18n>法適合の判断、支払い、入札の採点、クレームを決めること。資料は準備できますが、決めるのは人です。</li>
@@ -146,6 +194,7 @@
   <p data-i18n>BIMプロジェクトでは5つのリスクが現れます。それぞれに計画書で求められる簡単な管理策があり、見落としがないよう5つすべてをここに挙げます。</p>
   <h3 data-i18n>1. 自信満々の誤った値</h3>
   <p data-i18n>生成AIは<q>自信をもって述べられているが、誤った、または虚偽の内容</q>を作ることがあり、米国国立標準技術研究所はこれをコンファビュレーション、多くの人はハルシネーションと呼んでいます。<sup><a href="#s3">3</a></sup>モデルでは、もっともらしい耐火性能や存在しない製品番号として現れます。<strong>管理策：</strong>AIが入力する値はすべて出典文書を示すか、人が入力するまで空のままにします。耐火性能や荷重などの安全に関わる値はすべて確認し、それ以外の値はマイルストーンごとに抜き取りで確認します。</p>
+<!--not:fr--><!--/not:fr-->
   <h3 data-i18n>2. 確認なしに動くエージェント</h3>
   <p data-i18n>モデル、CDE、メールアカウントにつながったAIエージェントは、答えるだけでなく行動もできます。大規模言語モデルを使ったアプリケーションの主要リスクをまとめたOWASPのリストは、これを「過剰な権限」と呼んでいます。<sup><a href="#s4">4</a></sup><strong>管理策：</strong>各ツールには作業に必要な権限だけを与えます。既定では読み取りだけで、共有モデルへの変更は指名された人の承認を待ちます。</p>
   <figure class="ai-ill ai-agent">
@@ -181,6 +230,7 @@
   <figcaption data-i18n>PDFの中の隠れた一行が、エージェントに何かを送らせようとします。ハーネスは読み取りと提案しか許さず、提案は人が確認します。</figcaption></figure>
   <h3 data-i18n>4. プロジェクトの外に出るデータ</h3>
   <p data-i18n>モデル、セキュリティ区域の平面図、名簿を公開のAIサービスに貼り付けると、そのサービスに送られます。製品と設定によっては、受け取った内容を保存したり、モデルの学習に使ったりするサービスもあります。<strong>管理策：</strong>計画書は、モデリング、CDE、オフィス、会議のソフトに組み込まれたAI機能も含めて各ツールを挙げ、そのデータがどこへ行くかを書きます。会社はプロジェクトデータで学習する設定をすべて切り、サービスがデータをどれだけの期間保存するかを確認します。</p>
+<!--not:fr--><!--/not:fr-->
   <figure class="ai-ill ai-leak">
   <svg aria-hidden="true" viewBox="0 0 520 240" role="presentation">
     <path class="path" d="M136 96 C190 96 190 54 240 54 H416"/><path class="route badr d-bad" pathLength="100" d="M136 96 C190 96 190 54 240 54 H322"/><path class="wire" d="M136 146 C160 146 156 190 176 190 M200 190 H226"/><path class="path" d="M292 190 H422"/><path class="route good d-good" pathLength="100" d="M292 190 H422"/><g><rect class="solid" x="20" y="72" width="116" height="98" rx="4"/><path class="wall" d="M32 84 H124 V158 H32 Z"/><path class="ln" d="M80 84 V118 M80 132 V158 M32 120 H56 M68 120 H80 M68 120 V108"/><path class="thin" d="M56 120 a12 12 0 0 1 12 -12"/></g><g class="d-pub"><path class="cloud" transform="translate(-6 8)" d="M444 60 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g><g class="d-th"><rect class="strip" x="275" y="41" width="30" height="26" rx="3"/><path class="z-badl" d="M281 47 H299 V61 H281 Z M290 47 V55"/></g><g class="d-x"><path class="xmark" d="M332 48 L344 60 M344 48 L332 60"/></g><path class="solid" d="M174 177 H206 L195 190 V204 L185 199 V190 Z"/><rect class="solid" x="226" y="166" width="66" height="48" rx="4"/><path class="grid" d="M226 178 H292 M226 190 H292 M226 202 H292"/><path class="z-keep" d="M234 172 H276 M234 196 H268"/><path class="thin dash" d="M234 184 H272 M234 208 H264"/><g class="d-cut"><path class="z-keep z-gone" d="M234 184 H272 M234 208 H264"/></g><path class="cloud lit" transform="translate(-8 138)" d="M444 60 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/><g class="d-csv"><g class="pl tok"><rect x="360" y="177" width="54" height="26" rx="13"/><text x="387" y="195.2">CSV</text></g></g><g class="d-chk"><circle class="okc" cx="498" cy="162" r="9"/><path class="ok" d="M494.04 162.54 l2.97 3.24 l5.22 -6.57"/></g><g class="d-spk"><path class="spark" d="M428 214 Q428 222 436 222 Q428 222 428 230 Q428 222 420 222 Q428 222 428 214Z"/></g><rect class="z-trk" x="444" y="214" width="34" height="16" rx="8"/><rect class="z-trk on d-on" x="444" y="214" width="34" height="16" rx="8"/><circle class="z-knob d-knob" cx="452" cy="222" r="5.5"/>
@@ -208,6 +258,7 @@
   </svg>
   <figcaption data-i18n>人が承認すると、AIによる変更がv3を作ります。それが誤りだとわかったら、チームはv2の内容を新しい版v4として戻し、v3は履歴に残ります。</figcaption></figure>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-globe" data-i18n>プロジェクトデータの行き先</h2>
   <p data-i18n>AIツールごとに、どのコンピューターがプロジェクトデータを見るのかを尋ねてください。計画書は4つの答えからひとつを選びます。</p>
   <ul>
@@ -240,6 +291,7 @@
   </svg>
   <figcaption data-i18n>AIツールが動く3つの場所：承認されたサービス、発注者の国にあるサービス、会社自身のコンピューター。機密性の非常に高いプロジェクトでは、最後のものだけが使えます。</figcaption></figure>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-layers" id="tools" data-nofold data-i18n>ソフトにすでに入っているAI</h2>
   <p data-i18n>プロジェクトで使われるAIのほとんどは、独立したチャット画面ではありません。チームがすでに使っているモデリング、PDF、CDE、オフィスのソフトの中に、多くはアップデートで有効になった状態で入ってきます。だから「AIは使ってよい」「AIは使ってはいけない」と言うだけでは足りません。計画書はツールごとに、そのツールにどんなAIがあり、そのAIがプロジェクトデータをどこへ送り、管理者がプロジェクト単位でそれを切れるかを書く必要があります。</p>
   <figure class="ai-ill ai-tools">
@@ -257,7 +309,9 @@
       <tr><td data-i18n><b>Adobe Acrobat</b></td><td data-i18n>AIアシスタントと生成要約。既定で有効です。<sup><a href="#s13">13</a></sup></td><td data-i18n>確認したページには記載がありません。</td><td data-i18n><b>ユーザー単位は可能、プロジェクト単位は説明なし。</b>各ユーザーが環境設定で生成AI機能を有効にする項目のチェックを外せます。Adobeは管理者がチームや組織のアクセスを取り消せるとしていますが、確認したページには手順がありません。<sup><a href="#s13">13</a></sup></td></tr>
       <tr><td data-i18n><b>Microsoft 365 Copilot</b>（Teams、SharePoint、Word、Outlook）</td><td data-i18n>Copilot Chat、エージェント、Teams会議のCopilot、オフィスアプリ内のCopilot。<sup><a href="#s15">15</a></sup></td><td data-i18n>Microsoftのクラウドサービス。一部のモデルは外部の事業者のもので、Microsoftのデータ保護条件で動くものと、それぞれの事業者の条件で動くものがあります。どちらへのアクセスも管理者が管理します。<sup><a href="#s15">15</a></sup></td><td data-i18n><b>SharePointサイト単位で一部可能。</b>「Restrict content from Microsoft Copilot」は、サイトのファイルをCopilotの回答と組織全体の検索から外し、サイトからCopilotのボタンを消します。ファイルを開ける人は変わらず、ユーザーが開いているファイルはCopilotが要約できます。Copilotのライセンスと SharePoint Advanced Management が必要です。プロジェクトごとにサイトがあるなら、これがプロジェクト単位の設定に最も近いものですが、Microsoftはこれをアクセス権の見直し中の一時的な管理策と説明しており、非常に大きなサイトでは適用に1週間以上かかることがあります。<sup><a href="#s14">14</a></sup></td></tr>
       <tr><td data-i18n><b>Procore</b></td><td data-i18n>Procore AIとそのエージェント。プロジェクトの文書とツールを読みます。<sup><a href="#s16">16</a></sup></td><td data-i18n>確認したページには記載がありません。<sup><a href="#s16">16</a></sup></td><td data-i18n><b>プロジェクト単位で、管理者が選ぶ。</b>会社の管理者がProcore AIを有効にし、インデックスするプロジェクトを選びます。Procoreは、プロジェクトが一度インデックスされると「元に戻せない」としています。確認したページには、その後に無効にする方法は書かれていません。<sup><a href="#s16">16</a></sup></td></tr>
-      <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><td data-i18n>AIアシスタント（ベータ版）。<sup><a href="#s17">17</a></sup></td><td data-i18n>クラウドサービス。どこで動くかは書かれていません。<sup><a href="#s17">17</a></sup></td><td data-i18n><b>説明なし。</b>アシスタントはGraphisoft IDに紐付いたサブスクリプションライセンスでのみ使え、キーによる永久ライセンスにはありません。<sup><a href="#s17">17</a></sup></td></tr>
+      <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><!--not:fr--><!--/not:fr-->
+<td data-i18n>AIアシスタント（ベータ版）。<sup><a href="#s17">17</a></sup></td>
+<td data-i18n>クラウドサービス。どこで動くかは書かれていません。<sup><a href="#s17">17</a></sup></td><td data-i18n><b>説明なし。</b>アシスタントはGraphisoft IDに紐付いたサブスクリプションライセンスでのみ使え、キーによる永久ライセンスにはありません。<sup><a href="#s17">17</a></sup></td></tr>
     </tbody>
   </table>
   </div>
@@ -274,8 +328,10 @@
     <path class="ln" d="M30 50 H490"/><g class="pl ver"><rect x="103" y="10" width="54" height="26" rx="13"/><text x="130" y="28.2">v2</text></g><path class="thin" d="M130 36 V50"/><path class="ln" d="M290 50 V12"/><path class="soft" d="M290 12 H310 L304.5 19 L310 26 H290 Z"/><g class="pl ver"><rect x="423" y="10" width="54" height="26" rx="13"/><text x="450" y="28.2">v3</text></g><path class="thin" d="M450 36 V50"/><g class="k-dot"><circle class="dot" cx="130" cy="50" r="6.5"/></g><rect class="solid" x="40" y="72" width="400" height="144" rx="8"/><path class="grid" d="M40 108 H440 M40 144 H440 M40 180 H440 M100 72 V216 M230 72 V216 M290 72 V216 M350 72 V216"/><rect class="z-trk" x="243" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="251" cy="90" r="5.5"/><rect class="z-trk" x="303" y="82" width="34" height="16" rx="8"/><rect class="z-trk on " x="303" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="329" cy="90" r="5.5"/><g transform="translate(14 25.2) scale(.8)" class="z-sm"><path class="solid" d="M70 111.5 L83 118 V134 L70 140.5 L57 134 V118 Z"/><path class="ln" d="M57 118 L70 124.5 L83 118 M70 124.5 V140.5"/></g><path class="spark" d="M118 119 Q118 126 125 126 Q118 126 118 133 Q118 126 111 126 Q118 126 118 119Z"/><path class="bars" d="M136 126 H212"/><circle class="z-cell" cx="260" cy="126" r="5.5"/><g class="k-t k-t1"><circle class="okc" cx="395" cy="126" r="9"/><path class="ok" d="M391.04 126.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 32.4) scale(.8)" class="z-sm"><path class="solid" d="M59 148 H75 L81 154 V176 H59 Z"/><path class="thin" d="M64 159 H76 M64 165 H76 M64 171 H72"/></g><path class="spark" d="M118 155 Q118 162 125 162 Q118 162 118 169 Q118 162 111 162 Q118 162 118 155Z"/><path class="bars" d="M136 162 H212"/><circle class="z-cell" cx="260" cy="162" r="5.5"/><g class="k-t k-t2"><circle class="okc" cx="395" cy="162" r="9"/><path class="ok" d="M391.04 162.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 39.6) scale(.8)" class="z-sm"><path class="solid" d="M56 187 H66 L69 191 H84 V210 H56 Z"/><path class="thin" d="M56 196 H84"/></g><path class="spark" d="M118 191 Q118 198 125 198 Q118 198 118 205 Q118 198 111 198 Q118 198 118 191Z"/><path class="bars" d="M136 198 H212"/><circle class="z-cell" cx="320" cy="198" r="5.5"/><g class="k-t k-t3"><circle class="okc" cx="395" cy="198" r="9"/><path class="ok" d="M391.04 198.54 l2.97 3.24 l5.22 -6.57"/></g><g class="k-mag"><circle class="z-lens" cx="260" cy="126" r="13"/><path class="z-hand" d="M270 136 L280 146"/></g><g><circle class="solid" cx="482" cy="189" r="7"/><path class="solid" d="M470 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g>
   </svg>
   <figcaption data-i18n>ツールとAI設定の一覧は、ソフトのアップデートのたびと各マイルストーンで、1行ずつ確認し直します。</figcaption></figure>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n><a href="../../app/bep-builder.html?lang=ja">BEP Builder</a>には、「プロジェクトデータへのAIの利用」にこのための一覧があります。各ツール、そのAI機能、ルール、無効にする方法です。計画書に印刷されます。</p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-building" data-i18n>ローカルAI：データを外に出してはいけないとき</h2>
   <p data-i18n>ローカルAIとは、モデルが会社自身のワークステーションやサーバー、または発注者のものの上で動くことです。オフラインで構成すれば、外部のサービスには何も送りません。実際にそうなっているか確認してください。テレメトリ、Web検索、クラウドへの切り替えを無効にし、機密性の高いプロジェクトではツールのインターネット接続を遮断します。誰でもダウンロードして動かせるオープンウェイトで公開されている高性能なモデルがいくつもあり、16 GBのメモリを持つワークステーションで動くものもあります。<sup><a href="#s7">7</a></sup></p>
   <h3 data-i18n>適している場合</h3>
@@ -295,6 +351,7 @@
   </ul>
   <p data-i18n><strong>導入するには：</strong>ガイド<a href="../local/ja/">「社内にローカルAIを導入する」</a>が、ハードウェア、オープンウェイトのモデルと建築の作業で試験されたこと、会社自身の文書の使い方、フックと制限、インターネット接続、社内でひとつのモデルを共有する方法を扱っています。</p>
   <h3 data-i18n>計画書でそれを求める方法</h3>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>BEP Builderの「契約と費用」のステップで、「プロジェクトデータをAIで処理できる場所」を「企業または発注者が所有する、または自社の施設内で運用するコンピューター上のローカルモデルのみ」に設定します。各社は「AIとセキュリティ」のステップで自社のツールを申告します。BEP Builderは申告したツールがルールに反する会社に印を付け、入札評価はこのルールを合否の基準として挙げます。</p>
   <figure class="ai-ill ai-local">
   <svg aria-hidden="true" viewBox="0 0 520 246" role="presentation">
@@ -317,13 +374,16 @@
   </svg>
   <figcaption data-i18n>ローカルAI：書き出しデータがワークステーションから社内のAI用マシンへ行って戻り、建物の外には出ません。人が結果を確認します。</figcaption></figure>
 
-  <h2 class="hi hi-plan" id="clauses" data-i18n>BIM実行計画書に書くべきこと</h2>
+<!--not:fr--><!--/not:fr-->
+  <h2 class="hi hi-plan" id="clauses" data-nofold data-i18n>BIM実行計画書に書くべきこと</h2>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>以下はOpenBEPの文案です。弁護士とともに調整してください。<a href="../../app/bep-builder.html?lang=ja">BEP Builder</a>では、「契約と費用」の「プロジェクトデータへのAIの利用」にこれらをそれぞれチェックできる条項として用意し、選んだものを計画書に印刷します。</p>
   <figure class="ai-ill ai-clauses">
   <svg aria-hidden="true" viewBox="0 0 520 244" role="presentation">
     <path class="solid" d="M160 12 H342 L360 30 V232 H160 Z"/><path class="ln" d="M342 12 V30 H360"/><path class="bars" d="M182 34 H252"/><circle class="ghostc" cx="184" cy="58" r="7"/><path class="bars z-b5" d="M203 58 H330"/><g class="p-t" style="--i:0"><circle class="okc" cx="184" cy="58" r="7.5"/><path class="ok" d="M180.7 58.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="78" r="7"/><path class="bars z-b5" d="M203 78 H312"/><g class="p-t" style="--i:1"><circle class="okc" cx="184" cy="78" r="7.5"/><path class="ok" d="M180.7 78.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="98" r="7"/><path class="bars z-b5" d="M203 98 H336"/><g class="p-t" style="--i:2"><circle class="okc" cx="184" cy="98" r="7.5"/><path class="ok" d="M180.7 98.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="118" r="7"/><path class="bars z-b5" d="M203 118 H300"/><g class="p-t" style="--i:3"><circle class="okc" cx="184" cy="118" r="7.5"/><path class="ok" d="M180.7 118.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="138" r="7"/><path class="bars z-b5" d="M203 138 H326"/><g class="p-t" style="--i:4"><circle class="okc" cx="184" cy="138" r="7.5"/><path class="ok" d="M180.7 138.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="158" r="7"/><path class="bars z-b5" d="M203 158 H318"/><g class="p-t" style="--i:5"><circle class="okc" cx="184" cy="158" r="7.5"/><path class="ok" d="M180.7 158.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="178" r="7"/><path class="bars z-b5" d="M203 178 H306"/><g class="p-t" style="--i:6"><circle class="okc" cx="184" cy="178" r="7.5"/><path class="ok" d="M180.7 178.45 l2.475 2.7 l4.35 -5.475"/></g><path class="ln" d="M236 218 H342"/><path class="ln acc p-sig" pathLength="100" d="M244 212 c5 -16 10 -16 11 -3 c1 9 8 -12 13 -6 c4 5 6 9 12 2 c5 -6 9 -6 13 -1 q8 7 24 -3"/><g><circle class="solid" cx="408" cy="191" r="7"/><path class="solid" d="M396 218 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g><rect class="soft" x="44" y="176" width="48" height="48" rx="10"/><path class="spark" d="M68 187 Q68 200 81 200 Q68 200 68 213 Q68 200 55 200 Q68 200 68 187Z"/></g><path class="thin dash" d="M94 206 H114 M138 206 H156"/><path class="xmark" d="M120 200 L132 212 M132 200 L120 212"/>
   </svg>
   <figcaption data-i18n>AIの条項は1つずつチェックして計画書に入れます。計画書に署名するのは人で、AIではありません。</figcaption></figure>
+<!--not:fr--><!--/not:fr-->
   <ol class="steps">
     <li data-i18n><strong>申告したツール。</strong>各社は、プロジェクトデータに使うすべてのAIツールを、モデリング、CDE、オフィス、会議のソフトに組み込まれたAI機能も含めて計画書に挙げ、用途、アクセスできるもの、データの行き先を書きます。新しいツールは、使う前に発注者の書面による承認が必要です。</li>
     <li data-i18n><strong>動かしてよい場所。</strong>プロジェクトデータは計画書が許す場所にだけ行きます。計画書に載り発注者が承認したサービスならどれでも、発注者の国にあるサービスだけ、ローカルモデルだけ、またはAIを使わない、のいずれかです。</li>
@@ -339,8 +399,10 @@
     <li data-i18n><strong>データの漏えい。</strong>AIツールを通じたプロジェクトデータの漏えいは、ただちに発注者のBIM担当者に報告し、計画書のセキュリティインシデントの手順に沿って対応します。</li>
     <li data-i18n><strong>誤った変更。</strong>AIツールが共有モデルに加えた誤った変更は、発注者のBIM担当者に報告し、元に戻し、課題ログに記録します。</li>
   </ol>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>BEP Builderの「AIとセキュリティ」のステップでは、実務の詳細を加えます。各社のツール、その作業、モデルへのアクセス、データの行き先、出力を確認する人、そして最小権限、ハーネス、範囲を限ったトークン、ロールバックなどの安全対策です。入札評価でそれらを採点できます。AIの利用全体に正式な枠組みを求める会社は、AIのマネジメントシステム規格ISO/IEC 42001に従うことができます。<sup><a href="#s5">5</a></sup></p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-owner" data-i18n>発注者へ：今の立ち位置</h2>
   <p data-i18n>他者にAIを求める前に、発注者は自らの準備度を評価できます。<a href="../../maturity/?lang=ja#a-ai">発注者のBIM成熟度自己評価</a>には「AIの利用とルール」という領域があります。その段階は「AIツールが使ってよいかどうか、誰も言っていない」から、職員が読んだ1ページのルール、一覧にして数えているAIの用途、実際のプロジェクトひとつで試してから採用する新しい用途まであります。ほとんどの発注者は、このページのルールから始め、ひとつのプロジェクトでひとつの作業を試すのがよいでしょう。</p>
   <figure class="ai-ill ai-ladder">
@@ -364,6 +426,7 @@
 
   <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
   <p class="note" data-i18n>以下のリンクはすべて2026年12月9日に開いて確認しました。引用は原文からの翻訳です。</p>
+<!--not:fr--><!--/not:fr-->
   <ol class="sources">
     <li id="s1"><span data-i18n>カナダ財務委員会事務局、</span> <a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/guide-use-generative-ai.html"><cite>Guide on the use of generative artificial intelligence</cite></a>, <span data-i18n>第2版：GCが管理していないツールに機微な情報や個人情報を入力しないこと、生成された内容を正式なものと見なさないこと。</span></li>
     <li id="s2"><span data-i18n>ケベック州、</span> <a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1"><cite>Act respecting the protection of personal information in the private sector</cite></a>, CQLR c. P-39.1, <span data-i18n>第17条（個人情報をケベック州外へ提供する前のプライバシー影響評価と書面による合意）。</span></li>

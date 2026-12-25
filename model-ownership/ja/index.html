@@ -74,6 +74,61 @@
   @keyframes own-chk{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
   @keyframes own-fam{0%,8%{opacity:0;transform:translateY(-10px)}18%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
   @keyframes own-lk{0%,28%{opacity:0}40%,92%{opacity:.8}100%{opacity:0}}
+  /* 25 Dec 2026: clause cards, law table, two concrete drawings, Go further */
+  .own-words{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+  .own-tall{max-width:440px}
+  .own-tall .tok text,.own-tall .ghost text,.own-tall .rowt{font-size:12px}
+  .own-ill .sm{font:600 12px var(--f-body);fill:var(--muted)}
+  .own-ill .wall{fill:none;stroke:var(--ink);stroke-width:5}
+  .own-ill .wsel{stroke:var(--accent);stroke-width:5}
+  .own-ill .wwas{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+  .own-ill .wold{fill:none;stroke:var(--muted);stroke-width:5;opacity:.4}
+  .own-ill .wnew{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:100;stroke-dashoffset:0}
+  .own-ill .hd{fill:var(--surface);stroke:var(--accent);stroke-width:1.6}
+  .own-ill .keep rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+  .own-ill .keep text{fill:var(--ink);font:600 12px var(--f-body);text-anchor:middle}
+  .own-ill .mvA{transform:translateX(60px)}
+  .own-ill .chkA,.own-ill .chkB{opacity:1}
+  .own-ill .tB{transform:translateX(236px)}
+  @media (prefers-reduced-motion: no-preference){
+    .own-ill .mvA{animation:own-mv 14s ease-in-out infinite}
+    .own-ill .chkA{animation:own-chka 14s ease-in-out infinite}
+    .own-ill .rd1{animation:own-rd1 14s linear infinite}
+    .own-ill .rd2{animation:own-rd2 14s linear infinite}
+    .own-ill .tB{animation:own-tb 12s ease-in-out infinite}
+    .own-ill .chkB{animation:own-chkb 12s ease-in-out infinite}
+  }
+  @keyframes own-mv{0%,16%{transform:none}32%,94%{transform:translateX(60px)}100%{transform:none}}
+  @keyframes own-chka{0%,32%{opacity:0}38%,94%{opacity:1}100%{opacity:0}}
+  @keyframes own-rd1{0%,16%{stroke-dashoffset:100}72%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+  @keyframes own-rd2{0%,72%{stroke-dashoffset:100}86%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+  @keyframes own-tb{0%,14%{transform:none;opacity:1}50%,92%{transform:translateX(236px);opacity:1}97%{transform:translateX(236px);opacity:0}100%{transform:none;opacity:0}}
+  @keyframes own-chkb{0%,50%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}
+  table.own-tbl{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.95rem}
+  table.own-tbl th,table.own-tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.own-tbl th{font:600 .9rem var(--f-display);background:var(--sunk)}
+  table.own-tbl td:first-child{width:19%}
+  table.own-tbl td:last-child{width:27%}
+  @media (max-width:760px){
+    table.own-tbl,table.own-tbl tbody,table.own-tbl tr,table.own-tbl td{display:block;width:auto}
+    table.own-tbl thead{display:none}
+    table.own-tbl tr{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px;margin:0 0 12px}
+    table.own-tbl td{border:0;padding:4px 0}
+    table.own-tbl td:first-child,table.own-tbl td:last-child{width:auto}
+    table.own-tbl td:nth-child(n+2)::before{display:block;font:600 .78rem var(--f-display);color:var(--muted);margin-top:6px}
+    table.own-tbl td:nth-child(2)::before{content:"Default rule today"}
+    table.own-tbl td:nth-child(3)::before{content:"What to write"}
+  }
+  ol.own-clauses{list-style:none;padding:0;margin:16px 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  ol.own-clauses>li{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  ol.own-clauses h3{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  ol.own-clauses .own-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:600 .9rem var(--f-body);display:inline-flex;align-items:center;justify-content:center}
+  ol.own-clauses p{margin:0}
+  ol.own-clauses .own-does{font-weight:600}
+  ol.own-clauses .own-word{font-size:.93rem;padding-left:12px;border-left:3px solid var(--line)}
+  ol.own-clauses .own-go{margin-top:auto;padding-top:4px;font-weight:600;font-size:.92rem}
+  @media (max-width:760px){ol.own-clauses{grid-template-columns:1fr}}
+  details.own-more ul{margin-top:0}
 </style>
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
 <link rel="stylesheet" href="../../assets/chibi.css?v=21a04458">
@@ -119,6 +174,7 @@
   <figcaption data-i18n>モデルを作成した会社がネイティブファイルを建物の所有者に渡し、所有者は次のチームに引き継ぐことができます。</figcaption>
   </figure>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-bulb" data-i18n>要点</h2>
   <ul>
     <li data-i18n>発注者が設計費を払うので、各マイルストーンと引渡し時に、発注者がネイティブモデル全体を受け取ります。これは入札時に示す契約条件なので、どの応札者も事前に知り、価格に織り込みます。</li>
@@ -149,7 +205,9 @@
   </ul>
   <p data-i18n>ケベック州の公共発注者もこの方向に進んでいます。2026年のBIM要求事項テンプレートは、公共発注者を最終的にすべてのBIM最終成果物の所有者と位置づけています。著作権の譲渡かライセンスかの選択は各契約に委ね、発注者が求められる形式の一つとしてネイティブ形式を挙げています。<sup><a href="#s3">3</a></sup></p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-book" data-i18n>現在の法令と標準契約の内容</h2>
+<!--not:fr--><!--/not:fr-->
   <ul>
     <li data-i18n><strong>原則として、著作権は作者に帰属する。</strong>カナダ著作権法では、著作権はまず作者に帰属します（第13条第1項）。従業員が雇用主のために作った著作物は、別段の合意がない限り雇用主に帰属します（第13条第3項）。したがって契約に定めがなければ、各設計会社は通常、自社が作成した部分の著作権を持ちます。国王（政府）または政府省庁の指示や管理の下で作成された著作物は特例で、作者との別段の合意がない限り著作権は政府に帰属しえます（第12条）。その適用範囲は弁護士に確認すべき問題です。<sup><a href="#s1">1</a></sup></li>
     <li data-i18n><strong>契約は書面でそれを変えられる。</strong>著作権の譲渡や独占的ライセンスの付与は、権利者またはその代理人が署名した書面でなければ有効になりません（第13条第4項、第7項）。それ以外のライセンスは書面なしでも成立しえますが、その範囲が誰にもわからなくなるので、書面にしてください。著作者人格権（氏名を表示する権利と、作品の同一性を損なう変更に異議を述べる権利）は譲渡できませんが、放棄できます（第14.1条第2項）。発注者のためにされた放棄は、発注者が雇う人々も援用できます（第14.1条第4項）。<sup><a href="#s1">1</a></sup>ファイルを持つことと著作権を持つことは別のことです。契約は両方を扱う必要があります。</li>
@@ -159,8 +217,10 @@
   </ul>
   <p data-i18n>新しい法律は必要ありません。必要なのは、発注者がすべての入札にこの条件を書き込み、モデルの変更や建物の増築を除外するライセンスを受け入れるのをやめることです。</p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-export" data-i18n>「IFCしか送りません」</h2>
   <p data-i18n>自社の成果を取られることを恐れて、ネイティブモデルの代わりにIFCファイルや他のオープン形式を提案する会社があります。その懸念は理解できます。しかし、その対応では解決しません。</p>
+<!--not:fr--><!--/not:fr-->
   <ul>
     <li data-i18n><strong>書き出しデータはコピーであり、作業ファイルではない。</strong>多くの会社が使うソフトでは、IFCファイルを開くと新しいモデルが作られ、設計チームが作ったファミリ、ビュー、シートの多くは編集できる形では戻りません。次のチームは結局作り直すことになります。<a href="../../formats/ja/">ファイル形式では曖昧なBIMは解決しない理由を見る。</a></li>
     <li data-i18n><strong>書き出しデータは設計を守らない。</strong>形状とデータはIFCファイルに入っていますし、図面にはいずれにせよ設計が表れています。書き出しデータが隠すのは、会社の作業用コンテンツ、つまりファミリ、ビュー設定、集計表です。これは正当な懸念で、以下の節で答えます。しかし、まさにそのコンテンツこそ、次のチームが建物の作業を続けるのに必要なものです。</li>
@@ -169,6 +229,7 @@
   </ul>
   <p data-i18n>共有を減らす他の方法も同じです。2022年のあるRevitアドインの発表にあるように、<q>知的財産をRVTファイルの中に保持したまま</q>軽い調整用ファイル（NWC）を共有するツールがあります。<sup><a href="#s6">6</a></sup>設計中の会社間では役に立ちます。しかし、発注者への引渡しではありません。</p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-lock" data-i18n>設計会社が保持するもの</h2>
   <ul>
     <li data-i18n><strong>発注者がライセンスを選ぶなら、著作権。</strong>発注者は改修のために著作権を必要としません。ケベック州の文言が示すように、建物の生涯にわたる使用、変更、再利用をカバーするライセンスで十分です。</li>
@@ -176,6 +237,7 @@
     <li data-i18n><strong>ノウハウ。</strong>会社は自社の詳細、ファミリ、手法を他のプロジェクトで使い続けられます。ケベック州のテンプレートは公共発注者グループの優先行動を参照しています。権利が譲渡される場合でも、作者が自分のモデル要素を再利用することを制限しない非独占ライセンスを作者に与えるというものです。<sup><a href="#s3">3</a></sup>納品モデルに含まれないテンプレート、スクリプト、詳細ライブラリは会社に残ります。</li>
     <li data-i18n><strong>契約に定めれば、他者の変更の責任は負わない。</strong>下の条項6では、モデルを変更したチームがその変更に責任を負い、元の会社の責任は、計画に記載された詳細度（各要素がどれだけ完成し信頼できるか）までの、自社が納品したものに限られます。ケベック州の文言はすでに、契約に別段の定めがない限り、どの当事者も共有するデータを保証しないとしています。<sup><a href="#s2">2</a></sup></li>
   </ul>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>契約に残すべきでないのは、発注者が自分の建物を変更する前に最初の会社の同意を得なければならないという条件です。発注者の次のチームによる改修は模倣ではありません。それこそがモデルに費用を払った理由です。</p>
 
   <figure class="own-ill">
@@ -208,6 +270,7 @@
   </ul>
   <p data-i18n>つまり、モデル全体を送る会社は、事務所のすべてを送るわけではありません。送るのは建物と、発注者が求めたデータです。</p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-layers" data-i18n>共有ライブラリが懸念の大部分を取り除く</h2>
   <p data-i18n>設計会社が知的財産と呼ぶものの多くは、ファミリ（モデルを構成する再利用可能なRevitの部品）にあります。何年もかけて作ったドア、窓、設備、壁タイプです。都市、州、あるいは業界全体が、承認された活用に必要なパラメータだけを持つ、よくできた標準ファミリのオープンライブラリを公開すれば、その部分の懸念は小さくなります。公開ファミリで作る会社には守るべき独自のものがなく、改修チームも戸惑うことなく引き継げます。</p>
 
@@ -236,6 +299,7 @@
 
   <h2 class="hi hi-plan" data-i18n>契約に書くこと</h2>
   <p data-i18n>弁護士と調整して使う、私たちの文言です。BEP Builderの「契約と費用」ステップには、その一部がチェックできる条項としてすでに入っていますが、まだすべてではありません。</p>
+<!--not:fr--><!--/not:fr-->
   <ol class="steps">
     <li data-i18n><strong>成果物。</strong>各社は、合意したソフトとバージョンで、計画の各マイルストーンと引渡し時に、完全なネイティブモデルを納品します。特定のBIM活用が必要とする書き出しと、記録保管用のオープン形式のコピーも添えます。協力事務所のモデルも含み、計画に記載がある場合は施工者のモデルも含みます。各社は同じ条件を下請契約にも書き込みます。<sup><a href="#s2">2</a></sup></li>
     <li data-i18n><strong>整理されたデータ。</strong>各納品の前に、各社は承認されたどのBIM活用にも不要なパラメータを削除します。計画が求めるパラメータは値とともに残します。</li>
@@ -246,6 +310,7 @@
     <li data-i18n><strong>ノウハウ。</strong>設計がこの建物固有のものでない限り、各社は自社の標準詳細、ファミリ、手法を他のプロジェクトで使い続けられます。</li>
     <li data-i18n><strong>セキュリティ。</strong>機密性の高いプロジェクトでは、セキュリティ計画が各モデルを誰が保持し見られるかを定めます。発注者への納品をなくすことはありません。</li>
   </ol>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n><a href="../../app/bep-builder.html?lang=ja">BEP Builderを開き</a>、「契約と費用」でプロジェクトごとに設定してください。</p>
 
   <h2 class="hi hi-quote" data-i18n>実務者の声</h2>

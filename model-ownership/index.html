@@ -74,6 +74,61 @@
   @keyframes own-chk{0%,58%{opacity:0}66%,92%{opacity:1}100%{opacity:0}}
   @keyframes own-fam{0%,8%{opacity:0;transform:translateY(-10px)}18%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
   @keyframes own-lk{0%,28%{opacity:0}40%,92%{opacity:.8}100%{opacity:0}}
+  /* 25 Dec 2026: clause cards, law table, two concrete drawings, Go further */
+  .own-words{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+  .own-tall{max-width:440px}
+  .own-tall .tok text,.own-tall .ghost text,.own-tall .rowt{font-size:12px}
+  .own-ill .sm{font:600 12px var(--f-body);fill:var(--muted)}
+  .own-ill .wall{fill:none;stroke:var(--ink);stroke-width:5}
+  .own-ill .wsel{stroke:var(--accent);stroke-width:5}
+  .own-ill .wwas{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+  .own-ill .wold{fill:none;stroke:var(--muted);stroke-width:5;opacity:.4}
+  .own-ill .wnew{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:100;stroke-dashoffset:0}
+  .own-ill .hd{fill:var(--surface);stroke:var(--accent);stroke-width:1.6}
+  .own-ill .keep rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+  .own-ill .keep text{fill:var(--ink);font:600 12px var(--f-body);text-anchor:middle}
+  .own-ill .mvA{transform:translateX(60px)}
+  .own-ill .chkA,.own-ill .chkB{opacity:1}
+  .own-ill .tB{transform:translateX(236px)}
+  @media (prefers-reduced-motion: no-preference){
+    .own-ill .mvA{animation:own-mv 14s ease-in-out infinite}
+    .own-ill .chkA{animation:own-chka 14s ease-in-out infinite}
+    .own-ill .rd1{animation:own-rd1 14s linear infinite}
+    .own-ill .rd2{animation:own-rd2 14s linear infinite}
+    .own-ill .tB{animation:own-tb 12s ease-in-out infinite}
+    .own-ill .chkB{animation:own-chkb 12s ease-in-out infinite}
+  }
+  @keyframes own-mv{0%,16%{transform:none}32%,94%{transform:translateX(60px)}100%{transform:none}}
+  @keyframes own-chka{0%,32%{opacity:0}38%,94%{opacity:1}100%{opacity:0}}
+  @keyframes own-rd1{0%,16%{stroke-dashoffset:100}72%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+  @keyframes own-rd2{0%,72%{stroke-dashoffset:100}86%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+  @keyframes own-tb{0%,14%{transform:none;opacity:1}50%,92%{transform:translateX(236px);opacity:1}97%{transform:translateX(236px);opacity:0}100%{transform:none;opacity:0}}
+  @keyframes own-chkb{0%,50%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}
+  table.own-tbl{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.95rem}
+  table.own-tbl th,table.own-tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.own-tbl th{font:600 .9rem var(--f-display);background:var(--sunk)}
+  table.own-tbl td:first-child{width:19%}
+  table.own-tbl td:last-child{width:27%}
+  @media (max-width:760px){
+    table.own-tbl,table.own-tbl tbody,table.own-tbl tr,table.own-tbl td{display:block;width:auto}
+    table.own-tbl thead{display:none}
+    table.own-tbl tr{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px;margin:0 0 12px}
+    table.own-tbl td{border:0;padding:4px 0}
+    table.own-tbl td:first-child,table.own-tbl td:last-child{width:auto}
+    table.own-tbl td:nth-child(n+2)::before{display:block;font:600 .78rem var(--f-display);color:var(--muted);margin-top:6px}
+    table.own-tbl td:nth-child(2)::before{content:"Default rule today"}
+    table.own-tbl td:nth-child(3)::before{content:"What to write"}
+  }
+  ol.own-clauses{list-style:none;padding:0;margin:16px 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  ol.own-clauses>li{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  ol.own-clauses h3{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  ol.own-clauses .own-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:600 .9rem var(--f-body);display:inline-flex;align-items:center;justify-content:center}
+  ol.own-clauses p{margin:0}
+  ol.own-clauses .own-does{font-weight:600}
+  ol.own-clauses .own-word{font-size:.93rem;padding-left:12px;border-left:3px solid var(--line)}
+  ol.own-clauses .own-go{margin-top:auto;padding-top:4px;font-weight:600;font-size:.92rem}
+  @media (max-width:760px){ol.own-clauses{grid-template-columns:1fr}}
+  details.own-more ul{margin-top:0}
 </style>
 <link rel="stylesheet" href="../assets/icons.css?v=cead05f0">
 </head>
@@ -118,6 +173,9 @@
   <figcaption data-i18n>The firm that made the model hands the native file to the building's owner, who can pass it on to the next team.</figcaption>
   </figure>
 
+<!--not:fr--><!--not:ja-->
+  <p class="own-words" data-i18n><strong>Three words first.</strong> The <strong>native model</strong> is the file the design team works in, for example a Revit file (.rvt). An <strong>export</strong> is a copy saved in another format, such as IFC (Industry Foundation Classes, an open exchange format). <strong>BIM</strong> (building information modelling) <strong>uses</strong> are the jobs the owner wants the model to do, such as coordination, quantities or maintenance.</p>
+<!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-bulb" data-i18n>The idea in short</h2>
   <ul>
     <li data-i18n>The owner pays for the design, so the owner receives the whole native model at each milestone and at handover. That is part of the contract, written in the tender, so every bidder knows it and prices it before bidding.</li>
@@ -144,7 +202,30 @@
   </ul>
   <p data-i18n>Quebec's public owners are heading this way. Their 2026 template for BIM requirements describes the public owner as, in the end, the owner of all final BIM deliverables. It leaves the choice between assigning the copyright and licensing it to each contract, and lists native formats among the formats an owner may require.<sup><a href="#s3">3</a></sup></p>
 
+<!--not:fr--><!--not:ja-->
+  <details class="more own-more"><summary data-i18n>Go further</summary>
+  <ul>
+    <li data-i18n>Quebec government BIM roadmap, <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf">BIM requirements template</a>, in French: the public owner as owner of the final BIM deliverables (PDF pages 10 and 11).</li>
+    <li data-i18n>Andy Hamer, <a href="https://www.linkedin.com/pulse/who-owns-your-bim-models-data-andy-hamer">Who owns your BIM Models and Data?</a> (2015): an early account of owners finding they did not hold their own data.</li>
+    <li data-i18n>Adam Nicholes, <a href="https://www.linkedin.com/pulse/bim-deliverables-whos-responsibility-adam-nicholes-associate-aia">BIM Deliverable's: Who's responsibility is it?</a> (2015), with the reply that argues the opposite.</li>
+    <li data-i18n><a href="../one-model/">One shared model of the world</a>: what the owner holding the original makes possible later.</li>
+  </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-book" data-i18n>What the law and the standard contracts say today</h2>
+<!--not:fr--><!--not:ja-->
+  <table class="own-tbl">
+    <thead><tr><th data-i18n>Who</th><th data-i18n>Default rule today</th><th data-i18n>What to write</th></tr></thead>
+    <tbody>
+      <tr><td data-i18n><strong>Any owner in Canada, when the contract says nothing</strong></td><td data-i18n>By default, the author owns the copyright. Under Canada's Copyright Act, the copyright first belongs to the author (section 13(1)). When an employee makes the work for an employer, it belongs to the employer, unless they agreed otherwise (section 13(3)). So without a contract term, each design firm normally owns the copyright in the parts it authored. Work prepared under the direction or control of the Crown or a government department is a special case: the copyright can belong to the Crown unless agreed otherwise (section 12). How far that reaches is a question for a lawyer.<sup><a href="#s1">1</a></sup></td><td data-i18n>Do not rely on the default. Deal with the rights in the contract: <a href="#clause-3">clause 3</a>.</td></tr>
+      <tr><td data-i18n><strong>Any owner and firm in Canada that want to change the default</strong></td><td data-i18n>A contract can change it, in writing. Copyright can be assigned, or an exclusive licence granted, only in writing signed by the owner or the owner's agent (sections 13(4) and 13(7)). Other licences can exist without writing, but then nobody knows their limits. Moral rights (the author's right to be named and to object to changes that harm the work's integrity) cannot be assigned but can be waived (section 14.1(2)), and a waiver given to the owner can be relied on by the people the owner hires (section 14.1(4)).<sup><a href="#s1">1</a></sup></td><td data-i18n>Write it down. Owning the file and owning the copyright are two different things, and the contract has to deal with both: the file in <a href="#clause-1">clause 1</a>, the rights in <a href="#clause-3">clause 3</a>, the moral rights in <a href="#clause-4">clause 4</a>.</td></tr>
+      <tr><td data-i18n><strong>Quebec public owners</strong></td><td data-i18n>They have agreed on wording for renovation rights. Their working group's harmonised BIM clauses (GTDOP, version 1.01, approved June 2026) are model wording that each public body adapts and approves. When copyright is not assigned, they give the public owner a non-exclusive, perpetual licence to use and modify the models. In our translation, it covers the right to <q>build, maintain, transform, demolish or rebuild</q> any building made from them, <q>for any purpose related to the project or to the operation of the works</q>. The same clauses ask each firm to waive its moral rights so the owner can use the work fully.<sup><a href="#s2">2</a></sup></td><td data-i18n>Start from their wording and have it approved for your contract. Our <a href="#clause-3">clauses 3</a> and <a href="#clause-4">4</a> cover the same ground.</td></tr>
+      <tr><td data-i18n><strong>The other firms on a Quebec public project</strong></td><td data-i18n>The same clauses already limit them. Other firms on the project get a narrower licence: design, coordination and construction of that project only, within the authorised BIM uses. Any other use is at their own risk.<sup><a href="#s2">2</a></sup> That is the start of the protection firms want: a narrow licence for everyone except the owner. The Quebec text stops short of an express ban on reuse elsewhere.</td><td data-i18n>Add the express ban on reuse for another building: <a href="#clause-5">clause 5</a>.</td></tr>
+      <tr><td data-i18n><strong>A client using the UK Information Protocol as it stands</strong></td><td data-i18n>One widely used standard protocol still limits changes and extensions. When the firm's appointment says nothing else about intellectual property, the UK BIM Framework's Information Protocol (edition 6, 2023) leaves copyright with the firm and gives the client a licence for purposes that include refurbishment and extension. But unless the firm's appointment has been terminated, that licence does not include changing the material without the firm's consent (not to be unreasonably withheld), and it never includes reproducing the firm's designs for any extension of the works.<sup><a href="#s4">4</a></sup> Under these default terms, an owner who wants to extend the building with another firm has to negotiate. That is the structural lag this page is about.</td><td data-i18n>Say in the appointment that the licence covers changing the model and extending the building, with no further consent: <a href="#clause-3">clause 3</a>.</td></tr>
+    </tbody>
+  </table>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <ul>
     <li data-i18n><strong>By default, the author owns the copyright.</strong> Under Canada's Copyright Act, the copyright first belongs to the author (section 13(1)). When an employee makes the work for an employer, it belongs to the employer, unless they agreed otherwise (section 13(3)). So without a contract term, each design firm normally owns the copyright in the parts it authored. Work prepared under the direction or control of the Crown or a government department is a special case: the copyright can belong to the Crown unless agreed otherwise (section 12). How far that reaches is a question for a lawyer.<sup><a href="#s1">1</a></sup></li>
     <li data-i18n><strong>A contract can change that, in writing.</strong> Copyright can be assigned, or an exclusive licence granted, only in writing signed by the owner or the owner's agent (sections 13(4) and 13(7)). Other licences can exist without writing, but then nobody knows their limits, so write it down. Moral rights (the author's right to be named and to object to changes that harm the work's integrity) cannot be assigned but can be waived (section 14.1(2)), and a waiver given to the owner can be relied on by the people the owner hires (section 14.1(4)).<sup><a href="#s1">1</a></sup> Owning the file and owning the copyright are two different things: the contract has to deal with both.</li>
@@ -152,10 +233,52 @@
     <li data-i18n><strong>The same clauses already limit other firms.</strong> Other firms on the project get a narrower licence: design, coordination and construction of that project only, within the authorised BIM uses. Any other use is at their own risk.<sup><a href="#s2">2</a></sup> That is the start of the protection firms want: a narrow licence for everyone except the owner. The Quebec text stops short of an express ban on reuse elsewhere. Our clause 5 below adds one.</li>
     <li data-i18n><strong>One widely used standard protocol still limits changes and extensions.</strong> When the firm's appointment says nothing else about intellectual property, the UK BIM Framework's Information Protocol (edition 6, 2023) leaves copyright with the firm and gives the client a licence for purposes that include refurbishment and extension. But unless the firm's appointment has been terminated, that licence does not include changing the material without the firm's consent (not to be unreasonably withheld), and it never includes reproducing the firm's designs for any extension of the works.<sup><a href="#s4">4</a></sup> Under these default terms, an owner who wants to extend the building with another firm has to negotiate. That is the structural lag this page is about.</li>
   </ul>
+only:fr-->
+<!--only:ja
+  <ul>
+    <li data-i18n><strong>By default, the author owns the copyright.</strong> Under Canada's Copyright Act, the copyright first belongs to the author (section 13(1)). When an employee makes the work for an employer, it belongs to the employer, unless they agreed otherwise (section 13(3)). So without a contract term, each design firm normally owns the copyright in the parts it authored. Work prepared under the direction or control of the Crown or a government department is a special case: the copyright can belong to the Crown unless agreed otherwise (section 12). How far that reaches is a question for a lawyer.<sup><a href="#s1">1</a></sup></li>
+    <li data-i18n><strong>A contract can change that, in writing.</strong> Copyright can be assigned, or an exclusive licence granted, only in writing signed by the owner or the owner's agent (sections 13(4) and 13(7)). Other licences can exist without writing, but then nobody knows their limits, so write it down. Moral rights (the author's right to be named and to object to changes that harm the work's integrity) cannot be assigned but can be waived (section 14.1(2)), and a waiver given to the owner can be relied on by the people the owner hires (section 14.1(4)).<sup><a href="#s1">1</a></sup> Owning the file and owning the copyright are two different things: the contract has to deal with both.</li>
+    <li data-i18n><strong>Quebec's public owners have agreed on wording for renovation rights.</strong> Their working group's harmonised BIM clauses (GTDOP, version 1.01, approved June 2026) are model wording that each public body adapts and approves. When copyright is not assigned, they give the public owner a non-exclusive, perpetual licence to use and modify the models. In our translation, it covers the right to <q>build, maintain, transform, demolish or rebuild</q> any building made from them, <q>for any purpose related to the project or to the operation of the works</q>. The same clauses ask each firm to waive its moral rights so the owner can use the work fully.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>The same clauses already limit other firms.</strong> Other firms on the project get a narrower licence: design, coordination and construction of that project only, within the authorised BIM uses. Any other use is at their own risk.<sup><a href="#s2">2</a></sup> That is the start of the protection firms want: a narrow licence for everyone except the owner. The Quebec text stops short of an express ban on reuse elsewhere. Our clause 5 below adds one.</li>
+    <li data-i18n><strong>One widely used standard protocol still limits changes and extensions.</strong> When the firm's appointment says nothing else about intellectual property, the UK BIM Framework's Information Protocol (edition 6, 2023) leaves copyright with the firm and gives the client a licence for purposes that include refurbishment and extension. But unless the firm's appointment has been terminated, that licence does not include changing the material without the firm's consent (not to be unreasonably withheld), and it never includes reproducing the firm's designs for any extension of the works.<sup><a href="#s4">4</a></sup> Under these default terms, an owner who wants to extend the building with another firm has to negotiate. That is the structural lag this page is about.</li>
+  </ul>
+only:ja-->
   <p data-i18n>None of this needs a new law. It needs owners to write the terms into every tender, and to stop accepting a licence that leaves out changing the model or extending the building.</p>
 
+<!--not:fr--><!--not:ja-->
+  <details class="more own-more"><summary data-i18n>Go further</summary>
+  <ul>
+    <li data-i18n>Government of Canada, <a href="https://laws-lois.justice.gc.ca/eng/acts/c-42/page-3.html">Copyright Act</a>, sections 12 to 14.1: first ownership, assignment in writing, moral rights.</li>
+    <li data-i18n>Quebec public owners (GTDOP), <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/3.3.3_recommandationsclausesbim_gtdop_v1.01.pdf">harmonised BIM contract clauses</a>, version 1.01, in French: the licence and moral-rights wording is on PDF pages 8 and 9.</li>
+    <li data-i18n>Quebec government BIM roadmap, <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf">BIM requirements template</a>, in French: ownership of deliverables and formats, PDF pages 10, 11 and 16.</li>
+    <li data-i18n>UK BIM Framework, <a href="https://imiframework.org/wp-content/uploads/2023/07/Protocols-Pt2-_Ed6.docx">Information Protocol</a>, edition 6 (Word file): clauses 8.2 to 8.5 and the definition of Permitted Purpose.</li>
+  </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-export" data-i18n>“We'll only send the IFC”</h2>
   <p data-i18n>Some firms offer an IFC file, or another open format, instead of the native model, because they fear their work will be taken. The fear is understandable. The answer does not solve it.</p>
+<!--not:fr--><!--not:ja-->
+  <figure class="own-ill own-tall">
+  <svg viewBox="0 0 360 320" aria-hidden="true" focusable="false">
+    <!-- top: native file, the wall is moved -->
+    <g class="tok"><rect x="12" y="10" width="50" height="22" rx="11"/><text x="37" y="25">.rvt</text></g>
+    <text class="sm" x="72" y="26">2036</text>
+    <rect class="wall" x="40" y="46" width="250" height="90"/>
+    <line class="wwas" x1="140" y1="50" x2="140" y2="132"/>
+    <g class="mvA"><line class="wsel" x1="140" y1="46" x2="140" y2="136"/><circle class="hd" cx="140" cy="46" r="5"/><circle class="hd" cx="140" cy="136" r="5"/><text class="rowt" x="150" y="96">W-12</text></g>
+    <g class="chkA"><circle class="okc" cx="324" cy="91" r="12"/><path class="ok" d="M318 91 l5 5 l8 -10"/></g>
+    <path class="thin" d="M12 160 H348"/>
+    <!-- bottom: export only, the room is drawn again -->
+    <g class="ghost"><rect x="12" y="174" width="50" height="22" rx="11"/><text x="37" y="189">IFC</text></g>
+    <text class="sm" x="72" y="190">2036</text>
+    <rect class="wold" x="40" y="210" width="250" height="90"/>
+    <line class="wold" x1="140" y1="210" x2="140" y2="300"/>
+    <path class="wnew rd1" pathLength="100" d="M40 210 H290 V300 H40 Z"/>
+    <path class="wnew rd2" pathLength="100" d="M200 210 V300"/>
+  </svg>
+  <figcaption data-i18n>A worked example: in 2036, a new team has to move partition W-12 in a building handed over in 2026. Top: with the native file (.rvt), they open the model, select the wall and move it, and the tag, sheets and schedules follow. Bottom: with only the IFC export, in the tools most firms use, the walls arrive as a copy without the working set-up behind them, so the team draws the room again before it can change anything.</figcaption>
+  </figure>
+<!--/not:ja--><!--/not:fr-->
   <ul>
     <li data-i18n><strong>An export is a copy, not the working file.</strong> In the tools most firms use, opening an IFC file creates a new model, and most of the families, views and sheets the design team built do not come back in editable form. The next team ends up rebuilding. <a href="../formats/">See why a file format won't fix vague BIM.</a></li>
     <li data-i18n><strong>An export does not protect the design.</strong> The geometry and the data are in the IFC file, and the drawings show the design anyway. What an export hides is the firm's working content: families, view set-ups, schedules. That is a real concern, and the sections below answer it. But that same content is what the next team needs to keep working on the building.</li>
@@ -164,6 +287,15 @@
   </ul>
   <p data-i18n>The same holds for other ways of sharing less. Some tools share a lighter coordination file (NWC) while, as one 2022 Revit add-in announcement puts it, <q>retaining intellectual property within RVT files</q>.<sup><a href="#s6">6</a></sup> That is useful between firms during design. It is not a handover to the owner.</p>
 
+<!--not:fr--><!--not:ja-->
+  <details class="more own-more"><summary data-i18n>Go further</summary>
+  <ul>
+    <li data-i18n><a href="../formats/">Why a file format won't fix vague BIM</a>: what IFC, IDS, BCF and COBie each do, and what is lost in an export.</li>
+    <li data-i18n><a href="../one-model/">Which data counts as official</a> when a model and its copies disagree.</li>
+    <li data-i18n><a href="../app/bep-builder.html?lang=en&amp;step=11">Contract and money in the BEP Builder</a>: list the exports each named use needs, on top of the native model.</li>
+  </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-lock" data-i18n>What the firm still keeps</h2>
   <ul>
     <li data-i18n><strong>Its copyright, if the owner chooses a licence.</strong> The owner does not need the copyright to renovate. A licence that covers use, change and reuse for the life of the building is enough, as Quebec's clauses show.</li>
@@ -171,6 +303,33 @@
     <li data-i18n><strong>Its know-how.</strong> A firm can keep reusing its own details, families and methods on other projects. Quebec's template points to a priority action of the public owners' group: when rights are assigned, give the author a non-exclusive licence that does not limit its reuse of its own model elements.<sup><a href="#s3">3</a></sup> Templates, scripts and detail libraries that are not in the delivered model stay with the firm.</li>
     <li data-i18n><strong>No blame for other people's changes, if the contract says so.</strong> Our clause 6 below makes the team that changes a model answer for its changes, and limits the original firm to what it delivered, up to the level of development (how complete and reliable each element is) the plan states. Quebec's clauses already say no party guarantees the data it shares unless the contract says so.<sup><a href="#s2">2</a></sup></li>
   </ul>
+<!--not:fr--><!--not:ja-->
+  <figure class="own-ill own-tall">
+  <svg viewBox="0 0 360 200" aria-hidden="true" focusable="false">
+    <line class="ground" x1="10" y1="180" x2="350" y2="180"/>
+    <!-- the firm's shelf -->
+    <rect class="shelf" x="14" y="16" width="150" height="164" rx="8"/>
+    <path class="thin" d="M26 58 H152 M26 96 H152 M26 134 H152"/>
+    <g class="keep"><rect x="30" y="28" width="52" height="22" rx="11"/><text x="56" y="43">.rfa</text></g>
+    <g class="keep"><rect x="30" y="66" width="52" height="22" rx="11"/><text x="56" y="81">.rte</text></g>
+    <g class="keep"><rect x="30" y="104" width="52" height="22" rx="11"/><text x="56" y="119">.dyn</text></g>
+    <path class="path" d="M86 155 H262"/>
+    <!-- the owner's building -->
+    <rect class="solid" x="250" y="50" width="84" height="130"/>
+    <path class="thin" d="M264 68h14M286 68h14M308 68h14M264 88h14M286 88h14M308 88h14M264 108h14M286 108h14M308 108h14"/>
+    <g class="chkB"><circle class="okc" cx="292" cy="28" r="12"/><path class="ok" d="M286 28 l5 5 l8 -10"/></g>
+    <g class="tB"><g class="tok"><rect x="30" y="144" width="52" height="22" rx="11"/><text x="56" y="159">.rvt</text></g></g>
+  </svg>
+  <figcaption data-i18n>What moves and what stays. The project model (.rvt) goes to the owner, with the families loaded in it. The firm's own family library (.rfa), project templates (.rte) and scripts (.dyn) stay on its shelf, and the firm keeps using them on other projects.</figcaption>
+  </figure>
+  <details class="more own-more"><summary data-i18n>Go further</summary>
+  <ul>
+    <li data-i18n>Quebec public owners (GTDOP), <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/3.3.3_recommandationsclausesbim_gtdop_v1.01.pdf">harmonised BIM contract clauses</a>, in French: licence to the owner, narrower licence to other firms, no guarantee of shared data (PDF pages 8 and 9).</li>
+    <li data-i18n>Quebec government BIM roadmap, <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf">BIM requirements template</a>, in French: the author keeps a licence to reuse its own model elements (PDF pages 10 and 11).</li>
+    <li data-i18n><a href="../lod/">Levels of development (LOD)</a>: how far a firm answers for each element it delivered.</li>
+  </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
   <p data-i18n>What the contract should not leave in place is a need for the first firm's consent before the owner can change its own building. Renovation by the owner's next team is not copying. It is the reason the model was paid for.</p>
 
   <figure class="own-ill">
@@ -208,6 +367,15 @@ only:fr-->
   </ul>
   <p data-i18n>So a firm that sends the whole model does not send its whole office. It sends the building, with the data the owner asked for.</p>
 
+<!--not:fr--><!--not:ja-->
+  <details class="more own-more"><summary data-i18n>Go further</summary>
+  <ul>
+    <li data-i18n><a href="../parameters/">Parameters</a>: which fields each BIM use needs.</li>
+    <li data-i18n><a href="../names/">Names</a>: the shared parameter names, the same on every project.</li>
+    <li data-i18n><a href="../ai/#safe">What AI can safely do today</a>: cleaning parameters, with a person checking the result.</li>
+  </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-layers" data-i18n>A shared library removes most of the worry</h2>
   <p data-i18n>Much of what firms call their intellectual property sits in their families (the reusable Revit components a model is built from): doors, windows, equipment and wall types they built over years. If the city, the province or the whole industry publishes an open library of well-made, standard families that carry only the parameters approved uses need, that part of the worry shrinks. A firm that builds with the public families has nothing private in them to protect, and a renovation team picks them up without surprises.</p>
 
@@ -236,6 +404,59 @@ only:fr-->
 
   <h2 class="hi hi-plan" data-i18n>What to write in the contract</h2>
   <p data-i18n>Our wording, to adapt with your lawyer. The BEP Builder's Contract and money step already holds many of these as clauses you can tick, but not all of them yet.</p>
+<!--not:fr--><!--not:ja-->
+  <ol class="own-clauses">
+    <li id="clause-1">
+      <h3><span class="own-n">1</span><span data-i18n>Deliverable</span></h3>
+      <p class="own-does" data-i18n>The owner gets the working files of every firm, at every milestone, not only exports.</p>
+      <p class="own-word" data-i18n>Each firm delivers its complete native models, in the agreed software and version, at every milestone in the plan and at handover, together with any export a named BIM use needs and an open-format copy for the archive. This includes subconsultants' models, and the contractor's models where the plan lists them. Each firm writes the same terms into its subcontracts.<sup><a href="#s2">2</a></sup></p>
+      <a class="own-go" href="../app/bep-builder.html?lang=en&amp;step=11" data-i18n>Open Contract and money in the Builder</a>
+    </li>
+    <li id="clause-2">
+      <h3><span class="own-n">2</span><span data-i18n>Clean data</span></h3>
+      <p class="own-does" data-i18n>The model arrives without fields that nobody asked for.</p>
+      <p class="own-word" data-i18n>Before each delivery, each firm removes parameters that no approved BIM use needs. Parameters the plan requires stay, with their values.</p>
+      <a class="own-go" href="../app/bep-builder.html?lang=en&amp;step=11" data-i18n>Open Contract and money in the Builder</a>
+    </li>
+    <li id="clause-3">
+      <h3><span class="own-n">3</span><span data-i18n>Rights</span></h3>
+      <p class="own-does" data-i18n>The owner can operate, change and extend its building without asking the first firm again.</p>
+      <p class="own-word" data-i18n>Either the copyright is assigned to the owner, or each firm grants the owner a perpetual, irrevocable licence to use, change, reuse and have others work on the models for the operation, maintenance, renovation, extension and demolition of the building. The licence survives the end of the contract. Each firm guarantees it holds the rights to what it delivers, including manufacturer or other third-party content in the model.<sup><a href="#s2">2</a></sup></p>
+      <a class="own-go" href="../app/bep-builder.html?lang=en&amp;step=11" data-i18n>Tick this in the Builder</a>
+    </li>
+    <li id="clause-4">
+      <h3><span class="own-n">4</span><span data-i18n>Moral rights</span></h3>
+      <p class="own-does" data-i18n>No later objection from an author can block a change to the model.</p>
+      <p class="own-word" data-i18n>Each firm waives its moral rights in the models and gets the same waiver from its staff and subconsultants.</p>
+      <a class="own-go" href="../app/bep-builder.html?lang=en&amp;step=11" data-i18n>Tick this in the Builder</a>
+    </li>
+    <li id="clause-5">
+      <h3><span class="own-n">5</span><span data-i18n>Protection for the firm</span></h3>
+      <p class="own-does" data-i18n>Nobody copies the design onto another building.</p>
+      <p class="own-word" data-i18n>Nobody may use the design for another building, or publish or sell it, without the firm's consent. Other firms on the project use the models only for the approved BIM uses on this project.</p>
+      <a class="own-go" href="../app/bep-builder.html?lang=en&amp;step=11" data-i18n>Tick this in the Builder</a>
+    </li>
+    <li id="clause-6">
+      <h3><span class="own-n">6</span><span data-i18n>Responsibility</span></h3>
+      <p class="own-does" data-i18n>Each firm answers for what it delivered, not for what others change later.</p>
+      <p class="own-word" data-i18n>Each firm answers for the models it delivered, up to the stated level of development, for the BIM uses in the plan. It does not guarantee them for later uses. Whoever reuses a model checks it first, and whoever changes it answers for the changes.</p>
+      <a class="own-go" href="../app/bep-builder.html?lang=en&amp;step=11" data-i18n>Tick this in the Builder</a>
+    </li>
+    <li id="clause-7">
+      <h3><span class="own-n">7</span><span data-i18n>Know-how</span></h3>
+      <p class="own-does" data-i18n>The firm keeps using its own library and methods.</p>
+      <p class="own-word" data-i18n>Each firm may keep reusing its own standard details, families and methods on other projects, unless the design is unique to this building.</p>
+      <a class="own-go" href="../app/bep-builder.html?lang=en&amp;step=11" data-i18n>Open Contract and money in the Builder</a>
+    </li>
+    <li id="clause-8">
+      <h3><span class="own-n">8</span><span data-i18n>Security</span></h3>
+      <p class="own-does" data-i18n>Secrecy limits who sees the model. It never removes the owner's copy.</p>
+      <p class="own-word" data-i18n>For sensitive projects, the security plan sets who may hold and see each model. It never removes the delivery to the owner.</p>
+      <a class="own-go" href="../app/bep-builder.html?lang=en&amp;step=11" data-i18n>Open Contract and money in the Builder</a>
+    </li>
+  </ol>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <ol class="steps">
     <li data-i18n><strong>Deliverable.</strong> Each firm delivers its complete native models, in the agreed software and version, at every milestone in the plan and at handover, together with any export a named BIM use needs and an open-format copy for the archive. This includes subconsultants' models, and the contractor's models where the plan lists them. Each firm writes the same terms into its subcontracts.<sup><a href="#s2">2</a></sup></li>
     <li data-i18n><strong>Clean data.</strong> Before each delivery, each firm removes parameters that no approved BIM use needs. Parameters the plan requires stay, with their values.</li>
@@ -246,7 +467,34 @@ only:fr-->
     <li data-i18n><strong>Know-how.</strong> Each firm may keep reusing its own standard details, families and methods on other projects, unless the design is unique to this building.</li>
     <li data-i18n><strong>Security.</strong> For sensitive projects, the security plan sets who may hold and see each model. It never removes the delivery to the owner.</li>
   </ol>
+only:fr-->
+<!--only:ja
+  <ol class="steps">
+    <li data-i18n><strong>Deliverable.</strong> Each firm delivers its complete native models, in the agreed software and version, at every milestone in the plan and at handover, together with any export a named BIM use needs and an open-format copy for the archive. This includes subconsultants' models, and the contractor's models where the plan lists them. Each firm writes the same terms into its subcontracts.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>Clean data.</strong> Before each delivery, each firm removes parameters that no approved BIM use needs. Parameters the plan requires stay, with their values.</li>
+    <li data-i18n><strong>Rights.</strong> Either the copyright is assigned to the owner, or each firm grants the owner a perpetual, irrevocable licence to use, change, reuse and have others work on the models for the operation, maintenance, renovation, extension and demolition of the building. The licence survives the end of the contract. Each firm guarantees it holds the rights to what it delivers, including manufacturer or other third-party content in the model.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n><strong>Moral rights.</strong> Each firm waives its moral rights in the models and gets the same waiver from its staff and subconsultants.</li>
+    <li data-i18n><strong>Protection for the firm.</strong> Nobody may use the design for another building, or publish or sell it, without the firm's consent. Other firms on the project use the models only for the approved BIM uses on this project.</li>
+    <li data-i18n><strong>Responsibility.</strong> Each firm answers for the models it delivered, up to the stated level of development, for the BIM uses in the plan. It does not guarantee them for later uses. Whoever reuses a model checks it first, and whoever changes it answers for the changes.</li>
+    <li data-i18n><strong>Know-how.</strong> Each firm may keep reusing its own standard details, families and methods on other projects, unless the design is unique to this building.</li>
+    <li data-i18n><strong>Security.</strong> For sensitive projects, the security plan sets who may hold and see each model. It never removes the delivery to the owner.</li>
+  </ol>
+only:ja-->
+<!--not:fr--><!--not:ja-->
+  <details class="more own-more"><summary data-i18n>Go further</summary>
+  <ul>
+    <li data-i18n><a href="../app/bep-builder.html?lang=en&amp;step=11">Contract and money in the BEP Builder</a>: the clauses you can tick today.</li>
+    <li data-i18n>Quebec public owners (GTDOP), <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/3.3.3_recommandationsclausesbim_gtdop_v1.01.pdf">harmonised BIM contract clauses</a>, in French: public model wording to compare with ours.</li>
+    <li data-i18n>UK BIM Framework, <a href="https://imiframework.org/wp-content/uploads/2023/07/Protocols-Pt2-_Ed6.docx">Information Protocol</a>, edition 6 (Word file): the default licence terms, clauses 8.2 to 8.5.</li>
+  </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n><a href="../app/bep-builder.html?lang=en">Open the BEP Builder</a> and go to Contract and money to set these for a project.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n><a href="../app/bep-builder.html?lang=en">Open the BEP Builder</a> and go to Contract and money to set these for a project.</p>
+only:ja-->
 
   <h2 class="hi hi-quote" data-i18n>What practitioners say</h2>
   <p data-i18n>From public LinkedIn articles and comments, word for word, including people who disagree. These posts are old: we found few recent public ones we could read in full.</p>

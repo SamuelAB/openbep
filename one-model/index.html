@@ -165,6 +165,55 @@
   @keyframes om-cmod{0%,31%{opacity:0}44%,93%{opacity:1}97%,100%{opacity:0}}
   @keyframes om-ct2{0%,54%{opacity:0;transform:translateY(116px)}58%,60%{opacity:1;transform:translateY(116px)}76%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
 </style>
+<style>
+  /* 25 Dec 2026: tiles, timeline, folded items and three concrete drawings (English first) */
+  .om-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0;padding:0;list-style:none}
+  .om-tiles>li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0;display:flex;flex-direction:column;font-size:.95rem}
+  .om-tiles>li>b{font-family:var(--f-display);display:block;margin-bottom:4px}
+  .om-tiles>li>span{flex:1}
+  .om-tiles>li>a.om-go{margin-top:10px;font-weight:600}
+  .om-tiles.om-miss>li{border-left:4px solid var(--bad)}
+  ol.om-tl{list-style:none;padding:0;margin:18px 0;counter-reset:omtl}
+  ol.om-tl>li{position:relative;margin:0;padding:0 0 16px 44px;counter-increment:omtl}
+  ol.om-tl>li::before{content:counter(omtl);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .85rem var(--f-body);background:var(--surface);border:2px solid var(--muted);color:var(--muted)}
+  ol.om-tl>li::after{content:'';position:absolute;left:14px;top:32px;bottom:0;width:2px;background:var(--line)}
+  ol.om-tl>li:last-child::after{display:none}
+  ol.om-tl>li.om-built::before{background:var(--good);border-color:var(--good);color:var(--bg)}
+  ol.om-tl>li.om-part::before{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .om-badge{display:inline-block;font:600 .75rem var(--f-body);padding:1px 8px;border-radius:999px;border:1px solid var(--muted);color:var(--muted);margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .om-built .om-badge{background:var(--good);border-color:var(--good);color:var(--bg)}
+  .om-part .om-badge{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .om-tlkey{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0;color:var(--muted);font-size:.9rem}
+  .om-tlkey .om-badge{margin-left:0}
+  details.om-hp,details.om-gf{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:8px 0;padding:0 14px}
+  details.om-hp>summary,details.om-gf>summary{cursor:pointer;padding:10px 0;min-height:24px}
+  details.om-hp>summary>span{color:var(--muted)}
+  details.om-hp>p{margin:0 0 12px}
+  details.om-gf{margin:14px 0 22px}
+  details.om-gf>summary{font-weight:600;color:var(--accent)}
+  details.om-gf>ul,details.om-gf>ol{margin:0 0 12px}
+  details.om-gf>ul.om-tiles{margin:0 0 14px}
+  .om-has{margin:16px 0}
+  .om-has>.om-tiles{margin:0 0 8px}
+  .om-hps{margin:12px 0}
+  .om-ill.om-case{max-width:520px}
+  .om-case text{font:600 12px var(--f-body);fill:var(--ink);text-anchor:middle}
+  .om-case text.m{fill:var(--muted)}
+  .om-case text.a{fill:var(--accent)}
+  .om-case text.g{fill:var(--good)}
+  .om-case text.l{text-anchor:start}
+  .om-case .lv{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4;fill:none}
+  .om-case .chipb{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+  .om-case .card{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+  .om-case .cardm{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+  .om-case .soil{fill:var(--sunk);stroke:none}
+  .om-case .was{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+  .om-case .now{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .om-case .chg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
+  .om-case .join{animation:om-join 1.2s ease-out .3s both}
+  @keyframes om-join{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.om-case .join{animation:none}}
+</style>
 <link rel="stylesheet" href="../assets/icons.css?v=cead05f0">
 </head>
 <body>
@@ -270,6 +319,31 @@
     <li data-i18n><strong>The city reuses it.</strong> One archive and one facility management view across all its buildings. Compliance over time, building by building (<a href="../compliance/">see the compliance page</a>). Links to water and electricity use and to zoning. Sightline and shadow studies. And a new project starts with the surrounding buildings already modelled, instead of modelling the context again or tracing it from web maps.</li>
     <li data-i18n><strong>It converges.</strong> Each new building joins on the same standard: one way to record a door, one way to record a fire rating (OpenBEP already uses whole minutes, such as 60, not free text such as "1 HR"), one name for the same material. The more buildings follow it, the more readable the whole model becomes.</li>
   </ol>
+  <!--not:fr--><!--not:ja-->
+  <figure class="om-ill om-case">
+  <svg viewBox="0 0 360 330" aria-hidden="true" focusable="false">
+    <rect class="chipb" x="40" y="8" width="90" height="24" rx="5"/><text class="a" x="85" y="25">A.rvt</text>
+    <rect class="chipb" x="230" y="8" width="90" height="24" rx="5"/><text class="a" x="275" y="25">B.rvt</text>
+    <path class="solid" d="M20 120h130v120H20z"/><path class="solid" d="M210 80h130v160H210z"/>
+    <path class="thin" d="M20 160h130M20 200h130M210 120h130M210 160h130M210 200h130"/>
+    <path class="glass" d="M34 130h22v18H34zM74 130h22v18H74zM114 130h22v18h-22zM224 90h22v18h-22zM264 90h22v18h-22zM304 90h22v18h-22zM224 130h22v18h-22zM264 130h22v18h-22zM304 130h22v18h-22z"/>
+    <path class="ln" d="M120 240v-30h18v30M222 240v-30h18v30"/>
+    <text x="66" y="226">60 min</text>
+    <text x="294" y="226">90 min</text>
+    <g class="join">
+      <path class="lv" d="M8 200h344M8 160h344"/>
+      <text class="a" x="180" y="194">2ND-FLR</text><text class="a" x="180" y="154">3RD-FLR</text>
+      <path class="lv" d="M129 240V292M231 240V292"/>
+      <path class="chipb" d="M180 228l9 14h-18z"/><circle class="dot" cx="180" cy="240" r="2.5"/>
+      <text class="a" x="180" y="262">N 5 040 000</text><text class="a" x="180" y="277">E 300 000</text>
+      <rect class="chipb" x="10" y="292" width="340" height="32" rx="5"/>
+      <text class="a" x="180" y="306" style="font-size:11px">OB_Assembly_FireRatingFromInside_min</text><text class="m" x="180" y="319" style="font-size:11px">GUID 514e6384-db0e-…</text>
+    </g>
+    <line class="ground" x1="6" y1="240" x2="354" y2="240"/>
+  </svg>
+  <figcaption>One street, two buildings, two firms. Firm A's three-storey building has a door wall rated 60 minutes; firm B's four-storey building has one rated 90. Their two Revit files join into one street model because three things are the same in both: the level names (2ND-FLR, 3RD-FLR), the survey point (one pair of coordinates on the city's grid; the numbers here are an example) and the parameter that holds the fire rating, recognized by its GUID. So one question, "which walls are rated under 90 minutes?", gets an answer from both files.</figcaption>
+  </figure>
+<!--/not:ja--><!--/not:fr-->
   <h3 data-i18n>Who sees what</h3>
   <figure class="om-ill om-small">
   <svg viewBox="0 0 560 150" aria-hidden="true" focusable="false">
@@ -281,12 +355,18 @@
   </svg>
   <figcaption data-i18n>Four levels: the massing (1) and the facade (2) are open to everyone. The interior (3) opens only with a reason, and the full model (4) stays locked.</figcaption>
   </figure>
+  <!--not:fr--><!--not:ja--><details class="om-gf"><summary>The four levels in words</summary><!--/not:ja--><!--/not:fr-->
   <ol class="steps">
     <li data-i18n><strong>Massing, for everyone.</strong> The lowest level is a rough volume of the building, even just a box with the right footprint and height. Enough for sightline and shadow studies and for the context of a new project. For sensitive buildings, this may be all that is shared.</li>
     <li data-i18n><strong>The facade skin, for everyone.</strong> The exterior elements, with no parameters attached: walls, windows, roofs as shapes only.</li>
     <li data-i18n><strong>Interiors and systems, only with a reason.</strong> Inside spaces or main mechanical systems are shared only where there is a clear public reason, such as a public library's floor plan.</li>
     <li data-i18n><strong>The full model, only for those who need it.</strong> The building's owner, a buyer, and a team actively designing a renovation get the complete original model. Nobody else does.</li>
   </ol>
+  <!--not:fr--><!--not:ja--></details><!--/not:ja--><!--/not:fr-->
+
+  <!--not:fr--><!--not:ja-->
+  <details class="om-gf"><summary>Go further</summary><ul><li><a href="../model-ownership/">Who owns the model</a>: why the native model is handed over and kept as the record.</li><li><a href="../compliance/">The compliance page</a>: checking a building against the plan over time.</li><li><a href="../app/bep-builder.html?lang=en">The BEP Builder</a>: where an owner sets what the public layer shows.</li></ul></details>
+  <!--/not:ja--><!--/not:fr-->
 
   <h2 class="hi hi-check" data-i18n>Which data counts as official</h2>
   <p data-i18n>Many designers worry that their models will be used for things they never agreed to, and they hesitate to stand behind their parameter values. That is understandable: most models today were not made to any shared plan, so their data was never meant to be relied on. A shared model only works if everyone knows which values they can trust and who answers for them.</p>
@@ -326,6 +406,10 @@
   </ul>
   <p class="note" data-i18n>Two tools help, and both exist in a first version: the OpenBEP Revit add-in has a button that strips unused types and parameters from families, and a <a href="../names/#families">first family library</a> gives one best-practice way to model common elements while still allowing for different products and BIM uses.</p>
 
+  <!--not:fr--><!--not:ja-->
+  <details class="om-gf"><summary>Go further</summary><ul><li><a href="../parameters/">The OpenBEP parameter list</a>: every field, with its identifier and who fills it.</li><li><a href="../lod/">The level of development (LOD) page</a>: which fields an element must carry at each stage.</li><li><a href="../names/#families">The first family library</a>: one way to model common elements.</li></ul></details>
+  <!--/not:ja--><!--/not:fr-->
+
   <h2 class="hi hi-export" data-i18n>Moving existing models across</h2>
   <p data-i18n>Many models already exist, made to many different standards or none. They can't all be redone by hand. The move would happen two ways at once, and each value would say where it came from.</p>
   <figure class="om-ill">
@@ -352,6 +436,26 @@
     <li data-i18n><strong>Old work is converted, and labelled as converted.</strong> Existing models can be mapped to the shared standard in bulk, most likely with the help of AI. Converted values are useful but not official: they are marked "converted, not stamped" until a later project checks and stamps them.</li>
     <li data-i18n><strong>Everyone can see the difference.</strong> Anyone reading the shared model can tell a stamped value from a converted one, and decide how far to rely on it.</li>
   </ol>
+<!--not:fr--><!--not:ja-->
+  <figure class="om-ill om-case">
+  <svg viewBox="0 0 360 250" aria-hidden="true" focusable="false">
+    <path class="ln" d="M22 112V28h40v84M16 112h52"/><circle class="dot" cx="55" cy="72" r="2.5"/><text x="42" y="130">D-101</text>
+    <rect class="card" x="84" y="12" width="268" height="104" rx="6"/>
+    <text class="l m" x="94" y="32" style="font-size:11px">OB_Element_InfoStatus</text><text class="l g" x="250" y="32">STAMPED</text>
+    <text class="l m" x="94" y="56" style="font-size:11px">OB_Element_StampedBy</text><text class="l" x="250" y="56">Firm A</text>
+    <text class="l m" x="94" y="80" style="font-size:11px">OB_Element_StampedDate</text><text class="l" x="250" y="80">2026-11-30</text>
+    <text class="l m" x="94" y="104" style="font-size:11px">OB_Element_InfoSource</text><text class="l" x="250" y="104">A.rvt</text>
+    <g transform="translate(336 28)"><circle class="stc" r="9"/><path class="stk" d="M-4 .3l2.8 3 5.2-6.2"/></g>
+    <path class="ln" d="M22 232v-84h40v84M16 232h52" style="opacity:.55"/><text class="m" x="42" y="247">D-014</text>
+    <rect class="cardm" x="84" y="140" width="268" height="104" rx="6"/>
+    <text class="l m" x="94" y="160" style="font-size:11px">OB_Element_InfoStatus</text><text class="l m" x="250" y="160">CONVERTED</text>
+    <text class="l m" x="94" y="184" style="font-size:11px">OB_Element_StampedBy</text><text class="l m" x="250" y="184">-</text>
+    <text class="l m" x="94" y="208" style="font-size:11px">OB_Element_StampedDate</text><text class="l m" x="250" y="208">-</text>
+    <text class="l m" x="94" y="232" style="font-size:11px">OB_Element_InfoSource</text><text class="l m" x="250" y="232">1998.dwg</text>
+  </svg>
+  <figcaption>Two doors in the shared model, each with the four OpenBEP status fields. Door D-101 was designed in 2026: its data is stamped, and the card says which firm stamped it, on what date, and that it comes from that firm's Revit model. Door D-014 was converted from a 1998 drawing: nobody has stamped it yet, and the card says so. A reader can rely on the first and should check the second. The door numbers, firm, date and file names are an example.</figcaption>
+  </figure>
+<!--/not:ja--><!--/not:fr-->
 
   <h2 class="hi hi-terrain" data-i18n>The ground too: one shared terrain model</h2>
   <p data-i18n>The same idea works for the ground the buildings stand on. Today each project surveys its site again, and the survey goes into a drawer when the project ends.</p>
@@ -376,13 +480,38 @@
     <li data-i18n><strong>A project is handed its piece.</strong> At the start, the design team receives the terrain of its site and of the surroundings, instead of surveying or tracing them again.</li>
     <li data-i18n><strong>Whoever changes the ground updates it.</strong> A designer or contractor who regrades a site, adds a hill or relays a service line hands back their part, updated to the standard. When the government does the work itself, its own contractors update their part. Nobody answers for the whole terrain, only for the changes their own work made.</li>
   </ul>
+<!--not:fr--><!--not:ja-->
+  <figure class="om-ill om-case">
+  <svg viewBox="0 0 360 200" aria-hidden="true" focusable="false">
+    <path class="soil" d="M0 96C40 90 70 100 110 98S190 88 230 92S320 100 360 94V200H0z"/>
+    <path class="chg" d="M60 99V150h70V97z"/>
+    <path class="chg" d="M232 92C250 60 290 58 316 98"/>
+    <path class="was" d="M60 99C80 100 110 98 130 97M232 92C262 93 290 97 316 98"/>
+    <path class="now" d="M0 96C24 92 44 97 60 99V150h70V97C160 92 200 89 232 92C250 60 290 58 316 98C332 99 346 96 360 94"/>
+    <path class="solid" d="M62 60h66v88H62z"/><path class="thin" d="M62 97h66"/>
+    <rect class="chipb" x="50" y="14" width="90" height="24" rx="5"/><text class="a" x="95" y="31">A.rvt</text>
+    <rect class="chipb" x="229" y="14" width="90" height="24" rx="5"/><text class="a" x="274" y="31">B.rvt</text>
+    <text class="a" x="95" y="172">-3.5 m</text><text class="a" x="274" y="84">+2.0 m</text>
+    <path class="lv" d="M150 20V190M218 20V190"/>
+  </svg>
+  <figcaption>One ground surface, two projects. Project A digs a basement 3.5 metres into it. Next door, project B builds a 2 metre berm. The dashed grey line is the ground as each team received it; the solid line is what each hands back. Between the two sites nothing changed, so nobody surveys it again. The depths are an example.</figcaption>
+  </figure>
+<!--/not:ja--><!--/not:fr-->
   <p data-i18n>Canada already has a strong start. Natural Resources Canada's elevation strategy has integrated airborne lidar <q>covering 99 of Canada's 100 largest cities</q>, in areas where <q>over 96% of Canada's population lives</q>, and publishes it as open terrain models at 1 to 2 metres.<sup><a href="#s17">17</a></sup> What is missing is the return trip: a survey taken every few years is a snapshot, and nothing yet sends each project's changes back into it.</p>
+
+  <!--not:fr--><!--not:ja-->
+  <details class="om-gf"><summary>Go further</summary><ul><li>Natural Resources Canada, <a href="https://natural-resources.canada.ca/maps-tools-publications/satellite-elevation-air-photos/national-elevation-data-strategy">National Elevation Data Strategy</a>: what lidar coverage exists today (source 17).</li><li><a href="../examples/">Example plans</a>: full plans written with the Builder, including a city street and a water plant.</li></ul></details>
+  <!--/not:ja--><!--/not:fr-->
 
   <h2 class="hi hi-issue" data-i18n>Why it doesn't happen today</h2>
   <p data-i18n>This is not anyone's failure. It is how the industry grew. Each owner writes its own BIM requirements, so each one tends to name things its own way. Firms then build their own templates to match each owner, and the data that comes back at handover fits only that owner's spreadsheet.</p>
   <p data-i18n>In Canada there is a second reason: construction is regulated by the provinces and territories. The National Research Council notes that Canada's national model codes <q>have no legal status until they are adopted by the provinces and territories</q>.<sup><a href="#s1">1</a></sup> A shared BIM data set would likely grow the same way, by owners choosing to adopt it. That is harder than it sounds: the 2024 national report by buildingSMART Canada and the National Research Council notes that the leading countries got there through <q>regulatory mandates</q>, and Singapore and Japan below are examples of that.<sup><a href="#s15">15</a></sup></p>
   <p data-i18n>The standards we have mostly describe how to exchange and manage information, not what the information is. Part 2 of ISO 19650, published as a Canadian standard in November 2024, sets out how information is managed while a project is delivered; its scope does not include a list of parameters.<sup><a href="#s2">2</a></sup> ISO 23386 sets out how to define properties and maintain linked data dictionaries, and says plainly that providing their content <q>is not in the scope</q> of the standard.<sup><a href="#s3">3</a></sup></p>
   <p data-i18n>The open national building database we found is mostly outlines on a map. Statistics Canada's Open Database of Buildings is a harmonized collection of open building data that is <q>primarily building footprints</q>; its current version holds about 4.4 million footprints from seven provinces and one territory.<sup><a href="#s4">4</a></sup> It is a good start, and it shows how far we are from a national record of what is inside those footprints.</p>
+
+  <!--not:fr--><!--not:ja-->
+  <details class="om-gf"><summary>Go further</summary><ul><li>ISO, <a href="https://www.iso.org/standard/75401.html">ISO 23386:2020</a>: how to define properties in a data dictionary (source 3).</li><li>Statistics Canada, <a href="https://www150.statcan.gc.ca/n1/en/catalogue/34260001">The Open Database of Buildings</a> (source 4).</li><li><a href="../why/">Why OpenBEP</a>: the same problem seen from one project.</li></ul></details>
+  <!--/not:ja--><!--/not:fr-->
 
   <h2 class="hi hi-firm" data-i18n>Who is already working on this</h2>
   <p data-i18n>The idea of joining building data at a city or national scale is not new. Several countries have public programs for it, each in its own way.</p>
@@ -394,6 +523,10 @@
     <li data-i18n><strong>buildingSMART.</strong> The buildingSMART Data Dictionary (bSDD) is <q>a collection of interconnected data dictionaries with definitions of terms to describe the built environment</q>, provided free. Its content <q>is published by independent organisations, spanning international classifications, national standards and company-specific agreements</q>, and a Revit plugin is available.<sup><a href="#s12">12</a></sup> IFC (ISO 16739-1) is the open file format for exchanging models between software,<sup><a href="#s13">13</a></sup> though its next version, IFC 5, is still at the alpha stage,<sup><a href="#s18">18</a></sup> and IDS is buildingSMART's <q>computer interpretable XML based standard</q> for stating what an IFC file must contain, so software can check it.<sup><a href="#s14">14</a></sup></li>
     <li data-i18n><strong>Canada.</strong> The 2024 report by buildingSMART Canada and the National Research Council says that <q>a Canadian data dictionary</q> could be <q>aligned with global standards</q>, so that firms working across borders <q>face minimal friction</q>.<sup><a href="#s15">15</a></sup> It adds that with <q>a globally aligned data dictionary, Canada can harmonize classifications, definitions, and terminologies across multiple sectors and industries</q>.<sup><a href="#s15">15</a></sup> On mandates, it suggests Canada <q>could consider</q> them for public projects.<sup><a href="#s15">15</a></sup> We found no public Canadian dictionary of that kind yet.</li>
   </ul>
+
+  <!--not:fr--><!--not:ja-->
+  <details class="om-gf"><summary>Go further</summary><ul><li>MLIT Japan, <a href="https://www.mlit.go.jp/plateau/en/">Project PLATEAU</a>: open 3D city models (source 9).</li><li>buildingSMART, <a href="https://www.buildingsmart.org/users/services/buildingsmart-data-dictionary/">the bSDD data dictionary</a> (source 12) and <a href="https://github.com/buildingSMART/IDS">IDS</a> (source 14).</li><li>buildingSMART Canada and the National Research Council, <a href="https://doi.org/10.4224/40003364">openBIM implementations for a Canadian roadmap</a> (source 15).</li></ul></details>
+  <!--/not:ja--><!--/not:fr-->
 
   <h2 class="hi hi-milestone" data-i18n>Canada can lead instead of wait</h2>
   <p data-i18n>So far, Canada's national documents recommend and consider; they do not decide. That is how consensus bodies work, and it is slow. Singapore and Japan did not wait for a world agreement: each wrote its own national rules and put them to work on real permits.<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup></p>
@@ -418,9 +551,33 @@
   </figure>
   <p data-i18n>The rule that makes merging possible is simple: an owner may ask for less, or add its own parameters, but it may not rename a shared one or give an old name a new meaning.</p>
 
+  <!--not:fr--><!--not:ja-->
+  <details class="om-gf"><summary>Go further</summary><ul><li><a href="../formats/">Why a file format won't fix vague BIM</a>: IFC, IDS and BCF, and what each can and cannot do.</li><li><a href="../parameters/">The OpenBEP parameter list</a>: the seed of the national layer.</li><li><a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">The governance rules</a>: what an owner may and may not change.</li></ul></details>
+  <!--/not:ja--><!--/not:fr-->
+
   <h2 class="hi hi-plan" data-i18n>What OpenBEP already has</h2>
   <p data-i18n>OpenBEP started as a plan writer, but it already holds a seed of the national layer. Everything below is in the public repository.</p>
-  <ul>
+  <!--not:fr--><!--not:ja-->
+  <div class="om-has">
+  <ul class="om-tiles">
+    <li><b>A shared parameter list with fixed identifiers</b><span>437 Revit shared parameters with the OB_ prefix, in version 0.1. Each has one name and one fixed GUID (a unique code Revit uses to recognize the parameter), with English and French labels. The GUID comes from the parameter's original name and does not change when a name is corrected: the prefix changed from CA_ to OB_ in October 2026 and no GUID changed.<sup><a href="#s16">16</a></sup></span><a class="om-go" href="../parameters/">Open the parameter list</a></li>
+    <li><b>A lock on those names</b><span>Every published parameter is listed with its GUID and data type, and an automatic check refuses any change that renames one, deletes one or gives it another GUID. A parameter that is no longer wanted is retired, never removed. <a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">The rules, and how to ask for a change.</a></span></li>
+    <li><b>The public layer, written into the plan</b><span>In the BEP Builder the owner picks what the public layer shows: nothing, rough massing, the building skin with no parameters, or more with a written reason. The plan also says who may open the full model.</span><a class="om-go" href="../app/bep-builder.html?lang=en">Open the BEP Builder</a></li>
+    <li><b>A building identifier, a site identifier and the terrain, in every plan</b><span>The plan records the building's number and the register it comes from, the lot number of the site, the terrain model the team receives and the part it hands back.</span><a class="om-go" href="../app/bep-builder.html?lang=en">Open the BEP Builder</a></li>
+  </ul>
+  <details class="om-gf"><summary>Six more things already in the repository</summary>
+  <ul class="om-tiles">
+    <li><b>A status on each element's data</b><span>Four optional parameters say whether an element's data was stamped by its designer, converted from an older model, or of unknown origin, by whom and when.</span><a class="om-go" href="../parameters/">Find the four status fields</a></li>
+    <li><b>A level of development specification</b><span>Says, per element type, which geometry and which parameters each level must carry. <a href="../lod/">See the LOD page.</a></span></li>
+    <li><b>North American classification codes</b><span>UniFormat II, MasterFormat 2012 and OmniClass Table 23, checked against the published tables.</span><a class="om-go" href="https://github.com/SamuelAB/openbep/tree/main/classifications">See the code tables on GitHub</a></li>
+    <li><b>Files any tool can read</b><span>The BEP Builder exports an IDS file, an IFC property set mapping for the Revit exporter, and a requirement file, so the same rules can be checked in Revit, in IFC or in any platform the owner chooses. OpenBEP itself does not check models, and the IFC route has not yet been tested on a real Revit export.<sup><a href="#s16">16</a></sup></span><a class="om-go" href="../formats/">What each file format can do</a></li>
+    <li><b>Naming rules</b><span>For views, levels, materials and families. <a href="../names/">See the naming standards.</a></span></li>
+    <li><b>A country setting</b><span>Already changes the plan for Japan, to test that one set of names can serve more than one country.</span><a class="om-go" href="../examples/">See example plans, Japan included</a></li>
+  </ul></details>
+  </div>
+  <!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<ul>
     <li data-i18n><strong>A shared parameter list with fixed identifiers.</strong> 437 Revit shared parameters with the OB_ prefix, in version 0.1. Each has one name and one fixed GUID (a unique code Revit uses to recognize the parameter), with English and French labels. The GUID comes from the parameter's original name and does not change when a name is corrected: the prefix changed from CA_ to OB_ in October 2026 and no GUID changed.<sup><a href="#s16">16</a></sup></li>
     <li data-i18n><strong>A lock on those names.</strong> Every published parameter is listed with its GUID and data type, and an automatic check refuses any change that renames one, deletes one or gives it another GUID. A parameter that is no longer wanted is retired, never removed. <a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">The rules, and how to ask for a change.</a></li>
     <li data-i18n><strong>The public layer, written into the plan.</strong> In the BEP Builder the owner picks what the public layer shows: nothing, rough massing, the building skin with no parameters, or more with a written reason. The plan also says who may open the full model.</li>
@@ -432,19 +589,71 @@
     <li data-i18n><strong>Naming rules</strong> for views, levels, materials and families. <a href="../names/">See the naming standards.</a></li>
     <li data-i18n><strong>A country setting</strong> that already changes the plan for Japan, to test that one set of names can serve more than one country.</li>
   </ul>
+only:fr-->
+<!--only:ja
+<ul>
+    <li data-i18n><strong>A shared parameter list with fixed identifiers.</strong> 437 Revit shared parameters with the OB_ prefix, in version 0.1. Each has one name and one fixed GUID (a unique code Revit uses to recognize the parameter), with English and French labels. The GUID comes from the parameter's original name and does not change when a name is corrected: the prefix changed from CA_ to OB_ in October 2026 and no GUID changed.<sup><a href="#s16">16</a></sup></li>
+    <li data-i18n><strong>A lock on those names.</strong> Every published parameter is listed with its GUID and data type, and an automatic check refuses any change that renames one, deletes one or gives it another GUID. A parameter that is no longer wanted is retired, never removed. <a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">The rules, and how to ask for a change.</a></li>
+    <li data-i18n><strong>The public layer, written into the plan.</strong> In the BEP Builder the owner picks what the public layer shows: nothing, rough massing, the building skin with no parameters, or more with a written reason. The plan also says who may open the full model.</li>
+    <li data-i18n><strong>A building identifier, a site identifier and the terrain, in every plan.</strong> The plan records the building's number and the register it comes from, the lot number of the site, the terrain model the team receives and the part it hands back.</li>
+    <li data-i18n><strong>A status on each element's data.</strong> Four optional parameters say whether an element's data was stamped by its designer, converted from an older model, or of unknown origin, by whom and when.</li>
+    <li data-i18n><strong>A level of development specification</strong> that says, per element type, which geometry and which parameters each level must carry. <a href="../lod/">See the LOD page.</a></li>
+    <li data-i18n><strong>North American classification codes.</strong> UniFormat II, MasterFormat 2012 and OmniClass Table 23, checked against the published tables.</li>
+    <li data-i18n><strong>Files any tool can read.</strong> The BEP Builder exports an IDS file, an IFC property set mapping for the Revit exporter, and a requirement file, so the same rules can be checked in Revit, in IFC or in any platform the owner chooses. OpenBEP itself does not check models, and the IFC route has not yet been tested on a real Revit export.<sup><a href="#s16">16</a></sup></li>
+    <li data-i18n><strong>Naming rules</strong> for views, levels, materials and families. <a href="../names/">See the naming standards.</a></li>
+    <li data-i18n><strong>A country setting</strong> that already changes the plan for Japan, to test that one set of names can serve more than one country.</li>
+  </ul>
+only:ja-->
   <p data-i18n>We are Revit-first on purpose: the native model stays the contract master, and it is where the data is made and kept up to date. Shared parameters are how Revit carries the same field across every project. IFC copies are made from it when a use needs them, and carry the same names in their property sets.</p>
 
   <h2 class="hi hi-uses" data-i18n>What is missing</h2>
-  <ul>
+  <!--not:fr--><!--not:ja-->
+  <ul class="om-tiles om-miss">
+    <li><b>A register for building identifiers</b><span>The plan now records a building identifier and the register it comes from. Which register a city and a province would both recognize is still open; until then each owner uses its own.</span></li>
+    <li><b>A published dictionary</b><span>The OB_ parameters are written in the bSDD import format, in English and French, but not yet uploaded to bSDD, so other software still has no standard place to find them.</span></li>
+    <li><b>A version 1.0</b><span>Names and GUIDs are now locked, but the list is still called version 0.1 and still growing. Version 1.0 will be the first one owners are asked to rely on in contracts.</span></li>
+    <li><b>A real merge</b><span>Nobody has yet merged two OpenBEP projects from different firms into one data set. That is the first test that matters.</span></li>
+    <li><b>Governance</b><span>A shared dictionary needs a body that accepts requests, reviews them and publishes versions. ISO 23386 describes how; we found no one in Canada doing it yet for a parameter list like this one. OpenBEP has written its own rules for now.<sup><a href="#s3">3</a></sup></span></li>
+  </ul>
+  <!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<ul>
     <li data-i18n><strong>A register for building identifiers.</strong> The plan now records a building identifier and the register it comes from. Which register a city and a province would both recognize is still open; until then each owner uses its own.</li>
     <li data-i18n><strong>A published dictionary.</strong> The OB_ parameters are written in the bSDD import format, in English and French, but not yet uploaded to bSDD, so other software still has no standard place to find them.</li>
     <li data-i18n><strong>A version 1.0.</strong> Names and GUIDs are now locked, but the list is still called version 0.1 and still growing. Version 1.0 will be the first one owners are asked to rely on in contracts.</li>
     <li data-i18n><strong>A real merge.</strong> Nobody has yet merged two OpenBEP projects from different firms into one data set. That is the first test that matters.</li>
     <li data-i18n><strong>Governance.</strong> A shared dictionary needs a body that accepts requests, reviews them and publishes versions. ISO 23386 describes how; we found no one in Canada doing it yet for a parameter list like this one. OpenBEP has written its own rules for now.<sup><a href="#s3">3</a></sup></li>
   </ul>
+only:fr-->
+<!--only:ja
+<ul>
+    <li data-i18n><strong>A register for building identifiers.</strong> The plan now records a building identifier and the register it comes from. Which register a city and a province would both recognize is still open; until then each owner uses its own.</li>
+    <li data-i18n><strong>A published dictionary.</strong> The OB_ parameters are written in the bSDD import format, in English and French, but not yet uploaded to bSDD, so other software still has no standard place to find them.</li>
+    <li data-i18n><strong>A version 1.0.</strong> Names and GUIDs are now locked, but the list is still called version 0.1 and still growing. Version 1.0 will be the first one owners are asked to rely on in contracts.</li>
+    <li data-i18n><strong>A real merge.</strong> Nobody has yet merged two OpenBEP projects from different firms into one data set. That is the first test that matters.</li>
+    <li data-i18n><strong>Governance.</strong> A shared dictionary needs a body that accepts requests, reviews them and publishes versions. ISO 23386 describes how; we found no one in Canada doing it yet for a parameter list like this one. OpenBEP has written its own rules for now.<sup><a href="#s3">3</a></sup></li>
+  </ul>
+only:ja-->
 
   <h2 class="hi hi-steps" data-i18n>The steps, in order</h2>
-  <ol class="steps">
+  <!--not:fr--><!--not:ja-->
+  <p class="om-tlkey"><span class="om-built"><span class="om-badge">Built</span> in the BEP Builder or the repository today</span><span class="om-part"><span class="om-badge">Partly built</span> a first part exists</span><span><span class="om-badge">Not built yet</span> needs a city, a body or a later version</span></p>
+  <ol class="om-tl">
+    <li class="om-part"><strong>Freeze the names</strong> <span class="om-badge">Partly built</span><br>The lock is in place; what remains is to publish version 1.0 of the OB_ list. From then on, a name and its GUID are never reused for something else; changes only add new parameters or retire old ones.</li>
+    <li class="om-built"><strong>Write the public layer into the plan</strong> <span class="om-badge">Built</span><br>The BEP Builder lets the owner set what the public layer shows, down to each element type and parameter, so every firm knows from day one what will be shared.</li>
+    <li class="om-built"><strong>Add a building and site identifier</strong> <span class="om-badge">Built</span><br>To every plan, next to the coordinate system and survey point the plan already asks for, so a handover can be placed on the map and matched to the city's own records.</li>
+    <li class="om-part"><strong>Publish the dictionary in bSDD</strong> <span class="om-badge">Partly built</span><br>Mapped to IFC properties, in English and French, so other software and other countries can find and reuse it. The files are ready; the upload is not done.</li>
+    <li class="om-todo"><strong>One city pilot</strong> <span class="om-badge">Not built yet</span><br>One city requires the same OpenBEP parameter set on its own projects for a few years. At each handover it keeps the original model, publishes the public layer, and checks that two buildings from two firms answer the same question the same way.</li>
+    <li class="om-todo"><strong>Keep it current</strong> <span class="om-badge">Not built yet</span><br>Every renovation and every change of owner starts from the record model (the model updated to match what was built) and hands back an updated public layer. Otherwise the shared model goes stale at the first renovation, like any export.</li>
+    <li class="om-built"><strong>Hand out and take back the terrain</strong> <span class="om-badge">Built</span><br>Each plan names the terrain piece the project receives and the area it must hand back updated, in the coordinate system the plan already sets.</li>
+    <li class="om-part"><strong>Label every value</strong> <span class="om-badge">Partly built</span><br>Add a status the shared model can read, so a stamped value, a converted value and an unknown one are never confused. Built per element; a status per value is still to come.</li>
+    <li class="om-todo"><strong>Grow by adoption</strong> <span class="om-badge">Not built yet</span><br>Other owners in the province, then other provinces, adopt the same national layer. A body such as buildingSMART Canada, or a public agency, takes over its upkeep.</li>
+    <li class="om-todo"><strong>Publish first, invite others</strong> <span class="om-badge">Not built yet</span><br>Put the Canadian dictionary in bSDD and invite other countries to map to it or improve it, so a firm working in Canada and Japan fills the same fields once.</li>
+    <li class="om-todo"><strong>Keep the exchange format open to change</strong> <span class="om-badge">A rule to keep</span><br>Ask for the native model plus whatever exchange format a BIM use really needs. If a better open format than IFC appears, the shared names carry over unchanged.</li>
+  </ol>
+  <!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<ol class="steps">
     <li data-i18n><strong>Freeze the names.</strong> The lock is in place; what remains is to publish version 1.0 of the OB_ list. From then on, a name and its GUID are never reused for something else; changes only add new parameters or retire old ones.</li>
     <li data-i18n><strong>Write the public layer into the plan.</strong> Built: the BEP Builder lets the owner set what the public layer shows, down to each element type and parameter, so every firm knows from day one what will be shared.</li>
     <li data-i18n><strong>Add a building and site identifier</strong> to every plan, next to the coordinate system and survey point the plan already asks for, so a handover can be placed on the map and matched to the city's own records. Built.</li>
@@ -457,9 +666,41 @@
     <li data-i18n><strong>Publish first, invite others.</strong> Put the Canadian dictionary in bSDD and invite other countries to map to it or improve it, so a firm working in Canada and Japan fills the same fields once.</li>
     <li data-i18n><strong>Keep the exchange format open to change.</strong> Ask for the native model plus whatever exchange format a BIM use really needs. If a better open format than IFC appears, the shared names carry over unchanged.</li>
   </ol>
+only:fr-->
+<!--only:ja
+<ol class="steps">
+    <li data-i18n><strong>Freeze the names.</strong> The lock is in place; what remains is to publish version 1.0 of the OB_ list. From then on, a name and its GUID are never reused for something else; changes only add new parameters or retire old ones.</li>
+    <li data-i18n><strong>Write the public layer into the plan.</strong> Built: the BEP Builder lets the owner set what the public layer shows, down to each element type and parameter, so every firm knows from day one what will be shared.</li>
+    <li data-i18n><strong>Add a building and site identifier</strong> to every plan, next to the coordinate system and survey point the plan already asks for, so a handover can be placed on the map and matched to the city's own records. Built.</li>
+    <li data-i18n><strong>Publish the dictionary in bSDD</strong>, mapped to IFC properties, in English and French, so other software and other countries can find and reuse it. The files are ready; the upload is not done.</li>
+    <li data-i18n><strong>One city pilot.</strong> One city requires the same OpenBEP parameter set on its own projects for a few years. At each handover it keeps the original model, publishes the public layer, and checks that two buildings from two firms answer the same question the same way.</li>
+    <li data-i18n><strong>Keep it current.</strong> Every renovation and every change of owner starts from the record model (the model updated to match what was built) and hands back an updated public layer. Otherwise the shared model goes stale at the first renovation, like any export.</li>
+    <li data-i18n><strong>Hand out and take back the terrain.</strong> Each plan names the terrain piece the project receives and the area it must hand back updated, in the coordinate system the plan already sets. Built.</li>
+    <li data-i18n><strong>Label every value.</strong> Add a status the shared model can read, so a stamped value, a converted value and an unknown one are never confused. Built per element; a status per value is still to come.</li>
+    <li data-i18n><strong>Grow by adoption.</strong> Other owners in the province, then other provinces, adopt the same national layer. A body such as buildingSMART Canada, or a public agency, takes over its upkeep.</li>
+    <li data-i18n><strong>Publish first, invite others.</strong> Put the Canadian dictionary in bSDD and invite other countries to map to it or improve it, so a firm working in Canada and Japan fills the same fields once.</li>
+    <li data-i18n><strong>Keep the exchange format open to change.</strong> Ask for the native model plus whatever exchange format a BIM use really needs. If a better open format than IFC appears, the shared names carry over unchanged.</li>
+  </ol>
+only:ja-->
 
   <h2 class="hi hi-lock" data-i18n>The hard problems</h2>
-  <ul>
+  <!--not:fr--><!--not:ja-->
+  <div class="om-hps">
+  <p class="note">Ten open problems. Open one to read it.</p>
+  <details class="om-hp"><summary><strong>Security.</strong> <span>Who may see a merged model of prisons and water plants?</span></summary><p>A merged model of a city's prisons, hospitals and water plants is a sensitive thing. The plan must say who sees which layers, and some data should never leave the owner. Even the UK's definition of a national digital twin speaks of <q>securely shared data</q>.<sup><a href="#s5">5</a></sup></p></details>
+  <details class="om-hp"><summary><strong>Passing the duty to the next owner.</strong> <span>A contract does not bind the next buyer.</span></summary><p>A construction contract binds the people who signed it, not a future buyer. Making each new owner keep the public layer current would likely need a public rule, such as a city bylaw or a condition attached to permits. That is for cities and provinces to decide.</p></details>
+  <details class="om-hp"><summary><strong>Stamping data.</strong> <span>Sealing drawings is normal. Standing behind data values is new.</span></summary><p>Designers already seal drawings. Standing behind parameter values is new for most firms and for their insurers, and needs clear limits: the approved uses and the level of development stated in the plan.</p></details>
+  <details class="om-hp"><summary><strong>Bulk conversion can be wrong.</strong> <span>AI maps old data fast, and sometimes wrongly.</span></summary><p>AI can map old parameters to new names quickly, but it will make mistakes. That is why converted values stay labelled until a designer checks them.</p></details>
+  <details class="om-hp"><summary><strong>What counts as public.</strong> <span>Even a facade can be sensitive for some buildings.</span></summary><p>Even an exterior or a mechanical system can be sensitive for some buildings. Each owner, with the city, has to draw the line, building type by building type.</p></details>
+  <details class="om-hp"><summary><strong>Who owns the data.</strong> <span>The owner needs a licence to reuse and merge the models.</span></summary><p>Models are made by firms under contract. The owner needs a licence to reuse and merge them; the BEP Builder's contract section already covers licences, confidentiality and personal data.</p></details>
+  <details class="om-hp"><summary><strong>Firms that do not use Revit.</strong> <span>The names must also travel through IFC, and that is untested.</span></summary><p>The list is written as Revit shared parameters. Firms on other software would deliver the same names through IFC property sets (named groups of data in an IFC file), and that route is not tested yet.</p></details>
+  <details class="om-hp"><summary><strong>Older buildings.</strong> <span>Most buildings have no model at all.</span></summary><p>Most buildings have no model at all. They would join the shared set slowly, as they are renovated or surveyed.</p></details>
+  <details class="om-hp"><summary><strong>Languages.</strong> <span>One identifier, many labels.</span></summary><p>Canada needs every label in English and French, and an international set needs more. OpenBEP keeps one identifier and translates only the labels.</p></details>
+  <details class="om-hp"><summary><strong>Cost and patience.</strong> <span>The first owners pay for going first.</span></summary><p>A shared dictionary only pays back once many projects use it. The first owners carry the cost of going first.</p></details>
+  </div>
+  <!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<ul>
     <li data-i18n><strong>Security.</strong> A merged model of a city's prisons, hospitals and water plants is a sensitive thing. The plan must say who sees which layers, and some data should never leave the owner. Even the UK's definition of a national digital twin speaks of <q>securely shared data</q>.<sup><a href="#s5">5</a></sup></li>
     <li data-i18n><strong>Passing the duty to the next owner.</strong> A construction contract binds the people who signed it, not a future buyer. Making each new owner keep the public layer current would likely need a public rule, such as a city bylaw or a condition attached to permits. That is for cities and provinces to decide.</li>
     <li data-i18n><strong>Stamping data.</strong> Designers already seal drawings. Standing behind parameter values is new for most firms and for their insurers, and needs clear limits: the approved uses and the level of development stated in the plan.</li>
@@ -471,6 +712,21 @@
     <li data-i18n><strong>Languages.</strong> Canada needs every label in English and French, and an international set needs more. OpenBEP keeps one identifier and translates only the labels.</li>
     <li data-i18n><strong>Cost and patience.</strong> A shared dictionary only pays back once many projects use it. The first owners carry the cost of going first.</li>
   </ul>
+only:fr-->
+<!--only:ja
+<ul>
+    <li data-i18n><strong>Security.</strong> A merged model of a city's prisons, hospitals and water plants is a sensitive thing. The plan must say who sees which layers, and some data should never leave the owner. Even the UK's definition of a national digital twin speaks of <q>securely shared data</q>.<sup><a href="#s5">5</a></sup></li>
+    <li data-i18n><strong>Passing the duty to the next owner.</strong> A construction contract binds the people who signed it, not a future buyer. Making each new owner keep the public layer current would likely need a public rule, such as a city bylaw or a condition attached to permits. That is for cities and provinces to decide.</li>
+    <li data-i18n><strong>Stamping data.</strong> Designers already seal drawings. Standing behind parameter values is new for most firms and for their insurers, and needs clear limits: the approved uses and the level of development stated in the plan.</li>
+    <li data-i18n><strong>Bulk conversion can be wrong.</strong> AI can map old parameters to new names quickly, but it will make mistakes. That is why converted values stay labelled until a designer checks them.</li>
+    <li data-i18n><strong>What counts as public.</strong> Even an exterior or a mechanical system can be sensitive for some buildings. Each owner, with the city, has to draw the line, building type by building type.</li>
+    <li data-i18n><strong>Who owns the data.</strong> Models are made by firms under contract. The owner needs a licence to reuse and merge them; the BEP Builder's contract section already covers licences, confidentiality and personal data.</li>
+    <li data-i18n><strong>Firms that do not use Revit.</strong> The list is written as Revit shared parameters. Firms on other software would deliver the same names through IFC property sets (named groups of data in an IFC file), and that route is not tested yet.</li>
+    <li data-i18n><strong>Older buildings.</strong> Most buildings have no model at all. They would join the shared set slowly, as they are renovated or surveyed.</li>
+    <li data-i18n><strong>Languages.</strong> Canada needs every label in English and French, and an international set needs more. OpenBEP keeps one identifier and translates only the labels.</li>
+    <li data-i18n><strong>Cost and patience.</strong> A shared dictionary only pays back once many projects use it. The first owners carry the cost of going first.</li>
+  </ul>
+only:ja-->
 
   <h2 class="hi hi-info" data-i18n>What we are not saying</h2>
   <ul>

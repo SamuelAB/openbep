@@ -22,6 +22,56 @@
 <link rel="stylesheet" href="why.css?v=35818b28">
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
 <link rel="stylesheet" href="../assets/icons.css?v=cead05f0">
+<style>
+/* Page-only styles for /why/ (classes prefixed wy-). The shared sheet why.css is not edited. */
+main h2.hi::before{background:var(--muted)} /* section icons are decoration, not links: not in the link colour */
+.wy-ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.wy-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.wy-col h3{margin:0 0 8px}
+.wy-bad{border-top:4px solid var(--bad)}
+.wy-good{border-top:4px solid var(--good)}
+.wy-col blockquote{margin:0 0 10px;padding:8px 12px;background:var(--sunk);border-radius:var(--r);font-style:italic}
+.wy-col p{margin:8px 0}
+.wy-col ul{margin:8px 0;padding-left:1.2em}
+.wy-col dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.wy-col dt{font-weight:600}
+.wy-col dd{margin:0;min-width:0}
+.wy-col code{font-size:.85em;overflow-wrap:anywhere}
+@media (max-width:640px){.wy-ba{grid-template-columns:1fr}}
+.why-ill.wy-fig{max-width:30rem}
+.wy-fig .wy-card{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.wy-fig .wy-bar{fill:var(--line)}
+.wy-fig .wy-pill rect{fill:var(--accent)}
+.wy-fig .wy-pill text{fill:var(--surface);font:600 12px var(--f-body)}
+.wy-fig .wy-open rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2;stroke-dasharray:4 3}
+.wy-fig .wy-open text{fill:var(--bad);font:700 17px var(--f-display)}
+.wy-fig .wy-chip rect{fill:var(--sunk);stroke:var(--ink);stroke-width:1}
+.wy-fig .wy-chip text{fill:var(--ink);font:600 12px var(--f-body)}
+.wy-fig .wy-chip.wy-sel rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.6}
+.wy-fig .wy-who rect{fill:none;stroke:var(--muted);stroke-width:1}
+.wy-fig .wy-who text{fill:var(--muted);font:600 12px var(--f-body)}
+.wy-fig .wy-rule{stroke:var(--line);stroke-width:1}
+.wy-fig .wy-link{fill:none;stroke:var(--bad);stroke-width:1.2}
+.wy-fig .wy-name{fill:var(--ink);font:500 11.5px var(--f-body)}
+.wy-fig .wy-val{fill:var(--ink);font:700 12.5px var(--f-body)}
+.wy-fig .wy-ok circle{fill:var(--good)}
+.wy-fig .wy-no circle{fill:var(--bad)}
+.wy-fig .wy-ok path,.wy-fig .wy-no path{fill:none;stroke:var(--surface);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wy-fig .wy-empty{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2;stroke-dasharray:4 3}
+@media (prefers-reduced-motion: no-preference){
+  .wy-fig .wy-r{animation:wy-in .5s ease-out both}
+  .wy-fig .wy-r1{animation-delay:.4s}.wy-fig .wy-r2{animation-delay:1.1s}.wy-fig .wy-r3{animation-delay:1.8s}
+  .wy-fig .wy-r4{animation-delay:2.6s}
+}
+@keyframes wy-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+details.wy-more{margin:14px 0 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:0 16px}
+details.wy-more>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0;min-height:24px}
+details.wy-more ul{margin:0 0 12px;padding-left:1.2em}
+details.wy-more li{margin:6px 0}
+.wy-do{padding-left:1.2em}
+.wy-do li{margin:10px 0}
+.wy-see{display:block;font-size:.92rem;margin-top:2px}
+</style>
 </head>
 <body>
 <!-- English is the master. Other languages are generated from the dictionary,
@@ -96,6 +146,71 @@
   <p data-i18n>In our experience, many owners moved from CAD to BIM by asking for "the BIM". They don't say what the models are for, which BIM uses they need, what each party must deliver, or when. So every firm models its own way, the models don't work together, and the owner ends up with files nobody uses.</p>
   <p data-i18n>OpenBEP is a free, open toolkit that starts from the uses the owner actually needs and builds the rest from them: the BIM Execution Plan (BEP), the level of development of each element, the parameters each element must carry, and the checks at each milestone.</p>
   <p data-i18n>A BEP is the document that turns the owner's BIM requirements into who models what, to what level, by when, and how it is checked.</p>
+<!--not:fr--><!--not:ja-->
+  <h2 class="hi hi-quote" id="example" data-nofold data-i18n>One requirement, written two ways</h2>
+  <p data-i18n>Here is a line of the kind found in many requests for proposals, then the same request written so that someone can use the result. Both wordings are ours, as an illustration.</p>
+  <div class="wy-ba">
+    <div class="wy-col wy-bad">
+      <h3 data-i18n>Vague</h3>
+      <blockquote data-i18n>"The consultant shall deliver a BIM model at LOD 300."</blockquote>
+      <p data-i18n>LOD means level of development: how far an element is modelled, on a scale from 100 (a rough placeholder) to 400 (detailed enough to fabricate). This line gives one level for the whole building and nothing else. Five questions stay open:</p>
+      <ul>
+        <li data-i18n>What is the model for?</li>
+        <li data-i18n>Which elements matter?</li>
+        <li data-i18n>What information must they carry?</li>
+        <li data-i18n>Who fills it in?</li>
+        <li data-i18n>Who checks it, and when?</li>
+      </ul>
+      <p data-i18n>Each firm answers in its own way. The architect models every door at the right size, with no fire rating. The owner's estimator needed the fire rating to price the doors. Nobody broke the clause.</p>
+    </div>
+    <div class="wy-col wy-good">
+      <h3 data-i18n>Specific</h3>
+      <dl>
+        <dt data-i18n>Use</dt><dd data-i18n>Count and price the doors at tender (quantity take-off).</dd>
+        <dt data-i18n>Elements</dt><dd data-i18n>Doors.</dd>
+        <dt data-i18n>Geometry</dt><dd data-i18n>LOD 300: the right size, in the right place.</dd>
+        <dt data-i18n>Fields</dt><dd><span data-i18n>Fire rating, clear width, hardware set.</span> <code>OB_Closure_FireProtectionRating_min</code>, <code>OB_Door_WidthClear</code>, <code>OB_Door_HardwareSet</code></dd>
+        <dt data-i18n>Who fills them</dt><dd data-i18n>The architect.</dd>
+        <dt data-i18n>Checked</dt><dd data-i18n>By the owner, before the tender documents go out: every door has the three fields filled.</dd>
+      </dl>
+      <p data-i18n>Now the estimator can count the doors by rating, width and hardware set straight from the model. And a door with a missing field is found before tender, not on site.</p>
+    </div>
+  </div>
+  <figure class="why-ill wy-fig">
+    <svg viewBox="0 0 360 290" aria-hidden="true" focusable="false">
+      <rect class="wy-card" x="10" y="10" width="340" height="96" rx="8"/>
+      <rect class="wy-bar" x="24" y="31" width="52" height="8" rx="4"/>
+      <g class="wy-pill"><rect x="84" y="24" width="46" height="22" rx="5"/><text x="107" y="39.500" text-anchor="middle">BIM</text></g>
+      <rect class="wy-bar" x="138" y="31" width="22" height="8" rx="4"/>
+      <g class="wy-pill"><rect x="168" y="24" width="72" height="22" rx="5"/><text x="204" y="39.500" text-anchor="middle">LOD 300</text></g>
+      <rect class="wy-bar" x="248" y="31" width="40" height="8" rx="4"/>
+      <g class="wy-open"><rect x="24" y="60" width="56" height="34" rx="5"/><text x="52" y="83" text-anchor="middle">?</text><rect x="88" y="60" width="56" height="34" rx="5"/><text x="116" y="83" text-anchor="middle">?</text><rect x="152" y="60" width="56" height="34" rx="5"/><text x="180" y="83" text-anchor="middle">?</text><rect x="216" y="60" width="56" height="34" rx="5"/><text x="244" y="83" text-anchor="middle">?</text><rect x="280" y="60" width="56" height="34" rx="5"/><text x="308" y="83" text-anchor="middle">?</text></g>
+      <rect class="wy-card" x="10" y="118" width="340" height="162" rx="8"/>
+      <g class="wy-pill"><rect x="24" y="130" width="46" height="22" rx="5"/><text x="47" y="145.500" text-anchor="middle">QTO</text></g>
+      <g class="wy-chip"><rect x="82" y="130" width="50" height="22" rx="5"/><text x="107" y="145.500" text-anchor="middle">D101</text></g>
+      <g class="wy-chip"><rect x="138" y="130" width="50" height="22" rx="5"/><text x="163" y="145.500" text-anchor="middle">D102</text></g>
+      <g class="wy-chip wy-sel"><rect x="194" y="130" width="50" height="22" rx="5"/><text x="219" y="145.500" text-anchor="middle">D103</text></g>
+      <g class="wy-who"><rect x="284" y="130" width="52" height="22" rx="5"/><text x="310" y="145.500" text-anchor="middle">ARCH</text></g>
+      <path class="wy-link" d="M219 152v12"/>
+      <line class="wy-rule" x1="24" y1="164" x2="336" y2="164"/>
+      <g class="wy-r wy-r1"><text class="wy-name" x="24" y="187">OB_Closure_FireProtectionRating_min</text><text class="wy-val" x="300" y="187" text-anchor="end">45</text><g class="wy-ok" transform="translate(324 183)"><circle r="9"/><path d="M-4 .500l3 3l5.500-6.500"/></g></g>
+      <line class="wy-rule" x1="24" y1="200" x2="336" y2="200"/>
+      <g class="wy-r wy-r2"><text class="wy-name" x="24" y="223">OB_Door_WidthClear</text><text class="wy-val" x="300" y="223" text-anchor="end">915</text><g class="wy-ok" transform="translate(324 219)"><circle r="9"/><path d="M-4 .500l3 3l5.500-6.500"/></g></g>
+      <line class="wy-rule" x1="24" y1="236" x2="336" y2="236"/>
+      <g class="wy-r wy-r3"><text class="wy-name" x="24" y="259">OB_Door_HardwareSet</text><rect class="wy-empty" x="252" y="245" width="48" height="20" rx="4"/></g>
+      <g class="wy-r wy-r4"><g class="wy-no" transform="translate(324 255)"><circle r="9"/><path d="M-3.500-3.500l7 7M3.500-3.500l-7 7"/></g></g>
+    </svg>
+  <figcaption data-i18n>Top: the vague line names two things, BIM and LOD 300, and leaves the five questions open. Bottom: the specific version. The use is a quantity take-off (QTO) of doors D101 to D103, the architect (ARCH) fills three named fields, and the check before tender finds that door D103 has a 45-minute fire rating and a 915 mm clear width but no hardware set.</figcaption>
+  </figure>
+  <p data-i18n>The pattern is real. In the New Zealand hospital case <a href="#evidence">below</a>, the consultant's contract asked for BIM at "LOD 250 minimum", and the owner later judged that BIM added no real benefit for it.<sup><a href="#s12">12</a></sup></p>
+  <details class="wy-more"><summary data-i18n>Go further</summary>
+    <ul>
+      <li data-i18n><a href="../lod/">Level of development, element by element</a>: what each level means for each kind of element.</li>
+      <li data-i18n><a href="../parameters/">The shared parameter list</a>: where the three door fields above come from.</li>
+      <li data-i18n><a href="../app/bep-builder.html?lang=en&amp;step=4">Builder, step 4: pick the BIM uses</a>, then <a href="../app/bep-builder.html?lang=en&amp;step=6">step 6: the fields each element must carry</a>.</li>
+    </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
 
   <div class="box key">
     <h2 class="hi hi-issue" data-i18n>The problem in five points</h2>
@@ -111,7 +226,7 @@
 
   <p class="note" data-i18n>These are structural gaps, not anyone's bad faith. Much of the evidence below, especially for Quebec, was published by the owners themselves. That candour is what makes improvement possible.</p>
 
-  <h2 class="hi hi-dashboard" data-i18n>What the evidence shows</h2>
+  <h2 class="hi hi-dashboard" id="evidence" data-i18n>What the evidence shows</h2>
   <figure class="why-ill why-count">
     <svg viewBox="0 0 500 190" aria-hidden="true" focusable="false">
       <rect width="500" height="190" fill="url(#wi-gp)"/>
@@ -136,7 +251,13 @@
     <li data-i18n>In 2025, each owner was still writing its own contract definitions for BIM.<sup><a href="#s4">4</a></sup> Common wording now exists: the owners' sample clauses and shared definitions were approved in June 2026, and an industry glossary followed in September.<sup><a href="#s34">34</a></sup><sup><a href="#s35">35</a></sup> None of it applies on its own. Each owner must still adapt the clauses, approve them and put them in its contracts.<sup><a href="#s34">34</a></sup> Open BIM is described as <span lang="fr">« naturellement souhaitable »</span> (naturally desirable), not required.<sup><a href="#s5">5</a></sup></li>
     <li data-i18n>A shared BEP template for all public owners was started in 2024–2025 and promised for the roadmap's fifth year.<sup><a href="#s2">2</a></sup> The owners' 2026 requirements template says a BEP template "has been developed and is available" for each owner to adapt.<sup><a href="#s19">19</a></sup> As of December 2026 we could not find it published on the roadmap's public pages.</li>
     <li data-i18n>In one Montréal design-build contract, the BIM pilot was announced while the call for tenders was already published.<sup><a href="#s6">6</a></sup> The city's contract review commission found the process compliant. The example shows a BIM pilot being announced once the tender was already out.</li>
-    <li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. None of its competencies mentions BIM, digital models or modelling software.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
+    <!--not:fr--><!--not:ja--><li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. The word BIM does not appear in it. The closest it comes is the use of drawing software in two and three dimensions.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. None of its competencies mentions BIM, digital models or modelling software.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
+only:fr-->
+<!--only:ja
+<li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. None of its competencies mentions BIM, digital models or modelling software.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
+only:ja-->
     <li data-i18n>The owners agree on the way forward. The 2025 roadmap update says all stakeholders want to continue and strengthen the work beyond year 5, including <span lang="fr">« l'adoption de normes communes »</span> (the adoption of common standards).<sup><a href="#s2">2</a></sup></li>
   </ul>
 
@@ -150,7 +271,13 @@
   <h3 data-i18n>Elsewhere</h3>
   <ul class="evidence">
     <li data-i18n>United Kingdom: a contractor's digital lead estimated that fewer than 5% of the projects he saw had truly credible information requirements, so the project "spends significant fees on outputs that don't support the client's needs or purposes".<sup><a href="#s11">11</a></sup> He also reported several cases where clients received the handover data while the maintenance contractor was still paid to collect the same data again.<sup><a href="#s11">11</a></sup></li>
-    <li data-i18n>New Zealand: the Ministry of Health required BIM at LOD 250 minimum on two hospital projects, then judged that it "currently adds no real benefit to the client". Among the challenges it named: the models served delivery and clash detection, not asset management.<sup><a href="#s12">12</a></sup></li>
+    <!--not:fr--><!--not:ja--><li data-i18n>New Zealand: on a hospital building, the Ministry of Health wrote BIM into the consultant's contract at "LOD 250 minimum". Its view of BIM on that project and on a second hospital was that it "currently adds no real benefit to the client". Among the challenges it named: BIM was used for project delivery only, not for asset management.<sup><a href="#s12">12</a></sup></li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<li data-i18n>New Zealand: the Ministry of Health required BIM at LOD 250 minimum on two hospital projects, then judged that it "currently adds no real benefit to the client". Among the challenges it named: the models served delivery and clash detection, not asset management.<sup><a href="#s12">12</a></sup></li>
+only:fr-->
+<!--only:ja
+<li data-i18n>New Zealand: the Ministry of Health required BIM at LOD 250 minimum on two hospital projects, then judged that it "currently adds no real benefit to the client". Among the challenges it named: the models served delivery and clash detection, not asset management.<sup><a href="#s12">12</a></sup></li>
+only:ja-->
     <li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li>
     <li data-i18n>Japan: in the infrastructure ministry's questionnaire to 13 industry associations (January 2025), 68.7% of the firms that had not adopted BIM gave as a reason that the client does not ask for it.<sup><a href="#s29">29</a></sup> The ministry also names the gap after design: BIM use stops at the design stage alone or the construction stage alone.<sup><a href="#s30">30</a></sup></li>
     <li data-i18n>Benefits are rarely measured. In a UK study, 49% of respondents said they do not measure BIM benefits at all.<sup><a href="#s14">14</a></sup> A government-commissioned UK benefits study covered two projects, estimated gross benefits only, and left out the cost of implementing BIM.<sup><a href="#s15">15</a></sup> In 2018, 14% of respondents to the UK National BIM Report said the BIM mandate was not enforced at all.<sup><a href="#s16">16</a></sup></li>
@@ -179,6 +306,16 @@
   <figcaption data-i18n>Top: the information is locked away before handover, and the owner receives a spreadsheet. Bottom: the model goes straight through to the owner.</figcaption>
   </figure>
 
+<!--not:fr--><!--not:ja-->
+  <details class="wy-more"><summary data-i18n>Go further</summary>
+    <ul>
+      <li data-i18n><a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/etalonnage/fdr-bim_1.3.1_indicateurs_performance.pdf">Quebec's indicator study</a> (in French): how five public owners measure their projects today, and the 17 measures chosen.</li>
+      <li data-i18n><a href="https://constructionmanagement.co.uk/what-we-must-learn-from-crossrail-information-management-challenge/">Crossrail's information management, told by its former head of technical information</a>: how the project's data failed to reach operations.</li>
+      <li data-i18n><a href="https://d39d3mj7qio96p.cloudfront.net/media/documents/ER13_Government_as_client_challenges_using_building_information_modelling_on.pdf">The New Zealand study</a>: two government owners, one that used BIM project by project and one that used it across a program.</li>
+      <li data-i18n><a href="../formats/">Why a file format won't fix it</a>: the same problem seen from the side of file formats.</li>
+    </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-check" data-i18n>What works</h2>
   <p data-i18n>The cases that hold up have one thing in common: the owner defines what it needs, writes it into the contract, and checks it.</p>
   <figure class="why-ill why-works">
@@ -203,6 +340,16 @@
     <li data-i18n>Where owners measure, they can show results. Norway's road agency reported an average net saving of 11.5% of construction cost on BIM projects, from field studies.<sup><a href="#s26">26</a></sup> Hydro-Québec reported changes worth 3.6% of project cost on one BIM project, against 15% to 18% on similar traditional projects.<sup><a href="#s1">1</a></sup> A UK prison came in about 20% under benchmark, with BIM as one part of a package that included two-stage open-book procurement and early selection of subcontractors; the client warned against "BIM for the sake of BIM".<sup><a href="#s27">27</a></sup><sup><a href="#s28">28</a></sup></li>
   </ul>
 
+<!--not:fr--><!--not:ja-->
+  <details class="wy-more"><summary data-i18n>Go further</summary>
+    <ul>
+      <li data-i18n><a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf">Quebec's common BIM requirements template</a> (in French): the structure the public owners agreed on.</li>
+      <li data-i18n><a href="https://assets.metrolinx.com/image/upload/v1750963181/Documents/Engineering/Metrolinx_Exchange_Information_Requirements_BIM.pdf">Metrolinx exchange information requirements</a>: a full set of owner requirements, 32 pages, public.</li>
+      <li data-i18n><a href="../examples/">OpenBEP example plans</a>: finished plans for different kinds of projects.</li>
+      <li data-i18n><a href="../maturity/">Where does your organization stand?</a> A short self-assessment for owners.</li>
+    </ul>
+  </details>
+<!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-plan" id="fix" data-i18n>What OpenBEP does about it</h2>
   <div class="box fix">
     <div class="why-ill why-chain">
@@ -215,7 +362,16 @@
         <g class="nd n5"><circle cx="504" cy="38" r="20"/><path d="M494 38.500l7 7l13-15"/></g>
       </svg>
     </div>
-    <ul>
+    <!--not:fr--><!--not:ja--><ul class="wy-do">
+      <li><span data-i18n><strong>Uses first.</strong> The owner picks the BIM uses it needs, across every phase. Everything else traces back to them.</span> <span class="wy-see" data-i18n>See it: <a href="../app/bep-builder.html?lang=en&amp;step=4">Builder, step 4: BIM uses</a>.</span></li>
+      <li><span data-i18n><strong>A plan, not a promise.</strong> The BEP Builder turns those uses into a plan with deliverables, dates, responsibilities and sign-off.</span> <span class="wy-see" data-i18n>See it: <a href="../app/bep-builder.html?lang=en&amp;step=9">Builder, step 9: delivery plan</a>, and <a href="../examples/">finished example plans</a>.</span></li>
+      <li><span data-i18n><strong>Level of development per element.</strong> Each element gets the geometry and information its uses need, and no more.</span> <span class="wy-see" data-i18n>See it: <a href="../lod/">the LOD guide</a> and <a href="../app/bep-builder.html?lang=en&amp;step=5">Builder, step 5: LOD matrix</a>.</span></li>
+      <li><span data-i18n><strong>One shared list of parameters.</strong> One list of Revit shared parameters for Canada, with English and French labels.</span> <span class="wy-see" data-i18n>See it: <a href="../parameters/">the parameter list</a> and <a href="../names/">the naming standards</a>.</span></li>
+      <li><span data-i18n><strong>Checks at each milestone.</strong> The model is checked against the plan, and a scorecard shows who delivered what.</span> <span class="wy-see" data-i18n>See it: <a href="../app/scorecard.html?lang=en">the scorecard</a>.</span></li>
+      <li><span data-i18n><strong>Open and free.</strong> The code and the text are open licensed, so any owner can use them and improve them.</span> <span class="wy-see" data-i18n>See it: <a href="https://github.com/SamuelAB/openbep">the source on GitHub</a>.</span></li>
+    </ul><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<ul>
       <li data-i18n><strong>Uses first.</strong> The owner picks the BIM uses it needs, across every phase. Everything else traces back to them.</li>
       <li data-i18n><strong>A plan, not a promise.</strong> The BEP Builder turns those uses into a plan with deliverables, dates, responsibilities and sign-off.</li>
       <li data-i18n><strong>Level of development per element.</strong> Each element gets the geometry and information its uses need, and no more.</li>
@@ -223,8 +379,33 @@
       <li data-i18n><strong>Checks at each milestone.</strong> The model is checked against the plan, and a scorecard shows who delivered what.</li>
       <li data-i18n><strong>Open and free.</strong> The code and the text are open licensed, so any owner can use them and improve them.</li>
     </ul>
-    <a class="cta" href="../app/bep-builder.html?lang=en&amp;step=1" data-i18n>Build a BEP</a>
+only:fr-->
+<!--only:ja
+<ul>
+      <li data-i18n><strong>Uses first.</strong> The owner picks the BIM uses it needs, across every phase. Everything else traces back to them.</li>
+      <li data-i18n><strong>A plan, not a promise.</strong> The BEP Builder turns those uses into a plan with deliverables, dates, responsibilities and sign-off.</li>
+      <li data-i18n><strong>Level of development per element.</strong> Each element gets the geometry and information its uses need, and no more.</li>
+      <li data-i18n><strong>One shared list of parameters.</strong> One list of Revit shared parameters for Canada, with English and French labels.</li>
+      <li data-i18n><strong>Checks at each milestone.</strong> The model is checked against the plan, and a scorecard shows who delivered what.</li>
+      <li data-i18n><strong>Open and free.</strong> The code and the text are open licensed, so any owner can use them and improve them.</li>
+    </ul>
+only:ja-->
+    <!--not:fr--><!--not:ja--><a class="cta" href="../app/bep-builder.html?lang=en&amp;step=1" data-i18n>Start a plan</a><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<a class="cta" href="../app/bep-builder.html?lang=en&amp;step=1" data-i18n>Build a BEP</a>
+only:fr-->
+<!--only:ja
+<a class="cta" href="../app/bep-builder.html?lang=en&amp;step=1" data-i18n>Build a BEP</a>
+only:ja-->
     <p class="note" data-i18n>Free, in your browser, no account needed.</p>
+<!--not:fr--><!--not:ja-->
+    <details class="wy-more"><summary data-i18n>Go further</summary>
+      <ul>
+        <li data-i18n><a href="../training/">Training</a>: the same ideas as short lessons with test questions.</li>
+        <li data-i18n><a href="../maturity/">Maturity</a>: where an owner stands today, and the next step.</li>
+        <li data-i18n><a href="../app/bep-builder.html?lang=en&amp;step=11">Builder, step 11: contract and money</a>: how the plan gets into the contract.</li>
+      </ul>
+    </details><!--/not:ja--><!--/not:fr-->
   </div>
 
   <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
@@ -244,7 +425,7 @@
     <li id="s12">P. Cunningham, <a href="https://d39d3mj7qio96p.cloudfront.net/media/documents/ER13_Government_as_client_challenges_using_building_information_modelling_on.pdf"><cite>Government as Client: Challenges using Building Information Modelling on NZ Construction Projects</cite></a>, BRANZ ER13, 2016.</li>
     <li id="s13">M. Taylor, <a href="https://constructionmanagement.co.uk/what-we-must-learn-from-crossrail-information-management-challenge/"><cite>Learning from Crossrail's information management challenge</cite></a>, Construction Management, 2024-04-08 <span data-i18n>(by Crossrail's former head of technical information)</span>.</li>
     <li id="s14">Construction Management, <a href="https://constructionmanagement.co.uk/bim-maturity-and-evaluation-tools-not-fit-purpose/"><cite>Tools for BIM maturity and benefits not fit for purpose, says major study</cite></a>, 2020-04-15 <span data-i18n>(report of a study for the Centre for Digital Built Britain)</span>.</li>
-    <li id="s15">PwC, <a href="https://www.cdbb.cam.ac.uk/files/4.pwcbmmapplicationreport_0.pdf"><cite>BIM Level 2 Benefits Measurement Methodology: Application Report</cite></a>, 2018.</li>
+    <li id="s15">PwC, <a href="https://web.archive.org/web/20240723002045/https://www.cdbb.cam.ac.uk/files/4.pwcbmmapplicationreport_0.pdf"><cite>BIM Level 2 Benefits Measurement Methodology: Application Report</cite></a>, 2018.</li>
     <li id="s16">PBC Today, <a href="https://www.pbctoday.co.uk/news/digital-construction-news/bim-news/industry-frustration-bim-mandate/41296/"><cite>Industry frustration over BIM mandate</cite></a>, 2018-05-11 <span data-i18n>(report of the NBS National BIM Report 2018)</span>.</li>
     <li id="s17">Digital Konvergens, <a href="https://ing.dk/artikel/kronik-store-revner-i-det-digitale-byggeri"><cite>Kronik: Store revner i Det Digitale Byggeri</cite></a>, Ingeniøren, 2008-12-05.</li>
     <li id="s18">A. Larsen, <a href="https://projekter.aau.dk/projekter/files/175820618/Bips_rolle_i_digitaliseringen_af_den_danske_byggeindustri.pdf"><cite>Bips rolle i digitaliseringen af den danske byggeindustri</cite></a>, Aalborg University, 2014.</li>
@@ -256,7 +437,7 @@
     <li id="s24">Hong Kong Development Bureau, <a href="https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/387/1/C-2021-02-02.pdf"><cite>Technical Circular (Works) No. 2/2021</cite></a>.</li>
     <li id="s25">Hong Kong Development Bureau, <a href="https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1401/1/C-2025-01-01.pdf"><cite>Technical Circular (Works) No. 1/2025</cite></a>.</li>
     <li id="s26">US Federal Highway Administration, <a href="https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/22049/22049.pdf"><cite>BIM Practices in Highway Infrastructure: FHWA Global Benchmarking Program</cite></a> <span data-i18n>(FHWA reporting the Norwegian agency's own figure)</span>.</li>
-    <li id="s27">Construction Management, <a href="https://constructionmanagement.co.uk/uks-leading-bim-client-it-works-if-projects-big-en/"><cite>UK's leading BIM client: it works if projects are big enough</cite></a>, 2013-12-17.</li>
+    <li id="s27">Construction Management, <a href="https://constructionmanagement.co.uk/uks-leading-bim-client-it-works-if-projects-big-en/"><cite>MOJ's Godfrey: 'BIM works…on the right projects'</cite></a>, 2013-12-17.</li>
     <li id="s28">Constructing Excellence, <a href="https://constructingexcellence.org.uk/wp-content/uploads/2015/12/Cookham_Wood_case_study__CE_format__130614.pdf"><cite>Cookham Wood case study</cite></a>, 2014.</li>
     <li id="s29">国土交通省, <a href="https://www.mlit.go.jp/jutakukentiku/build/content/001876975.pdf"><cite>建築分野におけるBIMの活用・普及状況の実態調査＜概要＞</cite></a>, 令和7年1月.</li>
     <li id="s30">国土交通省, <a href="https://www.icba.or.jp/zzfilebox/250828mlit.pdf"><cite>BIMによる建築確認の将来像</cite></a>, 2025年8月.</li>
