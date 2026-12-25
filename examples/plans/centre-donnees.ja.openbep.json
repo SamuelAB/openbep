@@ -3,10 +3,10 @@
  "weights": {
   "method": 20,
   "team": 20,
-  "capacity": 35,
+  "capacity": 30,
   "handover": 15,
   "interfaces": 10,
-  "ai": 0
+  "ai": 5
  },
  "need": {
   "bimm": 4,
@@ -1199,7 +1199,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "センサーのタグと室の紐づけを資産台帳と照合",
    "cont": "",
    "fmts": {
     "native": true
@@ -1210,7 +1210,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "各受け渡し前に、共有モデルから機密区域が除かれていることを確認",
    "cont": "",
    "fmts": {
     "native": true
@@ -1220,18 +1220,21 @@
    "tool": "既存の図面と資料を測量結果と照合して確認",
    "by": "lead",
    "chk": "owner",
-   "due": "concept"
+   "due": "concept",
+   "qa": "各資料を判読性、網羅範囲、抜き取り精度で評価し、発注者が承認"
   },
   "exist": {
    "tool": "残す部分を測量またはレーザースキャンし、既存状況モデルを作成",
    "by": "surveyor",
    "chk": "owner",
-   "due": "concept"
+   "due": "concept",
+   "qa": "モデル化した要素を計画書記載の許容差で現地抜き取り確認"
   },
   "prefab": {
    "by": "contractor",
    "chk": "lead",
-   "due": "cstart"
+   "due": "cstart",
+   "qa": "製作モデルを工場へ出す前に調整済みモデルと照合"
   }
  },
  "kpiA": {
@@ -1250,7 +1253,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "bidDue": "2027-10-15",
+  "qDue": "2027-10-05"
  },
  "coreEl": false,
  "elUse": {

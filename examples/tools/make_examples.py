@@ -55,6 +55,35 @@ MISSING = {L: set() for L in LANGS}
 profiles.TM, profiles.BASE = TM, BASE
 
 
+def _qa_tables():
+    """Default check methods of the Builder (UDQA in app/bep-builder.html) and their French and Japanese rows in the
+    dictionary, so an example never shows a deliverable with no quality check (a red ring on the step 9 timeline)."""
+    import csv, re
+    src = open(os.path.join(ROOT, 'app', 'bep-builder.html'), encoding='utf-8').read()
+    body = re.search(r"^const UDQA=\{(.*?)\};", src, re.M).group(1)
+    udqa = dict(re.findall(r"(\w+):'((?:[^'\\]|\\.)*)'", body))
+    rows = {r[0]: r for r in csv.reader(open(os.path.join(ROOT, 'translations', 'canbim_strings.csv'), encoding='utf-8')) if r}
+    by = {}
+    for t in udqa.values():
+        r = rows.get(t)
+        if r and r[1] and r[2]:
+            v = {'en': t, 'fr': r[1], 'ja': r[2]}
+            for x in v.values():
+                by[x] = v
+    return udqa, by
+
+
+QA_DEF, QA_T = _qa_tables()
+
+
+def fill_qa(P):
+    L = P.get('lang') or 'en'
+    for k, d in (P.get('ud') or {}).items():
+        t = QA_DEF.get(k)
+        if isinstance(d, dict) and not d.get('qa') and t and t in QA_T:
+            d['qa'] = QA_T[t][L]
+
+
 def words(s):
     """True for a value a reader reads (a sentence, a name), false for a code, a date, a number or an e-mail."""
     import re
@@ -73,6 +102,8 @@ def translate(o, L, key=None):
     if isinstance(o, list):
         return [translate(v, L, key) for v in o]
     if isinstance(o, str) and key not in KEEP and words(o):
+        if key == 'qa' and o in QA_T:
+            return QA_T[o][L]
         if o in TM[L]:
             return TM[L][o]
         MISSING[L].add(o)
@@ -1258,6 +1289,8 @@ def build():
         on = {k.split('.')[0] for k, v in (P.get('opts') or {}).items() if v}
         for u in [u for u in (P.get('ud') or {}) if u not in on and u in OPTIONAL_USES]:
             del P['ud'][u]
+        profiles.fix_weights(P)       # step 12 points of the criteria shown add up to 100
+        fill_qa(P)                    # every deliverable says how it is checked
         # A due milestone must be one the plan uses: 'Existing conditions model accepted' is only on for a renovation (the Builder's own order: exist, concept, start).
         if not P['project'].get('renovation'):
             for d in (P.get('ud') or {}).values():

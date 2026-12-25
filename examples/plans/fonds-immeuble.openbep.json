@@ -1,12 +1,12 @@
 {
  "example": false,
  "weights": {
-  "method": 30,
+  "method": 25,
   "team": 30,
   "capacity": 20,
   "handover": 20,
   "interfaces": 0,
-  "ai": 0
+  "ai": 5
  },
  "need": {},
  "lod": {
@@ -1077,7 +1077,7 @@
    "by": "lead",
    "chk": "owner",
    "due": "prelim50",
-   "qa": "",
+   "qa": "Images vérifiées par rapport à la maquette à jour et aux matériaux approuvés avant leur diffusion",
    "cont": "",
    "fmts": {
     "native": true
@@ -1168,7 +1168,7 @@
    "by": "lead",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Locaux et superficies vérifiés par rapport au programme et à la norme de mesurage",
    "cont": "",
    "fmts": {
     "native": true
@@ -1190,7 +1190,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Étiquettes des capteurs et liens aux locaux vérifiés par rapport au registre des actifs",
    "cont": "",
    "fmts": {
     "native": true
@@ -1200,13 +1200,15 @@
    "tool": "Revue des plans et des documents existants, comparés au relevé",
    "by": "lead",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "Chaque document évalué pour sa lisibilité, sa couverture et son exactitude par échantillonnage, puis approuvé par le donneur d’ouvrage"
   },
   "exist": {
    "tool": "Relevé ou balayage laser des parties conservées, puis maquette des conditions existantes",
    "by": "surveyor",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "Éléments modélisés vérifiés ponctuellement sur le site selon la tolérance indiquée dans le plan"
   }
  },
  "kpiA": {
@@ -1225,7 +1227,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": false
+  "prequal": false,
+  "bidDue": "2028-01-28",
+  "qDue": "2028-01-18"
  },
  "coreEl": false,
  "elUse": {
