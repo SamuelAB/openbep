@@ -75,6 +75,20 @@
 @keyframes aix-c3{0%,32%{opacity:0}37%,100%{opacity:1}}
 @keyframes aix-c4{0%,52%{opacity:0}57%,100%{opacity:1}}
 @keyframes aix-c5{0%,62%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: no-preference){
+  .ai-agent.aix-sm .aix-bl{stroke-dasharray:80;animation:aix-bl 10s ease-out infinite}
+  .ai-agent.aix-sm .aix-warn,.ai-recheck.aix-sm .pl.bad,.ai-recheck.aix-sm .aix-wc,.ai-recheck.aix-sm .aix-warn{animation:aix-in 10s linear infinite}
+}
+@keyframes aix-bl{0%,10%{stroke-dashoffset:80}35%,100%{stroke-dashoffset:0}}
+@keyframes aix-in{0%,35%{opacity:0}45%,100%{opacity:1}}
+.aix-case{border-left:3px solid var(--accent,currentColor);padding:.1rem 0 .1rem .9rem;margin:1rem 0;text-align:left}
+figure.aix-case p{margin:0}
+.aix-check{list-style:none;counter-reset:aixq;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.aix-check li{counter-increment:aixq;display:grid;grid-template-columns:2rem 1fr;gap:.15rem .5rem;padding:.7rem .9rem;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:10px}
+.aix-check li::before{content:counter(aixq);font-weight:700;grid-row:1 / span 2}
+.aix-check li a{grid-column:2;font-size:.92em}
+.aix-clauses li:target{outline:2px solid var(--accent,currentColor);outline-offset:3px}
+.aix-clauses li{scroll-margin-top:90px}
 </style>
 </head>
 <body>

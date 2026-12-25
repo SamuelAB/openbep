@@ -275,11 +275,12 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 .fmt-x-fly{position:absolute;left:50%;top:76%;width:84px;margin-left:-42px;text-align:center;padding:2px 0;border:1.5px solid var(--accent);border-radius:6px;background:var(--surface);color:var(--ink);font:600 .76rem ui-monospace,Menlo,Consolas,monospace;pointer-events:none;z-index:2;--fx:34.3cqw;--fy:0px}
 .fmt-x-trio{container-type:inline-size}
 .fmt-x-fly.fly-a{opacity:0}
-@media (max-width:700px){.fmt-x-fly{--fx:0px;--fy:322px}}
+@media (max-width:700px){.fmt-x-fly{--fx:0px;--fy:273px;--fyb:min(322px,127.4px + 60.8cqw)}}
+@media (max-width:545px){.fmt-x-fly{--fy:292px}}@media (max-width:452px){.fmt-x-fly{--fy:315px}}@media (max-width:437px){.fmt-x-fly{--fy:338px}}@media (max-width:385px){.fmt-x-fly{--fy:370px}}@media (max-width:367px){.fmt-x-fly{--fy:400px}}
 @media (prefers-reduced-motion: no-preference){.fmt-x-fly.fly-a{animation:fmt-fly-a 16s ease-in-out infinite}.fmt-x-fly.fly-b{animation:fmt-fly-b 16s ease-in-out infinite}.fmt-x-card .file{animation:fmt-fly-f 16s ease-in-out infinite}}
 @keyframes fmt-fly-a{0%,6%{opacity:0;transform:translate(0,0)}10%,18%{opacity:1;transform:translate(0,0)}30%{opacity:1;transform:translate(var(--fx),var(--fy))}32%,100%{opacity:0;transform:translate(var(--fx),var(--fy))}}
 @keyframes fmt-fly-f{0%,22%{opacity:.4}30%,94%{opacity:1}100%{opacity:.4}}
-@keyframes fmt-fly-b{0%,29%{opacity:0;transform:translate(calc(var(--fx)*-1),calc(var(--fy)*-1))}31%{opacity:1;transform:translate(calc(var(--fx)*-1),calc(var(--fy)*-1))}43%,94%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes fmt-fly-b{0%,29%{opacity:0;transform:translate(calc(var(--fx)*-1),calc(var(--fyb,var(--fy))*-1))}31%{opacity:1;transform:translate(calc(var(--fx)*-1),calc(var(--fyb,var(--fy))*-1))}43%,94%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0,0)}}
 details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more li{margin:6px 0}
 @media (max-width:700px){.fmt-x-duo,.fmt-x-trio{grid-template-columns:1fr}.fmt-x-trio .fmt-x-col svg{max-width:320px;margin:0 auto}}
 @media (prefers-reduced-motion: no-preference){.fmt-x .xs1{animation:fmt-xs1 16s ease-in-out infinite}.fmt-x .xs2{animation:fmt-xs2 16s ease-in-out infinite}.fmt-x .xs3{animation:fmt-xs3 16s ease-in-out infinite}.fmt-x .xs4{animation:fmt-xs4 16s ease-in-out infinite}.fmt-x .xs5{animation:fmt-xs5 16s ease-in-out infinite}.fmt-x .xs6{animation:fmt-xs6 16s ease-in-out infinite}.fmt-x .xs7{animation:fmt-xs7 16s ease-in-out infinite}}
@@ -377,7 +378,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
     </ul>
   </div>
 
-  <h2 class="hi hi-layers" data-i18n>どのファイルを何に使うか</h2>
+  <h2 id="which" class="hi hi-layers" data-i18n>どのファイルを何に使うか</h2>
 <!--not:fr--><!--/not:fr-->
   <table class="fmt-at">
     <thead><tr><th data-i18n>ファイル</th><th data-i18n>向いていること</th><th data-i18n>求める場面</th><th data-i18n>使ってはいけない用途</th></tr></thead>
@@ -396,7 +397,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
   <p class="note" data-i18n>これは優先順位と順序についての意見の違いであり、誰かの誠意を疑うものではありません。日本語以外の資料からの引用は、当方による翻訳です。</p>
 <!--/not:fr-->
 
-  <h2 data-nofold class="hi hi-check" data-i18n>オープンBIMが正しい点</h2>
+  <h2 id="open" data-nofold class="hi hi-check" data-i18n>オープンBIMが正しい点</h2>
   <div class="box fix">
     <ul>
 <!--not:fr-->
@@ -441,7 +442,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
   </figure>
 
 <!--not:fr--><!--/not:fr-->
-  <h2 class="hi hi-export" data-i18n>書き出したファイルは、モデルのPDF</h2>
+  <h2 id="export" class="hi hi-export" data-i18n>書き出したファイルは、モデルのPDF</h2>
 <!--not:fr-->
   <p data-i18n>カナダのロードマップ報告書は、特定のプラットフォームに依存しないことが<q>さまざまなBIMソフトウェア間の相互運用性を促し、ベンダーロックインを防ぐ</q>としています。<sup><a href="#s40">40</a></sup>形式が保証するのは、別のプログラムでファイルを開けることです。そのファイルを作業できるモデルにするわけではありません。</p>
 <!--/not:fr-->
@@ -467,7 +468,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
   <p data-i18n>IFCの書き出しに元のモデルのデータがすべて含まれることはありません。書き出すソフトウェアは、そのモデルビュー定義が対象とするサブセットだけを書きます。<sup><a href="#s10">10</a></sup>これは通常、弱点として語られます。私たちは逆に考えます。発注者は、設計者が使った作業用のパラメータや補助オブジェクトをすべて欲しいわけではありません。欲しいのは活用目的に必要なデータだけです。これが私たちの<a href="../../lod/?lang=ja">詳細度(LOD)仕様</a>の考え方で、竣工段階のレベルは施工モデルより多くではなく、少なく残します。問題は書き出しが絞り込むことではなく、発注者の要件がなければ、何を残すかを誰も決めないことです。</p>
 <!--/not:fr-->
 
-  <h2 class="hi hi-issue" data-i18n>IFCの問題</h2>
+  <h2 id="ifc" class="hi hi-issue" data-i18n>IFCの問題</h2>
   <p data-i18n>すべてのプロジェクトでIFCを義務づけることは、現在のままの標準の重さを、すべての会社に背負わせることです。IFCを管理するbuildingSMARTも、IFCを扱う研究者も、その重さについて率直に語っています。</p>
 
   <p class="claim" data-i18n>大きすぎて全部は実装できず、方言に分かれる。</p>
@@ -527,7 +528,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
 
 <!--not:fr--><!--/not:fr-->
 
-  <h2 class="hi hi-params" data-i18n>COBieの問題</h2>
+  <h2 id="cobie" class="hi hi-params" data-i18n>COBieの問題</h2>
   <p data-i18n>COBieは表計算ソフト形式の引き渡し用フォーマットで、IFCのサブセットとして作られています。英国政府の2011年の建設戦略は、中央政府が資金を出すプロジェクトでこれを義務づけました。<sup><a href="#s3">3</a></sup><sup><a href="#s7">7</a></sup>国の規模での形式の義務づけであり、その結果は記録に残っています。米国では、COBieは国家BIM標準の一部で、2012年(バージョン2.26)に初めて盛り込まれました。全米建築科学研究所(NIBS)が2013年から管理し、2023年にバージョン3.0を公開しました。<sup><a href="#s34">34</a></sup>引き渡し後にそのデータがどう使われているかについて、以下の英国の記録に匹敵する米国の調査は見つかりませんでした。</p>
 <!--not:fr--><!--/not:fr-->
   <ul class="evidence">

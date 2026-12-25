@@ -103,7 +103,15 @@ details.wy-more li{margin:6px 0}
 <main class="wrap">
   <h1 data-i18n>Why OpenBEP</h1>
   <p class="lede" data-i18n><strong>Vague BIM is useless BIM.</strong></p>
-  <figure class="why-ill">
+  <!--not:fr--><!--not:ja-->
+<figure class="why-ill wy-fig">
+    <svg viewBox="0 0 360 176" aria-hidden="true" focusable="false"><line class="wy-rule" x1="20" y1="56" x2="340" y2="56" style="stroke-width:2"/><path class="wy-rule" d="M62 66v14M180 66v14M298 66v14"/><text class="wy-val" x="62" y="28" text-anchor="middle">2027-03-12</text><rect class="wy-card" x="7" y="80" width="110" height="84" rx="6"/><text class="wy-val" x="62" y="100" text-anchor="middle">D-204</text><text class="wy-name" x="62" y="118" text-anchor="middle">Fire rating</text><g class="wy-r wy-r1"><g class="wy-chip"><rect x="30" y="128" width="64" height="24" rx="4"/><text x="62" y="144.500" text-anchor="middle">45 min</text></g></g><text class="wy-val" x="180" y="28" text-anchor="middle">2027-06-18</text><rect class="wy-card" x="125" y="80" width="110" height="84" rx="6"/><text class="wy-val" x="180" y="100" text-anchor="middle">D-204</text><text class="wy-name" x="180" y="118" text-anchor="middle">Fire rating</text><g class="wy-r wy-r2"><rect class="wy-empty" x="148" y="128" width="64" height="24" rx="4"/></g><text class="wy-val" x="298" y="28" text-anchor="middle">2027-10-02</text><rect class="wy-card" x="243" y="80" width="110" height="84" rx="6"/><text class="wy-val" x="298" y="100" text-anchor="middle">D-204</text><text class="wy-name" x="298" y="118" text-anchor="middle">Fire rating</text><g class="wy-r wy-r3"><g class="wy-chip"><rect x="266" y="128" width="64" height="24" rx="4"/><text x="298" y="144.500" text-anchor="middle">45 min</text></g></g><g transform="translate(62 56)"><g class="wy-ok wy-r wy-r1"><circle r="10"/><path d="M-4.500 0l3 3.500l6-7"/></g></g><g transform="translate(180 56)"><g class="wy-no wy-r wy-r2"><circle r="10"/><path d="M-4-4l8 8M4-4l-8 8"/></g></g><g transform="translate(298 56)"><g class="wy-ok wy-r wy-r3"><circle r="10"/><path d="M-4.500 0l3 3.500l6-7"/></g></g></svg>
+  <figcaption data-i18n>Example: the plan says door D-204 must carry its fire rating in the field OB_Closure_FireProtectionRating_min. The model is checked against the plan at three dated milestones. At the second, the field is empty and the check fails. The team fixes it before the third. Ticked boxes in the plan alone would not have shown the gap.</figcaption>
+<p class="wy-gloss" data-i18n>A related term you will meet below: LOD is the level of development: how far an element is modelled, from 100 (a rough placeholder) to 400 (detailed enough to fabricate).</p>
+  </figure>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<figure class="why-ill">
     <svg viewBox="0 0 500 270" aria-hidden="true" focusable="false">
       <defs>
         <pattern id="wi-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern>
@@ -151,9 +159,70 @@ details.wy-more li{margin:6px 0}
       <g class="wi-stage"><g class="wi-ok"><circle cx="330" cy="246" r="11"/><path d="M324.5 246.5l4 4l7-8.5"/></g></g>
     </svg>
   <figcaption data-i18n>A plan can have every box ticked and still give a building that does not fit together. Checked against the models at each milestone, it holds.</figcaption>
-<!--not:fr--><!--not:ja--><p class="wy-gloss" data-i18n>The tags in the drawing are LOD values. LOD is the level of development: how far an element is modelled, from 100 (a rough placeholder) to 400 (detailed enough to fabricate).</p><!--/not:ja--><!--/not:fr-->
+
   </figure>
+only:fr-->
+<!--only:ja
+<figure class="why-ill">
+    <svg viewBox="0 0 500 270" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="wi-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern>
+        <pattern id="wi-hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="7"/></pattern>
+      </defs>
+      <rect width="500" height="270" fill="url(#wi-gp)"/>
+      <line class="ground" x1="214" y1="210" x2="430" y2="210"/>
+      <rect x="214" y="211" width="216" height="8" fill="url(#wi-hp)"/>
+      <circle class="solid" cx="80" cy="207" r="13"/>
+      <path class="solid" d="M52 252q0-26 28-26q28 0 28 26z"/>
+      <line class="rail" x1="214" y1="246" x2="472" y2="246"/>
+      <g class="wi-stage">
+        <g class="wi-cloud">
+          <g class="cl-o"><circle cx="62" cy="108" r="22"/><circle cx="84" cy="84" r="26"/><circle cx="116" cy="88" r="24"/><circle cx="132" cy="112" r="20"/><circle cx="98" cy="116" r="24"/><circle cx="82" cy="184" r="3"/><circle cx="87" cy="167" r="5"/></g>
+          <g class="cl-f"><circle cx="62" cy="108" r="22"/><circle cx="84" cy="84" r="26"/><circle cx="116" cy="88" r="24"/><circle cx="132" cy="112" r="20"/><circle cx="98" cy="116" r="24"/><circle cx="82" cy="184" r="3"/><circle cx="87" cy="167" r="5"/></g>
+          <text class="big" x="96" y="110" text-anchor="middle">BIM<tspan class="q" dx="3">?</tspan></text>
+        </g>
+        <g class="wi-doc">
+          <path class="solid" d="M46 34h76l16 16v100h-92z"/><path class="ln" d="M122 34v16h16"/>
+          <text class="big" x="58" y="62" data-i18n>BEP</text><line class="thin" x1="58" y1="71" x2="126" y2="71"/>
+          <g class="row r1"><rect x="58" y="82" width="12" height="12" rx="2"/><path d="M61 88l2.5 2.5l4-5"/><line x1="79" y1="85" x2="126" y2="85"/><line x1="79" y1="92" x2="110" y2="92"/></g>
+          <g class="row r2"><rect x="58" y="104" width="12" height="12" rx="2"/><path d="M61 110l2.5 2.5l4-5"/><line x1="79" y1="107" x2="126" y2="107"/><line x1="79" y1="114" x2="116" y2="114"/></g>
+          <g class="row r3"><rect x="58" y="126" width="12" height="12" rx="2"/><path d="M61 132l2.5 2.5l4-5"/><line x1="79" y1="129" x2="126" y2="129"/><line x1="79" y1="136" x2="104" y2="136"/></g>
+        </g>
+        <g class="wi-arrow"><path class="shaft" pathLength="1" d="M148 104H218"/><path class="head" d="M211 98l8 6l-8 6"/></g>
+        <g class="wi-pc st">
+          <g class="solid"><rect x="240" y="86" width="8" height="118"/><rect x="316" y="86" width="8" height="118"/><rect x="392" y="86" width="8" height="118"/>
+          <rect x="234" y="204" width="172" height="6"/><rect x="234" y="142" width="172" height="6"/><rect x="234" y="80" width="172" height="6"/></g>
+        </g>
+        <g class="wi-pc fa">
+          <rect class="solid" x="250" y="88" width="64" height="114"/>
+          <g class="glass"><rect x="262" y="100" width="16" height="28"/><rect x="286" y="100" width="16" height="28"/><rect x="260" y="160" width="20" height="24"/><rect x="290" y="162" width="16" height="40"/></g>
+        </g>
+        <g class="wi-pc me">
+          <path class="duct" d="M374 92h10v62h4v10h-60v-10h46z"/>
+          <path class="thin" style="opacity:1" d="M340 164l-3 6h14l-3-6M360 164l-3 6h14l-3-6"/>
+        </g>
+        <g class="wi-x"><g transform="translate(318 96)"><circle r="7"/><path d="M-3-3l6 6M3-3l-6 6"/></g><g transform="translate(404 138)"><circle r="7"/><path d="M-3-3l6 6M3-3l-6 6"/></g><g transform="translate(300 196)"><circle r="7"/><path d="M-3-3l6 6M3-3l-6 6"/></g></g>
+        <g class="tag t1"><line x1="250" y1="58" x2="256" y2="96"/><circle cx="256" cy="96" r="3"/><rect x="216" y="40" width="62" height="19" rx="4"/><text x="247" y="53.5" text-anchor="middle">LOD 300</text></g>
+        <g class="tag t2"><line x1="379" y1="58" x2="379" y2="112"/><circle cx="379" cy="112" r="3"/><rect x="348" y="40" width="62" height="19" rx="4"/><text x="379" y="53.5" text-anchor="middle">LOD 200</text></g>
+        <g class="tag t3"><line x1="396" y1="176" x2="426" y2="176"/><circle cx="396" cy="176" r="3"/><rect x="426" y="166.5" width="62" height="19" rx="4"/><text x="457" y="180" text-anchor="middle">LOD 350</text></g>
+        <path class="prog" pathLength="1" d="M214 246H330"/>
+      </g>
+      <g class="ms"><path d="M250 240l6 6l-6 6l-6-6z"/><path d="M410 240l6 6l-6 6l-6-6z"/><path d="M330 240l6 6l-6 6l-6-6z"/></g>
+      <g class="wi-stage"><g class="wi-ok"><circle cx="330" cy="246" r="11"/><path d="M324.5 246.5l4 4l7-8.5"/></g></g>
+    </svg>
+  <figcaption data-i18n>A plan can have every box ticked and still give a building that does not fit together. Checked against the models at each milestone, it holds.</figcaption>
+
+  </figure>
+only:ja-->
+<!--not:fr--><!--not:ja-->
+  <p data-i18n>In our experience, many owners moved from CAD to BIM by asking for "the BIM". They don't say what the models are for, which BIM uses they need (a BIM use is one job the model must do, such as coordinating trades or handing data to operations), what each party must deliver, or when. So every firm models its own way, the models don't work together, and the owner ends up with files nobody uses.</p>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n>In our experience, many owners moved from CAD to BIM by asking for "the BIM". They don't say what the models are for, which BIM uses they need, what each party must deliver, or when. So every firm models its own way, the models don't work together, and the owner ends up with files nobody uses.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>In our experience, many owners moved from CAD to BIM by asking for "the BIM". They don't say what the models are for, which BIM uses they need, what each party must deliver, or when. So every firm models its own way, the models don't work together, and the owner ends up with files nobody uses.</p>
+only:ja-->
   <p data-i18n>OpenBEP is a free, open toolkit that starts from the uses the owner actually needs and builds the rest from them: the BIM Execution Plan (BEP), the level of development of each element, the parameters each element must carry, and the checks at each milestone.</p>
   <p data-i18n>A BEP is the document that turns the owner's BIM requirements into who models what, to what level, by when, and how it is checked.</p>
 <!--not:fr--><!--not:ja-->
@@ -239,10 +308,10 @@ details.wy-more li{margin:6px 0}
   <h2 class="hi hi-dashboard" id="evidence" data-i18n>What the evidence shows</h2>
 <!--not:fr--><!--not:ja-->
   <div class="wy-stats">
-    <a class="wy-stat" href="#ev-elsewhere"><span class="wy-theme" data-i18n>Owners' demand</span><span class="wy-num">68.7%</span><span data-i18n>of Japanese firms that had not adopted BIM gave as a reason that the client does not ask for it.</span><sup>29</sup></a>
-    <a class="wy-stat" href="#ev-elsewhere"><span class="wy-theme" data-i18n>Owners' requirements</span><span class="wy-num" data-i18n>under 5%</span><span data-i18n>of the projects one UK contractor's digital lead saw had truly credible information requirements, by his estimate.</span><sup>11</sup></a>
-    <a class="wy-stat" href="#ev-quebec"><span class="wy-theme" data-i18n>Skills</span><span class="wy-num">2004</span><span data-i18n>is the year of Quebec's official college program in architectural technology. The word BIM does not appear in it.</span><sup>7</sup></a>
-    <a class="wy-stat" href="#ev-elsewhere"><span class="wy-theme" data-i18n>Results measured</span><span class="wy-num">49%</span><span data-i18n>of respondents in a UK study said they do not measure BIM benefits at all.</span><sup>14</sup></a>
+    <a class="wy-stat" href="#ev-demand"><span class="wy-theme" data-i18n>Owners' demand</span><span class="wy-num">68.7%</span><span data-i18n>of respondents in Japan that had not adopted BIM gave as a reason that the client does not ask for BIM (fiscal 2024, 179 answers).</span><sup>29</sup></a>
+    <a class="wy-stat" href="#ev-req"><span class="wy-theme" data-i18n>Owners' requirements</span><span class="wy-num" data-i18n>under 5%</span><span data-i18n>of the projects one UK contractor's digital lead saw had truly credible information requirements, by his estimate.</span><sup>11</sup></a>
+    <a class="wy-stat" href="#ev-skills"><span class="wy-theme" data-i18n>Skills</span><span class="wy-num">2004</span><span data-i18n>is the year of Quebec's official college program in architectural technology. The word BIM does not appear in it.</span><sup>7</sup></a>
+    <a class="wy-stat" href="#ev-results"><span class="wy-theme" data-i18n>Results measured</span><span class="wy-num">49%</span><span data-i18n>of respondents in a UK study said they do not measure BIM benefits at all.</span><sup>14</sup></a>
   </div>
   <p class="wy-gloss" data-i18n>Each card opens the full list below, with its sources.</p>
 <!--/not:ja--><!--/not:fr-->
@@ -262,6 +331,38 @@ details.wy-more li{margin:6px 0}
   <figcaption data-i18n>Counting how many projects use BIM, year after year, is not the same as measuring what BIM delivered.</figcaption>
   </figure>
 
+<!--not:fr--><!--not:ja-->
+  <h3 id="ev-demand" data-i18n>Owners' demand</h3>
+  <ul class="evidence">
+    <li data-i18n>Japan: in the infrastructure ministry's questionnaire to 13 industry associations (January 2025), 68.7% of the respondents that had not adopted BIM (fiscal 2024 round, 179 answers, several reasons allowed) gave as a reason that the client does not ask for BIM. In the fiscal 2022 round it was 79.4%.<sup><a href="#s29">29</a></sup> The ministry also names the gap after design: BIM use stops at the design stage alone or the construction stage alone.<sup><a href="#s30">30</a></sup></li>
+    <li data-i18n>The government roadmap (2021–2026) aimed to make BIM a requirement on public infrastructure projects. But each public owner sets its own path: <span lang="fr">« Chacun établira ainsi sa propre feuille de route »</span> (each one will set its own roadmap).<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n>In one Montréal design-build contract (one firm both designs and builds), the BIM pilot was announced while the call for tenders was already published.<sup><a href="#s6">6</a></sup> The city's contract review commission found the process compliant. The example shows a BIM pilot being announced once the tender was already out.</li>
+    <li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024. ISO 19650 sets out how project information is asked for, produced, checked and handed over.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li>
+    <li data-i18n>The owners agree on the way forward. The 2025 roadmap update says all stakeholders want to continue and strengthen the work beyond year 5, including <span lang="fr">« l'adoption de normes communes »</span> (the adoption of common standards).<sup><a href="#s2">2</a></sup></li>
+  </ul>
+  <h3 id="ev-req" data-i18n>Owners' requirements</h3>
+  <ul class="evidence">
+    <li data-i18n>United Kingdom: a contractor's digital lead estimated that fewer than 5% of the projects he saw had truly credible information requirements, so the project "spends significant fees on outputs that don't support the client's needs or purposes".<sup><a href="#s11">11</a></sup> He also reported several cases where clients received the handover data while the maintenance contractor was still paid to collect the same data again.<sup><a href="#s11">11</a></sup></li>
+    <li data-i18n>In 2025, each owner was still writing its own contract definitions for BIM.<sup><a href="#s4">4</a></sup> Common wording now exists: the owners' sample clauses and shared definitions were approved in June 2026, and an industry glossary followed in September.<sup><a href="#s34">34</a></sup><sup><a href="#s35">35</a></sup> None of it applies on its own. Each owner must still adapt the clauses, approve them and put them in its contracts.<sup><a href="#s34">34</a></sup> Open BIM (exchanging models in open file formats instead of one vendor's format) is described as <span lang="fr">« naturellement souhaitable »</span> (naturally desirable), not required.<sup><a href="#s5">5</a></sup></li>
+    <li data-i18n>A shared BEP template for all public owners was started in 2024–2025 and promised for the roadmap's fifth year.<sup><a href="#s2">2</a></sup> The owners' 2026 requirements template says a BEP template "has been developed and is available" for each owner to adapt.<sup><a href="#s19">19</a></sup> As of December 2026 we could not find it published on the roadmap's public pages.</li>
+    <li data-i18n>New Zealand: on a hospital building, the Ministry of Health wrote BIM into the consultant's contract at "LOD 250 minimum". Its view of BIM on that project and on a second hospital was that it "currently adds no real benefit to the client". Among the challenges it named: BIM was used for project delivery only, not for asset management.<sup><a href="#s12">12</a></sup></li>
+    <li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment (CDE, the shared platform where the project's files are stored and exchanged) never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li>
+    <li data-i18n>A standard needs a body to maintain it. Denmark wrote a building classification into regulation in 2007 without a body able to maintain it. Industry warned that it lacked an owner, it was declared unsuitable in 2010, and it was removed from the regulation in 2013.<sup><a href="#s17">17</a></sup><sup><a href="#s18">18</a></sup></li>
+    <li data-i18n>The federal body that published that adoption, the Canadian General Standards Board, stopped developing standards on April 1, 2026.<sup><a href="#s9">9</a></sup> The standard carries both CGSB and CSA in its name, but we found no public source saying who maintains it now that the Board has stopped.</li>
+  </ul>
+  <h3 id="ev-skills" data-i18n>Skills</h3>
+  <ul class="evidence">
+    <li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. The word BIM does not appear in it. The closest it comes is the use of drawing software in two and three dimensions.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
+  </ul>
+  <h3 id="ev-results" data-i18n>Results measured</h3>
+  <ul class="evidence">
+    <li data-i18n>Benefits are rarely measured. In a UK study, 49% of respondents said they do not measure BIM benefits at all.<sup><a href="#s14">14</a></sup> A government-commissioned UK benefits study covered two projects, estimated gross benefits only, and left out the cost of implementing BIM.<sup><a href="#s15">15</a></sup> In 2018, 14% of respondents to the UK National BIM Report said the BIM mandate was not enforced at all.<sup><a href="#s16">16</a></sup></li>
+    <li data-i18n>Progress is reported as a count: 182 to 265 projects "in BIM" in one year, presented as a sign that the shift is under way.<sup><a href="#s2">2</a></sup> What counts as a BIM project is up to each owner. Montréal separates "test projects", where designers or contractors chose to model on their own, from pilot projects that carry the city's BIM requirements. Two of its 19 building projects are pilots with a BEP and dedicated support.<sup><a href="#s2">2</a></sup> The transport ministry describes its 23 projects as 3D design, the first milestone of its own BIM roadmap, and says it is too early to put a number on the benefits.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n>The roadmap's own indicator study says the push rests on <span lang="fr">« une hypothèse d'amélioration avec peu de données probantes »</span> (an assumed improvement, with little evidence of real results).<sup><a href="#s3">3</a></sup> All five owners interviewed enter their performance data at least partly by hand, mostly in Excel.<sup><a href="#s3">3</a></sup> The study chose 17 measures in April 2026, after the roadmap ended, and notes that without reliable historical data, results are hard to interpret.<sup><a href="#s3">3</a></sup></li>
+    <li data-i18n>In 2020, the federal government's real property service said 8% of its portfolio was digitized and that its "biggest gap is in legacy data and BIM".<sup><a href="#s10">10</a></sup></li>
+  </ul>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <h3 id="ev-quebec" data-i18n>In Quebec</h3>
   <ul class="evidence">
     <li data-i18n>The government roadmap (2021–2026) aimed to make BIM a requirement on public infrastructure projects. But each public owner sets its own path: <span lang="fr">« Chacun établira ainsi sa propre feuille de route »</span> (each one will set its own roadmap).<sup><a href="#s2">2</a></sup></li>
@@ -270,50 +371,53 @@ details.wy-more li{margin:6px 0}
     <li data-i18n>In 2025, each owner was still writing its own contract definitions for BIM.<sup><a href="#s4">4</a></sup> Common wording now exists: the owners' sample clauses and shared definitions were approved in June 2026, and an industry glossary followed in September.<sup><a href="#s34">34</a></sup><sup><a href="#s35">35</a></sup> None of it applies on its own. Each owner must still adapt the clauses, approve them and put them in its contracts.<sup><a href="#s34">34</a></sup> Open BIM is described as <span lang="fr">« naturellement souhaitable »</span> (naturally desirable), not required.<sup><a href="#s5">5</a></sup></li>
     <li data-i18n>A shared BEP template for all public owners was started in 2024–2025 and promised for the roadmap's fifth year.<sup><a href="#s2">2</a></sup> The owners' 2026 requirements template says a BEP template "has been developed and is available" for each owner to adapt.<sup><a href="#s19">19</a></sup> As of December 2026 we could not find it published on the roadmap's public pages.</li>
     <li data-i18n>In one Montréal design-build contract, the BIM pilot was announced while the call for tenders was already published.<sup><a href="#s6">6</a></sup> The city's contract review commission found the process compliant. The example shows a BIM pilot being announced once the tender was already out.</li>
-    <!--not:fr--><!--not:ja--><li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. The word BIM does not appear in it. The closest it comes is the use of drawing software in two and three dimensions.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li><!--/not:ja--><!--/not:fr-->
-<!--only:fr
 <li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. None of its competencies mentions BIM, digital models or modelling software.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
-only:fr-->
-<!--only:ja
-<li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. None of its competencies mentions BIM, digital models or modelling software.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
-only:ja-->
     <li data-i18n>The owners agree on the way forward. The 2025 roadmap update says all stakeholders want to continue and strengthen the work beyond year 5, including <span lang="fr">« l'adoption de normes communes »</span> (the adoption of common standards).<sup><a href="#s2">2</a></sup></li>
   </ul>
-
   <h3 data-i18n>In Canada</h3>
   <ul class="evidence">
-    <!--not:fr--><!--not:ja--><li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024. ISO 19650 sets out how project information is asked for, produced, checked and handed over.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li><!--/not:ja--><!--/not:fr-->
-<!--only:fr
 <li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li>
-only:fr-->
-<!--only:ja
-<li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li>
-only:ja-->
     <li data-i18n>The federal body that published that adoption, the Canadian General Standards Board, stopped developing standards on April 1, 2026.<sup><a href="#s9">9</a></sup> The standard carries both CGSB and CSA in its name, but we found no public source saying who maintains it now that the Board has stopped.</li>
     <li data-i18n>In 2020, the federal government's real property service said 8% of its portfolio was digitized and that its "biggest gap is in legacy data and BIM".<sup><a href="#s10">10</a></sup></li>
   </ul>
-
   <h3 id="ev-elsewhere" data-i18n>Elsewhere</h3>
   <ul class="evidence">
     <li data-i18n>United Kingdom: a contractor's digital lead estimated that fewer than 5% of the projects he saw had truly credible information requirements, so the project "spends significant fees on outputs that don't support the client's needs or purposes".<sup><a href="#s11">11</a></sup> He also reported several cases where clients received the handover data while the maintenance contractor was still paid to collect the same data again.<sup><a href="#s11">11</a></sup></li>
-    <!--not:fr--><!--not:ja--><li data-i18n>New Zealand: on a hospital building, the Ministry of Health wrote BIM into the consultant's contract at "LOD 250 minimum". Its view of BIM on that project and on a second hospital was that it "currently adds no real benefit to the client". Among the challenges it named: BIM was used for project delivery only, not for asset management.<sup><a href="#s12">12</a></sup></li><!--/not:ja--><!--/not:fr-->
-<!--only:fr
 <li data-i18n>New Zealand: the Ministry of Health required BIM at LOD 250 minimum on two hospital projects, then judged that it "currently adds no real benefit to the client". Among the challenges it named: the models served delivery and clash detection, not asset management.<sup><a href="#s12">12</a></sup></li>
-only:fr-->
-<!--only:ja
-<li data-i18n>New Zealand: the Ministry of Health required BIM at LOD 250 minimum on two hospital projects, then judged that it "currently adds no real benefit to the client". Among the challenges it named: the models served delivery and clash detection, not asset management.<sup><a href="#s12">12</a></sup></li>
-only:ja-->
-    <!--not:fr--><!--not:ja--><li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment (CDE, the shared platform where the project's files are stored and exchanged) never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li><!--/not:ja--><!--/not:fr-->
-<!--only:fr
 <li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li>
-only:fr-->
-<!--only:ja
-<li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li>
-only:ja-->
     <li data-i18n>Japan: in the infrastructure ministry's questionnaire to 13 industry associations (January 2025), 68.7% of the firms that had not adopted BIM gave as a reason that the client does not ask for it.<sup><a href="#s29">29</a></sup> The ministry also names the gap after design: BIM use stops at the design stage alone or the construction stage alone.<sup><a href="#s30">30</a></sup></li>
     <li data-i18n>Benefits are rarely measured. In a UK study, 49% of respondents said they do not measure BIM benefits at all.<sup><a href="#s14">14</a></sup> A government-commissioned UK benefits study covered two projects, estimated gross benefits only, and left out the cost of implementing BIM.<sup><a href="#s15">15</a></sup> In 2018, 14% of respondents to the UK National BIM Report said the BIM mandate was not enforced at all.<sup><a href="#s16">16</a></sup></li>
     <li data-i18n>A standard needs a body to maintain it. Denmark wrote a building classification into regulation in 2007 without a body able to maintain it. Industry warned that it lacked an owner, it was declared unsuitable in 2010, and it was removed from the regulation in 2013.<sup><a href="#s17">17</a></sup><sup><a href="#s18">18</a></sup></li>
   </ul>
+only:fr-->
+<!--only:ja
+  <h3 id="ev-quebec" data-i18n>In Quebec</h3>
+  <ul class="evidence">
+    <li data-i18n>The government roadmap (2021–2026) aimed to make BIM a requirement on public infrastructure projects. But each public owner sets its own path: <span lang="fr">« Chacun établira ainsi sa propre feuille de route »</span> (each one will set its own roadmap).<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n>Progress is reported as a count: 182 to 265 projects "in BIM" in one year, presented as a sign that the shift is under way.<sup><a href="#s2">2</a></sup> What counts as a BIM project is up to each owner. Montréal separates "test projects", where designers or contractors chose to model on their own, from pilot projects that carry the city's BIM requirements. Two of its 19 building projects are pilots with a BEP and dedicated support.<sup><a href="#s2">2</a></sup> The transport ministry describes its 23 projects as 3D design, the first milestone of its own BIM roadmap, and says it is too early to put a number on the benefits.<sup><a href="#s2">2</a></sup></li>
+    <li data-i18n>The roadmap's own indicator study says the push rests on <span lang="fr">« une hypothèse d'amélioration avec peu de données probantes »</span> (an assumed improvement, with little evidence of real results).<sup><a href="#s3">3</a></sup> All five owners interviewed enter their performance data at least partly by hand, mostly in Excel.<sup><a href="#s3">3</a></sup> The study chose 17 measures in April 2026, after the roadmap ended, and notes that without reliable historical data, results are hard to interpret.<sup><a href="#s3">3</a></sup></li>
+    <li data-i18n>In 2025, each owner was still writing its own contract definitions for BIM.<sup><a href="#s4">4</a></sup> Common wording now exists: the owners' sample clauses and shared definitions were approved in June 2026, and an industry glossary followed in September.<sup><a href="#s34">34</a></sup><sup><a href="#s35">35</a></sup> None of it applies on its own. Each owner must still adapt the clauses, approve them and put them in its contracts.<sup><a href="#s34">34</a></sup> Open BIM is described as <span lang="fr">« naturellement souhaitable »</span> (naturally desirable), not required.<sup><a href="#s5">5</a></sup></li>
+    <li data-i18n>A shared BEP template for all public owners was started in 2024–2025 and promised for the roadmap's fifth year.<sup><a href="#s2">2</a></sup> The owners' 2026 requirements template says a BEP template "has been developed and is available" for each owner to adapt.<sup><a href="#s19">19</a></sup> As of December 2026 we could not find it published on the roadmap's public pages.</li>
+    <li data-i18n>In one Montréal design-build contract, the BIM pilot was announced while the call for tenders was already published.<sup><a href="#s6">6</a></sup> The city's contract review commission found the process compliant. The example shows a BIM pilot being announced once the tender was already out.</li>
+<li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. None of its competencies mentions BIM, digital models or modelling software.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
+    <li data-i18n>The owners agree on the way forward. The 2025 roadmap update says all stakeholders want to continue and strengthen the work beyond year 5, including <span lang="fr">« l'adoption de normes communes »</span> (the adoption of common standards).<sup><a href="#s2">2</a></sup></li>
+  </ul>
+  <h3 data-i18n>In Canada</h3>
+  <ul class="evidence">
+<li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li>
+    <li data-i18n>The federal body that published that adoption, the Canadian General Standards Board, stopped developing standards on April 1, 2026.<sup><a href="#s9">9</a></sup> The standard carries both CGSB and CSA in its name, but we found no public source saying who maintains it now that the Board has stopped.</li>
+    <li data-i18n>In 2020, the federal government's real property service said 8% of its portfolio was digitized and that its "biggest gap is in legacy data and BIM".<sup><a href="#s10">10</a></sup></li>
+  </ul>
+  <h3 id="ev-elsewhere" data-i18n>Elsewhere</h3>
+  <ul class="evidence">
+    <li data-i18n>United Kingdom: a contractor's digital lead estimated that fewer than 5% of the projects he saw had truly credible information requirements, so the project "spends significant fees on outputs that don't support the client's needs or purposes".<sup><a href="#s11">11</a></sup> He also reported several cases where clients received the handover data while the maintenance contractor was still paid to collect the same data again.<sup><a href="#s11">11</a></sup></li>
+<li data-i18n>New Zealand: the Ministry of Health required BIM at LOD 250 minimum on two hospital projects, then judged that it "currently adds no real benefit to the client". Among the challenges it named: the models served delivery and clash detection, not asset management.<sup><a href="#s12">12</a></sup></li>
+<li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li>
+    <li data-i18n>Japan: in the infrastructure ministry's questionnaire to 13 industry associations (January 2025), 68.7% of the firms that had not adopted BIM gave as a reason that the client does not ask for it.<sup><a href="#s29">29</a></sup> The ministry also names the gap after design: BIM use stops at the design stage alone or the construction stage alone.<sup><a href="#s30">30</a></sup></li>
+    <li data-i18n>Benefits are rarely measured. In a UK study, 49% of respondents said they do not measure BIM benefits at all.<sup><a href="#s14">14</a></sup> A government-commissioned UK benefits study covered two projects, estimated gross benefits only, and left out the cost of implementing BIM.<sup><a href="#s15">15</a></sup> In 2018, 14% of respondents to the UK National BIM Report said the BIM mandate was not enforced at all.<sup><a href="#s16">16</a></sup></li>
+    <li data-i18n>A standard needs a body to maintain it. Denmark wrote a building classification into regulation in 2007 without a body able to maintain it. Industry warned that it lacked an owner, it was declared unsuitable in 2010, and it was removed from the regulation in 2013.<sup><a href="#s17">17</a></sup><sup><a href="#s18">18</a></sup></li>
+  </ul>
+only:ja-->
 
   <figure class="why-ill why-hand">
     <svg viewBox="0 0 500 210" aria-hidden="true" focusable="false">

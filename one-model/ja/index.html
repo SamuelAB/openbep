@@ -226,6 +226,8 @@
   @keyframes om-tb{0%,22%{opacity:0}40%,92%{opacity:1}100%{opacity:0}}
 </style>
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
+<style>html.om-js .om-ill:not(.om-go) svg *{animation-play-state:paused!important}</style>
+<script>(function(){if(!("IntersectionObserver" in window))return;document.documentElement.classList.add("om-js");document.addEventListener("DOMContentLoaded",function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("om-go");io.unobserve(e.target)}})},{threshold:0.35});document.querySelectorAll(".om-ill").forEach(function(f){io.observe(f)})})})();</script>
 </head>
 <body>
 <header class="top">
@@ -401,6 +403,7 @@
 
   <h2 class="hi hi-export" data-i18n>既存のモデルを移行する</h2>
   <p data-i18n>すでに多くのモデルがあり、さまざまな標準で、あるいは標準なしで作られています。すべてを手作業で作り直すことはできません。移行は2つの方法で同時に進め、各値にはその出どころを記録します。</p>
+<!--not:fr--><!--/not:fr-->
   <figure class="om-ill">
   <svg viewBox="0 0 640 230" aria-hidden="true" focusable="false">
     <rect width="640" height="230" fill="url(#omg)"/>
@@ -428,7 +431,6 @@
     <li data-i18n><strong>古い作業は変換し、変換済みと表示する。</strong>既存のモデルは、おそらくAIの助けを借りて、まとめて共通の標準に対応付けることができます。変換された値は役に立ちますが公式ではありません。のちのプロジェクトが確認して押印するまで「変換済み、未押印」と表示します。</li>
     <li data-i18n><strong>誰でも違いがわかる。</strong>共有モデルを読む人は誰でも、押印済みの値と変換された値を見分け、どこまで頼るかを判断できます。</li>
   </ol>
-<!--not:fr--><!--/not:fr-->
 
   <h2 class="hi hi-terrain" data-i18n>地形も：ひとつの共有地形モデル</h2>
   <p data-i18n>同じ考え方は、建物が立つ地面にも使えます。現在は、プロジェクトごとに敷地を測量し直し、プロジェクトが終わると測量データは引き出しにしまわれます。</p>
@@ -480,7 +482,10 @@
 
   <!--not:fr--><!--/not:fr-->
 
-  <h2 class="hi hi-milestone" data-i18n>カナダは待たずに先導できる</h2>
+<!--not:fr--><!--/not:fr-->
+<!--only:fr <h2 class="hi hi-milestone" data-i18n>カナダは待たずに先導できる</h2> only:fr-->
+<!--only:ja <h2 class="hi hi-milestone" data-i18n>カナダは待たずに先導できる</h2> only:ja-->
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>これまでのところ、カナダの国の文書は推奨し、検討しますが、決定はしません。合意形成の組織はそういうもので、時間がかかります。シンガポールと日本は世界的な合意を待ちませんでした。それぞれ独自の国のルールを書き、実際の許認可で使い始めました。<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup></p>
   <p data-i18n>カナダも同じことができます。データ辞書を書き、公共プロジェクトで使い、オープンに公開し、他の州や国に意見、再利用、自国の辞書との対応付けを呼びかけるのです。他者が改善できる動く標準は、議論中の完璧な標準より速く進みます。同じオープンな標準を採用する国が増えるたびに、その国の建物が同じ共有モデルに加わり、ひとつの都市のモデルが世界のモデルへと育っていきます。OpenBEPの共有パラメータ、計画書のルール、国別プロファイルは、今日から誰でも試せる最初の草案です。</p>
 

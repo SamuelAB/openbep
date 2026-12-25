@@ -44,6 +44,9 @@
   .own-ill .link{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.8}
   .own-ill .lock{fill:var(--surface);stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
   .own-ill .dot{fill:var(--accent)}
+  .own-ill .own-rt{fill:var(--ink);font:500 11.5px var(--f-body)}
+  .own-ill .own-rt.mut{fill:var(--muted)}
+  .own-ill .own-off{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
   /* Final frame (also what reduced-motion users see) */
   .own-ill .tA{transform:translateX(436px)}
   .own-ill .gA{transform:translateX(436px);opacity:.6}
@@ -319,7 +322,7 @@ only:ja-->
     <li data-i18n><strong>Open formats still have their place.</strong> Ask for IFC or another export on top of the native model when a named use needs it, such as an automatic data check against an IDS file (a machine-readable list of required data), a permit review or a party without the authoring software.</li>
   </ul>
   <!--not:fr--><!--not:ja-->
-  <p class="note" data-i18n>The sources for what this page says about IFC are on the formats page, in the sections <a href="../formats/">An export is a PDF of the model</a> (Revit's own help on what opening an IFC file does) and The problem with IFC, with the links in its <a href="../formats/#sources">source list</a>.</p>
+  <p class="note" data-i18n>The sources for what this page says about IFC are on the formats page, in the sections <a href="../formats/#export">An export is a PDF of the model</a> (Revit's own help on what opening an IFC file does) and <a href="../formats/#ifc">The problem with IFC</a>, with the links in its <a href="../formats/#sources">source list</a>.</p>
 <!--/not:ja--><!--/not:fr-->
   <p data-i18n>The same holds for other ways of sharing less. Some tools share a lighter coordination file (NWC) while, as one 2022 Revit add-in announcement puts it, <q>retaining intellectual property within RVT files</q>.<sup><a href="#s6">6</a></sup> That is useful between firms during design. It is not a handover to the owner.</p>
 
@@ -368,7 +371,27 @@ only:ja-->
 <!--/not:ja--><!--/not:fr-->
   <p data-i18n>What the contract should not leave in place is a need for the first firm's consent before the owner can change its own building. Renovation by the owner's next team is not copying. It is the reason the model was paid for.</p>
 
-  <figure class="own-ill">
+  <!--not:fr--><!--not:ja-->
+<figure class="own-ill own-tall">
+  <svg viewBox="0 0 360 236" aria-hidden="true" focusable="false">
+    <rect class="solid" x="10" y="10" width="340" height="124" rx="10"/>
+    <path class="thin" d="M10 42 H350"/>
+    <rect class="soft" x="22" y="17" width="14" height="19" rx="1"/><circle class="dot" cx="33" cy="27" r="1.5"/>
+    <text class="own-rt" x="46" y="31">OpenBEP_Door_Single-Flush</text>
+    <text class="own-rt" x="22" y="66">OB_Closure_FireProtectionRating_min</text><text class="own-rt mut" x="262" y="66">45</text><g class="chk" style="--i:0"><circle class="okc" cx="330" cy="62" r="9"/><path class="ok" d="M325 62 l4 4 l7 -8"/></g>
+    <text class="own-rt" x="22" y="92">OB_Door_WidthClear</text><text class="own-rt mut" x="262" y="92">860</text><g class="chk" style="--i:1"><circle class="okc" cx="330" cy="88" r="9"/><path class="ok" d="M325 88 l4 4 l7 -8"/></g>
+    <text class="own-rt" x="22" y="118">OB_Door_HardwareSet</text><text class="own-rt mut" x="262" y="118">HS-03</text><g class="chk" style="--i:2"><circle class="okc" cx="330" cy="114" r="9"/><path class="ok" d="M325 114 l4 4 l7 -8"/></g>
+    <rect class="own-off" x="10" y="146" width="340" height="80" rx="10"/>
+    <text class="own-rt mut" x="22" y="172">Office_Internal_Note</text><text class="own-rt mut" x="262" y="172">QA-3</text>
+    <text class="own-rt mut" x="22" y="194">Office_Fee_Code</text><text class="own-rt mut" x="262" y="194">X-17</text>
+    <text class="own-rt mut" x="22" y="216">Office_Detail_Ref</text><text class="own-rt mut" x="262" y="216">D-08</text>
+    <path class="xmark" d="M324 180 l12 12 M336 180 l-12 12"/>
+  </svg>
+  <figcaption data-i18n>One door, as an example. The approved uses (fire safety review, accessibility check, maintenance) need three fields: fire rating in minutes, clear width in millimetres, hardware set. Those must be filled in and stay. The fields in the dashed box are the firm's own office fields. No approved use needs them, so the owner does not ask for them and the firm can clear them before handover. The values are made up for the example.</figcaption>
+  </figure>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<figure class="own-ill">
   <svg viewBox="0 0 680 230" aria-hidden="true" focusable="false">
     <rect class="solid" x="60" y="22" width="300" height="186" rx="10"/>
     <path class="thin" d="M60 52 H360"/>
@@ -376,14 +399,9 @@ only:ja-->
     <rect class="soft" x="84" y="30" width="14" height="18" rx="1"/><circle class="dot" cx="95" cy="40" r="1.5"/>
     <text class="rowt" x="110" y="43">OpenBEP_Door_Single-Flush</text>
     <!-- rows the approved uses need -->
-<!--not:fr-->    <g><text class="rowt" x="84" y="78">OB_Element_FireResistanceRating_min</text><text class="rowt mut" x="300" y="78">90</text><g class="chk" style="--i:0"><circle class="okc" cx="380" cy="74" r="9"/><path class="ok" d="M375 74 l4 4 l7 -8"/></g></g>
-    <g><text class="rowt" x="84" y="104">OB_Asset_Barcode</text><text class="rowt mut" x="300" y="104">D-2041</text><g class="chk" style="--i:1"><circle class="okc" cx="380" cy="100" r="9"/><path class="ok" d="M375 100 l4 4 l7 -8"/></g></g>
-    <g><text class="rowt" x="84" y="130">Width</text><text class="rowt mut" x="300" y="130">915</text><g class="chk" style="--i:2"><circle class="okc" cx="380" cy="126" r="9"/><path class="ok" d="M375 126 l4 4 l7 -8"/></g></g>
-<!--/not:fr--><!--only:fr
     <g><text class="rowt" x="84" y="78">OB_Element_DegreResistanceFeu_min</text><text class="rowt mut" x="300" y="78">90</text><g class="chk" style="--i:0"><circle class="okc" cx="380" cy="74" r="9"/><path class="ok" d="M375 74 l4 4 l7 -8"/></g></g>
     <g><text class="rowt" x="84" y="104">OB_Actif_CodeBarres</text><text class="rowt mut" x="300" y="104">D-2041</text><g class="chk" style="--i:1"><circle class="okc" cx="380" cy="100" r="9"/><path class="ok" d="M375 100 l4 4 l7 -8"/></g></g>
     <g><text class="rowt" x="84" y="130">Largeur</text><text class="rowt mut" x="300" y="130">915</text><g class="chk" style="--i:2"><circle class="okc" cx="380" cy="126" r="9"/><path class="ok" d="M375 126 l4 4 l7 -8"/></g></g>
-only:fr-->
     <!-- rows no approved use needs: struck out, then removed -->
     <g class="cut" style="--i:0"><text class="rowt mut" x="84" y="156">Office_Promo_Code</text><text class="rowt mut" x="300" y="156">X-17</text><line class="strike" style="--i:0" x1="80" y1="152" x2="340" y2="152"/></g>
     <g class="cut" style="--i:1"><text class="rowt mut" x="84" y="182">Office_Internal_Note</text><text class="rowt mut" x="300" y="182">QA-3</text><line class="strike" style="--i:1" x1="80" y1="178" x2="340" y2="178"/></g>
@@ -393,6 +411,30 @@ only:fr-->
   </svg>
   <figcaption data-i18n>Before handover, the fields the approved uses need stay in the family. The firm's own office fields come out.</figcaption>
   </figure>
+only:fr-->
+<!--only:ja
+<figure class="own-ill">
+  <svg viewBox="0 0 680 230" aria-hidden="true" focusable="false">
+    <rect class="solid" x="60" y="22" width="300" height="186" rx="10"/>
+    <path class="thin" d="M60 52 H360"/>
+    <!-- a door family -->
+    <rect class="soft" x="84" y="30" width="14" height="18" rx="1"/><circle class="dot" cx="95" cy="40" r="1.5"/>
+    <text class="rowt" x="110" y="43">OpenBEP_Door_Single-Flush</text>
+    <!-- rows the approved uses need -->
+<g><text class="rowt" x="84" y="78">OB_Element_FireResistanceRating_min</text><text class="rowt mut" x="300" y="78">90</text><g class="chk" style="--i:0"><circle class="okc" cx="380" cy="74" r="9"/><path class="ok" d="M375 74 l4 4 l7 -8"/></g></g>
+    <g><text class="rowt" x="84" y="104">OB_Asset_Barcode</text><text class="rowt mut" x="300" y="104">D-2041</text><g class="chk" style="--i:1"><circle class="okc" cx="380" cy="100" r="9"/><path class="ok" d="M375 100 l4 4 l7 -8"/></g></g>
+    <g><text class="rowt" x="84" y="130">Width</text><text class="rowt mut" x="300" y="130">915</text><g class="chk" style="--i:2"><circle class="okc" cx="380" cy="126" r="9"/><path class="ok" d="M375 126 l4 4 l7 -8"/></g></g>
+
+    <!-- rows no approved use needs: struck out, then removed -->
+    <g class="cut" style="--i:0"><text class="rowt mut" x="84" y="156">Office_Promo_Code</text><text class="rowt mut" x="300" y="156">X-17</text><line class="strike" style="--i:0" x1="80" y1="152" x2="340" y2="152"/></g>
+    <g class="cut" style="--i:1"><text class="rowt mut" x="84" y="182">Office_Internal_Note</text><text class="rowt mut" x="300" y="182">QA-3</text><line class="strike" style="--i:1" x1="80" y1="178" x2="340" y2="178"/></g>
+    <!-- the cleaned family goes into the delivered model -->
+    <path class="link" d="M410 115 H470"/>
+    <g><rect class="solid" x="480" y="60" width="140" height="110" rx="8"/><path class="thin" d="M496 86h108M496 110h108M496 134h70"/><g class="tok"><rect x="526" y="146" width="48" height="20" rx="10"/><text x="550" y="160">.rvt</text></g></g>
+  </svg>
+  <figcaption data-i18n>Before handover, the fields the approved uses need stay in the family. The firm's own office fields come out.</figcaption>
+  </figure>
+only:ja-->
 
   <h2 class="hi hi-params" data-i18n>Only what the approved uses need</h2>
   <p data-i18n>The owner gets the whole model, but the model is for the BIM uses the owner approved in the plan, such as coordination, quantities or maintenance. Every parameter in it should serve one of those uses.</p>
@@ -415,7 +457,23 @@ only:fr-->
   <h2 class="hi hi-layers" data-i18n>A shared library removes most of the worry</h2>
   <p data-i18n>Much of what firms call their intellectual property sits in their families (the reusable Revit components a model is built from): doors, windows, equipment and wall types they built over years. If the city, the province or the whole industry publishes an open library of well-made, standard families that carry only the parameters approved uses need, that part of the worry shrinks. A firm that builds with the public families has nothing private in them to protect, and a renovation team picks them up without surprises.</p>
 
-  <figure class="own-ill">
+  <!--not:fr--><!--not:ja-->
+<figure class="own-ill own-tall">
+  <svg viewBox="0 0 360 200" aria-hidden="true" focusable="false">
+    <rect class="shelf" x="60" y="12" width="240" height="40" rx="8"/>
+    <g class="fam" style="--i:0"><rect class="soft" x="72" y="20" width="14" height="24" rx="1"/><circle class="dot" cx="83" cy="33" r="1.5"/></g>
+    <text class="own-rt" x="96" y="37">OpenBEP_Door_Single-Flush</text>
+    <path class="link lk" style="--i:0" d="M120 52 L62 150"/>
+    <path class="link lk" style="--i:1" d="M180 52 V156"/>
+    <path class="link lk" style="--i:2" d="M240 52 L298 150"/>
+    <g><rect class="solid" x="20" y="116" width="84" height="70"/><path class="thin" d="M32 130h12M56 130h12M80 130h12"/><rect class="soft" x="55" y="160" width="14" height="26" rx="1"/><circle class="dot" cx="66" cy="174" r="1.5"/><text class="own-rt mut" x="37" y="178" text-anchor="middle">A</text></g><g><rect class="solid" x="138" y="96" width="84" height="90"/><path class="thin" d="M150 110h12M174 110h12M198 110h12"/><rect class="soft" x="173" y="160" width="14" height="26" rx="1"/><circle class="dot" cx="184" cy="174" r="1.5"/><text class="own-rt mut" x="155" y="178" text-anchor="middle">B</text></g><g><rect class="solid" x="256" y="130" width="84" height="56"/><path class="thin" d="M268 144h12M292 144h12M316 144h12"/><rect class="soft" x="291" y="160" width="14" height="26" rx="1"/><circle class="dot" cx="302" cy="174" r="1.5"/><text class="own-rt mut" x="273" y="178" text-anchor="middle">C</text></g>
+    <line class="ground" x1="10" y1="186" x2="350" y2="186"/>
+  </svg>
+  <figcaption data-i18n>The same door family, taken from one public shelf, sits in the models of three firms (A, B, C) on three projects. When each model is handed over, the door inside it belongs to no firm, so nothing proprietary leaves with it.</figcaption>
+  </figure>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<figure class="own-ill">
   <svg viewBox="0 0 680 200" aria-hidden="true" focusable="false">
     <rect class="shelf" x="250" y="20" width="180" height="64" rx="8"/>
     <g class="fam" style="--i:0"><rect class="solid" x="266" y="32" width="22" height="40" rx="2"/><circle class="dot" cx="283" cy="53" r="1.6"/></g>
@@ -432,6 +490,26 @@ only:fr-->
   </svg>
   <figcaption data-i18n>One shared library of families serves every project, so no firm gives away its own.</figcaption>
   </figure>
+only:fr-->
+<!--only:ja
+<figure class="own-ill">
+  <svg viewBox="0 0 680 200" aria-hidden="true" focusable="false">
+    <rect class="shelf" x="250" y="20" width="180" height="64" rx="8"/>
+    <g class="fam" style="--i:0"><rect class="solid" x="266" y="32" width="22" height="40" rx="2"/><circle class="dot" cx="283" cy="53" r="1.6"/></g>
+    <g class="fam" style="--i:1"><rect class="solid" x="300" y="36" width="34" height="30"/><path class="thin" d="M317 36v30M300 51h34"/></g>
+    <g class="fam" style="--i:2"><rect class="solid" x="346" y="44" width="30" height="22" rx="3"/><path class="thin" d="M350 66v8M372 66v8"/></g>
+    <g class="fam" style="--i:3"><rect class="solid" x="388" y="32" width="28" height="40" rx="2"/><path class="thin" d="M392 42h20M392 52h20M392 62h20"/></g>
+    <path class="link lk" style="--i:0" d="M290 84 L120 130"/>
+    <path class="link lk" style="--i:1" d="M340 84 V130"/>
+    <path class="link lk" style="--i:2" d="M390 84 L560 130"/>
+    <g><rect class="solid" x="80" y="130" width="80" height="48"/><path class="thin" d="M92 144h12M116 144h12M140 144h10M92 160h12M116 160h12"/></g>
+    <g><rect class="solid" x="300" y="118" width="80" height="60"/><path class="thin" d="M312 132h12M336 132h12M360 132h10M312 148h12M336 148h12M312 164h12"/></g>
+    <g><rect class="solid" x="520" y="138" width="80" height="40"/><path class="thin" d="M532 150h12M556 150h12M580 150h10"/></g>
+    <line class="ground" x1="40" y1="178" x2="640" y2="178"/>
+  </svg>
+  <figcaption data-i18n>One shared library of families serves every project, so no firm gives away its own.</figcaption>
+  </figure>
+only:ja-->
 
   <p data-i18n>OpenBEP has started one: a first <a href="https://github.com/SamuelAB/openbep/tree/main/library">family library</a> of generic Revit families that already carry the OpenBEP shared parameters, with the same names on every project. It is a first step, not a finished library.</p>
 

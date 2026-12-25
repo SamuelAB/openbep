@@ -275,11 +275,12 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 .fmt-x-fly{position:absolute;left:50%;top:76%;width:84px;margin-left:-42px;text-align:center;padding:2px 0;border:1.5px solid var(--accent);border-radius:6px;background:var(--surface);color:var(--ink);font:600 .76rem ui-monospace,Menlo,Consolas,monospace;pointer-events:none;z-index:2;--fx:34.3cqw;--fy:0px}
 .fmt-x-trio{container-type:inline-size}
 .fmt-x-fly.fly-a{opacity:0}
-@media (max-width:700px){.fmt-x-fly{--fx:0px;--fy:322px}}
+@media (max-width:700px){.fmt-x-fly{--fx:0px;--fy:273px;--fyb:min(322px,127.4px + 60.8cqw)}}
+@media (max-width:545px){.fmt-x-fly{--fy:292px}}@media (max-width:452px){.fmt-x-fly{--fy:315px}}@media (max-width:437px){.fmt-x-fly{--fy:338px}}@media (max-width:385px){.fmt-x-fly{--fy:370px}}@media (max-width:367px){.fmt-x-fly{--fy:400px}}
 @media (prefers-reduced-motion: no-preference){.fmt-x-fly.fly-a{animation:fmt-fly-a 16s ease-in-out infinite}.fmt-x-fly.fly-b{animation:fmt-fly-b 16s ease-in-out infinite}.fmt-x-card .file{animation:fmt-fly-f 16s ease-in-out infinite}}
 @keyframes fmt-fly-a{0%,6%{opacity:0;transform:translate(0,0)}10%,18%{opacity:1;transform:translate(0,0)}30%{opacity:1;transform:translate(var(--fx),var(--fy))}32%,100%{opacity:0;transform:translate(var(--fx),var(--fy))}}
 @keyframes fmt-fly-f{0%,22%{opacity:.4}30%,94%{opacity:1}100%{opacity:.4}}
-@keyframes fmt-fly-b{0%,29%{opacity:0;transform:translate(calc(var(--fx)*-1),calc(var(--fy)*-1))}31%{opacity:1;transform:translate(calc(var(--fx)*-1),calc(var(--fy)*-1))}43%,94%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes fmt-fly-b{0%,29%{opacity:0;transform:translate(calc(var(--fx)*-1),calc(var(--fyb,var(--fy))*-1))}31%{opacity:1;transform:translate(calc(var(--fx)*-1),calc(var(--fyb,var(--fy))*-1))}43%,94%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0,0)}}
 details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more li{margin:6px 0}
 @media (max-width:700px){.fmt-x-duo,.fmt-x-trio{grid-template-columns:1fr}.fmt-x-trio .fmt-x-col svg{max-width:320px;margin:0 auto}}
 @media (prefers-reduced-motion: no-preference){.fmt-x .xs1{animation:fmt-xs1 16s ease-in-out infinite}.fmt-x .xs2{animation:fmt-xs2 16s ease-in-out infinite}.fmt-x .xs3{animation:fmt-xs3 16s ease-in-out infinite}.fmt-x .xs4{animation:fmt-xs4 16s ease-in-out infinite}.fmt-x .xs5{animation:fmt-xs5 16s ease-in-out infinite}.fmt-x .xs6{animation:fmt-xs6 16s ease-in-out infinite}.fmt-x .xs7{animation:fmt-xs7 16s ease-in-out infinite}}
@@ -405,7 +406,7 @@ only:ja-->
     </ul>
   </div>
 
-  <h2 class="hi hi-layers" data-i18n>Which file for what</h2>
+  <h2 id="which" class="hi hi-layers" data-i18n>Which file for what</h2>
 <!--not:fr--><!--not:ja-->
   <p class="note" data-i18n>This table is OpenBEP's recommendation, not a standard. The reasons and the sources are in the sections below.</p>
 <!--/not:ja--><!--/not:fr-->
@@ -436,7 +437,7 @@ only:fr-->
   <p class="note" data-i18n>This is a disagreement about priorities and order, not about anyone's good faith. Quotes from Dutch and Japanese sources are our translations.</p>
 <!--/not:fr-->
 
-  <h2 data-nofold class="hi hi-check" data-i18n>What open BIM gets right</h2>
+  <h2 id="open" data-nofold class="hi hi-check" data-i18n>What open BIM gets right</h2>
   <div class="box fix">
     <ul>
 <!--only:fr
@@ -559,7 +560,7 @@ only:ja-->
     </ul>
   </details>
 <!--/not:ja--><!--/not:fr-->
-  <h2 class="hi hi-export" data-i18n>An export is a PDF of the model</h2>
+  <h2 id="export" class="hi hi-export" data-i18n>An export is a PDF of the model</h2>
 <!--only:fr
   <p data-i18n>The guide says open formats "guarantee interoperability between software" and that data exchange "will be done with interoperable files encoded in the IFC schema".<sup><a href="#s1">1</a></sup> A format guarantees that another program can open the file. It does not make the file a working model.</p>
 only:fr-->
@@ -573,7 +574,7 @@ only:fr-->
       <div class="fmt-x-col"><svg viewBox="0 0 300 272" aria-hidden="true" focusable="false"><rect class="xpill" x="12" y="12" width="46" height="20" rx="5"/><text class="on c" x="35" y="26">IFC</text><g opacity=".55"><path class="xw" d="M18 66H118V78H18Z"/><path class="xw" d="M168 66H282V78H168Z"/><path class="xl" d="M118 78V126"/><path class="xt" d="M118 126A48 48 0 0 0 166 78"/></g><g class="xs1"><path class="xok " d="M14 152l3 3.4 6-7.4"/><text class="k" x="32" y="156">IfcDoor</text><text class="b" x="124" y="156">Single-Flush:915 x 2134</text></g><g class="xs2"><path class="xok " d="M14 169l3 3.4 6-7.4"/><text class="k" x="32" y="173">GlobalId</text><text class="b" x="124" y="173">2O2Fr$t4X7Zf8NOe...</text></g><g class="xs3"><path class="xok " d="M14 186l3 3.4 6-7.4"/><text class="k" x="32" y="190">OverallWidth</text><text class="b" x="124" y="190">915</text></g><g class="xs4"><text class="xmay" x="14" y="207">?</text><text class="k" x="32" y="207">FireRating</text><text class="b" x="124" y="207">45 min</text></g><g class="xs5"><path class="xno " d="M14 216l7 7M21 216l-7 7"/><text class="gone" x="32" y="224">Constraint</text></g><g class="xs6"><path class="xno " d="M14 233l7 7M21 233l-7 7"/><text class="gone" x="32" y="241">Sheets</text></g><g class="xs7"><path class="xno " d="M14 250l7 7M21 250l-7 7"/><text class="gone" x="32" y="258">Edit</text></g></svg><p data-i18n><strong>In the IFC export.</strong> The same door is a fixed shape with a class, a name, an identifier and its size.</p></div>
     </div>
     <ul class="fmt-x-key"><li data-i18n><b class="ok">✓</b> written to the export</li><li data-i18n><b class="may">?</b> written only if the export settings map this parameter to an IFC property</li><li data-i18n><b class="no">✕</b> not carried into the export: the lock to the grid, the sheets, and the ability to edit the door as a family</li></ul>
-    <figcaption data-i18n>One door, before and after export. The shape, the class and the size arrive. The fire rating arrives only if someone set the exporter to write it, which is why the owner has to name the properties it wants. The rules that make the door behave as a door in the authoring tool do not arrive, which is why the next renovation starts from the native file.<sup><a href="#s4">4</a></sup></figcaption>
+    <figcaption data-i18n>One door, before and after export. The shape, the class and the size arrive. The fire rating arrives only if someone set the exporter to write it, which is why the owner has to name the properties it wants. The rules that make the door behave as a door in the authoring tool do not arrive.<sup><a href="#s4">4</a></sup> That is why, in our view, the next renovation should start from the native file.</figcaption>
   </figure>
 <!--/not:ja--><!--/not:fr-->
   <ul>
@@ -603,7 +604,7 @@ only:fr-->
   <p data-i18n>An IFC export never holds all the data of the original model: the exporting software writes only the subset its model view definition covers.<sup><a href="#s10">10</a></sup> That is usually presented as a weakness. We see it the other way. An owner does not want every working parameter and every helper object a designer used. It wants the data its uses need, and nothing else. That is the idea behind our <a href="../lod/?lang=en">LOD specification</a>, where the as-built level keeps less than the construction model, not more. The problem is not that exports filter. It is that, without owner requirements, nobody decides what the filter keeps.</p>
 <!--/not:fr-->
 
-  <h2 class="hi hi-issue" data-i18n>The problem with IFC</h2>
+  <h2 id="ifc" class="hi hi-issue" data-i18n>The problem with IFC</h2>
   <p data-i18n>Requiring IFC on every project means asking every firm to carry the weight of the standard as it is today. buildingSMART, the body that maintains IFC, and the researchers who work with it have been frank about that weight.</p>
 
   <p class="claim" data-i18n>Too big to implement, so it splits into dialects.</p>
@@ -696,12 +697,12 @@ only:fr-->
 <!--/not:fr-->
 <!--/not:ja-->
 
-  <h2 class="hi hi-params" data-i18n>The problem with COBie</h2>
+  <h2 id="cobie" class="hi hi-params" data-i18n>The problem with COBie</h2>
   <p data-i18n>COBie is a spreadsheet handover format, built as a subset of IFC. The UK government's 2011 construction strategy required it on centrally funded projects.<sup><a href="#s3">3</a></sup><sup><a href="#s7">7</a></sup> That was a format requirement at national scale, and the results are on record. In the United States, COBie is part of the national BIM standard, where it first appeared in 2012 (version 2.26). The National Institute of Building Sciences has maintained it since 2013 and published version 3.0 in 2023.<sup><a href="#s34">34</a></sup> We found no US study of how its data is used after handover to match the UK record below.</p>
 <!--not:fr--><!--not:ja-->
   <figure class="fmt-x">
-    <div class="fmt-x-row"><div class="tab"><span>Contact</span><span>Facility</span><span>Floor</span><span>Space</span><span>Type</span><b>Component</b><span>System</span><span>...</span></div><dl><div><dt>Name</dt><dd>AHU-01</dd></div><div><dt>CreatedBy</dt><dd>bim@designer.example</dd></div><div><dt>CreatedOn</dt><dd>2026-11-02</dd></div><div><dt>TypeName</dt><dd>AHU-Type-A</dd></div><div><dt>Space</dt><dd>5-M01</dd></div><div><dt>Description</dt><dd>Air handling unit</dd></div><div><dt>ExtSystem</dt><dd>Revit</dd></div><div><dt>ExtObject</dt><dd>IfcUnitaryEquipment</dd></div><div><dt>ExtIdentifier</dt><dd>3cUkl32yn9qRSPvBJVyWYp</dd></div><div class="na"><dt>SerialNumber</dt><dd>n/a</dd></div><div class="na"><dt>InstallationDate</dt><dd>n/a</dd></div><div class="na"><dt>WarrantyStartDate</dt><dd>n/a</dd></div><div class="na"><dt>TagNumber</dt><dd>n/a</dd></div><div class="na"><dt>BarCode</dt><dd>n/a</dd></div><div class="na"><dt>AssetIdentifier</dt><dd>n/a</dd></div></dl></div>
-    <figcaption data-i18n>An illustrative row from the Component sheet of a COBie workbook, for one air handling unit, as exported from a design model. Each cell is a column of the sheet. Six of the fifteen cells say n/a: the serial number, the installation date, the warranty start, the tag, the bar code and the asset number. A maintenance team needs these fields, and they exist only once the unit is bought and installed, so the contract has to say who fills them in and when. The identifier that is filled in is usually the IFC one, not the element's number in the native model.</figcaption>
+    <div class="fmt-x-row"><div class="tab"><span>Company</span><span>Facility</span><span>Level</span><span>Space</span><span>Type</span><b>Component</b><span>System</span><span>...</span></div><dl><div><dt>Name</dt><dd>AHU-01</dd></div><div><dt>Description</dt><dd>Air handling unit</dd></div><div class="na"><dt>AssetIdentifier</dt><dd>n/a</dd></div><div class="na"><dt>BarCode</dt><dd>n/a</dd></div><div class="na"><dt>SerialNumber</dt><dd>n/a</dd></div><div class="na"><dt>TagNumber</dt><dd>n/a</dd></div><div><dt>Type.Name</dt><dd>AHU-Type-A</dd></div><div><dt>Space.Name</dt><dd>5-M01</dd></div><div class="na"><dt>Space.SecondaryName</dt><dd>n/a</dd></div><div><dt>ExtIdentifier</dt><dd>3cUkl32yn9qRSPvBJVyWYp</dd></div><div><dt>ExtObject</dt><dd>IfcUnitaryEquipment</dd></div><div><dt>ExtSystem</dt><dd>Revit</dd></div><div class="na"><dt>InstallationDate</dt><dd>n/a</dd></div><div class="na"><dt>WarrantyStartDate</dt><dd>n/a</dd></div></dl></div>
+    <figcaption data-i18n>An illustrative row from the Component table of a COBie file, for one air handling unit, as exported from a design model. The values are made up. The table and field names are those of the current US standard (NBIMS-US version 4, <a href="https://www.nibs.org/nbims/v3/cobie/4-3/">section 4.3, Data Fields</a>); older COBie spreadsheets name some of them differently. Seven of the fourteen cells say n/a, the value the standard's own examples show for a field with nothing to report. Six of those are fields a maintenance team needs: the asset number, the bar code, the serial number, the tag, the installation date and the warranty start. The standard says the bar code, serial number, tag and both dates are not applicable during planning and design, so the contract has to say who fills them in and when. The identifier that is filled in is usually the IFC one, not the element's number in the native model.</figcaption>
   </figure>
 <!--/not:ja--><!--/not:fr-->
   <ul class="evidence">
