@@ -232,6 +232,12 @@ svg.spark .dot.ok{fill:var(--good)} svg.spark .dot.warn{fill:var(--warn)} svg.sp
 @media (min-width:980px){.sc-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;column-gap:28px;align-items:start}
   .sc-intro>.note{grid-area:a}.sc-intro>.rules{grid-area:c}.sc-intro>.sc-ill{grid-area:b;margin:0 0 16px;align-self:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#repDlg{width:min(900px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:var(--r);padding:0;background:var(--bg);color:var(--ink)}
+#repDlg::backdrop{background:rgba(10,15,25,.45)}
+.repbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--sunk);border-bottom:1px solid var(--line)}
+#repBody{padding:8px 20px 20px;font-size:14px}#repBody h2{font-size:20px;margin:14px 0 6px}#repBody h3{font-size:15px;margin:18px 0 6px}#repBody p{margin:6px 0}
+#repBody table{width:100%;border-collapse:collapse;font-size:13px}#repBody th,#repBody td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:normal}#repBody .tw{overflow-x:auto}
+@media print{body.printrep>*:not(#repDlg){display:none!important}body.printrep #repDlg{position:static;width:auto;max-height:none;border:0;overflow:visible}body.printrep .repbar{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/icons.css?v=cead05f0">
 <script src="../translations/strings.js"></script>
@@ -302,6 +308,7 @@ svg.spark .dot.ok{fill:var(--good)} svg.spark .dot.warn{fill:var(--warn)} svg.sp
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </div>
 
+<dialog id="repDlg" aria-label="Monthly report"><div class="repbar"><button class="btn primary" type="button" id="repPrint">Print or save as PDF</button><button class="btn" type="button" id="repSave">Save as Markdown</button><button class="btn" type="button" id="repClose">Close</button></div><div id="repBody" data-notr></div></dialog>
 <script>
 (function(){
 const KEY='canbim-scorecard-v1';
@@ -447,6 +454,12 @@ function mergeBep(old,nu){if(!old||!old.fromBep||(old.project||{}).name!==nu.pro
 async function saveFile(name,data){try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null; if(dl){await dl.save({filename:name,data}); $('#msg').textContent='Saved.'; return}}catch(e){if(e&&e.code==='declined'){$('#msg').textContent='Not saved.';return}}
   try{const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:/\.json$/.test(name)?'application/json':'text/markdown'})); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); $('#msg').textContent='Saved.'}
   catch(e){$('#msg').textContent='Saving is not available in this view.'}}
+// The monthly report on screen: the same Markdown the file holds, drawn as headings, paragraphs and tables, ready to print.
+function mdHtml(md){const out=[]; let tb=null; const fl=()=>{if(tb){out.push('<div class="tw"><table><thead><tr>'+tb[0].map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+tb.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');tb=null}};
+  md.split('\n').forEach(l=>{if(/^\|/.test(l)){if(/^\|\s*-{3}/.test(l)) return; (tb=tb||[]).push(l.replace(/^\||\|\s*$/g,'').split('|').map(c=>c.trim())); return} fl();
+    if(/^# /.test(l)) out.push('<h2>'+esc(l.slice(2))+'</h2>'); else if(/^## /.test(l)) out.push('<h3>'+esc(l.slice(3))+'</h3>'); else if(/^- /.test(l)) out.push('<p class="li">• '+esc(l.slice(2))+'</p>'); else if(l.trim()) out.push('<p>'+esc(l)+'</p>')}); fl(); return out.join('')}
+function showReport(){const r=report(), d=$('#repDlg'); $('#repBody').innerHTML=mdHtml(r.text); if(d.showModal) d.showModal(); else d.setAttribute('open',''); d.scrollTop=0}
+addEventListener('afterprint',()=>document.body.classList.remove('printrep'));
 function report(){const m=D.cur, V=verdict(m), L=[], add=(...x)=>L.push(...x), slug=(D.project.name||'project').replace(/[^\w-]+/g,'-'), T=tS, cell=v=>String(v??'').replace(/\|/g,'/').replace(/\n/g,' ');
   // The report is written in the page's language: every fixed sentence goes through the same dictionary as the screen.
   add(`# ${T('BIM scorecard: [p]',{p:T(D.project.name||'')})}`,T('Month: [m] · Generated [d] with the OpenBEP Project Scorecard',{m:mLabel(m),d:new Date().toISOString().slice(0,10)}),'');
@@ -478,7 +491,10 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='exBtn'||t.id==='blankBtn'){if(pending!==t){pending=t;const l=t.textContent;t.dataset.l=l;t.textContent='Replace this scorecard? Click again';t.classList.add('danger');setTimeout(()=>{if(pending===t){pending=null;t.textContent=l;t.classList.remove('danger')}},4000);return}
     pending=null;t.textContent=t.dataset.l;t.classList.remove('danger');D=t.id==='exBtn'?example():blank();save();render();return}
   if(t.id==='saveBtn'){saveFile(`scorecard-${(D.project.name||'project').replace(/[^\w-]+/g,'-')}.json`,JSON.stringify(D,null,1));return}
-  if(t.id==='reportBtn'){const r=report();saveFile(r.name,r.text);return}
+  if(t.id==='reportBtn'){showReport();return}
+  if(t.id==='repSave'){const r=report();saveFile(r.name,r.text);return}
+  if(t.id==='repPrint'){document.body.classList.add('printrep');window.print();return}
+  if(t.id==='repClose'){$('#repDlg').close();return}
   if(t.id==='addLog'){D.log.push({id:uid(),d:new Date().toISOString().slice(0,10),item:'',from:(D.parties.find(p=>p.kind!=='owner')||{}).id||'',resp:'',out:'',cause:''});save();render();return}
   if(t.id==='undoBtn'&&undo){clearTimeout(undo.tm); undo.fn(); undo=null; $('#toast').hidden=true; save(); render(); return}
   if(t.dataset.logmore){const id=t.dataset.logmore; LOGOPEN.has(id)?LOGOPEN.delete(id):LOGOPEN.add(id); render(); return}
