@@ -128,6 +128,9 @@
   ol.own-clauses .own-word{font-size:.93rem;padding-left:12px;border-left:3px solid var(--line)}
   ol.own-clauses .own-go{margin-top:auto;padding-top:4px;font-weight:600;font-size:.92rem}
   @media (max-width:760px){ol.own-clauses{grid-template-columns:1fr}}
+  ol.own-clauses .own-in{font-size:.88rem;color:var(--muted);margin-top:auto}
+  ol.own-clauses .own-in+.own-go{margin-top:0}
+  .own-hero .fam{transform-box:fill-box}
   details.own-more ul{margin-top:0}
 </style>
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
@@ -157,16 +160,11 @@
   <svg viewBox="0 0 680 220" aria-hidden="true" focusable="false">
     <line class="ground" x1="20" y1="178" x2="660" y2="178"/>
     <path class="path" d="M120 120 H560"/>
-    <!-- design firm: a drafting desk -->
     <g><rect class="solid" x="70" y="86" width="100" height="70" rx="6"/><path class="ln" d="M84 140 L130 100 L156 140"/><path class="thin" d="M84 148 H156"/><line class="ln" x1="90" y1="156" x2="90" y2="178"/><line class="ln" x1="150" y1="156" x2="150" y2="178"/></g>
-    <!-- owner: the building -->
     <g><rect class="solid" x="290" y="70" width="100" height="108"/><path class="thin" d="M306 88h16M334 88h16M362 88h16M306 108h16M334 108h16M362 108h16M306 128h16M334 128h16M362 128h16"/><rect class="soft" x="328" y="150" width="24" height="28"/></g>
-    <!-- renovation team: crane over the building -->
     <g class="reno"><path class="crane" d="M520 178 V64 H620 M520 76 L548 64 M600 64 V96"/><rect class="soft" x="590" y="96" width="20" height="16"/></g>
     <g><rect class="solid" x="508" y="120" width="84" height="58"/><path class="thin" d="M522 136h14M548 136h14M574 136h10M522 154h14M548 154h14"/></g>
-    <!-- the native model travels all the way -->
     <g class="tA"><g class="tok"><rect x="96" y="104" width="48" height="22" rx="11"/><text x="120" y="119">.rvt</text></g></g>
-    <!-- an export only reaches the owner and stops -->
     <g class="gA"><g class="ghost"><rect x="96" y="36" width="48" height="22" rx="11"/><text x="120" y="51">IFC</text></g></g>
     <g class="x1"><path class="eye" d="M590 47 q12 -10 24 0 q-12 10 -24 0Z"/><circle class="eyep" cx="602" cy="47" r="2.6"/><path class="thin" d="M622 54 L634 40 M622 54 l-1 3 l3 -1"/><path class="xmark" d="M619 40 L637 56"/></g>
   </svg>
@@ -217,7 +215,7 @@
     <li data-i18n><strong>C’est le contrat qui protège.</strong> Ce qui empêche la copie, c’est une clause qui limite qui peut utiliser la conception et à quelles fins, pas un format de fichier. Rédigez cette clause, et envoyez la maquette native.</li>
     <li data-i18n><strong>Les formats ouverts gardent leur place.</strong> Demandez l’IFC ou une autre exportation en plus de la maquette native quand un usage précis en a besoin, comme une vérification automatique des données au moyen d’un fichier IDS (une liste lisible par machine des données exigées), l’examen d’un permis ou une partie qui n’a pas le logiciel de conception.</li>
   </ul>
-  <p data-i18n>Il en va de même pour les autres façons de partager moins. Certains outils partagent un fichier de coordination plus léger (NWC) tout en, comme le disait l’annonce d’un module d’extension Revit en 2022, <q>conservant la propriété intellectuelle dans les fichiers RVT</q>.<sup><a href="#s6">6</a></sup> C’est utile entre firmes pendant la conception. Ce n’est pas une remise au donneur d’ouvrage.</p>
+    <p data-i18n>Il en va de même pour les autres façons de partager moins. Certains outils partagent un fichier de coordination plus léger (NWC) tout en, comme le disait l’annonce d’un module d’extension Revit en 2022, <q>conservant la propriété intellectuelle dans les fichiers RVT</q>.<sup><a href="#s6">6</a></sup> C’est utile entre firmes pendant la conception. Ce n’est pas une remise au donneur d’ouvrage.</p>
 
   <h2 class="hi hi-lock" data-i18n>Ce que la firme conserve</h2>
   <ul>
@@ -299,7 +297,7 @@
   <p data-i18n><a href="../../app/bep-builder.html?lang=fr">Ouvrez le générateur de PEB</a> et allez à Contrat et finances pour régler ces clauses dans un projet.</p>
 
   <h2 class="hi hi-quote" data-i18n>Ce que disent les gens du métier</h2>
-  <p data-i18n>Tiré d’articles et de commentaires publics sur LinkedIn, y compris de personnes qui ne sont pas d’accord. Les citations sont traduites de l’anglais. Ces publications sont anciennes : nous en avons trouvé peu de récentes, publiques et lisibles en entier.</p>
+    <p data-i18n>Tiré d’articles et de commentaires publics sur LinkedIn, y compris de personnes qui ne sont pas d’accord. Les citations sont traduites de l’anglais. Ces publications sont anciennes : nous en avons trouvé peu de récentes, publiques et lisibles en entier.</p>
   <ul class="evidence">
     <li data-i18n>Andy Hamer, 2015 : <q>Il faut reconnaître que les maquettes et les données ont une vie après la fin du projet, et que l’accès futur doit être réglé, pas présumé!</q><sup><a href="#s5">5</a></sup></li>
     <li data-i18n>Robert Klaschka, en réponse sous le même article, sur la pratique au Royaume-Uni : <q>La remise de la maquette et sa propriété par le client sont une exigence contractuelle.</q><sup><a href="#s5">5</a></sup> Il renvoie au CIC BIM Protocol. Son successeur, le protocole d’information, accorde au client une licence plutôt que la propriété, avec les limites décrites plus haut.<sup><a href="#s4">4</a></sup></li>

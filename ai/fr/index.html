@@ -52,6 +52,17 @@
 .ai-ill .aix-nb circle{fill:var(--ink)}
 .ai-ill.aix-path .aix-nb text{fill:var(--surface);font-size:16px;font-weight:700}
 .ai-ill.aix-path text{font-size:17px}
+.ai-tools td.aix-cell p{margin:0 0 8px}
+.ai-tools td.aix-cell p:last-child{margin-bottom:0}
+.aix-lab{display:block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ai-ill.aix-sm svg{max-width:460px;margin:0 auto}
+.ai-ill.aix-sm text{font-size:13px}
+.ai-ill .aix-bl{fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round}
+.ai-ill .aix-gh rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.ai-ill.aix-sm .aix-gh text{fill:var(--muted)}
+.ai-ill .aix-off rect{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2}
+.ai-ill.aix-sm .aix-warn{fill:var(--bad);font-size:15px;font-weight:700}
+.ai-ill .aix-wc{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
 @media (prefers-reduced-motion: no-preference){
   .ai-ill .aix-r1{animation:aix-r1 14s linear infinite}
   .ai-ill .aix-r4{animation:aix-r4 14s linear infinite}
@@ -135,7 +146,8 @@
     <tbody>
       <tr><td data-i18n><b>Nettoyer les paramètres</b></td><td data-i18n>Énumère les paramètres dont aucun usage BIM approuvé n’a besoin, trouve les doublons et les champs vides, et signale les valeurs qui ne concordent pas avec le devis ou les données du produit.</td><td data-i18n>Que rien de ce dont un usage BIM a besoin ne soit retiré, et que chaque valeur signalée soit corrigée à partir de la source, pas devinée.</td></tr>
       <tr><td data-i18n><b>Faire correspondre les noms à la liste normalisée</b></td><td data-i18n>Lit des noms de paramètres, de matériaux ou de familles désordonnés, comme « FireRtg », « FRR_hr » et « Fire Rating 2 », et propose, sous forme de tableau, le <a href="../../names/fr/">paramètre partagé PEB ouvert</a> auquel chacun correspond.</td><td data-i18n>Chaque ligne du tableau avant que quoi que ce soit soit renommé ou fusionné, et les unités aussi : passer des heures aux minutes est une conversion, pas un changement de nom. Les lignes dont l’IA n’est pas sûre restent sans correspondance.</td></tr>
-      <tr><td data-i18n><b>Vérifier les maquettes par rapport au plan</b></td><td data-i18n>Explique en mots simples les résultats d’une vérification de règles, regroupe des centaines d’échecs par cause et rédige le problème pour la firme qui doit les corriger.</td><td data-i18n>La vérification elle-même est une simple vérification de règles par rapport aux exigences du plan, comme un fichier IDS. La personne confirme le regroupement fait par l’IA avant l’envoi des problèmes.</td></tr>
+      <tr><td data-i18n><b>Vérifier les maquettes par rapport au plan</b></td><td data-i18n>Explique en mots simples les résultats d’une vérification de règles, regroupe des centaines d’échecs par cause et rédige le problème pour la firme qui doit les corriger.</td><td data-i18n>La vérification elle-même est une simple vérification de règles par rapport aux exigences du plan, comme un fichier IDS. La personne confirme le regroupement fait par l’IA avant l’envoi des problèmes.</td>
+</tr>
       <tr><td data-i18n><b>Nettoyer les familles</b></td><td data-i18n>Propose des changements de nom selon les règles de nommage, trouve les familles et les types inutilisés ou en double, et énumère ce qui manque à chaque famille.</td><td data-i18n>La liste des changements de nom et des purges, famille par famille, avant qu’elle soit appliquée dans la maquette.</td></tr>
       <tr><td data-i18n><b>Rédiger le plan</b></td><td data-i18n>Transforme les notes d’une équipe et les réponses du générateur de PEB en texte lisible, suggère des usages BIM pour un type de projet et signale les lacunes. Le générateur lui-même n’utilise aucune IA.</td><td data-i18n>Chaque engagement du plan. Un plan est un document contractuel : une personne qui peut être tenue de le respecter le lit et l’approuve.</td></tr>
       <tr><td data-i18n><b>Lire des documents</b></td><td data-i18n>Résume les devis, les questions du chantier et les notes de réunion, et trouve les endroits où deux documents se contredisent.</td><td data-i18n>Le passage original, avant d’agir sur la foi du résumé.</td></tr>

@@ -52,6 +52,17 @@
 .ai-ill .aix-nb circle{fill:var(--ink)}
 .ai-ill.aix-path .aix-nb text{fill:var(--surface);font-size:16px;font-weight:700}
 .ai-ill.aix-path text{font-size:17px}
+.ai-tools td.aix-cell p{margin:0 0 8px}
+.ai-tools td.aix-cell p:last-child{margin-bottom:0}
+.aix-lab{display:block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ai-ill.aix-sm svg{max-width:460px;margin:0 auto}
+.ai-ill.aix-sm text{font-size:13px}
+.ai-ill .aix-bl{fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round}
+.ai-ill .aix-gh rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.ai-ill.aix-sm .aix-gh text{fill:var(--muted)}
+.ai-ill .aix-off rect{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2}
+.ai-ill.aix-sm .aix-warn{fill:var(--bad);font-size:15px;font-weight:700}
+.ai-ill .aix-wc{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
 @media (prefers-reduced-motion: no-preference){
   .ai-ill .aix-r1{animation:aix-r1 14s linear infinite}
   .ai-ill .aix-r4{animation:aix-r4 14s linear infinite}
@@ -118,6 +129,7 @@
     <li data-i18n>AIは間違った値も正しい値と同じ自信で示します。モデルの値は、仕様書、法適合の検討、試験済みの構成の一覧、メーカーのデータシートなどの出典文書から取るもので、AIだけに頼ってはいけません。</li>
     <li data-i18n>AIが読むファイル、メール、Webページには隠れた指示が含まれうると考えてください。外部のファイルを読むエージェントには、削除、送信、公開の手段を一切与えません。</li>
     <li data-i18n>計画書は、プロジェクトデータがどこへ行ってよいかを定めます。承認されたサービス、発注者の国にあるサービス、または会社か発注者が運用するコンピューターだけです。機密性の非常に高いプロジェクトでは、ローカルAIを使うか、AIを使いません。</li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n>計画書には、AIを使っても責任は何も変わらないと書きます。会社は、すべての工程を社員が手作業で行ったのと同じように成果物に責任を持ち、専門家がこれまでどおり署名・押印します。</li>
   </ul>
   <figure class="ai-ill ai-loop">
@@ -135,7 +147,9 @@
     <tbody>
       <tr><td data-i18n><b>パラメータの整理</b></td><td data-i18n>承認されたBIM活用のどれにも不要なパラメータを一覧にし、重複や空の項目を見つけ、仕様書や製品データと合わない値に印を付けます。</td><td data-i18n>BIM活用に必要なものが何も削除されないこと、そして印の付いた値が推測ではなく出典に基づいて直されること。</td></tr>
       <tr><td data-i18n><b>名前を標準リストに対応付ける</b></td><td data-i18n>「FireRtg」「FRR_hr」「Fire Rating 2」のようなばらばらなパラメータ名、材料名、ファミリ名を読み、それぞれがどの<a href="../../names/ja/">OpenBEP共有パラメータ</a>に当たるかを表にして提案します。</td><td data-i18n>何かの名前を変えたり統合したりする前に、表の各行を確認します。単位も確認します。時間から分への変更は名前の変更ではなく換算です。AIが自信のない行は対応付けないままにします。</td></tr>
-      <tr><td data-i18n><b>モデルを計画書と照合する</b></td><td data-i18n>ルールチェックの結果をわかりやすい言葉で説明し、何百もの不合格を原因ごとにまとめ、直すべき会社への課題の下書きを作ります。</td><td data-i18n>チェックそのものは、IDSファイルなど計画書の要件に対する通常のルールチェックです。課題を送る前に、AIによるまとめ方を人が確認します。</td></tr>
+      <tr><td data-i18n><b>モデルを計画書と照合する</b></td><td data-i18n>ルールチェックの結果をわかりやすい言葉で説明し、何百もの不合格を原因ごとにまとめ、直すべき会社への課題の下書きを作ります。</td><!--not:fr--><!--/not:fr-->
+<td data-i18n>チェックそのものは、IDSファイルなど計画書の要件に対する通常のルールチェックです。課題を送る前に、AIによるまとめ方を人が確認します。</td>
+</tr>
       <tr><td data-i18n><b>ファミリの整理</b></td><td data-i18n>命名ルールに沿った名前の変更を提案し、使われていないファミリやタイプ、重複を見つけ、各ファミリに足りないものを一覧にします。</td><td data-i18n>モデルで実行する前に、名前変更と削除のリストをファミリごとに確認します。</td></tr>
       <tr><td data-i18n><b>計画書の下書き</b></td><td data-i18n>チームのメモとBEP Builderの回答を読みやすい文章にし、プロジェクトの種類に合うBIM活用を提案し、抜けを指摘します。BEP Builder自体はAIを使いません。</td><td data-i18n>計画書のすべての約束。計画書は契約文書です。それに拘束されうる人が読み、承認します。</td></tr>
       <tr><td data-i18n><b>文書を読む</b></td><td data-i18n>仕様書、現場からの質疑、議事録を要約し、2つの文書が食い違う箇所を見つけます。</td><td data-i18n>要約に基づいて動く前に、元の箇所を確認します。</td></tr>
@@ -180,6 +194,7 @@
     <li data-i18n>耐火性能、荷重、製品の型番など、どの文書にも裏付けのない値をモデルに書き込むこと。</li>
 <!--not:fr--><!--/not:fr-->
     <li data-i18n>指名された人の承認なしに共有モデルを変更したり、CDEに公開したりすること。</li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n>自分が書いたDynamoやPythonなどのスクリプトを中央モデルで実行すること。指名された人がスクリプトを読み、まず切り離したコピーで実行します。</li>
     <li data-i18n>法適合の判断、支払い、入札の採点、クレームを決めること。資料は準備できますが、決めるのは人です。</li>
     <li data-i18n>プロジェクト情報を、メールなどで誰かに送ること。</li>
@@ -193,10 +208,12 @@
   <h2 class="hi hi-lock" data-nofold data-i18n>BIMの言葉で見るAIの安全性</h2>
   <p data-i18n>BIMプロジェクトでは5つのリスクが現れます。それぞれに計画書で求められる簡単な管理策があり、見落としがないよう5つすべてをここに挙げます。</p>
   <h3 data-i18n>1. 自信満々の誤った値</h3>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>生成AIは<q>自信をもって述べられているが、誤った、または虚偽の内容</q>を作ることがあり、米国国立標準技術研究所はこれをコンファビュレーション、多くの人はハルシネーションと呼んでいます。<sup><a href="#s3">3</a></sup>モデルでは、もっともらしい耐火性能や存在しない製品番号として現れます。<strong>管理策：</strong>AIが入力する値はすべて出典文書を示すか、人が入力するまで空のままにします。耐火性能や荷重などの安全に関わる値はすべて確認し、それ以外の値はマイルストーンごとに抜き取りで確認します。</p>
 <!--not:fr--><!--/not:fr-->
   <h3 data-i18n>2. 確認なしに動くエージェント</h3>
   <p data-i18n>モデル、CDE、メールアカウントにつながったAIエージェントは、答えるだけでなく行動もできます。大規模言語モデルを使ったアプリケーションの主要リスクをまとめたOWASPのリストは、これを「過剰な権限」と呼んでいます。<sup><a href="#s4">4</a></sup><strong>管理策：</strong>各ツールには作業に必要な権限だけを与えます。既定では読み取りだけで、共有モデルへの変更は指名された人の承認を待ちます。</p>
+<!--not:fr--><!--/not:fr-->
   <figure class="ai-ill ai-agent">
   <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
     <path class="wire" d="M412 84 H200 C150 84 150 60 94 60"/><path class="pulse a-rd" pathLength="100" d="M412 84 H200 C150 84 150 60 94 60"/><path class="path" d="M94 80 C130 80 140 120 190 120 H412"/><path class="ln" d="M290 66 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="300" cy="66" r="2.8"/><g><rect class="soft" x="38" y="42" width="56" height="56" rx="10"/><path class="spark" d="M66 55 Q66 70 81 70 Q66 70 66 85 Q66 70 51 70 Q66 70 66 55Z"/></g><g><path class="solid" d="M452 52 L492 72 V128 L452 148 L412 128 V72 Z"/><path class="ln" d="M412 72 L452 92 L492 72 M452 92 V148"/></g><path class="thin dash" d="M316 134 V152"/><circle class="z-gate" cx="316" cy="120" r="12"/><g><circle class="solid" cx="316" cy="165" r="7"/><path class="solid" d="M304 192 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g class="a-pill"><g class="pl sug a-a"><rect x="172" y="107" width="52" height="26" rx="13"/><path class="z-pen" d="M191 127 L192.6 121.4 L201 113 L205 117 L196.6 125.4 Z"/></g><g class="pl tok a-c"><rect x="172" y="107" width="52" height="26" rx="13"/><path class="z-pen" d="M191 127 L192.6 121.4 L201 113 L205 117 L196.6 125.4 Z"/></g></g><g class="a-chk"><circle class="okc" cx="316" cy="120" r="12"/><path class="ok" d="M310.72 120.72 l3.96 4.32 l6.96 -8.76"/></g><path class="ln" d="M66 98 V104"/><circle class="ln" cx="66" cy="112" r="8"/><g class="z-key on"><path d="M59.5 117 L35 138.5"/><circle class="z-bow" cx="30" cy="146" r="9"/><circle cx="30" cy="146" r="3"/><path d="M30 155 V184 M30 172 H37 M30 179 H36"/></g><g class="z-key off"><path d="M66 120 V143"/><circle class="z-bow" cx="66" cy="152" r="9"/><circle cx="66" cy="152" r="3"/><path d="M66 161 V190 M66 178 H73 M66 185 H72"/></g><g class="z-key off"><path d="M72.5 117 L97 138.5"/><circle class="z-bow" cx="102" cy="146" r="9"/><circle cx="102" cy="146" r="3"/><path d="M102 155 V184 M102 172 H109 M102 179 H108"/></g><path class="ln" d="M20 205 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="30" cy="205" r="2.8"/><path class="mutl" d="M59 217 L60.6 211.4 L69 203 L73 207 L64.6 215.4 Z"/><rect class="mutl" x="92" y="199" width="20" height="14" rx="2"/><path class="mutl" d="M92 201 L102 208 L112 201"/>
@@ -304,9 +321,12 @@
   <table class="ai-tasks ai-tools">
     <thead><tr><th data-i18n>ツール</th><th data-i18n>組み込みのAI</th><th data-i18n>プロジェクトデータの行き先</th><th data-i18n>管理者がプロジェクト単位で無効にできるか</th></tr></thead>
     <tbody>
+<!--not:fr--><!--/not:fr-->
       <tr><td data-i18n><b>Autodesk Revit、Forma（旧Autodesk Construction Cloud）、AutoCAD</b></td><td data-i18n>Autodesk Assistantは質問に答え、モデルを検索し、Revit 2027でドア集計表を作るなどの作業も実行できます（プレビュー機能）。FormaではほかにConstruction IQ、写真のタグ付け、仕様書の自動区分け、提出物の提案、拾い出しでの記号検出も挙げられています。<sup><a href="#s9">9</a>, <a href="#s11">11</a></sup></td><td data-i18n>確認したページには記載がありません。AutodeskはAssistantがユーザーの持つアクセス権で動くとしています。<sup><a href="#s9">9</a></sup></td><td data-i18n><b>一部可能。</b>「Advanced AI」の設定で、ハブ単位、また製品が対応しハブが上書きを許す場合はプロジェクト単位で、一群の機能を無効にできます。Autodeskによれば、提供開始時には既定で有効になり、有効なあいだはプロジェクトの内容が今後のAdvanced AIの学習に使われることがあります。無効にすればその時点から学習は止まりますが、過去の学習は取り消されず、機能を残したまま学習だけを止める方法はありません。この設定ではAssistantは無効になりません。AutodeskはAssistantを全体を止める設定のない標準AIに分類しています。Advanced AIを無効にすると、そのハブまたはプロジェクトではAssistantのAdvanced AI機能が使えなくなります。デスクトップ版のRevitやAutoCADにこの設定がどう適用されるかは、ページに書かれていません。<sup><a href="#s9">9</a>, <a href="#s10">10</a></sup></td></tr>
+<!--not:fr--><!--/not:fr-->
       <tr><td data-i18n><b>Bluebeam Revu</b></td><td data-i18n>文字認識と画像検索は全プラン、シートの位置合わせはCore、Complete、Max、プロジェクト検索はStudio。Maxプランではステッチング、Smart Overlay、Smart Review、MCPによる外部AIアシスタントとの接続。<sup><a href="#s12">12</a></sup></td><td data-i18n>文字認識、画像検索、位置合わせ、ステッチングはユーザーのコンピューター上で動きます。プロジェクト検索はBluebeamの企業環境内にとどまります。Smart OverlayとSmart ReviewはPDFをイギリスのサーバーにアップロードします。ユーザーの許可があれば、MCP接続は指示、PDFの文字、マークアップ、ファイル情報を、ユーザーが接続した外部AIと共有します。内容が学習に使われるかどうかは、ページに書かれていません。<sup><a href="#s12">12</a></sup></td><td data-i18n><b>外部にデータを送る機能は可能。</b>Smart Overlay、Smart Review、MCP接続、プロジェクト検索はOrg Admin Proで無効にできます。コンピューター上で完結する機能は無効にできません。<sup><a href="#s12">12</a></sup></td></tr>
       <tr><td data-i18n><b>Adobe Acrobat</b></td><td data-i18n>AIアシスタントと生成要約。既定で有効です。<sup><a href="#s13">13</a></sup></td><td data-i18n>確認したページには記載がありません。</td><td data-i18n><b>ユーザー単位は可能、プロジェクト単位は説明なし。</b>各ユーザーが環境設定で生成AI機能を有効にする項目のチェックを外せます。Adobeは管理者がチームや組織のアクセスを取り消せるとしていますが、確認したページには手順がありません。<sup><a href="#s13">13</a></sup></td></tr>
+<!--not:fr--><!--/not:fr-->
       <tr><td data-i18n><b>Microsoft 365 Copilot</b>（Teams、SharePoint、Word、Outlook）</td><td data-i18n>Copilot Chat、エージェント、Teams会議のCopilot、オフィスアプリ内のCopilot。<sup><a href="#s15">15</a></sup></td><td data-i18n>Microsoftのクラウドサービス。一部のモデルは外部の事業者のもので、Microsoftのデータ保護条件で動くものと、それぞれの事業者の条件で動くものがあります。どちらへのアクセスも管理者が管理します。<sup><a href="#s15">15</a></sup></td><td data-i18n><b>SharePointサイト単位で一部可能。</b>「Restrict content from Microsoft Copilot」は、サイトのファイルをCopilotの回答と組織全体の検索から外し、サイトからCopilotのボタンを消します。ファイルを開ける人は変わらず、ユーザーが開いているファイルはCopilotが要約できます。Copilotのライセンスと SharePoint Advanced Management が必要です。プロジェクトごとにサイトがあるなら、これがプロジェクト単位の設定に最も近いものですが、Microsoftはこれをアクセス権の見直し中の一時的な管理策と説明しており、非常に大きなサイトでは適用に1週間以上かかることがあります。<sup><a href="#s14">14</a></sup></td></tr>
       <tr><td data-i18n><b>Procore</b></td><td data-i18n>Procore AIとそのエージェント。プロジェクトの文書とツールを読みます。<sup><a href="#s16">16</a></sup></td><td data-i18n>確認したページには記載がありません。<sup><a href="#s16">16</a></sup></td><td data-i18n><b>プロジェクト単位で、管理者が選ぶ。</b>会社の管理者がProcore AIを有効にし、インデックスするプロジェクトを選びます。Procoreは、プロジェクトが一度インデックスされると「元に戻せない」としています。確認したページには、その後に無効にする方法は書かれていません。<sup><a href="#s16">16</a></sup></td></tr>
       <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><!--not:fr--><!--/not:fr-->
@@ -323,6 +343,7 @@
     <li data-i18n>ベンダーが機能を無効にする方法を用意していない場合は、計画書にはっきりそう書きます。発注者はその機能を受け入れるか、会社がそのプロジェクトでは別のツールを使います。</li>
     <li data-i18n>アップデートで機能が有効な状態で追加されることがあるので、指名された人がソフトのアップデートのたびと各マイルストーンで設定を確認します。</li>
   </ul>
+<!--not:fr--><!--/not:fr-->
   <figure class="ai-ill ai-recheck">
   <svg aria-hidden="true" viewBox="0 0 520 226" role="presentation">
     <path class="ln" d="M30 50 H490"/><g class="pl ver"><rect x="103" y="10" width="54" height="26" rx="13"/><text x="130" y="28.2">v2</text></g><path class="thin" d="M130 36 V50"/><path class="ln" d="M290 50 V12"/><path class="soft" d="M290 12 H310 L304.5 19 L310 26 H290 Z"/><g class="pl ver"><rect x="423" y="10" width="54" height="26" rx="13"/><text x="450" y="28.2">v3</text></g><path class="thin" d="M450 36 V50"/><g class="k-dot"><circle class="dot" cx="130" cy="50" r="6.5"/></g><rect class="solid" x="40" y="72" width="400" height="144" rx="8"/><path class="grid" d="M40 108 H440 M40 144 H440 M40 180 H440 M100 72 V216 M230 72 V216 M290 72 V216 M350 72 V216"/><rect class="z-trk" x="243" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="251" cy="90" r="5.5"/><rect class="z-trk" x="303" y="82" width="34" height="16" rx="8"/><rect class="z-trk on " x="303" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="329" cy="90" r="5.5"/><g transform="translate(14 25.2) scale(.8)" class="z-sm"><path class="solid" d="M70 111.5 L83 118 V134 L70 140.5 L57 134 V118 Z"/><path class="ln" d="M57 118 L70 124.5 L83 118 M70 124.5 V140.5"/></g><path class="spark" d="M118 119 Q118 126 125 126 Q118 126 118 133 Q118 126 111 126 Q118 126 118 119Z"/><path class="bars" d="M136 126 H212"/><circle class="z-cell" cx="260" cy="126" r="5.5"/><g class="k-t k-t1"><circle class="okc" cx="395" cy="126" r="9"/><path class="ok" d="M391.04 126.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 32.4) scale(.8)" class="z-sm"><path class="solid" d="M59 148 H75 L81 154 V176 H59 Z"/><path class="thin" d="M64 159 H76 M64 165 H76 M64 171 H72"/></g><path class="spark" d="M118 155 Q118 162 125 162 Q118 162 118 169 Q118 162 111 162 Q118 162 118 155Z"/><path class="bars" d="M136 162 H212"/><circle class="z-cell" cx="260" cy="162" r="5.5"/><g class="k-t k-t2"><circle class="okc" cx="395" cy="162" r="9"/><path class="ok" d="M391.04 162.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 39.6) scale(.8)" class="z-sm"><path class="solid" d="M56 187 H66 L69 191 H84 V210 H56 Z"/><path class="thin" d="M56 196 H84"/></g><path class="spark" d="M118 191 Q118 198 125 198 Q118 198 118 205 Q118 198 111 198 Q118 198 118 191Z"/><path class="bars" d="M136 198 H212"/><circle class="z-cell" cx="320" cy="198" r="5.5"/><g class="k-t k-t3"><circle class="okc" cx="395" cy="198" r="9"/><path class="ok" d="M391.04 198.54 l2.97 3.24 l5.22 -6.57"/></g><g class="k-mag"><circle class="z-lens" cx="260" cy="126" r="13"/><path class="z-hand" d="M270 136 L280 146"/></g><g><circle class="solid" cx="482" cy="189" r="7"/><path class="solid" d="M470 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g>
@@ -333,6 +354,7 @@
 
 <!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-building" data-i18n>ローカルAI：データを外に出してはいけないとき</h2>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>ローカルAIとは、モデルが会社自身のワークステーションやサーバー、または発注者のものの上で動くことです。オフラインで構成すれば、外部のサービスには何も送りません。実際にそうなっているか確認してください。テレメトリ、Web検索、クラウドへの切り替えを無効にし、機密性の高いプロジェクトではツールのインターネット接続を遮断します。誰でもダウンロードして動かせるオープンウェイトで公開されている高性能なモデルがいくつもあり、16 GBのメモリを持つワークステーションで動くものもあります。<sup><a href="#s7">7</a></sup></p>
   <h3 data-i18n>適している場合</h3>
   <ul>
@@ -438,6 +460,7 @@
     <li id="s8">ISO, <a href="https://www.iso.org/standard/74206.html"><cite>ISO 19650-5:2020 Organization and digitization of information about buildings and civil engineering works, including building information modelling (BIM) — Information management using building information modelling — Part 5: Security-minded approach to information management</cite></a>, <span data-i18n>2020年6月、2025年に確認。カナダでは次の名称で採用：</span> <a href="https://scc-ccn.ca/standardsdb/standards/4033472">CAN/CGSB/CSA-ISO 19650-5:24</a> <span data-i18n>（カナダ規格協会の記録、2024年11月30日発行）。</span></li>
     <li id="s9">Autodesk, <a href="https://www.autodesk.com/solutions/autodesk-ai/autodesk-assistant"><cite>Autodesk Assistant</cite></a>, <span data-i18n>よくある質問：Assistantは「現在、体験全体を無効にする一般的なセルフサービスの設定を含んでいない」、また「ユーザーが利用できるアクセス権に基づいて動作する」。</span></li>
     <li id="s10">Autodesk, <a href="https://www.autodesk.com/support/account/admin/manage/manage-advanced-ai-settings"><cite>Manage Advanced AI settings for hubs and projects</cite></a>, <span data-i18n>アカウント管理のヘルプ：プロジェクト単位の上書きが可能なハブの設定で、既定で有効、今後のAdvanced AIの学習も管理し、標準AI機能には影響しない。「Autodesk Assistantは標準AI機能」。</span></li>
+<!--not:fr--><!--/not:fr-->
     <li id="s11">Autodesk, <a href="https://help.autodesk.com/view/DOCS/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FAI-features-in-Autodesk-Construction-Cloud.html"><cite>AI features in Autodesk Forma</cite></a>, <span data-i18n>2026年9月23日。およびRevit 2027のヘルプ、</span> <a href="https://help.autodesk.com/cloudhelp/2027/ENU/Revit-WhatsNew/files/GUID-68D8FE6D-C5B0-4503-AE27-02C715BAC25B.htm"><cite>Autodesk Assistant (Tech Preview)</cite></a>.</li>
     <li id="s12">Bluebeam, <a href="https://www.bluebeam.com/company/ai-transparency/"><cite>AI Transparency</cite></a>, <span data-i18n>プラン別のAI機能、データが処理される場所、Org Admin Proで無効にできるかの表。</span></li>
     <li id="s13">Adobe, <a href="https://helpx.adobe.com/acrobat/desktop/use-acrobat-ai/set-up-acrobat-generative-ai/turn-off-ai.html"><cite>Turn off generative AI features</cite></a>, <span data-i18n>Acrobatのヘルプ、2026年4月28日更新：「生成AI機能は既定で有効」、「管理者はチームまたは組織のアクセスを取り消せる」。</span></li>

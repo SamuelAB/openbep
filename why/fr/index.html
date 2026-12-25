@@ -64,6 +64,15 @@ main h2.hi::before{background:var(--muted)} /* section icons are decoration, not
   .wy-fig .wy-r4{animation-delay:2.6s}
 }
 @keyframes wy-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wy-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+a.wy-stat{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;color:var(--ink);text-decoration:none;font-size:.92em;line-height:1.4;min-width:0}
+a.wy-stat:hover,a.wy-stat:focus-visible{border-color:var(--accent)}
+.wy-stat .wy-theme{font-size:.8em;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.wy-stat .wy-num{font:700 2rem/1.1 var(--f-display);color:var(--accent)}
+.wy-stat sup{color:var(--muted)}
+@media (max-width:900px){.wy-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.wy-stats{grid-template-columns:1fr}}
+.wy-gloss{font-size:.9em;color:var(--muted);margin:4px 0 14px}
 details.wy-more{margin:14px 0 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:0 16px}
 details.wy-more>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0;min-height:24px}
 details.wy-more ul{margin:0 0 12px;padding-left:1.2em}
@@ -178,7 +187,7 @@ details.wy-more li{margin:6px 0}
   <figcaption data-i18n>Compter les projets qui utilisent le BIM, année après année, n’est pas mesurer ce que le BIM a donné.</figcaption>
   </figure>
 
-  <h3 data-i18n>Au Québec</h3>
+  <h3 id="ev-quebec" data-i18n>Au Québec</h3>
   <ul class="evidence">
     <li data-i18n>La feuille de route gouvernementale (2021-2026) visait à faire du BIM une exigence pour les projets d’infrastructure publique. Mais chaque donneur d’ouvrage public trace son propre chemin : « Chacun établira ainsi sa propre feuille de route ».<sup><a href="#s2">2</a></sup></li>
     <li data-i18n>Les progrès sont présentés comme un décompte : de 182 à 265 projets « en BIM » en un an, ce que le document présente comme le signe que le virage numérique est bien amorcé.<sup><a href="#s2">2</a></sup> Ce qui compte comme projet BIM dépend de chaque donneur d’ouvrage. Montréal distingue les « projets-tests », où des professionnels ou des entrepreneurs ont choisi de modéliser de leur propre initiative, des projets pilotes encadrés par les exigences BIM de la Ville. Deux de ses 19 projets de bâtiment sont des projets pilotes, avec un PEB et un accompagnement dédié.<sup><a href="#s2">2</a></sup> Le ministère des Transports et de la Mobilité durable décrit ses 23 projets comme de la conception 3D, premier jalon de sa propre feuille de route BIM, et juge qu’il est encore trop tôt pour en chiffrer les bénéfices.<sup><a href="#s2">2</a></sup></li>
@@ -197,7 +206,7 @@ details.wy-more li{margin:6px 0}
     <li data-i18n>En 2020, le service des biens immobiliers du gouvernement fédéral disait avoir numérisé 8 % de son portefeuille, et que sa plus grande lacune touchait les données existantes et le BIM.<sup><a href="#s10">10</a></sup></li>
   </ul>
 
-  <h3 data-i18n>Ailleurs</h3>
+  <h3 id="ev-elsewhere" data-i18n>Ailleurs</h3>
   <ul class="evidence">
     <li data-i18n>Royaume-Uni : le responsable numérique d’un entrepreneur estimait que moins de 5 % des projets qu’il voyait avaient des exigences d’information vraiment crédibles, si bien que les projets dépensent des honoraires importants pour des livrables qui ne répondent pas aux besoins ni aux objectifs du client.<sup><a href="#s11">11</a></sup> Il a aussi rapporté plusieurs cas où des clients recevaient les données de remise pendant que l’entrepreneur en entretien était encore payé pour recueillir les mêmes données une deuxième fois.<sup><a href="#s11">11</a></sup></li>
     <li data-i18n>Nouvelle-Zélande : le ministère de la Santé exigeait le BIM au LOD 250 minimum sur deux projets d’hôpitaux, puis a conclu que le BIM n’apportait pour l’instant aucun bénéfice réel au client. Parmi les difficultés nommées : les maquettes servaient à la réalisation et à la détection des interférences, pas à la gestion des actifs.<sup><a href="#s12">12</a></sup></li>
@@ -305,7 +314,7 @@ details.wy-more li{margin:6px 0}
     <li id="s23">Metrolinx, <a href="https://assets.metrolinx.com/image/upload/v1750963181/Documents/Engineering/Metrolinx_Exchange_Information_Requirements_BIM.pdf"><cite>Metrolinx Exchange Information Requirements (BIM)</cite>, MX-ALM-GDC-003</a>, 2025-06.</li>
     <li id="s24">Hong Kong Development Bureau, <a href="https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/387/1/C-2021-02-02.pdf"><cite>Technical Circular (Works) No. 2/2021</cite></a>.</li>
     <li id="s25">Hong Kong Development Bureau, <a href="https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1401/1/C-2025-01-01.pdf"><cite>Technical Circular (Works) No. 1/2025</cite></a>.</li>
-    <li id="s26">US Federal Highway Administration, <a href="https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/22049/22049.pdf"><cite>BIM Practices in Highway Infrastructure: FHWA Global Benchmarking Program</cite></a> <span data-i18n>(la FHWA rapporte le chiffre de l’agence norvégienne)</span>.</li>
+    <li id="s26">US Federal Highway Administration, <a href="https://rosap.ntl.bts.gov/view/dot/59818"><cite>Building Information Modeling (BIM) Practices in Highway Infrastructure: FHWA Global Benchmarking Program Report</cite></a>, FHWA-HRT-22-049, 2022 <span data-i18n>(la FHWA rapporte le chiffre de l’agence norvégienne)</span>.</li>
     <li id="s27">Construction Management, <a href="https://constructionmanagement.co.uk/uks-leading-bim-client-it-works-if-projects-big-en/"><cite>MOJ's Godfrey: 'BIM works…on the right projects'</cite></a>, 2013-12-17.</li>
     <li id="s28">Constructing Excellence, <a href="https://constructingexcellence.org.uk/wp-content/uploads/2015/12/Cookham_Wood_case_study__CE_format__130614.pdf"><cite>Cookham Wood case study</cite></a>, 2014.</li>
     <li id="s29">国土交通省, <a href="https://www.mlit.go.jp/jutakukentiku/build/content/001876975.pdf"><cite>建築分野におけるBIMの活用・普及状況の実態調査＜概要＞</cite></a>, 令和7年1月.</li>

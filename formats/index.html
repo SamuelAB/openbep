@@ -271,6 +271,15 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 .fmt-x-row .na dd{color:var(--bad);font-style:italic}.fmt-x-row .na{background:var(--bad-soft)}
 .fmt-terms{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px}
 .fmt-terms strong{color:var(--ink)}
+.fmt-x-sw{position:relative}
+.fmt-x-fly{position:absolute;left:50%;top:76%;width:84px;margin-left:-42px;text-align:center;padding:2px 0;border:1.5px solid var(--accent);border-radius:6px;background:var(--surface);color:var(--ink);font:600 .76rem ui-monospace,Menlo,Consolas,monospace;pointer-events:none;z-index:2;--fx:34.3cqw;--fy:0px}
+.fmt-x-trio{container-type:inline-size}
+.fmt-x-fly.fly-a{opacity:0}
+@media (max-width:700px){.fmt-x-fly{--fx:0px;--fy:322px}}
+@media (prefers-reduced-motion: no-preference){.fmt-x-fly.fly-a{animation:fmt-fly-a 16s ease-in-out infinite}.fmt-x-fly.fly-b{animation:fmt-fly-b 16s ease-in-out infinite}.fmt-x-card .file{animation:fmt-fly-f 16s ease-in-out infinite}}
+@keyframes fmt-fly-a{0%,6%{opacity:0;transform:translate(0,0)}10%,18%{opacity:1;transform:translate(0,0)}30%{opacity:1;transform:translate(var(--fx),var(--fy))}32%,100%{opacity:0;transform:translate(var(--fx),var(--fy))}}
+@keyframes fmt-fly-f{0%,22%{opacity:.4}30%,94%{opacity:1}100%{opacity:.4}}
+@keyframes fmt-fly-b{0%,29%{opacity:0;transform:translate(calc(var(--fx)*-1),calc(var(--fy)*-1))}31%{opacity:1;transform:translate(calc(var(--fx)*-1),calc(var(--fy)*-1))}43%,94%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0,0)}}
 details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more li{margin:6px 0}
 @media (max-width:700px){.fmt-x-duo,.fmt-x-trio{grid-template-columns:1fr}.fmt-x-trio .fmt-x-col svg{max-width:320px;margin:0 auto}}
 @media (prefers-reduced-motion: no-preference){.fmt-x .xs1{animation:fmt-xs1 16s ease-in-out infinite}.fmt-x .xs2{animation:fmt-xs2 16s ease-in-out infinite}.fmt-x .xs3{animation:fmt-xs3 16s ease-in-out infinite}.fmt-x .xs4{animation:fmt-xs4 16s ease-in-out infinite}.fmt-x .xs5{animation:fmt-xs5 16s ease-in-out infinite}.fmt-x .xs6{animation:fmt-xs6 16s ease-in-out infinite}.fmt-x .xs7{animation:fmt-xs7 16s ease-in-out infinite}}
@@ -375,12 +384,31 @@ only:ja-->
       <li data-i18n><strong>An export is a PDF of the model.</strong> You can read it, but nobody can keep working in it. The next team still needs the native files, and the export is out of date at the first renovation.</li>
       <li data-i18n><strong>A format says how to write a file, not what goes in it.</strong> Only the owner's requirements say that: the uses, the elements, the parameters, the checks.</li>
       <li data-i18n><strong>IFC is hard to implement and hard to read.</strong> It splits into dialects, struggles with large models, and its next version is a redesign that is not ready.</li>
+<!--not:fr--><!--not:ja-->
+      <li data-i18n><strong>COBie has done worse in use, in our view.</strong> It is a spreadsheet export. The UK required it, some clients could not use what they got, and buildingSMART is developing a successor. We find it hard to check and to trace back to the model.</li>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <li data-i18n><strong>COBie is worse.</strong> It is a spreadsheet export that is hard to check and trace back to the model. The UK required it and some clients could not use what they got, and buildingSMART is developing a successor.</li>
+only:fr-->
+<!--only:ja
+      <li data-i18n><strong>COBie is worse.</strong> It is a spreadsheet export that is hard to check and trace back to the model. The UK required it and some clients could not use what they got, and buildingSMART is developing a successor.</li>
+only:ja-->
+<!--not:fr--><!--not:ja-->
+      <li data-i18n><strong>Two open standards are worth requiring, in our view.</strong> IDS for requirements and BCF for issues.</li>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <li data-i18n><strong>Some open standards are genuinely good.</strong> IDS for requirements and BCF for issues are worth requiring.</li>
+only:fr-->
+<!--only:ja
+      <li data-i18n><strong>Some open standards are genuinely good.</strong> IDS for requirements and BCF for issues are worth requiring.</li>
+only:ja-->
     </ul>
   </div>
 
   <h2 class="hi hi-layers" data-i18n>Which file for what</h2>
+<!--not:fr--><!--not:ja-->
+  <p class="note" data-i18n>This table is OpenBEP's recommendation, not a standard. The reasons and the sources are in the sections below.</p>
+<!--/not:ja--><!--/not:fr-->
   <table class="fmt-at">
     <thead><tr><th data-i18n>File</th><th data-i18n>Good for</th><th data-i18n>Ask for it when</th><th data-i18n>Don't use it as</th></tr></thead>
     <tbody>
@@ -389,7 +417,15 @@ only:ja-->
       <tr><th data-i18n>IDS</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Requirements a checking tool can test</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>Always, with the requirements</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>A model</span></td></tr>
       <tr><th data-i18n>BCF</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Coordination issues, with their viewpoints</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>Whenever teams coordinate in different tools</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>Meeting minutes</span></td></tr>
       <tr><th data-i18n>IFC</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>A named party that has no authoring software: a checker, a reviewer, an operations system</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>When a BIM use needs it; say which version and which properties</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>The master file, or the file for the next renovation</span></td></tr>
+<!--not:fr--><!--not:ja-->
+      <tr class="no"><th data-i18n>COBie</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Little, in our view: we find it hard to check and to trace back to the model</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>Only if the operations system imports nothing else</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>Default handover data: ask operations for the short list they use</span></td></tr>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <tr class="no"><th data-i18n>COBie</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Little: hard to check and to trace back to the model</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>Only if the operations system imports nothing else</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>Default handover data: ask operations for the short list they use</span></td></tr>
+only:fr-->
+<!--only:ja
+      <tr class="no"><th data-i18n>COBie</th><td><span class="lb" data-i18n>Good for</span><span data-i18n>Little: hard to check and to trace back to the model</span></td><td><span class="lb" data-i18n>Ask for it when</span><span data-i18n>Only if the operations system imports nothing else</span></td><td><span class="lb" data-i18n>Don't use it as</span><span data-i18n>Default handover data: ask operations for the short list they use</span></td></tr>
+only:ja-->
     </tbody>
   </table>
 
@@ -425,12 +461,16 @@ only:fr-->
 <!--only:fr
       <li data-i18n><strong>Checking IFC files, and only IFC files.</strong> buildingSMART offers a free online IFC validation service, which the guide suggests to owners for the files they receive. It is not IDS. Per the guide, it checks a file against the IFC standard itself: the file syntax, the schema, the IFC rules, some modelling good practice and conformity with the bSDD.<sup><a href="#s1">1</a></sup> It does not check the owner's requirements, and it is of no use to anyone who does not deliver IFC. In effect, the body that maintains the format checks that a file follows the format. Checking the content against what the owner asked for is the job of IDS.</li>
 only:fr-->
-<!--not:fr-->
+<!--only:ja
       <li data-i18n><strong>Checking IFC files, and only IFC files.</strong> buildingSMART offers a free online IFC validation service. It is not IDS. Its published code runs a syntax check, a schema check and a set of IFC rules, and lists its bSDD check as disabled.<sup><a href="#s41">41</a></sup> It does not check the owner's requirements, and it is of no use to anyone who does not deliver IFC. In effect, the body that maintains the format checks that a file follows the format. Checking the content against what the owner asked for is the job of IDS.</li>
-<!--/not:fr-->
+only:ja-->
+<!--not:fr--><!--not:ja-->
+      <li data-i18n><strong>Checking IFC files, and only IFC files.</strong> buildingSMART offers a free online IFC validation service. It is not IDS. Its published code runs a syntax check, a schema check and a set of IFC rules, and lists its check against the bSDD (the buildingSMART Data Dictionary, buildingSMART's free online collection of dictionaries that define terms for the built environment) as disabled.<sup><a href="#s41">41</a></sup> It does not check the owner's requirements, and it is of no use to anyone who does not deliver IFC. In effect, the body that maintains the format checks that a file follows the format. Checking the content against what the owner asked for is the job of IDS.</li>
+<!--/not:ja--><!--/not:fr-->
     </ul>
   </div>
   <p data-i18n>Notice what these have in common. IDS and BCF describe requirements and issues. They do not try to be the master copy of the model.</p>
+<!--only:fr
   <figure class="fmt-ill mid">
     <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
       <rect width="560" height="210" fill="url(#fmt-gp)"/>
@@ -456,12 +496,40 @@ only:fr-->
     </svg>
   <figcaption data-i18n>An IDS file lists what to check in the model. A BCF file points to a problem at an exact place in it.</figcaption>
   </figure>
+only:fr-->
+<!--only:ja
+  <figure class="fmt-ill mid">
+    <svg viewBox="0 0 560 210" aria-hidden="true" focusable="false">
+      <rect width="560" height="210" fill="url(#fmt-gp)"/>
+      <path class="paper" d="M28 26H132L148 42V184H28Z"/><path class="paper" d="M132 26V42H148Z"/>
+      <rect class="pill" x="40" y="40" width="46" height="20" rx="5"/><text class="on mid-a" x="63" y="54.5">IDS</text>
+      <rect class="thin" x="42" y="82" width="12" height="12" rx="2"/><line class="row" x1="64" y1="88" x2="132" y2="88"/><path class="tick at1" pathLength="1" d="M44.6 88.6l2.8 3 5.2-6.5"/>
+      <rect class="thin" x="42" y="112" width="12" height="12" rx="2"/><line class="row" x1="64" y1="118" x2="120" y2="118"/><path class="tick at2" pathLength="1" d="M44.6 118.6l2.8 3 5.2-6.5"/>
+      <rect class="thin" x="42" y="142" width="12" height="12" rx="2"/><line class="row" x1="64" y1="148" x2="128" y2="148"/><path class="tick at3" pathLength="1" d="M44.6 148.6l2.8 3 5.2-6.5"/>
+      <g class="link"><path d="M156 104C176 92 194 92 208 102"/><path d="M199 93.5L208 102L196 104"/></g>
+      <line class="ground" x1="190" y1="176" x2="350" y2="176"/>
+      <rect class="solid" x="220" y="84" width="100" height="92"/>
+      <line class="thin" x1="220" y1="130" x2="320" y2="130"/>
+      <g class="glass"><rect x="232" y="96" width="18" height="22"/><rect x="261" y="96" width="18" height="22"/><rect x="290" y="96" width="18" height="22"/><rect x="232" y="142" width="18" height="22"/><rect x="290" y="142" width="18" height="22"/><rect x="261" y="142" width="18" height="34"/></g>
+      <g class="hl ah1"><rect x="232" y="96" width="18" height="22"/><rect x="261" y="96" width="18" height="22"/><rect x="290" y="96" width="18" height="22"/><rect x="232" y="142" width="18" height="22"/><rect x="290" y="142" width="18" height="22"/></g>
+      <g class="hl ah2"><rect x="261" y="142" width="18" height="34"/></g>
+      <rect class="hl ah3" style="fill:none;stroke-width:3" x="220" y="84" width="100" height="92"/>
+      <path class="flow alead" pathLength="1" d="M308 93H392"/>
+      <g class="acard"><rect class="card" x="392" y="44" width="140" height="104" rx="10"/>
+        <rect class="pill" x="404" y="56" width="46" height="20" rx="5"/><text class="on mid-a" x="427" y="70.5">BCF</text>
+        <rect class="thin" x="404" y="88" width="48" height="48" rx="4"/><rect class="glass" x="417" y="99" width="22" height="26"/><circle class="dot" cx="428" cy="110" r="3.4"/>
+        <line class="row" x1="464" y1="96" x2="520" y2="96"/><line class="row" x1="464" y1="110" x2="508" y2="110"/><line class="row" x1="464" y1="124" x2="516" y2="124"/></g>
+      <g class="apin"><path class="pill" d="M299 108c-5-7-8-10.5-8-15a8 8 0 0 1 16 0c0 4.5-3 8-8 15z"/><circle class="hole" cx="299" cy="93" r="2.8"/></g>
+    </svg>
+  <figcaption data-i18n>An IDS file lists what to check in the model. A BCF file points to a problem at an exact place in it.</figcaption>
+  </figure>
+only:ja-->
 
 <!--not:fr--><!--not:ja-->
   <p class="claim" data-i18n>BCF, shown on one issue.</p>
   <figure class="fmt-x">
     <div class="fmt-x-trio">
-      <div class="fmt-x-col"><svg viewBox="0 0 220 176" aria-hidden="true" focusable="false"><rect class="xpill" x="10" y="10" width="26" height="20" rx="5"/><text class="on c" x="23" y="24">A</text><path class="xd" d="M105 34V158"/><circle class="xsurf" cx="105" cy="24" r="13"/><text class="c b" x="105" y="28">C4</text><path class="xl" style="stroke-width:3" d="M14 48H206"/><rect class="xw" x="90" y="48" width="30" height="46"/><path class="xt" d="M14 160H206"/><text class="k" x="14" y="154">L2</text><path class="xduct-o" d="M24 71H196"/><path class="xduct-i" d="M24 71H196"/><rect class="xbadsoft" x="90" y="61" width="30" height="20"/><circle class="xbad" cx="105" cy="71" r="12"/><text class="on c" x="105" y="75">12</text><rect class="xsurf" style="stroke:var(--bad)" x="150" y="12" width="58" height="20" rx="10"/><text class="c b" x="179" y="26" style="fill:var(--bad)">Open</text></svg><p data-i18n><strong>Tool A, the coordinator's clash checker.</strong> A supply duct runs through a concrete beam on level 2 at grid C4. The coordinator saves the view and creates issue 12.</p></div>
+      <div class="fmt-x-col"><div class="fmt-x-sw"><svg viewBox="0 0 220 176" aria-hidden="true" focusable="false"><rect class="xpill" x="10" y="10" width="26" height="20" rx="5"/><text class="on c" x="23" y="24">A</text><path class="xd" d="M105 34V158"/><circle class="xsurf" cx="105" cy="24" r="13"/><text class="c b" x="105" y="28">C4</text><path class="xl" style="stroke-width:3" d="M14 48H206"/><rect class="xw" x="90" y="48" width="30" height="46"/><path class="xt" d="M14 160H206"/><text class="k" x="14" y="154">L2</text><path class="xduct-o" d="M24 71H196"/><path class="xduct-i" d="M24 71H196"/><rect class="xbadsoft" x="90" y="61" width="30" height="20"/><circle class="xbad" cx="105" cy="71" r="12"/><text class="on c" x="105" y="75">12</text><rect class="xsurf" style="stroke:var(--bad)" x="150" y="12" width="58" height="20" rx="10"/><text class="c b" x="179" y="26" style="fill:var(--bad)">Open</text></svg><span class="fmt-x-fly fly-a" aria-hidden="true">.bcfzip</span></div><p data-i18n><strong>Tool A, the coordinator's clash checker.</strong> A supply duct runs through a concrete beam on level 2 at grid C4. The coordinator saves the view and creates issue 12.</p></div>
       <div class="fmt-x-card">
         <p class="hd"><span>12</span><span style="all:unset" data-i18n>Duct hits beam</span></p>
         <dl>
@@ -473,7 +541,7 @@ only:fr-->
         </dl>
         <p class="file">issue-12.bcfzip</p>
       </div>
-      <div class="fmt-x-col"><svg viewBox="0 0 220 176" aria-hidden="true" focusable="false"><rect class="xpill" x="10" y="10" width="26" height="20" rx="5"/><text class="on c" x="23" y="24">B</text><path class="xd" d="M105 34V158"/><circle class="xsurf" cx="105" cy="24" r="13"/><text class="c b" x="105" y="28">C4</text><path class="xl" style="stroke-width:3" d="M14 48H206"/><rect class="xw" x="90" y="48" width="30" height="46"/><path class="xt" d="M14 160H206"/><text class="k" x="14" y="154">L2</text><path class="xduct-o" d="M24 71H56L72 118H138L154 71H196"/><path class="xduct-i" d="M24 71H56L72 118H138L154 71H196"/><circle class="xgood xs4" cx="105" cy="71" r="12"/><path class="xwhite xs4" d="M99.5 71.5l4 4 7-8.5"/><g class="xs5"><rect class="xsurf" style="stroke:var(--good)" x="136" y="12" width="74" height="20" rx="10"/><text class="c b" x="173" y="26" style="fill:var(--good)">Resolved</text></g></svg><p data-i18n><strong>Tool B, the mechanical designer's modelling software.</strong> Opening the file brings up the same view on the same two elements. The designer lowers the duct, answers, and sets the status to Resolved.</p></div>
+      <div class="fmt-x-col"><div class="fmt-x-sw"><svg viewBox="0 0 220 176" aria-hidden="true" focusable="false"><rect class="xpill" x="10" y="10" width="26" height="20" rx="5"/><text class="on c" x="23" y="24">B</text><path class="xd" d="M105 34V158"/><circle class="xsurf" cx="105" cy="24" r="13"/><text class="c b" x="105" y="28">C4</text><path class="xl" style="stroke-width:3" d="M14 48H206"/><rect class="xw" x="90" y="48" width="30" height="46"/><path class="xt" d="M14 160H206"/><text class="k" x="14" y="154">L2</text><path class="xduct-o" d="M24 71H56L72 118H138L154 71H196"/><path class="xduct-i" d="M24 71H56L72 118H138L154 71H196"/><circle class="xgood xs4" cx="105" cy="71" r="12"/><path class="xwhite xs4" d="M99.5 71.5l4 4 7-8.5"/><g class="xs5"><rect class="xsurf" style="stroke:var(--good)" x="136" y="12" width="74" height="20" rx="10"/><text class="c b" x="173" y="26" style="fill:var(--good)">Resolved</text></g></svg><span class="fmt-x-fly fly-b" aria-hidden="true">.bcfzip</span></div><p data-i18n><strong>Tool B, the mechanical designer's modelling software.</strong> Opening the file brings up the same view on the same two elements. The designer lowers the duct, answers, and sets the status to Resolved.</p></div>
     </div>
     <figcaption data-i18n>One BCF issue travelling between two programs. The file does not contain the model. It carries the title, the person it is assigned to, the due date, the status, the comments, a snapshot, the camera position and the identifiers of the elements concerned, so the second program can show the same spot.<sup><a href="#s42">42</a></sup> BCF finds the elements by their IFC identifier, so both programs must be looking at models that share those identifiers.</figcaption>
   </figure>
@@ -568,7 +636,15 @@ only:fr-->
 
   <p class="claim" data-i18n>Geometry that does not scale.</p>
   <ul>
+<!--not:fr--><!--not:ja-->
+    <li data-i18n>The technical coordinator of buildingSMART Spain wrote in 2024 that IFC's STEP-based structure (STEP, the Standard for the Exchange of Product model data, ISO 10303, is the plain-text layout most IFC files are written in) <q>led to large file sizes and limited scalability, which affected the adoption and effectiveness of IFC in larger and more complex projects</q>.<sup><a href="#s22">22</a></sup></li>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n>The technical coordinator of buildingSMART Spain wrote in 2024 that IFC's STEP-based structure <q>led to large file sizes and limited scalability, which affected the adoption and effectiveness of IFC in larger and more complex projects</q>.<sup><a href="#s22">22</a></sup></li>
+only:fr-->
+<!--only:ja
+    <li data-i18n>The technical coordinator of buildingSMART Spain wrote in 2024 that IFC's STEP-based structure <q>led to large file sizes and limited scalability, which affected the adoption and effectiveness of IFC in larger and more complex projects</q>.<sup><a href="#s22">22</a></sup></li>
+only:ja-->
     <li data-i18n>Revizto, a coordination software maker that supports IFC, says IFC files can expand <q>to 5-10 times the original file size in some cases</q>, and that the impact <q>is most pronounced in larger projects</q>.<sup><a href="#s23">23</a></sup></li>
 <!--only:fr
     <li data-i18n>buildingSMART's own blog says <q>the current resource layer (mainly geometry) needs a cleanup</q>.<sup><a href="#s10">10</a></sup> Quebec's guide itself warns that IFC files can become large and demanding, so models must be split into smaller files.<sup><a href="#s1">1</a></sup></li>
@@ -606,6 +682,7 @@ only:fr-->
       <li data-i18n><a href="https://www.buildingsmart.org/the-curious-case-of-the-mvd/">The curious case of the MVD</a>, buildingSMART's own account of why software implements subsets of IFC.</li>
       <li data-i18n><a href="https://doi.org/10.4224/40003364">openBIM implementations for a Canadian roadmap</a>, buildingSMART Canada and the National Research Council, 2024. The case for open BIM in Canada, in full.</li>
       <li data-i18n>On OpenBEP: <a href="../lod/?lang=en">the LOD specification</a>, for deciding what each element must hold before any export.</li>
+      <li data-i18n>In the Builder: <a href="../app/bep-builder.html?lang=en&amp;step=8">step 8, Information and software</a>, where a plan names its master file and says which use, if any, needs an IFC export.</li>
     </ul>
   </details>
 <!--/not:ja--><!--/not:fr-->
@@ -629,11 +706,27 @@ only:fr-->
 <!--/not:ja--><!--/not:fr-->
   <ul class="evidence">
     <li data-i18n><strong>Clients who asked for the format, not the content.</strong> Birmingham City University's BIM process manager: <q>When a client just says ‘give me COBie’ without identifying their specific requirements, consultants will be ripping their hair out because that level of information is just not needed to manage buildings. It’s a big job for someone that will have to be paid for unnecessarily.</q><sup><a href="#s3">3</a></sup></li>
+<!--not:fr--><!--not:ja-->
+    <li data-i18n><strong>Data that could not reach the client's systems.</strong> In 2016, the year the UK mandate took effect, three of the people BIM+ interviewed reported difficulty importing COBie data into their maintenance software. Hampshire County Council's framework manager: <q>We want to be able to transfer data into our CAFM systems after project delivery, but have not delivered that yet.</q> CAFM, computer-aided facility management, is that maintenance software. In the same survey, 58% of respondents said they had never used BS 1192-4, the standard that describes COBie.<sup><a href="#s3">3</a></sup></li>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n><strong>Data that could not reach the client's systems.</strong> In 2016, the year the UK mandate took effect, three of the people BIM+ interviewed reported difficulty importing COBie data into their maintenance software. Hampshire County Council's framework manager: <q>We want to be able to transfer data into our CAFM systems after project delivery, but have not delivered that yet.</q> In the same survey, 58% of respondents said they had never used BS 1192-4, the standard that describes COBie.<sup><a href="#s3">3</a></sup></li>
+only:fr-->
+<!--only:ja
+    <li data-i18n><strong>Data that could not reach the client's systems.</strong> In 2016, the year the UK mandate took effect, three of the people BIM+ interviewed reported difficulty importing COBie data into their maintenance software. Hampshire County Council's framework manager: <q>We want to be able to transfer data into our CAFM systems after project delivery, but have not delivered that yet.</q> In the same survey, 58% of respondents said they had never used BS 1192-4, the standard that describes COBie.<sup><a href="#s3">3</a></sup></li>
+only:ja-->
     <li data-i18n><strong>A short list was enough.</strong> When Argent, the developer of London's King's Cross, asked its asset managers, facilities managers and tenants what they actually needed, the answer was <q>quite a short list</q>. Its BIM lead: <q>Full COBie data drops are not the route we want to go down.</q><sup><a href="#s3">3</a></sup></li>
     <li data-i18n><strong>Still misunderstood years later.</strong> In 2020, John Ford, a contractor's digital lead and an advocate of IFC and COBie, wrote that the lack of understanding of what COBie is, its purpose and how it is driven by IFC were <q>three of its fundamental barriers today</q>, followed by <q>the lack of native support</q> in software.<sup><a href="#s7">7</a></sup></li>
     <li data-i18n><strong>Contracts that pay for files, not information.</strong> In a 2020 UK government-funded consultation, every respondent on contracts agreed that common contracts <q>drive the delivery of documents, not the delivery of usable, accessible, sufficient quality information</q>.<sup><a href="#s8">8</a></sup></li>
+<!--not:fr--><!--not:ja-->
+    <li data-i18n><strong>Generic requirements.</strong> In Wales, a 2026 study heard: <q>We get EIRs that are either copied from old projects or so generic they're useless.</q> An EIR is the client's written information requirements (exchange information requirements in ISO 19650). Participants described COBie outputs delivered as static spreadsheets late in delivery.<sup><a href="#s9">9</a></sup></li>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n><strong>Generic requirements.</strong> In Wales, a 2026 study heard: <q>We get EIRs that are either copied from old projects or so generic they're useless.</q> Participants described COBie outputs delivered as static spreadsheets late in delivery.<sup><a href="#s9">9</a></sup></li>
+only:fr-->
+<!--only:ja
+    <li data-i18n><strong>Generic requirements.</strong> In Wales, a 2026 study heard: <q>We get EIRs that are either copied from old projects or so generic they're useless.</q> Participants described COBie outputs delivered as static spreadsheets late in delivery.<sup><a href="#s9">9</a></sup></li>
+only:ja-->
   </ul>
   <p data-i18n>To be fair, the 2016 article also quotes clients who valued full COBie data, such as Sandwell council for its housing.<sup><a href="#s3">3</a></sup> The difference is that those clients knew what they would do with the data.</p>
   <figure class="fmt-ill mid">
@@ -663,7 +756,15 @@ only:fr-->
     <li data-i18n><strong>It is not much more than a schedule export.</strong> A COBie workbook is a set of linked spreadsheet tabs. Apart from its links between spaces, zones, systems, spares and contacts, most of what it holds is what a Revit schedule exported to Excel or CSV would hold, with more ceremony.</li>
     <li data-i18n><strong>It cannot easily take you back to the model.</strong> The identifier in a COBie row is usually the IFC GlobalId, not the Revit element ID. Revit's Select by ID does not accept it; you need a plug-in, or a parameter the exporter stored, to find the element.</li>
     <li data-i18n><strong>You cannot tell where a value came from.</strong> COBie defines the columns, but not which model parameter feeds each one. The same value can come from several parameters, be renamed or be merged on the way out, and the file does not record which. Two teams rarely fill it in the same way.</li>
+<!--not:fr--><!--not:ja-->
+    <li data-i18n><strong>Each change of standard is paid for again.</strong> Bilal Succar, on the churn of handover standards from COBie to its successor: <q>Countless people spent countless hours learning, implementing, resolving, and accommodating. Some have built learning materials and business offerings around A and B. They will have to do it again now, soon, and then again in the future</q>. His letters stand for each successive standard.<sup><a href="#s17">17</a></sup></li>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n><strong>It needs consultants.</strong> Getting a team to deliver valid COBie takes training, checking tools and outside help, and a business of courses and services has grown around it. Bilal Succar, on the churn of handover standards from COBie to its successor: <q>Countless people spent countless hours learning, implementing, resolving, and accommodating. Some have built learning materials and business offerings around A and B. They will have to do it again now, soon, and then again in the future</q>. His letters stand for each successive standard.<sup><a href="#s17">17</a></sup></li>
+only:fr-->
+<!--only:ja
+    <li data-i18n><strong>It needs consultants.</strong> Getting a team to deliver valid COBie takes training, checking tools and outside help, and a business of courses and services has grown around it. Bilal Succar, on the churn of handover standards from COBie to its successor: <q>Countless people spent countless hours learning, implementing, resolving, and accommodating. Some have built learning materials and business offerings around A and B. They will have to do it again now, soon, and then again in the future</q>. His letters stand for each successive standard.<sup><a href="#s17">17</a></sup></li>
+only:ja-->
   </ul>
 
   <p class="claim" data-i18n>The tools around it.</p>
@@ -707,6 +808,10 @@ only:fr-->
   <p data-i18n>That Open Company, the team behind IFC.js, publishes Fragments, which it describes as <q>an open BIM format optimized for handling large datasets efficiently</q>: binary, compact, and supporting <q>geometries, properties, and relationships</q>. Its viewer is <q>designed to handle millions of elements in seconds</q>. The format is built on Google's FlatBuffers, so anyone can write a reader or writer in any language, and the libraries are published under the MIT licence.<sup><a href="#s28">28</a></sup> Its README says the easiest way to make Fragments is its built-in IFC importer, so today it builds on IFC rather than replacing it.<sup><a href="#s28">28</a></sup></p>
 
   <p class="claim" data-i18n>VIM</p>
+<!--not:fr--><!--not:ja-->
+  <p data-i18n>An open-licence (MIT) binary format from the employer of OpenBEP's founder. Its specification describes it as <q>a modern and efficient open 3D data interchange format designed for BIM and manufacturing data optimized for efficient loading and rendering on low-power devices</q>.<sup><a href="#s26">26</a></sup> Each element row keeps the Revit element id and the source file it came from, so a value can be traced back.<sup><a href="#s33">33</a></sup> The format libraries and a web viewer are published under the MIT licence.<sup><a href="#s27">27</a></sup> It is one company's format, it stores meshes only, and it goes stale like any export.</p>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n>An open-licence (MIT) binary format from the employer of OpenBEP's founder. Its specification describes it as <q>a modern and efficient open 3D data interchange format designed for BIM and manufacturing data optimized for efficient loading and rendering on low-power devices</q>.<sup><a href="#s26">26</a></sup> Geometry is instanced triangle meshes; BIM data is relational tables.<sup><a href="#s26">26</a></sup></p>
   <ul>
     <li data-i18n><strong>A value can be traced back.</strong> Unlike a COBie row, each element row keeps the Revit element id and unique id and the source file it came from, and every parameter value points to a descriptor with the parameter's name, group, instance-or-type flag and shared-parameter GUID.<sup><a href="#s33">33</a></sup> A checker can say which parameter, on which element, in which file, gave a value.</li>
@@ -714,6 +819,16 @@ only:fr-->
     <li data-i18n><strong>Open code.</strong> The format libraries and a React-based web viewer are published under the MIT licence.<sup><a href="#s27">27</a></sup></li>
     <li data-i18n><strong>Limits.</strong> It is one company's format, not an ISO standard. It stores meshes only, no parametric geometry. It is an export, so it goes stale like any export. Its own documentation says Revit element ids can repeat across linked files, and that even Revit's unique ids have been seen to repeat for built-in elements.<sup><a href="#s33">33</a></sup> We have not benchmarked it against IFC and make no claim about size or speed.</li>
   </ul>
+only:fr-->
+<!--only:ja
+  <p data-i18n>An open-licence (MIT) binary format from the employer of OpenBEP's founder. Its specification describes it as <q>a modern and efficient open 3D data interchange format designed for BIM and manufacturing data optimized for efficient loading and rendering on low-power devices</q>.<sup><a href="#s26">26</a></sup> Geometry is instanced triangle meshes; BIM data is relational tables.<sup><a href="#s26">26</a></sup></p>
+  <ul>
+    <li data-i18n><strong>A value can be traced back.</strong> Unlike a COBie row, each element row keeps the Revit element id and unique id and the source file it came from, and every parameter value points to a descriptor with the parameter's name, group, instance-or-type flag and shared-parameter GUID.<sup><a href="#s33">33</a></sup> A checker can say which parameter, on which element, in which file, gave a value.</li>
+    <li data-i18n><strong>The model's own structure is kept.</strong> Worksets, phases, levels, design options, views and the volume and area of each material in each element are stored as tables, with the Revit category as authored rather than mapped to another schema's classes.<sup><a href="#s33">33</a></sup></li>
+    <li data-i18n><strong>Open code.</strong> The format libraries and a React-based web viewer are published under the MIT licence.<sup><a href="#s27">27</a></sup></li>
+    <li data-i18n><strong>Limits.</strong> It is one company's format, not an ISO standard. It stores meshes only, no parametric geometry. It is an export, so it goes stale like any export. Its own documentation says Revit element ids can repeat across linked files, and that even Revit's unique ids have been seen to repeat for built-in elements.<sup><a href="#s33">33</a></sup> We have not benchmarked it against IFC and make no claim about size or speed.</li>
+  </ul>
+only:ja-->
 
   <p class="claim" data-i18n>And others</p>
   <ul>

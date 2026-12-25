@@ -210,9 +210,20 @@
   .om-case .was{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
   .om-case .now{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
   .om-case .chg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
-  .om-case .join{animation:om-join 1.2s ease-out .3s both}
-  @keyframes om-join{from{opacity:0}to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){.om-case .join{animation:none}}
+  .om-case .stp{transform-box:fill-box;transform-origin:center}
+  @media (prefers-reduced-motion:no-preference){
+    .om-case .cj1{animation:om-cj1 12s ease-out infinite}
+    .om-case .cj2{animation:om-cj2 12s ease-out infinite}
+    .om-case .cj3{animation:om-cj3 12s ease-out infinite}
+    .om-case .stp{animation:om-stp 10s ease-out infinite}
+    .om-case .stt{animation:om-cj1 10s ease-out infinite}
+    .om-case .tb{animation:om-tb 12s ease-in-out infinite}
+  }
+  @keyframes om-cj1{0%,8%{opacity:0}18%,94%{opacity:1}100%{opacity:0}}
+  @keyframes om-cj2{0%,28%{opacity:0;transform:translateY(-12px)}38%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-cj3{0%,50%{opacity:0;transform:translateY(12px)}60%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-stp{0%,22%{opacity:0;transform:scale(2.4)}30%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-tb{0%,22%{opacity:0}40%,92%{opacity:1}100%{opacity:0}}
 </style>
 <link rel="stylesheet" href="../assets/icons.css?v=cead05f0">
 </head>
@@ -234,7 +245,13 @@
 
 <main class="wrap">
   <h1 data-i18n>One shared model of the world</h1>
+  <!--not:fr--><!--not:ja--><p class="lede"><strong>Buildings paid for with public money should hand over their model.</strong> The parts that are safe to share should then join one shared model: first of the city, then of the province and the country. A small example: two neighbours on one street, drawn by two firms, whose models line up because both use the same level names, the same survey point and the same field names. This is OpenBEP's long-term goal. The page is a proposal, not a description of something that exists.</p><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p class="lede" data-i18n><strong>Buildings paid for with public money should hand over their model, and the parts that are safe to share should join one shared model: first of the city, then of the province and the country, and of the world as other countries adopt the same open standard. Built one building at a time, on one standard, that model becomes readable, reusable and close to live. That is OpenBEP's long-term goal.</strong></p>
+only:fr-->
+<!--only:ja
+  <p class="lede" data-i18n><strong>Buildings paid for with public money should hand over their model, and the parts that are safe to share should join one shared model: first of the city, then of the province and the country, and of the world as other countries adopt the same open standard. Built one building at a time, on one standard, that model becomes readable, reusable and close to live. That is OpenBEP's long-term goal.</strong></p>
+only:ja-->
   <figure class="om-ill">
   <svg viewBox="0 0 640 270" aria-hidden="true" focusable="false">
     <defs><pattern id="omg" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern><clipPath id="omc"><circle cx="470" cy="132" r="112"/></clipPath></defs>
@@ -301,10 +318,28 @@
     <h2 class="hi hi-bulb" data-i18n>The idea in short</h2>
     <ul>
       <li data-i18n><strong>Public money, public model.</strong> A building paid for with taxes hands over its original model, and a safe public layer of it joins the city model.</li>
+      <!--not:fr--><!--not:ja--><li><strong>Proposed: the duty passes with the building.</strong> Whoever owns or renovates it next would keep the public layer current. No rule requires this today. It would need a city bylaw or a permit condition, and none exists yet (see the hard problems below).</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <li data-i18n><strong>The duty passes with the building.</strong> Whoever owns or renovates it next keeps the public layer current.</li>
+only:fr-->
+<!--only:ja
+      <li data-i18n><strong>The duty passes with the building.</strong> Whoever owns or renovates it next keeps the public layer current.</li>
+only:ja-->
+      <!--not:fr--><!--not:ja--><li><strong>Proposed: official data has an owner.</strong> A BIM use is a job the owner wants the model to do, such as coordinating the trades or estimating cost. The values those approved uses need would be stamped by the designers, who would answer for them. No rule we know of requires this today. Everything else stays out, and old data converted in bulk would be labelled as not yet stamped.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <li data-i18n><strong>Official data has an owner.</strong> Values needed by the approved BIM uses are stamped by the designers, who answer for them. Everything else stays out, and old data converted in bulk is labelled as not yet stamped.</li>
+only:fr-->
+<!--only:ja
+      <li data-i18n><strong>Official data has an owner.</strong> Values needed by the approved BIM uses are stamped by the designers, who answer for them. Everything else stays out, and old data converted in bulk is labelled as not yet stamped.</li>
+only:ja-->
       <li data-i18n><strong>One set of names.</strong> The same parameter, with the same identifier, means the same thing on every project and from every firm.</li>
+      <!--not:fr--><!--not:ja--><li><strong>Layers, not one rulebook.</strong> International standards at the bottom, a national dictionary in the middle, and each owner's plan on top. The plan chooses which BIM uses it needs and the level of development (how much geometry and data each element must carry at each stage).</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <li data-i18n><strong>Layers, not one rulebook.</strong> International standards at the bottom, a national dictionary in the middle, and each owner's plan on top, choosing which BIM uses and levels of development it needs.</li>
+only:fr-->
+<!--only:ja
+      <li data-i18n><strong>Layers, not one rulebook.</strong> International standards at the bottom, a national dictionary in the middle, and each owner's plan on top, choosing which BIM uses and levels of development it needs.</li>
+only:ja-->
       <li data-i18n><strong>One big model, built from many.</strong> Each building keeps its own native model as the master. The shared model is their public layers, joined by shared names, identifiers and survey coordinates.</li>
       <li data-i18n><strong>Many of the tools already exist. The agreed content does not.</strong> Nobody has yet agreed on the actual list of parameters (the named fields of data a model carries) that every owner asks for.</li>
       <li data-i18n><strong>OpenBEP writes the rules; it does not host the database.</strong> Owners, cities and their chosen platforms would store and check the merged model.</li>
@@ -330,12 +365,14 @@
     <path class="ln" d="M120 240v-30h18v30M222 240v-30h18v30"/>
     <text x="66" y="226">60 min</text>
     <text x="294" y="226">90 min</text>
-    <g class="join">
+    <g class="cj1">
       <path class="lv" d="M8 200h344M8 160h344"/>
       <text class="a" x="180" y="194">2ND-FLR</text><text class="a" x="180" y="154">3RD-FLR</text>
-      <path class="lv" d="M129 240V292M231 240V292"/>
+    </g><g class="cj2">
       <path class="chipb" d="M180 228l9 14h-18z"/><circle class="dot" cx="180" cy="240" r="2.5"/>
       <text class="a" x="180" y="262">N 5 040 000</text><text class="a" x="180" y="277">E 300 000</text>
+    </g><g class="cj3">
+      <path class="lv" d="M129 240V292M231 240V292"/>
       <rect class="chipb" x="10" y="292" width="340" height="32" rx="5"/>
       <text class="a" x="180" y="306" style="font-size:11px">OB_Assembly_FireRatingFromInside_min</text><text class="m" x="180" y="319" style="font-size:11px">GUID 514e6384-db0e-…</text>
     </g>
@@ -397,10 +434,22 @@
     <g class="a-mv" style="--i:1;--dy:15px"><path class="a-on2" d="M458 122h8v8h-8zM474 123h56v6h-56zM562 123h28v6h-28z"/><g transform="translate(618 126)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
     <g class="a-mv" style="--i:2;--dy:19px"><path class="a-on2" d="M458 148h8v8h-8zM474 149h44v6h-44zM562 149h34v6h-34z"/><g transform="translate(618 152)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
   </svg>
+  <!--not:fr--><!--not:ja--><figcaption>What this page proposes: the plan names the fields its uses need, the designers stamp those values, and only stamped values go into the handed-over model.</figcaption><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <figcaption data-i18n>The plan names the fields its uses need. The designers stamp those values, and only stamped values go into the handed-over model.</figcaption>
+only:fr-->
+<!--only:ja
+  <figcaption data-i18n>The plan names the fields its uses need. The designers stamp those values, and only stamped values go into the handed-over model.</figcaption>
+only:ja-->
   </figure>
   <ul>
+    <!--not:fr--><!--not:ja--><li><strong>Proposed: approved BIM uses make data official.</strong> The plan lists the BIM uses the owner approved. Under this proposal, the parameters those uses need would be official: the designer of record would approve and stamp them, and answer for them if they are wrong. No rule we know of requires designers to stamp data values today. Whether they should is an open question for professional orders and insurers. What exists now: the BEP Builder's contract section says models are fit only for the BIM uses in the plan, and that any other use is at the user's own risk.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n><strong>Approved BIM uses make data official.</strong> The plan lists the BIM uses the owner approved. The parameters those uses need are official: the designer of record approves and stamps them, and is accountable if they are wrong. The BEP Builder's contract section already says models are fit only for the BIM uses in the plan, and that any other use is at the user's own risk.</li>
+only:fr-->
+<!--only:ja
+    <li data-i18n><strong>Approved BIM uses make data official.</strong> The plan lists the BIM uses the owner approved. The parameters those uses need are official: the designer of record approves and stamps them, and is accountable if they are wrong. The BEP Builder's contract section already says models are fit only for the BIM uses in the plan, and that any other use is at the user's own risk.</li>
+only:ja-->
     <li data-i18n><strong>Anything outside the approved uses stays out of the model.</strong> A sofa family does not need the length of each cushion; it needs its overall size. Many manufacturer families arrive with hundreds of parameters that no approved use asks for. Those are removed before handover, so what is left is data someone answers for.</li>
     <li data-i18n><strong>One official parameter list per kind of equipment.</strong> For elevators, light fixtures, chillers and the rest, the national list says which parameters are needed. A family that does not fit is redone, by its manufacturer or by the designer who chose it.</li>
   </ul>
@@ -429,11 +478,29 @@
     <rect class="b-c1" style="--i:1" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:1;--x:462px" x="-6" y="-7" width="12" height="14" rx="1"/>
     <rect class="b-c1" style="--i:2" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:2;--x:563px" x="-6" y="-7" width="12" height="14" rx="1"/>
   </svg>
+  <!--not:fr--><!--not:ja--><figcaption>An open question, not a tested method: could AI turn old drawings and files into models in bulk? If it can, each one would stay marked as not verified until a person checks it.</figcaption><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <figcaption data-i18n>AI turns old drawings and files into models in bulk. Each one stays marked as not verified until a person checks it.</figcaption>
+only:fr-->
+<!--only:ja
+  <figcaption data-i18n>AI turns old drawings and files into models in bulk. Each one stays marked as not verified until a person checks it.</figcaption>
+only:ja-->
   </figure>
   <ol class="steps">
+    <!--not:fr--><!--not:ja--><li><strong>New work would be stamped.</strong> When a building is renovated, whatever the project creates or changes would follow the shared standard and be approved and stamped by its designers. Those values would become official.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n><strong>New work is stamped.</strong> When a building is renovated, whatever the project creates or changes follows the shared standard and is approved and stamped by its designers. Those values become official.</li>
+only:fr-->
+<!--only:ja
+    <li data-i18n><strong>New work is stamped.</strong> When a building is renovated, whatever the project creates or changes follows the shared standard and is approved and stamped by its designers. Those values become official.</li>
+only:ja-->
+    <!--not:fr--><!--not:ja--><li><strong>Old work could be converted, and labelled as converted.</strong> Existing models might be mapped to the shared standard in bulk, perhaps with the help of AI. This is an open question: we have no tested example and no error rate to show. Converted values would be useful but not official: marked "converted, not stamped" until a later project checks and stamps them.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n><strong>Old work is converted, and labelled as converted.</strong> Existing models can be mapped to the shared standard in bulk, most likely with the help of AI. Converted values are useful but not official: they are marked "converted, not stamped" until a later project checks and stamps them.</li>
+only:fr-->
+<!--only:ja
+    <li data-i18n><strong>Old work is converted, and labelled as converted.</strong> Existing models can be mapped to the shared standard in bulk, most likely with the help of AI. Converted values are useful but not official: they are marked "converted, not stamped" until a later project checks and stamps them.</li>
+only:ja-->
     <li data-i18n><strong>Everyone can see the difference.</strong> Anyone reading the shared model can tell a stamped value from a converted one, and decide how far to rely on it.</li>
   </ol>
 <!--not:fr--><!--not:ja-->
@@ -441,11 +508,11 @@
   <svg viewBox="0 0 360 250" aria-hidden="true" focusable="false">
     <path class="ln" d="M22 112V28h40v84M16 112h52"/><circle class="dot" cx="55" cy="72" r="2.5"/><text x="42" y="130">D-101</text>
     <rect class="card" x="84" y="12" width="268" height="104" rx="6"/>
-    <text class="l m" x="94" y="32" style="font-size:11px">OB_Element_InfoStatus</text><text class="l g" x="250" y="32">STAMPED</text>
+    <text class="l m" x="94" y="32" style="font-size:11px">OB_Element_InfoStatus</text><text class="l g stt" x="250" y="32">STAMPED</text>
     <text class="l m" x="94" y="56" style="font-size:11px">OB_Element_StampedBy</text><text class="l" x="250" y="56">Firm A</text>
     <text class="l m" x="94" y="80" style="font-size:11px">OB_Element_StampedDate</text><text class="l" x="250" y="80">2026-11-30</text>
     <text class="l m" x="94" y="104" style="font-size:11px">OB_Element_InfoSource</text><text class="l" x="250" y="104">A.rvt</text>
-    <g transform="translate(336 28)"><circle class="stc" r="9"/><path class="stk" d="M-4 .3l2.8 3 5.2-6.2"/></g>
+    <g transform="translate(336 28)"><g class="stp"><circle class="stc" r="9"/><path class="stk" d="M-4 .3l2.8 3 5.2-6.2"/></g></g>
     <path class="ln" d="M22 232v-84h40v84M16 232h52" style="opacity:.55"/><text class="m" x="42" y="247">D-014</text>
     <rect class="cardm" x="84" y="140" width="268" height="104" rx="6"/>
     <text class="l m" x="94" y="160" style="font-size:11px">OB_Element_InfoStatus</text><text class="l m" x="250" y="160">CONVERTED</text>
@@ -484,11 +551,11 @@
   <figure class="om-ill om-case">
   <svg viewBox="0 0 360 200" aria-hidden="true" focusable="false">
     <path class="soil" d="M0 96C40 90 70 100 110 98S190 88 230 92S320 100 360 94V200H0z"/>
-    <path class="chg" d="M60 99V150h70V97z"/>
-    <path class="chg" d="M232 92C250 60 290 58 316 98"/>
+    <path class="chg tb" d="M60 99V150h70V97z"/>
+    <path class="chg tb" d="M232 92C250 60 290 58 316 98"/>
     <path class="was" d="M60 99C80 100 110 98 130 97M232 92C262 93 290 97 316 98"/>
-    <path class="now" d="M0 96C24 92 44 97 60 99V150h70V97C160 92 200 89 232 92C250 60 290 58 316 98C332 99 346 96 360 94"/>
-    <path class="solid" d="M62 60h66v88H62z"/><path class="thin" d="M62 97h66"/>
+    <path class="now tb" d="M0 96C24 92 44 97 60 99V150h70V97C160 92 200 89 232 92C250 60 290 58 316 98C332 99 346 96 360 94"/>
+    <g class="tb"><path class="solid" d="M62 60h66v88H62z"/><path class="thin" d="M62 97h66"/></g>
     <rect class="chipb" x="50" y="14" width="90" height="24" rx="5"/><text class="a" x="95" y="31">A.rvt</text>
     <rect class="chipb" x="229" y="14" width="90" height="24" rx="5"/><text class="a" x="274" y="31">B.rvt</text>
     <text class="a" x="95" y="172">-3.5 m</text><text class="a" x="274" y="84">+2.0 m</text>
@@ -515,6 +582,18 @@
 
   <h2 class="hi hi-firm" data-i18n>Who is already working on this</h2>
   <p data-i18n>The idea of joining building data at a city or national scale is not new. Several countries have public programs for it, each in its own way.</p>
+<!--not:fr--><!--not:ja-->
+<div class="om-hps">
+<p class="note">Six programs. Open one to read the detail and its sources.</p>
+<details class="om-hp"><summary><strong>United Kingdom.</strong> <span>The Gemini Principles for a national digital twin, 2018.</span></summary><p>In December 2018, the Centre for Digital Built Britain published the Gemini Principles to guide a national digital twin, which it described as <q>an ecosystem of digital twins that are connected by securely shared data</q>.<sup><a href="#s5">5</a></sup> The centre completed its five-year mission and closed at the end of September 2022; its principles are still a useful checklist.<sup><a href="#s5">5</a></sup></p></details>
+<details class="om-hp"><summary><strong>Singapore.</strong> <span>Permit models in one open format, required for large new projects.</span></summary><p>CORENET X is <q>a one-stop integrated digital shopfront for approval of building works</q>, and its BIM submissions use IFC+SG, a Singapore version of IFC, the open file format for building models, which the planning authority calls <q>the openBIM submission format</q>.<sup><a href="#s6">6</a></sup> Mandatory submission began on October 1, 2025 for new projects of 30,000 m² or more, and from October 1, 2026 it covers new projects of 5,000 m² or more; smaller projects are not required to use it for now.<sup><a href="#s6">6</a></sup><sup><a href="#s7">7</a></sup> It is a permit system, not a merged city model, but large new buildings now reach the government in the same open format.</p></details>
+<details class="om-hp"><summary><strong>Japan.</strong> <span>Permits can use BIM since April 2026, and about 250 cities have open 3D models.</span></summary><p>From April 2026, a building permit application can use BIM: PDF drawings from the model are reviewed, and an IFC file from the same model is there for reference. A review of the BIM data itself is planned for spring 2029.<sup><a href="#s8">8</a></sup> Separately, the ministry's Project PLATEAU publishes 3D city models of about 250 cities as open data, in a format based on CityGML, an open format for 3D city models.<sup><a href="#s9">9</a></sup> Its BIM manual, now in version 4.0, explains how to convert a BIM model through IFC into a PLATEAU building and merge it into the city model, with notes on exporting from Revit and Archicad.<sup><a href="#s10">10</a></sup> It is the closest published procedure we found for adding a BIM building to a city model.</p></details>
+<details class="om-hp"><summary><strong>Finland.</strong> <span>Ryhti, one national system for land use and construction data.</span></summary><p>Ryhti, the national built environment information system, <q>brings together in one place the land use and construction data</q> from municipal and central government systems. Its data storage services opened in 2024, and municipalities and regional councils will start providing data by the end of 2028 at the latest.<sup><a href="#s11">11</a></sup></p></details>
+<details class="om-hp"><summary><strong>buildingSMART.</strong> <span>The open tools: a shared dictionary (bSDD), a model format (IFC), a checkable list of requirements (IDS).</span></summary><p>The buildingSMART Data Dictionary (bSDD) is <q>a collection of interconnected data dictionaries with definitions of terms to describe the built environment</q>, provided free. Its content <q>is published by independent organisations, spanning international classifications, national standards and company-specific agreements</q>, and a Revit plugin is available.<sup><a href="#s12">12</a></sup> IFC (ISO 16739-1) is the open file format for exchanging models between software,<sup><a href="#s13">13</a></sup> though its next version, IFC 5, is still at the alpha stage,<sup><a href="#s18">18</a></sup> and IDS is buildingSMART's <q>computer interpretable XML based standard</q> for stating what an IFC file must contain, so software can check it.<sup><a href="#s14">14</a></sup></p></details>
+<details class="om-hp"><summary><strong>Canada.</strong> <span>A 2024 report says a Canadian dictionary could be built. We found none published yet.</span></summary><p>The 2024 report by buildingSMART Canada and the National Research Council says that <q>a Canadian data dictionary</q> could be <q>aligned with global standards</q>, so that firms working across borders <q>face minimal friction</q>.<sup><a href="#s15">15</a></sup> It adds that with <q>a globally aligned data dictionary, Canada can harmonize classifications, definitions, and terminologies across multiple sectors and industries</q>.<sup><a href="#s15">15</a></sup> On mandates, it suggests Canada <q>could consider</q> them for public projects.<sup><a href="#s15">15</a></sup> We found no public Canadian dictionary of that kind yet.</p></details>
+</div>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <ul class="evidence">
     <li data-i18n><strong>United Kingdom.</strong> In December 2018, the Centre for Digital Built Britain published the Gemini Principles to guide a national digital twin, which it described as <q>an ecosystem of digital twins that are connected by securely shared data</q>.<sup><a href="#s5">5</a></sup> The centre completed its five-year mission and closed at the end of September 2022; its principles are still a useful checklist.<sup><a href="#s5">5</a></sup></li>
     <li data-i18n><strong>Singapore.</strong> CORENET X is <q>a one-stop integrated digital shopfront for approval of building works</q>, and its BIM submissions use IFC+SG, a Singapore version of the open IFC format, which the planning authority calls <q>the openBIM submission format</q>.<sup><a href="#s6">6</a></sup> Mandatory submission began on October 1, 2025 for new projects of 30,000 m² or more, and from October 1, 2026 it covers new projects of 5,000 m² or more; smaller projects are not required to use it for now.<sup><a href="#s6">6</a></sup><sup><a href="#s7">7</a></sup> It is a permit system, not a merged city model, but large new buildings now reach the government in the same open format.</li>
@@ -523,6 +602,17 @@
     <li data-i18n><strong>buildingSMART.</strong> The buildingSMART Data Dictionary (bSDD) is <q>a collection of interconnected data dictionaries with definitions of terms to describe the built environment</q>, provided free. Its content <q>is published by independent organisations, spanning international classifications, national standards and company-specific agreements</q>, and a Revit plugin is available.<sup><a href="#s12">12</a></sup> IFC (ISO 16739-1) is the open file format for exchanging models between software,<sup><a href="#s13">13</a></sup> though its next version, IFC 5, is still at the alpha stage,<sup><a href="#s18">18</a></sup> and IDS is buildingSMART's <q>computer interpretable XML based standard</q> for stating what an IFC file must contain, so software can check it.<sup><a href="#s14">14</a></sup></li>
     <li data-i18n><strong>Canada.</strong> The 2024 report by buildingSMART Canada and the National Research Council says that <q>a Canadian data dictionary</q> could be <q>aligned with global standards</q>, so that firms working across borders <q>face minimal friction</q>.<sup><a href="#s15">15</a></sup> It adds that with <q>a globally aligned data dictionary, Canada can harmonize classifications, definitions, and terminologies across multiple sectors and industries</q>.<sup><a href="#s15">15</a></sup> On mandates, it suggests Canada <q>could consider</q> them for public projects.<sup><a href="#s15">15</a></sup> We found no public Canadian dictionary of that kind yet.</li>
   </ul>
+only:fr-->
+<!--only:ja
+  <ul class="evidence">
+    <li data-i18n><strong>United Kingdom.</strong> In December 2018, the Centre for Digital Built Britain published the Gemini Principles to guide a national digital twin, which it described as <q>an ecosystem of digital twins that are connected by securely shared data</q>.<sup><a href="#s5">5</a></sup> The centre completed its five-year mission and closed at the end of September 2022; its principles are still a useful checklist.<sup><a href="#s5">5</a></sup></li>
+    <li data-i18n><strong>Singapore.</strong> CORENET X is <q>a one-stop integrated digital shopfront for approval of building works</q>, and its BIM submissions use IFC+SG, a Singapore version of the open IFC format, which the planning authority calls <q>the openBIM submission format</q>.<sup><a href="#s6">6</a></sup> Mandatory submission began on October 1, 2025 for new projects of 30,000 m² or more, and from October 1, 2026 it covers new projects of 5,000 m² or more; smaller projects are not required to use it for now.<sup><a href="#s6">6</a></sup><sup><a href="#s7">7</a></sup> It is a permit system, not a merged city model, but large new buildings now reach the government in the same open format.</li>
+    <li data-i18n><strong>Japan.</strong> From April 2026, a building permit application can use BIM: PDF drawings from the model are reviewed, and an IFC file from the same model is there for reference. A review of the BIM data itself is planned for spring 2029.<sup><a href="#s8">8</a></sup> Separately, the ministry's Project PLATEAU publishes 3D city models of about 250 cities as open data, in a format based on CityGML.<sup><a href="#s9">9</a></sup> Its BIM manual, now in version 4.0, explains how to convert a BIM model through IFC into a PLATEAU building and merge it into the city model, with notes on exporting from Revit and Archicad.<sup><a href="#s10">10</a></sup> It is the closest published procedure we found for adding a BIM building to a city model.</li>
+    <li data-i18n><strong>Finland.</strong> Ryhti, the national built environment information system, <q>brings together in one place the land use and construction data</q> from municipal and central government systems. Its data storage services opened in 2024, and municipalities and regional councils will start providing data by the end of 2028 at the latest.<sup><a href="#s11">11</a></sup></li>
+    <li data-i18n><strong>buildingSMART.</strong> The buildingSMART Data Dictionary (bSDD) is <q>a collection of interconnected data dictionaries with definitions of terms to describe the built environment</q>, provided free. Its content <q>is published by independent organisations, spanning international classifications, national standards and company-specific agreements</q>, and a Revit plugin is available.<sup><a href="#s12">12</a></sup> IFC (ISO 16739-1) is the open file format for exchanging models between software,<sup><a href="#s13">13</a></sup> though its next version, IFC 5, is still at the alpha stage,<sup><a href="#s18">18</a></sup> and IDS is buildingSMART's <q>computer interpretable XML based standard</q> for stating what an IFC file must contain, so software can check it.<sup><a href="#s14">14</a></sup></li>
+    <li data-i18n><strong>Canada.</strong> The 2024 report by buildingSMART Canada and the National Research Council says that <q>a Canadian data dictionary</q> could be <q>aligned with global standards</q>, so that firms working across borders <q>face minimal friction</q>.<sup><a href="#s15">15</a></sup> It adds that with <q>a globally aligned data dictionary, Canada can harmonize classifications, definitions, and terminologies across multiple sectors and industries</q>.<sup><a href="#s15">15</a></sup> On mandates, it suggests Canada <q>could consider</q> them for public projects.<sup><a href="#s15">15</a></sup> We found no public Canadian dictionary of that kind yet.</li>
+  </ul>
+only:ja-->
 
   <!--not:fr--><!--not:ja-->
   <details class="om-gf"><summary>Go further</summary><ul><li>MLIT Japan, <a href="https://www.mlit.go.jp/plateau/en/">Project PLATEAU</a>: open 3D city models (source 9).</li><li>buildingSMART, <a href="https://www.buildingsmart.org/users/services/buildingsmart-data-dictionary/">the bSDD data dictionary</a> (source 12) and <a href="https://github.com/buildingSMART/IDS">IDS</a> (source 14).</li><li>buildingSMART Canada and the National Research Council, <a href="https://doi.org/10.4224/40003364">openBIM implementations for a Canadian roadmap</a> (source 15).</li></ul></details>
@@ -552,7 +642,7 @@
   <p data-i18n>The rule that makes merging possible is simple: an owner may ask for less, or add its own parameters, but it may not rename a shared one or give an old name a new meaning.</p>
 
   <!--not:fr--><!--not:ja-->
-  <details class="om-gf"><summary>Go further</summary><ul><li><a href="../formats/">Why a file format won't fix vague BIM</a>: IFC, IDS and BCF, and what each can and cannot do.</li><li><a href="../parameters/">The OpenBEP parameter list</a>: the seed of the national layer.</li><li><a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">The governance rules</a>: what an owner may and may not change.</li></ul></details>
+  <details class="om-gf"><summary>Go further</summary><ul><li><a href="../formats/">Why a file format won't fix vague BIM</a>: IFC (the open file format for models), IDS (a file that lists what a model must contain, so software can check it) and BCF (a file for issues: one problem pinned to one spot in the model, with the person who must fix it), and what each can and cannot do.</li><li><a href="../parameters/">The OpenBEP parameter list</a>: the seed of the national layer.</li><li><a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">The governance rules</a>: what an owner may and may not change.</li></ul></details>
   <!--/not:ja--><!--/not:fr-->
 
   <h2 class="hi hi-plan" data-i18n>What OpenBEP already has</h2>
@@ -562,8 +652,8 @@
   <ul class="om-tiles">
     <li><b>A shared parameter list with fixed identifiers</b><span>437 Revit shared parameters with the OB_ prefix, in version 0.1. Each has one name and one fixed GUID (a unique code Revit uses to recognize the parameter), with English and French labels. The GUID comes from the parameter's original name and does not change when a name is corrected: the prefix changed from CA_ to OB_ in October 2026 and no GUID changed.<sup><a href="#s16">16</a></sup></span><a class="om-go" href="../parameters/">Open the parameter list</a></li>
     <li><b>A lock on those names</b><span>Every published parameter is listed with its GUID and data type, and an automatic check refuses any change that renames one, deletes one or gives it another GUID. A parameter that is no longer wanted is retired, never removed. <a href="https://github.com/SamuelAB/openbep/blob/main/shared-parameters/GOVERNANCE.md">The rules, and how to ask for a change.</a></span></li>
-    <li><b>The public layer, written into the plan</b><span>In the BEP Builder the owner picks what the public layer shows: nothing, rough massing, the building skin with no parameters, or more with a written reason. The plan also says who may open the full model.</span><a class="om-go" href="../app/bep-builder.html?lang=en">Open the BEP Builder</a></li>
-    <li><b>A building identifier, a site identifier and the terrain, in every plan</b><span>The plan records the building's number and the register it comes from, the lot number of the site, the terrain model the team receives and the part it hands back.</span><a class="om-go" href="../app/bep-builder.html?lang=en">Open the BEP Builder</a></li>
+    <li><b>The public layer, written into the plan</b><span>In the BEP Builder the owner picks what the public layer shows: nothing, rough massing, the building skin with no parameters, or more with a written reason. The plan also says who may open the full model.</span><a class="om-go" href="../app/bep-builder.html?lang=en&amp;step=6">Open the Builder at step 6, Element requirements</a></li>
+    <li><b>A building identifier, a site identifier and the terrain, in every plan</b><span>The plan records the building's number and the register it comes from, the lot number of the site, the terrain model the team receives and the part it hands back.</span><a class="om-go" href="../app/bep-builder.html?lang=en&amp;step=8">Open the Builder at step 8, Information and software</a></li>
   </ul>
   <details class="om-gf"><summary>Six more things already in the repository</summary>
   <ul class="om-tiles">
@@ -572,7 +662,7 @@
     <li><b>North American classification codes</b><span>UniFormat II, MasterFormat 2012 and OmniClass Table 23, checked against the published tables.</span><a class="om-go" href="https://github.com/SamuelAB/openbep/tree/main/classifications">See the code tables on GitHub</a></li>
     <li><b>Files any tool can read</b><span>The BEP Builder exports an IDS file, an IFC property set mapping for the Revit exporter, and a requirement file, so the same rules can be checked in Revit, in IFC or in any platform the owner chooses. OpenBEP itself does not check models, and the IFC route has not yet been tested on a real Revit export.<sup><a href="#s16">16</a></sup></span><a class="om-go" href="../formats/">What each file format can do</a></li>
     <li><b>Naming rules</b><span>For views, levels, materials and families. <a href="../names/">See the naming standards.</a></span></li>
-    <li><b>A country setting</b><span>Already changes the plan for Japan, to test that one set of names can serve more than one country.</span><a class="om-go" href="../examples/">See example plans, Japan included</a></li>
+    <li><b>A country setting</b><span>Already changes the plan for Japan, to test that one set of names can serve more than one country.</span><a class="om-go" href="../examples/japon-entrepot/">See the example plan for a warehouse in Tokyo</a></li>
   </ul></details>
   </div>
   <!--/not:ja--><!--/not:fr-->
@@ -690,7 +780,7 @@ only:ja-->
   <details class="om-hp"><summary><strong>Security.</strong> <span>Who may see a merged model of prisons and water plants?</span></summary><p>A merged model of a city's prisons, hospitals and water plants is a sensitive thing. The plan must say who sees which layers, and some data should never leave the owner. Even the UK's definition of a national digital twin speaks of <q>securely shared data</q>.<sup><a href="#s5">5</a></sup></p></details>
   <details class="om-hp"><summary><strong>Passing the duty to the next owner.</strong> <span>A contract does not bind the next buyer.</span></summary><p>A construction contract binds the people who signed it, not a future buyer. Making each new owner keep the public layer current would likely need a public rule, such as a city bylaw or a condition attached to permits. That is for cities and provinces to decide.</p></details>
   <details class="om-hp"><summary><strong>Stamping data.</strong> <span>Sealing drawings is normal. Standing behind data values is new.</span></summary><p>Designers already seal drawings. Standing behind parameter values is new for most firms and for their insurers, and needs clear limits: the approved uses and the level of development stated in the plan.</p></details>
-  <details class="om-hp"><summary><strong>Bulk conversion can be wrong.</strong> <span>AI maps old data fast, and sometimes wrongly.</span></summary><p>AI can map old parameters to new names quickly, but it will make mistakes. That is why converted values stay labelled until a designer checks them.</p></details>
+  <details class="om-hp"><summary><strong>Bulk conversion can be wrong.</strong> <span>Untested: AI may map old data fast, and sometimes wrongly.</span></summary><p>AI might map old parameters to new names quickly, but it would make mistakes, and nobody has measured how many. That is why converted values would stay labelled until a designer checks them.</p></details>
   <details class="om-hp"><summary><strong>What counts as public.</strong> <span>Even a facade can be sensitive for some buildings.</span></summary><p>Even an exterior or a mechanical system can be sensitive for some buildings. Each owner, with the city, has to draw the line, building type by building type.</p></details>
   <details class="om-hp"><summary><strong>Who owns the data.</strong> <span>The owner needs a licence to reuse and merge the models.</span></summary><p>Models are made by firms under contract. The owner needs a licence to reuse and merge them; the BEP Builder's contract section already covers licences, confidentiality and personal data.</p></details>
   <details class="om-hp"><summary><strong>Firms that do not use Revit.</strong> <span>The names must also travel through IFC, and that is untested.</span></summary><p>The list is written as Revit shared parameters. Firms on other software would deliver the same names through IFC property sets (named groups of data in an IFC file), and that route is not tested yet.</p></details>

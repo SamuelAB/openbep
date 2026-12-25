@@ -65,6 +65,15 @@ main h2.hi::before{background:var(--muted)} /* section icons are decoration, not
   .wy-fig .wy-r4{animation-delay:2.6s}
 }
 @keyframes wy-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wy-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+a.wy-stat{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;color:var(--ink);text-decoration:none;font-size:.92em;line-height:1.4;min-width:0}
+a.wy-stat:hover,a.wy-stat:focus-visible{border-color:var(--accent)}
+.wy-stat .wy-theme{font-size:.8em;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.wy-stat .wy-num{font:700 2rem/1.1 var(--f-display);color:var(--accent)}
+.wy-stat sup{color:var(--muted)}
+@media (max-width:900px){.wy-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.wy-stats{grid-template-columns:1fr}}
+.wy-gloss{font-size:.9em;color:var(--muted);margin:4px 0 14px}
 details.wy-more{margin:14px 0 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:0 16px}
 details.wy-more>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0;min-height:24px}
 details.wy-more ul{margin:0 0 12px;padding-left:1.2em}
@@ -143,6 +152,7 @@ details.wy-more li{margin:6px 0}
       <g class="wi-stage"><g class="wi-ok"><circle cx="330" cy="246" r="11"/><path d="M324.5 246.5l4 4l7-8.5"/></g></g>
     </svg>
   <figcaption data-i18n>計画書のチェック欄がすべて埋まっていても、組み合わさらない建物になることがあります。マイルストーンごとにモデルと照らし合わせれば、計画どおりに仕上がります。</figcaption>
+<!--not:fr--><!--/not:fr-->
   </figure>
   <figure class="cbv cbv-why" aria-hidden="true">
 <svg viewBox="0 0 300 190" aria-hidden="true" focusable="false"><defs><pattern id="cbv-why-gp" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern></defs><rect width="300" height="190" fill="url(#cbv-why-gp)"/><g class="vg"><g class="wob"><path class="blob" d="M180 170 Q168 152 181 139 Q174 116 201 113 Q221 96 243 113 Q270 116 262 143 Q273 158 258 170Z"/><text class="q qb" x="220" y="153" text-anchor="middle">?</text></g></g><g class="cr"><path class="sol" d="M186 170V113H254V170Z"/><path class="sol" d="M181 108H259V114H181Z"/><path class="thn" d="M186 141H254"/><path class="gls" d="M193 120h13v14h-13z M213.5 120h13v14h-13z M234 120h13v14h-13z M193 148h13v14h-13z M234 148h13v14h-13z M213.5 148h13v22h-13z"/></g><g class="tg"><g class="tag"><line x1="220" y1="108" x2="220" y2="74"/><circle class="ping" cx="220" cy="108" r="3"/><circle cx="220" cy="108" r="3"/><rect x="189" y="56" width="62" height="19" rx="4"/><text x="220" y="69" text-anchor="middle">LOD 300</text></g></g><path class="gnd" d="M0 170H300"/><g transform="translate(76 170)"><g class="p own"><path class="lo" style="stroke-width:13.2px" d="M-7.5 -22V-7"/><path class="li c2" style="stroke-width:10px" d="M-7.5 -22V-7"/><path class="lo" style="stroke-width:13.2px" d="M7.5 -22V-7"/><path class="li c2" style="stroke-width:10px" d="M7.5 -22V-7"/><rect class="sh" x="-15" y="-8" width="13.5" height="8" rx="4"/><rect class="sh" x="1.5" y="-8" width="13.5" height="8" rx="4"/><path class="c1" d="M-14 -62 Q-18.5 -40 -18.5 -19 H18.5 Q18.5 -40 14 -62 Q0 -66 -14 -62Z"/><path class="wh" d="M-7 -62.5 L0 -45 L7 -62.5 Q0 -64.5 -7 -62.5Z"/><path class="ln" d="M0 -45 V-19 M-7 -62.5 L-10 -52 L0 -45 L10 -52 L7 -62.5"/><circle class="dot" cx="3.6" cy="-36" r="1.1"/><path class="lo" style="stroke-width:11.2px" d="M15 -56 Q31 -52 33.5 -38"/><path class="li c1" style="stroke-width:8px" d="M15 -56 Q31 -52 33.5 -38"/><g class="bd" transform="rotate(7 21 -42)"><rect class="wh" x="7" y="-62" width="28" height="37" rx="2.5"/><rect class="ac" x="15" y="-65" width="12" height="6" rx="2"/><path class="tl" d="M11 -52h5.4v5.4h-5.4z M11 -43.5h5.4v5.4h-5.4z M11 -35h5.4v5.4h-5.4z"/><path class="tl" d="M20 -49.3H31 M20 -40.8H31 M20 -32.3H28"/><path class="tk" d="M11.8 -49.4l2 2.1l4 -5.2"/><path class="tk" d="M11.8 -40.9l2 2.1l4 -5.2"/><path class="tk tick" d="M11.8 -32.4l2 2.1l4 -5.2"/></g><circle class="sk" cx="34" cy="-33" r="4.6"/><g class="pen"><path class="lo" style="stroke-width:11.2px" d="M-15 -56 Q-27 -37 1 -40"/><path class="li c1" style="stroke-width:8px" d="M-15 -56 Q-27 -37 1 -40"/><path class="lnk" d="M-6.5 -49 L8.5 -34.5"/><circle class="sk" cx="2" cy="-40" r="4.6"/></g><g class="hd"><path class="hr" d="M-31.5 -94 Q-33 -121 0 -121 Q33 -121 31.5 -94 L33 -72 Q33.5 -64 26 -64 H-26 Q-33.5 -64 -33 -72Z"/><ellipse class="sk" cx="0" cy="-88" rx="28" ry="26.5"/><ellipse class="ck" cx="-18" cy="-76.5" rx="4.6" ry="2.8"/><ellipse class="ck" cx="18" cy="-76.5" rx="4.6" ry="2.8"/><g class="f1"><path class="ln eh" d="M-14.2 -81.6 Q-11 -86.6 -7.8 -81.6 M7.8 -81.6 Q11 -86.6 14.2 -81.6"/><path class="ln mo" d="M-5.5 -74.6 Q0 -67.6 5.5 -74.6"/></g><g class="f2"><g class="ey"><ellipse cx="-11" cy="-83" rx="2.5" ry="3.2"/><ellipse cx="11" cy="-83" rx="2.5" ry="3.2"/></g><path class="ln br" d="M-15.5 -89.6 Q-12 -92.4 -7.8 -92.6 M7.8 -93.6 Q12 -94.4 15.5 -91.6"/><path class="ln mo" d="M-4.2 -71.6 Q-2.1 -73.8 0 -71.8 Q2.1 -69.8 4.2 -72"/></g><path class="hr nf" d="M-28.6 -88 Q-31 -118.5 0 -118.5 Q31 -118.5 28.6 -88 Q24 -101 9 -106 Q2 -98 -13 -96 Q-24 -95 -28.6 -88Z"/><path class="ln" d="M-28.6 -88 Q-24 -95 -13 -96 Q2 -98 9 -106 Q24 -101 28.6 -88"/></g></g></g><g class="qm"><text class="q" x="113" y="60">?</text><path class="swt" d="M45 62 Q41.5 68 45 70.5 Q48.5 68 45 62Z"/></g></svg>
@@ -168,6 +178,7 @@ details.wy-more li{margin:6px 0}
   <p class="note" data-i18n>これらは構造的なギャップであり、誰かの悪意によるものではありません。以下のエビデンスの多く、特にケベック州のものは、発注者自身が公表したものです。その率直さこそが、改善を可能にします。</p>
 
   <h2 class="hi hi-dashboard" id="evidence" data-i18n>エビデンスが示すこと</h2>
+<!--not:fr--><!--/not:fr-->
   <figure class="why-ill why-count">
     <svg viewBox="0 0 500 190" aria-hidden="true" focusable="false">
       <rect width="500" height="190" fill="url(#wi-gp)"/>
@@ -184,7 +195,7 @@ details.wy-more li{margin:6px 0}
   <figcaption data-i18n>BIMを使ったプロジェクトを毎年数えることと、BIMが何をもたらしたかを測ることは別です。</figcaption>
   </figure>
 
-  <h3 data-i18n>ケベック州では</h3>
+  <h3 id="ev-quebec" data-i18n>ケベック州では</h3>
   <ul class="evidence">
     <li data-i18n>政府のロードマップ（2021–2026年）は、公共インフラプロジェクトでBIMを必須とすることを目指していました。しかし、各公共発注者はそれぞれ独自の道筋を定めます。<span lang="fr">« Chacun établira ainsi sa propre feuille de route »</span>（各機関がそれぞれ独自のロードマップを定める）。<sup><a href="#s2">2</a></sup></li>
     <li data-i18n>進捗は件数で報告されています。「BIMによる」プロジェクトは1年で182件から265件に増え、移行が進んでいる証拠として示されました。<sup><a href="#s2">2</a></sup> 何をBIMプロジェクトとみなすかは発注者ごとに異なります。モントリオール市は、設計者や施工者が自主的にモデルを作成した「試行プロジェクト」と、市のBIM要件を適用するパイロットプロジェクトを区別しています。同市の建築プロジェクト19件のうち、BEPと専任の支援を伴うパイロットは2件です。<sup><a href="#s2">2</a></sup> ケベック州交通・持続可能なモビリティ省は、23件のプロジェクトを自らのBIMロードマップの最初のマイルストーンである3D設計と説明しており、効果を数値化するのは時期尚早だとしています。<sup><a href="#s2">2</a></sup></li>
@@ -199,17 +210,19 @@ details.wy-more li{margin:6px 0}
 
   <h3 data-i18n>カナダでは</h3>
   <ul class="evidence">
-    <li data-i18n>カナダは2024年、BIMの情報マネジメントに関する国際規格をCAN/CGSB/CSA-ISO 19650として採用しました。<sup><a href="#s8">8</a></sup> 手法はすでにあります。問題は、発注者がそれを使うかどうかです。</li>
+    <!--not:fr--><!--/not:fr-->
+<li data-i18n>カナダは2024年、BIMの情報マネジメントに関する国際規格をCAN/CGSB/CSA-ISO 19650として採用しました。<sup><a href="#s8">8</a></sup> 手法はすでにあります。問題は、発注者がそれを使うかどうかです。</li>
     <li data-i18n>この採用規格を発行した連邦機関であるカナダ一般標準化委員会（Canadian General Standards Board）は、2026年4月1日に規格開発を終了しました。<sup><a href="#s9">9</a></sup> 規格名にはCGSBとCSAの両方が含まれていますが、同委員会の活動終了後に誰がこの規格を維持管理しているかを示す公開情報は見つかりませんでした。</li>
     <li data-i18n>2020年、連邦政府の不動産サービス部門は、保有資産のうちデジタル化されているのは8%であり、「最大のギャップはレガシーデータとBIMにある」と述べました。<sup><a href="#s10">10</a></sup></li>
   </ul>
 
-  <h3 data-i18n>その他の国・地域</h3>
+  <h3 id="ev-elsewhere" data-i18n>その他の国・地域</h3>
   <ul class="evidence">
     <li data-i18n>英国：ある施工者のデジタル部門責任者は、自身が見たプロジェクトのうち、本当に信頼できる情報要件を備えていたのは5%未満だったと推定しており、その結果プロジェクトは「発注者のニーズや目的に役立たないアウトプットに多額の費用を費やしている」と述べています。<sup><a href="#s11">11</a></sup> また、発注者が引渡しデータを受け取っていながら、維持管理の請負者が同じデータを再び収集するための費用を受け取っていた事例も複数報告しています。<sup><a href="#s11">11</a></sup></li>
     <!--not:fr--><!--/not:fr-->
 <li data-i18n>ニュージーランド：保健省は2件の病院プロジェクトでLOD 250以上のBIMを義務付けましたが、その後「現時点では発注者に実質的な利益をもたらしていない」と判断しました。挙げられた課題の一つは、モデルがプロジェクトの実施と干渉チェックにのみ使われ、資産管理には使われていなかったことです。<sup><a href="#s12">12</a></sup></li>
-    <li data-i18n>Crossrail（ロンドン）：事業主体は統合された資産データに関する要件を何も設定しませんでした。プロジェクトの共通データ環境（CDE）は運用段階に引き継がれず、運営事業者は必要なデータだけを自社のシステム（その一つは表計算ソフトベース）に取り込み、共通データ環境そのものはアーカイブされました。<sup><a href="#s13">13</a></sup></li>
+    <!--not:fr--><!--/not:fr-->
+<li data-i18n>Crossrail（ロンドン）：事業主体は統合された資産データに関する要件を何も設定しませんでした。プロジェクトの共通データ環境（CDE）は運用段階に引き継がれず、運営事業者は必要なデータだけを自社のシステム（その一つは表計算ソフトベース）に取り込み、共通データ環境そのものはアーカイブされました。<sup><a href="#s13">13</a></sup></li>
     <li data-i18n>日本：国土交通省が建設関係13団体の会員に行った調査（令和7年1月）では、BIMを導入していない会社の68.7%が、理由の一つに「発注者からBIM活用を求められていないため」を挙げました。<sup><a href="#s29">29</a></sup>同省は、BIMの活用が「設計段階のみ、施工段階のみの活用にとどまっている」ことも課題としています。<sup><a href="#s30">30</a></sup></li>
     <li data-i18n>効果が測定されることはまれです。英国のある調査では、回答者の49%がBIMの効果をまったく測定していないと答えました。<sup><a href="#s14">14</a></sup> 英国政府の委託による効果調査は2件のプロジェクトを対象とし、コストを差し引く前の便益のみを推計し、BIM導入のコストを含めていませんでした。<sup><a href="#s15">15</a></sup> 2018年の英国National BIM Reportでは、回答者の14%がBIM義務化はまったく徹底されていないと答えました。<sup><a href="#s16">16</a></sup></li>
     <li data-i18n>規格には、それを維持管理する機関が必要です。デンマークは2007年に建築分類を規則に盛り込みましたが、それを維持管理できる機関がありませんでした。業界は維持管理の主体（所有者）がいないと警告し、2010年に不適切と判断され、2013年に規則から削除されました。<sup><a href="#s17">17</a></sup><sup><a href="#s18">18</a></sup></li>
@@ -255,10 +268,12 @@ details.wy-more li{margin:6px 0}
   </figure>
   <ul class="evidence">
     <li data-i18n>ケベック州の公共発注者自身がすでにそう述べています。2026年の共通要件テンプレートには、<span lang="fr">« la clé d'exigences BIM réussies est leur clarté, leur spécificité et leur alignement avec les objectifs du projet »</span>（BIM要件を成功させる鍵は、明確さ、具体性、プロジェクトの目標との整合である）とあり、入札者には入札時と受注後にBEPでこれに応えることを求めています。<sup><a href="#s19">19</a></sup></li>
-    <li data-i18n>SQI（ケベック州インフラ公社）は、ガイド、契約要件書、BIM活用の辞書、情報レベル、12の活用を定めたBEPテンプレートからなる公開資料一式を公表しています。<sup><a href="#s20">20</a></sup> SQIは、<span lang="fr">« des exigences claires et précises »</span>（明確で正確な要件）を定めるのは発注者の役割だとしています。<sup><a href="#s21">21</a></sup> その辞書では、BIM活用を<span lang="fr">« un ou des besoins du donneur d'ouvrage »</span>（発注者の一つまたは複数のニーズ）を満たす手段と定義しています。<sup><a href="#s22">22</a></sup> ニーズが示されなければ、活用もありません。</li>
+    <!--not:fr--><!--/not:fr-->
+<li data-i18n>SQI（ケベック州インフラ公社）は、ガイド、契約要件書、BIM活用の辞書、情報レベル、12の活用を定めたBEPテンプレートからなる公開資料一式を公表しています。<sup><a href="#s20">20</a></sup> SQIは、<span lang="fr">« des exigences claires et précises »</span>（明確で正確な要件）を定めるのは発注者の役割だとしています。<sup><a href="#s21">21</a></sup> その辞書では、BIM活用を<span lang="fr">« un ou des besoins du donneur d'ouvrage »</span>（発注者の一つまたは複数のニーズ）を満たす手段と定義しています。<sup><a href="#s22">22</a></sup> ニーズが示されなければ、活用もありません。</li>
     <li data-i18n>Metrolinx（オンタリオ州）は独自の情報要件を公開し、ISO 19650に基づく納入と入札時のBEP提出を求め、BEPテンプレートを提供しています。<sup><a href="#s23">23</a></sup></li>
     <li data-i18n>香港では、認定BIMマネージャーがBIMチームを率いることを義務付けており、2025年4月以降に公告される入札では、入札図書に含まれる設計モデルが契約上の拘束力を持ちます。<sup><a href="#s24">24</a></sup><sup><a href="#s25">25</a></sup></li>
-    <li data-i18n>国土交通省官庁営繕部は、令和5年4月1日以降に入札契約手続を開始する新営設計業務と新営工事のすべてに、原則としてEIR（発注者情報要件）を適用しています。<sup><a href="#s31">31</a></sup>建築確認もこれに続き、2026年4月に「BIM図面審査」が始まりました。同じBIMモデルのデータから同時に書き出したPDF図書とIFCデータを提出します。<sup><a href="#s32">32</a></sup>IFCデータそのものを審査する「BIMデータ審査」は、2029年春の導入が予定されています。<sup><a href="#s33">33</a></sup></li>
+    <!--not:fr--><!--/not:fr-->
+<li data-i18n>国土交通省官庁営繕部は、令和5年4月1日以降に入札契約手続を開始する新営設計業務と新営工事のすべてに、原則としてEIR（発注者情報要件）を適用しています。<sup><a href="#s31">31</a></sup>建築確認もこれに続き、2026年4月に「BIM図面審査」が始まりました。同じBIMモデルのデータから同時に書き出したPDF図書とIFCデータを提出します。<sup><a href="#s32">32</a></sup>IFCデータそのものを審査する「BIMデータ審査」は、2029年春の導入が予定されています。<sup><a href="#s33">33</a></sup></li>
     <li data-i18n>測定している発注者は、成果を示すことができます。ノルウェーの道路庁は、現地調査に基づき、BIMプロジェクトで建設費の平均11.5%の純削減を報告しました。<sup><a href="#s26">26</a></sup> Hydro-Québecは、あるBIMプロジェクトで変更額がプロジェクト費の3.6%だったと報告しており、同種の従来型プロジェクトでは15%～18%でした。<sup><a href="#s1">1</a></sup> 英国のある刑務所はベンチマークを約20%下回るコストで完成しました。BIMは、2段階オープンブック方式の調達や専門工事業者の早期選定を含む一連の施策の一部でした。発注者は「BIMのためのBIM」に陥らないよう注意を促しています。<sup><a href="#s27">27</a></sup><sup><a href="#s28">28</a></sup></li>
   </ul>
 
@@ -291,7 +306,8 @@ details.wy-more li{margin:6px 0}
   </div>
 
   <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
-  <p class="note" data-i18n>以下のリンクはすべて、2026年12月に開いて確認しました。新しい版に置き換えられた古い資料は、Internet Archiveの保存版にリンクしています。ページ番号はPDFのページです。数値が自己申告である場合や第三者による報告である場合は、本文にその旨を記載しています。</p>
+  <!--not:fr--><!--/not:fr-->
+<p class="note" data-i18n>以下のリンクはすべて、2026年12月に開いて確認しました。新しい版に置き換えられた古い資料は、Internet Archiveの保存版にリンクしています。ページ番号はPDFのページです。数値が自己申告である場合や第三者による報告である場合は、本文にその旨を記載しています。</p>
   <ol class="sources">
     <li id="s1">Gouvernement du Québec, <a href="https://web.archive.org/web/20251226115225/https://www.sqi.gouv.qc.ca/fileadmin/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2024.pdf"><cite>Feuille de route gouvernementale pour la modélisation des données des infrastructures (2021-2026)</cite>, mise à jour au 31 mars 2024</a>, p. 20.</li>
     <li id="s2">Gouvernement du Québec, <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2025.pdf"><cite>Feuille de route gouvernementale pour la modélisation des données des infrastructures (2021-2026)</cite>, actualisée au 31 mars 2025</a>, p. 3, 4, 16, 23, 32, 51, 61.</li>
@@ -311,14 +327,14 @@ details.wy-more li{margin:6px 0}
     <li id="s16">PBC Today, <a href="https://www.pbctoday.co.uk/news/digital-construction-news/bim-news/industry-frustration-bim-mandate/41296/"><cite>Industry frustration over BIM mandate</cite></a>, 2018-05-11 <span data-i18n>（NBS National BIM Report 2018の報告）</span>.</li>
     <li id="s17">Digital Konvergens, <a href="https://ing.dk/artikel/kronik-store-revner-i-det-digitale-byggeri"><cite>Kronik: Store revner i Det Digitale Byggeri</cite></a>, Ingeniøren, 2008-12-05.</li>
     <li id="s18">A. Larsen, <a href="https://projekter.aau.dk/projekter/files/175820618/Bips_rolle_i_digitaliseringen_af_den_danske_byggeindustri.pdf"><cite>Bips rolle i digitaliseringen af den danske byggeindustri</cite></a>, Aalborg University, 2014.</li>
-    <li id="s19">FdR-BIM Gouv., <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf"><cite>Gabarit de cahier d’exigences BIM – Document de référence pour les DOP</cite></a>, 2026, p. 4–5.</li>
-    <li id="s20">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/expertises/pratiques-integrees-bim-pci/outils-dencadrement-des-pratiques-bim-pci"><cite>Outils d’encadrement des pratiques BIM-PCI</cite></a>, <span data-i18n>、以下を含む：</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-040-013_peb.docx" data-i18n>BEPテンプレート（PEB）</a> <span data-i18n>および</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-030.079_-exigences_bim_web.pdf"><cite>Cahier des exigences BIM de projet</cite></a>, 2025.</li>
+    <li id="s19">FdR-BIM Gouv., <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf"><cite>Gabarit de cahier d’exigences BIM – Document de référence pour les DOP</cite></a><!--not:fr--><!--/not:fr-->, 2026, p. 4–5.</li>
+    <li id="s20">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/expertises/pratiques-integrees-bim-pci/outils-dencadrement-des-pratiques-bim-pci"><cite>Outils d’encadrement des pratiques BIM-PCI</cite></a>, <span data-i18n>、以下を含む：</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-040-013_peb.docx" data-i18n>BEPテンプレート（PEB）</a><!--not:fr--><!--/not:fr--> <span data-i18n>および</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-030.079_-exigences_bim_web.pdf"><cite>Cahier des exigences BIM de projet</cite></a>, 2025.</li>
     <li id="s21">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/rf-gp-030.043_-_guide_d_application_du_bim_a_la_sqi.pdf"><cite>Guide d’application du BIM à la SQI</cite></a>, 2025, p. 21.</li>
     <li id="s22">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/rf-pi-020.002_-_appendice_b_dictionnaire_usages.pdf"><cite>Appendice B – Dictionnaire des usages BIM</cite></a>, p. 4.</li>
     <li id="s23">Metrolinx, <a href="https://assets.metrolinx.com/image/upload/v1750963181/Documents/Engineering/Metrolinx_Exchange_Information_Requirements_BIM.pdf"><cite>Metrolinx Exchange Information Requirements (BIM)</cite>, MX-ALM-GDC-003</a>, 2025-06.</li>
     <li id="s24">Hong Kong Development Bureau, <a href="https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/387/1/C-2021-02-02.pdf"><cite>Technical Circular (Works) No. 2/2021</cite></a>.</li>
     <li id="s25">Hong Kong Development Bureau, <a href="https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1401/1/C-2025-01-01.pdf"><cite>Technical Circular (Works) No. 1/2025</cite></a>.</li>
-    <li id="s26">US Federal Highway Administration, <a href="https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/22049/22049.pdf"><cite>BIM Practices in Highway Infrastructure: FHWA Global Benchmarking Program</cite></a> <span data-i18n>（ノルウェー道路庁自身の数値をFHWAが報告）</span>.</li>
+    <li id="s26">US Federal Highway Administration, <a href="https://rosap.ntl.bts.gov/view/dot/59818"><cite>Building Information Modeling (BIM) Practices in Highway Infrastructure: FHWA Global Benchmarking Program Report</cite></a>, FHWA-HRT-22-049, 2022 <span data-i18n>（ノルウェー道路庁自身の数値をFHWAが報告）</span>.</li>
     <li id="s27">Construction Management, <a href="https://constructionmanagement.co.uk/uks-leading-bim-client-it-works-if-projects-big-en/"><cite>MOJ's Godfrey: 'BIM works…on the right projects'</cite></a>, 2013-12-17.</li>
     <li id="s28">Constructing Excellence, <a href="https://constructingexcellence.org.uk/wp-content/uploads/2015/12/Cookham_Wood_case_study__CE_format__130614.pdf"><cite>Cookham Wood case study</cite></a>, 2014.</li>
     <li id="s29">国土交通省, <a href="https://www.mlit.go.jp/jutakukentiku/build/content/001876975.pdf"><cite>建築分野におけるBIMの活用・普及状況の実態調査＜概要＞</cite></a>, 令和7年1月.</li>

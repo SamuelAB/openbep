@@ -64,6 +64,15 @@ main h2.hi::before{background:var(--muted)} /* section icons are decoration, not
   .wy-fig .wy-r4{animation-delay:2.6s}
 }
 @keyframes wy-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wy-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px}
+a.wy-stat{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;color:var(--ink);text-decoration:none;font-size:.92em;line-height:1.4;min-width:0}
+a.wy-stat:hover,a.wy-stat:focus-visible{border-color:var(--accent)}
+.wy-stat .wy-theme{font-size:.8em;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.wy-stat .wy-num{font:700 2rem/1.1 var(--f-display);color:var(--accent)}
+.wy-stat sup{color:var(--muted)}
+@media (max-width:900px){.wy-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.wy-stats{grid-template-columns:1fr}}
+.wy-gloss{font-size:.9em;color:var(--muted);margin:4px 0 14px}
 details.wy-more{margin:14px 0 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:0 16px}
 details.wy-more>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0;min-height:24px}
 details.wy-more ul{margin:0 0 12px;padding-left:1.2em}
@@ -142,6 +151,7 @@ details.wy-more li{margin:6px 0}
       <g class="wi-stage"><g class="wi-ok"><circle cx="330" cy="246" r="11"/><path d="M324.5 246.5l4 4l7-8.5"/></g></g>
     </svg>
   <figcaption data-i18n>A plan can have every box ticked and still give a building that does not fit together. Checked against the models at each milestone, it holds.</figcaption>
+<!--not:fr--><!--not:ja--><p class="wy-gloss" data-i18n>The tags in the drawing are LOD values. LOD is the level of development: how far an element is modelled, from 100 (a rough placeholder) to 400 (detailed enough to fabricate).</p><!--/not:ja--><!--/not:fr-->
   </figure>
   <p data-i18n>In our experience, many owners moved from CAD to BIM by asking for "the BIM". They don't say what the models are for, which BIM uses they need, what each party must deliver, or when. So every firm models its own way, the models don't work together, and the owner ends up with files nobody uses.</p>
   <p data-i18n>OpenBEP is a free, open toolkit that starts from the uses the owner actually needs and builds the rest from them: the BIM Execution Plan (BEP), the level of development of each element, the parameters each element must carry, and the checks at each milestone.</p>
@@ -153,7 +163,7 @@ details.wy-more li{margin:6px 0}
     <div class="wy-col wy-bad">
       <h3 data-i18n>Vague</h3>
       <blockquote data-i18n>"The consultant shall deliver a BIM model at LOD 300."</blockquote>
-      <p data-i18n>LOD means level of development: how far an element is modelled, on a scale from 100 (a rough placeholder) to 400 (detailed enough to fabricate). This line gives one level for the whole building and nothing else. Five questions stay open:</p>
+      <p data-i18n>LOD means level of development: how far an element is modelled, on a scale from 100 (a rough placeholder) to 400 (detailed enough to fabricate). LOD 500 is not a step above 400: it means the model was checked in the field after construction. This line gives one level for the whole building and nothing else. Five questions stay open:</p>
       <ul>
         <li data-i18n>What is the model for?</li>
         <li data-i18n>Which elements matter?</li>
@@ -227,6 +237,15 @@ details.wy-more li{margin:6px 0}
   <p class="note" data-i18n>These are structural gaps, not anyone's bad faith. Much of the evidence below, especially for Quebec, was published by the owners themselves. That candour is what makes improvement possible.</p>
 
   <h2 class="hi hi-dashboard" id="evidence" data-i18n>What the evidence shows</h2>
+<!--not:fr--><!--not:ja-->
+  <div class="wy-stats">
+    <a class="wy-stat" href="#ev-elsewhere"><span class="wy-theme" data-i18n>Owners' demand</span><span class="wy-num">68.7%</span><span data-i18n>of Japanese firms that had not adopted BIM gave as a reason that the client does not ask for it.</span><sup>29</sup></a>
+    <a class="wy-stat" href="#ev-elsewhere"><span class="wy-theme" data-i18n>Owners' requirements</span><span class="wy-num" data-i18n>under 5%</span><span data-i18n>of the projects one UK contractor's digital lead saw had truly credible information requirements, by his estimate.</span><sup>11</sup></a>
+    <a class="wy-stat" href="#ev-quebec"><span class="wy-theme" data-i18n>Skills</span><span class="wy-num">2004</span><span data-i18n>is the year of Quebec's official college program in architectural technology. The word BIM does not appear in it.</span><sup>7</sup></a>
+    <a class="wy-stat" href="#ev-elsewhere"><span class="wy-theme" data-i18n>Results measured</span><span class="wy-num">49%</span><span data-i18n>of respondents in a UK study said they do not measure BIM benefits at all.</span><sup>14</sup></a>
+  </div>
+  <p class="wy-gloss" data-i18n>Each card opens the full list below, with its sources.</p>
+<!--/not:ja--><!--/not:fr-->
   <figure class="why-ill why-count">
     <svg viewBox="0 0 500 190" aria-hidden="true" focusable="false">
       <rect width="500" height="190" fill="url(#wi-gp)"/>
@@ -243,7 +262,7 @@ details.wy-more li{margin:6px 0}
   <figcaption data-i18n>Counting how many projects use BIM, year after year, is not the same as measuring what BIM delivered.</figcaption>
   </figure>
 
-  <h3 data-i18n>In Quebec</h3>
+  <h3 id="ev-quebec" data-i18n>In Quebec</h3>
   <ul class="evidence">
     <li data-i18n>The government roadmap (2021–2026) aimed to make BIM a requirement on public infrastructure projects. But each public owner sets its own path: <span lang="fr">« Chacun établira ainsi sa propre feuille de route »</span> (each one will set its own roadmap).<sup><a href="#s2">2</a></sup></li>
     <li data-i18n>Progress is reported as a count: 182 to 265 projects "in BIM" in one year, presented as a sign that the shift is under way.<sup><a href="#s2">2</a></sup> What counts as a BIM project is up to each owner. Montréal separates "test projects", where designers or contractors chose to model on their own, from pilot projects that carry the city's BIM requirements. Two of its 19 building projects are pilots with a BEP and dedicated support.<sup><a href="#s2">2</a></sup> The transport ministry describes its 23 projects as 3D design, the first milestone of its own BIM roadmap, and says it is too early to put a number on the benefits.<sup><a href="#s2">2</a></sup></li>
@@ -263,12 +282,18 @@ only:ja-->
 
   <h3 data-i18n>In Canada</h3>
   <ul class="evidence">
-    <li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li>
+    <!--not:fr--><!--not:ja--><li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024. ISO 19650 sets out how project information is asked for, produced, checked and handed over.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li>
+only:fr-->
+<!--only:ja
+<li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li>
+only:ja-->
     <li data-i18n>The federal body that published that adoption, the Canadian General Standards Board, stopped developing standards on April 1, 2026.<sup><a href="#s9">9</a></sup> The standard carries both CGSB and CSA in its name, but we found no public source saying who maintains it now that the Board has stopped.</li>
     <li data-i18n>In 2020, the federal government's real property service said 8% of its portfolio was digitized and that its "biggest gap is in legacy data and BIM".<sup><a href="#s10">10</a></sup></li>
   </ul>
 
-  <h3 data-i18n>Elsewhere</h3>
+  <h3 id="ev-elsewhere" data-i18n>Elsewhere</h3>
   <ul class="evidence">
     <li data-i18n>United Kingdom: a contractor's digital lead estimated that fewer than 5% of the projects he saw had truly credible information requirements, so the project "spends significant fees on outputs that don't support the client's needs or purposes".<sup><a href="#s11">11</a></sup> He also reported several cases where clients received the handover data while the maintenance contractor was still paid to collect the same data again.<sup><a href="#s11">11</a></sup></li>
     <!--not:fr--><!--not:ja--><li data-i18n>New Zealand: on a hospital building, the Ministry of Health wrote BIM into the consultant's contract at "LOD 250 minimum". Its view of BIM on that project and on a second hospital was that it "currently adds no real benefit to the client". Among the challenges it named: BIM was used for project delivery only, not for asset management.<sup><a href="#s12">12</a></sup></li><!--/not:ja--><!--/not:fr-->
@@ -278,7 +303,13 @@ only:fr-->
 <!--only:ja
 <li data-i18n>New Zealand: the Ministry of Health required BIM at LOD 250 minimum on two hospital projects, then judged that it "currently adds no real benefit to the client". Among the challenges it named: the models served delivery and clash detection, not asset management.<sup><a href="#s12">12</a></sup></li>
 only:ja-->
-    <li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li>
+    <!--not:fr--><!--not:ja--><li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment (CDE, the shared platform where the project's files are stored and exchanged) never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li>
+only:fr-->
+<!--only:ja
+<li data-i18n>Crossrail (London): the sponsors set no requirement for integrated asset data. The project's common data environment never passed into operation; the operators took the data they wanted into their own systems, one of them spreadsheet-based, and the project data environment itself was archived.<sup><a href="#s13">13</a></sup></li>
+only:ja-->
     <li data-i18n>Japan: in the infrastructure ministry's questionnaire to 13 industry associations (January 2025), 68.7% of the firms that had not adopted BIM gave as a reason that the client does not ask for it.<sup><a href="#s29">29</a></sup> The ministry also names the gap after design: BIM use stops at the design stage alone or the construction stage alone.<sup><a href="#s30">30</a></sup></li>
     <li data-i18n>Benefits are rarely measured. In a UK study, 49% of respondents said they do not measure BIM benefits at all.<sup><a href="#s14">14</a></sup> A government-commissioned UK benefits study covered two projects, estimated gross benefits only, and left out the cost of implementing BIM.<sup><a href="#s15">15</a></sup> In 2018, 14% of respondents to the UK National BIM Report said the BIM mandate was not enforced at all.<sup><a href="#s16">16</a></sup></li>
     <li data-i18n>A standard needs a body to maintain it. Denmark wrote a building classification into regulation in 2007 without a body able to maintain it. Industry warned that it lacked an owner, it was declared unsuitable in 2010, and it was removed from the regulation in 2013.<sup><a href="#s17">17</a></sup><sup><a href="#s18">18</a></sup></li>
@@ -333,10 +364,22 @@ only:ja-->
   </figure>
   <ul class="evidence">
     <li data-i18n>Quebec's public owners already say it themselves. Their 2026 common requirements template says <span lang="fr">« la clé d'exigences BIM réussies est leur clarté, leur spécificité et leur alignement avec les objectifs du projet »</span> (successful BIM requirements are clear, specific and aligned with the project's goals), and asks bidders to answer them with a BEP at tender and again once appointed.<sup><a href="#s19">19</a></sup></li>
-    <li data-i18n>SQI publishes a full public set: a guide, a contractual requirements book, a dictionary of BIM uses, information levels and a BEP template with 12 named uses.<sup><a href="#s20">20</a></sup> It states that defining <span lang="fr">« des exigences claires et précises »</span> (clear and precise requirements) is the owner's job.<sup><a href="#s21">21</a></sup> Its dictionary defines a BIM use as a way to meet <span lang="fr">« un ou des besoins du donneur d'ouvrage »</span> (one or more of the owner's needs).<sup><a href="#s22">22</a></sup> No stated need, no use.</li>
+    <!--not:fr--><!--not:ja--><li data-i18n>SQI (Société québécoise des infrastructures, the Quebec government's building agency) publishes a full public set: a guide, a contractual requirements book, a dictionary of BIM uses, information levels and a BEP template with 12 named uses.<sup><a href="#s20">20</a></sup> It states that defining <span lang="fr">« des exigences claires et précises »</span> (clear and precise requirements) is the owner's job.<sup><a href="#s21">21</a></sup> Its dictionary defines a BIM use as a way to meet <span lang="fr">« un ou des besoins du donneur d'ouvrage »</span> (one or more of the owner's needs).<sup><a href="#s22">22</a></sup> No stated need, no use.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<li data-i18n>SQI publishes a full public set: a guide, a contractual requirements book, a dictionary of BIM uses, information levels and a BEP template with 12 named uses.<sup><a href="#s20">20</a></sup> It states that defining <span lang="fr">« des exigences claires et précises »</span> (clear and precise requirements) is the owner's job.<sup><a href="#s21">21</a></sup> Its dictionary defines a BIM use as a way to meet <span lang="fr">« un ou des besoins du donneur d'ouvrage »</span> (one or more of the owner's needs).<sup><a href="#s22">22</a></sup> No stated need, no use.</li>
+only:fr-->
+<!--only:ja
+<li data-i18n>SQI publishes a full public set: a guide, a contractual requirements book, a dictionary of BIM uses, information levels and a BEP template with 12 named uses.<sup><a href="#s20">20</a></sup> It states that defining <span lang="fr">« des exigences claires et précises »</span> (clear and precise requirements) is the owner's job.<sup><a href="#s21">21</a></sup> Its dictionary defines a BIM use as a way to meet <span lang="fr">« un ou des besoins du donneur d'ouvrage »</span> (one or more of the owner's needs).<sup><a href="#s22">22</a></sup> No stated need, no use.</li>
+only:ja-->
     <li data-i18n>Metrolinx (Ontario) publishes its own information requirements, requires delivery under ISO 19650 and a BEP at tender, and provides BEP templates.<sup><a href="#s23">23</a></sup></li>
     <li data-i18n>Hong Kong requires a certified BIM manager to lead the BIM team, and for tenders invited from April 2025, the design models in the tender documents are contractually binding.<sup><a href="#s24">24</a></sup><sup><a href="#s25">25</a></sup></li>
-    <li data-i18n>Japan's infrastructure ministry applies its BIM information requirements, in principle, to every new-building design and construction contract its buildings department has tendered since April 2023.<sup><a href="#s31">31</a></sup> Building permits followed: BIM drawing review started in April 2026, on PDF drawings and an IFC file exported together from the same model.<sup><a href="#s32">32</a></sup> Review of the IFC data itself is planned for spring 2029.<sup><a href="#s33">33</a></sup></li>
+    <!--not:fr--><!--not:ja--><li data-i18n>Japan's infrastructure ministry applies its BIM information requirements, in principle, to every new-building design and construction contract its buildings department has tendered since April 2023.<sup><a href="#s31">31</a></sup> Building permits followed: BIM drawing review started in April 2026, on PDF drawings and an IFC file (IFC is an open model format that any BIM software can read) exported together from the same model.<sup><a href="#s32">32</a></sup> Review of the IFC data itself is planned for spring 2029.<sup><a href="#s33">33</a></sup></li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<li data-i18n>Japan's infrastructure ministry applies its BIM information requirements, in principle, to every new-building design and construction contract its buildings department has tendered since April 2023.<sup><a href="#s31">31</a></sup> Building permits followed: BIM drawing review started in April 2026, on PDF drawings and an IFC file exported together from the same model.<sup><a href="#s32">32</a></sup> Review of the IFC data itself is planned for spring 2029.<sup><a href="#s33">33</a></sup></li>
+only:fr-->
+<!--only:ja
+<li data-i18n>Japan's infrastructure ministry applies its BIM information requirements, in principle, to every new-building design and construction contract its buildings department has tendered since April 2023.<sup><a href="#s31">31</a></sup> Building permits followed: BIM drawing review started in April 2026, on PDF drawings and an IFC file exported together from the same model.<sup><a href="#s32">32</a></sup> Review of the IFC data itself is planned for spring 2029.<sup><a href="#s33">33</a></sup></li>
+only:ja-->
     <li data-i18n>Where owners measure, they can show results. Norway's road agency reported an average net saving of 11.5% of construction cost on BIM projects, from field studies.<sup><a href="#s26">26</a></sup> Hydro-Québec reported changes worth 3.6% of project cost on one BIM project, against 15% to 18% on similar traditional projects.<sup><a href="#s1">1</a></sup> A UK prison came in about 20% under benchmark, with BIM as one part of a package that included two-stage open-book procurement and early selection of subcontractors; the client warned against "BIM for the sake of BIM".<sup><a href="#s27">27</a></sup><sup><a href="#s28">28</a></sup></li>
   </ul>
 
@@ -367,7 +410,7 @@ only:ja-->
       <li><span data-i18n><strong>A plan, not a promise.</strong> The BEP Builder turns those uses into a plan with deliverables, dates, responsibilities and sign-off.</span> <span class="wy-see" data-i18n>See it: <a href="../app/bep-builder.html?lang=en&amp;step=9">Builder, step 9: delivery plan</a>, and <a href="../examples/">finished example plans</a>.</span></li>
       <li><span data-i18n><strong>Level of development per element.</strong> Each element gets the geometry and information its uses need, and no more.</span> <span class="wy-see" data-i18n>See it: <a href="../lod/">the LOD guide</a> and <a href="../app/bep-builder.html?lang=en&amp;step=5">Builder, step 5: LOD matrix</a>.</span></li>
       <li><span data-i18n><strong>One shared list of parameters.</strong> One list of Revit shared parameters for Canada, with English and French labels.</span> <span class="wy-see" data-i18n>See it: <a href="../parameters/">the parameter list</a> and <a href="../names/">the naming standards</a>.</span></li>
-      <li><span data-i18n><strong>Checks at each milestone.</strong> The model is checked against the plan, and a scorecard shows who delivered what.</span> <span class="wy-see" data-i18n>See it: <a href="../app/scorecard.html?lang=en">the scorecard</a>.</span></li>
+      <li><span data-i18n><strong>Checks at each milestone.</strong> The model is checked against the plan. A monthly scorecard gives every commitment in the plan a number, the owner's included, and shows which party is on target, slipping or off target.</span> <span class="wy-see" data-i18n>See it: <a href="../app/scorecard.html?lang=en">the scorecard</a>.</span></li>
       <li><span data-i18n><strong>Open and free.</strong> The code and the text are open licensed, so any owner can use them and improve them.</span> <span class="wy-see" data-i18n>See it: <a href="https://github.com/SamuelAB/openbep">the source on GitHub</a>.</span></li>
     </ul><!--/not:ja--><!--/not:fr-->
 <!--only:fr
@@ -409,7 +452,13 @@ only:ja-->
   </div>
 
   <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
-  <p class="note" data-i18n>Every link below was opened and checked in December 2026. An older document that a newer edition replaced is linked to its copy at the Internet Archive. Page numbers are PDF pages. Where a figure is self-reported or reported by someone else, the text above says so.</p>
+  <!--not:fr--><!--not:ja--><p class="note" data-i18n>Every link below was opened and checked in December 2026. Sources 4, 5, 18, 24, 25, 26, 30, 34 and 35 were opened and read again on December 25, 2026. The link for source 26 now points to the copy in the US transportation library, because the agency's own address returned an error that day. Also that day, the Internet Archive copies of sources 1 and 15 could not be opened from our side, so the sentences that cite them rest on our earlier reading. The other sources were last checked earlier in December. An older document that a newer edition replaced is linked to its copy at the Internet Archive. Page numbers are PDF pages. Where a figure is self-reported or reported by someone else, the text above says so.</p><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<p class="note" data-i18n>Every link below was opened and checked in December 2026. An older document that a newer edition replaced is linked to its copy at the Internet Archive. Page numbers are PDF pages. Where a figure is self-reported or reported by someone else, the text above says so.</p>
+only:fr-->
+<!--only:ja
+<p class="note" data-i18n>Every link below was opened and checked in December 2026. An older document that a newer edition replaced is linked to its copy at the Internet Archive. Page numbers are PDF pages. Where a figure is self-reported or reported by someone else, the text above says so.</p>
+only:ja-->
   <ol class="sources">
     <li id="s1">Gouvernement du Québec, <a href="https://web.archive.org/web/20251226115225/https://www.sqi.gouv.qc.ca/fileadmin/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2024.pdf"><cite>Feuille de route gouvernementale pour la modélisation des données des infrastructures (2021-2026)</cite>, mise à jour au 31 mars 2024</a>, p. 20.</li>
     <li id="s2">Gouvernement du Québec, <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/fdr_bim_gouv/feuille_de_route_actualisee_au_31_mars_2025.pdf"><cite>Feuille de route gouvernementale pour la modélisation des données des infrastructures (2021-2026)</cite>, actualisée au 31 mars 2025</a>, p. 3, 4, 16, 23, 32, 51, 61.</li>
@@ -429,14 +478,14 @@ only:ja-->
     <li id="s16">PBC Today, <a href="https://www.pbctoday.co.uk/news/digital-construction-news/bim-news/industry-frustration-bim-mandate/41296/"><cite>Industry frustration over BIM mandate</cite></a>, 2018-05-11 <span data-i18n>(report of the NBS National BIM Report 2018)</span>.</li>
     <li id="s17">Digital Konvergens, <a href="https://ing.dk/artikel/kronik-store-revner-i-det-digitale-byggeri"><cite>Kronik: Store revner i Det Digitale Byggeri</cite></a>, Ingeniøren, 2008-12-05.</li>
     <li id="s18">A. Larsen, <a href="https://projekter.aau.dk/projekter/files/175820618/Bips_rolle_i_digitaliseringen_af_den_danske_byggeindustri.pdf"><cite>Bips rolle i digitaliseringen af den danske byggeindustri</cite></a>, Aalborg University, 2014.</li>
-    <li id="s19">FdR-BIM Gouv., <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf"><cite>Gabarit de cahier d’exigences BIM – Document de référence pour les DOP</cite></a>, 2026, p. 4–5.</li>
-    <li id="s20">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/expertises/pratiques-integrees-bim-pci/outils-dencadrement-des-pratiques-bim-pci"><cite>Outils d’encadrement des pratiques BIM-PCI</cite></a>, <span data-i18n>including the</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-040-013_peb.docx" data-i18n>BEP template (PEB)</a> <span data-i18n>and the</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-030.079_-exigences_bim_web.pdf"><cite>Cahier des exigences BIM de projet</cite></a>, 2025.</li>
+    <li id="s19">FdR-BIM Gouv., <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/politiques_contrats_et_reglementation/gabarit_exigences_bim.pdf"><cite>Gabarit de cahier d’exigences BIM – Document de référence pour les DOP</cite></a><!--not:fr--><!--not:ja--> <span data-i18n>(DOP: donneurs d'ouvrage publics, public owners)</span><!--/not:ja--><!--/not:fr-->, 2026, p. 4–5.</li>
+    <li id="s20">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/expertises/pratiques-integrees-bim-pci/outils-dencadrement-des-pratiques-bim-pci"><cite>Outils d’encadrement des pratiques BIM-PCI</cite></a>, <span data-i18n>including the</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-040-013_peb.docx" data-i18n>BEP template (PEB)</a><!--not:fr--><!--not:ja--> <span data-i18n>(PEB: plan d'exécution BIM, the French for BEP)</span><!--/not:ja--><!--/not:fr--> <span data-i18n>and the</span> <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/fr-gp-030.079_-exigences_bim_web.pdf"><cite>Cahier des exigences BIM de projet</cite></a>, 2025.</li>
     <li id="s21">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/rf-gp-030.043_-_guide_d_application_du_bim_a_la_sqi.pdf"><cite>Guide d’application du BIM à la SQI</cite></a>, 2025, p. 21.</li>
     <li id="s22">Société québécoise des infrastructures, <a href="https://www.sqi.gouv.qc.ca/fileadmin/expertises/bim-pci/rf-pi-020.002_-_appendice_b_dictionnaire_usages.pdf"><cite>Appendice B – Dictionnaire des usages BIM</cite></a>, p. 4.</li>
     <li id="s23">Metrolinx, <a href="https://assets.metrolinx.com/image/upload/v1750963181/Documents/Engineering/Metrolinx_Exchange_Information_Requirements_BIM.pdf"><cite>Metrolinx Exchange Information Requirements (BIM)</cite>, MX-ALM-GDC-003</a>, 2025-06.</li>
     <li id="s24">Hong Kong Development Bureau, <a href="https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/387/1/C-2021-02-02.pdf"><cite>Technical Circular (Works) No. 2/2021</cite></a>.</li>
     <li id="s25">Hong Kong Development Bureau, <a href="https://www.devb.gov.hk/filemanager/technicalcirculars/en/upload/1401/1/C-2025-01-01.pdf"><cite>Technical Circular (Works) No. 1/2025</cite></a>.</li>
-    <li id="s26">US Federal Highway Administration, <a href="https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/22049/22049.pdf"><cite>BIM Practices in Highway Infrastructure: FHWA Global Benchmarking Program</cite></a> <span data-i18n>(FHWA reporting the Norwegian agency's own figure)</span>.</li>
+    <li id="s26">US Federal Highway Administration, <a href="https://rosap.ntl.bts.gov/view/dot/59818"><cite>Building Information Modeling (BIM) Practices in Highway Infrastructure: FHWA Global Benchmarking Program Report</cite></a>, FHWA-HRT-22-049, 2022 <span data-i18n>(FHWA reporting the Norwegian agency's own figure)</span>.</li>
     <li id="s27">Construction Management, <a href="https://constructionmanagement.co.uk/uks-leading-bim-client-it-works-if-projects-big-en/"><cite>MOJ's Godfrey: 'BIM works…on the right projects'</cite></a>, 2013-12-17.</li>
     <li id="s28">Constructing Excellence, <a href="https://constructingexcellence.org.uk/wp-content/uploads/2015/12/Cookham_Wood_case_study__CE_format__130614.pdf"><cite>Cookham Wood case study</cite></a>, 2014.</li>
     <li id="s29">国土交通省, <a href="https://www.mlit.go.jp/jutakukentiku/build/content/001876975.pdf"><cite>建築分野におけるBIMの活用・普及状況の実態調査＜概要＞</cite></a>, 令和7年1月.</li>
