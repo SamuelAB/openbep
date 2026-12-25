@@ -477,7 +477,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
     <li data-i18n>buildingSMART自身のブログ:<q>この豊富な取り決めのセットは、ソフトウェア開発者が自社ツールに完全に実装するには多すぎることが多い。</q>そのためソフトウェアは、モデルビュー定義(MVD)と呼ばれるサブセットを実装します。<sup><a href="#s10">10</a></sup></li>
     <li data-i18n>同じ記事は、次のリリースでMVDが20近くになると数えています。<q>つまりIFCの方言が20あるということだ。ソフトウェアでの実装も20通り。このままでは、気づいたときにはMVDの数は100に達するだろう。</q>さらに<q>コミュニティとして、私たちは外部の人に「IFCは一つではない」と説明してきた</q>と認め、このやり方を<q>持続可能ではない</q>としています。<sup><a href="#s10">10</a></sup></li>
 <!--not:fr--><!--/not:fr-->
-    <li data-i18n>2021年の研究は、実務の57のIFCモデルを調べました。ほぼすべてが旧バージョンのIFC2x3で、これは今も市場の多くで交換されているバージョンです。IFCの柔軟さは<q>複数の解釈を許し</q>、その結果<q>似た状況に対してばらばらなIFCの解決策が生まれ、相互運用性を大きく妨げている</q>としています。確認した39モデルのうち、十分な意味情報を持っていたのは8モデルだけでした。<sup><a href="#s11">11</a></sup></li>
+    <li data-i18n>2021年の研究は、実務の57のIFCモデルを調べました。ほぼすべてが旧バージョンのIFC2x3で、これは今も市場の多くで交換されているバージョンです。研究は、実務のモデルが必ずしも規格どおりに作られていないことを確認し、その結果<q>似た状況に対してばらばらなIFCの解決策が生まれ、相互運用性を大きく妨げている</q>としています。また、規格の柔軟さが<q>複数の解釈を許す</q>とも述べています。確認した39モデルのうち、十分な意味情報を持っていたのは8モデルだけでした。<sup><a href="#s11">11</a></sup></li>
     <li data-i18n>ですから、契約に「IFCを納品する」と書くだけでは、ほとんど意味がありません。どのバージョンか、どのサブセットか、どのプロパティかを誰かが決め、受け取る側のソフトウェアがそれに対応しているかを確認する必要があります。</li>
   </ul>
   <figure class="fmt-ill mid">
@@ -515,7 +515,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
   <p class="claim" data-i18n>変わり続ける標準。</p>
   <ul>
 <!--not:fr--><!--/not:fr-->
-    <li data-i18n>次のバージョンであるIFC 5は、更新ではなく作り直しです。<sup><a href="#s22">22</a></sup>IFC 4.3がISO規格になったのは2024年になってからです。<sup><a href="#s39">39</a></sup></li>
+    <li data-i18n>次のバージョンであるIFC 5は、単なる更新以上のものです。buildingSMARTスペインのコーディネーターは、その背景にあるロードマップを<q>IFCの根本的な再構想</q>と呼ぶ一方で、IFC 5への移行は<q>破壊的な革命ではなく、自然な進化</q>であるべきだとも述べています。<sup><a href="#s22">22</a></sup>IFC 4.3がISO規格になったのは2024年になってからです。<sup><a href="#s39">39</a></sup></li>
     <li data-i18n>2026年10月の時点で、buildingSMARTのIFC 5のリポジトリは、今もその例を<q>暫定的</q>で<q>実務での使用には適さない</q>とし、<q>追加の文書はまもなく公開される</q>と書き、<q>今後の開発の更新により、これらの例の改訂が必要になる</q>と警告しています。<sup><a href="#s12">12</a></sup></li>
     <li data-i18n>再びbuildingSMARTスペインのコーディネーターです。新しい概念を加えることは<q>大きな変更を必要とすることが多く、バージョン間の非互換や新機能の採用の難しさにつながりうる</q>。<sup><a href="#s22">22</a></sup></li>
     <li data-i18n>そのため市場は古いバージョンにとどまります。IFC 5についての投稿の下で、Ivan Shtaerはこう書きました。<q>4〜5年ごとに新しいスキーマへの対応を実装しても、まったく割に合わない。市場には消化する時間がない。大量のデータがこの形式で作られ存在しているため、開発者は2X3への対応を続けざるをえない。</q><sup><a href="#s19">19</a></sup>IFC 4.3は安定したISO規格ですが、今それに合わせて書き出しを調整する会社は、IFC 5でその作業の多くをやり直すことを覚悟すべきです。</li>
@@ -572,7 +572,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
     <li data-i18n><strong>モデルに簡単に戻れない。</strong>COBieの行の識別子は通常IFCのGlobalIdで、RevitのエレメントIDではありません。Revitの「IDで選択」はこれを受け付けません。要素を見つけるにはプラグインか、エクスポーターが保存したパラメータが必要です。</li>
     <li data-i18n><strong>値の出どころが分からない。</strong>COBieは列を定めていますが、どのモデルのパラメータがどの列に入るかは定めていません。同じ値が複数のパラメータから来たり、書き出しの途中で名前が変わったり統合されたりしても、ファイルにはその記録が残りません。二つのチームが同じように記入することはまずありません。</li>
 <!--not:fr--><!--/not:fr-->
-    <li data-i18n><strong>コンサルタントが必要になる。</strong>チームに有効なCOBieを納品させるには、研修、確認ツール、外部の支援が必要で、その周りには講座やサービスの市場ができています。COBieから後継へと引き渡し標準が入れ替わることについて、Bilal Succarは<q>数えきれない人が数えきれない時間をかけて学び、実装し、解決し、適応してきた。AとBを中心に教材や事業を作った人もいる。彼らは今、すぐにまたそれをやり直し、将来もまたやり直すことになる</q>と書いています。文字は次々と現れる標準を表しています。<sup><a href="#s17">17</a></sup></li>
+    <li data-i18n><strong>標準が変わるたびに、また費用がかかる。</strong>COBieから後継へと引き渡し標準が入れ替わることについて、Bilal Succarは<q>数えきれない人が数えきれない時間をかけて学び、実装し、解決し、適応してきた。AとBを中心に教材や事業を作った人もいる。彼らは今、すぐにまたそれをやり直し、将来もまたやり直すことになる</q>と書いています。文字は次々と現れる標準を表しています。<sup><a href="#s17">17</a></sup></li>
   </ul>
 
   <p class="claim" data-i18n>周辺のツール。</p>
@@ -612,7 +612,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
     <li data-i18n><strong>値をさかのぼれる。</strong>COBieの行と違い、各要素の行はRevitのエレメントIDと固有ID、そして元のファイルを保持し、すべてのパラメータ値は、パラメータの名前、グループ、インスタンスかタイプかの区別、共有パラメータのGUIDを持つ記述子を指します。<sup><a href="#s33">33</a></sup>確認ツールは、どのファイルのどの要素のどのパラメータがその値を出したかを示せます。</li>
     <li data-i18n><strong>モデル自体の構造が保たれる。</strong>ワークセット、フェーズ、レベル、デザインオプション、ビュー、各要素の各マテリアルの体積と面積がテーブルとして保存され、Revitのカテゴリは、別のスキーマのクラスに置き換えられることなく、作成されたとおりに残ります。<sup><a href="#s33">33</a></sup></li>
     <li data-i18n><strong>オープンなコード。</strong>形式のライブラリとReactベースのWebビューアは、MITライセンスで公開されています。<sup><a href="#s27">27</a></sup></li>
-    <li data-i18n><strong>限界。</strong>一社の形式であり、ISO規格ではありません。保存するのはメッシュだけで、パラメトリックな形状は持ちません。書き出したファイルなので、ほかの書き出しと同じように古くなります。自身の文書によると、RevitのエレメントIDはリンクされたファイルの間で重複することがあり、Revitの固有IDでさえ、組み込み要素で重複した例があります。<sup><a href="#s33">33</a></sup>IFCとのベンチマークはしておらず、サイズや速度については何も主張しません。</li>
+    <li data-i18n><strong>限界。</strong>一社の形式であり、ISO規格ではありません。形状は三角形メッシュで、パラメトリックな形状は持ちません。書き出したファイルなので、ほかの書き出しと同じように古くなります。自身の文書によると、RevitのエレメントIDはリンクされたファイルの間で重複することがあり、Revitの固有IDでさえ、組み込み要素で重複した例があります。<sup><a href="#s33">33</a></sup>IFCとのベンチマークはしておらず、サイズや速度については何も主張しません。</li>
   </ul>
 
   <p class="claim" data-i18n>その他</p>
@@ -710,7 +710,7 @@ details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more 
     <li id="s5">Forum Standaardisatie, <a href="https://www.forumstandaardisatie.nl/sites/default/files/FS/2019/0424/FS-20190424.04A-Forumadvies-toepassingsgebieden-Geo-standaarden-SETU%2C-WDO%2C-VISI%2C-IFC-en-COINS-2.0.pdf"><cite>Forumadvies toepassingsgebieden Geo-standaarden, SETU, WDO, VISI, IFC en COINS 2.0</cite></a>, FS-20190424.04A, 2019.</li>
     <li id="s6">A. Hannell, <a href="https://constructionmanagement.co.uk/cobie-already-outdated-method-data-management/"><cite>COBie is already an outdated method of data management</cite></a>, Construction Management (BIM+), 2016-06-09.</li>
     <li id="s7">J. Ford, <a href="https://constructionmanagement.co.uk/future-ifc-cobie-saga/"><cite>The future of the IFC-COBie saga</cite></a>, Construction Management (BIM+), 2020-08-21.</li>
-    <li id="s8">Centre for Digital Built Britain, <a href="https://www.cdbb.cam.ac.uk/files/final_consultationsummaryreport.pdf"><cite>BIM Interoperability Expert Group Report: Public Consultation Summary</cite></a>, 2020-06.</li>
+    <li id="s8">Centre for Digital Built Britain, <a href="https://web.archive.org/web/20240518003206/https://www.cdbb.cam.ac.uk/files/final_consultationsummaryreport.pdf"><cite>BIM Interoperability Expert Group Report: Public Consultation Summary</cite></a>, 2020-06.</li>
     <li id="s9">A. Rawdin, A. Khudhair, H. Li, <a href="https://itcon.org/papers/2026_21-ITcon-Rawdin.pdf"><cite>BIM and ISO 19650 implementation in the Welsh construction industry: a case study of bottom-up governance in a non-mandated region</cite></a>, ITcon, 2026, doi:10.36680/j.itcon.2026.021.</li>
     <li id="s10">L. van Berlo, <a href="https://www.buildingsmart.org/the-curious-case-of-the-mvd/"><cite>The curious case of the MVD</cite></a>, buildingSMART International blog, 2019-12-12.</li>
     <li id="s11">F. Noardo, K. Arroyo Ohori, T. Krijnen, J. Stoter, <a href="https://www.mdpi.com/2076-3417/11/5/2232"><cite>An Inspection of IFC Models from Practice</cite></a>, Applied Sciences 11(5), 2232, 2021.</li>
