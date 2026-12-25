@@ -358,7 +358,7 @@ const byId=Object.fromEntries(D.C.map(c=>[c.id,c]));
 // The BEP Builder saves the project's levels per element type and stage here (same site, same browser).
 let PJ=null; try{PJ=JSON.parse(localStorage.getItem('openbep-lod-project')||'null')}catch(e){}
 const pjGrp=PJ&&PJ.cls&&(PJ.cls.includes('uf')?'uf':PJ.cls.includes('mf')?'mf':PJ.cls.includes('omni')?'oc':'');
-const st={el:(location.hash.slice(1)&&byId[location.hash.slice(1)])?location.hash.slice(1):'door', upto:'500', uses:new Set(), q:'', grp:pjGrp||'disc', ifc:false};
+const st={el:(location.hash.slice(1)&&byId[location.hash.slice(1)])?location.hash.slice(1):'door', upto:['100','200','300','350','400','500'].includes(new URLSearchParams(location.search).get('upto'))?new URLSearchParams(location.search).get('upto'):'500', uses:new Set(), q:'', grp:pjGrp||'disc', ifc:false};
 const lang=()=>document.documentElement.lang||'en';
 const tr=t=>{const L=lang(); if(L==='en'||typeof trText!=='function') return t; return trText(t,(window.OPENBEP_STRINGS||{})[L]||{},L)||t};
 const $=s=>document.querySelector(s);
@@ -435,7 +435,7 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   const gSec=grs.map(g=>`<p class="note"><span class="chip">${esc(g.m)}</span> <span>${esc(g.d)}</span></p>`).join('')+Object.values(D.RW||{}).filter(w=>Object.keys(w.rows||{}).some(o=>o===c.id||grs.some(g=>g.id===o))).map(w=>`<p class="note"><span class="chip">${esc(w.m)}</span> <span>${esc(w.d)}</span></p>`).join('');
   const pRows=(idRows.length?`<tr class="k"><td colspan="${nCol}">Identification and classification</td></tr>${idRows.map(pRow).join('')}`:'')+(other.length?`<tr class="k"><td colspan="${nCol}">Data, by the level it is first needed</td></tr>${other.map(pRow).join('')}`:'');
   $('#el').innerHTML=`<h2><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" style="width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;color:var(--accent);opacity:.85"><use href="/assets/icons.svg#i-lod"/></svg>${esc(c.n)}</h2>
-  <p class="meta"><span>Revit categories:</span> <span data-notr>${esc((c.rc||[]).join(', '))}</span></p>
+  ${(c.rc||[]).length?`<p class="meta"><span>Revit categories:</span> <span data-notr>${esc((c.rc||[]).join(', '))}</span></p>`:''}
   <p class="meta"><span>Uniformat II:</span> <span data-notr>${esc(c.uf.map(x=>cl('uf',x)).join(' · ')||'–')}</span></p>
   <p class="meta"><span>MasterFormat:</span> <span data-notr>${esc(c.mf.map(x=>cl('mf',x)).join(' · ')||'–')}</span></p>
   <p class="meta"><span>OmniClass:</span> <span data-notr>${esc((c.oc||[]).map(x=>cl('oc',x)).join(' · ')||'–')}</span>${st.ifc?` · <span>IFC:</span> <span data-notr>${esc(c.ifc)}</span>`:''}</p>
@@ -480,7 +480,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)
   if(b.id==='print') window.print()});
 $('#q').addEventListener('input',e=>{st.q=e.target.value; list()});
 $('#grp').addEventListener('change',e=>{st.grp=e.target.value; list()});
-$('#upto').addEventListener('change',e=>{st.upto=e.target.value; view()});
+$('#upto').addEventListener('change',e=>{st.upto=e.target.value; view(); const u=new URL(location.href); st.upto==='500'?u.searchParams.delete('upto'):u.searchParams.set('upto',st.upto); history.replaceState(null,'',u)}); // the level is kept in the address, so a link can be sent
 $('#ifc').addEventListener('change',e=>{st.ifc=e.target.checked; view()});
 document.addEventListener('change',e=>{if(e.target.matches('select[data-i18n-lang]')) setTimeout(list,50)});
 // Links to one element (#wall_exterior, from the BEP Builder) open the page at that element.

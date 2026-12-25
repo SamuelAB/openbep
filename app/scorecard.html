@@ -232,6 +232,12 @@ svg.spark .dot.ok{fill:var(--good)} svg.spark .dot.warn{fill:var(--warn)} svg.sp
 @media (min-width:980px){.sc-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;column-gap:28px;align-items:start}
   .sc-intro>.note{grid-area:a}.sc-intro>.rules{grid-area:c}.sc-intro>.sc-ill{grid-area:b;margin:0 0 16px;align-self:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#repDlg{width:min(900px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:var(--r);padding:0;background:var(--bg);color:var(--ink)}
+#repDlg::backdrop{background:rgba(10,15,25,.45)}
+.repbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--sunk);border-bottom:1px solid var(--line)}
+#repBody{padding:8px 20px 20px;font-size:14px}#repBody h2{font-size:20px;margin:14px 0 6px}#repBody h3{font-size:15px;margin:18px 0 6px}#repBody p{margin:6px 0}
+#repBody table{width:100%;border-collapse:collapse;font-size:13px}#repBody th,#repBody td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:normal}#repBody .tw{overflow-x:auto}
+@media print{body.printrep>*:not(#repDlg){display:none!important}body.printrep #repDlg{position:static;width:auto;max-height:none;border:0;overflow:visible}body.printrep .repbar{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/icons.css?v=7bc84630">
 <script src="../translations/strings.js"></script>
@@ -302,6 +308,7 @@ svg.spark .dot.ok{fill:var(--good)} svg.spark .dot.warn{fill:var(--warn)} svg.sp
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </div>
 
+<dialog id="repDlg" aria-label="Monthly report"><div class="repbar"><button class="btn primary" type="button" id="repPrint">Print or save as PDF</button><button class="btn" type="button" id="repSave">Save as Markdown</button><button class="btn" type="button" id="repClose">Close</button></div><div id="repBody" data-notr></div></dialog>
 <script>
 (function(){
 const KEY='canbim-scorecard-v1';
@@ -409,7 +416,7 @@ function render(){
     return `<tr><td class="kn">${esc(k.t)}<details class="kedit"><summary>Edit</summary><div class="ke"><select class="mini" data-kparty="${k.id}" aria-label="Party responsible">${pOpts(k.party)}</select> <button class="btn small danger" type="button" data-kdel="${k.id}" aria-label="Remove ${esc(k.t)}">Remove</button></div></details></td><td class="num kt"><span class="ml">Target</span>${k.hi?'≥':'≤'} ${esc(k.target)} ${esc(k.u)}</td><td class="kg"><span class="ml">Trend</span>${spark(k)}</td>
     <td class="num kv"><label class="ml" ${k.auto?'':`for="kv-${k.id}"`}>This month</label>${k.auto?`<span class="mono">${v??'–'}</span><div class="auto">from the decision log</div>`:`<input class="n" id="kv-${k.id}" type="number" step="any" inputmode="decimal" data-kval="${k.id}" value="${v??''}" aria-label="${esc(k.t)}, ${mLabel(m)}">`}</td>
     <td class="ks"><span class="ml">Status</span>${s?`<span class="pill ${s}">${{ok:'On target',warn:'Slipping',bad:'Off target'}[s]}</span>`:'<span class="pill na">No value</span>'}</td><td class="num ko"><span class="ml">Months off</span>${sk||''}</td><td class="kx"><span class="ml">Next step</span>${s==='bad'||(s==='warn'&&sk)?esc(lad[Math.min(3,sk)]):s==='warn'?'Ask for an explanation':s?'None':'Enter this month\'s value'}</td>
-    <td class="ke"><span class="ml">Evidence</span><select data-ksrc="${k.id}" aria-label="Evidence">${Object.entries(SRC).map(([a,b])=>`<option value="${a}" ${k.src===a?'selected':''}>${b}</option>`).join('')}</select></td></tr>`}).join('')}).join('')+((()=>{const un=K.filter(k=>!D.parties.some(p=>p.id===k.party));return un.length?`<tr class="grp"><td colspan="8">Unassigned</td></tr>`+un.map(k=>`<tr><td colspan="8">${esc(k.t)} <select data-kparty="${k.id}" aria-label="Party responsible"><option value="">Choose a party</option>${pOpts('')}</select></td></tr>`).join(''):''})()):`<tr><td colspan="8" class="empty">No commitments yet. Open a BEP project file to import its commitments, or add one below.</td></tr>`;
+    <td class="ke"><span class="ml">Evidence</span><select data-ksrc="${k.id}" aria-label="Evidence">${Object.entries(SRC).map(([a,b])=>`<option value="${a}" ${k.src===a?'selected':''}>${b}</option>`).join('')}</select></td></tr>`}).join('')}).join('')+((()=>{const un=K.filter(k=>!D.parties.some(p=>p.id===k.party));return un.length?`<tr class="grp"><td colspan="8">Unassigned</td></tr>`+un.map(k=>`<tr><td colspan="8">${esc(k.t)} <select data-kparty="${k.id}" aria-label="Party responsible"><option value="">Choose a party</option>${pOpts('')}</select></td></tr>`).join(''):''})()):`<tr><td colspan="8" class="empty">No commitments yet. Add one with the form “New commitment” below, or open a BEP project file to import its commitments.</td></tr>`;
   $('#kP').innerHTML=pOpts(D.parties[1]?D.parties[1].id:'owner');
   const fOpts=sel=>D.parties.filter(p=>p.kind!=='owner').map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.n)}</option>`).join('');
   $('#logRows').innerHTML=D.log.length?D.log.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')).map(x=>`<tr class="${LOGOPEN.has(x.id)?'open':''}"><td class="ld"><span class="ml">Submitted</span><input type="date" data-log="${x.id}" data-k="d" value="${esc(x.d)}" aria-label="Submitted"></td><td class="li"><span class="ml">Item</span><textarea rows="1" data-log="${x.id}" data-k="item" aria-label="Item">${esc(D.example?tS(x.item||''):x.item)}</textarea><button class="btn small mtog" type="button" data-logmore="${x.id}" aria-expanded="${LOGOPEN.has(x.id)}">${LOGOPEN.has(x.id)?'Fewer details':'More details'}</button></td><td class="lx"><span class="ml">From</span><select data-log="${x.id}" data-k="from" aria-label="From">${fOpts(x.from)}</select></td><td class="lx"><span class="ml">Owner responded</span><input type="date" data-log="${x.id}" data-k="resp" value="${esc(x.resp)}" aria-label="Owner responded">${x.d&&x.resp?`<div class="auto">${bizDays(x.d,x.resp)} working days</div>`:x.d?'<div class="auto">Waiting</div>':''}</td><td class="lo"><span class="ml">Outcome</span><select data-log="${x.id}" data-k="out" aria-label="Outcome">${Object.entries(OUT).map(([a,b])=>`<option value="${a}" ${x.out===a?'selected':''}>${b}</option>`).join('')}</select></td><td class="lx"><span class="ml">Revision caused by</span><select data-log="${x.id}" data-k="cause" aria-label="Revision caused by">${Object.entries(CAUSE).map(([a,b])=>`<option value="${a}" ${x.cause===a?'selected':''}>${b}</option>`).join('')}</select></td><td class="lx"><button class="btn small danger" type="button" data-logdel="${x.id}" aria-label="Remove submission">Remove</button></td></tr>`).join(''):`<tr><td colspan="7" class="empty">No submissions logged yet.</td></tr>`;
@@ -447,6 +454,12 @@ function mergeBep(old,nu){if(!old||!old.fromBep||(old.project||{}).name!==nu.pro
 async function saveFile(name,data){try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null; if(dl){await dl.save({filename:name,data}); $('#msg').textContent='Saved.'; return}}catch(e){if(e&&e.code==='declined'){$('#msg').textContent='Not saved.';return}}
   try{const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:/\.json$/.test(name)?'application/json':'text/markdown'})); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); $('#msg').textContent='Saved.'}
   catch(e){$('#msg').textContent='Saving is not available in this view.'}}
+// The monthly report on screen: the same Markdown the file holds, drawn as headings, paragraphs and tables, ready to print.
+function mdHtml(md){const out=[]; let tb=null; const fl=()=>{if(tb){out.push('<div class="tw"><table><thead><tr>'+tb[0].map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+tb.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');tb=null}};
+  md.split('\n').forEach(l=>{if(/^\|/.test(l)){if(/^\|\s*-{3}/.test(l)) return; (tb=tb||[]).push(l.replace(/^\||\|\s*$/g,'').split('|').map(c=>c.trim())); return} fl();
+    if(/^# /.test(l)) out.push('<h2>'+esc(l.slice(2))+'</h2>'); else if(/^## /.test(l)) out.push('<h3>'+esc(l.slice(3))+'</h3>'); else if(/^- /.test(l)) out.push('<p class="li">• '+esc(l.slice(2))+'</p>'); else if(l.trim()) out.push('<p>'+esc(l)+'</p>')}); fl(); return out.join('')}
+function showReport(){const r=report(), d=$('#repDlg'); $('#repBody').innerHTML=mdHtml(r.text); if(d.showModal) d.showModal(); else d.setAttribute('open',''); d.scrollTop=0}
+addEventListener('afterprint',()=>document.body.classList.remove('printrep'));
 function report(){const m=D.cur, V=verdict(m), L=[], add=(...x)=>L.push(...x), slug=(D.project.name||'project').replace(/[^\w-]+/g,'-'), T=tS, cell=v=>String(v??'').replace(/\|/g,'/').replace(/\n/g,' ');
   // The report is written in the page's language: every fixed sentence goes through the same dictionary as the screen.
   add(`# ${T('BIM scorecard: [p]',{p:T(D.project.name||'')})}`,T('Month: [m] · Generated [d] with the OpenBEP Project Scorecard',{m:mLabel(m),d:new Date().toISOString().slice(0,10)}),'');
@@ -478,7 +491,10 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='exBtn'||t.id==='blankBtn'){if(pending!==t){pending=t;const l=t.textContent;t.dataset.l=l;t.textContent='Replace this scorecard? Click again';t.classList.add('danger');setTimeout(()=>{if(pending===t){pending=null;t.textContent=l;t.classList.remove('danger')}},4000);return}
     pending=null;t.textContent=t.dataset.l;t.classList.remove('danger');D=t.id==='exBtn'?example():blank();save();render();return}
   if(t.id==='saveBtn'){saveFile(`scorecard-${(D.project.name||'project').replace(/[^\w-]+/g,'-')}.json`,JSON.stringify(D,null,1));return}
-  if(t.id==='reportBtn'){const r=report();saveFile(r.name,r.text);return}
+  if(t.id==='reportBtn'){showReport();return}
+  if(t.id==='repSave'){const r=report();saveFile(r.name,r.text);return}
+  if(t.id==='repPrint'){document.body.classList.add('printrep');window.print();return}
+  if(t.id==='repClose'){$('#repDlg').close();return}
   if(t.id==='addLog'){D.log.push({id:uid(),d:new Date().toISOString().slice(0,10),item:'',from:(D.parties.find(p=>p.kind!=='owner')||{}).id||'',resp:'',out:'',cause:''});save();render();return}
   if(t.id==='undoBtn'&&undo){clearTimeout(undo.tm); undo.fn(); undo=null; $('#toast').hidden=true; save(); render(); return}
   if(t.dataset.logmore){const id=t.dataset.logmore; LOGOPEN.has(id)?LOGOPEN.delete(id):LOGOPEN.add(id); render(); return}

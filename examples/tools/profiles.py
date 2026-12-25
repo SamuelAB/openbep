@@ -250,10 +250,10 @@ def add_person(P, firm, role, pct, skill='inter', yrs=7):
 
 def civil_en(P):
     """The site and utilities have an author of their own."""
-    n = add_firm(P, 'Civil engineer', t3('en', 'Civil engineer (example)', 'Firme de génie civil (exemple)', '土木エンジニア（例）'),
+    n = add_firm(P, 'Civil engineer', t3('en', 'Civil engineer (example)', 'Firme de génie civil (exemple)', '土木設計者（例）'),
                  t3('en', 'Site grading, drainage, underground services', 'Nivellement du site, drainage, services enfouis', '敷地造成、排水、埋設設備'), 'CIVIL', 'civil3d')
     TM['fr'].setdefault('Civil engineer', 'Ingénieur civil')
-    TM['ja'].setdefault('Civil engineer', '土木エンジニア')
+    TM['ja'].setdefault('Civil engineer', '土木設計者')
     P['resp']['civil'] = {'des': n, 'con': n}
     add_person(P, n, 'coord', 25)
     add_person(P, n, 'mod', 50)
