@@ -348,6 +348,11 @@ PR = {
 }
 
 
+# What the gallery card of an example says about its people; staff() must not repair it (examples/tools/check_stories.py checks both ways).
+NO_COORD = {'electricite-poste': (2,), 'transports-pont': (1,)}   # "has modellers but no BIM coordinator": the firm's index
+COORD_PCT = {('promoteur-tour', 2): 15}                          # "only 6 hours a week of BIM coordination"
+
+
 def staff(P, ex):
     """Weekly hours that answer the plan's own estimate, instead of one team's hours copied everywhere.
 
@@ -371,7 +376,7 @@ def staff(P, ex):
     have = {str(x['firm']) for x in ppl if x['role'] == 'coord'}
     if ex != 'us-retail-store':
         for i in range(len(P['firms'])):
-            if share(i, 'des') and str(i) not in have:
+            if share(i, 'des') and str(i) not in have and i not in NO_COORD.get(ex, ()):
                 add_person(P, i, 'coord', 10)
     for x in ppl:
         if x['firm'] == 'c' and x['role'] == 'scan':   # the surveyor works for the civil or survey firm, not for a contractor yet to be named
@@ -382,6 +387,9 @@ def staff(P, ex):
     for x in list(ppl):
         if x['role'] != 'coord' or (ex, x['skill']) == ('css-ecole', 'junior'):   # the story: one day a week
             continue
+        if (ex, x['firm']) in COORD_PCT:   # the story: this firm gives too few hours
+            x['pct'] = COORD_PCT[(ex, x['firm'])]
+            continue
         s = share(x['firm'], 'des')
         if ex == 'us-retail-store' and x['firm'] == 0:   # the story: the architect coordinates for the engineers too
             s += share(1, 'des') + share(2, 'des')
@@ -391,6 +399,18 @@ def staff(P, ex):
             add_person(P, x['firm'], 'coord', up(h / 2))
             h /= 2
         x['pct'] = up(h) if s else 20   # the builder's own coordinator checks the others
+    if ex in NO_COORD or any(k[0] == ex for k in COORD_PCT):
+        # The hours the short firm does not give are carried by the lead firm's coordinators, so the plan still covers its own estimate.
+        short = 1.1 * (need.get('coord', 0) + extra) - sum(x['pct'] * hrs / 100 for x in ppl if x['role'] == 'coord')
+        lead = [x for x in ppl if x['role'] == 'coord' and x['firm'] == 0]
+        while short > 0 and lead:
+            for x in lead:
+                add = min(100 - x['pct'], up(short / len(lead), 5))
+                x['pct'] += add
+                short -= add * hrs / 100
+            if short > 0:
+                add_person(P, 0, 'coord', 5)
+                lead = [ppl[-1]]
     for r in {x['role'] for x in ppl} - {'coord', 'mod'}:
         who = [x for x in ppl if x['role'] == r]
         tot = sum(x['pct'] for x in who) or 1

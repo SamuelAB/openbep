@@ -222,7 +222,15 @@ def check_claims(ex, P_en, sheet):
     for rx, j in PLACES:
         if re.search(rx, ex.get('en_title') or ex['title']) and P_en.get('project', {}).get('juris') not in (j, None) and j != 'qc':
             say('ERROR', i, 'claims', f"title names {re.search(rx, ex.get('en_title') or ex['title']).group()} but the plan's jurisdiction is {P_en['project'].get('juris')}")
-    roles = collections.Counter(x.get('role') for x in P_en.get('people', []))
+    ppl = P_en.get('people', [])
+    if re.search(r'no BIM coordinator', text, re.I):
+        staffed = {x.get('firm') for x in ppl if x.get('role') == 'mod'}
+        if staffed and all(any(y.get('role') == 'coord' and y.get('firm') == f for y in ppl) for f in staffed):
+            say('ERROR', i, 'claims', "card says a firm has 'no BIM coordinator' but every firm with modellers has one")
+    m = re.search(r'only (\d+) hours a week of BIM coordination', text, re.I)
+    if m and not any(x.get('role') == 'coord' and abs(x.get('pct', 0) * 0.375 - int(m.group(1))) <= 2 for x in ppl):
+        say('ERROR', i, 'claims', f"card says '{m.group()}' but no coordinator in the plan has about that many hours")
+    roles = collections.Counter(x.get('role') for x in ppl)
     for m in re.finditer(r'\b(one|two|three|four|five|six|\d+) (BIM coordinators?|BIM managers?|design firms|firms)\b', text, re.I):
         n = NUM.get(m.group(1).lower()) or int(m.group(1))
         what = m.group(2).lower()

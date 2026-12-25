@@ -1241,6 +1241,10 @@ def sheet_of(ex, L):
     return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
 
 
+# BIM uses a plan may leave out. The others (existing information, authoring, drawings...) are required by the Builder from the project itself.
+OPTIONAL_USES = {'vr', 'energy', 'space', 'code', 'monitor', 'security', 'viz', 'commission', 'maint', 'interfaces', 'sched', 'qto', 'prefab', 'program'}
+
+
 def build():
     files = {}
     for ex in EXAMPLES:
@@ -1250,6 +1254,10 @@ def build():
         P['lang'] = ex['lang']
         P['country'] = ex.get('country') or 'ca'
         profiles.apply(P, ex['id'])   # its own dates, team, money, codes and element rows
+        # Nothing left from a BIM use the plan does not have: its deliverable text, inherited from the base plan, goes.
+        on = {k.split('.')[0] for k, v in (P.get('opts') or {}).items() if v}
+        for u in [u for u in (P.get('ud') or {}) if u not in on and u in OPTIONAL_USES]:
+            del P['ud'][u]
         # A due milestone must be one the plan uses: 'Existing conditions model accepted' is only on for a renovation (the Builder's own order: exist, concept, start).
         if not P['project'].get('renovation'):
             for d in (P.get('ud') or {}).values():
