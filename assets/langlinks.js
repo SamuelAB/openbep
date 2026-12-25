@@ -162,6 +162,10 @@
     if(!bar){bar=nav; document.body.insertBefore(nav,document.body.firstChild)}
     foot(l,key); next(l,key);
     // On a phone the links scroll sideways: the edge fades, with an arrow, as long as there is more to the right.
+    // The arrow is a real button: a tap scrolls the links instead of opening the half-hidden link under it.
+    var mb=document.createElement('button'); mb.type='button'; mb.className='ob-morebtn';
+    mb.setAttribute('aria-label',({en:'More links',fr:'Autres liens',ja:'その他のリンク'})[l]||'More links');
+    mb.addEventListener('click',function(){links.scrollBy({left:Math.max(120,links.clientWidth*0.7),behavior:'smooth'})}); inn.appendChild(mb);
     var hint=function(){inn.classList.toggle('ob-more',links.scrollWidth-links.clientWidth-links.scrollLeft>8)};
     links.addEventListener('scroll',hint,{passive:true}); nav._hint=hint; setTimeout(hint,0); setTimeout(hint,600);
     tidy()}

@@ -1,12 +1,12 @@
 {
  "example": false,
  "weights": {
-  "method": 25,
+  "method": 20,
   "team": 25,
   "capacity": 15,
   "handover": 15,
   "interfaces": 20,
-  "ai": 0
+  "ai": 5
  },
  "need": {},
  "lod": {
@@ -1249,7 +1249,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "各受け渡し前に、共有モデルから機密区域が除かれていることを確認",
    "cont": "",
    "fmts": {
     "native": true
@@ -1259,13 +1259,15 @@
    "tool": "1976年の図面と2009年・2014年の更新図を点群と照合して確認",
    "by": "f0",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "各資料を判読性、網羅範囲、抜き取り精度で評価し、発注者が承認"
   },
   "exist": {
    "tool": "駅全体を夜間にレーザースキャンし、既存状況モデルを作成",
    "by": "surveyor",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "モデル化した要素を計画書記載の許容差で現地抜き取り確認"
   }
  },
  "kpiA": {
@@ -1284,7 +1286,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "bidDue": "2028-09-22",
+  "qDue": "2028-09-12"
  },
  "coreEl": false,
  "elUse": {

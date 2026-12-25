@@ -418,6 +418,42 @@ def staff(P, ex):
             x['pct'] = up(1.1 * need[r] * x['pct'] / tot, 5 if r in ('sec', 'code', 'viz') else 10) if r in need else min(x['pct'], 10)
 
 
+# Building assets in the Builder (ASSETS, group 'building'); any other asset always shows the interface criterion.
+BUILDING_ASSETS = {'school', 'hospital', 'office', 'housing', 'residential', 'retail', 'justice', 'lab', 'culture', 'station',
+                   'airportb', 'industrialb', 'datacentre', 'telecom'}
+
+
+def fix_weights(P):
+    """Bid points of the criteria the Builder shows (step 12) add up to 100, and AI use is scored.
+
+    The interface criterion only shows for an interfaces or commissioning use, or a non-building asset; points left on a
+    hidden criterion would make step 12 total 90. Hidden points go to AI use first (at least 5), then to the approach."""
+    W = P.get('weights')
+    if not W:
+        return
+    opts = P.get('opts') or {}
+    inter = any(v and k.split('.')[0] in ('interfaces', 'commission') for k, v in opts.items()) \
+        or P['project'].get('asset') not in BUILDING_ASSETS
+    if not inter and W.get('interfaces'):
+        W['ai'] = W.get('ai', 0) + W['interfaces']
+        W['interfaces'] = 0
+    if W.get('ai', 0) < 5:
+        need = 5 - W.get('ai', 0)
+        big = max((k for k in W if k != 'ai'), key=lambda k: W[k])
+        W[big] -= need
+        W['ai'] = 5
+    ms = P.get('ms') or {}
+    if ms.get('award') and not (P.get('tender') or {}).get('bidDue'):   # the call for bids closes 3 weeks before award
+        import datetime as _d
+        aw = _d.date.fromisoformat(ms['award'])
+        T = P.setdefault('tender', {})
+        T['bidDue'] = (aw - _d.timedelta(days=21)).isoformat()
+        T['qDue'] = (aw - _d.timedelta(days=31)).isoformat()
+    if W.get('ai', 0) > 15:   # more than 15 points on AI would be odd; spread the rest back to the approach
+        W['method'] += W['ai'] - 10
+        W['ai'] = 10
+
+
 def apply(P, ex):
     """Gives example `ex` its own schedule, team, money, identifiers and element rows."""
     pr = PR.get(ex)
