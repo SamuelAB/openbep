@@ -385,7 +385,7 @@ function code(c){return st.grp==='uf'?(c.uf[0]||'').slice(0,5):st.grp==='mf'?(c.
 function list(){const q=st.q.toLowerCase();
   const hit=c=>!q||[c.n,tr(c.n),c.ifc,...(c.rc||[]),...c.uf,...c.mf,...(c.oc||[]),...['uf','mf','oc'].flatMap(k=>(c[k]||[]).map(x=>CT[k].get(x)||''))].join(' ').toLowerCase().includes(q);
   $('#list').innerHTML=groups().map(([k,h,els])=>{els=els.filter(hit); if(!els.length) return '';
-    return `${h?`<div class="g">${Array.isArray(h)?`<span data-notr>${esc(h[0])}</span> <span>${esc(h[1])}</span>`:esc(h)}</div>`:''}<ul>${els.map(c=>`<li><button type="button" data-el="${c.id}" aria-current="${c.id===st.el}">${code(c)?`<span class="mono tag" data-notr>${esc(code(c))}</span> `:''}${esc(c.n)}</button></li>`).join('')}</ul>`}).join('')||'<p class="note">No element type matches.</p>'}
+    return `${h?`<div class="g">${Array.isArray(h)?`<span data-notr>${esc(h[0])}</span> <span>${esc(h[1])}</span>`:esc(h)}</div>`:''}<ul>${els.map(c=>`<li><button type="button" data-el="${c.id}" aria-current="${c.id===st.el}">${code(c)?`<span class="mono tag" data-notr>${esc(code(c))}</span> `:''}${esc(c.n)}</button></li>`).join('')}</ul>`}).join('')||`<p class="note">No element type matches.</p><p class="note"><a href="../parameters/${lang()==='en'?'':lang()+'/'}?q=${encodeURIComponent(st.q)}">Search the parameter names instead</a></p>`}
 
 const useOk=u=>!st.uses.size||u.some(x=>st.uses.has(x));
 // A requirement no BIM use asks is optional: the owner switches it on in the BEP Builder.

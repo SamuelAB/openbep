@@ -1362,6 +1362,7 @@ function filter(){
   const u=new URL(location.href); [['q',$('#q').value.trim()],['cat',cat],['lod',lv],['region',rg],['set',sc],['optional',op],['by',mode==='aff'?'':mode],['mat',mclass]].forEach(([k,v])=>v?u.searchParams.set(k,v):u.searchParams.delete(k));
   if(u.href!==location.href) history.replaceState(null,'',u);
   $('#qn').textContent=words.length?(hits===1?t('1 match across all lists'):t('{1} matches across all lists',hits)):'';
+  if(PG==='names'&&words.length&&!hits){const l=document.createElement('a'); l.href=location.pathname.replace('/names/','/parameters/')+'?q='+encodeURIComponent($('#q').value.trim()); l.textContent=t('Search the parameter names instead'); l.style.marginLeft='8px'; $('#qn').append(l)}
   piPut();
 }
 // A drawing of what each parameter means (assets/param-drawings.json, built by names/drawings/build.js), above its label.
