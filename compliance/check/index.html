@@ -37,6 +37,7 @@ button,select,input{font:inherit;color:inherit}
 .top h1:before{content:'/';margin-right:10px;opacity:.5}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-left:auto}
 .top nav a{color:#c8e2f4;text-decoration:none}.top nav a:hover{text-decoration:underline}
+.top select[data-i18n-lang]{background:transparent;color:var(--on-bar);border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:5px 8px;font-size:13px;min-height:0}.top select[data-i18n-lang] option{color:#111;background:#fff}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px 48px}
 .lead{padding:18px 0 4px;max-width:760px}
 .lead .t{font-size:22px;font-weight:700;line-height:1.25}
@@ -89,18 +90,19 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
   table.files tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
   table.files td{border:0;padding:0}
   table.files td.fn{grid-column:1 / -1}
-  table.files td[data-l]:before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  table.files td[data-head]:before{content:attr(data-head);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 }
 </style>
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
 
 <header class="top"><div class="in">
-  <a class="home" href="../../" title="OpenBEP home">OpenBEP</a><h1>Check your own model</h1>
+  <a class="home" href="../../" data-notr>OpenBEP</a><h1>Check your own model</h1>
   <nav aria-label="OpenBEP pages">
     <a href="../../">Home</a>
     <a href="../../app/bep-builder.html">BEP Builder</a>
     <a href="../">Compliance over time</a>
     <a href="../model/">Compliance in the model</a>
+    <select data-i18n-lang data-notr aria-label="Language"></select>
   </nav>
 </div></header>
 
@@ -165,11 +167,11 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
       <div>
         <h3>A snapshot (OpenBEP add-in)</h3>
         <ol>
-          <li>On the OpenBEP tab in Revit, press <b>Export snapshot</b>.</li>
+          <li>On the OpenBEP tab in Revit, press <b data-notr>Export snapshot</b>.</li>
           <li>Pick the plan's requirement file, a folder and this model's role code.</li>
-          <li>Drop the <code>.snapshot.json</code> here. It is small (about 1 MB per 10,000 elements) and holds only what the plan asks.</li>
+          <li>Drop the <code data-notr>.snapshot.json</code> here. It is small (about 1 MB per 10,000 elements) and holds only what the plan asks.</li>
         </ol>
-        <p class="note">How the add-in reads the model: <a href="https://github.com/SamuelAB/openbep/blob/main/revit-addin/OpenBepSync/README.md#export-snapshot">add-in guide</a>. Both files give the same numbers for the same model; the rules are in <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/SNAPSHOT.md">SNAPSHOT.md</a>.</p>
+        <p class="note">How the add-in reads the model: <a href="https://github.com/SamuelAB/openbep/blob/main/revit-addin/OpenBepSync/README.md#export-snapshot">add-in guide</a>. Both files give the same numbers for the same model; the rules are in <a href="https://github.com/SamuelAB/openbep/blob/main/compliance/SNAPSHOT.md" data-notr>SNAPSHOT.md</a>.</p>
       </div>
     </div>
     <p class="note" style="margin-top:12px">OpenBEP writes the plan; it does not certify models. This page counts, element by element, which values the plan asks for are filled, with the same rules as the BEP Builder's "Check a model now". VIM Server or any other platform can run the same check on the same files.</p>
@@ -181,9 +183,9 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
       <div>
         <h3>In VIM Flex</h3>
         <ol>
-          <li>Once, add the OpenBEP workflow: download <a href="../../vim-flex/OpenBEP/OpenBEP.vxwf" download>OpenBEP.vxwf</a>, <a href="../../vim-flex/OpenBEP/index.html" download="index.html">index.html</a> and <a href="../../vim-flex/OpenBEP/openbep-flex.js" download>openbep-flex.js</a> into a folder named <code>OpenBEP</code>, inside the user workflows folder that <b>Workflows › Manage Workflows</b> shows. Restart VIM Flex or rescan.</li>
+          <li>Once, add the OpenBEP workflow: download <a href="../../vim-flex/OpenBEP/OpenBEP.vxwf" download data-notr>OpenBEP.vxwf</a>, <a href="../../vim-flex/OpenBEP/index.html" download="index.html" data-notr>index.html</a> and <a href="../../vim-flex/OpenBEP/openbep-flex.js" download data-notr>openbep-flex.js</a> into a folder named <code data-notr>OpenBEP</code>, inside the user workflows folder that <b data-notr>Workflows › Manage Workflows</b> shows. Restart VIM Flex or rescan.</li>
           <li>After a check here, press <b>Results for VIM Flex</b>.</li>
-          <li>In VIM Flex, open the same .vim, then <b>Workflows › OpenBEP compliance</b> and <b>Open results…</b>. Each element turns green (every check met), yellow (half or more) or red; click a category, level or check to select its elements in 3D.</li>
+          <li>In VIM Flex, open the same .vim, then <b data-notr>Workflows › OpenBEP compliance</b> and <b data-notr>Open results…</b>. Each element turns green (every check met), yellow (half or more) or red; click a category, level or check to select its elements in 3D.</li>
         </ol>
         <p class="note">User workflows need a VIM Flex Pro licence. Nothing goes online: VIM Flex reads the file from your disk. Source and details: <a href="https://github.com/SamuelAB/openbep/tree/main/vim-flex">vim-flex on GitHub</a>.</p>
       </div>
@@ -192,9 +194,9 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
         <ol>
           <li>After a check here, press <b>Table for Excel or Power BI</b>.</li>
           <li>You get one line per element: Revit element id, model, workset, category, family, type, level, how many of the plan's checks apply and are met, and which are missing.</li>
-          <li>Join it to your other data on <b>ElementId</b> and <b>Model</b> (the Revit document title). VIM Flex's element export carries the same two.</li>
+          <li>Join it to your other data on <b data-notr>ElementId</b> and <b data-notr>Model</b> (the Revit document title). VIM Flex's element export carries the same two.</li>
         </ol>
-        <p class="note">VIM Flex's own <b>Export CSV…</b> in the OpenBEP workflow writes the same table.</p>
+        <p class="note">VIM Flex's own <b data-notr>Export CSV…</b> in the OpenBEP workflow writes the same table.</p>
       </div>
     </div>
   </section>
@@ -208,10 +210,17 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
 <script src="../series.js"></script>
 <script src="store.js"></script>
 <script src="../../vim-flex/OpenBEP/openbep-flex.js"></script>
+<script src="../../translations/strings.js"></script>
+<script src="../../translations/i18n.js"></script>
 <script>
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Language (translations/i18n.js). Names from the person's files (plan, files, fingerprints, dates) are listed in OPENBEP_TOKENS:
+// a sentence is translated whatever name it carries, and a name is translated only when the dictionary has it.
+const TOK=window.OPENBEP_TOKENS=new Set(),tk=x=>(x&&TOK.add(String(x)),x);
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-i18n-lang]')){const u=new URLSearchParams(location.search);u.set('lang',e.target.value);location.search='?'+u}});
+const LOC={fr:'fr-CA',ja:'ja-JP'}[window.openbepLang?window.openbepLang():'en']||'en-CA';
 const fmt=n=>Number(n).toLocaleString('en-CA');
 const S={live:null,F:null,plan:'',files:[],seq:0};
 const day=iso=>String(iso||'').slice(0,10);
@@ -224,7 +233,7 @@ const fromLocal=v=>{const d=new Date(v);return isNaN(d)?null:d.toISOString()};
 try{const bc=new BroadcastChannel('openbep-live'); bc.onmessage=ev=>{if(ev.data&&ev.data.type==='plan'&&ev.data.input){try{localStorage.setItem('openbep-live-input',JSON.stringify(ev.data.input))}catch(e){} const had=!!S.live; planUi(); if(!had&&S.live) pickPlan()}}; bc.postMessage({type:'hello'})}catch(e){}
 function readLive(){try{const x=JSON.parse(localStorage.getItem('openbep-live-input'));return x&&x.format==='openbep-live-input'&&x.F?x:null}catch(e){return null}}
 function planUi(){S.live=readLive();const box=$('#planOpts');
-  box.innerHTML=S.live?`<label class="opt"><input type="radio" name="plan" value="live" id="pLive"><span><b>The plan open in your BEP Builder</b><br><span class="note">${esc(S.live.plan.name||'Untitled plan')}, saved ${esc(new Date(S.live.made).toLocaleString('en-CA').replace(/\.$/,''))}. Its milestones, dates, firms and role codes are used.</span></span></label>`
+  box.innerHTML=S.live?`<label class="opt"><input type="radio" name="plan" value="live" id="pLive"><span><b>The plan open in your BEP Builder</b><br><span class="note">${esc(S.live.plan.name?tk(S.live.plan.name):'Untitled plan')}, saved ${esc(tk(new Date(S.live.made).toLocaleString(LOC).replace(/\.$/,'')))}. Its milestones, dates, firms and role codes are used.</span></span></label>`
     :`<p class="note" style="margin:6px 0 0">No plan is open in the <a href="../../app/bep-builder.html">BEP Builder</a> in this browser. Open your plan there (it saves as you go) and come back, or use the plan's requirement file below.</p>`;
   const l=$('#pLive');if(l){l.onchange=pickPlan;if(!S.plan){l.checked=true;pickPlan()}}}
 function pickPlan(){const v=(document.querySelector('input[name=plan]:checked')||{}).value||'';S.plan=v;
@@ -235,11 +244,11 @@ $('#reqIn').onchange=e=>{const f=e.target.files[0];if(!f) return;f.text().then(t
   S.reqF=x;$('#pFile').checked=true;pickPlan()})};
 function planMsg(t){$('#planMsg').textContent=t}
 function planDone(){const F=S.F;$('#s1').classList.toggle('done',!!F);
-  planMsg(F?`${F.plan.name||'Plan'}: ${F.elementTypes.filter(t=>t.on!==false).length} element types, ${F.milestones.length} milestones${F.plan.fingerprint?', fingerprint '+F.plan.fingerprint:''}.`:'');
+  planMsg(F?`${F.plan.name?tk(F.plan.name):'Plan'}: ${F.elementTypes.filter(t=>t.on!==false).length} element types, ${F.milestones.length} milestones${F.plan.fingerprint?', fingerprint '+tk(F.plan.fingerprint):''}.`:'');
   const sel=$('#msSel'),keep=sel.value;sel.innerHTML='<option value="">The plan\'s dates (by export date)</option>'+(F?F.milestones.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.date?' ('+esc(m.date)+')':''}</option>`).join(''):'');
   if(F&&[...sel.options].some(o=>o.value===keep)) sel.value=keep;
   if(F&&!F.milestones.some(m=>m.date)&&!sel.value) sel.value=F.milestones[F.milestones.length-1].id;
-  roleList();files();ready()}
+  F&&F.milestones.forEach(m=>tk(m.name));roleList();files();ready()}
 // Role codes of the plan, for the role pickers.
 function planRoles(){if(S.plan==='live'){const P=S.live.phases||{},out=[];[P.design,P.construction].filter(Boolean).forEach(p=>p.plan.roles.forEach(r=>{if(!out.some(x=>x.code===r.code)) out.push(r)}));return out}return []}
 function roleList(){let d=$('#roleCodes');if(!d){d=document.createElement('datalist');d.id='roleCodes';document.body.appendChild(d)}
@@ -260,10 +269,10 @@ function addFiles(list){for(const f of list){const id=++S.seq;
   files();ready()}
 function files(){const tb=$('#files tbody');$('#files').hidden=!S.files.length;$('#s2').classList.toggle('done',S.files.some(x=>x.state==='ok'));
   tb.innerHTML=S.files.map(x=>`<tr data-id="${x.id}">
-    <td class="fn"><span class="kind ${x.kind==='vim'?'vim':''}">${x.kind==='vim'?'.vim':x.kind==='snapshot'?'snapshot':'?'}</span> ${esc(x.name)}${x.state==='bad'?`<br><span style="color:var(--bad)">${esc(x.err)}</span>`:x.state==='reading'?' <span class="busy" aria-label="Reading"></span>':''}${x.count!=null?`<br><span class="note">${fmt(x.count)} elements</span>`:''}</td>
-    <td data-l="Model">${esc(x.title||'')}</td>
-    <td data-l="Role">${x.state==='ok'?`<input class="role${x.role?'':' need'}" list="roleCodes" placeholder="ARCH" value="${esc(x.role)}" aria-label="Role code of ${esc(x.name)}" data-k="role">`:''}</td>
-    <td data-l="Exported">${x.state==='ok'?`<input type="datetime-local" value="${esc(toLocal(x.exported))}" aria-label="Export date of ${esc(x.name)}" data-k="exported">`:''}</td>
+    <td class="fn"><span class="kind ${x.kind==='vim'?'vim':''}">${x.kind==='vim'?'.vim':x.kind==='snapshot'?'snapshot':'?'}</span> <span data-notr>${esc(tk(x.name))}</span>${x.state==='bad'?`<br><span style="color:var(--bad)">${esc(x.err)}</span>`:x.state==='reading'?' <span class="busy" aria-label="Reading"></span>':''}${x.count!=null?`<br><span class="note">${fmt(x.count)} elements</span>`:''}</td>
+    <td data-head="Model" ><span data-notr>${esc(x.title||'')}</span></td>
+    <td data-head="Role">${x.state==='ok'?`<input class="role${x.role?'':' need'}" list="roleCodes" placeholder="ARCH" value="${esc(x.role)}" aria-label="Role code of ${esc(x.name)}" data-k="role">`:''}</td>
+    <td data-head="Exported">${x.state==='ok'?`<input type="datetime-local" value="${esc(toLocal(x.exported))}" aria-label="Export date of ${esc(x.name)}" data-k="exported">`:''}</td>
     <td><button class="btn" type="button" data-rm="${x.id}" aria-label="Remove ${esc(x.name)}">Remove</button></td></tr>`).join('');
   fileMsg()}
 // One line that never comes and goes while typing, so the Check button never moves under the pointer.
@@ -299,10 +308,10 @@ $('#runBtn').onclick=async()=>{const F=S.F,ok=S.files.filter(x=>x.state==='ok');
   try{
     const items=[];
     for(const x of ok){
-      if(x.kind==='vim'){status(`<p class="note"><span class="busy"></span> Reading ${esc(x.name)}…</p>`);await new Promise(r=>setTimeout(r,20));
+      if(x.kind==='vim'){status(`<p class="note"><span class="busy"></span> Reading ${esc(tk(x.name))}…</p>`);await new Promise(r=>setTimeout(r,20));
         try{const r=await readVim(x,F);r.snaps.forEach(s=>{s.document.role=x.role});items.push({x,snaps:r.snaps,buf:r.buf})}catch(e){errs.push(String(e.message||e))}}
       else {const s=JSON.parse(JSON.stringify(x.snap));s.document.role=x.role;s.exported=x.exported;
-        if(F.plan.fingerprint&&s.plan&&s.plan.fingerprint&&s.plan.fingerprint!==F.plan.fingerprint) errs.push(`${x.name} was exported with another version of the plan (fingerprint ${s.plan.fingerprint}, this plan ${F.plan.fingerprint}). It is checked against this plan anyway; values the add-in did not read count as empty.`);
+        if(F.plan.fingerprint&&s.plan&&s.plan.fingerprint&&s.plan.fingerprint!==F.plan.fingerprint) errs.push(`${x.name} was exported with another version of the plan (fingerprint ${tk(s.plan.fingerprint)}, this plan ${tk(F.plan.fingerprint)}). It is checked against this plan anyway; values the add-in did not read count as empty.`);
         items.push({x,snaps:[s]})}}
     if(!items.length) throw new Error('No model file could be read.');
     status(`<p class="note"><span class="busy"></span> Checking ${fmt(items.reduce((a,i)=>a+i.snaps.reduce((b,s)=>b+s.elements.length,0),0))} elements against the plan…</p>`);await new Promise(r=>setTimeout(r,20));
@@ -327,11 +336,11 @@ $('#runBtn').onclick=async()=>{const F=S.F,ok=S.files.filter(x=>x.state==='ok');
   finally{ready()}};
 function showResult(series,errs,has3d,items,elements){const v=[...series.versions].reverse().find(x=>x.state==='checked'),ms=series.plan.milestones.find(m=>m.id===(v&&v.milestone));
   const cards=v?Object.entries(v.byRole).map(([c,r])=>{const p=r.required?100*r.met/r.required:100,w=r.required?100*r.wrong/r.required:0,rl=series.plan.roles.find(x=>x.code===c)||{};
-    return `<div class="f"><div class="c">${esc(c)}${rl.firm?` <span class="note">${esc(rl.firm)}</span>`:''}</div><div class="p">${p.toFixed(1)} %</div><div class="bar" aria-hidden="true"><i style="width:${p}%;background:var(--st-ok)"></i><i style="width:${w}%;background:var(--st-part)"></i></div>
+    return `<div class="f"><div class="c"><span data-notr>${esc(c)}</span>${rl.firm?` <span class="note" data-notr>${esc(rl.firm)}</span>`:''}</div><div class="p">${p.toFixed(1)} %</div><div class="bar" aria-hidden="true"><i style="width:${p}%;background:var(--st-ok)"></i><i style="width:${w}%;background:var(--st-part)"></i></div>
       <div class="note">${fmt(r.met)} of ${fmt(r.required)} required values filled${r.wrong?`, ${fmt(r.wrong)} with a placeholder`:''} · ${fmt(r.elements)} elements</div></div>`}).join(''):'';
   const rules=v?series.rules.map(r=>{const x=v.rules[r.id];if(!x) return ''; const lim=+r.limit, met=r.limit==null||isNaN(lim)?x.pass:r.direction==='higherIsBetter'?+x.value>=lim:r.direction==='lowerIsBetter'?+x.value<=lim:x.pass, mk=!x.pass?'✗':met?'✓':'–'; /* a value that misses the limit but passes is not required yet at this date */
-    return `<li>${mk} ${esc(r.label)}: <span class="num">${esc(x.value)}${esc(r.unit||'')}</span> (${esc(r.limitText)})${x.pass&&!met?` <span class="note">${esc('not required yet')}</span>`:''}</li>`}).join(''):'';
-  status(`<div class="ok" role="status"><b>Checked.</b> ${fmt(series.versions.length)} version${series.versions.length>1?'s':''}, ${fmt(items.length)} file${items.length>1?'s':''}. ${ms?`Requirements of <b>${esc(ms.name)}</b>.`:''}</div>
+    return `<li><span aria-hidden="true">${mk}</span> <span>${esc(r.label)}:</span> <span class="num">${esc(x.value)}${esc(r.unit||'')}</span> (<span>${esc(r.limitText)}</span>)${x.pass&&!met?` <span class="note">${esc('not required yet')}</span>`:''}</li>`}).join(''):'';
+  status(`<div class="ok" role="status"><b>Checked.</b> <span>${fmt(series.versions.length)} version${series.versions.length>1?'s':''}</span>, <span>${fmt(items.length)} file${items.length>1?'s':''}</span>. ${ms?`<span>Requirements applied:</span> <b>${esc(ms.name)}</b>.`:''}</div>
     ${errs.length?`<div class="err"><b>Read with warnings</b><ul>${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
     <div class="res">${cards}</div>${rules?`<p class="note" style="margin:12px 0 0">Model rules the plan switches on:</p><ul class="note" style="margin:4px 0 0">${rules}</ul>`:''}
     <div class="go"><a class="btn pri" href="../?local=1">Open the compliance dashboard</a><a class="btn" href="../model/?local=1">${has3d?'See where in the model, in 3D':'See where in the model'}</a>

@@ -32,7 +32,7 @@
     'maturity/':{q:['en','fr','ja']},
     'compliance/':{q:['en','fr','ja']},
     'compliance/model/':{q:['en','fr','ja']},
-    'compliance/check/':{f:['en']},
+    'compliance/check/':{q:['en','fr','ja']},
     'training/':{f:['en','fr','ja']},
     'one-model/':{f:['en','fr','ja']},
     'model-ownership/':{f:['en','fr','ja']},
