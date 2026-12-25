@@ -435,7 +435,7 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   const gSec=grs.map(g=>`<p class="note"><span class="chip">${esc(g.m)}</span> <span>${esc(g.d)}</span></p>`).join('')+Object.values(D.RW||{}).filter(w=>Object.keys(w.rows||{}).some(o=>o===c.id||grs.some(g=>g.id===o))).map(w=>`<p class="note"><span class="chip">${esc(w.m)}</span> <span>${esc(w.d)}</span></p>`).join('');
   const pRows=(idRows.length?`<tr class="k"><td colspan="${nCol}">Identification and classification</td></tr>${idRows.map(pRow).join('')}`:'')+(other.length?`<tr class="k"><td colspan="${nCol}">Data, by the level it is first needed</td></tr>${other.map(pRow).join('')}`:'');
   $('#el').innerHTML=`<h2><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" style="width:.95em;height:.95em;margin-right:.42em;vertical-align:-.11em;color:var(--accent);opacity:.85"><use href="/assets/icons.svg#i-lod"/></svg>${esc(c.n)}</h2>
-  <p class="meta"><span>Revit categories:</span> <span data-notr>${esc((c.rc||[]).join(', '))}</span></p>
+  ${(c.rc||[]).length?`<p class="meta"><span>Revit categories:</span> <span data-notr>${esc((c.rc||[]).join(', '))}</span></p>`:''}
   <p class="meta"><span>Uniformat II:</span> <span data-notr>${esc(c.uf.map(x=>cl('uf',x)).join(' · ')||'–')}</span></p>
   <p class="meta"><span>MasterFormat:</span> <span data-notr>${esc(c.mf.map(x=>cl('mf',x)).join(' · ')||'–')}</span></p>
   <p class="meta"><span>OmniClass:</span> <span data-notr>${esc((c.oc||[]).map(x=>cl('oc',x)).join(' · ')||'–')}</span>${st.ifc?` · <span>IFC:</span> <span data-notr>${esc(c.ifc)}</span>`:''}</p>
