@@ -1022,7 +1022,7 @@ def ab_rec():
     en_team(P, 'City, facility planning and delivery (example)', ('Project manager, facility delivery', 'City, facility planning and delivery (example)'), ('Facility operations lead', 'City, recreation facility operations (example)'),
             'The City’s asset management system; refrigeration and pool equipment carry their inspection schedules',
             [('Architect', 'Architect (example)', 'Architecture, BIM lead for the integrated team'), ('Structural engineer', 'Structural engineer (example)', 'Long-span roof, pool tank, foundations'),
-             ('MEP engineer', 'Mechanical and electrical engineer with trade partners (example)', 'Refrigeration plant, pool systems, HVAC with heat recovery, plumbing, fire protection, electrical')],
+             ('MEP engineer', 'Mechanical and electrical engineer (example)', 'Refrigeration plant, pool systems, HVAC with heat recovery, plumbing, fire protection, electrical')],
             ['BIM manager on 2 IPD projects', 'Coordination on 2 recreation centres', 'Modelling on recreation projects', 'Modelling on recreation projects', 'Pool and arena modelling', 'Structural models of arenas and pools',
              'MEP models with refrigeration plants', 'Renderings for public engagement', 'Facilities data for recreation facilities'])
     P['records'] = [rec('survey', 'civil', 'all', '2026', rel='good', madeBy='surveyor', err='2', parts='Legal and topographic survey of the site'), rec('pdf', 'civil', 'all', '2026', rel='good', madeBy='designer', parts='Geotechnical report, 10 boreholes')]

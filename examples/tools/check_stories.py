@@ -95,8 +95,11 @@ def check_plan(ex, P, L):
     deliv = P.get('project', {}).get('deliv')
     if ms.get('award') and ms.get('cstart') and ms['award'] >= ms['cstart']:
         say('ERROR', i, 'dates', f"award ({ms['award']}) is not before construction start ({ms['cstart']})", L)
-    if L == ex['lang'] and deliv in EARLY and ms.get('award') and ms.get('final100') and ms['award'] > ms['final100']:
-        say('WARN', i, 'dates', f"contract method '{deliv}' brings the builder in early, but the award ({ms['award']}) is after the design is finished ({ms['final100']})", L)
+    # The Builder keeps the award after the end of design. Where the builder is on board earlier, that milestone must say what happens then.
+    if L == ex['lang'] and deliv in EARLY and not (P.get('msName') or {}).get('award'):
+        say('ERROR', i, 'dates', f"contract method '{deliv}' brings the builder in early, but the plan still shows a construction contract award after the design is finished ({ms.get('award')})", L)
+    if deliv in EARLY and not any(str(v.get('con', '')).isdigit() for v in (P.get('resp') or {}).values()) and L == ex['lang']:
+        say('ERROR', i, 'firms', f"contract method '{deliv}', but no builder among the firms (construction models go to a contractor still to be named)", L)
     if deliv == 'dbb' and ms.get('award') and ms.get('final100') and ms['award'] < ms['final100']:
         say('ERROR', i, 'dates', f"design-bid-build, but the award ({ms['award']}) is before the design is finished ({ms['final100']})", L)
     t = P.get('tender', {})
