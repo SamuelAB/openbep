@@ -468,7 +468,8 @@ dl.pv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;
   @keyframes o-cd{0%{opacity:1;transform:none}4%{opacity:0;transform:none}31.4%{opacity:0;transform:translateY(6px) scale(.9)}38.6%,100%{opacity:1;transform:none}}
   @keyframes o-pl{0%{stroke-dashoffset:0;opacity:1}4%{stroke-dashoffset:0;opacity:0}42.6%{stroke-dashoffset:1.03;opacity:0}43.4%{stroke-dashoffset:1.03;opacity:1}77%,100%{stroke-dashoffset:0;opacity:1}}
 }
-/* On paper: the final frame, small, beside each card of the plan. */
+/* On paper: the final frame, small, beside each card of the plan. Areas nobody rated are left out. */
+@media print{.gr.unr{display:none}}
 @media print{.mat-ill *{animation:none!important}}
 /* LVL-ILL START: the 54 level pictures. Static pictures (Sam: no motion on these). */
 .lvl-ill .tok.big{font-size:20px}.lvl-ill .tok.g{fill:var(--good)}.lvl-ill .tok.b{fill:var(--bad)}.lvl-ill .tok.c{fill:var(--accent)}.lvl-ill .dim{opacity:.4}
@@ -848,7 +849,7 @@ if(!D){D=blank(); const P=readPlan(); if(P&&P.owner&&P.owner.selfMat&&P.owner.se
 // One area open at a time: on arrival, the first area not rated yet.
 function firstOpen(){const a=AREAS.find(a=>{const r=D.r[a[0]]; return !(r&&r.now!=null&&r.tgt!=null)}); OPEN=a?a[0]:null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
-function msg(t){$('#msg').textContent=t; clearTimeout(msg.tm); msg.tm=setTimeout(()=>{$('#msg').textContent=''},6000)}
+function msg(t,ms){$('#msg').textContent=t; clearTimeout(msg.tm); msg.tm=setTimeout(()=>{$('#msg').textContent=''},ms||6000)}
 const rated=()=>AREAS.filter(a=>{const r=D.r[a[0]]; return r&&r.now!=null&&r.tgt!=null}).length;
 function team(id,k){const v=(D.r[id]||{})[k]; return v==null||v===''?null:+v}
 function warns(id){const n=team(id,'now'), t=team(id,'tgt'), out=[]; if(n==null||t==null) return out;
@@ -888,13 +889,14 @@ function renderTeam(){const S=summary(), L=document.documentElement.lang||'en';
   $('#tiles').innerHTML=`<div class="tile"><div class="v">${rated()} / ${AREAS.length}</div><div class="t">Areas rated</div></div><div class="tile"><div class="v">${S.now==null?'–':S.now.toLocaleString(L)}</div><div class="t">Average today</div></div><div class="tile"><div class="v">${S.tgt==null?'–':S.tgt.toLocaleString(L)}</div><div class="t">Average target</div></div><div class="tile"><div class="v ${S.big?'small':''}">${S.big?`<span>${esc(NAME[S.big.id])}</span><br><span>${S.big.now} → ${S.big.tgt}</span>`:'–'}</div><div class="t">Largest gap</div></div>`;
   // The gap: one row per area, today in blue, the gap to the target hatched in green, with the reasons to read first.
   const rows=AREAS.map(([id,nm])=>{const w=warns(id), r=D.r[id]||{}, n=team(id,'now'), t=team(id,'tgt');
-    return `<div class="gr"><figure class="mat-ill lvl-ill athumb">${(LVLILL[id]||[])[n==null?0:n]||''}</figure><div class="gn"><span class="an">${esc(nm)}</span>${(r.note||'').trim()?`<ul class="notes"><li data-notr>${esc(r.note)}</li></ul>`:''}${w.length?`<ul class="warns">${w.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`:''}</div>
+    return `<div class="gr${n==null&&t==null?' unr':''}"><figure class="mat-ill lvl-ill athumb">${(LVLILL[id]||[])[n==null?0:n]||''}</figure><div class="gn"><span class="an">${esc(nm)}</span>${(r.note||'').trim()?`<ul class="notes"><li data-notr>${esc(r.note)}</li></ul>`:''}${w.length?`<ul class="warns">${w.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`:''}</div>
     <div class="bar" role="img" aria-label="${esc(nm)}: ${n==null?'–':n} → ${t==null?'–':t}">${n?`<div class="now" style="width:${n*20}%"></div>`:''}${n!=null&&t!=null&&t>n?`<div class="gp" style="left:${n*20}%;width:${(t-n)*20}%"></div>`:''}${t!=null?`<div class="tgm" style="left:${t*20}%"></div>`:''}</div>
     <div class="gv">${n==null?'–':`<span class="lvp n">${n}</span>`} → ${t==null?'–':`<span class="lvp t">${t}</span>`}${n!=null&&t!=null&&t>n?`<span class="up">+${t-n}</span>`:''}</div></div>`});
-  $('#cmp').innerHTML=!rated()?'<p class="empty">The gap appears once the team has rated an area.</p>':`<div class="gr hd"><span></span><span class="hl"></span><div class="scale5"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>${rows.join('')}`;
-  const G=S.rows.filter(r=>r.tgt>r.now).sort((a,b)=>(b.tgt-b.now)-(a.tgt-a.now)), done=S.rows.filter(r=>r.tgt<=r.now), nw=AREAS.filter(a=>warns(a[0]).length).length, base=G.some(r=>r.id==='people'||r.id==='goals');
+  const half=AREAS.some(a=>(team(a[0],'now')==null)!==(team(a[0],'tgt')==null));
+  $('#cmp').innerHTML=!rated()?(half?'<p class="empty">An area counts once it has both a level for today and a target. Pick the one that is missing and the gap appears.</p>':'<p class="empty">The gap appears once the team has rated an area.</p>'):`<div class="gr hd"><span></span><span class="hl"></span><div class="scale5"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>${rows.join('')}`;
+  const G=S.rows.filter(r=>r.tgt>r.now).sort((a,b)=>(b.tgt-b.now)-(a.tgt-a.now)), done=S.rows.filter(r=>r.tgt===r.now), nw=AREAS.filter(a=>warns(a[0]).length).length, gp=G.some(r=>r.id==='people'), gg=G.some(r=>r.id==='goals'), base=gp||gg;
   $('#gapTxt').innerHTML=!S.rows.length?'':`<div class="gapx"><div class="box k"><b>What the gap means</b><p>Each step up is roughly a year of steady work: a named person, a budget and a habit that sticks.</p>${G.length?`<ul>${G.slice(0,3).map(r=>`<li><span>${esc(NAME[r.id])}</span> <span>${r.now} → ${r.tgt}</span></li>`).join('')}</ul>`:''}</div>
-    <div class="box s"><b>Start here</b>${base?'<p>Start with People and skills and Goals and leadership: the other areas depend on them.</p>':'<p>Start with the largest gap, and give it a named lead and a date.</p>'}${done.length?`<p class="note"><span>Already at target:</span> ${done.map(r=>`<span>${esc(NAME[r.id])}</span>`).join(', ')}</p>`:''}</div>
+    <div class="box s"><b>Start here</b>${gp&&gg?'<p>Start with People and skills and Goals and leadership: the other areas depend on them.</p>':gp?'<p>Start with People and skills: the other areas depend on it.</p>':gg?'<p>Start with Goals and leadership: the other areas depend on it.</p>':'<p>Start with the largest gap, and give it a named lead and a date.</p>'}${done.length?`<p class="note"><span>Already at target:</span> ${done.map(r=>`<span>${esc(NAME[r.id])}</span>`).join(', ')}</p>`:''}</div>
     <div class="box w"><b>Check before you agree</b>${nw?`<p>Areas with a warning: ${nw}. Read them before you agree on the plan.</p>`:'<p>No warnings: the targets look realistic for the time you set.</p>'}</div></div>`;
   // Actions
   const gaps=AREAS.filter(([id])=>{const n=team(id,'now'), t=team(id,'tgt'); return n!=null&&t!=null&&t>n});
@@ -936,7 +938,7 @@ document.addEventListener('change',e=>{const x=e.target, d=x.dataset;
   else if(x.id==='fileIn'){readFiles(x.files,o=>{if(o&&(o.r||Array.isArray(o.people))){D=fix(o); firstOpen(); render(); msg('Assessment opened.')} else if(o&&o.owner&&o.owner.selfMat&&o.owner.selfMat.full){D=fix(o.owner.selfMat.full); render(); msg('Assessment opened from the plan file.')} else msg('That file is not an OpenBEP maturity file.')}); x.value=''}});
 
 // Add to the plan the BEP Builder keeps in this browser: the agreed levels and the actions, plus the full assessment so this page can reopen it.
-function toPlan(){const P=readPlan(); if(!P||!P.owner||!P.project){msg('No plan in this browser yet. Open the BEP Builder, start or open your plan, then come back.'); return}
+function toPlan(){const P=readPlan(); if(!P||!P.owner||!P.project){msg('No plan in this browser yet. Start or open your plan in the BEP Builder, then come back and press this button again.',15000); const a=document.createElement('a'); a.href='../app/bep-builder.html?lang='+(document.documentElement.lang||'en').slice(0,2); a.textContent='Open the BEP Builder'; a.style.marginLeft='8px'; $('#msg').append(a); return}
   const S=summary(); if(!S.rows.length){msg('Nothing to add yet: the team has no levels for today and a target.'); return}
   P.owner.selfMat={date:D.date,org:D.org,years:D.years,areas:S.rows.map(r=>Object.assign({id:r.id,now:r.now,tgt:r.tgt},D.act[r.id]||{})),full:D};
   try{localStorage.setItem(PLAN,JSON.stringify(P))}catch(e){msg('The plan could not be saved in this browser.'); return}

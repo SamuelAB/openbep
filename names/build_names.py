@@ -367,7 +367,7 @@ def japanese(P, G, F, N, C, page, master='names/index.html'):
     Fj = [dict(f, fr='') for f in F]
     Cj = [dict(c, fr='', layers=[dict(l, fr='') for l in c['layers']]) for c in C]
     AC = assembly_codes()
-    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'EI': element_ids(), 'C': Cj, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': Pj, 'G': Gj, 'F': Fj, 'N': Nj, 'EC': categories(), 'EI': element_ids(), 'C': Cj, 'AC': AC, 'A': AFFECTS, 'MF': spec_sections('mf'), 'UF': spec_sections('uf')}, ensure_ascii=False, separators=(',', ':'))
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
     page = page[:i] + 'const D=' + data + ';' + page[j:]
@@ -625,7 +625,7 @@ def build():
         files['../parameters/' + ('' if L == 'en' else L + '/') + 'card.json'] = text
     AC = assembly_codes()
     P = [{k: v for k, v in p.items() if k not in ('desc', 'pat') and not (k == 'fmt' and p.get('vals'))} for p in P]
-    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'EI': element_ids(), 'C': C, 'AC': AC, 'A': AFFECTS}, ensure_ascii=False, separators=(',', ':'))
+    data = json.dumps({'P': P, 'G': G, 'F': F, 'N': N, 'EC': EC, 'EI': element_ids(), 'C': C, 'AC': AC, 'A': AFFECTS, 'MF': spec_sections('mf'), 'UF': spec_sections('uf')}, ensure_ascii=False, separators=(',', ':'))
     page = (OUT / 'template.html').read_bytes().decode('utf-8')
     a, b = '/*NAMES*/', '/*/NAMES*/'
     i, j = page.index(a) + len(a), page.index(b)
@@ -656,6 +656,13 @@ def variant(page, key):
         h = page.index('</head>')
         page = page[:h].replace('https://openbep.com/names/', 'https://openbep.com/%s/' % key) + page[h:]
     return page
+
+
+def spec_sections(k):
+    """First MasterFormat section (mf) or UniFormat code (uf) of each element type (lod/spec.json), so the element sheet shows a door's own
+    section on a door and not one example for every element."""
+    spec = json.loads((OUT / '../lod/spec.json').read_text(encoding='utf-8'))
+    return {c['n']: c[k][0] for c in spec['C'] if c.get(k)}
 
 
 COUNTED = {'index.html': '<strong>%s</strong><span>shared parameters', 'fr/index.html': '<strong>%s</strong><span>paramètres partagés',
