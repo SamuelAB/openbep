@@ -3,10 +3,10 @@
  "weights": {
   "method": 20,
   "team": 20,
-  "capacity": 35,
+  "capacity": 30,
   "handover": 15,
   "interfaces": 10,
-  "ai": 0
+  "ai": 5
  },
  "need": {
   "bimm": 4,
@@ -115,7 +115,7 @@
   "cap": {
    "have": 9,
    "advName": "L. Jobin",
-   "advOrg": "Owner’s BIM expertise team (example)",
+   "advOrg": "Owner’s BIM adviser (example)",
    "advH": 6,
    "train": 16
   }
@@ -1199,7 +1199,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Sensor tags and room links checked against the asset register",
    "cont": "",
    "fmts": {
     "native": true
@@ -1210,7 +1210,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Shared models checked for removed sensitive areas before each exchange",
    "cont": "",
    "fmts": {
     "native": true
@@ -1220,18 +1220,21 @@
    "tool": "Review of the existing drawings and documents, compared with the survey",
    "by": "lead",
    "chk": "owner",
-   "due": "concept"
+   "due": "concept",
+   "qa": "Each record rated for legibility, coverage and sampled accuracy, signed off by the owner"
   },
   "exist": {
    "tool": "Survey or laser scan of the parts that remain, then the existing conditions model",
    "by": "surveyor",
    "chk": "owner",
-   "due": "concept"
+   "due": "concept",
+   "qa": "Modelled elements spot-checked on site against the tolerance stated in the plan"
   },
   "prefab": {
    "by": "contractor",
    "chk": "lead",
-   "due": "cstart"
+   "due": "cstart",
+   "qa": "Fabrication models checked against the coordinated model before release to the shop"
   }
  },
  "kpiA": {
@@ -1250,7 +1253,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "bidDue": "2027-10-15",
+  "qDue": "2027-10-05"
  },
  "coreEl": false,
  "elUse": {

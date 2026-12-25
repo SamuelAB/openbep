@@ -4,12 +4,12 @@
   "lvl": "none"
  },
  "weights": {
-  "method": 20,
+  "method": 35,
   "team": 25,
   "capacity": 20,
   "handover": 10,
-  "interfaces": 25,
-  "ai": 0
+  "interfaces": 0,
+  "ai": 10
  },
  "need": {
   "bimm": 7,
@@ -517,8 +517,8 @@
    "auth": "revit"
   },
   {
-   "role": "構造技術者",
-   "name": "構造技術者、設計施工チーム（例）",
+   "role": "構造設計者",
+   "name": "構造設計者、設計施工チーム（例）",
    "disc": "大スパン屋根、エプロンレベルの構造、基礎",
    "contact": "R. Hughes",
    "email": "r.hughes@example.com",
@@ -537,8 +537,8 @@
    "auth": "revit"
   },
   {
-   "role": "設備技術者",
-   "name": "設備技術者、設計施工チーム（例）",
+   "role": "設備設計者",
+   "name": "設備設計者、設計施工チーム（例）",
    "disc": "空調、衛生、消防、電気、空港システム",
    "contact": "C. Osei",
    "email": "c.osei@example.com",
@@ -575,8 +575,8 @@
    "host": "canada"
   },
   {
-   "role": "土木エンジニア",
-   "name": "土木エンジニア（例）",
+   "role": "土木設計者",
+   "name": "土木設計者（例）",
    "disc": "敷地造成、排水、埋設設備",
    "contact": "S. Johal",
    "email": "s.johal@example.com",
@@ -856,7 +856,7 @@
     "cad": true,
     "pdf": true
    },
-   "qa": "基準点で閉合トラバースまたはGNSSで確認。許容誤差を明記",
+   "qa": "基準点の閉合トラバースまたはGNSSによるチェック。許容差を明記",
    "cont": "欠けている基準点は、モデル作成で使う前に復元する",
    "by": "surveyor",
    "due": "concept"
@@ -867,7 +867,7 @@
    "fmts": {
     "native": true
    },
-   "qa": "",
+   "qa": "各資料を判読性、網羅範囲、抜き取り精度で評価し、発注者が承認",
    "cont": "",
    "by": "lead",
    "due": "concept"
@@ -878,7 +878,7 @@
    "fmts": {
     "native": true
    },
-   "qa": "",
+   "qa": "モデル化した要素を計画書記載の許容差で現地抜き取り確認",
    "cont": "",
    "by": "lead",
    "due": "concept"
@@ -889,7 +889,7 @@
    "fmts": {
     "native": true
    },
-   "qa": "",
+   "qa": "敷地モデルを測量および計画書記載のジオリファレンスと照合",
    "cont": "",
    "by": "lead",
    "due": "concept"
@@ -900,7 +900,7 @@
    "fmts": {
     "sheet": true
    },
-   "qa": "モデルの室面積がプログラムの許容範囲内。各室データシートが完成していること",
+   "qa": "モデルの室面積がプログラムの許容差内にあり、すべての室データシートが完成していること",
    "cont": "プログラムが遅れた場合は、決定記録に記載した前提条件に基づいて設計を進める",
    "by": "lead",
    "due": "concept",
@@ -914,7 +914,7 @@
    "fmts": {
     "native": true
    },
-   "qa": "",
+   "qa": "各マイルストーン前のモデル監査：要素タイプとパラメータを要素要件と照合し、警告を確認",
    "cont": "",
    "by": "lead",
    "due": "prelim50"
@@ -925,7 +925,7 @@
    "fmts": {
     "native": true
    },
-   "qa": "",
+   "qa": "図面をモデルと照合：すべての図面がモデルから作成され、モデルと一致していること",
    "cont": "",
    "by": "lead",
    "due": "prelim50"
@@ -937,7 +937,7 @@
     "fed": true,
     "bcf": true
    },
-   "qa": "",
+   "qa": "各課題を担当者と期限つきでBCFに記録し、マイルストーン前に解決または理由を記載",
    "cont": "",
    "by": "lead",
    "due": "prelim50",
@@ -950,7 +950,7 @@
     "img": true,
     "mesh": true
    },
-   "qa": "",
+   "qa": "セッション記録に各決定と必要なモデル変更を記載",
    "cont": "",
    "by": "lead",
    "due": "prelim50"
@@ -961,7 +961,7 @@
    "fmts": {
     "img": true
    },
-   "qa": "",
+   "qa": "公開前に画像を最新モデルと承認済み材料に照らして確認",
    "cont": "",
    "by": "lead",
    "due": "prelim50"
@@ -972,7 +972,7 @@
    "fmts": {
     "sheet": true
    },
-   "qa": "数量を概算と照合し、合意した割合の範囲内",
+   "qa": "数量が合意した割合の範囲内で積算と整合していること",
    "cont": "",
    "by": "cons",
    "due": "prelim50",
@@ -986,7 +986,7 @@
     "bcf": true,
     "report": true
    },
-   "qa": "マイルストーン時点で重大な干渉の未解決なし。干渉レポートはBIMコーディネーターが確認",
+   "qa": "マイルストーン時点で未解決の重大な干渉がなく、干渉レポートをBIMコーディネーターが確認済みであること",
    "cont": "ある分野がサイクルに間に合わない場合、その干渉は次のサイクルに持ち越し、発注者に報告する",
    "by": "lead",
    "due": "prelim50",
@@ -999,7 +999,7 @@
     "native": true,
     "pdf": true
    },
-   "qa": "発注者が竣工図書と照らして抜き取り確認",
+   "qa": "竣工図書一式に対する発注者の抜き取り確認",
    "cont": "",
    "by": "contractor",
    "due": "handover"
@@ -1118,6 +1118,8 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "bidDue": "2028-09-22",
+  "qDue": "2028-09-12"
  }
 }

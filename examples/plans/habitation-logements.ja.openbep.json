@@ -1,12 +1,12 @@
 {
  "example": false,
  "weights": {
-  "method": 30,
+  "method": 25,
   "team": 30,
   "capacity": 25,
   "handover": 15,
   "interfaces": 0,
-  "ai": 0
+  "ai": 5
  },
  "need": {},
  "lod": {},
@@ -90,7 +90,7 @@
   "cap": {
    "have": 9,
    "advName": "V. Benoît",
-   "advOrg": "発注者のBIM専門チーム（例）",
+   "advOrg": "発注者のBIMアドバイザー（例）",
    "advH": 6,
    "train": 16
   }
@@ -483,7 +483,7 @@
    "auth": "revit"
   },
   {
-   "role": "構造技術者",
+   "role": "構造設計者",
    "name": "木構造の構造設計事務所（例）",
    "disc": "構造",
    "contact": "Y. Poirier",
@@ -503,7 +503,7 @@
    "auth": "revit"
   },
   {
-   "role": "設備技術者",
+   "role": "設備設計者",
    "name": "設備設計事務所（例）",
    "disc": "機械、衛生、消防、電気、自動制御、エネルギー",
    "contact": "G. Girard",
@@ -526,7 +526,7 @@
    "code": "MEP"
   },
   {
-   "role": "土木技術者",
+   "role": "土木設計者",
    "name": "土木設計会社（例）",
    "disc": "外構、自治体のインフラへの接続、雨水",
    "contact": "A. Drouin",
@@ -1043,13 +1043,15 @@
    "tool": "既存の図面と資料を測量結果と照合して確認",
    "by": "lead",
    "chk": "owner",
-   "due": "concept"
+   "due": "concept",
+   "qa": "各資料を判読性、網羅範囲、抜き取り精度で評価し、発注者が承認"
   },
   "exist": {
    "tool": "残す部分を測量またはレーザースキャンし、既存状況モデルを作成",
    "by": "surveyor",
    "chk": "owner",
-   "due": "concept"
+   "due": "concept",
+   "qa": "モデル化した要素を計画書記載の許容差で現地抜き取り確認"
   }
  },
  "kpiA": {
@@ -1068,7 +1070,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "bidDue": "2027-12-24",
+  "qDue": "2027-12-14"
  },
  "coreEl": false,
  "elUse": {

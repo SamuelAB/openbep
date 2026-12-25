@@ -3,10 +3,10 @@
  "weights": {
   "method": 20,
   "team": 20,
-  "capacity": 35,
+  "capacity": 30,
   "handover": 15,
   "interfaces": 10,
-  "ai": 0
+  "ai": 5
  },
  "need": {
   "bimm": 4,
@@ -115,7 +115,7 @@
   "cap": {
    "have": 9,
    "advName": "L. Jobin",
-   "advOrg": "Équipe d’expertise BIM du donneur d’ouvrage (exemple)",
+   "advOrg": "Conseiller BIM du donneur d’ouvrage (exemple)",
    "advH": 6,
    "train": 16
   }
@@ -1160,7 +1160,7 @@
    }
   },
   "asbuilt": {
-   "tool": "Maquette d’archives établie d’après les changements de l’entrepreneur; services dissimulés vérifiés avant la fermeture des murs et plafonds",
+   "tool": "Maquette tel que construit établie d’après les changements de l’entrepreneur; services dissimulés vérifiés avant la fermeture des murs et plafonds",
    "by": "contractor",
    "chk": "owner",
    "due": "subst",
@@ -1199,7 +1199,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Étiquettes des capteurs et liens aux locaux vérifiés par rapport au registre des actifs",
    "cont": "",
    "fmts": {
     "native": true
@@ -1210,7 +1210,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Maquettes partagées vérifiées avant chaque échange pour s’assurer que les zones sensibles ont été retirées",
    "cont": "",
    "fmts": {
     "native": true
@@ -1220,18 +1220,21 @@
    "tool": "Revue des plans et des documents existants, comparés au relevé",
    "by": "lead",
    "chk": "owner",
-   "due": "concept"
+   "due": "concept",
+   "qa": "Chaque document évalué pour sa lisibilité, sa couverture et son exactitude par échantillonnage, puis approuvé par le donneur d’ouvrage"
   },
   "exist": {
    "tool": "Relevé ou balayage laser des parties conservées, puis maquette des conditions existantes",
    "by": "surveyor",
    "chk": "owner",
-   "due": "concept"
+   "due": "concept",
+   "qa": "Éléments modélisés vérifiés ponctuellement sur le site selon la tolérance indiquée dans le plan"
   },
   "prefab": {
    "by": "contractor",
    "chk": "lead",
-   "due": "cstart"
+   "due": "cstart",
+   "qa": "Maquettes de fabrication vérifiées par rapport à la maquette coordonnée avant leur envoi à l’atelier"
   }
  },
  "kpiA": {
@@ -1250,7 +1253,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "bidDue": "2027-10-15",
+  "qDue": "2027-10-05"
  },
  "coreEl": false,
  "elUse": {

@@ -3,10 +3,10 @@
  "weights": {
   "method": 20,
   "team": 20,
-  "capacity": 25,
+  "capacity": 20,
   "handover": 15,
   "interfaces": 20,
-  "ai": 0
+  "ai": 5
  },
  "need": {
   "bimm": 6,
@@ -115,7 +115,7 @@
   "cap": {
    "have": 9,
    "advName": "V. Marcoux",
-   "advOrg": "Owner’s BIM expertise team (example)",
+   "advOrg": "Owner’s BIM adviser (example)",
    "advH": 6,
    "train": 16
   }
@@ -1201,7 +1201,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Sensor tags and room links checked against the asset register",
    "cont": "",
    "fmts": {
     "native": true
@@ -1212,7 +1212,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Shared models checked for removed sensitive areas before each exchange",
    "cont": "",
    "fmts": {
     "native": true
@@ -1222,13 +1222,15 @@
    "tool": "Review of the existing drawings and documents, compared with the survey",
    "by": "lead",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "Each record rated for legibility, coverage and sampled accuracy, signed off by the owner"
   },
   "exist": {
    "tool": "Survey or laser scan of the parts that remain, then the existing conditions model",
    "by": "surveyor",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "Modelled elements spot-checked on site against the tolerance stated in the plan"
   }
  },
  "kpiA": {
@@ -1247,7 +1249,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": false
+  "prequal": false,
+  "bidDue": "2028-02-18",
+  "qDue": "2028-02-08"
  },
  "coreEl": false,
  "elUse": {

@@ -55,6 +55,35 @@ MISSING = {L: set() for L in LANGS}
 profiles.TM, profiles.BASE = TM, BASE
 
 
+def _qa_tables():
+    """Default check methods of the Builder (UDQA in app/bep-builder.html) and their French and Japanese rows in the
+    dictionary, so an example never shows a deliverable with no quality check (a red ring on the step 9 timeline)."""
+    import csv, re
+    src = open(os.path.join(ROOT, 'app', 'bep-builder.html'), encoding='utf-8').read()
+    body = re.search(r"^const UDQA=\{(.*?)\};", src, re.M).group(1)
+    udqa = dict(re.findall(r"(\w+):'((?:[^'\\]|\\.)*)'", body))
+    rows = {r[0]: r for r in csv.reader(open(os.path.join(ROOT, 'translations', 'canbim_strings.csv'), encoding='utf-8')) if r}
+    by = {}
+    for t in udqa.values():
+        r = rows.get(t)
+        if r and r[1] and r[2]:
+            v = {'en': t, 'fr': r[1], 'ja': r[2]}
+            for x in v.values():
+                by[x] = v
+    return udqa, by
+
+
+QA_DEF, QA_T = _qa_tables()
+
+
+def fill_qa(P):
+    L = P.get('lang') or 'en'
+    for k, d in (P.get('ud') or {}).items():
+        t = QA_DEF.get(k)
+        if isinstance(d, dict) and not d.get('qa') and t and t in QA_T:
+            d['qa'] = QA_T[t][L]
+
+
 def words(s):
     """True for a value a reader reads (a sentence, a name), false for a code, a date, a number or an e-mail."""
     import re
@@ -73,6 +102,8 @@ def translate(o, L, key=None):
     if isinstance(o, list):
         return [translate(v, L, key) for v in o]
     if isinstance(o, str) and key not in KEEP and words(o):
+        if key == 'qa' and o in QA_T:
+            return QA_T[o][L]
         if o in TM[L]:
             return TM[L][o]
         MISSING[L].add(o)
@@ -716,7 +747,7 @@ def habitation():
 @example(id='universite-laboratoires', lang='fr', group='public', art='lab',
          title='Université : pavillon de laboratoires de recherche',
          who='Service des immeubles d’une université. Laboratoires humides, hottes, gaz spéciaux, réalisation de projet intégrée avec partage des risques.',
-         story='En réalisation de projet intégrée, l’entrepreneur et les sous-traitants clés sont à la table dès le concept : la mécanique monte au LOD 350 avant l’appel d’offres. Chaque sous-traitant reçoit son propre tableau LOD pour chiffrer sa modélisation.',
+         story='En réalisation de projet intégrée, l’entrepreneur et les sous-traitants clés sont à la table dès le concept : la mécanique monte au LOD 350 avant l’appel d’offres. Chaque entrepreneur spécialisé reçoit son propre tableau LOD pour chiffrer sa modélisation.',
          custom=['Réalisation de projet intégrée : contrat multipartite, entrepreneur et sous-traitants en mécanique et en électricité présents dès le concept.',
                  'La mécanique et l’électricité sont au LOD 350 dès la conception définitive, parce que les sous-traitants modélisent leurs propres réseaux.',
                  'Fiches de locaux de laboratoire tenues dans la plateforme : hottes, gaz, charges, classes de confinement, vérifiées contre la maquette à chaque jalon.',
@@ -890,7 +921,7 @@ def centre_donnees():
          story='La structure reste, tout le reste change. La maquette de l’existant vient d’un balayage après curetage, donc tard : la structure ne peut rien confirmer avant. Le plan le dit dès le départ, avec un jalon payé pour cette maquette.',
          custom=['Rénovation majeure : chaque élément porte son statut (existant, démoli, nouveau), pour que les quantités ne comptent que les travaux.',
                  'La maquette des conditions existantes est faite après le curetage intérieur, à partir d’un balayage complet.',
-                 'Gérance de construction : les lots sont attribués par étapes, et chaque sous-traitant reçoit son tableau LOD avec son lot.',
+                 'Gérance de construction : les lots sont attribués par étapes, et chaque entrepreneur spécialisé reçoit son tableau LOD avec son lot.',
                  'Les données d’entretien sont remises au gestionnaire immobilier; les logements en copropriété reçoivent un carnet d’entretien.'],
          en_title='Developer: conversion of an office building into 180 homes', en_who='Private developer. A 1968 office tower emptied of tenants, structure kept, new envelope, construction management.',
          en_story='The structure stays, everything else changes. The existing-conditions model comes from a scan after strip-out, so it is late and structure can confirm nothing before it. The plan says so from the start, with a paid milestone for that model.')
@@ -1151,7 +1182,7 @@ EXTRA = {
  'electricite-poste': dict(art='substation', custom=['Discipline de postes et de lignes ajoutée, avec ses types d’éléments : transformateurs, disjoncteurs, jeux de barres, portiques.',
                                                     'Les outils de conception de postes sont nommés à côté de Revit, avec les fichiers que chacun remet.',
                                                     'Chaque équipement porte l’identifiant du SIG d’entreprise, pour que la maquette et le réseau parlent du même actif.']),
- 'infrastructures-pavillon': dict(art='hospital', custom=['Gérance de construction : les lots sont attribués par étapes; chaque sous-traitant reçoit son tableau LOD.',
+ 'infrastructures-pavillon': dict(art='hospital', custom=['Gérance de construction : les lots sont attribués par étapes; chaque entrepreneur spécialisé reçoit son tableau LOD.',
                                                          'Maquettes natives et copies IFC publiées à chaque jalon.',
                                                          'L’équipement médical a sa propre maquette et son propre responsable.']),
  'transports-pont': dict(art='bridge', custom=['Outils civils (Civil 3D, OpenRoads) nommés par firme : le plan ne suppose pas Revit.',
@@ -1258,6 +1289,8 @@ def build():
         on = {k.split('.')[0] for k, v in (P.get('opts') or {}).items() if v}
         for u in [u for u in (P.get('ud') or {}) if u not in on and u in OPTIONAL_USES]:
             del P['ud'][u]
+        profiles.fix_weights(P)       # step 12 points of the criteria shown add up to 100
+        fill_qa(P)                    # every deliverable says how it is checked
         # A due milestone must be one the plan uses: 'Existing conditions model accepted' is only on for a renovation (the Builder's own order: exist, concept, start).
         if not P['project'].get('renovation'):
             for d in (P.get('ud') or {}).values():
