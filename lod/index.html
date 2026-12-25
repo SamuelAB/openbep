@@ -221,6 +221,7 @@ details.caveat>summary h3{display:inline;margin:0}
 @keyframes lm-h4{0%,65%{opacity:0;transform:translateX(-12px)}77%,100%{opacity:1;transform:none}}
 @keyframes lm-prog{0%,22%{stroke-dashoffset:1}33%,42%{stroke-dashoffset:.667}53%,62%{stroke-dashoffset:.333}73%,100%{stroke-dashoffset:0}}
 @media print{.lod-ills{display:none}}
+html:not([lang="ja"]) .jaonly{display:none}
 </style>
 <link rel="stylesheet" href="../assets/icons.css?v=7bc84630">
 <script src="../translations/strings.js"></script>
@@ -439,6 +440,7 @@ function view(){const c=byId[st.el], up=+st.upto, ik=ILL.of(c.id);
   <p class="meta"><span>Uniformat II:</span> <span data-notr>${esc(c.uf.map(x=>cl('uf',x)).join(' · ')||'–')}</span></p>
   <p class="meta"><span>MasterFormat:</span> <span data-notr>${esc(c.mf.map(x=>cl('mf',x)).join(' · ')||'–')}</span></p>
   <p class="meta"><span>OmniClass:</span> <span data-notr>${esc((c.oc||[]).map(x=>cl('oc',x)).join(' · ')||'–')}</span>${st.ifc?` · <span>IFC:</span> <span data-notr>${esc(c.ifc)}</span>`:''}</p>
+  <p class="note jaonly">UniFormat, MasterFormat and OmniClass are North American classification systems.</p>
   ${projLine(c)}
   ${c.d2?`<div class="flag d2"><b>Can stay 2D.</b> <span>${esc(c.d2)}</span> <span>Mark it 2D in the BEP Builder's LOD matrix: the model checker and the IDS file then ask nothing of the model for it.</span></div>`:''}
   <p class="edit"><a class="btn" href="../app/bep-builder.html#el=${c.id}">Set its levels and edit these requirements for your project</a> <span class="note">These are the OpenBEP defaults. In the BEP Builder you can move a requirement to another level, drop it, reword what a valid value is or add your own; the result goes into the BEP, the model checker and the IDS file.</span></p>
