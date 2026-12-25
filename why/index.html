@@ -57,6 +57,11 @@ main h2.hi::before{background:var(--muted)} /* section icons are decoration, not
 .wy-fig .wy-ok circle{fill:var(--good)}
 .wy-fig .wy-no circle{fill:var(--bad)}
 .wy-fig .wy-ok path,.wy-fig .wy-no path{fill:none;stroke:var(--surface);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wy-fig .wy-big{fill:var(--ink);font:700 24px var(--f-display)}
+.wy-fig .wy-n12{font-size:12px}
+.wy-fig .wy-badv{fill:var(--bad)}
+.wy-fig .wy-door{fill:none;stroke:var(--ink);stroke-width:1.4}
+.wy-fig .wy-knob{fill:var(--ink)}
 .wy-fig .wy-empty{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2;stroke-dasharray:4 3}
 @media (prefers-reduced-motion: no-preference){
   .wy-fig .wy-r{animation:wy-in .5s ease-out both}
@@ -315,6 +320,26 @@ only:ja-->
   </div>
   <p class="wy-gloss" data-i18n>Each card opens the full list below, with its sources.</p>
 <!--/not:ja--><!--/not:fr-->
+<!--not:fr--><!--not:ja-->
+  <figure class="why-ill wy-fig">
+    <svg viewBox="0 0 360 232" aria-hidden="true" focusable="false">
+      <rect class="wy-card" x="10" y="10" width="340" height="62" rx="8"/>
+      <text class="wy-name wy-n12" x="22" y="32">2025-03-31</text>
+      <text class="wy-big" x="22" y="60">265</text>
+      <g class="wy-pill"><rect x="80" y="42" width="46" height="22" rx="5"/><text x="103" y="57.500" text-anchor="middle">BIM</text></g>
+      <g class="wy-open"><rect x="282" y="22" width="56" height="38" rx="5"/><text x="310" y="47" text-anchor="middle">?</text></g>
+      <rect class="wy-card" x="10" y="84" width="340" height="138" rx="8"/>
+      <rect class="wy-door" x="22" y="94" width="11" height="17" rx="1.500"/><circle class="wy-knob" cx="30" cy="103" r="1.200"/>
+      <text class="wy-val" x="40" y="108">× 212</text>
+      <path class="wy-rule" d="M22 120h316"/>
+      <g class="wy-r wy-r1"><text class="wy-name wy-n12" x="22" y="144">OB_Door_WidthClear</text><text class="wy-val" x="314" y="144" text-anchor="end">212/212</text><g class="wy-ok"><circle cx="330" cy="140" r="8"/><path d="M326 140l3 3l5-6"/></g></g>
+      <g class="wy-r wy-r2"><text class="wy-name wy-n12" x="22" y="174">OB_Door_HardwareSet</text><text class="wy-val" x="314" y="174" text-anchor="end">212/212</text><g class="wy-ok"><circle cx="330" cy="170" r="8"/><path d="M326 170l3 3l5-6"/></g></g>
+      <g class="wy-r wy-r3"><text class="wy-name wy-n12" x="22" y="204">OB_Closure_FireProtectionRating_min</text><text class="wy-val wy-badv" x="314" y="204" text-anchor="end">187/212</text><g class="wy-no"><circle cx="330" cy="200" r="8"/><path d="M327 197l6 6M333 197l-6 6"/></g></g>
+    </svg>
+  <figcaption data-i18n>Top: the count Quebec's roadmap reports, 265 projects "in BIM" on March 31, 2025.<sup><a href="#s2">2</a></sup> It does not say what any of them delivered. Bottom: a measure on one project, with invented numbers. Of 212 doors, how many carry each field the owner asked for? Here 25 doors have no fire rating, and the owner learns it before handover. The field names come from the <a href="../parameters/">OpenBEP parameter list</a>.</figcaption>
+  </figure>
+<!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <figure class="why-ill why-count">
     <svg viewBox="0 0 500 190" aria-hidden="true" focusable="false">
       <rect width="500" height="190" fill="url(#wi-gp)"/>
@@ -330,11 +355,29 @@ only:ja-->
     </svg>
   <figcaption data-i18n>Counting how many projects use BIM, year after year, is not the same as measuring what BIM delivered.</figcaption>
   </figure>
+only:fr-->
+<!--only:ja
+  <figure class="why-ill why-count">
+    <svg viewBox="0 0 500 190" aria-hidden="true" focusable="false">
+      <rect width="500" height="190" fill="url(#wi-gp)"/>
+      <g class="wa-tiles"><g style="--i:0"><rect class="solid" x="40" y="40" width="18" height="18" rx="3"/><rect class="glass" x="45" y="45" width="8" height="8"/></g><g style="--i:1"><rect class="solid" x="64" y="40" width="18" height="18" rx="3"/><rect class="glass" x="69" y="45" width="8" height="8"/></g><g style="--i:2"><rect class="solid" x="88" y="40" width="18" height="18" rx="3"/><rect class="glass" x="93" y="45" width="8" height="8"/></g><g style="--i:3"><rect class="solid" x="112" y="40" width="18" height="18" rx="3"/><rect class="glass" x="117" y="45" width="8" height="8"/></g><g style="--i:4"><rect class="solid" x="136" y="40" width="18" height="18" rx="3"/><rect class="glass" x="141" y="45" width="8" height="8"/></g><g style="--i:5"><rect class="solid" x="160" y="40" width="18" height="18" rx="3"/><rect class="glass" x="165" y="45" width="8" height="8"/></g><g style="--i:6"><rect class="solid" x="40" y="64" width="18" height="18" rx="3"/><rect class="glass" x="45" y="69" width="8" height="8"/></g><g style="--i:7"><rect class="solid" x="64" y="64" width="18" height="18" rx="3"/><rect class="glass" x="69" y="69" width="8" height="8"/></g><g style="--i:8"><rect class="solid" x="88" y="64" width="18" height="18" rx="3"/><rect class="glass" x="93" y="69" width="8" height="8"/></g><g style="--i:9"><rect class="solid" x="112" y="64" width="18" height="18" rx="3"/><rect class="glass" x="117" y="69" width="8" height="8"/></g><g style="--i:10"><rect class="solid" x="136" y="64" width="18" height="18" rx="3"/><rect class="glass" x="141" y="69" width="8" height="8"/></g><g style="--i:11"><rect class="solid" x="160" y="64" width="18" height="18" rx="3"/><rect class="glass" x="165" y="69" width="8" height="8"/></g><g style="--i:12"><rect class="solid" x="40" y="88" width="18" height="18" rx="3"/><rect class="glass" x="45" y="93" width="8" height="8"/></g><g style="--i:13"><rect class="solid" x="64" y="88" width="18" height="18" rx="3"/><rect class="glass" x="69" y="93" width="8" height="8"/></g><g style="--i:14"><rect class="solid" x="88" y="88" width="18" height="18" rx="3"/><rect class="glass" x="93" y="93" width="8" height="8"/></g><g style="--i:15"><rect class="solid" x="112" y="88" width="18" height="18" rx="3"/><rect class="glass" x="117" y="93" width="8" height="8"/></g><g style="--i:16"><rect class="solid" x="136" y="88" width="18" height="18" rx="3"/><rect class="glass" x="141" y="93" width="8" height="8"/></g><g style="--i:17"><rect class="solid" x="160" y="88" width="18" height="18" rx="3"/><rect class="glass" x="165" y="93" width="8" height="8"/></g></g>
+      <g class="wa-up"><path class="wa-stair" pathLength="1" d="M40 162h28v-7h28v-7h28v-7h28v-7h20"/><path class="wa-head" d="M168 128l7 6l-7 6"/></g>
+      <text class="wa-ne" x="246" y="112" text-anchor="middle">≠</text>
+      <path class="wa-track" d="M310 138A62 62 0 0 1 434 138"/>
+      <path class="wa-ticks" d="M300.0 138.0L294.0 138.0M321.1 87.1L316.8 82.8M372.0 66.0L372.0 60.0M422.9 87.1L427.2 82.8M444.0 138.0L450.0 138.0"/>
+      <line class="ground" x1="298" y1="139" x2="446" y2="139"/>
+      <text class="big q" x="372" y="116" text-anchor="middle">?</text>
+      <g class="wa-needle"><line x1="372" y1="138" x2="324" y2="138"/></g>
+      <circle class="wa-hub" cx="372" cy="138" r="5.5"/>
+    </svg>
+  <figcaption data-i18n>Counting how many projects use BIM, year after year, is not the same as measuring what BIM delivered.</figcaption>
+  </figure>
+only:ja-->
 
 <!--not:fr--><!--not:ja-->
   <h3 id="ev-demand" data-i18n>Owners' demand</h3>
   <ul class="evidence">
-    <li data-i18n>Japan: in the infrastructure ministry's questionnaire to 13 industry associations (January 2025), 68.7% of the respondents that had not adopted BIM (fiscal 2024 round, 179 answers, several reasons allowed) gave as a reason that the client does not ask for BIM. In the fiscal 2022 round it was 79.4%.<sup><a href="#s29">29</a></sup> The ministry also names the gap after design: BIM use stops at the design stage alone or the construction stage alone.<sup><a href="#s30">30</a></sup></li>
+    <li data-i18n>Japan: in the infrastructure ministry's questionnaire to members of 13 industry associations (answers collected from January 7 to February 3, 2025), 68.7% of the respondents that had not adopted BIM (fiscal 2024 round, 179 answers, several reasons allowed) gave as a reason that the client does not ask for BIM. In the fiscal 2022 round it was 79.4%.<sup><a href="#s29">29</a></sup> The ministry also names the gap after design: BIM use stops at the design stage alone or the construction stage alone.<sup><a href="#s30">30</a></sup></li>
     <li data-i18n>The government roadmap (2021–2026) aimed to make BIM a requirement on public infrastructure projects. But each public owner sets its own path: <span lang="fr">« Chacun établira ainsi sa propre feuille de route »</span> (each one will set its own roadmap).<sup><a href="#s2">2</a></sup></li>
     <li data-i18n>In one Montréal design-build contract (one firm both designs and builds), the BIM pilot was announced while the call for tenders was already published.<sup><a href="#s6">6</a></sup> The city's contract review commission found the process compliant. The example shows a BIM pilot being announced once the tender was already out.</li>
     <li data-i18n>Canada adopted the international BIM information-management standard as CAN/CGSB/CSA-ISO 19650 in 2024. ISO 19650 sets out how project information is asked for, produced, checked and handed over.<sup><a href="#s8">8</a></sup> The method exists here. The question is whether owners use it.</li>
@@ -352,7 +395,8 @@ only:ja-->
   </ul>
   <h3 id="ev-skills" data-i18n>Skills</h3>
   <ul class="evidence">
-    <li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0) dates from 2004. The word BIM does not appear in it. The closest it comes is the use of drawing software in two and three dimensions.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
+    <li data-i18n>The ministry's official college program in architectural technology (DEC 221.A0: DEC is the Quebec college diploma, 221.A0 is the code of this program) dates from 2004. The word BIM does not appear in it. The closest it comes is the use of drawing software in two and three dimensions.<sup><a href="#s7">7</a></sup> Some colleges teach Revit anyway, but that is a local choice, not a requirement.</li>
+    <li data-i18n>Training for people already at work is not settled either. In the Quebec roadmap's review of its fourth year (to March 31, 2025), the shared learning framework was still being developed by a working group, and the certification criteria were left for year five.<sup><a href="#s2">2</a></sup></li>
   </ul>
   <h3 id="ev-results" data-i18n>Results measured</h3>
   <ul class="evidence">
@@ -556,7 +600,7 @@ only:ja-->
   </div>
 
   <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
-  <!--not:fr--><!--not:ja--><p class="note" data-i18n>Every link below was opened and checked in December 2026. Sources 4, 5, 18, 24, 25, 26, 30, 34 and 35 were opened and read again on December 25, 2026. The link for source 26 now points to the copy in the US transportation library, because the agency's own address returned an error that day. Also that day, the Internet Archive copies of sources 1 and 15 could not be opened from our side, so the sentences that cite them rest on our earlier reading. The other sources were last checked earlier in December. An older document that a newer edition replaced is linked to its copy at the Internet Archive. Page numbers are PDF pages. Where a figure is self-reported or reported by someone else, the text above says so.</p><!--/not:ja--><!--/not:fr-->
+  <!--not:fr--><!--not:ja--><p class="note" data-i18n>Every link below was opened and checked in December 2026. Sources 2, 4, 5, 6, 15, 17, 18, 20, 24, 25, 26, 29, 30, 31, 33, 34 and 35 were opened and read again on December 25, 2026. For source 2 that means the pages that carry the numbers quoted above (PDF pages 4, 16, 23 and 51); for source 20, the web page but not the template file; for sources 29 and 31, the opening pages, plus the chart on page 22 of source 29. The link for source 26 now points to the copy in the US transportation library, because the agency's own address returned an error that day. Source 1 could not be opened that day: its original address is gone and the Internet Archive copy did not load from our side, so the sentence that cites it rests on our earlier reading. Sources 21, 22 and 32 and the others not listed here were last checked earlier in December. An older document that a newer edition replaced is linked to its copy at the Internet Archive. Page numbers are PDF pages. Where a figure is self-reported or reported by someone else, the text above says so.</p><!--/not:ja--><!--/not:fr-->
 <!--only:fr
 <p class="note" data-i18n>Every link below was opened and checked in December 2026. An older document that a newer edition replaced is linked to its copy at the Internet Archive. Page numbers are PDF pages. Where a figure is self-reported or reported by someone else, the text above says so.</p>
 only:fr-->

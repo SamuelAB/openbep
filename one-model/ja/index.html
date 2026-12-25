@@ -227,7 +227,7 @@
 </style>
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
 <style>html.om-js .om-ill:not(.om-go) svg *{animation-play-state:paused!important}</style>
-<script>(function(){if(!("IntersectionObserver" in window))return;document.documentElement.classList.add("om-js");document.addEventListener("DOMContentLoaded",function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("om-go");io.unobserve(e.target)}})},{threshold:0.35});document.querySelectorAll(".om-ill").forEach(function(f){io.observe(f)})})})();</script>
+<script>(function(){if(!("IntersectionObserver" in window))return;document.documentElement.classList.add("om-js");document.addEventListener("DOMContentLoaded",function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("om-go");io.unobserve(e.target);try{e.target.getAnimations({subtree:true}).forEach(function(x){x.currentTime=0})}catch(_){}}})},{threshold:0.35});document.querySelectorAll(".om-ill").forEach(function(f){io.observe(f)})})})();</script>
 </head>
 <body>
 <header class="top">
@@ -319,23 +319,25 @@
       <li data-i18n><strong>義務は建物とともに移る。</strong>次に所有または改修する人が、公開レイヤーを最新に保ちます。</li>
       <!--not:fr--><!--/not:fr-->
       <li data-i18n><strong>公式データには責任者がいる。</strong>承認されたBIM活用に必要な値は、設計者が押印し、責任を負います。それ以外は入れず、まとめて変換した古いデータは未押印と表示します。</li>
+<!--not:fr--><!--/not:fr-->
       <li data-i18n><strong>名前はひとつ。</strong>同じパラメータは同じ識別子を持ち、どのプロジェクトでも、どの会社からでも同じ意味です。</li>
       <!--not:fr--><!--/not:fr-->
       <li data-i18n><strong>ひとつの規則集ではなく、レイヤー。</strong>土台に国際標準、中間に国のデータ辞書、上に各発注者の計画書があり、必要なBIM活用と詳細度を選びます。</li>
       <li data-i18n><strong>多くのモデルから作るひとつの大きなモデル。</strong>各建物は自分のネイティブモデルを正本として持ち続けます。共有モデルとは、共通の名前、識別子、測量座標でつながったそれらの公開レイヤーのことです。</li>
       <li data-i18n><strong>ツールの多くはすでにある。合意された中身がない。</strong>すべての発注者が求めるパラメータ（モデルが持つ名前付きのデータ項目）の実際のリストに、まだ誰も合意していません。</li>
       <li data-i18n><strong>OpenBEPはルールを書く。データベースは持たない。</strong>統合されたモデルを保管し、チェックするのは、発注者、都市、そして彼らが選んだプラットフォームです。</li>
-    </ul>
+    </ul><!--not:fr--><!--/not:fr-->
   </div>
 
   <h2 class="hi hi-model" data-i18n>仕組み</h2>
-  <ol class="steps">
+  <!--not:fr--><!--/not:fr--><ol class="steps">
     <li data-i18n><strong>元のモデルを引き渡す。</strong>公共のお金で建てた建物はすべて、Revitなど作成したソフトのネイティブモデルを公共の発注者に引き渡し、発注者がそれを記録として保管します。</li>
     <li data-i18n><strong>公開レイヤーを共有する。</strong>共有しても安全で役に立つ部分だけを持つ、軽い読み取り専用のコピーを段階別に作ります（下記参照）。ほとんどの建物では、政府が完全なモデルを保管していても、共有するのは内部ではなく外皮です。すべての建物の公開レイヤーをつなぎ、ひとつの都市モデルにします。</li>
     <li data-i18n><strong>責任は建物とともに移る。</strong>建物が売却、改修、所有者変更されると、新しい所有者が元のモデルを受け取り、公開レイヤーを最新に保つ責任を負います。公開レイヤーが共通の標準に従っている限り、同じソフトで作業を続けても、自社のソフトに移してもかまいません。</li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n><strong>都市が再利用する。</strong>すべての建物に、ひとつのアーカイブとひとつの施設管理ビュー。建物ごとの継続的な適合状況（<a href="../../compliance/?lang=ja">適合状況のページを参照</a>）。水道・電力使用量や用途地域とのリンク。眺望や日影の検討。そして新しいプロジェクトは、周辺の建物がすでにモデル化された状態から始まり、周辺状況を作り直したりWeb地図からなぞったりする必要がありません。</li>
     <li data-i18n><strong>ひとつにまとまっていく。</strong>新しい建物は同じ標準で加わります。扉の記録方法はひとつ、耐火性能の記録方法もひとつ（OpenBEPはすでに「1 HR」のような自由記述ではなく60のような分単位の整数を使っています）、同じ材料には同じ名前。従う建物が増えるほど、モデル全体が読みやすくなります。</li>
-  </ol>
+  </ol><!--not:fr--><!--/not:fr--><!--not:fr--><!--/not:fr-->
   <!--not:fr--><!--/not:fr-->
   <h3 data-i18n>誰が何を見るか</h3>
   <figure class="om-ill om-small">
@@ -581,6 +583,7 @@
 
   <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
   <p class="note" data-i18n>以下のリンクはすべて2026年12月6日に開いて確認しました。ページ番号はPDFのページです。引用は原文からの翻訳です。</p>
+<!--not:fr--><!--/not:fr-->
   <ol class="sources">
     <li id="s1">National Research Council Canada, <a href="https://nrc.canada.ca/en/corporate/planning-reporting/evaluation-nrcs-codes-canada"><cite>Evaluation of NRC's Codes Canada</cite></a>, <span data-i18n>2021-02-23付のページ</span>.</li>
     <li id="s2">Standards Council of Canada, <a href="https://scc-ccn.ca/standardsdb/standards/4033466">CAN/CGSB/CSA-ISO 19650-2:24</a>, 2024-11-30.</li>

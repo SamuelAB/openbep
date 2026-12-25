@@ -574,7 +574,7 @@ only:fr-->
       <div class="fmt-x-col"><svg viewBox="0 0 300 272" aria-hidden="true" focusable="false"><rect class="xpill" x="12" y="12" width="46" height="20" rx="5"/><text class="on c" x="35" y="26">IFC</text><g opacity=".55"><path class="xw" d="M18 66H118V78H18Z"/><path class="xw" d="M168 66H282V78H168Z"/><path class="xl" d="M118 78V126"/><path class="xt" d="M118 126A48 48 0 0 0 166 78"/></g><g class="xs1"><path class="xok " d="M14 152l3 3.4 6-7.4"/><text class="k" x="32" y="156">IfcDoor</text><text class="b" x="124" y="156">Single-Flush:915 x 2134</text></g><g class="xs2"><path class="xok " d="M14 169l3 3.4 6-7.4"/><text class="k" x="32" y="173">GlobalId</text><text class="b" x="124" y="173">2O2Fr$t4X7Zf8NOe...</text></g><g class="xs3"><path class="xok " d="M14 186l3 3.4 6-7.4"/><text class="k" x="32" y="190">OverallWidth</text><text class="b" x="124" y="190">915</text></g><g class="xs4"><text class="xmay" x="14" y="207">?</text><text class="k" x="32" y="207">FireRating</text><text class="b" x="124" y="207">45 min</text></g><g class="xs5"><path class="xno " d="M14 216l7 7M21 216l-7 7"/><text class="gone" x="32" y="224">Constraint</text></g><g class="xs6"><path class="xno " d="M14 233l7 7M21 233l-7 7"/><text class="gone" x="32" y="241">Sheets</text></g><g class="xs7"><path class="xno " d="M14 250l7 7M21 250l-7 7"/><text class="gone" x="32" y="258">Edit</text></g></svg><p data-i18n><strong>In the IFC export.</strong> The same door is a fixed shape with a class, a name, an identifier and its size.</p></div>
     </div>
     <ul class="fmt-x-key"><li data-i18n><b class="ok">✓</b> written to the export</li><li data-i18n><b class="may">?</b> written only if the export settings map this parameter to an IFC property</li><li data-i18n><b class="no">✕</b> not carried into the export: the lock to the grid, the sheets, and the ability to edit the door as a family</li></ul>
-    <figcaption data-i18n>One door, before and after export. The shape, the class and the size arrive. The fire rating arrives only if someone set the exporter to write it, which is why the owner has to name the properties it wants. The rules that make the door behave as a door in the authoring tool do not arrive.<sup><a href="#s4">4</a></sup> That is why, in our view, the next renovation should start from the native file.</figcaption>
+    <figcaption data-i18n>One door, before and after export. The shape, the class and the size arrive. The fire rating arrives only if someone set the exporter to write it, which is why the owner has to name the properties it wants. The rules that make the door behave as a door in the authoring tool are not part of the export. When Revit opens an IFC file it builds a new model from a template.<sup><a href="#s4">4</a></sup> That is why, in our view, the next renovation should start from the native file.</figcaption>
   </figure>
 <!--/not:ja--><!--/not:fr-->
   <ul>
@@ -594,6 +594,9 @@ only:fr-->
 <!--not:fr-->
   <p data-i18n>So the native authoring files should be the contractual master, and exports are extra outputs, asked for when a named use needs them. This has a cost we accept openly: native files tie the archive to one vendor's format, which is the lock-in open BIM roadmaps warn about.<sup><a href="#s40">40</a></sup> Our answer is that an owner keeps control by owning the native files and by stating, use by use, what data it needs and in which format. A blanket IFC rule does not give that control on its own.</p>
 <!--/not:fr-->
+<!--not:fr--><!--not:ja-->
+  <p data-i18n>What can an owner do about that lock-in? Three plain things. Write in the contract that each firm hands over its complete native models, in the agreed software and version, with a licence that lets the owner use, change and reuse them for the life of the building. Ask for an open-format copy for the archive, so a reader without the authoring software is not shut out. And ask for a further export whenever a named use needs one. The <a href="../model-ownership/">model ownership page</a> gives the clause wording.</p>
+<!--/not:ja--><!--/not:fr-->
   <p data-i18n>Some Canadian owners already write it this way. Metrolinx, Ontario's transit agency, asks for both native files and exchange files at every submittal, drawings in both PDF and native format, and accepts federated models as Navisworks or IFC.<sup><a href="#s37">37</a></sup> In that scheme the native file is the working copy and the exports serve named uses.</p>
 
   <p class="claim" data-i18n>Filtering is a feature, if the owner sets the filter.</p>
@@ -670,7 +673,15 @@ only:fr-->
   </ul>
 
   <p class="claim" data-i18n>Where IFC earns its place.</p>
+<!--only:fr
   <p data-i18n>Infrastructure is the strongest case for IFC. Its ISO edition of 2024, IFC 4.3, added bridges, roads, railways, waterways and port facilities.<sup><a href="#s39">39</a></sup> In our experience Revit is rarely the authoring tool on that work, and several tools must share one model. The US federal highway agency's roadmap lists IFC, with LandXML, among the open standards state agencies can use to model engineering data.<sup><a href="#s35">35</a></sup> Even there, the format only works when the owner says which version, which classes and which properties, and checks them.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>Infrastructure is the strongest case for IFC. Its ISO edition of 2024, IFC 4.3, added bridges, roads, railways, waterways and port facilities.<sup><a href="#s39">39</a></sup> In our experience Revit is rarely the authoring tool on that work, and several tools must share one model. The US federal highway agency's roadmap lists IFC, with LandXML, among the open standards state agencies can use to model engineering data.<sup><a href="#s35">35</a></sup> Even there, the format only works when the owner says which version, which classes and which properties, and checks them.</p>
+only:ja-->
+<!--not:fr--><!--not:ja-->
+  <p data-i18n>Infrastructure is the strongest case for IFC. Its ISO edition of 2024, IFC 4.3, added bridges, roads, railways, waterways and port facilities.<sup><a href="#s39">39</a></sup> This next point is our experience, not a measured fact: on the infrastructure projects we have seen, Revit is rarely the authoring tool, and several tools must share one model. The US federal highway agency's roadmap lists IFC, with LandXML, among the open standards state agencies can use to model engineering data.<sup><a href="#s35">35</a></sup> Even there, the format only works when the owner says which version, which classes and which properties, and checks them.</p>
+<!--/not:ja--><!--/not:fr-->
 
   <p class="claim" data-i18n>Hard to read.</p>
   <p data-i18n>This one is our own view, from daily work: the IFC documentation is some of the hardest technical documentation in our industry to use, even for experienced BIM managers. Finding how one property of one element should be written means going through layers of entities, property sets, MVDs and versions. buildingSMART itself calls MVD <q>one of the most confusing acronyms</q> in its vocabulary.<sup><a href="#s10">10</a></sup> A standard that experts struggle to read is a poor base for a requirement placed on every firm, large or small.</p>
@@ -769,7 +780,15 @@ only:ja-->
   </ul>
 
   <p class="claim" data-i18n>The tools around it.</p>
+<!--only:fr
   <p data-i18n>The checking software tells the same story. In 2016 the US Engineer Research and Development Center released an open-source COBie checker, COBieQCReporter. Bill East, who created COBie, wrote that it depended on Java code Oracle stopped updating in 2019, and that efforts to revive it or crowd-fund a replacement since 2019 were <q>without success</q>.<sup><a href="#s25">25</a></sup> His current checker, COBieQC, is not sold. Per his site, a user gets a complimentary 12-month copy after buying a printed user's manual, one per user, through a print-on-demand service. <q>Trial versions are not available.</q> The licence is checked online <q>Every time the software starts</q>, and <q>technical support is not provided</q>.<sup><a href="#s24">24</a></sup> Bill East describes the software as a <q>volunteer effort</q>,<sup><a href="#s25">25</a></sup> and we do not doubt the work behind it. Other checkers exist in commercial tools. But an owner requiring COBie should know that the reference checker from its creator comes on these terms.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>The checking software tells the same story. In 2016 the US Engineer Research and Development Center released an open-source COBie checker, COBieQCReporter. Bill East, who created COBie, wrote that it depended on Java code Oracle stopped updating in 2019, and that efforts to revive it or crowd-fund a replacement since 2019 were <q>without success</q>.<sup><a href="#s25">25</a></sup> His current checker, COBieQC, is not sold. Per his site, a user gets a complimentary 12-month copy after buying a printed user's manual, one per user, through a print-on-demand service. <q>Trial versions are not available.</q> The licence is checked online <q>Every time the software starts</q>, and <q>technical support is not provided</q>.<sup><a href="#s24">24</a></sup> Bill East describes the software as a <q>volunteer effort</q>,<sup><a href="#s25">25</a></sup> and we do not doubt the work behind it. Other checkers exist in commercial tools. But an owner requiring COBie should know that the reference checker from its creator comes on these terms.</p>
+only:ja-->
+<!--not:fr--><!--not:ja-->
+  <p data-i18n>The checking software tells the same story. In 2016 the US Engineer Research and Development Center released an open-source COBie checker, COBieQCReporter. Bill East, who created COBie, wrote that Oracle stopped updating the Java code it needed in 2019, and that he tried to revive it or crowd-fund a replacement <q>since 2019 without success</q>.<sup><a href="#s25">25</a></sup> He then wrote a new checker, COBieQC, as a <q>volunteer effort</q>.<sup><a href="#s25">25</a></sup> Per his site, it is not sold: a named user who buys the printed user's manual can apply for a complimentary copy for 12 months, with no trial version and no technical support.<sup><a href="#s24">24</a></sup> Other checkers exist in commercial tools. An owner who requires COBie should plan how the file will be checked, and with what.</p>
+<!--/not:ja--><!--/not:fr-->
   <ul class="evidence">
     <li data-i18n>buildingSMART is developing a new framework, Asset Operations Handover, described as COBie's successor. Justin Kirby, writing up a Digital Construction Week talk by Skanska's head of digital construction, says COBie's <q>rigid, spreadsheet-centric approach has increasingly led to massive data waste. It's highly effective at being written into contracts, but historically terrible at actually being used by the teams running, cleaning, and maintaining the buildings.</q><sup><a href="#s16">16</a></sup></li>
     <li data-i18n>Bill East replied: <q>The focus of COBie as a "spreadsheet' has always missed the point. It is about process - where consultants and subcontractors are required to deliver information when first created. Without process change you can call it whatever you want and it still won't work.</q><sup><a href="#s16">16</a></sup> On this we agree with him: the process is the point, and a format requirement does not deliver a process.</li>
@@ -841,7 +860,15 @@ only:ja-->
   <p data-i18n>We are not asking owners to require any of these instead of IFC. Like IFC, they are exports, not authoring masters, so the native files still matter. Our point is narrower: a requirement written only as "deliver IFC" fixes the container, while a requirement written as "deliver this data, checkable against this IDS" fixes what matters and leaves room for better containers.</p>
 
   <h2 class="hi hi-quote" data-i18n>What practitioners say</h2>
+<!--only:fr
   <p data-i18n>We read public LinkedIn posts and the replies under them, including under buildingSMART International's own posts. Quotes are word for word. Where someone's role was not shown, we give only their name. The people defending IFC are quoted too.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>We read public LinkedIn posts and the replies under them, including under buildingSMART International's own posts. Quotes are word for word. Where someone's role was not shown, we give only their name. The people defending IFC are quoted too.</p>
+only:ja-->
+<!--not:fr--><!--not:ja-->
+  <p data-i18n>We read public LinkedIn posts and the replies under them, including under buildingSMART International's own posts. Quotes are word for word. Where someone's role was not shown, we give only their name. The people defending IFC are quoted too. We chose these comments ourselves. This is not a survey and not a representative sample, and it cannot show how common each view is.</p>
+<!--/not:ja--><!--/not:fr-->
   <ul class="evidence">
     <li data-i18n>Marko Lazic: <q>Two decades of standards, and "just send me the IFC" is still the sentence that ruins an afternoon.</q> And: <q>Every real project has a folder of half-broken exports and one person whose whole job is fixing what the format dropped.</q><sup><a href="#s18">18</a></sup></li>
     <li data-i18n>Jelena Stevanovic, replying: <q>IFC is often treated as the solution, when in reality it is only the container. Without clearly defined information requirements and proper QA, "open BIM" remains more promise than process</q>.<sup><a href="#s18">18</a></sup></li>
@@ -912,6 +939,9 @@ only:ja-->
 
   <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
   <p class="note" data-i18n>Every link below was opened and checked on October 20 or 21, 2026. Page numbers are PDF pages. Quotes from French, Dutch and Japanese sources are our translations; English quotes are word for word.</p>
+<!--not:fr--><!--not:ja-->
+  <p class="note" data-i18n>On December 25, 2026 we re-opened sources 4, 24 and 25 and compared them with the sentences that cite them. The others were not re-opened that day.</p>
+<!--/not:ja--><!--/not:fr-->
   <ol class="sources">
     <li id="s1">É. Poirier, C. Arnould, <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/documentation_et_normalisation/les_principes_du_bim_ouvert_et_de_son_application_dans_les_projets_publics.pdf"><cite>Les principes du BIM ouvert et de son application dans les projets publics</cite></a>, Feuille de route gouvernementale pour la modélisation des données des infrastructures, <span data-i18n>version approved May 14, 2025</span>, p. 1, 2, 8, 11, 12, 13, 17, 19, 20, 23, 24, 25.</li>
     <li id="s2">M.-È. Sirois, <a href="https://www.portailconstructo.com/pratiques_innovations/demystifier_bim_ouvert"><cite>Démystifier le BIM ouvert</cite></a>, Portail Constructo, 2019-10-29 <span data-i18n>(interview with three buildingSMART Canada representatives)</span>.</li>
