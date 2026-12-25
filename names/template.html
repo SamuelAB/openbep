@@ -443,6 +443,7 @@ tr.gh .ic{width:22px;height:22px;margin-right:6px;vertical-align:-5px}
 @media (max-width:600px){[data-page="parameters"] #parameters .dls{display:flex;flex-wrap:wrap;gap:6px}[data-page="parameters"] #parameters .dls .btn{padding:4px 9px;font-size:13px;margin:0}[data-page="parameters"] .intro .lead{font-size:15px;line-height:1.45}}
 @media (min-width:1100px){.wrap{max-width:none}[data-page="parameters"] .layout{display:block}[data-page="parameters"] .side{display:none}}
 .find .filters{flex:1 1 100%;margin:0}.find .jump{flex:1 1 100%;margin:0}
+html:not([lang="ja"]) .jaonly{display:none}
 </style>
 <link rel="stylesheet" href="../assets/param-drawings.css?v=9f04beec">
 <link rel="stylesheet" href="../assets/icons.css?v=7bc84630">
@@ -716,6 +717,7 @@ only:fr-->
 <!--page:parameters-->  <div class="rv" id="rv">
     <h3 data-i18n>One element, as Revit shows it</h3>
     <p class="note" data-i18n>Pick an element type and a level of development. You get the parameters it must carry, split the way Revit splits them: Type Properties (the same for every element of one type) and Properties (each placed element). Struck-out rows stay empty: the value goes in the field the arrow names. Click a row for everything about it.</p>
+    <p class="note jaonly" data-i18n>UniFormat, MasterFormat and OmniClass are North American classification systems.</p>
     <div class="rv-pick"><label><span data-i18n>Element type</span> <select id="rvEl"></select></label><label><span data-i18n>Level of development</span> <select id="rvLod"></select></label><label class="rv-ck"><input type="checkbox" id="rvLater" checked> <span data-i18n>Show what comes at later levels</span></label></div>
     <div class="rv-panes" id="rvOut"></div>
   </div>

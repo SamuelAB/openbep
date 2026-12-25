@@ -283,6 +283,91 @@ def builder(P, kind, models=True):
     P['mea'] = {}
 
 
+# Firms a card's story turns on, beyond the designers and the builder: (role, name, scope) in English, French, Japanese; code; authoring tool;
+# the disciplines it models in construction; the roles it brings.
+PARTNERS = {
+    'bc-school-timber': [(('Mass timber fabricator', 'Fabricant de la structure en bois massif', 'マスティンバー製作会社'),
+                          ('Shop model of columns, beams and floor panels at LOD 400, cut files for the machines', 'Maquette d’atelier des poteaux, poutres et panneaux de plancher au LOD 400, fichiers de taille pour les machines', '柱・梁・床パネルのLOD 400製作モデル、加工機用データ'),
+                          'TIMBER', 'other', ('str',), ('coord', 'mod'))],
+    'stade-toiture': [(('Steel and cable fabricator', 'Fabricant de la charpente d’acier et des câbles', '鉄骨・ケーブル製作会社'),
+                       ('Fabrication model of the roof steel and cables at LOD 400', 'Maquette de fabrication de l’acier et des câbles de la toiture au LOD 400', '屋根の鉄骨とケーブルのLOD 400製作モデル'),
+                       'STEEL', 'tekla', ('str',), ('coord', 'mod'))],
+    'universite-laboratoires': 'trades', 'ab-recreation-ipd': 'trades',
+    'on-hospital-p3': [(('Maintenance service provider', 'Fournisseur de services d’entretien', '維持管理会社'),
+                        ('Maintains the building for 30 years for the project company; receives and checks the asset data', 'Entretient le bâtiment pendant 30 ans pour la société de projet; reçoit et vérifie les données d’actifs', '事業会社のために30年間建物を維持管理。資産データを受領・確認'),
+                        'FM', '', (), ())],
+}
+TRADES = [(('Mechanical trade partner', 'Entrepreneur spécialisé en mécanique', '機械設備の専門工事会社'),
+           ('Models and installs ventilation, piping, plumbing and fire protection', 'Modélise et installe la ventilation, la tuyauterie, la plomberie et la protection incendie', '換気・配管・給排水・消火設備のモデル作成と施工'),
+           'MTRADE', 'revit', ('mech', 'plumb', 'fire'), ('coord', 'mod')),
+          (('Electrical trade partner', 'Entrepreneur spécialisé en électricité', '電気設備の専門工事会社'),
+           ('Models and installs power distribution, lighting and low-voltage systems', 'Modélise et installe la distribution électrique, l’éclairage et les systèmes à basse tension', '配電・照明・弱電設備のモデル作成と施工'),
+           'ETRADE', 'revit', ('elec',), ('coord', 'mod'))]
+
+
+def partners(P, ex):
+    L = P['lang']
+    for role, disc, code, auth, models, roles in (TRADES if PARTNERS.get(ex) == 'trades' else PARTNERS.get(ex, ())):
+        n = add_firm(P, t3(L, *role), t3(L, role[0] + ' (example)', role[1] + ' (exemple)', role[2] + '（例）'), t3(L, *disc), code, auth or 'revit')
+        if not auth:
+            P['firms'][int(n)]['auth'] = ''
+        for d in models:
+            if d in P['resp']:
+                P['resp'][d]['con'] = n
+        for r in roles:
+            add_person(P, n, r, 50 if r == 'coord' else 100)
+        if code == 'FM':   # the people who will run the building answer for its data
+            for x in P['people']:
+                if x['role'] == 'fm':
+                    x['firm'] = int(n)
+
+
+# What the two milestones around the builder's arrival are called when the builder is on board before the design is finished. The Builder keeps
+# "award" after the end of design, so there it names what happens at that point; the hiring itself is the mandate start (or happens during design).
+METHOD_MS = {
+    'cm': (None, ('Award of the first trade packages', 'Adjudication des premiers lots', '最初の工事パッケージの契約')),
+    'db': (('Design-build contract signed', 'Contrat de conception-construction signé', '設計施工契約の締結'), ('Construction authorized', 'Construction autorisée', '着工の承認')),
+    'ccp': (('Development agreement signed', 'Entente de développement signée', '開発協定の締結'), ('Construction phase contract signed', 'Contrat de la phase de construction signé', '施工段階契約の締結')),
+    'ipd': (('Multi-party contract signed', 'Contrat multipartite signé', '多者間契約の締結'), ('Final target cost agreed, construction authorized', 'Coût cible final convenu, construction autorisée', '最終目標コストの合意、着工の承認')),
+    'ppp': (('Financial close', 'Clôture financière', 'ファイナンシャルクローズ'), ('Final design accepted for construction', 'Conception définitive acceptée pour construction', '実施設計の施工承認')),
+}
+METHOD_MS['pppm'] = METHOD_MS['ppp']
+
+
+def method_dates(P):
+    """Construction management is fast-track: the first trade packages are awarded while the design is being finished,
+    and work starts on site about a month later. The other early methods sign their contract at project start, and
+    their second date (construction authorized) rightly stays after the design."""
+    ms = P.get('ms') or {}
+    if P['project'].get('deliv') != 'cm' or not all(ms.get(k) for k in ('final90', 'final100', 'award', 'cstart')):
+        return
+    D = datetime.date.fromisoformat
+    a = friday(D(ms['final90']) + datetime.timedelta(days=14))
+    if a >= D(ms['final100']):
+        return
+    c = a + datetime.timedelta(days=30)
+    c += datetime.timedelta(days=(7 - c.weekday()) % 7)
+    while any((x, y) <= (c.month, c.day) <= (z, w) for x, y, z, w in FR_HOLIDAYS):
+        c += datetime.timedelta(days=7)
+    if c >= D(ms['cstart']):
+        return
+    ms['award'], ms['cstart'] = a.isoformat(), c.isoformat()
+
+
+def method_milestones(P):
+    names = METHOD_MS.get(P['project'].get('deliv'))
+    if not names:
+        return
+    i = ('en', 'fr', 'ja').index(P['lang'])
+    ms = P.setdefault('msName', {})
+    for key, n in zip(('start', 'award'), names):
+        if n and key not in ms:
+            for L, v in zip(('en', 'fr', 'ja'), n):
+                if L != P['lang']:
+                    TM[L].setdefault(n[i], v)
+            ms[key] = n[i]
+
+
 # ---------------------------------------------------------------- one line per example
 # when: start, months of design, procurement, construction. money: change-order limit, holdback %, contingency %, liability per claim, in total,
 # cure days, redesign hours, hourly rate. w: weights of method, team, capacity, handover, interfaces, AI (100 in all).
@@ -299,18 +384,18 @@ S = {   # sectors, as the proof lines name them
 }
 PR = {
  'electricite-poste': dict(area='514', codes={0: 'SUBST'}),
- 'infrastructures-pavillon': dict(area='514', codes={2: 'MEP'}, money=(50000, 10, 7, 10000000, 20000000, 15, 300, 170), w=(25, 25, 15, 20, 10, 5)),
+ 'infrastructures-pavillon': dict(build='cm', area='514', codes={2: 'MEP'}, money=(50000, 10, 7, 10000000, 20000000, 15, 300, 170), w=(25, 25, 15, 20, 10, 5)),
  'transports-pont': dict(area='418', sector=S['pont'], when=('2027-03-01', 19, 4, 25), codes={1: 'ROAD'}, money=(40000, 10, 10, 5000000, 10000000, 15, 160, 160), w=(30, 25, 20, 10, 15, 0)),
  'ville-rue': dict(area='819', sector=S['rue'], codes={1: 'LAND'}, money=(10000, 10, 10, 2000000, 2000000, 10, 60, 145), w=(35, 30, 20, 15, 0, 0)),
  'css-ecole': dict(area='418', sector=S['ecole'], when=('2027-02-01', 13, 2.5, 14), award='qbs', fund=('gov', 'Ministry program for new classrooms (program to confirm)', 'Programme ministériel d’ajout d’espace (programme à confirmer)', '教室増設のための省のプログラム（要確認）'),
       codes={2: 'MEP'}, money=(10000, 10, 10, 1000000, 2000000, 10, 60, 140), w=(30, 35, 15, 20, 0, 0), off=['curtain_wall', 'elevator', 'heat_exchanger']),
- 'sante-bloc-operatoire': dict(gas=True, area='819', sector=S['sante'], when=('2027-04-05', 15, 2, 22), award='qbs', fund=('capital', 'Quebec Infrastructure Plan (PQI)', 'Plan québécois des infrastructures (PQI)', 'ケベック州インフラ計画（PQI）'),
+ 'sante-bloc-operatoire': dict(build='cm', gas=True, area='819', sector=S['sante'], when=('2027-04-05', 15, 2, 22), award='qbs', fund=('capital', 'Quebec Infrastructure Plan (PQI)', 'Plan québécois des infrastructures (PQI)', 'ケベック州インフラ計画（PQI）'),
       codes={2: 'MEP'}, money=(30000, 10, 12, 5000000, 10000000, 10, 180, 170), w=(25, 25, 15, 20, 15, 0), on=['vav_box', 'generator', 'specialty_equipment', 'comm_security_device'], off=['curtain_wall', 'roof', 'boiler']),
  'train-grande-vitesse': dict(build='ccp', area='514', sector=S['rail'], when=('2027-05-03', 30, 6, 66), close=4, award='collab', fund=('gov', 'Government appropriations, by phase', 'Crédits gouvernementaux, par phase', '政府予算（段階別）'),
       codes={0: 'RAIL', 1: 'STRUCT', 2: 'SYS', 3: 'CIVIL'}, money=(100000, 10, 15, 25000000, 50000000, 20, 600, 185), w=(25, 25, 20, 10, 20, 0)),
- 'promoteur-tour': dict(area='514', sector=S['tour'], when=('2027-02-15', 15, 1, 35), award='qp', fund=('capital', 'Developer’s equity and construction loan', 'Mise de fonds du promoteur et prêt à la construction', '開発事業者の自己資金と建設融資'),
+ 'promoteur-tour': dict(build='cm', area='514', sector=S['tour'], when=('2027-02-15', 15, 1, 35), award='qp', fund=('capital', 'Developer’s equity and construction loan', 'Mise de fonds du promoteur et prêt à la construction', '開発事業者の自己資金と建設融資'),
       codes={2: 'MEP'}, money=(20000, 10, 5, 5000000, 5000000, 10, 100, 155), w=(30, 25, 30, 10, 0, 5), on=['pile', 'cooling_tower', 'chiller', 'generator']),
- 'industriel-usine': dict(area='450', sector=S['usine'], when=('2027-01-18', 12, 1.5, 21), award='qp', fund=('capital', 'Company capital budget, phase 2', 'Budget d’immobilisations de l’entreprise, phase 2', '企業の設備投資予算（第2期）'),
+ 'industriel-usine': dict(build='cm', area='450', sector=S['usine'], when=('2027-01-18', 12, 1.5, 21), award='qp', fund=('capital', 'Company capital budget, phase 2', 'Budget d’immobilisations de l’entreprise, phase 2', '企業の設備投資予算（第2期）'),
       codes={0: 'PROC', 2: 'MEP'}, money=(25000, 10, 8, 10000000, 10000000, 5, 150, 175), w=(20, 20, 25, 15, 20, 0), on=['chiller', 'vav_box', 'generator', 'specialty_equipment'], off=['curtain_wall', 'elevator', 'window', 'furniture_casework', 'ramp']),
  'fonds-immeuble': dict(area='514', sector=S['bureau'], when=('2027-03-15', 9, 2, 15), award='qp', fund=('capital', 'Fund’s building improvement budget', 'Budget d’amélioration de l’immeuble du fonds', 'ファンドの建物改修予算'),
       codes={2: 'MEP', 3: 'SURV'}, money=(15000, 10, 10, 2000000, 5000000, 10, 80, 150), w=(30, 30, 20, 20, 0, 0), on=['vav_box', 'chiller', 'cooling_tower'], off=['footing', 'elevator', 'stair', 'ramp', 'site_terrain', 'paving_parking', 'utility_pipe', 'utility_structure', 'specialty_equipment']),
@@ -329,7 +414,7 @@ PR = {
       codes={0: 'PROC', 2: 'MEP'}, money=(35000, 10, 12, 10000000, 10000000, 15, 200, 165), w=(25, 25, 20, 15, 15, 0), on=['generator'], off=OFF_BLDG + ['ceiling', 'window', 'ramp', 'paving_parking']),
  'centre-donnees': dict(area='450', sector=S['data'], when=('2027-01-11', 9, .5, 15), close=1, award='qp', fund=('capital', 'Operator’s capital budget', 'Budget d’immobilisations de l’exploitant', '運営事業者の設備投資予算'),
       codes={2: 'MEP'}, build='db', money=(50000, 5, 5, 10000000, 25000000, 5, 200, 180), w=(20, 20, 35, 15, 10, 0), on=['generator', 'transformer', 'distribution_board', 'cable_carrier', 'chiller', 'cooling_tower', 'comm_security_device'], off=['boiler', 'water_heater', 'curtain_wall', 'window', 'furniture_casework', 'elevator', 'ramp', 'ceiling', 'stair']),
- 'bureaux-logements': dict(area='514', sector=S['conv'], when=('2027-04-19', 12, 1, 23), award='qp', fund=('capital', 'Developer’s equity and construction loan', 'Mise de fonds du promoteur et prêt à la construction', '開発事業者の自己資金と建設融資'),
+ 'bureaux-logements': dict(build='cm', area='514', sector=S['conv'], when=('2027-04-19', 12, 1, 23), award='qp', fund=('capital', 'Developer’s equity and construction loan', 'Mise de fonds du promoteur et prêt à la construction', '開発事業者の自己資金と建設融資'),
       codes={2: 'MEP', 3: 'SURV'}, money=(15000, 10, 12, 3000000, 5000000, 10, 120, 150), w=(30, 25, 25, 10, 5, 5), on=['vav_box', 'cooling_tower'], off=['footing', 'site_terrain', 'paving_parking', 'utility_pipe', 'utility_structure', 'boiler', 'ramp']),
  'on-hospital-p3': dict(gas=True, pool='ca', area='416', sector=S['tourh'], when=('2027-04-05', 18, 1, 44), award='qp', fund=('p3', 'Project company financing, repaid by monthly payments over 30 years', 'Financement de la société de projet, remboursé par paiements mensuels sur 30 ans', 'プロジェクト会社の資金調達、30年間の月次支払で返済'),
       build='db', bld=('HOSP-TWR-C', 'Municipal property roll number (example)'), money=(100000, 10, 5, 25000000, 50000000, 20, 500, 185), w=(25, 20, 20, 25, 10, 0), on=['pile', 'generator', 'chiller', 'cooling_tower', 'vav_box', 'specialty_equipment', 'comm_security_device']),
@@ -483,6 +568,8 @@ def apply(P, ex):
                     add_person(P, i, 'mod', 100)
     if pr.get('build'):
         builder(P, pr['build'], models=pr['build'] != 'db')
+    partners(P, ex)
+    method_milestones(P)
     if pr.get('when'):
         P['ms'] = schedule(*pr['when'], close=pr.get('close', 2))
     c = P['contract']
