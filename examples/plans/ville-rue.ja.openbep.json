@@ -1,12 +1,12 @@
 {
  "example": false,
  "weights": {
-  "method": 35,
+  "method": 30,
   "team": 30,
   "capacity": 20,
   "handover": 15,
   "interfaces": 0,
-  "ai": 0
+  "ai": 5
  },
  "need": {},
  "lod": {
@@ -945,13 +945,15 @@
    "tool": "1958年と1994年の図面をマンホール測量と照合して確認",
    "by": "f0",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "各資料を判読性、網羅範囲、抜き取り精度で評価し、発注者が承認"
   },
   "exist": {
    "tool": "マンホール、弁、消火栓、管底高の測量と下水管のテレビカメラ調査",
    "by": "surveyor",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "モデル化した要素を計画書記載の許容差で現地抜き取り確認"
   }
  },
  "kpiA": {
@@ -970,7 +972,9 @@
  "tender": {
   "model": "info",
   "prequal": true,
-  "formula": "pts"
+  "formula": "pts",
+  "bidDue": "2028-02-25",
+  "qDue": "2028-02-15"
  },
  "coreEl": false,
  "elUse": {

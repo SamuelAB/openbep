@@ -1,12 +1,12 @@
 {
  "example": false,
  "weights": {
-  "method": 25,
+  "method": 20,
   "team": 25,
   "capacity": 15,
   "handover": 15,
   "interfaces": 20,
-  "ai": 0
+  "ai": 5
  },
  "need": {},
  "lod": {
@@ -1249,7 +1249,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "Maquettes partagées vérifiées avant chaque échange pour s’assurer que les zones sensibles ont été retirées",
    "cont": "",
    "fmts": {
     "native": true
@@ -1259,13 +1259,15 @@
    "tool": "Revue des plans de 1976 et des mises à jour de 2009 et 2014, comparés au nuage de points",
    "by": "f0",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "Chaque document évalué pour sa lisibilité, sa couverture et son exactitude par échantillonnage, puis approuvé par le donneur d’ouvrage"
   },
   "exist": {
    "tool": "Balayage laser de nuit de la station complète, puis maquette des conditions existantes",
    "by": "surveyor",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "Éléments modélisés vérifiés ponctuellement sur le site selon la tolérance indiquée dans le plan"
   }
  },
  "kpiA": {
@@ -1284,7 +1286,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "bidDue": "2028-09-22",
+  "qDue": "2028-09-12"
  },
  "coreEl": false,
  "elUse": {

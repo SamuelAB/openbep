@@ -1,12 +1,12 @@
 {
  "example": false,
  "weights": {
-  "method": 30,
+  "method": 25,
   "team": 30,
   "capacity": 20,
   "handover": 5,
   "interfaces": 15,
-  "ai": 0
+  "ai": 5
  },
  "need": {
   "bimm": 8,
@@ -1166,7 +1166,7 @@
    "by": "lead",
    "chk": "owner",
    "due": "prelim50",
-   "qa": "",
+   "qa": "公開前に画像を最新モデルと承認済み材料に照らして確認",
    "cont": "",
    "fmts": {
     "native": true
@@ -1279,7 +1279,7 @@
    "by": "f2",
    "chk": "owner",
    "due": "handover",
-   "qa": "",
+   "qa": "センサーのタグと室の紐づけを資産台帳と照合",
    "cont": "",
    "fmts": {
     "native": true
@@ -1289,13 +1289,15 @@
    "tool": "1976年の図面と屋根の改修記録を点群と照合して確認",
    "by": "f1",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "各資料を判読性、網羅範囲、抜き取り精度で評価し、発注者が承認"
   },
   "exist": {
    "tool": "スタジアム全体をレーザースキャンし、屋根・ケーブル・マスト・リングの既存状況モデルを作成",
    "by": "f3",
    "chk": "owner",
-   "due": "exist"
+   "due": "exist",
+   "qa": "モデル化した要素を計画書記載の許容差で現地抜き取り確認"
   }
  },
  "kpiA": {
@@ -1314,7 +1316,9 @@
  "tender": {
   "formula": "pts",
   "model": "info",
-  "prequal": true
+  "prequal": true,
+  "bidDue": "2029-03-23",
+  "qDue": "2029-03-13"
  },
  "coreEl": false,
  "elUse": {
