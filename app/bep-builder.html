@@ -389,6 +389,7 @@ table.lod select{min-width:62px}
 @media (max-width:600px){table.lodg:not(.aiT){font-size:12px}table.lodg:not(.aiT) td:first-child{min-width:0;max-width:110px;width:110px;padding:3px 4px}table.lodg:not(.aiT) thead th:not(:first-child){writing-mode:vertical-rl;transform:rotate(180deg);text-transform:none;letter-spacing:0;font-size:11.5px;line-height:1.2;padding:6px 2px;max-height:150px;vertical-align:middle;text-align:left;white-space:normal}table.lodg:not(.aiT) td{padding:2px 1px}table.lodg:not(.aiT) .lvb{min-width:2.5em;padding:3px 2px;font-size:12px}table.lodg:not(.aiT) .lvf{display:none}html[lang=ja] table.lodg:not(.aiT) thead th:not(:first-child){writing-mode:horizontal-tb;transform:none;max-height:none;font-size:10.5px;vertical-align:bottom}table.lodg:not(.aiT) thead th{position:static;top:auto}}
 .fsum{display:none;margin:-4px 0 6px;font-size:13px;color:var(--muted)}#main .sec.fold>p.fsum{display:block}
 @media (max-width:600px){#main .otp{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}#main .otp>*{flex:none}#main .otp .otpa{margin-left:6px}}
+#doc.dfold>h2~:not(h2):not(.dopen){display:none}#doc.dfold>h2{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:10px 36px 10px 12px;margin:8px 0;font-size:16px;position:relative;background:var(--surface)}#doc.dfold>h2::after{content:'▸';position:absolute;right:12px;top:10px}#doc.dfold>h2.dopn::after{content:'▾'}@media print{#doc.dfold>*{display:block!important}}
 #toTop{position:fixed;right:14px;bottom:70px;z-index:49;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;display:none}#toTop.on{display:block}@media print{#toTop{display:none!important}}
 @media (max-width:600px){#online{gap:6px;margin:4px 0 8px;padding-bottom:8px}#online>span:first-child,#online #onStat{display:none}#online .onmore{display:none}#startBar{padding:6px 8px;margin:6px 0}#startBar #bannerSub{display:none}}
 .mrt .mrt-r{min-width:200px}.mrt select{max-width:150px}.mrt td input:not([type=checkbox]){max-width:170px}
@@ -717,6 +718,9 @@ header.top:not(.hopen) .hctl,header.top:not(.hopen) .brand .tag{display:none}
 .hmenu{padding:0 10px;flex:none}
 }
 
+/* Phone: the step starts near the top. The site bar keeps only its name and "All pages" (the Builder's Menu has the pages and languages), and Save and Open move into the Menu. */
+@media screen and (max-width:700px){body .ob-site .ob-links,body .ob-site .ob-lang,body .ob-site .ob-morebtn{display:none!important} body .ob-site .ob-in{min-height:0;padding-bottom:4px}
+header.top:not(.hopen) #online{display:none!important} header.top{padding-top:4px;padding-bottom:4px} header.top .pbar{margin:4px 0 0} #startBar{margin:0}}
 /* Phone: buttons and chips big enough for a thumb. */
 @media screen and (max-width:700px){#main :is(.btn,.lvchip,.etchip,.linkbtn,button.chip){min-height:40px} #main table.lod td select,#main table.ldef select{min-height:36px} #main th{font-size:11.5px}}
 </style>
@@ -3262,9 +3266,9 @@ function sumOwner(){const o=S.owner||{}, c=(v,a,b)=>v===''||v==null||+v<=0?'bad'
 function sumExisting(){const R=S.records||[], cov={all:100,most:75,part:35,unknown:10}, rc={good:'good',partial:'warn',poor:'bad',unknown:'unk'};
   return R.length?`<div class="recg">${R.map((r,i)=>`<div class="rec ${rc[r.rel]||'unk'}"><b><span class="rnum">${i+1}</span> ${esc(RTYPE[r.type]||'Type not chosen yet')}</b><span>${esc(r.disc==='all'?'All disciplines':(DISC[r.disc]||{}).n||'Discipline not chosen yet')} · ${esc(r.made||'date unknown')}</span><span class="hbt"><i style="width:${cov[r.cover]||10}%"></i></span><span>${esc(COVER[r.cover]||'Coverage not chosen yet')} · ${esc(REL[r.rel]||'')} · ${esc(AVAIL[r.avail]||'')}</span></div>`).join('')}</div>
   <p class="glegend"><i class="sw good"></i>Reliable <i class="sw warn"></i>Partly reliable <i class="sw bad"></i>Unreliable <i class="sw unk"></i>Not verified. The bar shows how much of the asset each record covers, in the colour of its reliability.</p>`:'<p class="empty">No records listed.</p>'}
-function sumLod(){const st=stagesOn();
+function sumLod(inPage){const st=stagesOn();
   return `<div class="tbl-wrap"><table class="lodg"><thead><tr><th>Element</th>${st.map(s=>`<th>${esc(s.n)}</th>`).join('')}</tr></thead><tbody>
-  ${discs().map(d=>`<tr class="dh"><td colspan="${st.length+1}"><span class="stk">${esc(DISC[d].n)}</span></td></tr>${DISC[d].el.map((e,i)=>`<tr><td>${esc(e[0])}</td>${st.map(s=>{const x=lodCell(d,i,s.id), v=x.v, c=LODCOL[v], a=v==='—'?'':meaAt(d,i,s.id), k=`${d}.${i}.${s.id}`; return `<td><button type="button" class="lvc lvb mono${LCELL===k?' on':''}${x.why?' why':''}${x.o?' ovr':''}" data-lcell="${k}" aria-expanded="${LCELL===k}" aria-label="${esc(e[0])}, ${esc(s.n)}: ${esc(v)}" style="${c?`background:${c[0]};color:${c[1]}`:''}">${esc(v)}${a!==''?`<i class="lvf" style="--fc:${firmCol(a)}" data-notr="1">${esc(firmCode(a))}</i>`:''}</button></td>`}).join('')}</tr>${LCELL&&LCELL.startsWith(d+'.'+i+'.')?`<tr class="lcrow"><td colspan="${st.length+1}">${lcPanel(d,i,LCELL.split('.')[2])}</td></tr>`:''}`).join('')}`).join('')}</tbody></table></div><p class="glab">Who models what, stage by stage</p>${respMap()}`}
+  ${discs().map(d=>`<tr class="dh"><td colspan="${st.length+1}"><span class="stk">${esc(DISC[d].n)}</span></td></tr>${DISC[d].el.map((e,i)=>`<tr><td>${esc(e[0])}</td>${st.map(s=>{const x=lodCell(d,i,s.id), v=x.v, c=LODCOL[v], a=v==='—'?'':meaAt(d,i,s.id), k=`${d}.${i}.${s.id}`; return `<td><button type="button" class="lvc lvb mono${LCELL===k?' on':''}${x.why?' why':''}${x.o?' ovr':''}" data-lcell="${k}" aria-expanded="${LCELL===k}" aria-label="${esc(e[0])}, ${esc(s.n)}: ${esc(v)}" style="${c?`background:${c[0]};color:${c[1]}`:''}">${esc(v)}${a!==''?`<i class="lvf" style="--fc:${firmCol(a)}" data-notr="1">${esc(firmCode(a))}</i>`:''}</button></td>`}).join('')}</tr>${LCELL&&LCELL.startsWith(d+'.'+i+'.')?`<tr class="lcrow"><td colspan="${st.length+1}">${lcPanel(d,i,LCELL.split('.')[2])}</td></tr>`:''}`).join('')}`).join('')}</tbody></table></div>${inPage?'':`<p class="glab">Who models what, stage by stage</p>${respMap()}`}`}
 // Step 5: a cell of the matrix at a glance opens in place: the level drawn for that element, the whole row across stages,
 // who models it, why it has this level (a BIM use, a hand change or the default) and what it asks. LCELL is not saved with the plan.
 var LCELL='';
@@ -3846,8 +3850,7 @@ function vLod(){
   const base=baseDisc(), off=S.discOff||{}, FC=firmCodes(), codeMap=Object.fromEntries([['','–'],...S.firms.map((f,i)=>[String(i),FC[i]]),...(useCon()?[['c',conCode()]]:[])]), cn=conF();
   const codeKey=`<div class="mea-key"><ul>${S.firms.map((f,i)=>`<li><b class="mono" style="border-left:7px solid ${firmCol(String(i))};padding-left:4px" data-notr>${esc(FC[i])}</b> <span data-notr>${esc(fnm(f,i))}</span>${f.name||!f.role?'':' <small>Firm named at award</small>'}</li>`).join('')}${useCon()?`<li><b class="mono" style="border-left:7px solid ${firmCol('c')};padding-left:4px" data-notr>${esc(conCode())}</b> ${cn.name?`<span data-notr>${esc(cn.name)}</span>`:`<span>${esc(tr_(conLab()))}</span>`}${cn.name?'':' <small>Firm named at award</small>'}</li>`:''}</ul></div>`;
   return `<h2>LOD matrix</h2><p class="lead">Set, for each element and stage, how much is modelled (the level of development, LOD) and which team models it. The defaults follow your BIM uses; you can change any cell.</p>
-  <div class="sec" id="lodTop"><h3>The matrix at a glance</h3><p class="sub">Every element at every stage, coloured by level. Click a cell to see it and change its level or team.</p>${sumLod()}</div>
-  ${lodGlance()}
+  <div class="sec" id="lodTop"><h3>The matrix at a glance</h3><p class="sub">Every element at every stage, coloured by level. Click a cell to see it and change its level or team.</p>${sumLod(true)}</div>
   ${vPackList()}
   <details class="sec more" id="lodSet"><summary><h3>Levels, disciplines, roles and how to read the cells</h3></summary><p class="sub">Set once at the start: which levels this project uses, which disciplines it has, the roles that model them and what the cell colours mean.</p>
   ${vLevels()}
@@ -5454,6 +5457,7 @@ function bepHtml(){
   // per-element tables of 5.1 moved to an annex (the Excel workbook carries them too).
   const box=document.createElement('div');
   box.innerHTML=$('#doc').innerHTML.replace(/<mark class="gapmk[^"]*">([\s\S]*?)<\/mark>/g,'$1').replace(/<details class="dsec"[^>]*>/g,'<details class="dsec" open>');
+  box.querySelectorAll('.dfh,.dopen').forEach(x=>{x.classList.remove('dfh','dopn','dopen'); if(!x.classList.length) x.removeAttribute('class'); if(x.tagName==='H2'){x.removeAttribute('tabindex'); x.removeAttribute('role'); x.removeAttribute('aria-expanded')}});
   const h1=box.querySelector('h1'), title=h1?h1.textContent:(S.project.name||'BEP'); if(h1) h1.remove();
   const h51=[...box.querySelectorAll('h3')].find(h=>/^5[.,]1\s/.test(h.textContent.trim()));
   let annex='';
@@ -5648,6 +5652,12 @@ function foldSecs(){const secs=[...document.querySelectorAll('#main > .sec')].fi
     if(fs.length) bits.push(trf('[a] of [b] filled',{a:fill,b:fs.length})); if(cb.length) bits.push(trf('[a] of [b] ticked',{a:tk,b:cb.length}));
     if(bits.length){const p=document.createElement('p'); p.className='fsum'; p.setAttribute('data-notr','1'); p.textContent=bits.join(' · '); h.after(p)}})}
 document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('h3.fh'); if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); setFold(h,!h.parentElement.classList.contains('fold'))}});
+// Phone, step 13: the plan (about 65,000 px) reads as its numbered sections; tap one to open it. Open sections survive a redraw.
+const DOPEN=new Set(); let DFR=0;
+function docFold(){const d=document.getElementById('doc'); if(!d) return; const on=matchMedia('(max-width:700px)').matches; d.classList.toggle('dfold',on); if(!on) return;
+  let cur=null; [...d.children].forEach(c=>{if(c.tagName==='H2'){cur=c.id||c.textContent; c.classList.add('dfh'); c.classList.toggle('dopn',DOPEN.has(cur)); c.tabIndex=0; c.setAttribute('role','button'); c.setAttribute('aria-expanded',String(DOPEN.has(cur)))} else if(cur!==null) c.classList.toggle('dopen',DOPEN.has(cur))})}
+new MutationObserver(()=>{cancelAnimationFrame(DFR); DFR=requestAnimationFrame(docFold)}).observe(document.getElementById('main'),{childList:true,subtree:true});
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#doc.dfold>h2'); if(!h) return; const k=h.id||h.textContent; DOPEN.has(k)?DOPEN.delete(k):DOPEN.add(k); docFold()});
 // Long steps (4, 6, 7 run past 10,000 px on a phone): a round button brings you back to the step's top.
 window.addEventListener('scroll',()=>{const b=document.getElementById('toTop'); if(b) b.classList.toggle('on',window.scrollY>1600)},{passive:true});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#toTop')){const m=document.getElementById('main'); window.scrollTo({top:m?Math.max(0,m.getBoundingClientRect().top+window.scrollY-60):0,behavior:'smooth'})}});
