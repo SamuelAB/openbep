@@ -73,7 +73,10 @@ function trText(k,T,L,part){if(!k) return null; if(!/[A-Za-z]/.test(k)) return k
   let busy=false;
   function all(){busy=true; document.documentElement.lang=L; if(document.title){const t=document.querySelector('title'); if(t) run(t)} run(document.body);
     document.querySelectorAll('select[data-i18n-lang]').forEach(s=>{if(!s.options.length) s.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''); s.value=L}); busy=false}
-  window.openbepSetLang=l=>{if(!LANGS[l]) return; L=l; try{localStorage.setItem(KEY,l)}catch(e){} all()};
+  window.openbepSetLang=l=>{if(!LANGS[l]) return; L=l; try{localStorage.setItem(KEY,l)}catch(e){}
+    // An address that names a language follows the choice, so a copied link opens in the language on screen.
+    try{const u=new URL(location.href); if(u.searchParams.has('lang')&&u.searchParams.get('lang')!==l){u.searchParams.set('lang',l); history.replaceState(history.state,'',u)}}catch(e){}
+    all()};
   window.openbepStrings=()=>[...SEEN];
   window.openbepLang=()=>L;
   window.openbepMissing=()=>[...SEEN].filter(k=>L!=='en'&&!tr2(k,TABLE[L]||{}));
