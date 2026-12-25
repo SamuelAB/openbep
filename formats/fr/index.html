@@ -219,6 +219,72 @@ table.fmt-at th,table.fmt-at td{border-bottom:1px solid var(--line,#d9dee7);padd
 table.fmt-at thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#5b6675)}
 table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.no th{color:var(--muted,#5b6675)}table.fmt-at td .lb{display:none}
 @media (max-width:700px){table.fmt-at thead{display:none}table.fmt-at,table.fmt-at tbody,table.fmt-at tr,table.fmt-at th,table.fmt-at td{display:block}table.fmt-at tr{padding:8px 0;border-bottom:1px solid var(--line,#d9dee7)}table.fmt-at th,table.fmt-at td{border:0;padding:2px 0}table.fmt-at td .lb{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#5b6675)}}
+
+/* fmt-x: concrete examples added 2026-12-25 (IFC, BCF, IDS, COBie) */
+.fmt-x{margin:20px 0 28px}
+.fmt-x svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.fmt-x svg text{font:500 12px var(--f-body);fill:var(--ink)}
+.fmt-x svg .k{fill:var(--muted)}
+.fmt-x svg .b{font-weight:700}
+.fmt-x svg .gone{fill:var(--muted);text-decoration:line-through}
+.fmt-x svg .on{fill:var(--surface);font-weight:700}
+.fmt-x svg .c{text-anchor:middle}
+.fmt-x .xw{fill:var(--sunk,var(--surface));stroke:var(--ink);stroke-width:1.4}
+.fmt-x .xl{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fmt-x .xt{fill:none;stroke:var(--muted);stroke-width:1;stroke-linecap:round}
+.fmt-x .xd{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.fmt-x .xacc{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.fmt-x .xpill{fill:var(--accent)}
+.fmt-x .xok{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fmt-x .xno{fill:none;stroke:var(--bad);stroke-width:2.2;stroke-linecap:round}
+.fmt-x .xmay{fill:var(--accent);font-weight:700}
+.fmt-x .xbad{fill:var(--bad)}.fmt-x .xgood{fill:var(--good)}
+.fmt-x .xbadsoft{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.fmt-x .xbaddash{fill:none;stroke:var(--bad);stroke-width:1.6;stroke-dasharray:5 4}
+.fmt-x .xsurf{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+.fmt-x .xduct-o{fill:none;stroke:var(--ink);stroke-width:20;stroke-linejoin:round}
+.fmt-x .xduct-i{fill:none;stroke:var(--accent-soft);stroke-width:17;stroke-linejoin:round}
+.fmt-x .xwhite{fill:none;stroke:var(--surface);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fmt-x-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fmt-x-trio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:start}
+.fmt-x-one{max-width:560px;margin-left:auto;margin-right:auto}
+.fmt-x-col p{margin:6px 2px 0;font-size:.86rem;color:var(--muted);line-height:1.4}
+.fmt-x-col p strong{color:var(--ink)}
+.fmt-x-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--muted)}
+.fmt-x-key li{margin:0}.fmt-x-key b{display:inline-block;min-width:1.1em;font-weight:700}
+.fmt-x-key .ok{color:var(--good)}.fmt-x-key .may{color:var(--accent)}.fmt-x-key .no{color:var(--bad)}
+.fmt-x-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px;font-size:.9rem}
+.fmt-x-card .hd{font-weight:700;margin:0 0 8px}
+.fmt-x-card .hd span{display:inline-block;background:var(--bad);color:var(--surface);border-radius:999px;padding:0 8px;margin-right:6px;font-size:.82rem}
+.fmt-x-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0}
+.fmt-x-card dt{color:var(--muted);font-size:.8rem;padding-top:2px}.fmt-x-card dd{margin:0}
+.fmt-x-card .chip{display:inline-block;border-radius:999px;padding:0 8px;font-size:.8rem;font-weight:700;border:1px solid currentColor}
+.fmt-x-card .chip.open{color:var(--bad)}.fmt-x-card .chip.done{color:var(--good)}
+.fmt-x-card .file{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);font:500 .8rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.fmt-x-row{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.fmt-x-row .tab{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font:600 .78rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.fmt-x-row .tab b{color:var(--ink);border-bottom:2px solid var(--accent)}
+.fmt-x-row dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:0}
+.fmt-x-row dl>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 10px;min-width:0}
+.fmt-x-row dt{font:600 .72rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.fmt-x-row dd{margin:2px 0 0;font-size:.88rem;overflow-wrap:anywhere}
+.fmt-x-row .na dd{color:var(--bad);font-style:italic}.fmt-x-row .na{background:var(--bad-soft)}
+.fmt-terms{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.fmt-terms strong{color:var(--ink)}
+.fmt-x-sw{position:relative}
+.fmt-x-fly{position:absolute;left:50%;top:76%;width:84px;margin-left:-42px;text-align:center;padding:2px 0;border:1.5px solid var(--accent);border-radius:6px;background:var(--surface);color:var(--ink);font:600 .76rem ui-monospace,Menlo,Consolas,monospace;pointer-events:none;z-index:2;--fx:34.3cqw;--fy:0px}
+.fmt-x-trio{container-type:inline-size}
+.fmt-x-fly.fly-a{opacity:0}
+@media (max-width:700px){.fmt-x-fly{--fx:0px;--fy:273px;--fyb:min(322px,127.4px + 60.8cqw)}}
+@media (max-width:545px){.fmt-x-fly{--fy:292px}}@media (max-width:452px){.fmt-x-fly{--fy:315px}}@media (max-width:437px){.fmt-x-fly{--fy:338px}}@media (max-width:385px){.fmt-x-fly{--fy:370px}}@media (max-width:367px){.fmt-x-fly{--fy:400px}}
+@media (prefers-reduced-motion: no-preference){.fmt-x-fly.fly-a{animation:fmt-fly-a 16s ease-in-out infinite}.fmt-x-fly.fly-b{animation:fmt-fly-b 16s ease-in-out infinite}.fmt-x-card .file{animation:fmt-fly-f 16s ease-in-out infinite}}
+@keyframes fmt-fly-a{0%,6%{opacity:0;transform:translate(0,0)}10%,18%{opacity:1;transform:translate(0,0)}30%{opacity:1;transform:translate(var(--fx),var(--fy))}32%,100%{opacity:0;transform:translate(var(--fx),var(--fy))}}
+@keyframes fmt-fly-f{0%,22%{opacity:.4}30%,94%{opacity:1}100%{opacity:.4}}
+@keyframes fmt-fly-b{0%,29%{opacity:0;transform:translate(calc(var(--fx)*-1),calc(var(--fyb,var(--fy))*-1))}31%{opacity:1;transform:translate(calc(var(--fx)*-1),calc(var(--fyb,var(--fy))*-1))}43%,94%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0,0)}}
+details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more li{margin:6px 0}
+@media (max-width:700px){.fmt-x-duo,.fmt-x-trio{grid-template-columns:1fr}.fmt-x-trio .fmt-x-col svg{max-width:320px;margin:0 auto}}
+@media (prefers-reduced-motion: no-preference){.fmt-x .xs1{animation:fmt-xs1 16s ease-in-out infinite}.fmt-x .xs2{animation:fmt-xs2 16s ease-in-out infinite}.fmt-x .xs3{animation:fmt-xs3 16s ease-in-out infinite}.fmt-x .xs4{animation:fmt-xs4 16s ease-in-out infinite}.fmt-x .xs5{animation:fmt-xs5 16s ease-in-out infinite}.fmt-x .xs6{animation:fmt-xs6 16s ease-in-out infinite}.fmt-x .xs7{animation:fmt-xs7 16s ease-in-out infinite}}
+@keyframes fmt-xs1{0%,15%{opacity:0}19%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs2{0%,24%{opacity:0}28%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs3{0%,33%{opacity:0}37%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs4{0%,42%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs5{0%,51%{opacity:0}55%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs6{0%,60%{opacity:0}64%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs7{0%,69%{opacity:0}73%,94%{opacity:1}100%{opacity:0}}
 </style>
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
@@ -310,7 +376,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
     </ul>
   </div>
 
-  <h2 class="hi hi-layers" data-i18n>Quel fichier pour quoi</h2>
+  <h2 id="which" class="hi hi-layers" data-i18n>Quel fichier pour quoi</h2>
   <table class="fmt-at">
     <thead><tr><th data-i18n>Fichier</th><th data-i18n>Bien pour</th><th data-i18n>À exiger quand</th><th data-i18n>À ne pas utiliser comme</th></tr></thead>
     <tbody>
@@ -325,7 +391,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 
   <p class="note" data-i18n>C’est un désaccord sur les priorités et l’ordre des choses, pas sur la bonne foi de qui que ce soit. Le guide lui-même dit que le recours au BIM ouvert est « naturellement souhaitable », sans fixer d’obligation ni de date.<sup><a href="#s1">1</a></sup> Les citations de sources anglaises, néerlandaises et japonaises sont nos traductions.</p>
 
-  <h2 class="hi hi-check" data-i18n>Ce que le BIM ouvert a de bon</h2>
+  <h2 id="open" data-nofold class="hi hi-check" data-i18n>Ce que le BIM ouvert a de bon</h2>
   <div class="box fix">
     <ul>
       <li data-i18n><strong>Partir des usages.</strong> Le résumé du guide le dit : « Tout débute avec les cas d’usage ».<sup><a href="#s1">1</a></sup> Nous sommes d’accord, mais l’idée n’est pas nouvelle et elle ne vient ni du BIM ouvert ni de l’ISO. Dès 2010, le <em>BIM Project Execution Planning Guide</em> de Penn State en faisait sa première étape : déterminer les objectifs BIM et les usages BIM.<sup><a href="#s13">13</a></sup> C’est aussi là que commence PEB ouvert.</li>
@@ -362,7 +428,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
   <figcaption data-i18n>Un fichier IDS énumère ce qu’il faut vérifier dans la maquette. Un fichier BCF signale un problème à un endroit précis de celle-ci.</figcaption>
   </figure>
 
-  <h2 class="hi hi-export" data-i18n>Un export, c’est le PDF de la maquette</h2>
+  <h2 id="export" class="hi hi-export" data-i18n>Un export, c’est le PDF de la maquette</h2>
   <p data-i18n>Le guide affirme que « Les formats ouverts garantissent l’interopérabilité entre les logiciels » et que « L’approche centrée sur la donnée se fera au moyen de fichiers interopérables, encodés selon le schéma de données IFC ».<sup><a href="#s1">1</a></sup> Un format garantit qu’un autre logiciel peut ouvrir le fichier. Il n’en fait pas une maquette sur laquelle on peut travailler.</p>
   <ul>
     <li data-i18n>Même les défenseurs de l’IFC utilisent cette comparaison. Dans une entrevue de 2019, un fichier IFC tiré d’une maquette Revit était comparé à un PDF tiré d’un fichier Word : on peut lire le texte, mais on ne peut pas faire de traitement de texte dedans.<sup><a href="#s2">2</a></sup> L’idée, à l’époque, était que tout le monde peut le lire. Notre point, c’est l’autre moitié : dans les logiciels de conception que la plupart des firmes utilisent, on ne peut pas continuer à travailler dedans.</li>
@@ -381,7 +447,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
   <p class="claim" data-i18n>Filtrer est un avantage, si c’est le donneur d’ouvrage qui choisit le filtre.</p>
   <p data-i18n>Le guide prévient que, lors d’un export IFC, « la maquette numérique sera nécessairement « filtrée » et ne contiendra pas toutes les données que contient la maquette originale ».<sup><a href="#s1">1</a></sup> C’est présenté comme une faiblesse. Nous le voyons autrement. Un donneur d’ouvrage ne veut pas chaque paramètre de travail ni chaque objet d’appoint dont un concepteur s’est servi. Il veut les données dont ses usages ont besoin, et rien d’autre. C’est l’idée derrière notre <a href="../../lod/?lang=fr">spécification des LOD</a>, où le niveau tel que construit garde moins d’information que la maquette de construction, pas plus. Le problème, ce n’est pas que les exports filtrent. C’est que, sans exigences du donneur d’ouvrage, personne ne décide de ce que le filtre garde.</p>
 
-  <h2 class="hi hi-issue" data-i18n>Le problème de l’IFC</h2>
+  <h2 id="ifc" class="hi hi-issue" data-i18n>Le problème de l’IFC</h2>
   <p data-i18n>Exiger l’IFC sur chaque projet, c’est demander à chaque firme de porter le poids de la norme telle qu’elle est aujourd’hui. buildingSMART, l’organisme qui tient l’IFC à jour, et les chercheurs qui travaillent avec elle ont parlé franchement de ce poids.</p>
 
   <p class="claim" data-i18n>Trop gros pour être implanté en entier, donc divisé en dialectes.</p>
@@ -439,7 +505,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
   <p data-i18n>Le guide demande d’imaginer Internet sans normes comme HTML et HTTP : « Vous auriez besoin d’un navigateur différent pour chaque site web que vous visitez ».<sup><a href="#s1">1</a></sup> Mais une page web s’affiche de la même façon dans tous les navigateurs. Deux fichiers IFC du même mur venant de deux logiciels, souvent non : classes différentes, noms de propriétés différents, données manquantes, comme l’a constaté l’étude de 2021.<sup><a href="#s11">11</a></sup> Le guide promet aussi qu’« une donnée créée dans un logiciel de conception pourra être utilisée dans un logiciel de gestion des actifs des décennies plus tard ».<sup><a href="#s1">1</a></sup> Des données gardées pendant des décennies ne sont utiles que si elles étaient cohérentes au départ : les mêmes paramètres, avec les mêmes noms, remplis de la même façon sur chaque projet. L’IFC ne donne pas ça. Une liste de paramètres partagés et des exigences du donneur d’ouvrage, oui.</p>
 <!--/not:ja-->
 
-  <h2 class="hi hi-params" data-i18n>Le problème de COBie</h2>
+  <h2 id="cobie" class="hi hi-params" data-i18n>Le problème de COBie</h2>
   <p data-i18n>COBie est un format de remise en tableur, construit comme un sous-ensemble de l’IFC. La stratégie de construction du gouvernement britannique de 2011 l’a exigé sur les projets financés par l’administration centrale.<sup><a href="#s3">3</a></sup><sup><a href="#s7">7</a></sup> C’était une exigence de format à l’échelle d’un pays, et les résultats sont documentés. Aux États-Unis, COBie fait partie de la norme BIM nationale, où il est apparu en 2012 (version 2.26). Le National Institute of Building Sciences le tient à jour depuis 2013 et en a publié la version 3.0 en 2023.<sup><a href="#s34">34</a></sup> Nous n’avons trouvé aucune étude américaine sur l’usage de ses données après la remise qui se compare au bilan britannique ci-dessous.</p>
   <ul class="evidence">
     <li data-i18n><strong>Des clients qui ont demandé le format, pas le contenu.</strong> Le gestionnaire des processus BIM de la Birmingham City University : <q>Quand un client dit juste « donnez-moi du COBie » sans préciser ses besoins, les consultants s’arrachent les cheveux, parce que ce niveau d’information n’est tout simplement pas nécessaire pour gérer des bâtiments. C’est un gros travail que quelqu’un devra payer pour rien.</q><sup><a href="#s3">3</a></sup></li>

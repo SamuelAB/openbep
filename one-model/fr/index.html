@@ -165,7 +165,69 @@
   @keyframes om-cmod{0%,31%{opacity:0}44%,93%{opacity:1}97%,100%{opacity:0}}
   @keyframes om-ct2{0%,54%{opacity:0;transform:translateY(116px)}58%,60%{opacity:1;transform:translateY(116px)}76%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
 </style>
+<style>
+  /* 25 Dec 2026: tiles, timeline, folded items and three concrete drawings (English first) */
+  .om-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0;padding:0;list-style:none}
+  .om-tiles>li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0;display:flex;flex-direction:column;font-size:.95rem}
+  .om-tiles>li>b{font-family:var(--f-display);display:block;margin-bottom:4px}
+  .om-tiles>li>span{flex:1}
+  .om-tiles>li>a.om-go{margin-top:10px;font-weight:600}
+  .om-tiles.om-miss>li{border-left:4px solid var(--bad)}
+  ol.om-tl{list-style:none;padding:0;margin:18px 0;counter-reset:omtl}
+  ol.om-tl>li{position:relative;margin:0;padding:0 0 16px 44px;counter-increment:omtl}
+  ol.om-tl>li::before{content:counter(omtl);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .85rem var(--f-body);background:var(--surface);border:2px solid var(--muted);color:var(--muted)}
+  ol.om-tl>li::after{content:'';position:absolute;left:14px;top:32px;bottom:0;width:2px;background:var(--line)}
+  ol.om-tl>li:last-child::after{display:none}
+  ol.om-tl>li.om-built::before{background:var(--good);border-color:var(--good);color:var(--bg)}
+  ol.om-tl>li.om-part::before{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .om-badge{display:inline-block;font:600 .75rem var(--f-body);padding:1px 8px;border-radius:999px;border:1px solid var(--muted);color:var(--muted);margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .om-built .om-badge{background:var(--good);border-color:var(--good);color:var(--bg)}
+  .om-part .om-badge{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .om-tlkey{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0;color:var(--muted);font-size:.9rem}
+  .om-tlkey .om-badge{margin-left:0}
+  details.om-hp,details.om-gf{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:8px 0;padding:0 14px}
+  details.om-hp>summary,details.om-gf>summary{cursor:pointer;padding:10px 0;min-height:24px}
+  details.om-hp>summary>span{color:var(--muted)}
+  details.om-hp>p{margin:0 0 12px}
+  details.om-gf{margin:14px 0 22px}
+  details.om-gf>summary{font-weight:600;color:var(--accent)}
+  details.om-gf>ul,details.om-gf>ol{margin:0 0 12px}
+  details.om-gf>ul.om-tiles{margin:0 0 14px}
+  .om-has{margin:16px 0}
+  .om-has>.om-tiles{margin:0 0 8px}
+  .om-hps{margin:12px 0}
+  .om-ill.om-case{max-width:520px}
+  .om-case text{font:600 12px var(--f-body);fill:var(--ink);text-anchor:middle}
+  .om-case text.m{fill:var(--muted)}
+  .om-case text.a{fill:var(--accent)}
+  .om-case text.g{fill:var(--good)}
+  .om-case text.l{text-anchor:start}
+  .om-case .lv{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4;fill:none}
+  .om-case .chipb{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+  .om-case .card{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+  .om-case .cardm{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+  .om-case .soil{fill:var(--sunk);stroke:none}
+  .om-case .was{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+  .om-case .now{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .om-case .chg{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
+  .om-case .stp{transform-box:fill-box;transform-origin:center}
+  @media (prefers-reduced-motion:no-preference){
+    .om-case .cj1{animation:om-cj1 12s ease-out infinite}
+    .om-case .cj2{animation:om-cj2 12s ease-out infinite}
+    .om-case .cj3{animation:om-cj3 12s ease-out infinite}
+    .om-case .stp{animation:om-stp 10s ease-out infinite}
+    .om-case .stt{animation:om-cj1 10s ease-out infinite}
+    .om-case .tb{animation:om-tb 12s ease-in-out infinite}
+  }
+  @keyframes om-cj1{0%,8%{opacity:0}18%,94%{opacity:1}100%{opacity:0}}
+  @keyframes om-cj2{0%,28%{opacity:0;transform:translateY(-12px)}38%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-cj3{0%,50%{opacity:0;transform:translateY(12px)}60%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-stp{0%,22%{opacity:0;transform:scale(2.4)}30%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes om-tb{0%,22%{opacity:0}40%,92%{opacity:1}100%{opacity:0}}
+</style>
 <link rel="stylesheet" href="../../assets/icons.css?v=cead05f0">
+<style>html.om-js .om-ill:not(.om-go) svg *{animation-play-state:paused!important}</style>
+<script>(function(){if(!("IntersectionObserver" in window))return;document.documentElement.classList.add("om-js");document.addEventListener("DOMContentLoaded",function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("om-go");io.unobserve(e.target);try{e.target.getAnimations({subtree:true}).forEach(function(x){x.currentTime=0})}catch(_){}}})},{threshold:0.35});document.querySelectorAll(".om-ill").forEach(function(f){io.observe(f)})})})();</script>
 </head>
 <body>
 <header class="top">
@@ -185,7 +247,7 @@
 
 <main class="wrap">
   <h1 data-i18n>Une maquette commune du monde</h1>
-  <p class="lede" data-i18n><strong>Les bâtiments payés avec des fonds publics devraient remettre leur maquette, et les parties qui peuvent être partagées sans risque devraient rejoindre une maquette commune : d’abord celle de la ville, puis celle de la province et du pays, et celle du monde à mesure que d’autres pays adoptent la même norme ouverte. Bâtie un bâtiment à la fois, sur une seule norme, cette maquette devient lisible, réutilisable et presque à jour en continu. C’est l’objectif à long terme de PEB ouvert.</strong></p>
+    <p class="lede" data-i18n><strong>Les bâtiments payés avec des fonds publics devraient remettre leur maquette, et les parties qui peuvent être partagées sans risque devraient rejoindre une maquette commune : d’abord celle de la ville, puis celle de la province et du pays, et celle du monde à mesure que d’autres pays adoptent la même norme ouverte. Bâtie un bâtiment à la fois, sur une seule norme, cette maquette devient lisible, réutilisable et presque à jour en continu. C’est l’objectif à long terme de PEB ouvert.</strong></p>
   <figure class="om-ill">
   <svg viewBox="0 0 640 270" aria-hidden="true" focusable="false">
     <defs><pattern id="omg" width="20" height="20" patternUnits="userSpaceOnUse"><path class="grid" d="M20 0H0V20"/></pattern><clipPath id="omc"><circle cx="470" cy="132" r="112"/></clipPath></defs>
@@ -252,15 +314,14 @@
     <h2 class="hi hi-bulb" data-i18n>L’idée en bref</h2>
     <ul>
       <li data-i18n><strong>Argent public, maquette publique.</strong> Un bâtiment payé avec les taxes remet sa maquette originale, et une couche publique sans risque de celle-ci rejoint la maquette de la ville.</li>
-      <li data-i18n><strong>L’obligation suit le bâtiment.</strong> Quiconque en devient propriétaire ou le rénove ensuite garde la couche publique à jour.</li>
-      <li data-i18n><strong>Les données officielles ont un répondant.</strong> Les valeurs exigées par les usages BIM approuvés sont scellées par les concepteurs, qui en répondent. Tout le reste est exclu, et les anciennes données converties en lot sont marquées comme non encore scellées.</li>
+            <li data-i18n><strong>L’obligation suit le bâtiment.</strong> Quiconque en devient propriétaire ou le rénove ensuite garde la couche publique à jour.</li>
+            <li data-i18n><strong>Les données officielles ont un répondant.</strong> Les valeurs exigées par les usages BIM approuvés sont scellées par les concepteurs, qui en répondent. Tout le reste est exclu, et les anciennes données converties en lot sont marquées comme non encore scellées.</li>
       <li data-i18n><strong>Un seul ensemble de noms.</strong> Le même paramètre, avec le même identifiant, veut dire la même chose sur chaque projet et pour chaque firme.</li>
-      <li data-i18n><strong>Des couches, pas un seul règlement.</strong> Les normes internationales à la base, un dictionnaire national au milieu, et le plan de chaque donneur d’ouvrage au-dessus, qui choisit les usages BIM et les niveaux de développement dont il a besoin.</li>
+            <li data-i18n><strong>Des couches, pas un seul règlement.</strong> Les normes internationales à la base, un dictionnaire national au milieu, et le plan de chaque donneur d’ouvrage au-dessus, qui choisit les usages BIM et les niveaux de développement dont il a besoin.</li>
       <li data-i18n><strong>Une grande maquette, faite de plusieurs.</strong> Chaque bâtiment garde sa propre maquette native comme référence. La maquette commune, ce sont leurs couches publiques, réunies par des noms, des identifiants et des coordonnées d’arpentage communs.</li>
       <li data-i18n><strong>Bien des outils existent déjà. Le contenu convenu, non.</strong> Personne ne s’est encore entendu sur la liste réelle des paramètres (les champs de données nommés que porte une maquette) que tous les donneurs d’ouvrage demandent.</li>
       <li data-i18n><strong>PEB ouvert écrit les règles; il n’héberge pas la base de données.</strong> Les donneurs d’ouvrage, les villes et les plateformes qu’ils choisissent stockeraient et vérifieraient la maquette réunie.</li>
-    </ul>
-  </div>
+    </ul>  </div>
 
   <h2 class="hi hi-model" data-i18n>Comment ça fonctionnerait</h2>
   <ol class="steps">
@@ -269,8 +330,7 @@
     <li data-i18n><strong>La responsabilité suit le bâtiment.</strong> Quand le bâtiment est vendu, rénové ou change de propriétaire, le nouveau propriétaire reçoit la maquette originale et devient responsable de garder sa couche publique à jour. Il peut continuer de travailler dans le même logiciel ou passer la maquette dans le sien, tant que la couche publique respecte toujours la norme commune.</li>
     <li data-i18n><strong>La ville la réutilise.</strong> Une seule archive et une seule vue d’exploitation pour tous ses bâtiments. La conformité dans le temps, bâtiment par bâtiment (<a href="../../compliance/?lang=fr">voir la page sur la conformité</a>). Des liens avec la consommation d’eau et d’électricité et avec le zonage. Des études de percées visuelles et d’ombrage. Et un nouveau projet part avec les bâtiments voisins déjà modélisés, au lieu de remodéliser le contexte ou de le décalquer à partir de cartes en ligne.</li>
     <li data-i18n><strong>Elle converge.</strong> Chaque nouveau bâtiment s’ajoute selon la même norme : une seule façon de consigner une porte, une seule façon de consigner un degré de résistance au feu (PEB ouvert utilise déjà des minutes entières, comme 60, et non du texte libre comme « 1 h »), un seul nom pour un même matériau. Plus il y a de bâtiments qui la suivent, plus l’ensemble de la maquette devient lisible.</li>
-  </ol>
-  <h3 data-i18n>Qui voit quoi</h3>
+  </ol>    <h3 data-i18n>Qui voit quoi</h3>
   <figure class="om-ill om-small">
   <svg viewBox="0 0 560 150" aria-hidden="true" focusable="false">
     <line class="ground" x1="20" y1="112" x2="540" y2="112"/>
@@ -281,13 +341,14 @@
   </svg>
   <figcaption data-i18n>Quatre niveaux : la volumétrie (1) et la façade (2) sont ouvertes à tous. L’intérieur (3) ne s’ouvre qu’avec une raison, et la maquette complète (4) reste verrouillée.</figcaption>
   </figure>
-  <ol class="steps">
+    <ol class="steps">
     <li data-i18n><strong>La volumétrie, pour tout le monde.</strong> Le niveau le plus bas est un volume approximatif du bâtiment, même une simple boîte avec la bonne emprise au sol et la bonne hauteur. Assez pour les études de percées visuelles et d’ombrage et pour le contexte d’un nouveau projet. Pour les bâtiments sensibles, c’est peut-être tout ce qui sera partagé.</li>
     <li data-i18n><strong>L’enveloppe, pour tout le monde.</strong> Les éléments extérieurs, sans aucun paramètre : murs, fenêtres et toitures, seulement leur forme.</li>
     <li data-i18n><strong>Les intérieurs et les systèmes, seulement avec une raison.</strong> Les espaces intérieurs ou les principaux systèmes mécaniques sont partagés seulement quand il y a une raison publique claire, comme le plan d’étage d’une bibliothèque publique.</li>
     <li data-i18n><strong>La maquette complète, seulement pour ceux qui en ont besoin.</strong> Le propriétaire du bâtiment, un acheteur et une équipe qui conçoit activement une rénovation reçoivent la maquette originale complète. Personne d’autre.</li>
   </ol>
-
+  
+  
   <h2 class="hi hi-check" data-i18n>Quelles données sont officielles</h2>
   <p data-i18n>Beaucoup de concepteurs craignent que leurs maquettes servent à des fins qu’ils n’ont jamais acceptées, et ils hésitent à se porter garants des valeurs de leurs paramètres. C’est compréhensible : la plupart des maquettes d’aujourd’hui n’ont été faites selon aucun plan commun, donc leurs données n’ont jamais été pensées pour qu’on s’y fie. Une maquette commune fonctionne seulement si tout le monde sait à quelles valeurs se fier et qui en répond.</p>
   <figure class="om-ill">
@@ -317,15 +378,16 @@
     <g class="a-mv" style="--i:1;--dy:15px"><path class="a-on2" d="M458 122h8v8h-8zM474 123h56v6h-56zM562 123h28v6h-28z"/><g transform="translate(618 126)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
     <g class="a-mv" style="--i:2;--dy:19px"><path class="a-on2" d="M458 148h8v8h-8zM474 149h44v6h-44zM562 149h34v6h-34z"/><g transform="translate(618 152)"><circle class="stc" r="6.5"/><path class="stk" d="M-3 .2l2.1 2.3 3.9-4.6"/></g></g>
   </svg>
-  <figcaption data-i18n>Le plan nomme les champs dont ses usages ont besoin. Les concepteurs attestent ces valeurs, et seules les valeurs attestées entrent dans la maquette remise.</figcaption>
+    <figcaption data-i18n>Le plan nomme les champs dont ses usages ont besoin. Les concepteurs attestent ces valeurs, et seules les valeurs attestées entrent dans la maquette remise.</figcaption>
   </figure>
   <ul>
-    <li data-i18n><strong>Les usages BIM approuvés rendent les données officielles.</strong> Le plan énumère les usages BIM que le donneur d’ouvrage a approuvés. Les paramètres dont ces usages ont besoin sont officiels : le concepteur responsable les approuve et les scelle, et il en répond s’ils sont faux. La section contractuelle du générateur de PEB précise déjà que les maquettes conviennent seulement aux usages BIM du plan et que tout autre usage se fait aux risques de l’utilisateur.</li>
+        <li data-i18n><strong>Les usages BIM approuvés rendent les données officielles.</strong> Le plan énumère les usages BIM que le donneur d’ouvrage a approuvés. Les paramètres dont ces usages ont besoin sont officiels : le concepteur responsable les approuve et les scelle, et il en répond s’ils sont faux. La section contractuelle du générateur de PEB précise déjà que les maquettes conviennent seulement aux usages BIM du plan et que tout autre usage se fait aux risques de l’utilisateur.</li>
     <li data-i18n><strong>Ce qui sort des usages approuvés reste hors de la maquette.</strong> Une famille de canapé n’a pas besoin de la longueur de chaque coussin; elle a besoin de ses dimensions hors tout. Beaucoup de familles de fabricants arrivent avec des centaines de paramètres qu’aucun usage approuvé ne demande. On les retire avant la remise, pour qu’il ne reste que des données dont quelqu’un répond.</li>
     <li data-i18n><strong>Une seule liste officielle de paramètres par type d’équipement.</strong> Pour les ascenseurs, les luminaires, les refroidisseurs et le reste, la liste nationale dit quels paramètres sont nécessaires. Une famille qui ne s’y conforme pas est refaite, par son fabricant ou par le concepteur qui l’a choisie.</li>
   </ul>
   <p class="note" data-i18n>Deux outils aident, et les deux existent en première version : le module d’extension Revit d’OpenBEP a un bouton qui retire des familles les types et les paramètres inutilisés, et une <a href="../../names/fr/#families">première bibliothèque de familles</a> donne une seule bonne façon de modéliser les éléments courants, tout en laissant place à des produits et à des usages BIM différents.</p>
 
+  
   <h2 class="hi hi-export" data-i18n>Faire passer les maquettes existantes</h2>
   <p data-i18n>Beaucoup de maquettes existent déjà, faites selon toutes sortes de normes, ou aucune. On ne peut pas toutes les refaire à la main. Le passage se ferait de deux façons à la fois, et chaque valeur indiquerait d’où elle vient.</p>
   <figure class="om-ill">
@@ -345,11 +407,11 @@
     <rect class="b-c1" style="--i:1" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:1;--x:462px" x="-6" y="-7" width="12" height="14" rx="1"/>
     <rect class="b-c1" style="--i:2" x="-6" y="-7" width="12" height="14" rx="1"/><rect class="b-c2" style="--i:2;--x:563px" x="-6" y="-7" width="12" height="14" rx="1"/>
   </svg>
-  <figcaption data-i18n>L’IA convertit en lot les anciens dessins et fichiers en maquettes. Chacune reste marquée comme non vérifiée jusqu’à ce qu’une personne la contrôle.</figcaption>
+    <figcaption data-i18n>L’IA convertit en lot les anciens dessins et fichiers en maquettes. Chacune reste marquée comme non vérifiée jusqu’à ce qu’une personne la contrôle.</figcaption>
   </figure>
   <ol class="steps">
-    <li data-i18n><strong>Le nouveau travail est scellé.</strong> Quand un bâtiment est rénové, tout ce que le projet crée ou modifie suit la norme commune et est approuvé et scellé par ses concepteurs. Ces valeurs deviennent officielles.</li>
-    <li data-i18n><strong>L’ancien travail est converti, et marqué comme converti.</strong> Les maquettes existantes peuvent être arrimées en lot à la norme commune, fort probablement avec l’aide de l’IA. Les valeurs converties sont utiles, mais pas officielles : elles portent la mention « converti, non scellé » jusqu’à ce qu’un projet ultérieur les vérifie et les scelle.</li>
+        <li data-i18n><strong>Le nouveau travail est scellé.</strong> Quand un bâtiment est rénové, tout ce que le projet crée ou modifie suit la norme commune et est approuvé et scellé par ses concepteurs. Ces valeurs deviennent officielles.</li>
+        <li data-i18n><strong>L’ancien travail est converti, et marqué comme converti.</strong> Les maquettes existantes peuvent être arrimées en lot à la norme commune, fort probablement avec l’aide de l’IA. Les valeurs converties sont utiles, mais pas officielles : elles portent la mention « converti, non scellé » jusqu’à ce qu’un projet ultérieur les vérifie et les scelle.</li>
     <li data-i18n><strong>Tout le monde voit la différence.</strong> Quiconque consulte la maquette commune peut distinguer une valeur scellée d’une valeur convertie, et décider jusqu’où s’y fier.</li>
   </ol>
 
@@ -378,12 +440,14 @@
   </ul>
   <p data-i18n>Le Canada part déjà avec une bonne longueur d’avance. La stratégie d’élévation de Ressources naturelles Canada a intégré des données lidar aéroportées <q>couvrant 99 des 100 plus grandes villes du Canada</q>, dans des zones où <q>vit plus de 96 % de la population du Canada</q>, et les publie sous forme de modèles de terrain ouverts à une résolution de 1 à 2 mètres.<sup><a href="#s17">17</a></sup> Ce qui manque, c’est le trajet du retour : un relevé fait aux quelques années est un instantané, et rien ne renvoie encore les changements de chaque projet dans ce relevé.</p>
 
+  
   <h2 class="hi hi-issue" data-i18n>Pourquoi ça ne se fait pas aujourd’hui</h2>
   <p data-i18n>Ce n’est l’échec de personne. C’est ainsi que l’industrie s’est développée. Chaque donneur d’ouvrage rédige ses propres exigences BIM, donc chacun a tendance à nommer les choses à sa façon. Les firmes se bâtissent ensuite leurs propres gabarits pour chaque donneur d’ouvrage, et les données qui reviennent à la remise ne collent qu’au chiffrier de ce donneur d’ouvrage.</p>
   <p data-i18n>Au Canada, il y a une deuxième raison : la construction relève des provinces et des territoires. Le Conseil national de recherches rappelle que les codes modèles nationaux du Canada <q>n’ont pas force de loi tant qu’ils ne sont pas adoptés par les provinces et les territoires</q>.<sup><a href="#s1">1</a></sup> Un ensemble commun de données BIM grandirait probablement de la même façon, par des donneurs d’ouvrage qui choisissent de l’adopter. C’est plus difficile qu’il n’y paraît : le rapport national de 2024 de buildingSMART Canada et du Conseil national de recherches note que les pays de tête y sont arrivés par des <q>obligations réglementaires</q>, et Singapour et le Japon, plus bas, en sont des exemples.<sup><a href="#s15">15</a></sup></p>
   <p data-i18n>Les normes dont on dispose décrivent surtout comment échanger et gérer l’information, pas ce qu’est cette information. La partie 2 de l’ISO 19650, publiée comme norme canadienne en novembre 2024, établit comment l’information est gérée pendant la réalisation d’un projet; son domaine d’application ne comprend pas de liste de paramètres.<sup><a href="#s2">2</a></sup> L’ISO 23386 établit comment définir des propriétés et tenir des dictionnaires de données liés, et dit clairement que fournir leur contenu <q>ne fait pas partie du domaine d’application</q> de la norme.<sup><a href="#s3">3</a></sup></p>
   <p data-i18n>La base de données nationale ouverte sur les bâtiments que nous avons trouvée, ce sont surtout des contours sur une carte. La Base de données ouvertes sur les immeubles de Statistique Canada est une collection harmonisée de données ouvertes sur les bâtiments qui contient <q>principalement des empreintes de bâtiments</q>; sa version actuelle compte environ 4,4 millions d’empreintes de sept provinces et d’un territoire.<sup><a href="#s4">4</a></sup> C’est un bon début, et ça montre à quel point on est loin d’un registre national de ce qu’il y a à l’intérieur de ces empreintes.</p>
 
+  
   <h2 class="hi hi-firm" data-i18n>Qui y travaille déjà</h2>
   <p data-i18n>L’idée de réunir les données des bâtiments à l’échelle d’une ville ou d’un pays n’est pas nouvelle. Plusieurs pays ont des programmes publics en ce sens, chacun à sa façon.</p>
   <ul class="evidence">
@@ -395,7 +459,9 @@
     <li data-i18n><strong>Canada.</strong> Le rapport de 2024 de buildingSMART Canada et du Conseil national de recherches indique qu’<q>un dictionnaire de données canadien</q> pourrait être <q>arrimé aux normes mondiales</q>, pour que les firmes qui travaillent de part et d’autre des frontières <q>rencontrent un minimum de friction</q>.<sup><a href="#s15">15</a></sup> Il ajoute qu’avec <q>un dictionnaire de données arrimé à l’échelle mondiale, le Canada peut harmoniser les classifications, les définitions et les terminologies dans de multiples secteurs et industries</q>.<sup><a href="#s15">15</a></sup> Sur les obligations, il suggère que le Canada <q>pourrait envisager</q> de les imposer pour les projets publics.<sup><a href="#s15">15</a></sup> Nous n’avons trouvé encore aucun dictionnaire canadien public de ce genre.</li>
   </ul>
 
-  <h2 class="hi hi-milestone" data-i18n>Le Canada peut mener au lieu d’attendre</h2>
+  
+<!--only:fr <h2 class="hi hi-milestone" data-i18n>Le Canada peut mener au lieu d’attendre</h2> only:fr-->
+<!--only:ja <h2 class="hi hi-milestone" data-i18n>Le Canada peut mener au lieu d’attendre</h2> only:ja-->
   <p data-i18n>Jusqu’ici, les documents nationaux du Canada recommandent et envisagent; ils ne décident pas. C’est ainsi que fonctionnent les organismes de consensus, et c’est lent. Singapour et le Japon n’ont pas attendu une entente mondiale : chacun a écrit ses propres règles nationales et les a mises en pratique sur de vrais permis.<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup></p>
   <p data-i18n>Le Canada peut faire de même. Rédiger le dictionnaire, l’utiliser sur les projets publics, le publier ouvertement, et inviter les autres provinces et les autres pays à le commenter, à le réutiliser ou à y arrimer le leur. Une norme qui fonctionne et que d’autres peuvent améliorer avance plus vite qu’une norme parfaite encore en discussion. Chaque pays qui adopte la même norme ouverte ajoute ses bâtiments à la même maquette commune, et c’est ainsi que la maquette d’une ville peut devenir celle du monde. Les paramètres partagés, les règles de plan et les profils de pays de PEB ouvert sont une première ébauche que n’importe qui peut mettre à l’essai dès aujourd’hui.</p>
 
@@ -418,6 +484,7 @@
   </figure>
   <p data-i18n>La règle qui rend la réunion possible est simple : un donneur d’ouvrage peut demander moins, ou ajouter ses propres paramètres, mais il ne peut pas renommer un paramètre commun ni donner un nouveau sens à un ancien nom.</p>
 
+  
   <h2 class="hi hi-plan" data-i18n>Ce que PEB ouvert a déjà</h2>
   <p data-i18n>PEB ouvert a commencé comme outil de rédaction de plans, mais il contient déjà l’amorce de la couche nationale. Tout ce qui suit se trouve dans le dépôt public.</p>
   <ul>

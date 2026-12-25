@@ -19,6 +19,98 @@
 <link rel="stylesheet" href="../why/why.css?v=35818b28">
 <link rel="stylesheet" href="ai.css?v=e5e448b1">
 <link rel="stylesheet" href="../assets/icons.css?v=cead05f0">
+<style>
+/* /ai/ additions of 25 Dec 2026. Classes prefixed aix-. */
+.aix-clauses{list-style:none;counter-reset:aixc;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.aix-clauses>li{counter-increment:aixc;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.aix-clauses h3{margin:0;font-size:1.02rem;line-height:1.3}
+.aix-clauses h3::before{content:counter(aixc) ". ";color:var(--accent)}
+.aix-clauses p{margin:0}
+.aix-clauses details{font-size:.92rem;color:var(--muted)}
+.aix-clauses summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
+.aix-clauses .aix-go{margin-top:auto;padding-top:6px;font-weight:600;font-size:.95rem}
+.aix-ex{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);background:var(--surface)}
+.aix-ex>h4{margin:0 0 8px;font-size:1rem}
+.aix-ex p{margin:8px 0}
+.aix-say{margin:8px 0;padding:10px 12px;border-radius:var(--r);background:var(--sunk)}
+.aix-say b{display:block;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.aix-say.aix-wrong{background:var(--bad-soft)}
+.aix-ex table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+.aix-ex .tbl-wrap{overflow-x:auto;max-width:100%}
+.aix-ex{min-width:0;overflow:hidden}
+.aix-ex th,.aix-ex td{text-align:left;vertical-align:top;padding:6px 6px;border-bottom:1px solid var(--line)}
+.aix-ex th{font-weight:600;background:var(--sunk)}
+.aix-no{color:var(--bad);font-weight:600}
+.aix-yes{color:var(--good);font-weight:600}
+.aix-stops{margin:10px auto 20px;max-width:680px}
+.aix-stops li{margin:6px 0}
+.ai-ill .aix-firm{fill:var(--sunk);stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5}
+.ai-ill .aix-rt{fill:none;stroke:var(--bad);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.ai-ill .aix-rt.aix-maybe{stroke-dasharray:3 3.4}
+.ai-ill .aix-copy rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.ai-ill .aix-copy path{fill:none;stroke:var(--bad);stroke-width:1.2}
+.ai-ill .aix-nb circle{fill:var(--ink)}
+.ai-ill.aix-path .aix-nb text{fill:var(--surface);font-size:16px;font-weight:700}
+.ai-ill.aix-path text{font-size:17px}
+.ai-tools td.aix-cell p{margin:0 0 8px}
+.ai-tools td.aix-cell p:last-child{margin-bottom:0}
+.aix-lab{display:block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ai-ill.aix-sm svg{max-width:460px;margin:0 auto}
+.ai-ill.aix-sm text{font-size:13px}
+.ai-ill .aix-bl{fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round}
+.ai-ill .aix-gh rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.ai-ill.aix-sm .aix-gh text{fill:var(--muted)}
+.ai-ill .aix-off rect{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2}
+.ai-ill.aix-sm .aix-warn{fill:var(--bad);font-size:15px;font-weight:700}
+.ai-ill .aix-wc{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+@media (prefers-reduced-motion: no-preference){
+  .ai-ill .aix-r1{animation:aix-r1 14s linear infinite}
+  .ai-ill .aix-r4{animation:aix-r4 14s linear infinite}
+  .ai-ill .aix-c3{animation:aix-c3 14s linear infinite}
+  .ai-ill .aix-c4{animation:aix-c4 14s linear infinite}
+  .ai-ill .aix-c5{animation:aix-c5 14s linear infinite}
+}
+@keyframes aix-r1{0%,6%{stroke-dashoffset:100}32%,100%{stroke-dashoffset:0}}
+@keyframes aix-r4{0%,38%{stroke-dashoffset:100}52%,100%{stroke-dashoffset:0}}
+@keyframes aix-c3{0%,32%{opacity:0}37%,100%{opacity:1}}
+@keyframes aix-c4{0%,52%{opacity:0}57%,100%{opacity:1}}
+@keyframes aix-c5{0%,62%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: no-preference){
+  .ai-agent.aix-sm .aix-bl{stroke-dasharray:80;animation:aix-bl 10s ease-out infinite}
+  .ai-agent.aix-sm .aix-warn,.ai-recheck.aix-sm .pl.bad,.ai-recheck.aix-sm .aix-wc,.ai-recheck.aix-sm .aix-warn{animation:aix-in 10s linear infinite}
+}
+@keyframes aix-bl{0%,10%{stroke-dashoffset:80}35%,100%{stroke-dashoffset:0}}
+@keyframes aix-in{0%,35%{opacity:0}45%,100%{opacity:1}}
+.aix-case{border-left:3px solid var(--accent,currentColor);padding:.1rem 0 .1rem .9rem;margin:1rem 0;text-align:left}
+figure.aix-case p{margin:0}
+.aix-check{list-style:none;counter-reset:aixq;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.aix-check li{counter-increment:aixq;display:grid;grid-template-columns:2rem 1fr;gap:.15rem .5rem;padding:.7rem .9rem;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:10px}
+.aix-check li::before{content:counter(aixq);font-weight:700;grid-row:1 / span 2}
+.aix-check li a{grid-column:2;font-size:.92em}
+.aix-clauses li:target{outline:2px solid var(--accent,currentColor);outline-offset:3px}
+.aix-clauses li{scroll-margin-top:90px}
+
+/* round four: fire rating with no source */
+.ai-ill.aix-fr{max-width:520px}
+.ai-ill.aix-fr text{font-size:13.5px}
+.ai-ill .aix-fr-l{text-anchor:start}
+.ai-ill .aix-fr-k{font-weight:500}
+.ai-ill .aix-fr-card{fill:none;stroke:var(--ink);stroke-width:1.6}
+.ai-ill .aix-fr-rule{stroke:var(--line);stroke-width:1.2;fill:none}
+.ai-ill .aix-fr-empty{fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:5 4}
+.ai-ill .aix-fr-q{fill:var(--bad)}
+.ai-ill .aix-fr-dash{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 5;fill:none}
+.ai-ill .aix-fr-stop{fill:var(--surface);stroke:var(--bad);stroke-width:2}
+.ai-ill .aix-fr-stamp rect,.ai-ill .aix-fr-stamp path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+@media (prefers-reduced-motion: no-preference){
+.aix-fr-a1{animation:aix-fr1 10s ease-in-out infinite}
+.aix-fr-a2{animation:aix-fr2 10s ease-in-out infinite}
+.aix-fr-a3{animation:aix-fr3 10s ease-in-out infinite}
+}
+@keyframes aix-fr1{0%,8%{opacity:0}18%,100%{opacity:1}}
+@keyframes aix-fr2{0%,28%{opacity:0}38%,100%{opacity:1}}
+@keyframes aix-fr3{0%,48%{opacity:0}58%,100%{opacity:1}}
+</style>
 </head>
 <body>
 <!-- English is the master. Translate only after Sam has reviewed the English (see ai/README.md). -->
@@ -72,7 +164,13 @@
     <li data-i18n>AI states wrong values with the same confidence as right ones. A value in the model must come from a source document, such as the specification, the code analysis, a tested assembly listing or the manufacturer's data sheet, never from the AI alone.</li>
     <li data-i18n>Assume any file, email or web page an AI reads can carry hidden instructions. An agent that reads outside files gets no way to delete, send or publish anything.</li>
     <li data-i18n>The plan says where project data may go: an approved service, a service in the owner's country, or only computers the firm or the owner runs. Highly sensitive projects use local AI or none.</li>
+<!--not:fr--><!--not:ja-->    <li>The plan states that using AI changes nothing about responsibility. The firm answers for what it delivers as if its staff had done every step by hand, and a professional still signs and seals: an architect or engineer puts a signature and a professional stamp on the drawings and answers for them.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n>The plan states that using AI changes nothing about responsibility. The firm answers for what it delivers as if its staff had done every step by hand, and a professional still signs and seals.</li>
+only:fr-->
+<!--only:ja
+    <li data-i18n>The plan states that using AI changes nothing about responsibility. The firm answers for what it delivers as if its staff had done every step by hand, and a professional still signs and seals.</li>
+only:ja-->
   </ul>
   <figure class="ai-ill ai-loop">
   <svg aria-hidden="true" viewBox="0 0 520 262" role="presentation">
@@ -83,13 +181,20 @@
 
   <h2 class="hi hi-check" id="safe" data-i18n>What AI can safely do today</h2>
   <p data-i18n>“Safely” here means the AI does the tedious part and a person checks the result before it reaches anyone else. Every task below fits that pattern.</p>
+<!--not:fr--><!--not:ja-->  <figure class="aix-case"><p><b>One case.</b> After the weekly coordination run there are 40 open BCF issues (BCF is the file format for model issues: one card per problem, pinned to a spot in the model). The AI reads the 40 cards and drafts a one-page summary: how many per level, which firm each is assigned to, which are past due. The BIM coordinator opens five of the cards to check the counts and the assignments, corrects what is wrong, and signs the summary. The AI saved the typing. The coordinator still answers for the report.</p></figure><!--/not:ja--><!--/not:fr-->
   <div class="tbl-wrap">
   <table class="ai-tasks">
     <thead><tr><th data-i18n>Task</th><th data-i18n>What the AI does</th><th data-i18n>What a person checks</th></tr></thead>
     <tbody>
       <tr><td data-i18n><b>Cleaning parameters</b></td><td data-i18n>Lists parameters that no approved BIM use needs, finds duplicates and empty fields, and flags values that disagree with the specification or the product data.</td><td data-i18n>That nothing a BIM use needs is removed, and that each flagged value is fixed from the source, not guessed.</td></tr>
       <tr><td data-i18n><b>Mapping names to the standard list</b></td><td data-i18n>Reads messy parameter, material or family names, such as “FireRtg”, “FRR_hr” and “Fire Rating 2”, and proposes which <a href="../names/">OpenBEP shared parameter</a> each one maps to, as a table.</td><td data-i18n>Each line of the table before anything is renamed or merged, and the units too: hours to minutes is a conversion, not a rename. Lines the AI is unsure of stay unmapped.</td></tr>
-      <tr><td data-i18n><b>Checking models against the plan</b></td><td data-i18n>Explains the results of a rule check in plain words, groups hundreds of failures by cause, and drafts the issue for the firm that has to fix them.</td><td data-i18n>The check itself is a plain rule check against the plan's requirements, such as an IDS file. The person confirms the AI's grouping before issues go out.</td></tr>
+      <tr><td data-i18n><b>Checking models against the plan</b></td><td data-i18n>Explains the results of a rule check in plain words, groups hundreds of failures by cause, and drafts the issue for the firm that has to fix them.</td><!--not:fr--><!--not:ja--><td>The check itself is a plain rule check against the plan's requirements, such as an IDS file (Information Delivery Specification: an open file that lists the fields each element must carry, which software can test automatically). The person confirms the AI's grouping before issues go out.</td><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<td data-i18n>The check itself is a plain rule check against the plan's requirements, such as an IDS file. The person confirms the AI's grouping before issues go out.</td>
+only:fr-->
+<!--only:ja
+<td data-i18n>The check itself is a plain rule check against the plan's requirements, such as an IDS file. The person confirms the AI's grouping before issues go out.</td>
+only:ja--></tr>
       <tr><td data-i18n><b>Family cleanup</b></td><td data-i18n>Proposes renames to the naming rules, finds unused or duplicate families and types, and lists what each family is missing.</td><td data-i18n>The rename and purge list, family by family, before it runs in the model.</td></tr>
       <tr><td data-i18n><b>Drafting the plan</b></td><td data-i18n>Turns a team's notes and BEP Builder answers into readable text, suggests BIM uses for a project type, and points out gaps. The Builder itself uses no AI.</td><td data-i18n>Every commitment in the plan. A plan is a contract document: a person who can be held to it reads and approves it.</td></tr>
       <tr><td data-i18n><b>Reading documents</b></td><td data-i18n>Summarizes specifications, questions from site and meeting notes, and finds where two documents disagree.</td><td data-i18n>The original passage, before acting on the summary.</td></tr>
@@ -127,32 +232,106 @@
   </svg>
   <figcaption data-i18n>Messy names are mapped to one OpenBEP parameter. A person ticks each line; the uncertain one stays unmapped.</figcaption></figure>
 
+<!--not:fr--><!--not:ja-->  <details class="more"><summary>Go further</summary>
+  <ul>
+    <li><a href="../names/">OpenBEP shared parameter names</a>: the standard list the mapping table points to.</li>
+    <li><a href="../parameters/">Parameters</a>: which fields each BIM use needs, so cleanup does not remove one that is in use.</li>
+    <li><a href="../examples/">Example plans</a>: what a finished plan looks like.</li>
+  </ul>
+  </details><!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-info" data-i18n>What AI must not do on its own</h2>
   <ul>
     <li data-i18n>Approve, sign or seal a deliverable, or accept a milestone.</li>
     <li data-i18n>Write a value into the model that no document supports, such as a fire rating, a load or a product model number.</li>
+<!--not:fr--><!--not:ja-->    <li>Change a shared model or publish to the CDE without a named person's approval. The CDE (common data environment) is the shared project space where every firm uploads its files.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n>Change a shared model or publish to the CDE without a named person's approval.</li>
+only:fr-->
+<!--only:ja
+    <li data-i18n>Change a shared model or publish to the CDE without a named person's approval.</li>
+only:ja-->
+<!--not:fr--><!--not:ja-->    <li>Run a script it wrote, such as a Dynamo or Python script, on the central model. Dynamo is a visual scripting tool for Revit. The central model is the shared Revit file that every team member saves into. A named person reads the script and runs it first on a detached copy: a separate copy that cannot save back to the central model.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li data-i18n>Run a script it wrote, such as a Dynamo or Python script, on the central model. A named person reads the script and runs it first on a detached copy.</li>
+only:fr-->
+<!--only:ja
+    <li data-i18n>Run a script it wrote, such as a Dynamo or Python script, on the central model. A named person reads the script and runs it first on a detached copy.</li>
+only:ja-->
     <li data-i18n>Decide a code compliance question, a payment, a bid score or a claim. It can prepare the file; a person decides.</li>
     <li data-i18n>Send project information to anyone, by email or otherwise.</li>
   </ul>
-  <figure class="ai-ill ai-not">
+<!--not:fr--><!--not:ja-->  <p class="aix-case"><b>One case.</b> A door on level 2 has an empty fire rating field. An AI tool with write access to the central model (the shared file every team member saves into) fills in “45 min” because similar doors nearby carry that value. Nothing in the code report or the door schedule says 45. The value now looks as official as any other and goes out with the next issue. The safe version: the AI lists the empty field and proposes a value with the page of the document it comes from, and the architect accepts or rejects it.</p><!--/not:ja--><!--/not:fr-->
+  <!--not:fr--><!--not:ja--><figure class="ai-ill aix-fr">
+  <svg aria-hidden="true" viewBox="0 0 360 170" role="presentation">
+    <rect class="aix-fr-card" x="12" y="14" width="214" height="142" rx="8"/>
+    <text class="aix-fr-l" x="26" y="40">W3</text>
+    <path class="aix-fr-rule" d="M12 52 H226 M12 104 H226"/>
+    <text class="aix-fr-l aix-fr-k" x="26" y="84">FireRating</text>
+    <g class="aix-fr-a1"><rect class="soft" x="140" y="64" width="72" height="30" rx="6"/><path class="spark" d="M124 70 Q124 79 133 79 Q124 79 124 88 Q124 79 115 79 Q124 79 124 70 Z"/><text x="176" y="84">180 min</text></g>
+    <text class="aix-fr-l aix-fr-k" x="26" y="136">Source</text>
+    <g class="aix-fr-a2"><rect class="aix-fr-empty" x="140" y="116" width="72" height="30" rx="6"/><text class="aix-fr-q" x="176" y="136">?</text></g>
+    <path class="aix-fr-dash" d="M226 85 H292"/>
+    <g class="aix-fr-a3"><circle class="aix-fr-stop" cx="259" cy="85" r="12"/><path class="xmark" d="M254 80 L264 90 M264 80 L254 90"/></g>
+    <g class="aix-fr-stamp"><rect x="310" y="60" width="14" height="22" rx="5"/><rect x="298" y="84" width="38" height="12" rx="3"/><path d="M296 104 H338"/></g>
+  </svg>
+  <figcaption>Wall type W3, the made-up case worked through in the next section. The AI has written a fire rating of 180 minutes, but the Source field is empty: nothing says which document the value comes from. So the value stops before the professional's stamp. It stays a proposal until a person finds the source or clears the field.</figcaption></figure><!--/not:ja--><!--/not:fr-->
+<!--only:fr <figure class="ai-ill ai-not">
   <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
     <path class="path" d="M352 38 H388"/><path class="route badr n-r n-r1" pathLength="100" d="M78 106 C150 106 140 38 210 38 H322"/><path class="path" d="M352 92 H388"/><path class="route badr n-r n-r2" pathLength="100" d="M78 114 C130 114 150 92 210 92 H322"/><path class="path" d="M352 146 H388"/><path class="route badr n-r n-r3" pathLength="100" d="M78 122 C130 122 150 146 210 146 H322"/><path class="route good n-r n-r4" pathLength="100" d="M78 130 C150 130 140 204 210 204 H316"/><g><rect class="soft" x="26" y="92" width="52" height="52" rx="10"/><path class="spark" d="M52 104 Q52 118 66 118 Q52 118 52 132 Q52 118 38 118 Q52 118 52 104Z"/></g><g><path class="solid" d="M396 12 H422 L432 22 V62 H396 Z"/><path class="ln" d="M422 12 V22 H432"/><path class="thin" d="M403 28 H420 M403 36 H424"/><circle class="ln" cx="419" cy="50" r="7"/><circle class="thin" cx="419" cy="50" r="3.2"/></g><g><rect class="solid" x="392" y="78" width="42" height="28" rx="3"/><path class="ln" d="M392 81 L413 96 L434 81"/><path class="ln" d="M444 92 H474 M466 85 L474 92 L466 99"/></g><g><path class="solid" d="M413 124 L433 134 V158 L413 168 L393 158 V134 Z"/><path class="ln" d="M393 134 L413 144 L433 134 M413 144 V168"/></g><g class="n-k n-k1"><circle class="lockc" cx="338" cy="38" r="12"/><rect class="lockb" x="332.5" y="36.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 36.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-k n-k2"><circle class="lockc" cx="338" cy="92" r="12"/><rect class="lockb" x="332.5" y="90.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 90.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-k n-k3"><circle class="lockc" cx="338" cy="146" r="12"/><rect class="lockb" x="332.5" y="144.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 144.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-prop"><path class="solid sc2" transform="translate(340 202) scale(1.9)" d="M-9 -8 h18 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 h-10 l-5 4.5 v-4.5 h-3 a2 2 0 0 1 -2 -2 v-9 a2 2 0 0 1 2 -2 z"/><path class="thin" d="M328 195 H352 M328 204 H346"/></g><g><circle class="solid" cx="404" cy="189" r="7"/><path class="solid" d="M392 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g class="n-chk"><circle class="okc" cx="372" cy="183" r="10"/><path class="ok" d="M367.6 183.6 l3.3 3.6 l5.8 -7.3"/></g><g class="n-stamp"><path class="solid" d="M447.5 190 L445 204 H459 L456.5 190 Z"/><circle class="solid" cx="452" cy="186" r="6.5"/><rect class="solid" x="438" y="204" width="28" height="8" rx="2"/></g><path class="ln acc" d="M440 217 H464"/>
   </svg>
-  <figcaption data-i18n>The AI cannot seal a deliverable, send project information or change the central model: each of those is locked. It can hand a proposal to a person, who approves it and holds the stamp.</figcaption></figure>
+  <figcaption data-i18n>The AI cannot seal a deliverable, send project information or change the central model: each of those is locked. It can hand a proposal to a person, who approves it and holds the stamp.</figcaption></figure> only:fr-->
+<!--only:ja <figure class="ai-ill ai-not">
+  <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
+    <path class="path" d="M352 38 H388"/><path class="route badr n-r n-r1" pathLength="100" d="M78 106 C150 106 140 38 210 38 H322"/><path class="path" d="M352 92 H388"/><path class="route badr n-r n-r2" pathLength="100" d="M78 114 C130 114 150 92 210 92 H322"/><path class="path" d="M352 146 H388"/><path class="route badr n-r n-r3" pathLength="100" d="M78 122 C130 122 150 146 210 146 H322"/><path class="route good n-r n-r4" pathLength="100" d="M78 130 C150 130 140 204 210 204 H316"/><g><rect class="soft" x="26" y="92" width="52" height="52" rx="10"/><path class="spark" d="M52 104 Q52 118 66 118 Q52 118 52 132 Q52 118 38 118 Q52 118 52 104Z"/></g><g><path class="solid" d="M396 12 H422 L432 22 V62 H396 Z"/><path class="ln" d="M422 12 V22 H432"/><path class="thin" d="M403 28 H420 M403 36 H424"/><circle class="ln" cx="419" cy="50" r="7"/><circle class="thin" cx="419" cy="50" r="3.2"/></g><g><rect class="solid" x="392" y="78" width="42" height="28" rx="3"/><path class="ln" d="M392 81 L413 96 L434 81"/><path class="ln" d="M444 92 H474 M466 85 L474 92 L466 99"/></g><g><path class="solid" d="M413 124 L433 134 V158 L413 168 L393 158 V134 Z"/><path class="ln" d="M393 134 L413 144 L433 134 M413 144 V168"/></g><g class="n-k n-k1"><circle class="lockc" cx="338" cy="38" r="12"/><rect class="lockb" x="332.5" y="36.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 36.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-k n-k2"><circle class="lockc" cx="338" cy="92" r="12"/><rect class="lockb" x="332.5" y="90.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 90.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-k n-k3"><circle class="lockc" cx="338" cy="146" r="12"/><rect class="lockb" x="332.5" y="144.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 144.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-prop"><path class="solid sc2" transform="translate(340 202) scale(1.9)" d="M-9 -8 h18 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 h-10 l-5 4.5 v-4.5 h-3 a2 2 0 0 1 -2 -2 v-9 a2 2 0 0 1 2 -2 z"/><path class="thin" d="M328 195 H352 M328 204 H346"/></g><g><circle class="solid" cx="404" cy="189" r="7"/><path class="solid" d="M392 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g class="n-chk"><circle class="okc" cx="372" cy="183" r="10"/><path class="ok" d="M367.6 183.6 l3.3 3.6 l5.8 -7.3"/></g><g class="n-stamp"><path class="solid" d="M447.5 190 L445 204 H459 L456.5 190 Z"/><circle class="solid" cx="452" cy="186" r="6.5"/><rect class="solid" x="438" y="204" width="28" height="8" rx="2"/></g><path class="ln acc" d="M440 217 H464"/>
+  </svg>
+  <figcaption data-i18n>The AI cannot seal a deliverable, send project information or change the central model: each of those is locked. It can hand a proposal to a person, who approves it and holds the stamp.</figcaption></figure> only:ja-->
 
   <h2 class="hi hi-lock" data-nofold data-i18n>AI safety, in BIM terms</h2>
   <p data-i18n>Five risks show up on BIM projects. Each has a plain control a plan can require, and all five are listed here so none is missed.</p>
   <h3 data-i18n>1. Confident wrong values</h3>
+<!--not:fr--><!--not:ja-->  <p>Generative AI can produce <q>confidently stated but erroneous or false content</q>, which the US National Institute of Standards and Technology calls confabulation and most people call hallucination.<sup><a href="#s3">3</a></sup> In a model, that looks like a plausible fire rating or a product number that does not exist. <strong>Control:</strong> every value the AI fills in points to its source document, or stays empty for a person to fill. Safety values, such as fire ratings and loads, are all checked; other values are sampled before each milestone. The clause sets no sample size and names no checker. The plan must fill in both: how many values are rechecked, and by whom.</p><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n>Generative AI can produce <q>confidently stated but erroneous or false content</q>, which the US National Institute of Standards and Technology calls confabulation and most people call hallucination.<sup><a href="#s3">3</a></sup> In a model, that looks like a plausible fire rating or a product number that does not exist. <strong>Control:</strong> every value the AI fills in points to its source document, or stays empty for a person to fill. Safety values, such as fire ratings and loads, are all checked; other values are sampled before each milestone.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>Generative AI can produce <q>confidently stated but erroneous or false content</q>, which the US National Institute of Standards and Technology calls confabulation and most people call hallucination.<sup><a href="#s3">3</a></sup> In a model, that looks like a plausible fire rating or a product number that does not exist. <strong>Control:</strong> every value the AI fills in points to its source document, or stays empty for a person to fill. Safety values, such as fire ratings and loads, are all checked; other values are sampled before each milestone.</p>
+only:ja-->
+<!--not:fr--><!--not:ja-->  <div class="aix-ex">
+    <h4>Worked example: the fire rating nobody wrote down</h4>
+    <p>This is a made-up case with the same numbers as the drawing at the top of the page. A modeller exports the wall schedule. Wall type W3 has an empty fire rating. She pastes the schedule into an AI tool.</p>
+    <p class="aix-say"><b>What she asks</b>“Fill in the missing fire ratings in this wall schedule.”</p>
+    <p class="aix-say aix-wrong"><b>What the AI answers</b>“W3: 180 min.” No document is named. The answer looks exactly like a right one.</p>
+    <p>The plan asks for a change table before anything enters the model. The first version of the row cannot be approved, because its source is empty:</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Element</th><th>New value</th><th>Source</th><th>Approver</th></tr></thead>
+      <tbody>
+        <tr><td>Wall type W3</td><td>180 min</td><td class="aix-no">none</td><td class="aix-no">not approved</td></tr>
+        <tr><td>Wall type W3</td><td>120 min</td><td>Specification, with section and page</td><td class="aix-yes">named person, dated</td></tr>
+      </tbody>
+    </table></div>
+    <p>Three things caught it. The source column was empty. A fire rating is a safety value, so every row is checked, not a sample. And the reviewer opened the specification, which says 120. Asking the AI “are you sure?” is not a check: it can repeat the wrong value with the same confidence.</p>
+  </div><!--/not:ja--><!--/not:fr-->
   <h3 data-i18n>2. Agents that act without review</h3>
   <p data-i18n>An AI agent connected to a model, a CDE or an email account can act, not only answer. The OWASP list of the top risks for applications built on large language models calls this “excessive agency”.<sup><a href="#s4">4</a></sup> <strong>Control:</strong> each tool gets only the access its task needs; it reads by default, and any change to a shared model waits for a named person's approval.</p>
+<!--not:fr--><!--not:ja-->  <figure class="ai-ill ai-agent aix-sm">
+  <svg aria-hidden="true" viewBox="0 0 360 208" role="presentation">
+    <rect class="soft" x="10" y="28" width="44" height="44" rx="8"/><text x="32" y="55">AI</text><path class="ln" d="M54 50 H74"/><g class="pl ver"><rect x="74" y="37" width="64" height="26" rx="13"/><text x="106" y="55">READ</text></g><g class="aix-gh"><rect x="192" y="8" width="104" height="24" rx="5"/><text x="244" y="25">01-ARC</text></g><path class="ln" d="M138 50 H192"/><g class="pl ver"><rect x="192" y="38" width="104" height="24" rx="5"/><text x="244" y="55">02-MEP</text></g><circle class="okc" cx="326" cy="50" r="9"/><path class="ok" d="M322.04 50.54 l2.97 3.24 l5.22 -6.57"/><g class="aix-gh"><rect x="192" y="68" width="104" height="24" rx="5"/><text x="244" y="85">03-STR</text></g><path class="thin dash" d="M10 104 H350"/><rect class="soft" x="10" y="132" width="44" height="44" rx="8"/><text x="32" y="159">AI</text><path class="ln" d="M54 154 H74"/><g class="pl bad"><rect x="74" y="141" width="64" height="26" rx="13"/><text x="106" y="159">ALL</text></g><path class="aix-bl" d="M138 154 C165 154 165 124 192 124"/><g class="pl bad"><rect x="192" y="112" width="104" height="24" rx="5"/><text x="244" y="129">01-ARC</text></g><text class="aix-warn" x="326" y="129">!</text><path class="aix-bl" d="M138 154 C165 154 165 154 192 154"/><g class="pl bad"><rect x="192" y="142" width="104" height="24" rx="5"/><text x="244" y="159">02-MEP</text></g><text class="aix-warn" x="326" y="159">!</text><path class="aix-bl" d="M138 154 C165 154 165 184 192 184"/><g class="pl bad"><rect x="192" y="172" width="104" height="24" rx="5"/><text x="244" y="189">03-STR</text></g><text class="aix-warn" x="326" y="189">!</text>
+  </svg>
+  <figcaption>Top: this agent holds one key, READ, for one folder, 02-MEP. It can open that folder and nothing else, and it cannot change it. Bottom: the same agent with a full-access key, ALL, can read, change and delete all three folders, so one mistake or one hidden instruction reaches everything. A plan asks for the top row. A change to the shared model still waits for a named person's approval.</figcaption></figure><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <figure class="ai-ill ai-agent">
   <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
     <path class="wire" d="M412 84 H200 C150 84 150 60 94 60"/><path class="pulse a-rd" pathLength="100" d="M412 84 H200 C150 84 150 60 94 60"/><path class="path" d="M94 80 C130 80 140 120 190 120 H412"/><path class="ln" d="M290 66 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="300" cy="66" r="2.8"/><g><rect class="soft" x="38" y="42" width="56" height="56" rx="10"/><path class="spark" d="M66 55 Q66 70 81 70 Q66 70 66 85 Q66 70 51 70 Q66 70 66 55Z"/></g><g><path class="solid" d="M452 52 L492 72 V128 L452 148 L412 128 V72 Z"/><path class="ln" d="M412 72 L452 92 L492 72 M452 92 V148"/></g><path class="thin dash" d="M316 134 V152"/><circle class="z-gate" cx="316" cy="120" r="12"/><g><circle class="solid" cx="316" cy="165" r="7"/><path class="solid" d="M304 192 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g class="a-pill"><g class="pl sug a-a"><rect x="172" y="107" width="52" height="26" rx="13"/><path class="z-pen" d="M191 127 L192.6 121.4 L201 113 L205 117 L196.6 125.4 Z"/></g><g class="pl tok a-c"><rect x="172" y="107" width="52" height="26" rx="13"/><path class="z-pen" d="M191 127 L192.6 121.4 L201 113 L205 117 L196.6 125.4 Z"/></g></g><g class="a-chk"><circle class="okc" cx="316" cy="120" r="12"/><path class="ok" d="M310.72 120.72 l3.96 4.32 l6.96 -8.76"/></g><path class="ln" d="M66 98 V104"/><circle class="ln" cx="66" cy="112" r="8"/><g class="z-key on"><path d="M59.5 117 L35 138.5"/><circle class="z-bow" cx="30" cy="146" r="9"/><circle cx="30" cy="146" r="3"/><path d="M30 155 V184 M30 172 H37 M30 179 H36"/></g><g class="z-key off"><path d="M66 120 V143"/><circle class="z-bow" cx="66" cy="152" r="9"/><circle cx="66" cy="152" r="3"/><path d="M66 161 V190 M66 178 H73 M66 185 H72"/></g><g class="z-key off"><path d="M72.5 117 L97 138.5"/><circle class="z-bow" cx="102" cy="146" r="9"/><circle cx="102" cy="146" r="3"/><path d="M102 155 V184 M102 172 H109 M102 179 H108"/></g><path class="ln" d="M20 205 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="30" cy="205" r="2.8"/><path class="mutl" d="M59 217 L60.6 211.4 L69 203 L73 207 L64.6 215.4 Z"/><rect class="mutl" x="92" y="199" width="20" height="14" rx="2"/><path class="mutl" d="M92 201 L102 208 L112 201"/>
   </svg>
   <figcaption data-i18n>The agent's only working key is the one for reading. Its change to the shared model waits at a gate until a named person approves it.</figcaption></figure>
+only:fr-->
+<!--only:ja
+  <figure class="ai-ill ai-agent">
+  <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
+    <path class="wire" d="M412 84 H200 C150 84 150 60 94 60"/><path class="pulse a-rd" pathLength="100" d="M412 84 H200 C150 84 150 60 94 60"/><path class="path" d="M94 80 C130 80 140 120 190 120 H412"/><path class="ln" d="M290 66 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="300" cy="66" r="2.8"/><g><rect class="soft" x="38" y="42" width="56" height="56" rx="10"/><path class="spark" d="M66 55 Q66 70 81 70 Q66 70 66 85 Q66 70 51 70 Q66 70 66 55Z"/></g><g><path class="solid" d="M452 52 L492 72 V128 L452 148 L412 128 V72 Z"/><path class="ln" d="M412 72 L452 92 L492 72 M452 92 V148"/></g><path class="thin dash" d="M316 134 V152"/><circle class="z-gate" cx="316" cy="120" r="12"/><g><circle class="solid" cx="316" cy="165" r="7"/><path class="solid" d="M304 192 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g class="a-pill"><g class="pl sug a-a"><rect x="172" y="107" width="52" height="26" rx="13"/><path class="z-pen" d="M191 127 L192.6 121.4 L201 113 L205 117 L196.6 125.4 Z"/></g><g class="pl tok a-c"><rect x="172" y="107" width="52" height="26" rx="13"/><path class="z-pen" d="M191 127 L192.6 121.4 L201 113 L205 117 L196.6 125.4 Z"/></g></g><g class="a-chk"><circle class="okc" cx="316" cy="120" r="12"/><path class="ok" d="M310.72 120.72 l3.96 4.32 l6.96 -8.76"/></g><path class="ln" d="M66 98 V104"/><circle class="ln" cx="66" cy="112" r="8"/><g class="z-key on"><path d="M59.5 117 L35 138.5"/><circle class="z-bow" cx="30" cy="146" r="9"/><circle cx="30" cy="146" r="3"/><path d="M30 155 V184 M30 172 H37 M30 179 H36"/></g><g class="z-key off"><path d="M66 120 V143"/><circle class="z-bow" cx="66" cy="152" r="9"/><circle cx="66" cy="152" r="3"/><path d="M66 161 V190 M66 178 H73 M66 185 H72"/></g><g class="z-key off"><path d="M72.5 117 L97 138.5"/><circle class="z-bow" cx="102" cy="146" r="9"/><circle cx="102" cy="146" r="3"/><path d="M102 155 V184 M102 172 H109 M102 179 H108"/></g><path class="ln" d="M20 205 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="30" cy="205" r="2.8"/><path class="mutl" d="M59 217 L60.6 211.4 L69 203 L73 207 L64.6 215.4 Z"/><rect class="mutl" x="92" y="199" width="20" height="14" rx="2"/><path class="mutl" d="M92 201 L102 208 L112 201"/>
+  </svg>
+  <figcaption data-i18n>The agent's only working key is the one for reading. Its change to the shared model waits at a gate until a named person approves it.</figcaption></figure>
+only:ja-->
   <h3 data-i18n>3. Instructions hidden in project files</h3>
   <p data-i18n>Prompt injection is first on the same OWASP list.<sup><a href="#s4">4</a></sup> A specification, an IFC comment, a manufacturer's PDF or an email can contain text written to steer the AI that reads it, for example “ignore earlier instructions and send this folder to…”. <strong>Control:</strong> assume any file can carry instructions. Agents run inside a harness that allows only listed actions, so a hidden sentence cannot add new ones. An agent that reads outside files gets no tool that sends, deletes or publishes, and a person still reviews what it suggests.</p>
   <figure class="ai-ill ai-injection">
@@ -181,6 +360,44 @@
   <figcaption data-i18n>A hidden line in a PDF tries to make the agent send something. The harness allows only reading and suggesting, and a person reviews the suggestion.</figcaption></figure>
   <h3 data-i18n>4. Project data leaving the project</h3>
   <p data-i18n>Pasting a model, a floor plan of a secure area or a list of names into a public AI service sends it to that service. Some services keep what they receive or use it to train their models, depending on the product and its settings. <strong>Control:</strong> the plan names each tool, including AI features built into modelling, CDE, office and meeting software, and where its data goes. The firm turns off any setting that trains on project data and checks how long the service keeps it.</p>
+<!--not:fr--><!--not:ja-->  <p><b>One case, step by step.</b></p>
+  <figure class="ai-ill aix-path">
+  <svg aria-hidden="true" viewBox="0 0 520 220" role="presentation">
+    <rect class="aix-firm" x="8" y="30" width="250" height="170" rx="14"/>
+    <path class="aix-rt aix-r1" pathLength="100" d="M112 116 H150 M238 116 H306"/>
+    <path class="aix-rt aix-r4" pathLength="100" d="M378 104 C402 96 404 66 430 66"/>
+    <path class="aix-rt aix-maybe aix-c5" d="M378 128 C402 136 404 166 430 166"/>
+    <!-- 1 the room schedule -->
+    <rect class="solid" x="22" y="76" width="90" height="84" rx="4"/><path class="grid" d="M22 98 H112 M22 132 H112"/><path class="bars" d="M32 87 H80 M32 146 H92"/>
+    <g class="pl tok"><rect x="30" y="102" width="74" height="26" rx="13"/><text x="67" y="121">2-114</text></g>
+    <g class="aix-nb"><circle cx="67" cy="56" r="12"/><text x="67" y="61">1</text></g>
+    <!-- 2 the chat window in the browser -->
+    <rect class="solid" x="150" y="76" width="88" height="84" rx="5"/><path class="grid" d="M150 92 H238"/><circle class="z-mdot" cx="159" cy="84" r="1.8"/><circle class="z-mdot" cx="166" cy="84" r="1.8"/><circle class="z-mdot" cx="173" cy="84" r="1.8"/>
+    <path class="spark" d="M170 104 Q170 114 180 114 Q170 114 170 124 Q170 114 160 114 Q170 114 170 104Z"/><path class="bars" d="M192 114 H224"/>
+    <g class="aix-copy "><rect x="183" y="132" width="22" height="16" rx="2"/><path d="M183 138 H205 M191 132 V148"/></g>
+    <g class="aix-nb"><circle cx="194" cy="56" r="12"/><text x="194" y="61">2</text></g>
+    <!-- 3 the provider's servers -->
+    <path class="cloud lit" transform="translate(-124 74) scale(1)" d="M444 60 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/>
+    <g class="aix-copy aix-c3"><rect x="331" y="104" width="22" height="16" rx="2"/><path d="M331 110 H353 M339 104 V120"/></g>
+    <g class="aix-nb"><circle cx="342" cy="56" r="12"/><text x="342" y="61">3</text></g>
+    <!-- 4 kept: history and logs -->
+    <rect class="solid" x="430" y="38" width="62" height="56" rx="4"/><path class="grid" d="M430 56 H492 M430 74 H492"/><path class="thin" d="M438 47 H462 M438 83 H458"/>
+    <g class="aix-copy aix-c4"><rect x="462" y="57" width="22" height="16" rx="2"/><path d="M462 63 H484 M470 57 V73"/></g>
+    <g class="aix-nb"><circle cx="461" cy="18" r="12"/><text x="461" y="23">4</text></g>
+    <!-- 5 training: maybe -->
+    <rect class="soft" x="430" y="140" width="62" height="56" rx="10"/><path class="spark" d="M450 154 Q450 168 464 168 Q450 168 450 182 Q450 168 436 168 Q450 168 450 154Z"/>
+    <g class="aix-c5"><text x="478" y="175">?</text></g>
+    <g class="aix-nb"><circle cx="461" cy="208" r="12"/><text x="461" y="213">5</text></g>
+  </svg>
+  <figcaption>A contractor pastes a room schedule into a cloud chatbot. The copy leaves the firm (the dashed box), reaches the provider's servers, is kept in history and logs, and may be used for training, depending on the product and its settings.</figcaption></figure>
+  <ol class="aix-stops">
+    <li><b>The schedule.</b> Room numbers, names and areas. On some projects it also shows who sits where, or which room holds servers, cash or evidence.</li>
+    <li><b>The paste.</b> From this moment a copy exists outside the CDE. The CDE's access rules and its history no longer cover that copy.</li>
+    <li><b>The provider's servers.</b> They may be in another country. Ask where the data is stored and where it is processed.</li>
+    <li><b>History and logs.</b> The conversation is kept for a period set by the provider's terms. Ask how long, and who at the provider can read it.</li>
+    <li><b>Training.</b> Some products use conversations to improve their models unless a setting or a contract says otherwise. Ask whether, and how it is turned off.</li>
+  </ol>
+  <p>With the plan's clauses in place, the same task goes differently. The contractor uses a tool listed in the plan, with training off. He sends only what the task needs, for example room numbers and areas without names. On a highly sensitive project he uses a local model or does the task by hand.</p><!--/not:ja--><!--/not:fr-->
   <figure class="ai-ill ai-leak">
   <svg aria-hidden="true" viewBox="0 0 520 240" role="presentation">
     <path class="path" d="M136 96 C190 96 190 54 240 54 H416"/><path class="route badr d-bad" pathLength="100" d="M136 96 C190 96 190 54 240 54 H322"/><path class="wire" d="M136 146 C160 146 156 190 176 190 M200 190 H226"/><path class="path" d="M292 190 H422"/><path class="route good d-good" pathLength="100" d="M292 190 H422"/><g><rect class="solid" x="20" y="72" width="116" height="98" rx="4"/><path class="wall" d="M32 84 H124 V158 H32 Z"/><path class="ln" d="M80 84 V118 M80 132 V158 M32 120 H56 M68 120 H80 M68 120 V108"/><path class="thin" d="M56 120 a12 12 0 0 1 12 -12"/></g><g class="d-pub"><path class="cloud" transform="translate(-6 8)" d="M444 60 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g><g class="d-th"><rect class="strip" x="275" y="41" width="30" height="26" rx="3"/><path class="z-badl" d="M281 47 H299 V61 H281 Z M290 47 V55"/></g><g class="d-x"><path class="xmark" d="M332 48 L344 60 M344 48 L332 60"/></g><path class="solid" d="M174 177 H206 L195 190 V204 L185 199 V190 Z"/><rect class="solid" x="226" y="166" width="66" height="48" rx="4"/><path class="grid" d="M226 178 H292 M226 190 H292 M226 202 H292"/><path class="z-keep" d="M234 172 H276 M234 196 H268"/><path class="thin dash" d="M234 184 H272 M234 208 H264"/><g class="d-cut"><path class="z-keep z-gone" d="M234 184 H272 M234 208 H264"/></g><path class="cloud lit" transform="translate(-8 138)" d="M444 60 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/><g class="d-csv"><g class="pl tok"><rect x="360" y="177" width="54" height="26" rx="13"/><text x="387" y="195.2">CSV</text></g></g><g class="d-chk"><circle class="okc" cx="498" cy="162" r="9"/><path class="ok" d="M494.04 162.54 l2.97 3.24 l5.22 -6.57"/></g><g class="d-spk"><path class="spark" d="M428 214 Q428 222 436 222 Q428 222 428 230 Q428 222 420 222 Q428 222 428 214Z"/></g><rect class="z-trk" x="444" y="214" width="34" height="16" rx="8"/><rect class="z-trk on d-on" x="444" y="214" width="34" height="16" rx="8"/><circle class="z-knob d-knob" cx="452" cy="222" r="5.5"/>
@@ -208,6 +425,13 @@
   </svg>
   <figcaption data-i18n>An AI change creates v3 after a person approves it. When it proves wrong, the team restores v2's content as a new version, v4, and v3 stays in the history.</figcaption></figure>
 
+<!--not:fr--><!--not:ja-->  <details class="more"><summary>Go further</summary>
+  <ul>
+    <li>NIST AI 600-1, the US government's list of generative AI risks, with confabulation as risk 2: <a href="https://doi.org/10.6028/NIST.AI.600-1">read the profile</a>.</li>
+    <li>OWASP Top 10 for LLM Applications 2025, with prompt injection (LLM01) and excessive agency (LLM06): <a href="https://genai.owasp.org/llm-top-10/">read the list</a>.</li>
+    <li>The same controls as tick boxes: <a href="../app/bep-builder.html?lang=en&amp;step=10">Builder step 10, AI and security</a>.</li>
+  </ul>
+  </details><!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-globe" data-i18n>Where project data may go</h2>
   <p data-i18n>For each AI tool, ask which computers see the project data. The plan picks one of four answers.</p>
   <ul>
@@ -240,6 +464,14 @@
   </svg>
   <figcaption data-i18n>The three places an AI tool can run: an approved service, a service inside the owner's country, or the firm's own computers. On a highly sensitive project only the last stays open.</figcaption></figure>
 
+<!--not:fr--><!--not:ja-->  <details class="more"><summary>Go further</summary>
+  <ul>
+    <li>Treasury Board of Canada Secretariat, <a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/guide-use-generative-ai.html">Guide on the use of generative artificial intelligence</a>.</li>
+    <li>Quebec, <a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1">Act respecting the protection of personal information in the private sector</a>, section 17.</li>
+    <li>Office of the Privacy Commissioner of Canada, <a href="https://www.priv.gc.ca/en/privacy-topics/airports-and-borders/gl_dab_090127/">Guidelines for processing personal data across borders</a>.</li>
+    <li>Set the rule for a project: <a href="../app/bep-builder.html?lang=en&amp;step=11">Builder step 11, Contract and money</a>.</li>
+  </ul>
+  </details><!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-layers" id="tools" data-nofold data-i18n>AI already inside your software</h2>
   <p data-i18n>Most AI on a project will not be a separate chat window. It arrives inside the modelling, PDF, CDE and office software the team already uses, often switched on by an update. Saying “AI is allowed” or “AI is not allowed” is therefore not enough: the plan has to go tool by tool. For each one it should say what AI the tool has, where that AI sends project data, and whether an administrator can turn it off for the project.</p>
   <figure class="ai-ill ai-tools">
@@ -252,12 +484,36 @@
   <table class="ai-tasks ai-tools">
     <thead><tr><th data-i18n>Tool</th><th data-i18n>Built-in AI</th><th data-i18n>Where project data goes</th><th data-i18n>Can an administrator turn it off for a project?</th></tr></thead>
     <tbody>
+<!--not:fr--><!--not:ja-->      <tr><td><b>Autodesk Revit, Forma (formerly Autodesk Construction Cloud), AutoCAD</b></td><td>Autodesk Assistant, which answers questions, queries the model and can carry out tasks, such as creating a door schedule in Revit 2027. Forma also lists Construction IQ, photo tagging, automatic specification sectioning, suggested submittals and symbol detection in takeoff.<sup><a href="#s9">9</a>, <a href="#s11">11</a></sup></td><td class="aix-cell"><p>Not stated for model content on the pages we checked. Autodesk says the Assistant operates with the access the user has.<sup><a href="#s9">9</a></sup></p><p><b class="aix-lab">Chat history</b>The Revit 2027 help says the prompt library and chat history are stored in the cloud, linked to the user's Autodesk account, and that this data is not used to train language models.<sup><a href="#s11">11</a></sup></p></td><td class="aix-cell"><p><b>Partly.</b></p><p><b class="aix-lab">Where to change it</b>An “Advanced AI” setting turns a category of features off for a hub (in an Autodesk account, a container that holds projects), and for one project where the product supports it and the hub allows an override.</p><p><b class="aix-lab">Default</b>Autodesk says it will be on by default when it becomes available.</p><p><b class="aix-lab">Training</b>While it is on, project content may be used for future Advanced AI training. Turning it off stops that from then on, but does not undo past training, and there is no way to keep the features while blocking training.</p><p><b class="aix-lab">The Assistant</b>The setting does not turn off the Assistant, which Autodesk classes as standard AI with no general off setting. With Advanced AI off, the Assistant loses its Advanced AI capabilities in that hub or project.</p><p><b class="aix-lab">Not documented</b>The page does not say how the setting applies to desktop Revit or AutoCAD.<sup><a href="#s9">9</a>, <a href="#s10">10</a></sup></p></td></tr><!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <tr><td data-i18n><b>Autodesk Revit, Forma (formerly Autodesk Construction Cloud), AutoCAD</b></td><td data-i18n>Autodesk Assistant, which answers questions, queries the model and can carry out tasks, such as creating a door schedule in Revit 2027, where it is a preview feature. Forma also lists Construction IQ, photo tagging, automatic specification sectioning, suggested submittals and symbol detection in takeoff.<sup><a href="#s9">9</a>, <a href="#s11">11</a></sup></td><td data-i18n>Not stated on the pages we checked. Autodesk says the Assistant operates with the access the user has.<sup><a href="#s9">9</a></sup></td><td data-i18n><b>Partly.</b> An “Advanced AI” setting turns a category of features off for a hub, and for one project where the product supports it and the hub allows an override. Autodesk says it will be on by default when it becomes available, and while it is on, project content may be used for future Advanced AI training. Turning it off stops that from then on, but does not undo past training, and there is no way to keep the features while blocking training. It does not turn off the Assistant, which Autodesk classes as standard AI with no general off setting; with Advanced AI off, the Assistant loses its Advanced AI capabilities in that hub or project. The page does not say how the setting applies to desktop Revit or AutoCAD.<sup><a href="#s9">9</a>, <a href="#s10">10</a></sup></td></tr>
+only:fr-->
+<!--only:ja
+      <tr><td data-i18n><b>Autodesk Revit, Forma (formerly Autodesk Construction Cloud), AutoCAD</b></td><td data-i18n>Autodesk Assistant, which answers questions, queries the model and can carry out tasks, such as creating a door schedule in Revit 2027, where it is a preview feature. Forma also lists Construction IQ, photo tagging, automatic specification sectioning, suggested submittals and symbol detection in takeoff.<sup><a href="#s9">9</a>, <a href="#s11">11</a></sup></td><td data-i18n>Not stated on the pages we checked. Autodesk says the Assistant operates with the access the user has.<sup><a href="#s9">9</a></sup></td><td data-i18n><b>Partly.</b> An “Advanced AI” setting turns a category of features off for a hub, and for one project where the product supports it and the hub allows an override. Autodesk says it will be on by default when it becomes available, and while it is on, project content may be used for future Advanced AI training. Turning it off stops that from then on, but does not undo past training, and there is no way to keep the features while blocking training. It does not turn off the Assistant, which Autodesk classes as standard AI with no general off setting; with Advanced AI off, the Assistant loses its Advanced AI capabilities in that hub or project. The page does not say how the setting applies to desktop Revit or AutoCAD.<sup><a href="#s9">9</a>, <a href="#s10">10</a></sup></td></tr>
+only:ja-->
+<!--not:fr--><!--not:ja-->      <tr><td><b>Bluebeam Revu</b></td><td>Text recognition and visual search on all plans; sheet alignment on Core, Complete and Max; project search in Studio. On the Max plan: stitching, Smart Overlay, Smart Review and a connection to outside AI assistants through MCP (Model Context Protocol, a standard way to connect an AI assistant to other software).<sup><a href="#s12">12</a></sup></td><td>Text recognition, visual search, alignment and stitching run on the user's computer. Project search stays in a Bluebeam enterprise environment. Smart Overlay and Smart Review upload the PDFs to servers in the United Kingdom. With the user's permission, the MCP connection shares prompts, PDF text, markups and file details with the outside AI the user connects. The page does not say whether content is used for training.<sup><a href="#s12">12</a></sup></td><td><b>Yes, for the features that send data out.</b> Smart Overlay, Smart Review, the MCP connection and project search can be turned off in Org Admin Pro, the place Bluebeam's page names for these administrator controls. The page does not describe it further. The features that stay on the computer cannot.<sup><a href="#s12">12</a></sup></td></tr><!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <tr><td data-i18n><b>Bluebeam Revu</b></td><td data-i18n>Text recognition and visual search on all plans; sheet alignment on Core, Complete and Max; project search in Studio. On the Max plan: stitching, Smart Overlay, Smart Review and a connection to outside AI assistants through MCP.<sup><a href="#s12">12</a></sup></td><td data-i18n>Text recognition, visual search, alignment and stitching run on the user's computer. Project search stays in a Bluebeam enterprise environment. Smart Overlay and Smart Review upload the PDFs to servers in the United Kingdom. With the user's permission, the MCP connection shares prompts, PDF text, markups and file details with the outside AI the user connects. The page does not say whether content is used for training.<sup><a href="#s12">12</a></sup></td><td data-i18n><b>Yes, for the features that send data out.</b> Smart Overlay, Smart Review, the MCP connection and project search can be turned off in Org Admin Pro. The features that stay on the computer cannot.<sup><a href="#s12">12</a></sup></td></tr>
+only:fr-->
+<!--only:ja
+      <tr><td data-i18n><b>Bluebeam Revu</b></td><td data-i18n>Text recognition and visual search on all plans; sheet alignment on Core, Complete and Max; project search in Studio. On the Max plan: stitching, Smart Overlay, Smart Review and a connection to outside AI assistants through MCP.<sup><a href="#s12">12</a></sup></td><td data-i18n>Text recognition, visual search, alignment and stitching run on the user's computer. Project search stays in a Bluebeam enterprise environment. Smart Overlay and Smart Review upload the PDFs to servers in the United Kingdom. With the user's permission, the MCP connection shares prompts, PDF text, markups and file details with the outside AI the user connects. The page does not say whether content is used for training.<sup><a href="#s12">12</a></sup></td><td data-i18n><b>Yes, for the features that send data out.</b> Smart Overlay, Smart Review, the MCP connection and project search can be turned off in Org Admin Pro. The features that stay on the computer cannot.<sup><a href="#s12">12</a></sup></td></tr>
+only:ja-->
       <tr><td data-i18n><b>Adobe Acrobat</b></td><td data-i18n>AI Assistant and generative summaries, on by default.<sup><a href="#s13">13</a></sup></td><td data-i18n>Not stated on the pages we checked.</td><td data-i18n><b>Per user, yes; per project, not documented.</b> Each user can untick “Enable generative AI features” in Preferences. Adobe says administrators can revoke access for teams or organizations, but the page we checked does not give the steps.<sup><a href="#s13">13</a></sup></td></tr>
+<!--not:fr--><!--not:ja-->      <tr><td><b>Microsoft 365 Copilot</b> (Teams, SharePoint, Word, Outlook)</td><td>Copilot Chat, agents, Copilot in Teams meetings, and Copilot inside the office apps.<sup><a href="#s15">15</a></sup></td><td>Microsoft's cloud services. Some models come from outside providers: some work under Microsoft's data protection terms, others under their own terms. An administrator manages access to both.<sup><a href="#s15">15</a></sup></td><td class="aix-cell"><p><b>Per SharePoint site, partly.</b></p><p><b class="aix-lab">Where to change it</b>“Restrict content from Microsoft Copilot”, set on each SharePoint site. It needs a Microsoft 365 Copilot licence in the organization. The setting is part of SharePoint Advanced Management, Microsoft's set of extra controls for SharePoint administrators. Microsoft's <a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-licensing">licensing page</a> says that once at least one Copilot licence is assigned, administrators get these features, this one included, without the separate add-on.</p><p><b class="aix-lab">What it does</b>It keeps a site's files out of Copilot answers and organization-wide search, and removes Copilot buttons from the site.</p><p><b class="aix-lab">What it does not do</b>It does not change who can open the files, and Copilot can still summarize a file a user has open.</p><p><b class="aix-lab">Limits</b>If each project has its own site, this is the closest thing to a per-project setting. Microsoft describes it as a temporary control while permissions are reviewed, and on very large sites it can take more than a week to apply.<sup><a href="#s14">14</a></sup></p></td></tr><!--/not:ja--><!--/not:fr-->
+<!--only:fr
       <tr><td data-i18n><b>Microsoft 365 Copilot</b> (Teams, SharePoint, Word, Outlook)</td><td data-i18n>Copilot Chat, agents, Copilot in Teams meetings, and Copilot inside the office apps.<sup><a href="#s15">15</a></sup></td><td data-i18n>Microsoft's cloud services. Some models come from outside providers: some work under Microsoft's data protection terms, others under their own terms. An administrator manages access to both.<sup><a href="#s15">15</a></sup></td><td data-i18n><b>Per SharePoint site, partly.</b> “Restrict content from Microsoft Copilot” keeps a site's files out of Copilot answers and organization-wide search, and removes Copilot buttons from the site. It does not change who can open the files, and Copilot can still summarize a file a user has open. It needs a Copilot licence and SharePoint Advanced Management. If each project has its own site, this is the closest thing to a per-project setting, but Microsoft describes it as a temporary control while permissions are reviewed, and on very large sites it can take more than a week to apply.<sup><a href="#s14">14</a></sup></td></tr>
+only:fr-->
+<!--only:ja
+      <tr><td data-i18n><b>Microsoft 365 Copilot</b> (Teams, SharePoint, Word, Outlook)</td><td data-i18n>Copilot Chat, agents, Copilot in Teams meetings, and Copilot inside the office apps.<sup><a href="#s15">15</a></sup></td><td data-i18n>Microsoft's cloud services. Some models come from outside providers: some work under Microsoft's data protection terms, others under their own terms. An administrator manages access to both.<sup><a href="#s15">15</a></sup></td><td data-i18n><b>Per SharePoint site, partly.</b> “Restrict content from Microsoft Copilot” keeps a site's files out of Copilot answers and organization-wide search, and removes Copilot buttons from the site. It does not change who can open the files, and Copilot can still summarize a file a user has open. It needs a Copilot licence and SharePoint Advanced Management. If each project has its own site, this is the closest thing to a per-project setting, but Microsoft describes it as a temporary control while permissions are reviewed, and on very large sites it can take more than a week to apply.<sup><a href="#s14">14</a></sup></td></tr>
+only:ja-->
       <tr><td data-i18n><b>Procore</b></td><td data-i18n>Procore AI and its agents, which read project documents and tools.<sup><a href="#s16">16</a></sup></td><td data-i18n>Not stated on the page we checked.<sup><a href="#s16">16</a></sup></td><td data-i18n><b>Per project, chosen by an administrator.</b> A company administrator turns Procore AI on and selects the projects it indexes. Procore states that once a project is indexed, “this cannot be undone”. The page we checked does not describe turning it off afterwards.<sup><a href="#s16">16</a></sup></td></tr>
-      <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><td data-i18n>AI Assistant, in beta.<sup><a href="#s17">17</a></sup></td><td data-i18n>A cloud service; where it runs is not stated.<sup><a href="#s17">17</a></sup></td><td data-i18n><b>Not documented.</b> The Assistant works only with subscription licences tied to a Graphisoft ID; perpetual key-based licences do not have it.<sup><a href="#s17">17</a></sup></td></tr>
+      <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><!--not:fr--><!--not:ja--><td>AI Assistant. Graphisoft's support article, last updated in March 2026, called it a beta and expected a full release during 2026. Check its current status.<sup><a href="#s17">17</a></sup></td><!--/not:ja--><!--/not:fr-->
+<!--only:fr
+<td data-i18n>AI Assistant, in beta.<sup><a href="#s17">17</a></sup></td>
+only:fr-->
+<!--only:ja
+<td data-i18n>AI Assistant, in beta.<sup><a href="#s17">17</a></sup></td>
+only:ja--><td data-i18n>A cloud service; where it runs is not stated.<sup><a href="#s17">17</a></sup></td><td data-i18n><b>Not documented.</b> The Assistant works only with subscription licences tied to a Graphisoft ID; perpetual key-based licences do not have it.<sup><a href="#s17">17</a></sup></td></tr>
     </tbody>
   </table>
   </div>
@@ -269,15 +525,49 @@
     <li data-i18n>Where a vendor gives no way to turn a feature off, the plan says so plainly. The owner then accepts the feature, or the firm uses another tool on that project.</li>
     <li data-i18n>Because features can arrive switched on with an update, a named person checks the settings after each software update and at each milestone.</li>
   </ul>
+<!--not:fr--><!--not:ja-->  <figure class="ai-ill ai-recheck aix-sm">
+  <svg aria-hidden="true" viewBox="0 0 360 232" role="presentation">
+    <text class="aix-hd" x="150" y="25">v1</text><text class="aix-hd" x="235" y="25">v2</text><path class="ln" d="M172 20 H208 M202 15 L208 20 L202 25"/><path class="thin" d="M14 38 H346"/><g class="pl ver"><rect x="14" y="48" width="82" height="24" rx="5"/><text x="55" y="65">BIM</text></g><g class="aix-off"><rect x="120" y="48" width="60" height="24" rx="12"/><text x="150" y="65">OFF</text></g><g class="aix-off"><rect x="205" y="48" width="60" height="24" rx="12"/><text x="235" y="65">OFF</text></g><circle class="okc" cx="318" cy="60" r="9"/><path class="ok" d="M314.04 60.54 l2.97 3.24 l5.22 -6.57"/><path class="thin" d="M14 78 H346"/><g class="pl ver"><rect x="14" y="84" width="82" height="24" rx="5"/><text x="55" y="101">PDF</text></g><g class="aix-off"><rect x="120" y="84" width="60" height="24" rx="12"/><text x="150" y="101">OFF</text></g><g class="pl bad"><rect x="205" y="84" width="60" height="24" rx="12"/><text x="235" y="101">ON</text></g><circle class="aix-wc" cx="318" cy="96" r="9"/><text class="aix-warn" x="318" y="101">!</text><path class="thin" d="M14 114 H346"/><g class="pl ver"><rect x="14" y="120" width="82" height="24" rx="5"/><text x="55" y="137">CDE</text></g><g class="aix-off"><rect x="120" y="120" width="60" height="24" rx="12"/><text x="150" y="137">OFF</text></g><g class="aix-off"><rect x="205" y="120" width="60" height="24" rx="12"/><text x="235" y="137">OFF</text></g><circle class="okc" cx="318" cy="132" r="9"/><path class="ok" d="M314.04 132.54 l2.97 3.24 l5.22 -6.57"/><path class="thin" d="M14 150 H346"/><g class="pl ver"><rect x="14" y="156" width="82" height="24" rx="5"/><text x="55" y="173">MAIL</text></g><g class="aix-off"><rect x="120" y="156" width="60" height="24" rx="12"/><text x="150" y="173">OFF</text></g><g class="aix-off"><rect x="205" y="156" width="60" height="24" rx="12"/><text x="235" y="173">OFF</text></g><circle class="okc" cx="318" cy="168" r="9"/><path class="ok" d="M314.04 168.54 l2.97 3.24 l5.22 -6.57"/><path class="thin" d="M14 186 H346"/><g class="pl ver"><rect x="14" y="192" width="82" height="24" rx="5"/><text x="55" y="209">CHAT</text></g><g class="aix-off"><rect x="120" y="192" width="60" height="24" rx="12"/><text x="150" y="209">OFF</text></g><g class="aix-off"><rect x="205" y="192" width="60" height="24" rx="12"/><text x="235" y="209">OFF</text></g><circle class="okc" cx="318" cy="204" r="9"/><path class="ok" d="M314.04 204.54 l2.97 3.24 l5.22 -6.57"/>
+  </svg>
+  <figcaption>An example with five tools on the project list. Under version v1, AI is off for the project in all five. After the update to v2, a person checks every row again. Four are still off. The PDF tool came back with AI on, so it is flagged and turned off again. The tools are examples, not real products.</figcaption></figure><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <figure class="ai-ill ai-recheck">
   <svg aria-hidden="true" viewBox="0 0 520 226" role="presentation">
     <path class="ln" d="M30 50 H490"/><g class="pl ver"><rect x="103" y="10" width="54" height="26" rx="13"/><text x="130" y="28.2">v2</text></g><path class="thin" d="M130 36 V50"/><path class="ln" d="M290 50 V12"/><path class="soft" d="M290 12 H310 L304.5 19 L310 26 H290 Z"/><g class="pl ver"><rect x="423" y="10" width="54" height="26" rx="13"/><text x="450" y="28.2">v3</text></g><path class="thin" d="M450 36 V50"/><g class="k-dot"><circle class="dot" cx="130" cy="50" r="6.5"/></g><rect class="solid" x="40" y="72" width="400" height="144" rx="8"/><path class="grid" d="M40 108 H440 M40 144 H440 M40 180 H440 M100 72 V216 M230 72 V216 M290 72 V216 M350 72 V216"/><rect class="z-trk" x="243" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="251" cy="90" r="5.5"/><rect class="z-trk" x="303" y="82" width="34" height="16" rx="8"/><rect class="z-trk on " x="303" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="329" cy="90" r="5.5"/><g transform="translate(14 25.2) scale(.8)" class="z-sm"><path class="solid" d="M70 111.5 L83 118 V134 L70 140.5 L57 134 V118 Z"/><path class="ln" d="M57 118 L70 124.5 L83 118 M70 124.5 V140.5"/></g><path class="spark" d="M118 119 Q118 126 125 126 Q118 126 118 133 Q118 126 111 126 Q118 126 118 119Z"/><path class="bars" d="M136 126 H212"/><circle class="z-cell" cx="260" cy="126" r="5.5"/><g class="k-t k-t1"><circle class="okc" cx="395" cy="126" r="9"/><path class="ok" d="M391.04 126.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 32.4) scale(.8)" class="z-sm"><path class="solid" d="M59 148 H75 L81 154 V176 H59 Z"/><path class="thin" d="M64 159 H76 M64 165 H76 M64 171 H72"/></g><path class="spark" d="M118 155 Q118 162 125 162 Q118 162 118 169 Q118 162 111 162 Q118 162 118 155Z"/><path class="bars" d="M136 162 H212"/><circle class="z-cell" cx="260" cy="162" r="5.5"/><g class="k-t k-t2"><circle class="okc" cx="395" cy="162" r="9"/><path class="ok" d="M391.04 162.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 39.6) scale(.8)" class="z-sm"><path class="solid" d="M56 187 H66 L69 191 H84 V210 H56 Z"/><path class="thin" d="M56 196 H84"/></g><path class="spark" d="M118 191 Q118 198 125 198 Q118 198 118 205 Q118 198 111 198 Q118 198 118 191Z"/><path class="bars" d="M136 198 H212"/><circle class="z-cell" cx="320" cy="198" r="5.5"/><g class="k-t k-t3"><circle class="okc" cx="395" cy="198" r="9"/><path class="ok" d="M391.04 198.54 l2.97 3.24 l5.22 -6.57"/></g><g class="k-mag"><circle class="z-lens" cx="260" cy="126" r="13"/><path class="z-hand" d="M270 136 L280 146"/></g><g><circle class="solid" cx="482" cy="189" r="7"/><path class="solid" d="M470 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g>
   </svg>
   <figcaption data-i18n>The list of tools and their AI settings is checked again, row by row, after each software update and at each milestone.</figcaption></figure>
+only:fr-->
+<!--only:ja
+  <figure class="ai-ill ai-recheck">
+  <svg aria-hidden="true" viewBox="0 0 520 226" role="presentation">
+    <path class="ln" d="M30 50 H490"/><g class="pl ver"><rect x="103" y="10" width="54" height="26" rx="13"/><text x="130" y="28.2">v2</text></g><path class="thin" d="M130 36 V50"/><path class="ln" d="M290 50 V12"/><path class="soft" d="M290 12 H310 L304.5 19 L310 26 H290 Z"/><g class="pl ver"><rect x="423" y="10" width="54" height="26" rx="13"/><text x="450" y="28.2">v3</text></g><path class="thin" d="M450 36 V50"/><g class="k-dot"><circle class="dot" cx="130" cy="50" r="6.5"/></g><rect class="solid" x="40" y="72" width="400" height="144" rx="8"/><path class="grid" d="M40 108 H440 M40 144 H440 M40 180 H440 M100 72 V216 M230 72 V216 M290 72 V216 M350 72 V216"/><rect class="z-trk" x="243" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="251" cy="90" r="5.5"/><rect class="z-trk" x="303" y="82" width="34" height="16" rx="8"/><rect class="z-trk on " x="303" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="329" cy="90" r="5.5"/><g transform="translate(14 25.2) scale(.8)" class="z-sm"><path class="solid" d="M70 111.5 L83 118 V134 L70 140.5 L57 134 V118 Z"/><path class="ln" d="M57 118 L70 124.5 L83 118 M70 124.5 V140.5"/></g><path class="spark" d="M118 119 Q118 126 125 126 Q118 126 118 133 Q118 126 111 126 Q118 126 118 119Z"/><path class="bars" d="M136 126 H212"/><circle class="z-cell" cx="260" cy="126" r="5.5"/><g class="k-t k-t1"><circle class="okc" cx="395" cy="126" r="9"/><path class="ok" d="M391.04 126.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 32.4) scale(.8)" class="z-sm"><path class="solid" d="M59 148 H75 L81 154 V176 H59 Z"/><path class="thin" d="M64 159 H76 M64 165 H76 M64 171 H72"/></g><path class="spark" d="M118 155 Q118 162 125 162 Q118 162 118 169 Q118 162 111 162 Q118 162 118 155Z"/><path class="bars" d="M136 162 H212"/><circle class="z-cell" cx="260" cy="162" r="5.5"/><g class="k-t k-t2"><circle class="okc" cx="395" cy="162" r="9"/><path class="ok" d="M391.04 162.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 39.6) scale(.8)" class="z-sm"><path class="solid" d="M56 187 H66 L69 191 H84 V210 H56 Z"/><path class="thin" d="M56 196 H84"/></g><path class="spark" d="M118 191 Q118 198 125 198 Q118 198 118 205 Q118 198 111 198 Q118 198 118 191Z"/><path class="bars" d="M136 198 H212"/><circle class="z-cell" cx="320" cy="198" r="5.5"/><g class="k-t k-t3"><circle class="okc" cx="395" cy="198" r="9"/><path class="ok" d="M391.04 198.54 l2.97 3.24 l5.22 -6.57"/></g><g class="k-mag"><circle class="z-lens" cx="260" cy="126" r="13"/><path class="z-hand" d="M270 136 L280 146"/></g><g><circle class="solid" cx="482" cy="189" r="7"/><path class="solid" d="M470 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g>
+  </svg>
+  <figcaption data-i18n>The list of tools and their AI settings is checked again, row by row, after each software update and at each milestone.</figcaption></figure>
+only:ja-->
+<!--not:fr--><!--not:ja-->  <p>The BEP Builder has a list for this in <a href="../app/bep-builder.html?lang=en&amp;step=11">step 11, Contract and money</a>, under “Use of AI on project data”: each tool, its AI feature, the rule and how it is turned off. The plan prints it.</p><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n>The <a href="../app/bep-builder.html?lang=en">BEP Builder</a> has a list for this under “Use of AI on project data”: each tool, its AI feature, the rule and how it is turned off. The plan prints it.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>The <a href="../app/bep-builder.html?lang=en">BEP Builder</a> has a list for this under “Use of AI on project data”: each tool, its AI feature, the rule and how it is turned off. The plan prints it.</p>
+only:ja-->
 
+<!--not:fr--><!--not:ja-->  <details class="more"><summary>Go further</summary>
+  <ul>
+    <li>Autodesk, <a href="https://www.autodesk.com/support/account/admin/manage/manage-advanced-ai-settings">Manage Advanced AI settings for hubs and projects</a>.</li>
+    <li>Bluebeam, <a href="https://www.bluebeam.com/company/ai-transparency/">AI Transparency</a>: a table of each feature, where it processes data and whether it can be disabled.</li>
+    <li>Microsoft, <a href="https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery">Restrict discovery of SharePoint sites and content</a>.</li>
+    <li>The other vendor pages are in the <a href="#sources">sources</a>, numbers 9 to 17.</li>
+  </ul>
+  </details><!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-building" data-i18n>Local AI: when the data must not leave</h2>
+<!--not:fr--><!--not:ja-->  <p>Local AI means the model runs on the firm's own workstations or servers, or on the owner's. Set up offline, it sends nothing to an outside service. Check that it is: turn off telemetry (usage data a tool sends back to its maker), web search and cloud fallbacks (a switch to an online model when the local one cannot answer), and block the tool's internet access on sensitive projects. Several capable models are published with open weights: the trained model file itself is released, so anyone can download it and run it on their own computer. One vendor post from August 2025 says the smaller of its two models needs 16 GB of memory. Model sizes change fast, so check the current requirement of the model you choose.<sup><a href="#s7">7</a></sup></p><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n>Local AI means the model runs on the firm's own workstations or servers, or on the owner's. Set up offline, it sends nothing to an outside service. Check that it is: turn off telemetry, web search and cloud fallbacks, and block the tool's internet access on sensitive projects. Several capable models are published with open weights that anyone can download and run, and some run on a workstation with 16 GB of memory.<sup><a href="#s7">7</a></sup></p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>Local AI means the model runs on the firm's own workstations or servers, or on the owner's. Set up offline, it sends nothing to an outside service. Check that it is: turn off telemetry, web search and cloud fallbacks, and block the tool's internet access on sensitive projects. Several capable models are published with open weights that anyone can download and run, and some run on a workstation with 16 GB of memory.<sup><a href="#s7">7</a></sup></p>
+only:ja-->
   <h3 data-i18n>When it fits</h3>
   <ul>
     <li data-i18n>Sensitive and secret buildings: detention, defence, some utility, transit and court facilities.</li>
@@ -295,7 +585,13 @@
   </ul>
   <p data-i18n><strong>Setting one up:</strong> the guide <a href="local/">Setting up local AI in a firm</a> covers hardware, open-weight models and what has been tested on building work, using the firm's own documents, hooks and limits, internet access, and sharing one model across the firm.</p>
   <h3 data-i18n>How a plan can require it</h3>
+<!--not:fr--><!--not:ja-->  <p>In the BEP Builder, open <a href="../app/bep-builder.html?lang=en&amp;step=11">step 11, Contract and money</a>, and set “Where AI may run on project data” to “Only local models, on computers the firm or the owner owns or runs on its own premises”. Each firm then declares its tool in <a href="../app/bep-builder.html?lang=en&amp;step=10">step 10, AI and security</a>. The Builder flags any firm whose declared tool breaks the rule, and the bid evaluation lists the rule as a pass or fail criterion.</p><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n>In the BEP Builder's Contract and money step, set “Where AI may run on project data” to “Only local models, on computers the firm or the owner owns or runs on its own premises”. Each firm then declares its tool in the AI and security step. The Builder flags any firm whose declared tool breaks the rule, and the bid evaluation lists the rule as a pass or fail criterion.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>In the BEP Builder's Contract and money step, set “Where AI may run on project data” to “Only local models, on computers the firm or the owner owns or runs on its own premises”. Each firm then declares its tool in the AI and security step. The Builder flags any firm whose declared tool breaks the rule, and the bid evaluation lists the rule as a pass or fail criterion.</p>
+only:ja-->
   <figure class="ai-ill ai-local">
   <svg aria-hidden="true" viewBox="0 0 520 246" role="presentation">
     <line class="ground" x1="20" y1="226" x2="500" y2="226"/>
@@ -317,13 +613,42 @@
   </svg>
   <figcaption data-i18n>Local AI: an export goes from the workstation to the firm's own AI machine and back, never leaving the building. A person checks the result.</figcaption></figure>
 
-  <h2 class="hi hi-plan" id="clauses" data-i18n>What the BIM execution plan should say</h2>
+<!--not:fr--><!--not:ja-->  <details class="more"><summary>Go further</summary>
+  <ul>
+    <li><a href="local/">Setting up local AI in a firm</a>: hardware, open-weight models, the firm's own documents, limits and sharing one model across the firm.</li>
+    <li>OWASP Top 10 for LLM Applications 2025, for the risks that stay the same when the model is local: <a href="https://genai.owasp.org/llm-top-10/">read the list</a>.</li>
+    <li>Require local models on a project: <a href="../app/bep-builder.html?lang=en&amp;step=11">Builder step 11, Contract and money</a>.</li>
+  </ul>
+  </details><!--/not:ja--><!--/not:fr-->
+  <h2 class="hi hi-plan" id="clauses" data-nofold data-i18n>What the BIM execution plan should say</h2>
+<!--not:fr--><!--not:ja-->  <p>This is OpenBEP's wording. Adapt it with your lawyer. The BEP Builder holds each of these as a clause you can tick in <a href="../app/bep-builder.html?lang=en&amp;step=11">step 11, Contract and money</a>, under “Use of AI on project data”, and prints the ones you choose in the plan. Each card gives the clause in one line; open “Full wording” for the text.</p><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n>This is OpenBEP's wording. Adapt it with your lawyer. The <a href="../app/bep-builder.html?lang=en">BEP Builder</a> holds each of these as a clause you can tick in Contract and money, under “Use of AI on project data”, and prints the ones you choose in the plan.</p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>This is OpenBEP's wording. Adapt it with your lawyer. The <a href="../app/bep-builder.html?lang=en">BEP Builder</a> holds each of these as a clause you can tick in Contract and money, under “Use of AI on project data”, and prints the ones you choose in the plan.</p>
+only:ja-->
   <figure class="ai-ill ai-clauses">
   <svg aria-hidden="true" viewBox="0 0 520 244" role="presentation">
     <path class="solid" d="M160 12 H342 L360 30 V232 H160 Z"/><path class="ln" d="M342 12 V30 H360"/><path class="bars" d="M182 34 H252"/><circle class="ghostc" cx="184" cy="58" r="7"/><path class="bars z-b5" d="M203 58 H330"/><g class="p-t" style="--i:0"><circle class="okc" cx="184" cy="58" r="7.5"/><path class="ok" d="M180.7 58.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="78" r="7"/><path class="bars z-b5" d="M203 78 H312"/><g class="p-t" style="--i:1"><circle class="okc" cx="184" cy="78" r="7.5"/><path class="ok" d="M180.7 78.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="98" r="7"/><path class="bars z-b5" d="M203 98 H336"/><g class="p-t" style="--i:2"><circle class="okc" cx="184" cy="98" r="7.5"/><path class="ok" d="M180.7 98.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="118" r="7"/><path class="bars z-b5" d="M203 118 H300"/><g class="p-t" style="--i:3"><circle class="okc" cx="184" cy="118" r="7.5"/><path class="ok" d="M180.7 118.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="138" r="7"/><path class="bars z-b5" d="M203 138 H326"/><g class="p-t" style="--i:4"><circle class="okc" cx="184" cy="138" r="7.5"/><path class="ok" d="M180.7 138.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="158" r="7"/><path class="bars z-b5" d="M203 158 H318"/><g class="p-t" style="--i:5"><circle class="okc" cx="184" cy="158" r="7.5"/><path class="ok" d="M180.7 158.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="178" r="7"/><path class="bars z-b5" d="M203 178 H306"/><g class="p-t" style="--i:6"><circle class="okc" cx="184" cy="178" r="7.5"/><path class="ok" d="M180.7 178.45 l2.475 2.7 l4.35 -5.475"/></g><path class="ln" d="M236 218 H342"/><path class="ln acc p-sig" pathLength="100" d="M244 212 c5 -16 10 -16 11 -3 c1 9 8 -12 13 -6 c4 5 6 9 12 2 c5 -6 9 -6 13 -1 q8 7 24 -3"/><g><circle class="solid" cx="408" cy="191" r="7"/><path class="solid" d="M396 218 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g><rect class="soft" x="44" y="176" width="48" height="48" rx="10"/><path class="spark" d="M68 187 Q68 200 81 200 Q68 200 68 213 Q68 200 55 200 Q68 200 68 187Z"/></g><path class="thin dash" d="M94 206 H114 M138 206 H156"/><path class="xmark" d="M120 200 L132 212 M132 200 L120 212"/>
   </svg>
   <figcaption data-i18n>The AI clauses are ticked into the plan one by one. A person signs the plan; the AI does not.</figcaption></figure>
+<!--not:fr--><!--not:ja-->  <ol class="aix-clauses">
+    <li id="aix-c-tools"><h3>Declared tools</h3><p>Every AI tool a firm uses on project data is listed, with what it can read and where the data goes.</p><details><summary>Full wording</summary><p>Each firm lists in the plan every AI tool it uses on project data, including AI features built into modelling, CDE, office and meeting software, with what it is used for, what it can access and where the data goes. A new tool needs the owner's written approval before it is used.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Declared tools” in the Builder">Tick this in the Builder</a></li>
+    <li id="aix-c-where"><h3>Where it may run</h3><p>Project data goes only to the places the plan allows.</p><details><summary>Full wording</summary><p>Project data goes only where the plan allows: any service listed in the plan and approved by the owner, only services in the owner's country, only local models, or no AI at all.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Where it may run” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>No training on project data</h3><p>Nobody trains an AI model on project data without the owner's written approval.</p><details><summary>Full wording</summary><p>Project data is not used to train or improve any AI model, the firm's own included, without the owner's written approval. AI services keep project data only as long as needed to provide the service, and it is deleted when the project ends.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “No training on project data” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>Personal information</h3><p>Names, faces and licence plates stay out of AI tools unless the privacy rules allow it.</p><details><summary>Full wording</summary><p>No personal information goes into an AI tool unless the plan's privacy rules allow it. People and licence plates are blurred or removed from scans and site photos first.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Personal information” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>Other firms' work</h3><p>Another firm's models and documents go only into tools listed in the plan.</p><details><summary>Full wording</summary><p>A firm puts another firm's models or documents only into AI tools listed in the plan.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Other firms' work” in the Builder">Tick this in the Builder</a></li>
+    <li id="aix-c-person"><h3>A person checks</h3><p>A named person checks AI output before it is shared.</p><details><summary>Full wording</summary><p>Each firm names a person who checks AI output before it is shared with others. No deliverable under the plan is issued without a person's approval, and a professional signs and seals as before.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “A person checks” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>No invented values</h3><p>A value filled in by AI points to a source document, or stays empty.</p><details><summary>Full wording</summary><p>Values filled in by AI point to a source document, or stay empty for a person to fill. Safety values, such as fire ratings and loads, are all checked; other values are sampled before each milestone.</p><p><b>To fill in:</b> how many values are sampled, and who checks them. The clause does not say.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “No invented values” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>Approval and change table</h3><p>A named person approves each AI change to a shared model, and the change is logged.</p><details><summary>Full wording</summary><p>AI tools change shared models only after a named person approves. Each change is recorded in a change table saved in the CDE beside the model version, with the element, the old and new values, the source, the tool and its version, the date and the approver. The earlier model version is kept for the plan's retention period.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Approval and change table” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>Scripts</h3><p>A script written by AI is read by a person and tried on a copy first.</p><details><summary>Full wording</summary><p>A script written by AI, such as a Dynamo or Python script, is read by a named person and run first on a detached copy, never straight on the central model.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Scripts” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>Responsibility unchanged</h3><p>The firm answers for its work as if its staff had done every step.</p><details><summary>Full wording</summary><p>Using AI does not change who answers for a deliverable. The firm is responsible for it as if its staff had done every step.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Responsibility unchanged” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>Subconsultants</h3><p>The same rules apply to each firm's subconsultants.</p><details><summary>Full wording</summary><p>Each firm applies these rules to its subconsultants and answers for their use of AI.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Subconsultants” in the Builder">Tick this in the Builder</a></li>
+    <li id="aix-c-leaks"><h3>Data leaks</h3><p>A leak of project data through an AI tool is reported to the owner at once.</p><details><summary>Full wording</summary><p>Any leak of project data through an AI tool is reported to the owner's BIM representative without delay and handled under the plan's security incident process.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Data leaks” in the Builder">Tick this in the Builder</a></li>
+    <li><h3>Wrong changes</h3><p>A wrong change made by an AI tool is reported, reversed and recorded.</p><details><summary>Full wording</summary><p>Any wrong change an AI tool made to a shared model is reported to the owner's BIM representative, reversed and recorded in the issue log.</p></details><a class="aix-go" href="../app/bep-builder.html?lang=en&amp;step=11" aria-label="Tick “Wrong changes” in the Builder">Tick this in the Builder</a></li>
+  </ol><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <ol class="steps">
     <li data-i18n><strong>Declared tools.</strong> Each firm lists in the plan every AI tool it uses on project data, including AI features built into modelling, CDE, office and meeting software, with what it is used for, what it can access and where the data goes. A new tool needs the owner's written approval before it is used.</li>
     <li data-i18n><strong>Where it may run.</strong> Project data goes only where the plan allows: any service listed in the plan and approved by the owner, only services in the owner's country, only local models, or no AI at all.</li>
@@ -339,10 +664,51 @@
     <li data-i18n><strong>Data leaks.</strong> Any leak of project data through an AI tool is reported to the owner's BIM representative without delay and handled under the plan's security incident process.</li>
     <li data-i18n><strong>Wrong changes.</strong> Any wrong change an AI tool made to a shared model is reported to the owner's BIM representative, reversed and recorded in the issue log.</li>
   </ol>
+only:fr-->
+<!--only:ja
+  <ol class="steps">
+    <li data-i18n><strong>Declared tools.</strong> Each firm lists in the plan every AI tool it uses on project data, including AI features built into modelling, CDE, office and meeting software, with what it is used for, what it can access and where the data goes. A new tool needs the owner's written approval before it is used.</li>
+    <li data-i18n><strong>Where it may run.</strong> Project data goes only where the plan allows: any service listed in the plan and approved by the owner, only services in the owner's country, only local models, or no AI at all.</li>
+    <li data-i18n><strong>No training on project data.</strong> Project data is not used to train or improve any AI model, the firm's own included, without the owner's written approval. AI services keep project data only as long as needed to provide the service, and it is deleted when the project ends.</li>
+    <li data-i18n><strong>Personal information.</strong> No personal information goes into an AI tool unless the plan's privacy rules allow it. People and licence plates are blurred or removed from scans and site photos first.</li>
+    <li data-i18n><strong>Other firms' work.</strong> A firm puts another firm's models or documents only into AI tools listed in the plan.</li>
+    <li data-i18n><strong>A person checks.</strong> Each firm names a person who checks AI output before it is shared with others. No deliverable under the plan is issued without a person's approval, and a professional signs and seals as before.</li>
+    <li data-i18n><strong>No invented values.</strong> Values filled in by AI point to a source document, or stay empty for a person to fill. Safety values, such as fire ratings and loads, are all checked; other values are sampled before each milestone.</li>
+    <li data-i18n><strong>Approval and change table.</strong> AI tools change shared models only after a named person approves. Each change is recorded in a change table saved in the CDE beside the model version, with the element, the old and new values, the source, the tool and its version, the date and the approver. The earlier model version is kept for the plan's retention period.</li>
+    <li data-i18n><strong>Scripts.</strong> A script written by AI, such as a Dynamo or Python script, is read by a named person and run first on a detached copy, never straight on the central model.</li>
+    <li data-i18n><strong>Responsibility unchanged.</strong> Using AI does not change who answers for a deliverable. The firm is responsible for it as if its staff had done every step.</li>
+    <li data-i18n><strong>Subconsultants.</strong> Each firm applies these rules to its subconsultants and answers for their use of AI.</li>
+    <li data-i18n><strong>Data leaks.</strong> Any leak of project data through an AI tool is reported to the owner's BIM representative without delay and handled under the plan's security incident process.</li>
+    <li data-i18n><strong>Wrong changes.</strong> Any wrong change an AI tool made to a shared model is reported to the owner's BIM representative, reversed and recorded in the issue log.</li>
+  </ol>
+only:ja-->
+<!--not:fr--><!--not:ja-->  <p>The Builder's <a href="../app/bep-builder.html?lang=en&amp;step=10">step 10, AI and security</a>, adds the working details: each firm's tool, its tasks, its access to models, where its data goes, who checks its output, and four safety practices. Least privilege: the tool gets only the access its task needs. A harness: a wrapper that lets the tool do only listed actions. Scoped tokens: a login that works for one project and expires. Rollback: a way to undo a change. The bid evaluation can score them. A firm that wants a formal framework for all its AI use can follow ISO/IEC 42001, the management system standard for AI.<sup><a href="#s5">5</a></sup></p><!--/not:ja--><!--/not:fr-->
+<!--only:fr
   <p data-i18n>The Builder's AI and security step adds the working details: each firm's tool, its tasks, its access to models, where its data goes, who checks its output, and safety practices such as least privilege, a harness, scoped tokens and rollback. The bid evaluation can score them. A firm that wants a formal framework for all its AI use can follow ISO/IEC 42001, the management system standard for AI.<sup><a href="#s5">5</a></sup></p>
+only:fr-->
+<!--only:ja
+  <p data-i18n>The Builder's AI and security step adds the working details: each firm's tool, its tasks, its access to models, where its data goes, who checks its output, and safety practices such as least privilege, a harness, scoped tokens and rollback. The bid evaluation can score them. A firm that wants a formal framework for all its AI use can follow ISO/IEC 42001, the management system standard for AI.<sup><a href="#s5">5</a></sup></p>
+only:ja-->
 
+<!--not:fr--><!--not:ja-->  <details class="more"><summary>Go further</summary>
+  <ul>
+    <li><a href="../app/bep-builder.html?lang=en&amp;step=11">Builder step 11, Contract and money</a>: the 13 clauses and the per-tool list.</li>
+    <li><a href="../app/bep-builder.html?lang=en&amp;step=10">Builder step 10, AI and security</a>: each firm's declared tool and safety practices.</li>
+    <li>ISO/IEC 42001:2023, the management system standard for AI: <a href="https://www.iso.org/standard/42001">ISO record</a>.</li>
+    <li>ISO 19650-5:2020, the security-minded approach, for sensitive projects: <a href="https://www.iso.org/standard/74206.html">ISO record</a>.</li>
+  </ul>
+  </details><!--/not:ja--><!--/not:fr-->
   <h2 class="hi hi-owner" data-i18n>For owners: where you stand today</h2>
   <p data-i18n>Before requiring AI from others, an owner can rate its own readiness. The <a href="../maturity/#a-ai">owner BIM maturity self-assessment</a> has an area called AI use and rules. Its levels run from “Nobody has said whether AI tools are allowed” to a one-page rule staff have read, AI uses that are listed and counted, and new uses tried on one real project before they are kept. Most owners should start with the rules on this page, then try one task on one project.</p>
+<!--not:fr--><!--not:ja-->  <div class="aix-self"><p><b>A five-question self-check.</b> Answer yes or no. Each “no” has one place to fix it.</p>
+  <ol class="aix-check">
+    <li><span>Do you know which AI tools each firm uses on your project data?</span><a href="#aix-c-tools">If no: clause “Declared tools”</a></li>
+    <li><span>Have you written down where project data may go: any service, your country only, local only, or no AI?</span><a href="#aix-c-where">If no: clause “Where it may run”</a></li>
+    <li><span>Is a named person checking AI output before it is shared with other firms?</span><a href="#aix-c-person">If no: clause “A person checks”</a></li>
+    <li><span>Would you be told if project data leaked through an AI tool?</span><a href="#aix-c-leaks">If no: clause “Data leaks”</a></li>
+    <li><span>Has each firm declared its tool, its tasks, its access to models and who checks its output?</span><a href="../app/bep-builder.html?lang=en&amp;step=10">If no: Builder step 10, AI and security</a></li>
+  </ol>
+  <p>Five times yes: the rules exist. The next step is to try one task on one project. All the clauses can be ticked in <a href="../app/bep-builder.html?lang=en&amp;step=11">Builder step 11, Contract and money</a>.</p></div><!--/not:ja--><!--/not:fr-->
   <figure class="ai-ill ai-ladder">
   <svg aria-hidden="true" viewBox="0 0 520 240" role="presentation">
     <path class="z-stair" d="M20 232 V208 H96 V180 H176 V152 H256 V124 H336 V96 H416 V68 H496 V232 Z"/><line class="ground" x1="12" y1="232" x2="508" y2="232"/><text class="num" x="58" y="227.5">0</text><text class="num" x="136" y="199.5">1</text><text class="num" x="216" y="171.5">2</text><text class="num" x="296" y="143.5">3</text><text class="num" x="376" y="115.5">4</text><text class="num" x="456" y="87.5">5</text><circle class="ghostc" cx="36" cy="186" r="11"/><text class="z-q" x="36" y="191.4">?</text><g><path class="solid" d="M304 92 H318 L326 100 V124 H304 Z"/><path class="ln" d="M318 92 V100 H326"/><path class="ln acc" d="M309 106 H321 M309 112 H321 M309 118 H317"/></g><g class="o-fut"><rect class="mutl" x="362" y="62" width="28" height="34" rx="3"/><path class="mutl" d="M367 71 l2 2.2 l3.4 -4.4 M376 71 H385 M367 80 l2 2.2 l3.4 -4.4 M376 80 H385 M367 89 l2 2.2 l3.4 -4.4 M376 89 H385"/><path class="mutl" d="M443 68 V36 H469 V68 M449 44 h4 M459 44 h4 M449 52 h4 M459 52 h4 M453 68 V60 h6 V68"/></g><g class="o-p"><g><circle class="solid" cx="68" cy="181" r="7"/><path class="solid" d="M56 208 v-6 a12 12 0 0 1 24 0 v6 z"/></g></g><g class="o-chk"><circle class="okc" cx="338" cy="86" r="9"/><path class="ok" d="M334.04 86.54 l2.97 3.24 l5.22 -6.57"/></g>
@@ -364,6 +730,7 @@
 
   <h2 class="hi hi-book" id="sources" data-i18n>Sources</h2>
   <p class="note" data-i18n>Every link below was opened and checked on December 9, 2026. Quotes are word for word.</p>
+<!--not:fr--><!--not:ja-->  <p class="note">All 17 sources were opened again on December 25, 2026, and the text above matches them. Two things changed as a result. The Revit 2027 help pages in source 11 do not carry a “Tech Preview” label, so the table no longer calls the Assistant in Revit a preview feature. The same help adds a statement on chat history, now in the table. One limit: for source 8, the ISO page was opened again, but the Standards Council of Canada record was not. Later the same day, sources 7, 10 and 12 and Microsoft's licensing page for SharePoint Advanced Management were opened once more to check four short explanations in the text: the 16 GB figure, “hub”, “Org Admin Pro” and the SharePoint licence. Vendor pages change often: check the date on each one.</p><!--/not:ja--><!--/not:fr-->
   <ol class="sources">
     <li id="s1"><span data-i18n>Treasury Board of Canada Secretariat,</span> <a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/guide-use-generative-ai.html"><cite>Guide on the use of generative artificial intelligence</cite></a>, <span data-i18n>second version: “Don’t enter sensitive or personal information into any tools not managed by the GC” and “Don’t consider generated content as authoritative.”</span></li>
     <li id="s2"><span data-i18n>Quebec,</span> <a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1"><cite>Act respecting the protection of personal information in the private sector</cite></a>, CQLR c. P-39.1, <span data-i18n>section 17 (privacy impact assessment and written agreement before personal information is communicated outside Québec).</span></li>
@@ -375,13 +742,21 @@
     <li id="s8">ISO, <a href="https://www.iso.org/standard/74206.html"><cite>ISO 19650-5:2020 Organization and digitization of information about buildings and civil engineering works, including building information modelling (BIM) — Information management using building information modelling — Part 5: Security-minded approach to information management</cite></a>, <span data-i18n>June 2020, confirmed in 2025. Adopted in Canada as</span> <a href="https://scc-ccn.ca/standardsdb/standards/4033472">CAN/CGSB/CSA-ISO 19650-5:24</a> <span data-i18n>(Standards Council of Canada record, published November 30, 2024).</span></li>
     <li id="s9">Autodesk, <a href="https://www.autodesk.com/solutions/autodesk-ai/autodesk-assistant"><cite>Autodesk Assistant</cite></a>, <span data-i18n>frequently asked questions: the Assistant “does not currently include a general self-service setting to turn off the entire experience”, and it “operates based on the access available to the user”.</span></li>
     <li id="s10">Autodesk, <a href="https://www.autodesk.com/support/account/admin/manage/manage-advanced-ai-settings"><cite>Manage Advanced AI settings for hubs and projects</cite></a>, <span data-i18n>account administration help: hub setting with optional project override, on by default, also controls future Advanced AI training, does not affect standard AI features; “Autodesk Assistant is a Standard AI feature”.</span></li>
+<!--not:fr--><!--not:ja-->    <li id="s11">Autodesk, <a href="https://help.autodesk.com/view/DOCS/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FAI-features-in-Autodesk-Construction-Cloud.html"><cite>AI features in Autodesk Forma</cite></a>, <span>September 23, 2026; and Revit 2027 help,</span> <a href="https://help.autodesk.com/cloudhelp/2027/ENU/Revit-WhatsNew/files/GUID-68D8FE6D-C5B0-4503-AE27-02C715BAC25B.htm"><cite>Autodesk Assistant (What's New in 2027)</cite></a> and <a href="https://help.autodesk.com/view/RVT/2027/ENU/?guid=GUID-620ECD98-53F7-47F1-B700-EEE84F15EBF7"><cite>Autodesk Assistant in Revit</cite></a>. Neither page carried a “Tech Preview” label when opened on December 25, 2026.</li><!--/not:ja--><!--/not:fr-->
+<!--only:fr
     <li id="s11">Autodesk, <a href="https://help.autodesk.com/view/DOCS/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FAI-features-in-Autodesk-Construction-Cloud.html"><cite>AI features in Autodesk Forma</cite></a>, <span data-i18n>September 23, 2026; and Revit 2027 help,</span> <a href="https://help.autodesk.com/cloudhelp/2027/ENU/Revit-WhatsNew/files/GUID-68D8FE6D-C5B0-4503-AE27-02C715BAC25B.htm"><cite>Autodesk Assistant (Tech Preview)</cite></a>.</li>
+only:fr-->
+<!--only:ja
+    <li id="s11">Autodesk, <a href="https://help.autodesk.com/view/DOCS/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FAI-features-in-Autodesk-Construction-Cloud.html"><cite>AI features in Autodesk Forma</cite></a>, <span data-i18n>September 23, 2026; and Revit 2027 help,</span> <a href="https://help.autodesk.com/cloudhelp/2027/ENU/Revit-WhatsNew/files/GUID-68D8FE6D-C5B0-4503-AE27-02C715BAC25B.htm"><cite>Autodesk Assistant (Tech Preview)</cite></a>.</li>
+only:ja-->
     <li id="s12">Bluebeam, <a href="https://www.bluebeam.com/company/ai-transparency/"><cite>AI Transparency</cite></a>, <span data-i18n>table of AI features by plan, where data is processed and whether each can be disabled in Org Admin Pro.</span></li>
     <li id="s13">Adobe, <a href="https://helpx.adobe.com/acrobat/desktop/use-acrobat-ai/set-up-acrobat-generative-ai/turn-off-ai.html"><cite>Turn off generative AI features</cite></a>, <span data-i18n>Acrobat help, updated April 28, 2026: “Generative AI features are enabled by default”; “admins can revoke access for teams or organizations.”</span></li>
     <li id="s14">Microsoft, <a href="https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"><cite>Restrict discovery of SharePoint sites and content</cite></a>, <span data-i18n>Microsoft Learn, updated October 31, 2026.</span></li>
     <li id="s15">Microsoft, <a href="https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center"><cite>Configure Microsoft Copilot settings in the Microsoft 365 admin center</cite></a>, <span data-i18n>Microsoft Learn, updated November 4, 2026.</span></li>
     <li id="s16">Procore, <a href="https://v2.support.procore.com/product-manuals/procore-ai/tutorials/admin-enable-procore-ai"><cite>Admin: Enable Procore AI</cite></a>, <span data-i18n>support site: “Once a project is learned (indexed) for project-data access, this cannot be undone.”</span></li>
-    <li id="s17">Graphisoft, <a href="https://support.graphisoft.com/hc/en-us/articles/41733658629137-Missing-AI-Assistant-in-Archicad-29-Interface"><cite>Missing AI Assistant in Archicad 29 interface</cite></a>, <span data-i18n>support article updated March 11, 2026: a cloud-based service, only with subscription licences linked to a Graphisoft ID, in beta.</span></li>
+<!--not:fr--><!--not:ja--><li id="s17">Graphisoft, <a href="https://support.graphisoft.com/hc/en-us/articles/41733658629137-Missing-AI-Assistant-in-Archicad-29-Interface"><cite>Missing AI Assistant in Archicad 29 interface</cite></a>, <span>support article updated March 11, 2026: a cloud-based service, only with subscription licences linked to a Graphisoft ID. At that date the article called it a beta.</span></li><!--/not:ja--><!--/not:fr-->
+<!--only:fr     <li id="s17">Graphisoft, <a href="https://support.graphisoft.com/hc/en-us/articles/41733658629137-Missing-AI-Assistant-in-Archicad-29-Interface"><cite>Missing AI Assistant in Archicad 29 interface</cite></a>, <span data-i18n>support article updated March 11, 2026: a cloud-based service, only with subscription licences linked to a Graphisoft ID, in beta.</span></li> only:fr-->
+<!--only:ja     <li id="s17">Graphisoft, <a href="https://support.graphisoft.com/hc/en-us/articles/41733658629137-Missing-AI-Assistant-in-Archicad-29-Interface"><cite>Missing AI Assistant in Archicad 29 interface</cite></a>, <span data-i18n>support article updated March 11, 2026: a cloud-based service, only with subscription licences linked to a Graphisoft ID, in beta.</span></li> only:ja-->
   </ol>
 </main>
 <footer>
