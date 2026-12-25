@@ -1726,7 +1726,10 @@ function msSpreadable(){return Object.keys(msGaps()).length>0}
 function msOn(){return MS.filter(([id,n,st])=>S.project.stages[st]&&(id!=='exist'||S.project.renovation))}
 function msFlags(){const F=[], on=msOn(), m=S.ms||{}; const miss=on.filter(x=>!m[x[0]]);
   if(miss.length) F.push({s:miss.length===on.length?'bad':'warn',t:`${miss.length} of ${on.length} milestones have no date`,d:'Even rough dates let everyone see when information is late.'});
-  let last=null; on.forEach(([id,n])=>{if(!m[id])return; if(last&&m[id]<last[1]) F.push({s:'bad',t:`${n} is dated before ${last[0]}`,d:'Check the order of the milestones.'}); last=[n,m[id]]});
+  // In design-build, CM, IPD and P3 the builder joins early: the award and construction start may fall during design, so they are only checked against each other.
+  const early=['db','ccp','ipd','ppp','pppm','cm'].includes((S.project||{}).deliv||''), loose=early?['award','cstart']:[];
+  if(early&&m.award&&m.cstart&&m.cstart<m.award) F.push({s:'bad',t:'Construction start is dated before Construction contract award',d:'Check the order of the milestones.'});
+  let last=null; on.forEach(([id,n])=>{if(!m[id]||loose.includes(id))return; if(last&&m[id]<last[1]) F.push({s:'bad',t:`${n} is dated before ${last[0]}`,d:'Check the order of the milestones.'}); last=[n,m[id]]});
   return F;}
 function req(){
   const sel=USES.filter(used);

@@ -443,9 +443,11 @@ def fix_weights(P):
         W[big] -= need
         W['ai'] = 5
     ms = P.get('ms') or {}
-    if ms.get('award') and not (P.get('tender') or {}).get('bidDue'):   # the call for bids closes 3 weeks before award
+    early = (P.get('project') or {}).get('deliv') in ('db', 'ccp', 'ipd', 'ppp', 'pppm', 'cm')
+    key = 'start' if early else 'award'   # an early builder is chosen before the mandate starts, not after design
+    if ms.get(key) and not (P.get('tender') or {}).get('bidDue'):   # the call for bids closes 3 weeks before that date
         import datetime as _d
-        aw = _d.date.fromisoformat(ms['award'])
+        aw = _d.date.fromisoformat(ms[key])
         T = P.setdefault('tender', {})
         T['bidDue'] = (aw - _d.timedelta(days=21)).isoformat()
         T['qDue'] = (aw - _d.timedelta(days=31)).isoformat()
