@@ -219,6 +219,72 @@ table.fmt-at th,table.fmt-at td{border-bottom:1px solid var(--line,#d9dee7);padd
 table.fmt-at thead th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#5b6675)}
 table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.no th{color:var(--muted,#5b6675)}table.fmt-at td .lb{display:none}
 @media (max-width:700px){table.fmt-at thead{display:none}table.fmt-at,table.fmt-at tbody,table.fmt-at tr,table.fmt-at th,table.fmt-at td{display:block}table.fmt-at tr{padding:8px 0;border-bottom:1px solid var(--line,#d9dee7)}table.fmt-at th,table.fmt-at td{border:0;padding:2px 0}table.fmt-at td .lb{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#5b6675)}}
+
+/* fmt-x: concrete examples added 2026-12-25 (IFC, BCF, IDS, COBie) */
+.fmt-x{margin:20px 0 28px}
+.fmt-x svg{width:100%;height:auto;display:block;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.fmt-x svg text{font:500 12px var(--f-body);fill:var(--ink)}
+.fmt-x svg .k{fill:var(--muted)}
+.fmt-x svg .b{font-weight:700}
+.fmt-x svg .gone{fill:var(--muted);text-decoration:line-through}
+.fmt-x svg .on{fill:var(--surface);font-weight:700}
+.fmt-x svg .c{text-anchor:middle}
+.fmt-x .xw{fill:var(--sunk,var(--surface));stroke:var(--ink);stroke-width:1.4}
+.fmt-x .xl{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fmt-x .xt{fill:none;stroke:var(--muted);stroke-width:1;stroke-linecap:round}
+.fmt-x .xd{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.fmt-x .xacc{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.fmt-x .xpill{fill:var(--accent)}
+.fmt-x .xok{fill:none;stroke:var(--good);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fmt-x .xno{fill:none;stroke:var(--bad);stroke-width:2.2;stroke-linecap:round}
+.fmt-x .xmay{fill:var(--accent);font-weight:700}
+.fmt-x .xbad{fill:var(--bad)}.fmt-x .xgood{fill:var(--good)}
+.fmt-x .xbadsoft{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.fmt-x .xbaddash{fill:none;stroke:var(--bad);stroke-width:1.6;stroke-dasharray:5 4}
+.fmt-x .xsurf{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+.fmt-x .xduct-o{fill:none;stroke:var(--ink);stroke-width:20;stroke-linejoin:round}
+.fmt-x .xduct-i{fill:none;stroke:var(--accent-soft);stroke-width:17;stroke-linejoin:round}
+.fmt-x .xwhite{fill:none;stroke:var(--surface);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fmt-x-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fmt-x-trio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:start}
+.fmt-x-one{max-width:560px;margin-left:auto;margin-right:auto}
+.fmt-x-col p{margin:6px 2px 0;font-size:.86rem;color:var(--muted);line-height:1.4}
+.fmt-x-col p strong{color:var(--ink)}
+.fmt-x-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--muted)}
+.fmt-x-key li{margin:0}.fmt-x-key b{display:inline-block;min-width:1.1em;font-weight:700}
+.fmt-x-key .ok{color:var(--good)}.fmt-x-key .may{color:var(--accent)}.fmt-x-key .no{color:var(--bad)}
+.fmt-x-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px;font-size:.9rem}
+.fmt-x-card .hd{font-weight:700;margin:0 0 8px}
+.fmt-x-card .hd span{display:inline-block;background:var(--bad);color:var(--surface);border-radius:999px;padding:0 8px;margin-right:6px;font-size:.82rem}
+.fmt-x-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0}
+.fmt-x-card dt{color:var(--muted);font-size:.8rem;padding-top:2px}.fmt-x-card dd{margin:0}
+.fmt-x-card .chip{display:inline-block;border-radius:999px;padding:0 8px;font-size:.8rem;font-weight:700;border:1px solid currentColor}
+.fmt-x-card .chip.open{color:var(--bad)}.fmt-x-card .chip.done{color:var(--good)}
+.fmt-x-card .file{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line);font:500 .8rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.fmt-x-row{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.fmt-x-row .tab{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font:600 .78rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.fmt-x-row .tab b{color:var(--ink);border-bottom:2px solid var(--accent)}
+.fmt-x-row dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:0}
+.fmt-x-row dl>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 10px;min-width:0}
+.fmt-x-row dt{font:600 .72rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.fmt-x-row dd{margin:2px 0 0;font-size:.88rem;overflow-wrap:anywhere}
+.fmt-x-row .na dd{color:var(--bad);font-style:italic}.fmt-x-row .na{background:var(--bad-soft)}
+.fmt-terms{font-size:.93rem;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.fmt-terms strong{color:var(--ink)}
+.fmt-x-sw{position:relative}
+.fmt-x-fly{position:absolute;left:50%;top:76%;width:84px;margin-left:-42px;text-align:center;padding:2px 0;border:1.5px solid var(--accent);border-radius:6px;background:var(--surface);color:var(--ink);font:600 .76rem ui-monospace,Menlo,Consolas,monospace;pointer-events:none;z-index:2;--fx:34.3cqw;--fy:0px}
+.fmt-x-trio{container-type:inline-size}
+.fmt-x-fly.fly-a{opacity:0}
+@media (max-width:700px){.fmt-x-fly{--fx:0px;--fy:273px;--fyb:min(322px,127.4px + 60.8cqw)}}
+@media (max-width:545px){.fmt-x-fly{--fy:292px}}@media (max-width:452px){.fmt-x-fly{--fy:315px}}@media (max-width:437px){.fmt-x-fly{--fy:338px}}@media (max-width:385px){.fmt-x-fly{--fy:370px}}@media (max-width:367px){.fmt-x-fly{--fy:400px}}
+@media (prefers-reduced-motion: no-preference){.fmt-x-fly.fly-a{animation:fmt-fly-a 16s ease-in-out infinite}.fmt-x-fly.fly-b{animation:fmt-fly-b 16s ease-in-out infinite}.fmt-x-card .file{animation:fmt-fly-f 16s ease-in-out infinite}}
+@keyframes fmt-fly-a{0%,6%{opacity:0;transform:translate(0,0)}10%,18%{opacity:1;transform:translate(0,0)}30%{opacity:1;transform:translate(var(--fx),var(--fy))}32%,100%{opacity:0;transform:translate(var(--fx),var(--fy))}}
+@keyframes fmt-fly-f{0%,22%{opacity:.4}30%,94%{opacity:1}100%{opacity:.4}}
+@keyframes fmt-fly-b{0%,29%{opacity:0;transform:translate(calc(var(--fx)*-1),calc(var(--fyb,var(--fy))*-1))}31%{opacity:1;transform:translate(calc(var(--fx)*-1),calc(var(--fyb,var(--fy))*-1))}43%,94%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0,0)}}
+details.more.fmt-more ul{margin:0 0 4px;padding-left:20px}details.more.fmt-more li{margin:6px 0}
+@media (max-width:700px){.fmt-x-duo,.fmt-x-trio{grid-template-columns:1fr}.fmt-x-trio .fmt-x-col svg{max-width:320px;margin:0 auto}}
+@media (prefers-reduced-motion: no-preference){.fmt-x .xs1{animation:fmt-xs1 16s ease-in-out infinite}.fmt-x .xs2{animation:fmt-xs2 16s ease-in-out infinite}.fmt-x .xs3{animation:fmt-xs3 16s ease-in-out infinite}.fmt-x .xs4{animation:fmt-xs4 16s ease-in-out infinite}.fmt-x .xs5{animation:fmt-xs5 16s ease-in-out infinite}.fmt-x .xs6{animation:fmt-xs6 16s ease-in-out infinite}.fmt-x .xs7{animation:fmt-xs7 16s ease-in-out infinite}}
+@keyframes fmt-xs1{0%,15%{opacity:0}19%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs2{0%,24%{opacity:0}28%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs3{0%,33%{opacity:0}37%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs4{0%,42%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs5{0%,51%{opacity:0}55%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs6{0%,60%{opacity:0}64%,94%{opacity:1}100%{opacity:0}}@keyframes fmt-xs7{0%,69%{opacity:0}73%,94%{opacity:1}100%{opacity:0}}
 </style>
 <script>(function(){var m=/[?&]lang=(fr|ja)\b/.exec(location.search);if(!m||document.documentElement.lang===m[1])return;var p=location.pathname.replace(/\/(fr|ja)\/(index\.html)?$/,"/").replace(/\/index\.html$/,"/");if(p.slice(-1)!=="/")p+="/";location.replace(p+m[1]+"/"+location.hash);})();</script>
 <link rel="stylesheet" href="../../assets/icons.css?v=7bc84630">
@@ -280,6 +346,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
     </svg>
   <figcaption data-i18n>書き出しは、ある日のモデルの写しです。モデルは次の版へ進みますが、写しはその時点のままです。</figcaption>
   </figure>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>日本は慎重な道を選びました。2026年4月、建築確認に「BIM図面審査」が導入されました。設計者はBIMモデルから出力したPDFの図書と、同じモデルから同時に出力したIFCファイルを提出します。審査の対象はPDFの図書です。IFCファイルは審査者が建物の形状を理解する助けとなるもので、国土交通省のマニュアルは、IFCデータのみに含まれる情報に基づいた判断は行わないとしています。<sup><a href="#s38">38</a></sup>BIMデータそのものの審査は2029年春の開始が予定されています。<sup><a href="#s38">38</a></sup></p>
   <p data-i18n>このページはもともと北米向けに書きました。北米では、すべてのプロジェクトでIFCとオープンなツールを義務づければBIMの問題は解決する、という見方がよく聞かれます。カナダでその見方を主導しているのは、IFCを管理する団体のカナダ支部であるbuildingSMART Canadaです。同支部がカナダ国立研究機構と2024年にまとめた報告書は、カナダは<q>公共プロジェクトに明確なオープンBIMの義務を設けることができる</q>としています。<sup><a href="#s40">40</a></sup></p>
   <p data-i18n>オープンBIMの主張の多くには賛成です。賛成できないのは、よく耳にする「公共の発注者がすべてのプロジェクトでIFCとオープンなツールを義務づければ、業界のBIMの問題はなくなる」という考えです。</p>
@@ -304,12 +371,15 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
       <li data-i18n><strong>書き出したファイルは、モデルのPDFです。</strong>読むことはできますが、その中で作業を続けることは誰にもできません。次のチームにはやはりネイティブファイルが必要で、書き出したファイルは最初の改修で古くなります。</li>
       <li data-i18n><strong>形式が決めるのはファイルの書き方で、中身ではありません。</strong>中身を決めるのは発注者の要件だけです。BIMの活用目的、要素、パラメータ、確認方法です。</li>
       <li data-i18n><strong>IFCは実装も読解も難しい形式です。</strong>方言に分かれ、大きなモデルに弱く、次のバージョンは完成していない作り直しです。</li>
+<!--not:fr--><!--/not:fr-->
       <li data-i18n><strong>COBieはさらに問題があります。</strong>表計算ソフト形式の書き出しで、確認もモデルへのさかのぼりも困難です。英国はこれを義務づけましたが、受け取ったものを使えなかった発注者もおり、buildingSMARTは後継を開発中です。</li>
+<!--not:fr--><!--/not:fr-->
       <li data-i18n><strong>オープン標準の中には本当に良いものもあります。</strong>要件のためのIDSと、課題のためのBCFは、要求する価値があります。</li>
     </ul>
   </div>
 
-  <h2 class="hi hi-layers" data-i18n>どのファイルを何に使うか</h2>
+  <h2 id="which" class="hi hi-layers" data-i18n>どのファイルを何に使うか</h2>
+<!--not:fr--><!--/not:fr-->
   <table class="fmt-at">
     <thead><tr><th data-i18n>ファイル</th><th data-i18n>向いていること</th><th data-i18n>求める場面</th><th data-i18n>使ってはいけない用途</th></tr></thead>
     <tbody>
@@ -318,6 +388,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
       <tr><th data-i18n>IDS</th><td><span class="lb" data-i18n>向いていること</span><span data-i18n>チェックツールで検証できる要件</span></td><td><span class="lb" data-i18n>求める場面</span><span data-i18n>常に、要件とあわせて</span></td><td><span class="lb" data-i18n>使ってはいけない用途</span><span data-i18n>モデル</span></td></tr>
       <tr><th data-i18n>BCF</th><td><span class="lb" data-i18n>向いていること</span><span data-i18n>視点付きの調整課題</span></td><td><span class="lb" data-i18n>求める場面</span><span data-i18n>チームが異なるツールで調整するとき</span></td><td><span class="lb" data-i18n>使ってはいけない用途</span><span data-i18n>議事録</span></td></tr>
       <tr><th data-i18n>IFC</th><td><span class="lb" data-i18n>向いていること</span><span data-i18n>オーサリングソフトを持たない特定の関係者（チェッカー、審査者、維持管理システム）</span></td><td><span class="lb" data-i18n>求める場面</span><span data-i18n>BIM活用で必要なとき。バージョンとプロパティを指定する</span></td><td><span class="lb" data-i18n>使ってはいけない用途</span><span data-i18n>原本、または次の改修用のファイル</span></td></tr>
+<!--not:fr--><!--/not:fr-->
       <tr class="no"><th data-i18n>COBie</th><td><span class="lb" data-i18n>向いていること</span><span data-i18n>ほとんどない。検証しにくく、モデルまでたどりにくい</span></td><td><span class="lb" data-i18n>求める場面</span><span data-i18n>維持管理システムがほかに何も取り込めない場合のみ</span></td><td><span class="lb" data-i18n>使ってはいけない用途</span><span data-i18n>既定の引き渡しデータ。維持管理部門が実際に使う短いリストを聞く</span></td></tr>
     </tbody>
   </table>
@@ -326,7 +397,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
   <p class="note" data-i18n>これは優先順位と順序についての意見の違いであり、誰かの誠意を疑うものではありません。日本語以外の資料からの引用は、当方による翻訳です。</p>
 <!--/not:fr-->
 
-  <h2 class="hi hi-check" data-i18n>オープンBIMが正しい点</h2>
+  <h2 id="open" data-nofold class="hi hi-check" data-i18n>オープンBIMが正しい点</h2>
   <div class="box fix">
     <ul>
 <!--not:fr-->
@@ -339,9 +410,8 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
       <li data-i18n><strong>要件のためのIDS。</strong>IDSファイルは、各要素が持つべき情報を機械で読める形でまとめた一覧で、本来は発注者が作成すべきものです。IDSはIFCのクラスとプロパティセットに対して書かれますが、Revitのパラメータとの対応づけがあれば、同じ一覧でIFCファイルだけでなくRevitモデルも確認できます。OpenBEPがすべての計画からIDSを書き出すのはこのためです。</li>
 <!--/not:fr-->
       <li data-i18n><strong>課題のためのBCF。</strong>BCF(BIM Collaboration Format)は、干渉や調整の課題をツール間で受け渡すための、シンプルで良い標準です。課題ごとに視点とコメントが付きます。一つの仕事をきちんとこなす標準です。</li>
-<!--not:fr-->
       <li data-i18n><strong>確認できるのはIFCファイル、それもIFCファイルだけ。</strong>buildingSMARTは無料のオンラインIFC検証サービスを提供しています。これはIDSではありません。公開されているコードによると、構文の確認、スキーマの確認、IFCの規則の確認を行い、bSDDの確認は無効とされています。<sup><a href="#s41">41</a></sup>発注者の要件は確認せず、IFCを納品しない人には役に立ちません。つまり、形式を管理する団体が、ファイルがその形式に従っているかを確認するものです。発注者が求めた中身を確認するのはIDSの役割です。</li>
-<!--/not:fr-->
+<!--not:fr--><!--/not:fr-->
     </ul>
   </div>
   <p data-i18n>これらに共通する点に注目してください。IDSとBCFが記述するのは要件と課題です。モデルの原本になろうとはしていません。</p>
@@ -371,10 +441,12 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
   <figcaption data-i18n>IDSファイルはモデルで確認する項目を並べます。BCFファイルはモデル内の正確な場所にある問題を示します。</figcaption>
   </figure>
 
-  <h2 class="hi hi-export" data-i18n>書き出したファイルは、モデルのPDF</h2>
+<!--not:fr--><!--/not:fr-->
+  <h2 id="export" class="hi hi-export" data-i18n>書き出したファイルは、モデルのPDF</h2>
 <!--not:fr-->
   <p data-i18n>カナダのロードマップ報告書は、特定のプラットフォームに依存しないことが<q>さまざまなBIMソフトウェア間の相互運用性を促し、ベンダーロックインを防ぐ</q>としています。<sup><a href="#s40">40</a></sup>形式が保証するのは、別のプログラムでファイルを開けることです。そのファイルを作業できるモデルにするわけではありません。</p>
 <!--/not:fr-->
+<!--not:fr--><!--/not:fr-->
   <ul>
     <li data-i18n>IFCを推進する人たちも、この比較を使っています。2019年のインタビューでは、RevitモデルからのIFCファイルが、WordファイルからつくったPDFにたとえられました。文章は読めても、その中で文書作成はできない、ということです。<sup><a href="#s2">2</a></sup>そのときの論点は、誰でも読めるという点でした。私たちが言いたいのはもう半分です。多くの会社が使う設計ソフトでは、その中で作業を続けることができません。</li>
     <li data-i18n>Revitのヘルプによると、IFCファイルを開くと既定のテンプレートから新しいモデルが作られます。そのうえで、IFCを<q>参照情報として</q>リンクする方法を案内しています。<sup><a href="#s4">4</a></sup></li>
@@ -389,6 +461,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 <!--not:fr-->
   <p data-i18n>ですから、契約上の原本は設計ソフトのネイティブファイルとし、書き出したファイルは、特定の活用目的が必要とする場合に求める追加の成果物とすべきです。これには、私たちが率直に認めるコストがあります。ネイティブファイルはアーカイブを一つのベンダーの形式に縛り、オープンBIMのロードマップが警告するロックインになります。<sup><a href="#s40">40</a></sup>私たちの答えは、発注者はネイティブファイルを所有し、活用目的ごとに必要なデータと形式を明示することで管理を保てる、というものです。一律のIFCの規則だけでは、その管理は得られません。</p>
 <!--/not:fr-->
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>カナダの発注者の中には、すでにこのように書いているところもあります。オンタリオ州の交通機関Metrolinxは、提出のたびにネイティブファイルと交換用ファイルの両方を求め、図面はPDFとネイティブ形式の両方で求め、統合モデルはNavisworksかIFCで受け付けます。<sup><a href="#s37">37</a></sup>この仕組みでは、ネイティブファイルが作業用の原本であり、書き出したファイルは特定の活用目的に使われます。</p>
 
   <p class="claim" data-i18n>絞り込みは、発注者が条件を決めるなら利点になる。</p>
@@ -396,7 +469,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
   <p data-i18n>IFCの書き出しに元のモデルのデータがすべて含まれることはありません。書き出すソフトウェアは、そのモデルビュー定義が対象とするサブセットだけを書きます。<sup><a href="#s10">10</a></sup>これは通常、弱点として語られます。私たちは逆に考えます。発注者は、設計者が使った作業用のパラメータや補助オブジェクトをすべて欲しいわけではありません。欲しいのは活用目的に必要なデータだけです。これが私たちの<a href="../../lod/?lang=ja">詳細度(LOD)仕様</a>の考え方で、竣工段階のレベルは施工モデルより多くではなく、少なく残します。問題は書き出しが絞り込むことではなく、発注者の要件がなければ、何を残すかを誰も決めないことです。</p>
 <!--/not:fr-->
 
-  <h2 class="hi hi-issue" data-i18n>IFCの問題</h2>
+  <h2 id="ifc" class="hi hi-issue" data-i18n>IFCの問題</h2>
   <p data-i18n>すべてのプロジェクトでIFCを義務づけることは、現在のままの標準の重さを、すべての会社に背負わせることです。IFCを管理するbuildingSMARTも、IFCを扱う研究者も、その重さについて率直に語っています。</p>
 
   <p class="claim" data-i18n>大きすぎて全部は実装できず、方言に分かれる。</p>
@@ -429,6 +502,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 
   <p class="claim" data-i18n>規模に耐えない形状表現。</p>
   <ul>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n>buildingSMARTスペインの技術コーディネーターは2024年に、STEPをもとにしたIFCの構造が<q>ファイルサイズの肥大化と拡張性の限界を招き、より大きく複雑なプロジェクトでのIFCの普及と効果に影響した</q>と書いています。<sup><a href="#s22">22</a></sup></li>
     <li data-i18n>IFCに対応する調整ソフトの開発会社Reviztoは、IFCファイルは<q>場合によっては元のファイルサイズの5〜10倍</q>に膨らむことがあり、その影響は<q>大規模なプロジェクトで最も顕著</q>だとしています。<sup><a href="#s23">23</a></sup></li>
 <!--not:fr-->
@@ -449,19 +523,24 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 
   <p class="claim" data-i18n>IFCが役に立つところ。</p>
   <p data-i18n>IFCが最も力を発揮するのはインフラです。2024年のISO版であるIFC 4.3は、橋梁、道路、鉄道、水路、港湾施設を加えました。<sup><a href="#s39">39</a></sup>私たちの経験では、こうした仕事でRevitが設計ソフトになることはまれで、複数のツールが一つのモデルを共有する必要があります。米国連邦道路庁のロードマップは、州の機関が工学データのモデル化に使えるオープン標準として、LandXMLとともにIFCを挙げています。<sup><a href="#s35">35</a></sup>それでも、形式が機能するのは、発注者がどのバージョン、どのクラス、どのプロパティかを決め、それを確認する場合だけです。</p>
+<!--not:fr--><!--/not:fr-->
 
   <p class="claim" data-i18n>読みにくい。</p>
   <p data-i18n>これは日々の実務からの私たち自身の見方です。IFCの文書は、経験豊富なBIMマネージャーにとっても、業界で最も使いにくい技術文書の一つです。一つの要素の一つのプロパティをどう書くかを調べるだけで、エンティティ、プロパティセット、MVD、バージョンの層をたどる必要があります。buildingSMART自身も、MVDを用語の中で<q>最も紛らわしい略語の一つ</q>と呼んでいます。<sup><a href="#s10">10</a></sup>専門家でも読むのに苦労する標準は、規模を問わずすべての会社に課す要件の基盤としては不向きです。</p>
 
+<!--not:fr--><!--/not:fr-->
 
-  <h2 class="hi hi-params" data-i18n>COBieの問題</h2>
+  <h2 id="cobie" class="hi hi-params" data-i18n>COBieの問題</h2>
   <p data-i18n>COBieは表計算ソフト形式の引き渡し用フォーマットで、IFCのサブセットとして作られています。英国政府の2011年の建設戦略は、中央政府が資金を出すプロジェクトでこれを義務づけました。<sup><a href="#s3">3</a></sup><sup><a href="#s7">7</a></sup>国の規模での形式の義務づけであり、その結果は記録に残っています。米国では、COBieは国家BIM標準の一部で、2012年(バージョン2.26)に初めて盛り込まれました。全米建築科学研究所(NIBS)が2013年から管理し、2023年にバージョン3.0を公開しました。<sup><a href="#s34">34</a></sup>引き渡し後にそのデータがどう使われているかについて、以下の英国の記録に匹敵する米国の調査は見つかりませんでした。</p>
+<!--not:fr--><!--/not:fr-->
   <ul class="evidence">
     <li data-i18n><strong>中身ではなく形式を求めた発注者。</strong>バーミンガム・シティ大学のBIMプロセスマネージャー:<q>発注者が具体的な要件を示さずに「COBieをくれ」とだけ言うと、コンサルタントは頭を抱えることになる。建物を管理するのに、そこまでの情報はまったく必要ないからだ。不必要に誰かが費用を払うことになる大仕事だ。</q><sup><a href="#s3">3</a></sup></li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n><strong>発注者のシステムに届かなかったデータ。</strong>英国で義務化が始まった2016年、BIM+が取材した人のうち3人が、COBieのデータを保全管理ソフトに取り込むのが難しいと答えました。ハンプシャー州議会の枠組み契約マネージャー:<q>プロジェクトの引き渡し後にデータをCAFMシステムに移したいが、まだ実現できていない。</q>同じ調査で、回答者の58%が、COBieを規定する規格BS 1192-4を一度も使ったことがないと答えました。<sup><a href="#s3">3</a></sup></li>
     <li data-i18n><strong>短い一覧で十分だった。</strong>ロンドンのキングス・クロスの開発会社Argentが、アセットマネージャー、ファシリティマネージャー、テナントに本当に必要なものを尋ねたところ、答えは<q>かなり短い一覧</q>でした。同社のBIM責任者:<q>COBieのデータを丸ごと納品させるやり方は、私たちが進みたい方向ではない。</q><sup><a href="#s3">3</a></sup></li>
     <li data-i18n><strong>何年たっても誤解されている。</strong>2020年、施工会社のデジタル責任者でIFCとCOBieの推進者でもあるJohn Fordは、COBieとは何か、その目的、そしてIFCとの関係が理解されていないことが<q>現在の三つの根本的な障壁</q>であり、それに続くのがソフトウェアの<q>ネイティブ対応の不足</q>だと書きました。<sup><a href="#s7">7</a></sup></li>
     <li data-i18n><strong>情報ではなくファイルに支払う契約。</strong>英国政府の資金による2020年の意見募集では、契約について回答した全員が、一般的な契約は<q>使える、アクセスできる、十分な品質の情報ではなく、書類の納品を促している</q>という点で一致しました。<sup><a href="#s8">8</a></sup></li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n><strong>汎用的な要件。</strong>ウェールズでの2026年の研究では、<q>受け取るEIRは、古いプロジェクトからのコピーか、汎用的すぎて役に立たないかのどちらかだ</q>という声が聞かれました。参加者は、COBieの成果物が納品の終盤に静的な表計算ファイルとして渡されると述べています。<sup><a href="#s9">9</a></sup></li>
   </ul>
   <p data-i18n>公平のために言えば、2016年の記事は、住宅のためにCOBieの全データを活用したサンドウェル市のように、COBieを評価する発注者も紹介しています。<sup><a href="#s3">3</a></sup>違いは、そうした発注者がデータで何をするのかを分かっていたことです。</p>
@@ -492,17 +571,20 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
     <li data-i18n><strong>集計表の書き出しと大差ない。</strong>COBieのワークブックは、互いにリンクした表計算のシートの集まりです。スペース、ゾーン、システム、予備品、連絡先の間のリンクを除けば、中身のほとんどは、Revitの集計表をExcelやCSVに書き出したものと同じで、手間が増えているだけです。</li>
     <li data-i18n><strong>モデルに簡単に戻れない。</strong>COBieの行の識別子は通常IFCのGlobalIdで、RevitのエレメントIDではありません。Revitの「IDで選択」はこれを受け付けません。要素を見つけるにはプラグインか、エクスポーターが保存したパラメータが必要です。</li>
     <li data-i18n><strong>値の出どころが分からない。</strong>COBieは列を定めていますが、どのモデルのパラメータがどの列に入るかは定めていません。同じ値が複数のパラメータから来たり、書き出しの途中で名前が変わったり統合されたりしても、ファイルにはその記録が残りません。二つのチームが同じように記入することはまずありません。</li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n><strong>コンサルタントが必要になる。</strong>チームに有効なCOBieを納品させるには、研修、確認ツール、外部の支援が必要で、その周りには講座やサービスの市場ができています。COBieから後継へと引き渡し標準が入れ替わることについて、Bilal Succarは<q>数えきれない人が数えきれない時間をかけて学び、実装し、解決し、適応してきた。AとBを中心に教材や事業を作った人もいる。彼らは今、すぐにまたそれをやり直し、将来もまたやり直すことになる</q>と書いています。文字は次々と現れる標準を表しています。<sup><a href="#s17">17</a></sup></li>
   </ul>
 
   <p class="claim" data-i18n>周辺のツール。</p>
   <p data-i18n>確認用ソフトウェアも同じことを物語っています。2016年、米国陸軍工兵隊の研究開発センター(ERDC)は、オープンソースのCOBie確認ツールCOBieQCReporterを公開しました。COBieの考案者Bill Eastは、それがOracleが2019年に更新を止めたJavaのコードに依存しており、2019年以降の復活やクラウドファンディングによる後継づくりの試みは<q>成功しなかった</q>と書いています。<sup><a href="#s25">25</a></sup>彼の現在の確認ツールCOBieQCは販売されていません。彼のサイトによると、印刷版の利用者マニュアルをオンデマンド印刷サービスで一人一冊購入すると、12か月の無償コピーが提供されます。<q>試用版はない。</q>ライセンスは<q>ソフトウェアを起動するたびに</q>オンラインで確認され、<q>技術サポートは提供されない</q>とされています。<sup><a href="#s24">24</a></sup>Bill Eastはこのソフトウェアを<q>ボランティアの取り組み</q>と説明しており、<sup><a href="#s25">25</a></sup>その労力を疑うものではありません。商用ツールにはほかの確認機能もあります。それでも、COBieを要求する発注者は、考案者による基準となる確認ツールがこうした条件で提供されていることを知っておくべきです。</p>
+<!--not:fr--><!--/not:fr-->
   <ul class="evidence">
     <li data-i18n>buildingSMARTは、COBieの後継とされる新しい枠組みAsset Operations Handoverを開発中です。Justin Kirbyは、Digital Construction WeekでのSkanskaのデジタル建設責任者の講演をまとめ、COBieの<q>硬直した、表計算中心のやり方は、ますます大量のデータの無駄を生んできた。契約に書き込まれることには非常に効果的だが、建物を運営し、清掃し、保守するチームに実際に使われることには、これまで非常に弱かった。</q>と書いています。<sup><a href="#s16">16</a></sup></li>
     <li data-i18n>Bill Eastはこう返しました。<q>COBieを「表計算」として見ることは、ずっと要点を外してきた。これはプロセスの問題で、コンサルタントや専門工事会社は、情報が最初に作られた時点でそれを納品することが求められる。プロセスを変えなければ、何と呼んでもうまくいかない。</q><sup><a href="#s16">16</a></sup>この点では私たちも彼と同意見です。大事なのはプロセスであり、形式の要件がプロセスを生むわけではありません。</li>
   </ul>
   <p data-i18n>今COBieを求める発注者は、消えていく形式に費用を払っています。代わりに、運営部門が実際に使うデータの短い一覧を、そのシステムが取り込める形式で求めてください。</p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-globe" data-i18n>ISO 19650は新発見ではない</h2>
   <p data-i18n>ISO 19650は、国際規格であることで唯一の正解になったかのように紹介されることがよくあります。役に立つ規格ですが、その中心となる考えのほとんどは、何年も前に無料で公開されていました。</p>
   <ul>
@@ -524,6 +606,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
   <p data-i18n>IFC.jsを手がけたThat Open Companyは、Fragmentsを公開しています。同社はこれを<q>大きなデータセットを効率よく扱うよう最適化されたオープンBIM形式</q>と説明しており、バイナリでコンパクト、<q>形状、プロパティ、関係</q>に対応します。そのビューアは<q>数百万の要素を数秒で扱えるよう設計</q>されています。形式はGoogleのFlatBuffersをもとにしているため、誰でもどの言語でも読み書きのプログラムを作れ、ライブラリはMITライセンスで公開されています。<sup><a href="#s28">28</a></sup>READMEによると、Fragmentsを作る最も簡単な方法は内蔵のIFCインポーターで、現時点ではIFCを置き換えるのではなく、IFCの上に成り立っています。<sup><a href="#s28">28</a></sup></p>
 
   <p class="claim" data-i18n>VIM</p>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>OpenBEPの創設者の勤務先による、オープンライセンス(MIT)のバイナリ形式です。仕様書は<q>低性能の端末でも効率よく読み込み、描画できるよう最適化された、BIMと製造データのための現代的で効率的なオープンな3Dデータ交換形式</q>と説明しています。<sup><a href="#s26">26</a></sup>形状はインスタンス化された三角形メッシュで、BIMデータはリレーショナルなテーブルです。<sup><a href="#s26">26</a></sup></p>
   <ul>
     <li data-i18n><strong>値をさかのぼれる。</strong>COBieの行と違い、各要素の行はRevitのエレメントIDと固有ID、そして元のファイルを保持し、すべてのパラメータ値は、パラメータの名前、グループ、インスタンスかタイプかの区別、共有パラメータのGUIDを持つ記述子を指します。<sup><a href="#s33">33</a></sup>確認ツールは、どのファイルのどの要素のどのパラメータがその値を出したかを示せます。</li>
@@ -543,6 +626,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 
   <h2 class="hi hi-quote" data-i18n>実務者の声</h2>
   <p data-i18n>LinkedInの公開投稿とその返信を読みました。buildingSMART International自身の投稿の下の返信も含みます。引用は英語からの当方の翻訳です。役職が表示されていない人は、名前だけを記しています。IFCを擁護する人の声も引用しています。</p>
+<!--not:fr--><!--/not:fr-->
   <ul class="evidence">
     <li data-i18n>Marko Lazic:<q>20年分の標準があるのに、「とりあえずIFCを送って」が今も午後を台無しにする一言だ。</q>さらに:<q>どの実際のプロジェクトにも、半分壊れた書き出しファイルのフォルダと、形式が落としたものを直すのが仕事のすべてという人が一人いる。</q><sup><a href="#s18">18</a></sup></li>
     <li data-i18n>Jelena Stevanovicの返信:<q>IFCは解決策として扱われることが多いが、実際は入れ物にすぎない。明確に定義された情報要件と適切な品質確認がなければ、「オープンBIM」はプロセスというより約束のままだ</q>。<sup><a href="#s18">18</a></sup></li>
@@ -617,6 +701,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
 
   <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
   <p class="note" data-i18n>以下のリンクはすべて2026年10月20日または21日に開いて確認しました。ページ番号はPDFのページです。日本語の資料は原文のまま、英語、フランス語、オランダ語の資料からの引用は当方による翻訳です。</p>
+<!--not:fr--><!--/not:fr-->
   <ol class="sources">
     <li id="s1">É. Poirier, C. Arnould, <a href="https://www.sqi.gouv.qc.ca/fileadmin/co-batir/publications/documentation_et_normalisation/les_principes_du_bim_ouvert_et_de_son_application_dans_les_projets_publics.pdf"><cite>Les principes du BIM ouvert et de son application dans les projets publics</cite></a>, Feuille de route gouvernementale pour la modélisation des données des infrastructures, <span data-i18n>2025年5月14日承認版</span>, p. 1, 2, 8, 11, 12, 13, 17, 19, 20, 23, 24, 25.</li>
     <li id="s2">M.-È. Sirois, <a href="https://www.portailconstructo.com/pratiques_innovations/demystifier_bim_ouvert"><cite>Démystifier le BIM ouvert</cite></a>, Portail Constructo, 2019-10-29 <span data-i18n>(buildingSMART Canadaの代表3人へのインタビュー)</span>.</li>
@@ -659,6 +744,7 @@ table.fmt-at tbody th{white-space:nowrap}table.fmt-at tr.no td,table.fmt-at tr.n
     <li id="s39">ISO, <a href="https://www.iso.org/standard/84123.html">ISO 16739-1:2024</a>, <span data-i18n>概要(2026年10月20日閲覧)</span>.</li>
     <li id="s40">C. Cozzitorto, F. Jalaei, Y. Sultan, S. Davari, D. Bhonde, <a href="https://doi.org/10.4224/40003364"><cite>openBIM implementations for a Canadian roadmap</cite></a>, National Research Council Canada and buildingSMART Canada, 2024-03-01, <span data-i18n>PDFの30、56、114、121ページ</span>.</li>
     <li id="s41">buildingSMART International, <a href="https://github.com/buildingSMART/validate">validate</a>, <span data-i18n>README の「Running Validation Checks」節、GitHub(2026年10月21日閲覧)</span>.</li>
+<!--not:fr--><!--/not:fr-->
   </ol>
 </main>
 

@@ -19,6 +19,98 @@
 <link rel="stylesheet" href="../../why/why.css?v=35818b28">
 <link rel="stylesheet" href="../ai.css?v=e5e448b1">
 <link rel="stylesheet" href="../../assets/icons.css?v=7bc84630">
+<style>
+/* /ai/ additions of 25 Dec 2026. Classes prefixed aix-. */
+.aix-clauses{list-style:none;counter-reset:aixc;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.aix-clauses>li{counter-increment:aixc;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.aix-clauses h3{margin:0;font-size:1.02rem;line-height:1.3}
+.aix-clauses h3::before{content:counter(aixc) ". ";color:var(--accent)}
+.aix-clauses p{margin:0}
+.aix-clauses details{font-size:.92rem;color:var(--muted)}
+.aix-clauses summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
+.aix-clauses .aix-go{margin-top:auto;padding-top:6px;font-weight:600;font-size:.95rem}
+.aix-ex{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);background:var(--surface)}
+.aix-ex>h4{margin:0 0 8px;font-size:1rem}
+.aix-ex p{margin:8px 0}
+.aix-say{margin:8px 0;padding:10px 12px;border-radius:var(--r);background:var(--sunk)}
+.aix-say b{display:block;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.aix-say.aix-wrong{background:var(--bad-soft)}
+.aix-ex table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+.aix-ex .tbl-wrap{overflow-x:auto;max-width:100%}
+.aix-ex{min-width:0;overflow:hidden}
+.aix-ex th,.aix-ex td{text-align:left;vertical-align:top;padding:6px 6px;border-bottom:1px solid var(--line)}
+.aix-ex th{font-weight:600;background:var(--sunk)}
+.aix-no{color:var(--bad);font-weight:600}
+.aix-yes{color:var(--good);font-weight:600}
+.aix-stops{margin:10px auto 20px;max-width:680px}
+.aix-stops li{margin:6px 0}
+.ai-ill .aix-firm{fill:var(--sunk);stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5}
+.ai-ill .aix-rt{fill:none;stroke:var(--bad);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.ai-ill .aix-rt.aix-maybe{stroke-dasharray:3 3.4}
+.ai-ill .aix-copy rect{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.4}
+.ai-ill .aix-copy path{fill:none;stroke:var(--bad);stroke-width:1.2}
+.ai-ill .aix-nb circle{fill:var(--ink)}
+.ai-ill.aix-path .aix-nb text{fill:var(--surface);font-size:16px;font-weight:700}
+.ai-ill.aix-path text{font-size:17px}
+.ai-tools td.aix-cell p{margin:0 0 8px}
+.ai-tools td.aix-cell p:last-child{margin-bottom:0}
+.aix-lab{display:block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ai-ill.aix-sm svg{max-width:460px;margin:0 auto}
+.ai-ill.aix-sm text{font-size:13px}
+.ai-ill .aix-bl{fill:none;stroke:var(--bad);stroke-width:1.8;stroke-linecap:round}
+.ai-ill .aix-gh rect{fill:var(--surface);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.ai-ill.aix-sm .aix-gh text{fill:var(--muted)}
+.ai-ill .aix-off rect{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2}
+.ai-ill.aix-sm .aix-warn{fill:var(--bad);font-size:15px;font-weight:700}
+.ai-ill .aix-wc{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.2}
+@media (prefers-reduced-motion: no-preference){
+  .ai-ill .aix-r1{animation:aix-r1 14s linear infinite}
+  .ai-ill .aix-r4{animation:aix-r4 14s linear infinite}
+  .ai-ill .aix-c3{animation:aix-c3 14s linear infinite}
+  .ai-ill .aix-c4{animation:aix-c4 14s linear infinite}
+  .ai-ill .aix-c5{animation:aix-c5 14s linear infinite}
+}
+@keyframes aix-r1{0%,6%{stroke-dashoffset:100}32%,100%{stroke-dashoffset:0}}
+@keyframes aix-r4{0%,38%{stroke-dashoffset:100}52%,100%{stroke-dashoffset:0}}
+@keyframes aix-c3{0%,32%{opacity:0}37%,100%{opacity:1}}
+@keyframes aix-c4{0%,52%{opacity:0}57%,100%{opacity:1}}
+@keyframes aix-c5{0%,62%{opacity:0}70%,100%{opacity:1}}
+@media (prefers-reduced-motion: no-preference){
+  .ai-agent.aix-sm .aix-bl{stroke-dasharray:80;animation:aix-bl 10s ease-out infinite}
+  .ai-agent.aix-sm .aix-warn,.ai-recheck.aix-sm .pl.bad,.ai-recheck.aix-sm .aix-wc,.ai-recheck.aix-sm .aix-warn{animation:aix-in 10s linear infinite}
+}
+@keyframes aix-bl{0%,10%{stroke-dashoffset:80}35%,100%{stroke-dashoffset:0}}
+@keyframes aix-in{0%,35%{opacity:0}45%,100%{opacity:1}}
+.aix-case{border-left:3px solid var(--accent,currentColor);padding:.1rem 0 .1rem .9rem;margin:1rem 0;text-align:left}
+figure.aix-case p{margin:0}
+.aix-check{list-style:none;counter-reset:aixq;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.aix-check li{counter-increment:aixq;display:grid;grid-template-columns:2rem 1fr;gap:.15rem .5rem;padding:.7rem .9rem;border:1px solid var(--line,rgba(128,128,128,.35));border-radius:10px}
+.aix-check li::before{content:counter(aixq);font-weight:700;grid-row:1 / span 2}
+.aix-check li a{grid-column:2;font-size:.92em}
+.aix-clauses li:target{outline:2px solid var(--accent,currentColor);outline-offset:3px}
+.aix-clauses li{scroll-margin-top:90px}
+
+/* round four: fire rating with no source */
+.ai-ill.aix-fr{max-width:520px}
+.ai-ill.aix-fr text{font-size:13.5px}
+.ai-ill .aix-fr-l{text-anchor:start}
+.ai-ill .aix-fr-k{font-weight:500}
+.ai-ill .aix-fr-card{fill:none;stroke:var(--ink);stroke-width:1.6}
+.ai-ill .aix-fr-rule{stroke:var(--line);stroke-width:1.2;fill:none}
+.ai-ill .aix-fr-empty{fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:5 4}
+.ai-ill .aix-fr-q{fill:var(--bad)}
+.ai-ill .aix-fr-dash{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 5;fill:none}
+.ai-ill .aix-fr-stop{fill:var(--surface);stroke:var(--bad);stroke-width:2}
+.ai-ill .aix-fr-stamp rect,.ai-ill .aix-fr-stamp path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+@media (prefers-reduced-motion: no-preference){
+.aix-fr-a1{animation:aix-fr1 10s ease-in-out infinite}
+.aix-fr-a2{animation:aix-fr2 10s ease-in-out infinite}
+.aix-fr-a3{animation:aix-fr3 10s ease-in-out infinite}
+}
+@keyframes aix-fr1{0%,8%{opacity:0}18%,100%{opacity:1}}
+@keyframes aix-fr2{0%,28%{opacity:0}38%,100%{opacity:1}}
+@keyframes aix-fr3{0%,48%{opacity:0}58%,100%{opacity:1}}
+</style>
 </head>
 <body>
 <!-- English is the master. Translate only after Sam has reviewed the English (see ai/README.md). -->
@@ -72,6 +164,7 @@
     <li data-i18n>AIは間違った値も正しい値と同じ自信で示します。モデルの値は、仕様書、法適合の検討、試験済みの構成の一覧、メーカーのデータシートなどの出典文書から取るもので、AIだけに頼ってはいけません。</li>
     <li data-i18n>AIが読むファイル、メール、Webページには隠れた指示が含まれうると考えてください。外部のファイルを読むエージェントには、削除、送信、公開の手段を一切与えません。</li>
     <li data-i18n>計画書は、プロジェクトデータがどこへ行ってよいかを定めます。承認されたサービス、発注者の国にあるサービス、または会社か発注者が運用するコンピューターだけです。機密性の非常に高いプロジェクトでは、ローカルAIを使うか、AIを使いません。</li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n>計画書には、AIを使っても責任は何も変わらないと書きます。会社は、すべての工程を社員が手作業で行ったのと同じように成果物に責任を持ち、専門家がこれまでどおり署名・押印します。</li>
   </ul>
   <figure class="ai-ill ai-loop">
@@ -83,13 +176,16 @@
 
   <h2 class="hi hi-check" id="safe" data-i18n>AIが今日安全にできること</h2>
   <p data-i18n>ここでいう「安全に」とは、AIが手間のかかる部分を行い、結果がほかの人に届く前に人が確認するという意味です。以下の作業はすべてこの形に当てはまります。</p>
+<!--not:fr--><!--/not:fr-->
   <div class="tbl-wrap">
   <table class="ai-tasks">
     <thead><tr><th data-i18n>業務</th><th data-i18n>AIがすること</th><th data-i18n>人が確認すること</th></tr></thead>
     <tbody>
       <tr><td data-i18n><b>パラメータの整理</b></td><td data-i18n>承認されたBIM活用のどれにも不要なパラメータを一覧にし、重複や空の項目を見つけ、仕様書や製品データと合わない値に印を付けます。</td><td data-i18n>BIM活用に必要なものが何も削除されないこと、そして印の付いた値が推測ではなく出典に基づいて直されること。</td></tr>
       <tr><td data-i18n><b>名前を標準リストに対応付ける</b></td><td data-i18n>「FireRtg」「FRR_hr」「Fire Rating 2」のようなばらばらなパラメータ名、材料名、ファミリ名を読み、それぞれがどの<a href="../../names/ja/">OpenBEP共有パラメータ</a>に当たるかを表にして提案します。</td><td data-i18n>何かの名前を変えたり統合したりする前に、表の各行を確認します。単位も確認します。時間から分への変更は名前の変更ではなく換算です。AIが自信のない行は対応付けないままにします。</td></tr>
-      <tr><td data-i18n><b>モデルを計画書と照合する</b></td><td data-i18n>ルールチェックの結果をわかりやすい言葉で説明し、何百もの不合格を原因ごとにまとめ、直すべき会社への課題の下書きを作ります。</td><td data-i18n>チェックそのものは、IDSファイルなど計画書の要件に対する通常のルールチェックです。課題を送る前に、AIによるまとめ方を人が確認します。</td></tr>
+      <tr><td data-i18n><b>モデルを計画書と照合する</b></td><td data-i18n>ルールチェックの結果をわかりやすい言葉で説明し、何百もの不合格を原因ごとにまとめ、直すべき会社への課題の下書きを作ります。</td><!--not:fr--><!--/not:fr-->
+<td data-i18n>チェックそのものは、IDSファイルなど計画書の要件に対する通常のルールチェックです。課題を送る前に、AIによるまとめ方を人が確認します。</td>
+</tr>
       <tr><td data-i18n><b>ファミリの整理</b></td><td data-i18n>命名ルールに沿った名前の変更を提案し、使われていないファミリやタイプ、重複を見つけ、各ファミリに足りないものを一覧にします。</td><td data-i18n>モデルで実行する前に、名前変更と削除のリストをファミリごとに確認します。</td></tr>
       <tr><td data-i18n><b>計画書の下書き</b></td><td data-i18n>チームのメモとBEP Builderの回答を読みやすい文章にし、プロジェクトの種類に合うBIM活用を提案し、抜けを指摘します。BEP Builder自体はAIを使いません。</td><td data-i18n>計画書のすべての約束。計画書は契約文書です。それに拘束されうる人が読み、承認します。</td></tr>
       <tr><td data-i18n><b>文書を読む</b></td><td data-i18n>仕様書、現場からの質疑、議事録を要約し、2つの文書が食い違う箇所を見つけます。</td><td data-i18n>要約に基づいて動く前に、元の箇所を確認します。</td></tr>
@@ -127,27 +223,40 @@
   </svg>
   <figcaption data-i18n>ばらばらな名前がひとつのOpenBEPパラメータに対応付けられます。人が各行にチェックを付け、自信のない行は対応付けないままです。</figcaption></figure>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-info" data-i18n>AIが単独でしてはいけないこと</h2>
   <ul>
     <li data-i18n>成果物の承認、署名、押印、マイルストーンの受け入れ。</li>
     <li data-i18n>耐火性能、荷重、製品の型番など、どの文書にも裏付けのない値をモデルに書き込むこと。</li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n>指名された人の承認なしに共有モデルを変更したり、CDEに公開したりすること。</li>
+<!--not:fr--><!--/not:fr-->
     <li data-i18n>自分が書いたDynamoやPythonなどのスクリプトを中央モデルで実行すること。指名された人がスクリプトを読み、まず切り離したコピーで実行します。</li>
     <li data-i18n>法適合の判断、支払い、入札の採点、クレームを決めること。資料は準備できますが、決めるのは人です。</li>
     <li data-i18n>プロジェクト情報を、メールなどで誰かに送ること。</li>
   </ul>
-  <figure class="ai-ill ai-not">
+<!--not:fr--><!--/not:fr-->
+  <!--not:fr--><!--/not:fr-->
+<!--only:fr <figure class="ai-ill ai-not">
   <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
     <path class="path" d="M352 38 H388"/><path class="route badr n-r n-r1" pathLength="100" d="M78 106 C150 106 140 38 210 38 H322"/><path class="path" d="M352 92 H388"/><path class="route badr n-r n-r2" pathLength="100" d="M78 114 C130 114 150 92 210 92 H322"/><path class="path" d="M352 146 H388"/><path class="route badr n-r n-r3" pathLength="100" d="M78 122 C130 122 150 146 210 146 H322"/><path class="route good n-r n-r4" pathLength="100" d="M78 130 C150 130 140 204 210 204 H316"/><g><rect class="soft" x="26" y="92" width="52" height="52" rx="10"/><path class="spark" d="M52 104 Q52 118 66 118 Q52 118 52 132 Q52 118 38 118 Q52 118 52 104Z"/></g><g><path class="solid" d="M396 12 H422 L432 22 V62 H396 Z"/><path class="ln" d="M422 12 V22 H432"/><path class="thin" d="M403 28 H420 M403 36 H424"/><circle class="ln" cx="419" cy="50" r="7"/><circle class="thin" cx="419" cy="50" r="3.2"/></g><g><rect class="solid" x="392" y="78" width="42" height="28" rx="3"/><path class="ln" d="M392 81 L413 96 L434 81"/><path class="ln" d="M444 92 H474 M466 85 L474 92 L466 99"/></g><g><path class="solid" d="M413 124 L433 134 V158 L413 168 L393 158 V134 Z"/><path class="ln" d="M393 134 L413 144 L433 134 M413 144 V168"/></g><g class="n-k n-k1"><circle class="lockc" cx="338" cy="38" r="12"/><rect class="lockb" x="332.5" y="36.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 36.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-k n-k2"><circle class="lockc" cx="338" cy="92" r="12"/><rect class="lockb" x="332.5" y="90.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 90.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-k n-k3"><circle class="lockc" cx="338" cy="146" r="12"/><rect class="lockb" x="332.5" y="144.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 144.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-prop"><path class="solid sc2" transform="translate(340 202) scale(1.9)" d="M-9 -8 h18 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 h-10 l-5 4.5 v-4.5 h-3 a2 2 0 0 1 -2 -2 v-9 a2 2 0 0 1 2 -2 z"/><path class="thin" d="M328 195 H352 M328 204 H346"/></g><g><circle class="solid" cx="404" cy="189" r="7"/><path class="solid" d="M392 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g class="n-chk"><circle class="okc" cx="372" cy="183" r="10"/><path class="ok" d="M367.6 183.6 l3.3 3.6 l5.8 -7.3"/></g><g class="n-stamp"><path class="solid" d="M447.5 190 L445 204 H459 L456.5 190 Z"/><circle class="solid" cx="452" cy="186" r="6.5"/><rect class="solid" x="438" y="204" width="28" height="8" rx="2"/></g><path class="ln acc" d="M440 217 H464"/>
   </svg>
-  <figcaption data-i18n>AIは成果物に押印することも、プロジェクト情報を送ることも、中央モデルを変更することもできません。それぞれに鍵がかかっています。提案を人に渡すことはでき、人が承認し、押印します。</figcaption></figure>
+  <figcaption data-i18n>AIは成果物に押印することも、プロジェクト情報を送ることも、中央モデルを変更することもできません。それぞれに鍵がかかっています。提案を人に渡すことはでき、人が承認し、押印します。</figcaption></figure> only:fr-->
+<!--only:ja <figure class="ai-ill ai-not">
+  <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
+    <path class="path" d="M352 38 H388"/><path class="route badr n-r n-r1" pathLength="100" d="M78 106 C150 106 140 38 210 38 H322"/><path class="path" d="M352 92 H388"/><path class="route badr n-r n-r2" pathLength="100" d="M78 114 C130 114 150 92 210 92 H322"/><path class="path" d="M352 146 H388"/><path class="route badr n-r n-r3" pathLength="100" d="M78 122 C130 122 150 146 210 146 H322"/><path class="route good n-r n-r4" pathLength="100" d="M78 130 C150 130 140 204 210 204 H316"/><g><rect class="soft" x="26" y="92" width="52" height="52" rx="10"/><path class="spark" d="M52 104 Q52 118 66 118 Q52 118 52 132 Q52 118 38 118 Q52 118 52 104Z"/></g><g><path class="solid" d="M396 12 H422 L432 22 V62 H396 Z"/><path class="ln" d="M422 12 V22 H432"/><path class="thin" d="M403 28 H420 M403 36 H424"/><circle class="ln" cx="419" cy="50" r="7"/><circle class="thin" cx="419" cy="50" r="3.2"/></g><g><rect class="solid" x="392" y="78" width="42" height="28" rx="3"/><path class="ln" d="M392 81 L413 96 L434 81"/><path class="ln" d="M444 92 H474 M466 85 L474 92 L466 99"/></g><g><path class="solid" d="M413 124 L433 134 V158 L413 168 L393 158 V134 Z"/><path class="ln" d="M393 134 L413 144 L433 134 M413 144 V168"/></g><g class="n-k n-k1"><circle class="lockc" cx="338" cy="38" r="12"/><rect class="lockb" x="332.5" y="36.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 36.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-k n-k2"><circle class="lockc" cx="338" cy="92" r="12"/><rect class="lockb" x="332.5" y="90.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 90.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-k n-k3"><circle class="lockc" cx="338" cy="146" r="12"/><rect class="lockb" x="332.5" y="144.5" width="11" height="8.5" rx="1.5"/><path class="locks" d="M334.5 144.5 v-2.5 a3.5 3.5 0 0 1 7 0 v2.5"/></g><g class="n-prop"><path class="solid sc2" transform="translate(340 202) scale(1.9)" d="M-9 -8 h18 a2 2 0 0 1 2 2 v9 a2 2 0 0 1 -2 2 h-10 l-5 4.5 v-4.5 h-3 a2 2 0 0 1 -2 -2 v-9 a2 2 0 0 1 2 -2 z"/><path class="thin" d="M328 195 H352 M328 204 H346"/></g><g><circle class="solid" cx="404" cy="189" r="7"/><path class="solid" d="M392 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g class="n-chk"><circle class="okc" cx="372" cy="183" r="10"/><path class="ok" d="M367.6 183.6 l3.3 3.6 l5.8 -7.3"/></g><g class="n-stamp"><path class="solid" d="M447.5 190 L445 204 H459 L456.5 190 Z"/><circle class="solid" cx="452" cy="186" r="6.5"/><rect class="solid" x="438" y="204" width="28" height="8" rx="2"/></g><path class="ln acc" d="M440 217 H464"/>
+  </svg>
+  <figcaption data-i18n>AIは成果物に押印することも、プロジェクト情報を送ることも、中央モデルを変更することもできません。それぞれに鍵がかかっています。提案を人に渡すことはでき、人が承認し、押印します。</figcaption></figure> only:ja-->
 
   <h2 class="hi hi-lock" data-nofold data-i18n>BIMの言葉で見るAIの安全性</h2>
   <p data-i18n>BIMプロジェクトでは5つのリスクが現れます。それぞれに計画書で求められる簡単な管理策があり、見落としがないよう5つすべてをここに挙げます。</p>
   <h3 data-i18n>1. 自信満々の誤った値</h3>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>生成AIは<q>自信をもって述べられているが、誤った、または虚偽の内容</q>を作ることがあり、米国国立標準技術研究所はこれをコンファビュレーション、多くの人はハルシネーションと呼んでいます。<sup><a href="#s3">3</a></sup>モデルでは、もっともらしい耐火性能や存在しない製品番号として現れます。<strong>管理策：</strong>AIが入力する値はすべて出典文書を示すか、人が入力するまで空のままにします。耐火性能や荷重などの安全に関わる値はすべて確認し、それ以外の値はマイルストーンごとに抜き取りで確認します。</p>
+<!--not:fr--><!--/not:fr-->
   <h3 data-i18n>2. 確認なしに動くエージェント</h3>
   <p data-i18n>モデル、CDE、メールアカウントにつながったAIエージェントは、答えるだけでなく行動もできます。大規模言語モデルを使ったアプリケーションの主要リスクをまとめたOWASPのリストは、これを「過剰な権限」と呼んでいます。<sup><a href="#s4">4</a></sup><strong>管理策：</strong>各ツールには作業に必要な権限だけを与えます。既定では読み取りだけで、共有モデルへの変更は指名された人の承認を待ちます。</p>
+<!--not:fr--><!--/not:fr-->
   <figure class="ai-ill ai-agent">
   <svg aria-hidden="true" viewBox="0 0 520 232" role="presentation">
     <path class="wire" d="M412 84 H200 C150 84 150 60 94 60"/><path class="pulse a-rd" pathLength="100" d="M412 84 H200 C150 84 150 60 94 60"/><path class="path" d="M94 80 C130 80 140 120 190 120 H412"/><path class="ln" d="M290 66 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="300" cy="66" r="2.8"/><g><rect class="soft" x="38" y="42" width="56" height="56" rx="10"/><path class="spark" d="M66 55 Q66 70 81 70 Q66 70 66 85 Q66 70 51 70 Q66 70 66 55Z"/></g><g><path class="solid" d="M452 52 L492 72 V128 L452 148 L412 128 V72 Z"/><path class="ln" d="M412 72 L452 92 L492 72 M452 92 V148"/></g><path class="thin dash" d="M316 134 V152"/><circle class="z-gate" cx="316" cy="120" r="12"/><g><circle class="solid" cx="316" cy="165" r="7"/><path class="solid" d="M304 192 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g class="a-pill"><g class="pl sug a-a"><rect x="172" y="107" width="52" height="26" rx="13"/><path class="z-pen" d="M191 127 L192.6 121.4 L201 113 L205 117 L196.6 125.4 Z"/></g><g class="pl tok a-c"><rect x="172" y="107" width="52" height="26" rx="13"/><path class="z-pen" d="M191 127 L192.6 121.4 L201 113 L205 117 L196.6 125.4 Z"/></g></g><g class="a-chk"><circle class="okc" cx="316" cy="120" r="12"/><path class="ok" d="M310.72 120.72 l3.96 4.32 l6.96 -8.76"/></g><path class="ln" d="M66 98 V104"/><circle class="ln" cx="66" cy="112" r="8"/><g class="z-key on"><path d="M59.5 117 L35 138.5"/><circle class="z-bow" cx="30" cy="146" r="9"/><circle cx="30" cy="146" r="3"/><path d="M30 155 V184 M30 172 H37 M30 179 H36"/></g><g class="z-key off"><path d="M66 120 V143"/><circle class="z-bow" cx="66" cy="152" r="9"/><circle cx="66" cy="152" r="3"/><path d="M66 161 V190 M66 178 H73 M66 185 H72"/></g><g class="z-key off"><path d="M72.5 117 L97 138.5"/><circle class="z-bow" cx="102" cy="146" r="9"/><circle cx="102" cy="146" r="3"/><path d="M102 155 V184 M102 172 H109 M102 179 H108"/></g><path class="ln" d="M20 205 q10 -9 20 0 q-10 9 -20 0Z"/><circle class="eyep" cx="30" cy="205" r="2.8"/><path class="mutl" d="M59 217 L60.6 211.4 L69 203 L73 207 L64.6 215.4 Z"/><rect class="mutl" x="92" y="199" width="20" height="14" rx="2"/><path class="mutl" d="M92 201 L102 208 L112 201"/>
@@ -181,6 +290,7 @@
   <figcaption data-i18n>PDFの中の隠れた一行が、エージェントに何かを送らせようとします。ハーネスは読み取りと提案しか許さず、提案は人が確認します。</figcaption></figure>
   <h3 data-i18n>4. プロジェクトの外に出るデータ</h3>
   <p data-i18n>モデル、セキュリティ区域の平面図、名簿を公開のAIサービスに貼り付けると、そのサービスに送られます。製品と設定によっては、受け取った内容を保存したり、モデルの学習に使ったりするサービスもあります。<strong>管理策：</strong>計画書は、モデリング、CDE、オフィス、会議のソフトに組み込まれたAI機能も含めて各ツールを挙げ、そのデータがどこへ行くかを書きます。会社はプロジェクトデータで学習する設定をすべて切り、サービスがデータをどれだけの期間保存するかを確認します。</p>
+<!--not:fr--><!--/not:fr-->
   <figure class="ai-ill ai-leak">
   <svg aria-hidden="true" viewBox="0 0 520 240" role="presentation">
     <path class="path" d="M136 96 C190 96 190 54 240 54 H416"/><path class="route badr d-bad" pathLength="100" d="M136 96 C190 96 190 54 240 54 H322"/><path class="wire" d="M136 146 C160 146 156 190 176 190 M200 190 H226"/><path class="path" d="M292 190 H422"/><path class="route good d-good" pathLength="100" d="M292 190 H422"/><g><rect class="solid" x="20" y="72" width="116" height="98" rx="4"/><path class="wall" d="M32 84 H124 V158 H32 Z"/><path class="ln" d="M80 84 V118 M80 132 V158 M32 120 H56 M68 120 H80 M68 120 V108"/><path class="thin" d="M56 120 a12 12 0 0 1 12 -12"/></g><g class="d-pub"><path class="cloud" transform="translate(-6 8)" d="M444 60 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/></g><g class="d-th"><rect class="strip" x="275" y="41" width="30" height="26" rx="3"/><path class="z-badl" d="M281 47 H299 V61 H281 Z M290 47 V55"/></g><g class="d-x"><path class="xmark" d="M332 48 L344 60 M344 48 L332 60"/></g><path class="solid" d="M174 177 H206 L195 190 V204 L185 199 V190 Z"/><rect class="solid" x="226" y="166" width="66" height="48" rx="4"/><path class="grid" d="M226 178 H292 M226 190 H292 M226 202 H292"/><path class="z-keep" d="M234 172 H276 M234 196 H268"/><path class="thin dash" d="M234 184 H272 M234 208 H264"/><g class="d-cut"><path class="z-keep z-gone" d="M234 184 H272 M234 208 H264"/></g><path class="cloud lit" transform="translate(-8 138)" d="M444 60 a14 14 0 0 1 -2 -28 a18 18 0 0 1 34 -6 a15 15 0 0 1 12 34 z"/><g class="d-csv"><g class="pl tok"><rect x="360" y="177" width="54" height="26" rx="13"/><text x="387" y="195.2">CSV</text></g></g><g class="d-chk"><circle class="okc" cx="498" cy="162" r="9"/><path class="ok" d="M494.04 162.54 l2.97 3.24 l5.22 -6.57"/></g><g class="d-spk"><path class="spark" d="M428 214 Q428 222 436 222 Q428 222 428 230 Q428 222 420 222 Q428 222 428 214Z"/></g><rect class="z-trk" x="444" y="214" width="34" height="16" rx="8"/><rect class="z-trk on d-on" x="444" y="214" width="34" height="16" rx="8"/><circle class="z-knob d-knob" cx="452" cy="222" r="5.5"/>
@@ -208,6 +318,7 @@
   </svg>
   <figcaption data-i18n>人が承認すると、AIによる変更がv3を作ります。それが誤りだとわかったら、チームはv2の内容を新しい版v4として戻し、v3は履歴に残ります。</figcaption></figure>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-globe" data-i18n>プロジェクトデータの行き先</h2>
   <p data-i18n>AIツールごとに、どのコンピューターがプロジェクトデータを見るのかを尋ねてください。計画書は4つの答えからひとつを選びます。</p>
   <ul>
@@ -240,6 +351,7 @@
   </svg>
   <figcaption data-i18n>AIツールが動く3つの場所：承認されたサービス、発注者の国にあるサービス、会社自身のコンピューター。機密性の非常に高いプロジェクトでは、最後のものだけが使えます。</figcaption></figure>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-layers" id="tools" data-nofold data-i18n>ソフトにすでに入っているAI</h2>
   <p data-i18n>プロジェクトで使われるAIのほとんどは、独立したチャット画面ではありません。チームがすでに使っているモデリング、PDF、CDE、オフィスのソフトの中に、多くはアップデートで有効になった状態で入ってきます。だから「AIは使ってよい」「AIは使ってはいけない」と言うだけでは足りません。計画書はツールごとに、そのツールにどんなAIがあり、そのAIがプロジェクトデータをどこへ送り、管理者がプロジェクト単位でそれを切れるかを書く必要があります。</p>
   <figure class="ai-ill ai-tools">
@@ -252,12 +364,17 @@
   <table class="ai-tasks ai-tools">
     <thead><tr><th data-i18n>ツール</th><th data-i18n>組み込みのAI</th><th data-i18n>プロジェクトデータの行き先</th><th data-i18n>管理者がプロジェクト単位で無効にできるか</th></tr></thead>
     <tbody>
+<!--not:fr--><!--/not:fr-->
       <tr><td data-i18n><b>Autodesk Revit、Forma（旧Autodesk Construction Cloud）、AutoCAD</b></td><td data-i18n>Autodesk Assistantは質問に答え、モデルを検索し、Revit 2027でドア集計表を作るなどの作業も実行できます（プレビュー機能）。FormaではほかにConstruction IQ、写真のタグ付け、仕様書の自動区分け、提出物の提案、拾い出しでの記号検出も挙げられています。<sup><a href="#s9">9</a>, <a href="#s11">11</a></sup></td><td data-i18n>確認したページには記載がありません。AutodeskはAssistantがユーザーの持つアクセス権で動くとしています。<sup><a href="#s9">9</a></sup></td><td data-i18n><b>一部可能。</b>「Advanced AI」の設定で、ハブ単位、また製品が対応しハブが上書きを許す場合はプロジェクト単位で、一群の機能を無効にできます。Autodeskによれば、提供開始時には既定で有効になり、有効なあいだはプロジェクトの内容が今後のAdvanced AIの学習に使われることがあります。無効にすればその時点から学習は止まりますが、過去の学習は取り消されず、機能を残したまま学習だけを止める方法はありません。この設定ではAssistantは無効になりません。AutodeskはAssistantを全体を止める設定のない標準AIに分類しています。Advanced AIを無効にすると、そのハブまたはプロジェクトではAssistantのAdvanced AI機能が使えなくなります。デスクトップ版のRevitやAutoCADにこの設定がどう適用されるかは、ページに書かれていません。<sup><a href="#s9">9</a>, <a href="#s10">10</a></sup></td></tr>
+<!--not:fr--><!--/not:fr-->
       <tr><td data-i18n><b>Bluebeam Revu</b></td><td data-i18n>文字認識と画像検索は全プラン、シートの位置合わせはCore、Complete、Max、プロジェクト検索はStudio。Maxプランではステッチング、Smart Overlay、Smart Review、MCPによる外部AIアシスタントとの接続。<sup><a href="#s12">12</a></sup></td><td data-i18n>文字認識、画像検索、位置合わせ、ステッチングはユーザーのコンピューター上で動きます。プロジェクト検索はBluebeamの企業環境内にとどまります。Smart OverlayとSmart ReviewはPDFをイギリスのサーバーにアップロードします。ユーザーの許可があれば、MCP接続は指示、PDFの文字、マークアップ、ファイル情報を、ユーザーが接続した外部AIと共有します。内容が学習に使われるかどうかは、ページに書かれていません。<sup><a href="#s12">12</a></sup></td><td data-i18n><b>外部にデータを送る機能は可能。</b>Smart Overlay、Smart Review、MCP接続、プロジェクト検索はOrg Admin Proで無効にできます。コンピューター上で完結する機能は無効にできません。<sup><a href="#s12">12</a></sup></td></tr>
       <tr><td data-i18n><b>Adobe Acrobat</b></td><td data-i18n>AIアシスタントと生成要約。既定で有効です。<sup><a href="#s13">13</a></sup></td><td data-i18n>確認したページには記載がありません。</td><td data-i18n><b>ユーザー単位は可能、プロジェクト単位は説明なし。</b>各ユーザーが環境設定で生成AI機能を有効にする項目のチェックを外せます。Adobeは管理者がチームや組織のアクセスを取り消せるとしていますが、確認したページには手順がありません。<sup><a href="#s13">13</a></sup></td></tr>
+<!--not:fr--><!--/not:fr-->
       <tr><td data-i18n><b>Microsoft 365 Copilot</b>（Teams、SharePoint、Word、Outlook）</td><td data-i18n>Copilot Chat、エージェント、Teams会議のCopilot、オフィスアプリ内のCopilot。<sup><a href="#s15">15</a></sup></td><td data-i18n>Microsoftのクラウドサービス。一部のモデルは外部の事業者のもので、Microsoftのデータ保護条件で動くものと、それぞれの事業者の条件で動くものがあります。どちらへのアクセスも管理者が管理します。<sup><a href="#s15">15</a></sup></td><td data-i18n><b>SharePointサイト単位で一部可能。</b>「Restrict content from Microsoft Copilot」は、サイトのファイルをCopilotの回答と組織全体の検索から外し、サイトからCopilotのボタンを消します。ファイルを開ける人は変わらず、ユーザーが開いているファイルはCopilotが要約できます。Copilotのライセンスと SharePoint Advanced Management が必要です。プロジェクトごとにサイトがあるなら、これがプロジェクト単位の設定に最も近いものですが、Microsoftはこれをアクセス権の見直し中の一時的な管理策と説明しており、非常に大きなサイトでは適用に1週間以上かかることがあります。<sup><a href="#s14">14</a></sup></td></tr>
       <tr><td data-i18n><b>Procore</b></td><td data-i18n>Procore AIとそのエージェント。プロジェクトの文書とツールを読みます。<sup><a href="#s16">16</a></sup></td><td data-i18n>確認したページには記載がありません。<sup><a href="#s16">16</a></sup></td><td data-i18n><b>プロジェクト単位で、管理者が選ぶ。</b>会社の管理者がProcore AIを有効にし、インデックスするプロジェクトを選びます。Procoreは、プロジェクトが一度インデックスされると「元に戻せない」としています。確認したページには、その後に無効にする方法は書かれていません。<sup><a href="#s16">16</a></sup></td></tr>
-      <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><td data-i18n>AIアシスタント（ベータ版）。<sup><a href="#s17">17</a></sup></td><td data-i18n>クラウドサービス。どこで動くかは書かれていません。<sup><a href="#s17">17</a></sup></td><td data-i18n><b>説明なし。</b>アシスタントはGraphisoft IDに紐付いたサブスクリプションライセンスでのみ使え、キーによる永久ライセンスにはありません。<sup><a href="#s17">17</a></sup></td></tr>
+      <tr><td data-i18n><b>Graphisoft Archicad 29</b></td><!--not:fr--><!--/not:fr-->
+<td data-i18n>AIアシスタント（ベータ版）。<sup><a href="#s17">17</a></sup></td>
+<td data-i18n>クラウドサービス。どこで動くかは書かれていません。<sup><a href="#s17">17</a></sup></td><td data-i18n><b>説明なし。</b>アシスタントはGraphisoft IDに紐付いたサブスクリプションライセンスでのみ使え、キーによる永久ライセンスにはありません。<sup><a href="#s17">17</a></sup></td></tr>
     </tbody>
   </table>
   </div>
@@ -269,14 +386,18 @@
     <li data-i18n>ベンダーが機能を無効にする方法を用意していない場合は、計画書にはっきりそう書きます。発注者はその機能を受け入れるか、会社がそのプロジェクトでは別のツールを使います。</li>
     <li data-i18n>アップデートで機能が有効な状態で追加されることがあるので、指名された人がソフトのアップデートのたびと各マイルストーンで設定を確認します。</li>
   </ul>
+<!--not:fr--><!--/not:fr-->
   <figure class="ai-ill ai-recheck">
   <svg aria-hidden="true" viewBox="0 0 520 226" role="presentation">
     <path class="ln" d="M30 50 H490"/><g class="pl ver"><rect x="103" y="10" width="54" height="26" rx="13"/><text x="130" y="28.2">v2</text></g><path class="thin" d="M130 36 V50"/><path class="ln" d="M290 50 V12"/><path class="soft" d="M290 12 H310 L304.5 19 L310 26 H290 Z"/><g class="pl ver"><rect x="423" y="10" width="54" height="26" rx="13"/><text x="450" y="28.2">v3</text></g><path class="thin" d="M450 36 V50"/><g class="k-dot"><circle class="dot" cx="130" cy="50" r="6.5"/></g><rect class="solid" x="40" y="72" width="400" height="144" rx="8"/><path class="grid" d="M40 108 H440 M40 144 H440 M40 180 H440 M100 72 V216 M230 72 V216 M290 72 V216 M350 72 V216"/><rect class="z-trk" x="243" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="251" cy="90" r="5.5"/><rect class="z-trk" x="303" y="82" width="34" height="16" rx="8"/><rect class="z-trk on " x="303" y="82" width="34" height="16" rx="8"/><circle class="z-knob " cx="329" cy="90" r="5.5"/><g transform="translate(14 25.2) scale(.8)" class="z-sm"><path class="solid" d="M70 111.5 L83 118 V134 L70 140.5 L57 134 V118 Z"/><path class="ln" d="M57 118 L70 124.5 L83 118 M70 124.5 V140.5"/></g><path class="spark" d="M118 119 Q118 126 125 126 Q118 126 118 133 Q118 126 111 126 Q118 126 118 119Z"/><path class="bars" d="M136 126 H212"/><circle class="z-cell" cx="260" cy="126" r="5.5"/><g class="k-t k-t1"><circle class="okc" cx="395" cy="126" r="9"/><path class="ok" d="M391.04 126.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 32.4) scale(.8)" class="z-sm"><path class="solid" d="M59 148 H75 L81 154 V176 H59 Z"/><path class="thin" d="M64 159 H76 M64 165 H76 M64 171 H72"/></g><path class="spark" d="M118 155 Q118 162 125 162 Q118 162 118 169 Q118 162 111 162 Q118 162 118 155Z"/><path class="bars" d="M136 162 H212"/><circle class="z-cell" cx="260" cy="162" r="5.5"/><g class="k-t k-t2"><circle class="okc" cx="395" cy="162" r="9"/><path class="ok" d="M391.04 162.54 l2.97 3.24 l5.22 -6.57"/></g><g transform="translate(14 39.6) scale(.8)" class="z-sm"><path class="solid" d="M56 187 H66 L69 191 H84 V210 H56 Z"/><path class="thin" d="M56 196 H84"/></g><path class="spark" d="M118 191 Q118 198 125 198 Q118 198 118 205 Q118 198 111 198 Q118 198 118 191Z"/><path class="bars" d="M136 198 H212"/><circle class="z-cell" cx="320" cy="198" r="5.5"/><g class="k-t k-t3"><circle class="okc" cx="395" cy="198" r="9"/><path class="ok" d="M391.04 198.54 l2.97 3.24 l5.22 -6.57"/></g><g class="k-mag"><circle class="z-lens" cx="260" cy="126" r="13"/><path class="z-hand" d="M270 136 L280 146"/></g><g><circle class="solid" cx="482" cy="189" r="7"/><path class="solid" d="M470 216 v-6 a12 12 0 0 1 24 0 v6 z"/></g>
   </svg>
   <figcaption data-i18n>ツールとAI設定の一覧は、ソフトのアップデートのたびと各マイルストーンで、1行ずつ確認し直します。</figcaption></figure>
-  <p data-i18n><a href="../../app/bep-builder.html?lang=ja&amp;step=11">BEP Builder</a>には、「プロジェクトデータへのAIの利用」にこのための一覧があります。各ツール、そのAI機能、ルール、無効にする方法です。計画書に印刷されます。</p>
+<!--not:fr--><!--/not:fr-->
+  <p data-i18n>The <a href="../../app/bep-builder.html?lang=ja">BEP Builder</a> has a list for this under “Use of AI on project data”: each tool, its AI feature, the rule and how it is turned off. The plan prints it.</p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-building" data-i18n>ローカルAI：データを外に出してはいけないとき</h2>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>ローカルAIとは、モデルが会社自身のワークステーションやサーバー、または発注者のものの上で動くことです。オフラインで構成すれば、外部のサービスには何も送りません。実際にそうなっているか確認してください。テレメトリ、Web検索、クラウドへの切り替えを無効にし、機密性の高いプロジェクトではツールのインターネット接続を遮断します。誰でもダウンロードして動かせるオープンウェイトで公開されている高性能なモデルがいくつもあり、16 GBのメモリを持つワークステーションで動くものもあります。<sup><a href="#s7">7</a></sup></p>
   <h3 data-i18n>適している場合</h3>
   <ul>
@@ -295,6 +416,7 @@
   </ul>
   <p data-i18n><strong>導入するには：</strong>ガイド<a href="../local/ja/">「社内にローカルAIを導入する」</a>が、ハードウェア、オープンウェイトのモデルと建築の作業で試験されたこと、会社自身の文書の使い方、フックと制限、インターネット接続、社内でひとつのモデルを共有する方法を扱っています。</p>
   <h3 data-i18n>計画書でそれを求める方法</h3>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>BEP Builderの「契約と費用」のステップで、「プロジェクトデータをAIで処理できる場所」を「企業または発注者が所有する、または自社の施設内で運用するコンピューター上のローカルモデルのみ」に設定します。各社は「AIとセキュリティ」のステップで自社のツールを申告します。BEP Builderは申告したツールがルールに反する会社に印を付け、入札評価はこのルールを合否の基準として挙げます。</p>
   <figure class="ai-ill ai-local">
   <svg aria-hidden="true" viewBox="0 0 520 246" role="presentation">
@@ -317,13 +439,16 @@
   </svg>
   <figcaption data-i18n>ローカルAI：書き出しデータがワークステーションから社内のAI用マシンへ行って戻り、建物の外には出ません。人が結果を確認します。</figcaption></figure>
 
-  <h2 class="hi hi-plan" id="clauses" data-i18n>BIM実行計画書に書くべきこと</h2>
-  <p data-i18n>以下はOpenBEPの文案です。弁護士とともに調整してください。<a href="../../app/bep-builder.html?lang=ja&amp;step=11">BEP Builder</a>では、「契約と費用」の「プロジェクトデータへのAIの利用」にこれらをそれぞれチェックできる条項として用意し、選んだものを計画書に印刷します。</p>
+<!--not:fr--><!--/not:fr-->
+  <h2 class="hi hi-plan" id="clauses" data-nofold data-i18n>BIM実行計画書に書くべきこと</h2>
+<!--not:fr--><!--/not:fr-->
+  <p data-i18n>This is OpenBEP's wording. Adapt it with your lawyer. The <a href="../../app/bep-builder.html?lang=ja">BEP Builder</a> holds each of these as a clause you can tick in Contract and money, under “Use of AI on project data”, and prints the ones you choose in the plan.</p>
   <figure class="ai-ill ai-clauses">
   <svg aria-hidden="true" viewBox="0 0 520 244" role="presentation">
     <path class="solid" d="M160 12 H342 L360 30 V232 H160 Z"/><path class="ln" d="M342 12 V30 H360"/><path class="bars" d="M182 34 H252"/><circle class="ghostc" cx="184" cy="58" r="7"/><path class="bars z-b5" d="M203 58 H330"/><g class="p-t" style="--i:0"><circle class="okc" cx="184" cy="58" r="7.5"/><path class="ok" d="M180.7 58.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="78" r="7"/><path class="bars z-b5" d="M203 78 H312"/><g class="p-t" style="--i:1"><circle class="okc" cx="184" cy="78" r="7.5"/><path class="ok" d="M180.7 78.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="98" r="7"/><path class="bars z-b5" d="M203 98 H336"/><g class="p-t" style="--i:2"><circle class="okc" cx="184" cy="98" r="7.5"/><path class="ok" d="M180.7 98.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="118" r="7"/><path class="bars z-b5" d="M203 118 H300"/><g class="p-t" style="--i:3"><circle class="okc" cx="184" cy="118" r="7.5"/><path class="ok" d="M180.7 118.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="138" r="7"/><path class="bars z-b5" d="M203 138 H326"/><g class="p-t" style="--i:4"><circle class="okc" cx="184" cy="138" r="7.5"/><path class="ok" d="M180.7 138.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="158" r="7"/><path class="bars z-b5" d="M203 158 H318"/><g class="p-t" style="--i:5"><circle class="okc" cx="184" cy="158" r="7.5"/><path class="ok" d="M180.7 158.45 l2.475 2.7 l4.35 -5.475"/></g><circle class="ghostc" cx="184" cy="178" r="7"/><path class="bars z-b5" d="M203 178 H306"/><g class="p-t" style="--i:6"><circle class="okc" cx="184" cy="178" r="7.5"/><path class="ok" d="M180.7 178.45 l2.475 2.7 l4.35 -5.475"/></g><path class="ln" d="M236 218 H342"/><path class="ln acc p-sig" pathLength="100" d="M244 212 c5 -16 10 -16 11 -3 c1 9 8 -12 13 -6 c4 5 6 9 12 2 c5 -6 9 -6 13 -1 q8 7 24 -3"/><g><circle class="solid" cx="408" cy="191" r="7"/><path class="solid" d="M396 218 v-6 a12 12 0 0 1 24 0 v6 z"/></g><g><rect class="soft" x="44" y="176" width="48" height="48" rx="10"/><path class="spark" d="M68 187 Q68 200 81 200 Q68 200 68 213 Q68 200 55 200 Q68 200 68 187Z"/></g><path class="thin dash" d="M94 206 H114 M138 206 H156"/><path class="xmark" d="M120 200 L132 212 M132 200 L120 212"/>
   </svg>
   <figcaption data-i18n>AIの条項は1つずつチェックして計画書に入れます。計画書に署名するのは人で、AIではありません。</figcaption></figure>
+<!--not:fr--><!--/not:fr-->
   <ol class="steps">
     <li data-i18n><strong>申告したツール。</strong>各社は、プロジェクトデータに使うすべてのAIツールを、モデリング、CDE、オフィス、会議のソフトに組み込まれたAI機能も含めて計画書に挙げ、用途、アクセスできるもの、データの行き先を書きます。新しいツールは、使う前に発注者の書面による承認が必要です。</li>
     <li data-i18n><strong>動かしてよい場所。</strong>プロジェクトデータは計画書が許す場所にだけ行きます。計画書に載り発注者が承認したサービスならどれでも、発注者の国にあるサービスだけ、ローカルモデルだけ、またはAIを使わない、のいずれかです。</li>
@@ -339,10 +464,13 @@
     <li data-i18n><strong>データの漏えい。</strong>AIツールを通じたプロジェクトデータの漏えいは、ただちに発注者のBIM担当者に報告し、計画書のセキュリティインシデントの手順に沿って対応します。</li>
     <li data-i18n><strong>誤った変更。</strong>AIツールが共有モデルに加えた誤った変更は、発注者のBIM担当者に報告し、元に戻し、課題ログに記録します。</li>
   </ol>
+<!--not:fr--><!--/not:fr-->
   <p data-i18n>BEP Builderの「AIとセキュリティ」のステップでは、実務の詳細を加えます。各社のツール、その作業、モデルへのアクセス、データの行き先、出力を確認する人、そして最小権限、ハーネス、範囲を限ったトークン、ロールバックなどの安全対策です。入札評価でそれらを採点できます。AIの利用全体に正式な枠組みを求める会社は、AIのマネジメントシステム規格ISO/IEC 42001に従うことができます。<sup><a href="#s5">5</a></sup></p>
 
+<!--not:fr--><!--/not:fr-->
   <h2 class="hi hi-owner" data-i18n>発注者へ：今の立ち位置</h2>
   <p data-i18n>他者にAIを求める前に、発注者は自らの準備度を評価できます。<a href="../../maturity/?lang=ja#a-ai">発注者のBIM成熟度自己評価</a>には「AIの利用とルール」という領域があります。その段階は「AIツールが使ってよいかどうか、誰も言っていない」から、職員が読んだ1ページのルール、一覧にして数えているAIの用途、実際のプロジェクトひとつで試してから採用する新しい用途まであります。ほとんどの発注者は、このページのルールから始め、ひとつのプロジェクトでひとつの作業を試すのがよいでしょう。</p>
+<!--not:fr--><!--/not:fr-->
   <figure class="ai-ill ai-ladder">
   <svg aria-hidden="true" viewBox="0 0 520 240" role="presentation">
     <path class="z-stair" d="M20 232 V208 H96 V180 H176 V152 H256 V124 H336 V96 H416 V68 H496 V232 Z"/><line class="ground" x1="12" y1="232" x2="508" y2="232"/><text class="num" x="58" y="227.5">0</text><text class="num" x="136" y="199.5">1</text><text class="num" x="216" y="171.5">2</text><text class="num" x="296" y="143.5">3</text><text class="num" x="376" y="115.5">4</text><text class="num" x="456" y="87.5">5</text><circle class="ghostc" cx="36" cy="186" r="11"/><text class="z-q" x="36" y="191.4">?</text><g><path class="solid" d="M304 92 H318 L326 100 V124 H304 Z"/><path class="ln" d="M318 92 V100 H326"/><path class="ln acc" d="M309 106 H321 M309 112 H321 M309 118 H317"/></g><g class="o-fut"><rect class="mutl" x="362" y="62" width="28" height="34" rx="3"/><path class="mutl" d="M367 71 l2 2.2 l3.4 -4.4 M376 71 H385 M367 80 l2 2.2 l3.4 -4.4 M376 80 H385 M367 89 l2 2.2 l3.4 -4.4 M376 89 H385"/><path class="mutl" d="M443 68 V36 H469 V68 M449 44 h4 M459 44 h4 M449 52 h4 M459 52 h4 M453 68 V60 h6 V68"/></g><g class="o-p"><g><circle class="solid" cx="68" cy="181" r="7"/><path class="solid" d="M56 208 v-6 a12 12 0 0 1 24 0 v6 z"/></g></g><g class="o-chk"><circle class="okc" cx="338" cy="86" r="9"/><path class="ok" d="M334.04 86.54 l2.97 3.24 l5.22 -6.57"/></g>
@@ -364,6 +492,7 @@
 
   <h2 class="hi hi-book" id="sources" data-i18n>出典</h2>
   <p class="note" data-i18n>以下のリンクはすべて2026年12月9日に開いて確認しました。引用は原文からの翻訳です。</p>
+<!--not:fr--><!--/not:fr-->
   <ol class="sources">
     <li id="s1"><span data-i18n>カナダ財務委員会事務局、</span> <a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/guide-use-generative-ai.html"><cite>Guide on the use of generative artificial intelligence</cite></a>, <span data-i18n>第2版：GCが管理していないツールに機微な情報や個人情報を入力しないこと、生成された内容を正式なものと見なさないこと。</span></li>
     <li id="s2"><span data-i18n>ケベック州、</span> <a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1"><cite>Act respecting the protection of personal information in the private sector</cite></a>, CQLR c. P-39.1, <span data-i18n>第17条（個人情報をケベック州外へ提供する前のプライバシー影響評価と書面による合意）。</span></li>
@@ -375,13 +504,16 @@
     <li id="s8">ISO, <a href="https://www.iso.org/standard/74206.html"><cite>ISO 19650-5:2020 Organization and digitization of information about buildings and civil engineering works, including building information modelling (BIM) — Information management using building information modelling — Part 5: Security-minded approach to information management</cite></a>, <span data-i18n>2020年6月、2025年に確認。カナダでは次の名称で採用：</span> <a href="https://scc-ccn.ca/standardsdb/standards/4033472">CAN/CGSB/CSA-ISO 19650-5:24</a> <span data-i18n>（カナダ規格協会の記録、2024年11月30日発行）。</span></li>
     <li id="s9">Autodesk, <a href="https://www.autodesk.com/solutions/autodesk-ai/autodesk-assistant"><cite>Autodesk Assistant</cite></a>, <span data-i18n>よくある質問：Assistantは「現在、体験全体を無効にする一般的なセルフサービスの設定を含んでいない」、また「ユーザーが利用できるアクセス権に基づいて動作する」。</span></li>
     <li id="s10">Autodesk, <a href="https://www.autodesk.com/support/account/admin/manage/manage-advanced-ai-settings"><cite>Manage Advanced AI settings for hubs and projects</cite></a>, <span data-i18n>アカウント管理のヘルプ：プロジェクト単位の上書きが可能なハブの設定で、既定で有効、今後のAdvanced AIの学習も管理し、標準AI機能には影響しない。「Autodesk Assistantは標準AI機能」。</span></li>
+<!--not:fr--><!--/not:fr-->
     <li id="s11">Autodesk, <a href="https://help.autodesk.com/view/DOCS/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FAI-features-in-Autodesk-Construction-Cloud.html"><cite>AI features in Autodesk Forma</cite></a>, <span data-i18n>2026年9月23日。およびRevit 2027のヘルプ、</span> <a href="https://help.autodesk.com/cloudhelp/2027/ENU/Revit-WhatsNew/files/GUID-68D8FE6D-C5B0-4503-AE27-02C715BAC25B.htm"><cite>Autodesk Assistant (Tech Preview)</cite></a>.</li>
     <li id="s12">Bluebeam, <a href="https://www.bluebeam.com/company/ai-transparency/"><cite>AI Transparency</cite></a>, <span data-i18n>プラン別のAI機能、データが処理される場所、Org Admin Proで無効にできるかの表。</span></li>
     <li id="s13">Adobe, <a href="https://helpx.adobe.com/acrobat/desktop/use-acrobat-ai/set-up-acrobat-generative-ai/turn-off-ai.html"><cite>Turn off generative AI features</cite></a>, <span data-i18n>Acrobatのヘルプ、2026年4月28日更新：「生成AI機能は既定で有効」、「管理者はチームまたは組織のアクセスを取り消せる」。</span></li>
     <li id="s14">Microsoft, <a href="https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"><cite>Restrict discovery of SharePoint sites and content</cite></a>, <span data-i18n>Microsoft Learn、2026年10月31日更新。</span></li>
     <li id="s15">Microsoft, <a href="https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center"><cite>Configure Microsoft Copilot settings in the Microsoft 365 admin center</cite></a>, <span data-i18n>Microsoft Learn、2026年11月4日更新。</span></li>
     <li id="s16">Procore, <a href="https://v2.support.procore.com/product-manuals/procore-ai/tutorials/admin-enable-procore-ai"><cite>Admin: Enable Procore AI</cite></a>, <span data-i18n>サポートサイト：「プロジェクトデータへのアクセスのためにプロジェクトが学習（インデックス）されると、元に戻せない。」</span></li>
-    <li id="s17">Graphisoft, <a href="https://support.graphisoft.com/hc/en-us/articles/41733658629137-Missing-AI-Assistant-in-Archicad-29-Interface"><cite>Missing AI Assistant in Archicad 29 interface</cite></a>, <span data-i18n>サポート記事、2026年3月11日更新：クラウドベースのサービスで、Graphisoft IDに紐付いたサブスクリプションライセンスのみ、ベータ版。</span></li>
+<!--not:fr--><!--/not:fr-->
+<!--only:fr     <li id="s17">Graphisoft, <a href="https://support.graphisoft.com/hc/en-us/articles/41733658629137-Missing-AI-Assistant-in-Archicad-29-Interface"><cite>Missing AI Assistant in Archicad 29 interface</cite></a>, <span data-i18n>サポート記事、2026年3月11日更新：クラウドベースのサービスで、Graphisoft IDに紐付いたサブスクリプションライセンスのみ、ベータ版。</span></li> only:fr-->
+<!--only:ja     <li id="s17">Graphisoft, <a href="https://support.graphisoft.com/hc/en-us/articles/41733658629137-Missing-AI-Assistant-in-Archicad-29-Interface"><cite>Missing AI Assistant in Archicad 29 interface</cite></a>, <span data-i18n>サポート記事、2026年3月11日更新：クラウドベースのサービスで、Graphisoft IDに紐付いたサブスクリプションライセンスのみ、ベータ版。</span></li> only:ja-->
   </ol>
 </main>
 <footer>

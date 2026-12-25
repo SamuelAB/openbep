@@ -289,9 +289,9 @@ def electricite():
 @example(id='infrastructures-pavillon', lang='fr', group='public',
          title='Organisme public de grands projets : nouveau pavillon hospitalier',
          who='Gestionnaire de projet public pour un établissement de santé. Gérance de construction, maquettes natives et IFC publiés à chaque jalon.',
-         story='Deux coordonnateurs BIM couvrent l’équipe de conception. Retirez-en un à l’étape 7 et voyez quelle firme glisse sous la cible au jalon suivant.',
+         story='Chaque firme de conception a son coordonnateur BIM. Retirez-en un à l’étape 7 et voyez quelle firme glisse sous la cible au jalon suivant.',
          en_title='Public major-projects agency: new hospital pavilion', en_who='Public project manager for a health establishment. Construction management, native models and IFC published at each milestone.',
-         en_story='Two BIM coordinators cover the design team. Remove one in step 7 and see which firm slips under the target at the next milestone.')
+         en_story='Each design firm has its own BIM coordinator. Remove one in step 7 and see which firm slips under the target at the next milestone.')
 def infrastructures():
     P = base('fr')
     coord_fr(P, 1, proof='Coordination BIM en structure, 2 projets hospitaliers')
@@ -352,7 +352,7 @@ def transports():
     public_fr(P)
     civil_fr(P)
     P['project']['sensitivity'] = 'public'
-    P['records'][1].update(type='pdf', disc='str', cover='all', parts='Rapports d’inspection des dix dernières années', made='2025', madeBy='owner', rel='good')
+    P['records'][1].update(type='pdf', disc='str', cover='all', parts='Rapports d’inspection des dix dernières années', made='2015', madeBy='owner', rel='good')
     for i, c in enumerate(['Ingénieur en structures responsable', 'Ingénieur routier responsable', 'Ingénieur électricien responsable', 'Géotechnicien responsable', 'Estimateur responsable', 'Surveillant responsable']):
         P['firms'][i]['contact'] = c + PH
     firm(P, 4, name='Firme d’estimation (à inscrire)', role='Estimateur')
@@ -785,7 +785,7 @@ def universite():
          custom=['Conception-construction progressive : le consortium développe la conception avec le donneur d’ouvrage, puis les deux conviennent du prix avant la construction.',
                  'La maquette des conditions existantes est un jalon payé et accepté par le donneur d’ouvrage avant tout concept.',
                  'L’acier de la nouvelle toiture monte au LOD 400 en construction : les pièces sont fabriquées à partir de la maquette.',
-                 'Jalons propres à la société : « Entente de développement signée », « Prix cible convenu », « Toiture hors d’eau ».'],
+                 'Jalons propres à la société : « Entente de développement signée », « Prix cible convenu », « Toiture étanche ».'],
          en_title='State-owned sports venue corporation: stadium roof replacement', en_who='Construction branch of a state-owned corporation. One-of-a-kind structure, cables and steel, progressive design-build with a consortium.',
          en_story='The existing structure decides everything: the whole stadium is scanned, and the existing structure is modelled and accepted before concept. Structure is the lead author; architecture follows.')
 def stade():
@@ -808,7 +808,7 @@ def stade():
                      rec('cloud', 'all', 'all', '2027', rel='good', madeBy='surveyor', parts='Stade complet, intérieur et extérieur, balayé avant le concept', err='2')]
     P['comm']['cdeName'] = 'Plateforme de collaboration du projet, administrée par la société d’État; le consortium y publie à chaque jalon'
     P['contract']['form'] = 'Entente de conception-construction progressive de la société d’État (phase de développement, puis prix cible convenu), avec les clauses BIM du présent plan'
-    P['msName'] = {'start': 'Entente de développement signée', 'final100': 'Prix cible convenu', 'subst': 'Toiture hors d’eau et réception provisoire'}
+    P['msName'] = {'start': 'Entente de développement signée', 'final100': 'Prix cible convenu', 'subst': 'Toiture étanche et réception provisoire'}
     P['mea'].pop('str.1', None)   # the structure engineer models the roof structure from concept
     ud(P, 'existinfo', tool='Revue des plans de 1976 et des modifications de la toiture, comparés au nuage de points', by='f1', chk='owner', due='exist')
     ud(P, 'survey', by='f3')   # one survey firm does the survey, the scan and the existing model
@@ -888,7 +888,7 @@ def usine_eau():
          who='Équipe de construction d’un exploitant privé. Échéancier très court, salles répétées, conception-construction, mécanique et électricité préfabriquées.',
          story='La vitesse commande : les modules de mécanique et d’électricité sont fabriqués à partir de la maquette, donc au LOD 400. La mise en service par niveaux est suivie dans la maquette.',
          custom=['Conception-construction avec préfabrication : les modules de refroidissement et les salles électriques sont modélisés au LOD 400 pour la fabrication.',
-                 'Jalons de l’exploitant : « Bâtiment hors d’eau », « Mise sous tension permanente », « Prêt pour les serveurs ».',
+                 'Jalons de l’exploitant : « Mise sous tension permanente », « Prêt pour les serveurs ».',
                  'Aucune couche publique : l’emplacement des équipements critiques est confidentiel.',
                  'Les données d’actifs vont dans le système de gestion de l’infrastructure du centre de données de l’exploitant.'],
          en_title='Data centre operator: new 24 MW building', en_who='Construction team of a private operator. Very short schedule, repeated halls, design-build, prefabricated mechanical and electrical.',
@@ -911,7 +911,7 @@ def centre_donnees():
     P['tender'] = {'formula': 'pts', 'model': 'info', 'prequal': True}
     ud(P, 'prefab', by='contractor', chk='lead', due='cstart')
     P['pub'] = {'lvl': 'none'}
-    P['msName'] = {'cstart': 'Bâtiment hors d’eau', 'subst': 'Mise sous tension permanente', 'handover': 'Prêt pour les serveurs'}
+    P['msName'] = {'subst': 'Mise sous tension permanente', 'handover': 'Prêt pour les serveurs'}
     return P
 
 
@@ -1272,6 +1272,10 @@ def sheet_of(ex, L):
     return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
 
 
+# BIM uses a plan may leave out. The others (existing information, authoring, drawings...) are required by the Builder from the project itself.
+OPTIONAL_USES = {'vr', 'energy', 'space', 'code', 'monitor', 'security', 'viz', 'commission', 'maint', 'interfaces', 'sched', 'qto', 'prefab', 'program'}
+
+
 def build():
     files = {}
     for ex in EXAMPLES:
@@ -1281,6 +1285,10 @@ def build():
         P['lang'] = ex['lang']
         P['country'] = ex.get('country') or 'ca'
         profiles.apply(P, ex['id'])   # its own dates, team, money, codes and element rows
+        # Nothing left from a BIM use the plan does not have: its deliverable text, inherited from the base plan, goes.
+        on = {k.split('.')[0] for k, v in (P.get('opts') or {}).items() if v}
+        for u in [u for u in (P.get('ud') or {}) if u not in on and u in OPTIONAL_USES]:
+            del P['ud'][u]
         profiles.fix_weights(P)       # step 12 points of the criteria shown add up to 100
         fill_qa(P)                    # every deliverable says how it is checked
         # A due milestone must be one the plan uses: 'Existing conditions model accepted' is only on for a renovation (the Builder's own order: exist, concept, start).
