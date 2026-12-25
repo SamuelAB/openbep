@@ -100,11 +100,15 @@ def check_plan(ex, P, L):
         say('ERROR', i, 'dates', f"contract method '{deliv}' brings the builder in early, but the plan still shows a construction contract award after the design is finished ({ms.get('award')})", L)
     if deliv in EARLY and not any(str(v.get('con', '')).isdigit() for v in (P.get('resp') or {}).values()) and L == ex['lang']:
         say('ERROR', i, 'firms', f"contract method '{deliv}', but no builder among the firms (construction models go to a contractor still to be named)", L)
+    if deliv == 'cm' and ms.get('award') and ms.get('final100') and ms['award'] >= ms['final100']:
+        say('ERROR', i, 'dates', f"construction management, but the first packages are awarded ({ms['award']}) only after the design is finished ({ms['final100']})", L)
     if deliv == 'dbb' and ms.get('award') and ms.get('final100') and ms['award'] < ms['final100']:
         say('ERROR', i, 'dates', f"design-bid-build, but the award ({ms['award']}) is before the design is finished ({ms['final100']})", L)
     t = P.get('tender', {})
     if t.get('qDue') and t.get('bidDue') and t['qDue'] >= t['bidDue']:
         say('ERROR', i, 'dates', f"last day for questions ({t['qDue']}) is not before bids are due ({t['bidDue']})", L)
+    if deliv in EARLY and t.get('bidDue') and ms.get('start') and t['bidDue'] >= ms['start']:
+        say('ERROR', i, 'dates', f"the builder joins at the start, but bids are due ({t['bidDue']}) after the project starts ({ms['start']})", L)
     if t.get('bidDue') and ms.get('award') and t['bidDue'] >= ms['award']:
         say('ERROR', i, 'dates', f"bids due ({t['bidDue']}) is not before the award ({ms['award']})", L)
     y0 = int(ms.get('start', '9999')[:4])

@@ -1289,6 +1289,7 @@ def build():
         on = {k.split('.')[0] for k, v in (P.get('opts') or {}).items() if v}
         for u in [u for u in (P.get('ud') or {}) if u not in on and u in OPTIONAL_USES]:
             del P['ud'][u]
+        profiles.method_dates(P)      # construction management awards its first packages during design
         profiles.fix_weights(P)       # step 12 points of the criteria shown add up to 100
         fill_qa(P)                    # every deliverable says how it is checked
         # A due milestone must be one the plan uses: 'Existing conditions model accepted' is only on for a renovation (the Builder's own order: exist, concept, start).

@@ -334,6 +334,26 @@ METHOD_MS = {
 METHOD_MS['pppm'] = METHOD_MS['ppp']
 
 
+def method_dates(P):
+    """Construction management is fast-track: the first trade packages are awarded while the design is being finished,
+    and work starts on site about a month later. The other early methods sign their contract at project start, and
+    their second date (construction authorized) rightly stays after the design."""
+    ms = P.get('ms') or {}
+    if P['project'].get('deliv') != 'cm' or not all(ms.get(k) for k in ('final90', 'final100', 'award', 'cstart')):
+        return
+    D = datetime.date.fromisoformat
+    a = friday(D(ms['final90']) + datetime.timedelta(days=14))
+    if a >= D(ms['final100']):
+        return
+    c = a + datetime.timedelta(days=30)
+    c += datetime.timedelta(days=(7 - c.weekday()) % 7)
+    while any((x, y) <= (c.month, c.day) <= (z, w) for x, y, z, w in FR_HOLIDAYS):
+        c += datetime.timedelta(days=7)
+    if c >= D(ms['cstart']):
+        return
+    ms['award'], ms['cstart'] = a.isoformat(), c.isoformat()
+
+
 def method_milestones(P):
     names = METHOD_MS.get(P['project'].get('deliv'))
     if not names:
