@@ -89,7 +89,7 @@ function ground() {
   if (el && h != null) el.textContent = `Ground here: about ${Math.round(h / map.getTerrain().exaggeration)} m above sea level. The map uses real elevations, so the building sits on the ground at its true height.`;
 }
 const HOME = { center: [-73.60195, 45.5623], zoom: phone ? 18.1 : 18.7, pitch: 60, bearing: -25 };
-const HILLS = { center: [-73.596, 45.545], zoom: phone ? 12.6 : 13.4, pitch: 72, bearing: 192 };
+const HILLS = { center: phone ? [-73.592, 45.522] : [-73.596, 45.545], zoom: phone ? 12.4 : 13.4, pitch: 72, bearing: 192 };
 let wide = false;
 document.getElementById('view').addEventListener('click', e => {
   wide = !wide;
