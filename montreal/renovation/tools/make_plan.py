@@ -17,6 +17,7 @@ OUT = os.path.join(ROOT, 'montreal', 'plan', 'montreal-bibliotheque.openbep.json
 P = copy.deepcopy(json.load(open(BASE, encoding='utf-8')))
 P['example'] = 'montreal-bibliotheque'
 P['step'] = 1
+P['due'] = 'uses'  # final design in steps: 50%, 90% and 100% ask for different parameters
 P['lang'] = 'fr'
 
 P['project'].update({
