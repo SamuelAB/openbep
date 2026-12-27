@@ -59,6 +59,8 @@ jobs:
         run: node compliance/test/test_check.js
       - name: OpenBEP workflow for VIM Flex
         run: node vim-flex/test/test_flex.js
+      - name: Compliance dashboard for VIM Flex (engine copies, web page)
+        run: node vim-flex/tools/sync_engine.js --check && node vim-flex/test/test_dashboard_web.js
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
