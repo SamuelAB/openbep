@@ -21,17 +21,12 @@ const filterFor = w => ['all', ['<=', ['get', 'rank'], w], ['!=', ['get', 'detai
 
 map.on('load', async () => {
   // Real ground: open elevation tiles (Mapterhorn, terrarium encoding), as 3D terrain plus hill shading.
-  map.addSource('dem', { type: 'raster-dem', tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium', maxzoom: 14,
+  map.addSource('dem', { type: 'raster-dem', tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium', maxzoom: 15,
     attribution: '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>' });
-  map.addSource('dem-shade', { type: 'raster-dem', tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium', maxzoom: 14 });
+  map.addSource('dem-shade', { type: 'raster-dem', tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium', maxzoom: 15 });
   const firstSymbol = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
   map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem-shade', paint: { 'hillshade-exaggeration': 0.5, 'hillshade-shadow-color': '#5b6158' } }, firstSymbol);
   map.setTerrain({ source: 'dem', exaggeration: 1 });
-  // Realistic mode: Quebec government aerial photos over the base map's flat fills and lines (which still show while photos load).
-  map.addSource('ortho', { type: 'raster', tileSize: 256, maxzoom: 20,
-    tiles: ['https://servicesmatriciels.mern.gouv.qc.ca/erdas-iws/ogc/wmts/Imagerie_Continue/Imagerie_GQ/default/GoogleMapsCompatibleExt2:epsg:3857/{z}/{y}/{x}.jpg'],
-    attribution: 'Aerial photos © Gouvernement du Québec' });
-  map.addLayer({ id: 'ortho', type: 'raster', source: 'ortho', paint: { 'raster-fade-duration': 150 } }, 'hills');
   // Montreal's public trees, height and crown estimated from trunk diameter.
   map.addSource('trees', { type: 'geojson', data: 'data/trees.geojson', attribution: 'Trees: Ville de Montréal (CC BY 4.0)' });
   map.addLayer({ id: 'trees', type: 'fill-extrusion', source: 'trees', minzoom: 14,
@@ -115,11 +110,17 @@ document.getElementById('view').addEventListener('click', e => {
   e.currentTarget.textContent = wide ? 'Back to the building' : 'Zoom out to the hills';
 });
 
-// Realistic (aerial photo, neighbours in light stone) or plain map.
+// Realistic (natural ground colours, solid neighbour buildings) or plain map.
+// The base map's own colours are kept so the plain map can come back exactly.
+const REAL = { background: ['background-color', '#d9d6c7'], park: ['fill-color', '#a9c98f'], landcover_grass: ['fill-color', '#9fc483'],
+  landcover_wood: ['fill-color', '#7fae6a'], landuse_residential: ['fill-color', '#dcd8ca'], landuse_pitch: ['fill-color', '#8fbf7a'],
+  landuse_school: ['fill-color', '#d8d2bf'], building: ['fill-color', '#cfc8b8'] };
+let plain = null;
 function setReal(on) {
   real = on;
-  map.setLayoutProperty('ortho', 'visibility', on ? 'visible' : 'none');
-  if (map.getLayer('hills')) map.setPaintProperty('hills', 'hillshade-exaggeration', on ? 0.2 : 0.5);
+  if (!plain) plain = Object.fromEntries(Object.entries(REAL).filter(([id]) => map.getLayer(id)).map(([id, [k]]) => [id, map.getPaintProperty(id, k)]));
+  for (const [id, [k, v]] of Object.entries(REAL)) if (map.getLayer(id)) map.setPaintProperty(id, k, on ? v : plain[id]);
+  if (map.getLayer('hills')) map.setPaintProperty('hills', 'hillshade-exaggeration', on ? 0.35 : 0.5);
   if (map.getLayer('building-3d')) {
     map.setPaintProperty('building-3d', 'fill-extrusion-color', on ? '#e7e2d8' : '#d6d3cd');
     map.setPaintProperty('building-3d', 'fill-extrusion-opacity', on ? 0.9 : 0.35);
