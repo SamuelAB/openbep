@@ -175,6 +175,21 @@ P.OB_Element_InfoStatus = svg(`${r('wall surf', 56, 6, 48, 24, null, 2)}${lines(
   ${ci('thin', 80, 64, 15)}${arcArrow('thin', 80, 64, 7.5, 200, 330)}${arcArrow('thin', 80, 64, 7.5, 20, 150)}
   ${ci('thin', 128, 64, 15)}${tok(128, 67.5, '?', 'mut bare', null, '')}
   ${p('hl a-fade', 'M20,88H44', 1.1)}`);
+P.OB_Element_ShareAudience = svg(`${r('wall surf', 56, 22, 52, 72, null, 2)}
+  ${r('thin dash', 64, 58, 24, 28, null, 1)}${at(76, 73, g('a-pop', G.lock('hl'), 1), 1)}
+  ${at(24, 56, g('a-pop', G.eye('hl fill-hl'), .2), 1.4)}
+  ${p('hl dash a-draw', 'M40,56H56', .5)}
+  ${at(136, 58, G.person('thin'), 1.2)}
+  ${p('thin dash', 'M108,72H124')}
+  ${tok(24, 84, 'PUBLIC', 'hl bare', .7, 'a-fade')}
+  ${tok(136, 90, 'OWNER', 'mut bare', null, '')}`);
+P.OB_Element_ShareDetail = svg(`${r('wall surf', 12, 40, 36, 44, null, 1)}
+  ${p('wall surf', 'M62,84V50L80,34L98,50V84Z')}${r('thin', 74, 58, 12, 14, null, 1)}
+  ${g('a-pop', p('hl fill-hl', 'M112,84V50L130,34L148,50V84Z') + r('hl thin', 124, 58, 12, 14, null, 1), .3)}
+  ${lines('hl thin a-fade', 118, [92, 97], [24, 16], .8)}
+  ${tok(30, 102, 'MASS', 'mut bare', null, '')}
+  ${tok(80, 102, 'SHAPE', 'mut bare', null, '')}
+  ${tok(130, 108, 'SHAPE_DATA', 'hl bare', 1, 'a-fade')}`);
 P.OB_Element_InfoSource = svg(`
   ${g('a-pop', doc('hl fill-hl', 20, 22, 44, 58) + doc('hl fill-hl', 12, 30, 44, 58), .1)}
   ${lines('hl thin a-fade', 19, [44, 50, 56], [24, 30, 20], .4)}

@@ -12108,6 +12108,71 @@
     "rule_fr": "Statut de l’information (scellée / convertie / inconnue) : exactement une des valeurs de la liste permise, p. ex. STAMPED.",
     "source": "OpenBEP list (lod/spec.json); IFC 4.3 values where IFC has a list"
   },
+  "OB_Element_ShareAudience": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "enum",
+    "unit": null,
+    "allowed": [
+      "PUBLIC",
+      "RESPONDERS",
+      "AUTHORITY",
+      "OWNER",
+      "TEAM",
+      "SECURE"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default"
+    ],
+    "valid_examples": [
+      "PUBLIC",
+      "RESPONDERS"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "public"
+    ],
+    "rule_en": "Shared with (widest audience): exactly one of the values in the allowed list, e.g. PUBLIC.",
+    "rule_fr": "Partagé avec (public le plus large) : exactement une des valeurs de la liste permise, p. ex. PUBLIC.",
+    "source": "OpenBEP list (lod/spec.json)"
+  },
+  "OB_Element_ShareDetail": {
+    "revit_data_type": "TEXT",
+    "shared_or_builtin": "Shared",
+    "type": "enum",
+    "unit": null,
+    "allowed": [
+      "MASS",
+      "SHAPE",
+      "SHAPE_DATA"
+    ],
+    "pattern": null,
+    "min": null,
+    "max": null,
+    "min_exclusive": false,
+    "placeholders_rejected": [
+      "TBD",
+      "N/A",
+      "Default"
+    ],
+    "valid_examples": [
+      "SHAPE",
+      "MASS"
+    ],
+    "invalid_examples": [
+      "TBD",
+      "shape only"
+    ],
+    "rule_en": "Shared detail (massing / shape / shape and data): exactly one of the values in the allowed list, e.g. SHAPE.",
+    "rule_fr": "Détail partagé (volume / forme / forme et données) : exactement une des valeurs de la liste permise, p. ex. SHAPE.",
+    "source": "OpenBEP list (lod/spec.json)"
+  },
   "OB_Room_Use": {
     "revit_data_type": "TEXT",
     "shared_or_builtin": "Shared",

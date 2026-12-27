@@ -15346,6 +15346,73 @@
    "rn": "OB_Element_StampedDate",
    "guid": "f7c3791b-32a0-542a-8b8b-11766dd8731d"
   },
+  "share_audience": {
+   "l": "Shared with (widest audience)",
+   "lf": "Partagé avec (public le plus large)",
+   "t": "IfcLabel (enum)",
+   "u": null,
+   "ex": "PUBLIC",
+   "d": "The widest group allowed to see the element in the shared model: anyone (PUBLIC), fire and police (RESPONDERS), city and permit reviewers (AUTHORITY), owner, buyer or active renovation team (OWNER), the project team during the work (TEAM), or never exported (SECURE). Each group also sees what is open to the groups before it. Blank follows the plan's public layer setting. An element is never more open than the room it sits in. Optional: asked only when the owner switches it on.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Element_ShareAudience",
+   "guid": "75c667c3-c2cc-58d4-b51a-6f0dc084206e",
+   "vr": {
+    "allowed": [
+     "PUBLIC",
+     "RESPONDERS",
+     "AUTHORITY",
+     "OWNER",
+     "TEAM",
+     "SECURE"
+    ]
+   }
+  },
+  "share_detail": {
+   "l": "Shared detail (massing / shape / shape and data)",
+   "lf": "Détail partagé (volume / forme / forme et données)",
+   "t": "IfcLabel (enum)",
+   "u": null,
+   "ex": "SHAPE",
+   "d": "How much of the element its audience gets: only as part of the building's simple volume (MASS), its own shape without parameters (SHAPE), or its shape with the parameters the plan marks as public (SHAPE_DATA). Blank follows the plan's public layer setting. Optional: asked only when the owner switches it on.",
+   "ifc": null,
+   "rv": [
+    "shared",
+    null
+   ],
+   "cb": null,
+   "sc": "instance",
+   "sus": [
+    "",
+    "TBD",
+    "N/A",
+    "Default"
+   ],
+   "ip": [],
+   "rk": "shared",
+   "rn": "OB_Element_ShareDetail",
+   "guid": "fc16eb81-7f40-552d-b511-6ccbe2b35c43",
+   "vr": {
+    "allowed": [
+     "MASS",
+     "SHAPE",
+     "SHAPE_DATA"
+    ]
+   }
+  },
   "room_use": {
    "l": "Room use",
    "lf": "Usage du local",
@@ -16928,6 +16995,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -17497,6 +17576,18 @@
      ""
     ],
     [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
+    ],
+    [
      "door_glazing_area",
      "300",
      [
@@ -17948,6 +18039,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -18433,6 +18536,18 @@
      ""
     ],
     [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
+    ],
+    [
      "wall_framing_spacing",
      "300",
      [
@@ -18875,6 +18990,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -19415,6 +19542,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -19831,6 +19970,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -20330,6 +20481,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -20750,6 +20913,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -21180,6 +21355,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -21632,6 +21819,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -22143,6 +22342,18 @@
      ""
     ],
     [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
+    ],
+    [
      "floor_framing_spacing",
      "300",
      [
@@ -22632,6 +22843,18 @@
      ""
     ],
     [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
+    ],
+    [
      "roof_framing_spacing",
      "300",
      [
@@ -23082,6 +23305,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -23490,6 +23725,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -23811,6 +24058,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -24290,6 +24549,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -24848,6 +25119,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -25280,6 +25563,18 @@
      ""
     ],
     [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
+    ],
+    [
      "ceiling_gypsum_type",
      "300",
      [
@@ -25703,6 +25998,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -26085,6 +26392,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -26449,6 +26768,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -26895,6 +27226,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -27367,6 +27710,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -27881,6 +28236,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -28290,6 +28657,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -28792,6 +29171,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -29193,6 +29584,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -29662,6 +30065,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -30204,6 +30619,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -30720,6 +31147,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -31231,6 +31670,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -31732,6 +32183,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -32251,6 +32714,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -32731,6 +33206,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -33193,6 +33680,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -33663,6 +34162,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -34041,6 +34552,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -34501,6 +35024,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -34995,6 +35530,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -35480,6 +36027,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -35991,6 +36550,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -36348,6 +36919,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -36724,6 +37307,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -37180,6 +37775,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -37535,6 +38142,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -37874,6 +38493,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -38155,6 +38786,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -38430,6 +39073,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -38790,6 +39445,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -39220,6 +39887,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -39678,6 +40357,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -40118,6 +40809,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -40510,6 +41213,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -40867,6 +41582,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -41275,6 +42002,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -41752,6 +42491,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -42210,6 +42961,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -42701,6 +43464,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -43151,6 +43926,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -43671,6 +44458,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -44140,6 +44939,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -44598,6 +45409,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [],
@@ -44991,6 +45814,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -45453,6 +46288,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -45900,6 +46747,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -46518,6 +47377,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -47001,6 +47872,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -47466,6 +48349,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -47906,6 +48801,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -48308,6 +49215,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -48706,6 +49625,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -49052,6 +49983,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -49454,6 +50397,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -49805,6 +50760,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
@@ -50223,6 +51190,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -50621,6 +51600,18 @@
      "200",
      [],
      ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
+     "200",
+     [],
+     ""
     ]
    ],
    "notes": [
@@ -50888,6 +51879,18 @@
     ],
     [
      "stamped_date",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_audience",
+     "200",
+     [],
+     ""
+    ],
+    [
+     "share_detail",
      "200",
      [],
      ""
