@@ -16,10 +16,27 @@ map.addControl(new maplibregl.AttributionControl({ compact: true }), phone ? 'to
 if (phone) map.setZoom(18.1);
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
-let who = 0, feats = [];
+let who = 0, feats = [], real = true;
 const filterFor = w => ['all', ['<=', ['get', 'rank'], w], ['!=', ['get', 'detail'], 'MASS']];
 
 map.on('load', async () => {
+  // Real ground: open elevation tiles (Mapterhorn, terrarium encoding), as 3D terrain plus hill shading.
+  map.addSource('dem', { type: 'raster-dem', tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium', maxzoom: 14,
+    attribution: '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>' });
+  map.addSource('dem-shade', { type: 'raster-dem', tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium', maxzoom: 14 });
+  const firstSymbol = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
+  map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem-shade', paint: { 'hillshade-exaggeration': 0.5, 'hillshade-shadow-color': '#5b6158' } }, firstSymbol);
+  map.setTerrain({ source: 'dem', exaggeration: 1 });
+  // Realistic mode: Quebec government aerial photos over the base map's flat fills and lines (which still show while photos load).
+  map.addSource('ortho', { type: 'raster', tileSize: 256, maxzoom: 20,
+    tiles: ['https://servicesmatriciels.mern.gouv.qc.ca/erdas-iws/ogc/wmts/Imagerie_Continue/Imagerie_GQ/default/GoogleMapsCompatibleExt2:epsg:3857/{z}/{y}/{x}.jpg'],
+    attribution: 'Aerial photos © Gouvernement du Québec' });
+  map.addLayer({ id: 'ortho', type: 'raster', source: 'ortho', paint: { 'raster-fade-duration': 150 } }, 'hills');
+  // Montreal's public trees, height and crown estimated from trunk diameter.
+  map.addSource('trees', { type: 'geojson', data: 'data/trees.geojson', attribution: 'Trees: Ville de Montréal (CC BY 4.0)' });
+  map.addLayer({ id: 'trees', type: 'fill-extrusion', source: 'trees', minzoom: 14,
+    paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-height': ['get', 'top'], 'fill-extrusion-opacity': 0.92 } });
+  map.setSky?.({ 'sky-color': '#cfe3f3', 'horizon-color': '#eef3f6', 'sky-horizon-blend': 0.6 });
   // Neighbouring buildings stay as quiet context.
   if (map.getLayer('building-3d')) map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.35);
   const data = await (await fetch('data/mtl-bibliotheque-saint-michel.geojson')).json();
@@ -38,11 +55,19 @@ map.on('load', async () => {
   map.addLayer({ id: 'roof', type: 'fill-extrusion', source: 'bldg', filter: ['all', filterFor(0), ['==', ['get', 'category'], 'Roofs']],
     paint: { 'fill-extrusion-color': COLORS[0], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-opacity': 0.3 } });
   show(0);
+  setReal(true);
+  let tries = 0; const t = setInterval(() => { if (ground() || ++tries > 40) clearInterval(t); }, 750);
   if (phone) map.setPadding({ bottom: document.getElementById('panel').offsetHeight });
   map.on('click', ['parts', 'shell', 'glass', 'roof'], e => {
     const p = e.features[0].properties;
     new maplibregl.Popup().setLngLat(e.lngLat).setHTML(
       `<strong>${esc(p.label)}</strong><br>Open to: ${NAMES.slice(p.rank).join(', ')}<br>They get: ${DETAIL[p.detail]}`).addTo(map);
+  });
+  map.on('click', 'trees', e => {
+    if (map.queryRenderedFeatures(e.point, { layers: ['parts', 'shell', 'glass', 'roof'] }).length) return;
+    const p = e.features[0].properties;
+    new maplibregl.Popup().setLngLat(e.lngLat).setHTML(
+      `<strong>${esc(p.en || p.fr)}</strong> <i>${esc(p.latin)}</i><br>Trunk ${p.dhp} cm${p.planted ? `, planted ${p.planted}` : ''}<br>Height about ${p.h} m (estimated)`).addTo(map);
   });
   map.on('mouseenter', ['parts', 'shell', 'glass', 'roof'], () => map.getCanvas().style.cursor = 'pointer');
   map.on('mouseleave', ['parts', 'shell', 'glass', 'roof'], () => map.getCanvas().style.cursor = '');
@@ -72,3 +97,35 @@ hide.addEventListener('click', () => {
   hide.textContent = closed ? 'Show panel' : 'Hide panel';
   hide.setAttribute('aria-expanded', String(!closed));
 });
+
+// Ground height under the building, read from the terrain.
+function ground() {
+  const h = map.queryTerrainElevation?.([-73.60195, 45.5623]);
+  const el = document.getElementById('ground');
+  if (!el || h == null || h < 1) return false;
+  el.textContent = `Ground here: about ${Math.round(h / map.getTerrain().exaggeration)} m above sea level. The map uses real elevations, so the building sits on the ground at its true height.`;
+  return true;
+}
+const HOME = { center: [-73.60195, 45.5623], zoom: phone ? 18.1 : 18.7, pitch: 60, bearing: -25 };
+const HILLS = { center: phone ? [-73.592, 45.522] : [-73.596, 45.545], zoom: phone ? 12.4 : 13.4, pitch: 72, bearing: 192 };
+let wide = false;
+document.getElementById('view').addEventListener('click', e => {
+  wide = !wide;
+  map.flyTo({ ...(wide ? HILLS : HOME), duration: 2500, essential: true });
+  e.currentTarget.textContent = wide ? 'Back to the building' : 'Zoom out to the hills';
+});
+
+// Realistic (aerial photo, neighbours in light stone) or plain map.
+function setReal(on) {
+  real = on;
+  map.setLayoutProperty('ortho', 'visibility', on ? 'visible' : 'none');
+  if (map.getLayer('hills')) map.setPaintProperty('hills', 'hillshade-exaggeration', on ? 0.2 : 0.5);
+  if (map.getLayer('building-3d')) {
+    map.setPaintProperty('building-3d', 'fill-extrusion-color', on ? '#e7e2d8' : '#d6d3cd');
+    map.setPaintProperty('building-3d', 'fill-extrusion-opacity', on ? 0.9 : 0.35);
+  }
+  const b = document.getElementById('mode');
+  b.textContent = on ? 'Plain map' : 'Realistic view';
+  b.setAttribute('aria-pressed', String(on));
+}
+document.getElementById('mode').addEventListener('click', () => setReal(!real));
