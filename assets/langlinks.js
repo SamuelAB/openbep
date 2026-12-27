@@ -37,7 +37,8 @@
     'one-model/':{f:['en','fr','ja']},
     'model-ownership/':{f:['en','fr','ja']},
     'ai/':{f:['en','fr','ja']},'ai/local/':{f:['en','fr','ja']},
-    'fr/gouvernement/':{o:['fr']}
+    'fr/gouvernement/':{o:['fr']},
+    'world/':{f:['en']}
   };
   var NOTE={fr:' (en anglais)',ja:'（英語）'};
   var me=document.currentScript&&document.currentScript.src;

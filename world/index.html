@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBEP world: who sees what in the shared model</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Pilot of OpenBEP's shared model of the city: one Montreal building, its public layer, and what fire and police, the city and the owner would see.">
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=78f818a0">
+<link rel="stylesheet" href="vendor/maplibre-gl.css?v=f93fe18e">
+<link rel="stylesheet" href="style.css?v=ea9308af">
+<script src="../assets/langlinks.js" defer></script>
+</head>
+<body>
+<div id="map" role="region" aria-label="Map of the Bibliothèque de Saint-Michel and its shared layers"></div>
+<aside id="panel">
+  <h1>Who sees what in the shared model</h1>
+  <p class="lede">One Montreal building, the Bibliothèque de Saint-Michel, as a pilot. Each part of the model carries two codes: who may see it, and how much of it they get. Pick who is looking.</p>
+  <fieldset id="who">
+    <legend>Seen by</legend>
+    <label><input type="radio" name="who" value="0" checked> <span class="sw a0"></span>Anyone <small>public layer</small></label>
+    <label><input type="radio" name="who" value="1"> <span class="sw a1"></span>Fire and police <small>+ stairs, electrical room</small></label>
+    <label><input type="radio" name="who" value="2"> <span class="sw a2"></span>City and permits <small>+ interior doors and exits</small></label>
+    <label><input type="radio" name="who" value="3"> <span class="sw a3"></span>Owner <small>the whole model</small></label>
+  </fieldset>
+  <p id="count" aria-live="polite"></p>
+  <details>
+    <summary>How it works</summary>
+    <ul>
+      <li>The colour shows the widest group allowed to see a part (<code>OB_Element_ShareAudience</code>). Each group also sees what the groups above it see.</li>
+      <li>Grey block: the building's simple volume, which everyone sees. Parts marked "shape only" carry no data; click a part to see what its group gets (<code>OB_Element_ShareDetail</code>).</li>
+      <li>In real use, only the public layer would be published. Restricted layers stay with the owner. This building's are shown here only because the renovation and its interior are made up.</li>
+      <li>This is an early concept. The two codes are real OpenBEP parameters: see them on the <a href="../parameters/?q=Share">parameters page</a> and the long-term idea on <a href="../one-model/">One shared model of the world</a>.</li>
+    </ul>
+  </details>
+  <p class="note">Fictional renovation from the <a href="../montreal/">OpenBEP Montreal case study</a>; the City plans no such work and the interior is invented. Download the <a href="data/mtl-bibliotheque-saint-michel-public.city.json">public layer</a> (CityJSON 2.0). Building outline from OpenStreetMap (© OpenStreetMap contributors, ODbL); base map by OpenFreeMap.</p>
+  <button id="hide" type="button" aria-expanded="true">Hide panel</button>
+</aside>
+<script type="module" src="app.js"></script>
+</body>
+</html>
