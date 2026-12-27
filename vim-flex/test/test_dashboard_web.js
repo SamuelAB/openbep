@@ -17,34 +17,55 @@ const srv = http.createServer((q, s) => {
   const b = await chromium.launch();
   try {
     for (const [name, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
-      const p = await b.newPage({ viewport: vp }), errs = [];
-      p.on('pageerror', e => errs.push(e.message));
+      for (const project of ['', 'harbour-street']) {
+        const what = name + ', ' + (project || 'sample house'), p = await b.newPage({ viewport: vp }), errs = [];
+        p.setDefaultTimeout(15000);
+        p.on('pageerror', e => errs.push(e.message));
+        await p.route(/^https:/, r => r.abort());
+        await p.goto(`http://127.0.0.1:${srv.address().port}/docs/compliance-dashboard/web/site/${project ? '?project=' + project : ''}`);
+        await p.waitForFunction(() => document.querySelector('#tabs') && /BIM Execution Plan/.test(document.querySelector('#tabs').textContent));
+        const D = JSON.parse(fs.readFileSync(path.join(dir, project, 'data.json'), 'utf8')), text = async s => (await p.textContent(s)).replace(/\s+/g, ' ');
+        const tabs = await text('#tabs');
+        assert.match(tabs, /BIM Execution Plan[\d.]+ %/, what + ': the plan tab shows a share');
+        assert.match(tabs, /Building code([\d,]+ (failed|undecided)|None failed)/, what + ': the code tab shows a count');
+        assert.match(await text('#panel'), /values filled on [\d,]+ elements/);
+        assert.strictEqual(await p.$$eval('#milestones > button:not([data-kind])', l => l.length), D.milestones.length, what + ': one button per milestone');
+        // The plans are cut from the model in the page: the ground floor first, with its rooms.
+        await p.waitForSelector('#plan .cv-room', { state: 'attached' });
+        assert.match(await text('#plan .cv-levels [aria-pressed="true"]'), /Ground/, what + ': opens on the ground floor');
+        if (project) {
+          assert.match(await text('#panel'), /2 of 4 firms are under the 50 % target/, 'a project is not on target while a firm is short');
+          assert.match(await text('#panel'), /values due at Preliminary design 100% \(Dec 11\) are still missing/);
+          if (name === 'desktop') { await p.click('#milestones [data-kind="firm"][data-pick="MECH"][data-ms="1"]'); assert.match(await text('#panel h2'), /MECH, Mechanical engineer/); await p.click('#panel [data-back]'); }
+          await p.click('#panel [data-by="level"]');
+          assert.strictEqual(await p.$$eval('.cv-section .cv-n', l => l.map(x => x.textContent).join()), 'Roof,Third floor,Second floor,Ground floor,Basement', 'levels stacked as built');
+        }
+        // Category list, then one category: its values to fill and its elements, grouped by type.
+        await p.click('#panel [data-by="category"]');
+        await p.click('#panel [data-pick] >> nth=0');
+        assert.match(await text('#panel'), /Values missing, by parameter|Everything is filled/);
+        if (await p.$('#panel [data-type]')) await p.click('#panel [data-type] >> nth=0');
+        await p.click('#panel [data-el] >> nth=0');
+        assert.match(await text('#panel'), /Over time|The plan asks nothing/);
+        await p.click('#tabs [data-mode="code"]');
+        assert.match(await text('#panel'), /Building code: \d+ check|No automated code rule/, what + ': the element page shows its code checks first');
+        await p.click('#panel [data-back]');
+        assert.match(await text('#panel'), /National Building Code of Canada 2020, Part 9/);
+        if (project) assert.match(await text('#panel'), /A smoke alarm in every bedroom/, 'the bedroom left without an alarm is found');
+        const w = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+        assert.ok(w[0] <= w[1] + 1, `${what}: page wider than the screen (${w[0]} > ${w[1]})`);
+        assert.deepStrictEqual(errs.filter(e => !/React is not defined/.test(e)), [], what + ': no page error besides the blocked viewer');
+        await p.close();
+      }
+      const p = await b.newPage({ viewport: vp });
       await p.route(/^https:/, r => r.abort());
-      await p.goto(`http://127.0.0.1:${srv.address().port}/docs/compliance-dashboard/web/site/`);
-      await p.waitForFunction(() => document.querySelector('#tabs') && /BIM Execution Plan/.test(document.querySelector('#tabs').textContent));
-      const tabs = (await p.textContent('#tabs')).replace(/\s+/g, ' ');
-      assert.match(tabs, /BIM Execution Plan[\d.]+ %/, name + ': the plan tab shows a share');
-      assert.match(tabs, /Building code\d+ failed/, name + ': the code tab shows a count');
-      assert.match(await p.textContent('#panel'), /values filled on \d+ elements/);
-      assert.strictEqual(await p.$$eval('#milestones button', l => l.length), D.milestones.length, name + ': one button per milestone');
-      // Category list, then one category: its parameters to fill and its elements.
-      await p.click('#panel [data-by="category"]');
-      await p.click('#panel [data-pick] >> nth=0');
-      assert.match(await p.textContent('#panel'), /Parameters to fill|Everything is filled/);
-      await p.click('#panel [data-el] >> nth=0');
-      assert.match(await p.textContent('#panel'), /Over time|The plan asks nothing/);
-      await p.click('#tabs [data-mode="code"]');
-      assert.match(await p.textContent('#panel'), /Building code: \d+ check|No automated code rule/, name + ': the element page shows its code checks first');
-      await p.click('#panel [data-back]');
-      assert.match(await p.textContent('#panel'), /National Building Code of Canada 2020, Part 9/);
-      const w = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
-      assert.ok(w[0] <= w[1] + 1, `${name}: page wider than the screen (${w[0]} > ${w[1]})`);
-      assert.deepStrictEqual(errs.filter(e => !/React is not defined/.test(e)), [], name + ': no page error besides the blocked viewer');
       // The page that presents it, openbep.com/compliance/vim-flex/: the live demo on a wide screen, its picture on a phone.
       await p.goto(`http://127.0.0.1:${srv.address().port}/compliance/vim-flex/`);
-      const shown = await p.evaluate(() => [getComputedStyle(document.querySelector('.demo iframe')).display, getComputedStyle(document.querySelector('.demo .phone')).display, document.querySelectorAll('.gal img').length]);
-      assert.deepStrictEqual(shown, name === 'phone' ? ['none', 'block', 8] : ['block', 'none', 8], name + ': demo or picture, and the eight pictures');
-      for (const src of await p.$$eval('.gal img, .demo img', l => l.map(i => i.getAttribute('src')))) assert.ok(fs.existsSync(path.join(repo, 'compliance/vim-flex', src)), 'picture exists: ' + src);
+      const shown = await p.evaluate(() => [getComputedStyle(document.querySelector('.demo iframe')).display, getComputedStyle(document.querySelector('.demo .phone')).display, document.querySelectorAll('.feat img, .gal img').length]);
+      assert.deepStrictEqual(shown, name === 'phone' ? ['none', 'block', 6] : ['block', 'none', 6], name + ': demo or picture, and the six pictures');
+      for (const src of await p.$$eval('.feat img, .gal img, .demo img', l => l.map(i => i.getAttribute('src')))) assert.ok(fs.existsSync(path.join(repo, 'compliance/vim-flex', src)), 'picture exists: ' + src);
+      for (const href of await p.$$eval('.acts a', l => l.map(a => decodeURIComponent(a.getAttribute('href')).replace(/^.*[?&]plan=\/([^&]*).*$/, '../../$1')))) assert.ok(fs.existsSync(path.join(repo, 'compliance/vim-flex', href)), 'file exists: ' + href);
+      if (name === 'desktop') { await p.click('.pick button >> nth=1'); assert.ok(!/project=/.test(await p.getAttribute('.demo iframe', 'src')), 'the switch opens the small house'); }
       const w2 = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       assert.ok(w2[0] <= w2[1] + 1, `${name}: /compliance/vim-flex/ wider than the screen (${w2[0]} > ${w2[1]})`);
       await p.close();

@@ -14,24 +14,23 @@ It exists twice, with the same screen and the same counting:
 
 The same folders are in the [openbuildingcode](https://github.com/SamuelAB/openbuildingcode) repository. Take the code and the ideas, and improve on them. The full description of the screen is in [DESIGN.md](DESIGN.md).
 
-## Floor plans are not in yet
-
-The middle of the screen is a placeholder: "Floor plan: coming later". Please keep the space for it. DESIGN.md says what it will have to do.
-
 ## Pictures
 
-The building is the made-up sample house of openbuildingcode.ca. The plan is made up too. The sample house was written from an IFC file, not from Revit, so its types read "IfcWall" and "IfcWindow".
+Two made-up projects are in the web page: **Harbour Street Walk-up**, a four-storey building with four firms (`?project=harbour-street`, files and script in [harbour-street](harbour-street)), and the small sample house of openbuildingcode.ca, which opens without a parameter.
 
 | Picture | Shows |
 |---|---|
-| [1-plan.png](pictures/1-plan.png) | The start: elements coloured by how much is filled, LOD and share filled at each milestone |
-| [2-category.png](pictures/2-category.png) | One category: the parameters to fill, then the elements, worst first |
-| [3-element.png](pictures/3-element.png) | One element: over time, value by value, and its building code checks |
-| [4-code-needs-information.png](pictures/4-code-needs-information.png) | Building code: the facts to fill in, the most useful first |
-| [5-code-one-fact.png](pictures/5-code-one-fact.png) | One missing fact and the elements it concerns |
-| [6-light.png](pictures/6-light.png) | Light theme |
-| [7-light-parameter.png](pictures/7-light-parameter.png) | One parameter: filled or missing on each element |
-| [8-light-rules.png](pictures/8-light-rules.png) | The model rules of the plan |
+| [0-whole.webp](pictures/0-whole.webp) | The whole screen |
+| [1-start.webp](pictures/1-start.webp) | The milestones, one row per firm |
+| [2-parameter.webp](pictures/2-parameter.webp) | One missing value on the floor plan and in the list |
+| [3-code.webp](pictures/3-code.webp) | Building code: one failed check |
+| [4-level.webp](pictures/4-level.webp) | Each firm on each floor |
+| [5-dark.webp](pictures/5-dark.webp) | Dark theme |
+| [phone.webp](pictures/phone.webp) | On a phone |
+
+## Shared files
+
+`view.js`, `view.css` and `floor-plan.js` are the screen itself. They live in `vim-flex/ComplianceDashboard/`; the web page carries copies. Change them there, then run `node vim-flex/tools/sync_engine.js` (CI fails if a copy differs). Each place has its own `app.js`, which talks to its 3D viewer.
 
 ## Run the web page
 
@@ -43,7 +42,9 @@ To check another model, from the `web` folder, with `npm install vim-format` don
 node build.cjs site/model.vim <requirement file.json> <openbep folder> <openbuildingcode folder> "Building name" "plan name" [organized levels.json]
 ```
 
-`example-plan.openbep.json` is the plan in the pictures. Open it in the Builder and save its requirement file on the last step.
+`OUT=site/<folder>` writes a project of its own, opened with `?project=<folder>`. `FIRMS=<firms.json>` adds the firms.
+
+`example-plan.openbep.json` is the sample house's plan. Open it in the Builder and save its requirement file on the last step.
 
 ## Run it in VIM Flex
 
@@ -66,13 +67,20 @@ A model often has levels that are not floors: landings, tops of walls. The dashb
 
 The dashboard only reads the result. It does not work out which level an element should be on.
 
+## Firms
+
+The requirement file does not say which firm models which element. A firms file does. Open it in VIM Flex with the same button as the plan. The first line that fits an element decides; `type` is optional and matches the start of the type name (see `vim-flex/ComplianceDashboard/firms.js`). An example is [harbour-street/firms.json](harbour-street/firms.json).
+
+With it, every score splits by firm, and the project is on target only when all its firms are.
+
 ## Known limits
 
 - One model at a time.
 - The building code check runs on models of up to 20,000 elements. Part 9 is for houses and small buildings.
 - Rules that no single Revit parameter can answer are listed as "Asked for, not counted". They do not lower the score.
 - The building code reader knows Revit's English parameter names only.
-- This version without floor plans was tested against a stand-in for VIM Flex. The version it comes from ran in VIM Flex 1.5.9.1.
+- This version was tested against a stand-in for VIM Flex (`vim-flex/test/test_dashboard_flex.js`). The version it comes from ran in VIM Flex 1.5.9.1.
+- Doors are drawn on the floor plan without their swing: the `.vim` file does not say which way they open.
 
 ## Where the code comes from
 

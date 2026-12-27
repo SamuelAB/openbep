@@ -5,36 +5,39 @@
 | Part | Question |
 |---|---|
 | Two tabs, top right | How far is this model from the plan, and from the code? |
-| Milestone strip, bottom | What is due when, at what LOD, and are we there? |
+| Milestone strip, bottom | What is due when, and which firm is there? One row per firm. |
 | 3D view | Where in the building? |
 | Side panel | What exactly is missing, and on which elements? |
-| Floor plan (later) | Where on the floor? |
+| Floor plan, middle | Where on the floor? |
 
 ## Layout
 
-3D view on the left, floor plan in the middle, side panel on the right, milestones in a strip under the views. On a phone everything stacks.
+3D view on the left, floor plan in the middle, side panel on the right, milestones in a strip under the views. On a phone everything stacks and the milestones scroll sideways.
 
 ## Time comes first
 
 A plan asks for more at each milestone, so one score means nothing without a date.
 
-- The strip shows each milestone: name, date, LOD, share filled, target. The page opens on the next one due.
+- The strip shows each milestone: name, date, share filled, target. The page opens on the next one due.
+- With a firms file, the strip has one row per firm. The headline says how many firms are under the target: a project is on target only when all its firms are, whatever the average.
+- Values due at an earlier milestone and still missing are said on the first page.
 - **Timeline** is the first list: one row per category, one column per milestone. Each cell has the LOD asked for and the share filled today. A click opens that category at that milestone.
 - An element's own page starts with **Over time**: values filled of values asked for, at each milestone.
 - Final design has three steps: 50 % asks what code review, energy and coordination need. 90 % adds cost and quantities. 100 % adds the chosen products, finishes and operation.
 
 ## Colours
 
-- Green: meets the milestone's target. Yellow: at least half of the target. Red: under half. Grey: nothing asked.
-- In one parameter: green filled, red missing.
+- An element that meets the target has no colour: grey on the plan, see-through in 3D. Only what needs work is coloured: yellow is close, orange is halfway, red is far.
+- Green is only used for a firm or a check that passes.
+- In one parameter: grey filled, orange missing.
 - Building code: red failed, yellow needs information, green passed, grey check by hand.
 - The legend always shows the words and the counts. Colour is never the only sign.
-- The same colour is used in 3D, in the lists and later on the floor plan.
+- The same colour is used in 3D, in the lists and on the floor plan.
 
 ## Building code tab
 
-- Opens on **Needs information**, not on Failed. On a design in progress that is the longest list, and the one the user can act on.
-- The first list is the missing facts, sorted by how many checks each would decide ("14 things to fill in the model would decide 29 checks"). It names the parameter to fill where there is one.
+- Opens on **Failed** when a check failed, otherwise on **Needs information**.
+- In Needs information, the first list is the missing facts, sorted by how many checks each would decide ("14 things to fill in the model would decide 29 checks"). It names the parameter to fill where there is one.
 - Under it, the same checks by rule, with the article number, the rule in plain words, the measured value and the value needed.
 - A guard rule lights the railing, not the whole stair.
 
@@ -43,8 +46,9 @@ A plan asks for more at each milestone, so one score means nothing without a dat
 - Clicking a row, or the element in 3D, does the same thing: the element is shown alone, the camera goes to it, and the panel opens its page.
 - "Show the whole building" is always there while something is picked.
 
-## The floor plan, when it comes
+## The floor plan
 
+- Cut from the model itself, 1.2 m above each level. Ducts, lights and the like are drawn over it with **Overhead**.
 - Same colours as 3D, for the same milestone or the same rule.
 - A click on an element in the plan selects it in 3D and in the panel, and the reverse.
 - Picking an element goes to its floor, zooms to it and outlines it.

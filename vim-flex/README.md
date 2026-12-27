@@ -1,6 +1,6 @@
 # OpenBEP in VIM Flex
 
-Two workflows are here: `OpenBEP/`, described below, and `ComplianceDashboard/`, which reads the requirement file directly and adds the milestones and the building code. See [docs/compliance-dashboard](../docs/compliance-dashboard/README.md).
+Two workflows are here: `OpenBEP/`, described below, and `ComplianceDashboard/`, which reads the requirement file directly and adds the milestones, the firms, floor plans and the building code. See [docs/compliance-dashboard](../docs/compliance-dashboard/README.md).
 
 `OpenBEP/` is a workflow for VIM Flex (VIM's desktop viewer for Revit models). It shows how far a model is from the BIM plan, inside VIM Flex, on the model itself:
 

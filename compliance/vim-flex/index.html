@@ -49,35 +49,50 @@ button,select,input{font:inherit;color:inherit}
 .btn.pri:disabled{opacity:.5;cursor:not-allowed}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;margin-top:16px}
 
-.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:10px;background:var(--warn-soft);color:var(--warn);vertical-align:3px;margin-left:8px}
-.demo{margin-top:16px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
-.demo iframe{display:block;width:100%;height:min(820px,88vh);border:0}
-.demo .cap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.demo .phone{display:none}.narrow{display:none}
-.demo .phone img{display:block;width:100%;height:auto}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
-.gal figure{margin:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
-.gal a{display:block}.gal img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;background:var(--sunk)}
-.gal figcaption{padding:8px 10px;font-size:13px}.gal figcaption b{display:block}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.4fr);align-items:center;gap:8px;margin-top:14px}
-.flow .b{border:1px solid var(--line2);border-radius:var(--r-md);padding:10px 12px;background:var(--surface)}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:1px 9px;border-radius:10px;background:var(--warn-soft);color:var(--warn);vertical-align:4px;margin-left:10px}
+.lead .t{font-size:clamp(24px,3.4vw,34px);line-height:1.15;letter-spacing:-.01em}
+.lead{max-width:800px;padding:28px 0 4px}.lead p{font-size:16px}
+section.s{margin-top:52px}
+section.s>h2{font-size:22px;letter-spacing:-.005em}section.s>p{margin:6px 0 0;max-width:760px;color:var(--muted);font-size:15px}
+/* the demo uses the whole screen, wider than the text */
+.demo{width:min(1560px,calc(100vw - 32px));margin:22px 0 0 50%;transform:translateX(-50%);border:1px solid var(--line2);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+.demo .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.demo .bar .btn:last-child{margin-left:auto}
+.pick{display:flex;gap:1px;padding:1px;background:var(--line2);border-radius:var(--r-sm)}
+.pick button{border:0;background:var(--surface);padding:0 14px;min-height:var(--ctl);cursor:pointer;font-size:13px}
+.pick button:first-child{border-radius:3px 0 0 3px}.pick button:last-child{border-radius:0 3px 3px 0}
+.pick button[aria-pressed=true]{background:var(--accent-soft);font-weight:500}
+.demo .what{font-size:13px;color:var(--muted)}
+.demo iframe{display:block;width:100%;height:min(860px,90vh);border:0}
+.demo .phone{display:none}.demo .phone img{display:block;width:100%;height:auto}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px;margin:18px 0 0;padding:0;list-style:none;counter-reset:t}
+.try li{counter-increment:t;position:relative;padding-left:34px;font-size:14px;color:var(--muted)}.try b{display:block;color:var(--ink)}
+.try li::before{content:counter(t);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
+.feat{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px 32px;align-items:center;margin-top:28px}
+.feat img,.gal img{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:var(--r-md)}
+.feat h3{font-size:19px;line-height:1.3}.feat p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.feat.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}.feat.flip>div{order:-1}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.277fr);gap:14px;margin-top:32px;align-items:start}
+.gal figure{margin:0}.gal figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.5fr);align-items:center;gap:8px;margin-top:18px}
+.flow .b{border:1px solid var(--line2);border-radius:var(--r-md);padding:12px 14px;background:var(--surface)}
 .flow .b b{display:block}.flow .b span{font-size:13px;color:var(--muted)}
 .flow .two{display:grid;gap:8px}
 .flow .ar{text-align:center;color:var(--faint);font-size:20px}
-.screen{display:grid;grid-template-columns:1.3fr 1fr .9fr;grid-template-rows:auto auto;gap:6px;margin-top:8px}
-.screen div{border:1px dashed var(--line2);border-radius:var(--r-sm);padding:6px 8px;font-size:12px;background:var(--sunk)}
-.screen .s3{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
-.screen .ms{grid-column:1 / 3}
-.screen .soon{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
-.grid .c{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;background:var(--surface)}
-.grid .c h3{font-size:14px;margin-bottom:4px}.grid .c p{margin:0;font-size:13px;color:var(--muted)}
-.how{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.how h3{font-size:14px;margin:0 0 4px}.how ol,.how ul{margin:6px 0 0;padding-left:18px}
+.screen{display:grid;grid-template-columns:1fr 1fr .9fr;gap:5px;margin-top:8px}
+.screen div{border-radius:var(--r-sm);padding:8px;font-size:12px;background:var(--sunk);min-height:52px}
+.screen .s3{background:var(--accent-soft)}.screen .side{grid-column:3;grid-row:1 / 3}.screen .ms{grid-column:1 / 3;min-height:0}
+dl.own{margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+dl.own div{padding:12px 0;border-top:1px solid var(--line2)}dl.own dt{font-weight:700;font-size:15px}dl.own dd{margin:2px 0 0;color:var(--muted)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:14px}
+.how h3{font-size:15px}.how ol,.how ul{margin:6px 0 0;padding-left:18px}.how li{margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 @media (max-width:860px){
-  .demo iframe{display:none}.demo .phone{display:block}.wide{display:none}.narrow{display:inline}
+  .demo iframe,.pick{display:none}.demo .phone{display:block}
+  .demo .bar .btn:last-child{margin-left:0}.btn{min-height:44px}
+  .try,.feat,.feat.flip,dl.own,.how{grid-template-columns:minmax(0,1fr)}.feat.flip>div{order:0}
+  .gal{grid-template-columns:minmax(0,1fr)}.gal figure:last-child{display:none}
   .flow{grid-template-columns:minmax(0,1fr)}.flow .ar{transform:rotate(90deg)}
-  .how{grid-template-columns:1fr}
   .top nav{margin-left:0}
 }
 </style>
@@ -96,87 +111,123 @@ button,select,input{font:inherit;color:inherit}
 
 <main class="wrap">
   <div class="lead">
-    <div class="t">The plan, checked on the model itself<span class="pill">Preview</span></div>
-    <p>One screen for the BIM execution plan and the building code. It shows what is due at each milestone, every value still missing, and where it is in the building. It runs in VIM Flex, VIM's desktop viewer for Revit models, and the same screen runs in the browser. It is built on VIM Flex's open workflows, so a firm or an owner can change it to fit a project.</p>
+    <div class="t">See what the plan still needs, on the model itself<span class="pill">Preview</span></div>
+    <p>One screen checks a model against its BIM execution plan and the building code: which firm is short, on which floor, and which elements to open in Revit. It is made for VIM Flex, VIM's desktop viewer for Revit models, and the same screen runs here in the browser.</p>
   </div>
 
   <section class="demo" aria-labelledby="demot">
     <h2 id="demot" style="position:absolute;left:-9999px">Live demo</h2>
-    <iframe src="../../docs/compliance-dashboard/web/site/" title="Compliance dashboard, live demo on the sample house" loading="lazy"></iframe>
-    <a class="phone" href="../../docs/compliance-dashboard/web/site/"><img src="../../docs/compliance-dashboard/pictures/1-plan.png" alt="The compliance dashboard: the sample house in 3D, coloured by how much of the plan is filled, with the milestones below and the side panel" width="1500" height="900"></a>
-    <div class="cap"><span><span class="wide">Live, in this page:</span><span class="narrow">A picture of the live demo, which needs a wider screen:</span> a made-up sample house and plan, checked against the plan and the National Building Code 2020, Part 9. Click a milestone, a category or an element. The floor plan comes later.</span><a class="btn" href="../../docs/compliance-dashboard/web/site/">Open full screen</a></div>
+    <div class="bar">
+      <div class="pick" role="group" aria-label="Project"><button type="button" aria-pressed="true" data-p="harbour-street">Four-storey building</button><button type="button" aria-pressed="false" data-p="">Small house</button></div>
+      <span class="what" id="whatp">Harbour Street Walk-up: shop, cafe and flats, 1,053 elements, four firms. A made-up project.</span>
+      <a class="btn" id="full" href="../../docs/compliance-dashboard/web/site/?project=harbour-street">Open full screen</a>
+    </div>
+    <iframe src="../../docs/compliance-dashboard/web/site/?project=harbour-street" title="Compliance dashboard, live demo" loading="lazy"></iframe>
+    <a class="phone" href="../../docs/compliance-dashboard/web/site/?project=harbour-street"><img src="../../docs/compliance-dashboard/pictures/phone.webp" alt="The compliance dashboard on a phone: the two scores, the milestones, and which firms are under the target" width="780" height="1688"></a>
+  </section>
+  <ol class="try">
+    <li><b>Click MECH, the mechanical engineer</b>Their elements stay, the rest of the building turns to glass.</li>
+    <li><b>Click a value that is missing</b>The list, the 3D view and the floor plan show the same elements.</li>
+    <li><b>Copy the Revit IDs</b>Paste them into Select by ID in Revit and fill the values.</li>
+  </ol>
+
+  <section class="s" aria-labelledby="whatt">
+    <h2 id="whatt">What it answers</h2>
+    <div class="feat">
+      <a href="../../docs/compliance-dashboard/pictures/1-start.webp"><img src="../../docs/compliance-dashboard/pictures/1-start.webp" alt="Five milestones side by side with one row per firm: at Final design 50 %, the architect and the structural engineer are over the target, the mechanical and electrical engineers under it" loading="lazy" width="1050" height="216"></a>
+      <div><h3>Are we on time, and who is not?</h3><p>Each milestone asks for more, so the screen always says which one it counts for. Every firm has its own row. A project is on target only when all its firms are.</p></div>
+    </div>
+    <div class="feat flip">
+      <a href="../../docs/compliance-dashboard/pictures/2-parameter.webp"><img src="../../docs/compliance-dashboard/pictures/2-parameter.webp" alt="One missing value: the 174 mechanical elements with no System served, on the ground floor plan, grouped by type in the panel" loading="lazy" width="1000" height="630"></a>
+      <div><h3>What is missing, and where?</h3><p>Here, 174 ducts, pipes and machines do not say which system they serve. They are lit in 3D and on the plan, grouped by type, with their Revit IDs ready to copy.</p></div>
+    </div>
+    <div class="feat">
+      <a href="../../docs/compliance-dashboard/pictures/3-code.webp"><img src="../../docs/compliance-dashboard/pictures/3-code.webp" alt="Building code: one failed check, a bedroom with no smoke alarm, hatched in red on the floor plan" loading="lazy" width="1000" height="630"></a>
+      <div><h3>Does it meet the building code?</h3><p>The same model against the National Building Code of Canada 2020, Part 9. A second-floor bedroom has no smoke alarm, and the plan shows which one. When the model does not say enough to decide, the check says what to fill in.</p></div>
+    </div>
+    <div class="gal">
+      <figure><a href="../../docs/compliance-dashboard/pictures/4-level.webp"><img src="../../docs/compliance-dashboard/pictures/4-level.webp" alt="Each firm on each floor, in per cent filled" loading="lazy" width="1500" height="900"></a><figcaption>Each firm on each floor</figcaption></figure>
+      <figure><a href="../../docs/compliance-dashboard/pictures/5-dark.webp"><img src="../../docs/compliance-dashboard/pictures/5-dark.webp" alt="The same screen in the dark theme" loading="lazy" width="1500" height="900"></a><figcaption>In VIM Flex's dark colours</figcaption></figure>
+      <figure><a href="../../docs/compliance-dashboard/pictures/phone.webp"><img src="../../docs/compliance-dashboard/pictures/phone.webp" alt="The dashboard on a phone" loading="lazy" width="780" height="1688"></a><figcaption>On a phone</figcaption></figure>
+    </div>
+    <p class="note" style="margin-top:14px">An element that meets the target is grey or see-through, so only what needs work has a colour: yellow is close, orange is halfway, red is far. The words and the counts are always next to the colours.</p>
   </section>
 
-  <section class="card" aria-labelledby="whatt">
-    <h2 id="whatt">What it shows</h2>
-    <p class="note" style="margin:4px 0 0">Time comes first: a plan asks for more at each milestone, so the screen always says which one it counts for. Green meets the milestone's target, yellow is at least half of it, red is under half. The words and counts are always there next to the colours.</p>
-    <div class="gal"><figure><a href="../../docs/compliance-dashboard/pictures/1-plan.png"><img src="../../docs/compliance-dashboard/pictures/1-plan.png" alt="The start: Elements coloured by how much of the plan is filled; LOD and share filled at each milestone." loading="lazy" width="1500" height="900"></a><figcaption><b>The start</b>Elements coloured by how much of the plan is filled; LOD and share filled at each milestone.</figcaption></figure><figure><a href="../../docs/compliance-dashboard/pictures/2-category.png"><img src="../../docs/compliance-dashboard/pictures/2-category.png" alt="One category: The parameters to fill, then its elements, worst first." loading="lazy" width="1500" height="900"></a><figcaption><b>One category</b>The parameters to fill, then its elements, worst first.</figcaption></figure><figure><a href="../../docs/compliance-dashboard/pictures/3-element.png"><img src="../../docs/compliance-dashboard/pictures/3-element.png" alt="One element: Over time, value by value, and its building code checks." loading="lazy" width="1500" height="900"></a><figcaption><b>One element</b>Over time, value by value, and its building code checks.</figcaption></figure><figure><a href="../../docs/compliance-dashboard/pictures/4-code-needs-information.png"><img src="../../docs/compliance-dashboard/pictures/4-code-needs-information.png" alt="Building code: The facts to fill in the model, the ones that decide the most checks first." loading="lazy" width="1500" height="900"></a><figcaption><b>Building code</b>The facts to fill in the model, the ones that decide the most checks first.</figcaption></figure><figure><a href="../../docs/compliance-dashboard/pictures/5-code-one-fact.png"><img src="../../docs/compliance-dashboard/pictures/5-code-one-fact.png" alt="One missing fact: And the elements it concerns, lit in 3D." loading="lazy" width="1500" height="900"></a><figcaption><b>One missing fact</b>And the elements it concerns, lit in 3D.</figcaption></figure><figure><a href="../../docs/compliance-dashboard/pictures/7-light-parameter.png"><img src="../../docs/compliance-dashboard/pictures/7-light-parameter.png" alt="One parameter: Filled or missing on each element (light theme)." loading="lazy" width="1500" height="900"></a><figcaption><b>One parameter</b>Filled or missing on each element (light theme).</figcaption></figure><figure><a href="../../docs/compliance-dashboard/pictures/8-light-rules.png"><img src="../../docs/compliance-dashboard/pictures/8-light-rules.png" alt="Model rules: The plan's rules on the model as a whole: pass, fail or not measured." loading="lazy" width="1500" height="900"></a><figcaption><b>Model rules</b>The plan's rules on the model as a whole: pass, fail or not measured.</figcaption></figure><figure><a href="../../docs/compliance-dashboard/pictures/6-light.png"><img src="../../docs/compliance-dashboard/pictures/6-light.png" alt="Light theme: The same screen in VIM Flex's light theme." loading="lazy" width="1500" height="900"></a><figcaption><b>Light theme</b>The same screen in VIM Flex's light theme.</figcaption></figure></div>
-  </section>
-
-  <section class="card" aria-labelledby="flowt">
-    <h2 id="flowt">One check, two places</h2>
-    <p class="note" style="margin:4px 0 0">The plan written on openbep.com is checked the same way wherever the model is opened. Both places use OpenBEP's own checking code, so they give the BEP Builder's numbers.</p>
+  <section class="s" aria-labelledby="flowt">
+    <h2 id="flowt">One plan, checked the same way in two places</h2>
+    <p>Both places use OpenBEP's own checking code, so they count the way the BEP Builder does.</p>
     <div class="flow">
-      <div class="b"><b>BEP Builder</b><span>The plan: element types, values asked at each milestone, targets, LOD. Saved as a requirement file.</span></div>
+      <div class="b"><b>BEP Builder</b><span>The plan: element types, the values asked at each milestone, targets, LOD. Saved as a requirement file.</span></div>
       <div class="ar" aria-hidden="true">→</div>
       <div class="two">
         <div class="b"><b>In VIM Flex</b><span>Open the .vim, then the requirement file. Checked on your computer.</span></div>
-        <div class="b"><b>In the browser</b><span>On <a href="../check/">Check your own model</a>, or this page's demo. Nothing is uploaded.</span></div>
+        <div class="b"><b>In the browser</b><span>This page's demo. For your own model, use <a href="../check/">Check your own model</a>: nothing is uploaded.</span></div>
       </div>
       <div class="ar" aria-hidden="true">→</div>
       <div class="b"><b>The same screen</b>
-        <div class="screen" aria-label="Screen layout">
-          <div class="s3">3D model</div><div class="soon">2D floor plan (coming)</div><div style="grid-column:3;grid-row:1 / 3">Side panel: what is missing, on which elements</div>
-          <div class="ms">Milestones: due date, LOD, share filled, target</div>
+        <div class="screen">
+          <div class="s3">3D model</div><div class="s3">Floor plan, cut from the model</div><div class="side">What is missing, on which elements</div>
+          <div class="ms">Milestones, one row per firm</div>
         </div>
       </div>
     </div>
-    <p class="note" style="margin:10px 0 0">Over time, the results of each export go to the <a href="../">compliance dashboard</a>, which shows which firm is behind and what is overdue. The 3D view in the browser is VIM's open viewer (<a href="https://github.com/vimaec/vim-web">vim-web</a>, MIT).</p>
+    <p class="note" style="margin-top:12px">Over time, the results of each export go to the <a href="../">compliance dashboard</a>, which shows which firm is behind and what is overdue. The 3D view in the browser is VIM's open viewer (<a href="https://github.com/vimaec/vim-web">vim-web</a>, MIT).</p>
   </section>
 
-  <section class="card" aria-labelledby="mint">
-    <h2 id="mint">Make it yours</h2>
-    <p class="note" style="margin:4px 0 0">A VIM Flex workflow is a web page that VIM Flex runs next to the 3D view. Change it and VIM Flex shows the change.</p>
-    <div class="grid">
-      <div class="c"><h3>Your plan</h3><p>Any requirement file the BEP Builder saves: your element types, your milestones and targets, your LOD. Nothing in the workflow is written for one project.</p></div>
-      <div class="c"><h3>Your rules</h3><p>The building code part uses the rules of <a href="https://openbuildingcode.ca">openbuildingcode.ca</a>. They are kept apart from the screen, so another rule set can take their place.</p></div>
-      <div class="c"><h3>Your screen</h3><p>Plain HTML and JavaScript using VIM Flex's own components. Add a tab, change the colours, the groupings or the words. The design notes say what each part is for.</p></div>
-      <div class="c"><h3>Your levels</h3><p>Models often have levels that are not floors. An organized levels file puts each element on the floor you choose.</p></div>
-      <div class="c"><h3>Your AI</h3><p>VIM Flex has an MCP server: Claude can query the model, read the OpenBEP workflow's results and, in Developer Mode, edit a workflow's pages for you.</p></div>
-      <div class="c"><h3>Your exports</h3><p>The OpenBEP workflow writes one line per element for Excel or Power BI, keyed on the Revit element ID and the model.</p></div>
+  <section class="s" aria-labelledby="behindt">
+    <h2 id="behindt">The plan behind the demo</h2>
+    <p>Harbour Street is a made-up project with a full BIM execution plan: four firms, five milestones, and values left empty on purpose in each firm's part. Open the plan and change it, or take the files and check them yourself.</p>
+    <div class="acts">
+      <a class="btn pri" href="../../app/bep-builder.html?plan=/docs/compliance-dashboard/harbour-street/harbour-street.openbep.json">Open the plan in the BEP Builder</a>
+      <a class="btn" href="../../docs/compliance-dashboard/web/site/harbour-street/model.vim" download="harbour-street.vim">Model (.vim)</a>
+      <a class="btn" href="../../docs/compliance-dashboard/harbour-street/requirements.json" download="harbour-street-requirements.json">Requirement file</a>
+      <a class="btn" href="../../docs/compliance-dashboard/harbour-street/firms.json" download="harbour-street-firms.json">Firms file</a>
     </div>
   </section>
 
-  <section class="card" aria-labelledby="gett">
+  <section class="s" aria-labelledby="mint">
+    <h2 id="mint">Make it yours</h2>
+    <p>A VIM Flex workflow is a web page that VIM Flex runs next to the 3D view. A firm or an owner can change any part of it.</p>
+    <dl class="own">
+      <div><dt>Your plan</dt><dd>Any requirement file the BEP Builder saves, with your element types, milestones, targets and LOD.</dd></div>
+      <div><dt>Your firms</dt><dd>A short file says who models what, by category or type. Every score then splits by firm.</dd></div>
+      <div><dt>Your levels</dt><dd>Models often have levels that are not floors. An organized levels file puts each element on the floor you choose.</dd></div>
+      <div><dt>Your rules</dt><dd>The code rules come from <a href="https://openbuildingcode.ca">openbuildingcode.ca</a> and are kept apart from the screen, so another rule set can take their place.</dd></div>
+      <div><dt>Your screen</dt><dd>Plain HTML and JavaScript. Change the lists, the colours or the words.</dd></div>
+      <div><dt>Your AI</dt><dd>VIM Flex has an MCP server: Claude can query the model and, in Developer Mode, edit a workflow's pages for you.</dd></div>
+    </dl>
+  </section>
+
+  <section class="s" aria-labelledby="gett">
     <h2 id="gett">Try it in VIM Flex</h2>
-    <div class="how" style="margin-top:10px">
+    <div class="how">
       <div>
-        <h3>Compliance (checks in VIM Flex)</h3>
+        <h3>Compliance: this screen</h3>
         <ol>
           <li>Copy the folder <a href="https://github.com/SamuelAB/openbep/tree/main/vim-flex/ComplianceDashboard">vim-flex/ComplianceDashboard</a> into the user workflows folder that <b>Workflows › Manage Workflows</b> shows, then restart VIM Flex.</li>
-          <li>Open a model, then <b>Model Checks › Compliance</b>, then <b>Open the plan</b> and pick the requirement file from the BEP Builder's last step.</li>
+          <li>Open a model, then <b>Model Checks › Compliance</b>.</li>
+          <li>Press <b>Open the plan</b> and pick the requirement file from the BEP Builder's last step. Open a firms file the same way.</li>
         </ol>
       </div>
       <div>
-        <h3>OpenBEP compliance (results from openbep.com)</h3>
+        <h3>OpenBEP compliance: results from openbep.com</h3>
         <ol>
           <li>Check your model on <a href="../check/">Check your own model</a> and press <b>Results for VIM Flex</b>.</li>
-          <li>Install the <a href="https://github.com/SamuelAB/openbep/tree/main/vim-flex/OpenBEP">vim-flex/OpenBEP</a> workflow the same way, open the same .vim, then <b>Open results…</b>.</li>
+          <li>Install the <a href="https://github.com/SamuelAB/openbep/tree/main/vim-flex/OpenBEP">vim-flex/OpenBEP</a> workflow the same way.</li>
+          <li>Open the same .vim, then <b>Open results…</b>. It also writes a table for Excel or Power BI.</li>
         </ol>
       </div>
     </div>
-    <p class="note" style="margin:12px 0 0">User workflows need a VIM Flex Pro licence. The design notes and the web version are in <a href="https://github.com/SamuelAB/openbep/tree/main/docs/compliance-dashboard">docs/compliance-dashboard</a>.</p>
-  </section>
-
-  <section class="card" aria-labelledby="nextt">
-    <h2 id="nextt">Where it is going</h2>
-    <ul style="margin:8px 0 0;padding-left:18px">
-      <li><b>One way to check a plan</b>, the same in the browser and in VIM Flex, from the first model to handover.</li>
-      <li><b>2D and 3D together</b>: floor plans in the same colours, a click on either selects the element in both.</li>
-      <li><b>Over time</b>: each export becomes a version on the compliance dashboard, element by element.</li>
-    </ul>
-    <p class="note" style="margin:10px 0 0">Limits today: one model at a time; the building code part is NBC 2020 Part 9 (houses and small buildings), up to 20,000 elements, and reads Revit's English parameter names. OpenBEP writes the plan; it does not certify models.</p>
+    <p class="note" style="margin-top:14px">User workflows need a VIM Flex Pro licence. This version of Compliance has been tested against a stand-in for VIM Flex, not yet in VIM Flex itself. It checks one model at a time. The building code part is for houses and small buildings, up to 20,000 elements, and reads Revit's English parameter names. OpenBEP writes the plan; it does not certify models. Design notes: <a href="https://github.com/SamuelAB/openbep/tree/main/docs/compliance-dashboard">docs/compliance-dashboard</a>.</p>
   </section>
 </main>
+<script>
+(() => { const site = '../../docs/compliance-dashboard/web/site/', frame = document.querySelector('.demo iframe'), WHAT = {
+  'harbour-street': 'Harbour Street Walk-up: shop, cafe and flats, 1,053 elements, four firms. A made-up project.',
+  '': 'Sample house: one plan for the whole model, with no firms file. A made-up project.' };
+  document.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') return;
+    document.querySelectorAll('.pick button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const u = site + (b.dataset.p ? '?project=' + b.dataset.p : ''); frame.src = u; document.getElementById('full').href = u; document.getElementById('whatp').textContent = WHAT[b.dataset.p]; })); })();
+</script>
 <script src="../../assets/langlinks.js" defer></script>
 </html>

@@ -1,0 +1,2717 @@
+{
+ "readme": "How complete each firm's Revit model of the Harbour Street Walk-up is on 2026-12-27, for the model generator. One entry per element type that is on in requirements.json, with its main Revit category (walls are one category split three ways by the wall type's Function). 'weight' is the rough percentage of the category's elements of that type; 'state' is done, partial or empty. 'fill' is keyed by the exact revitParameter name of requirements.json: 'share' is the fraction of the category's elements that hold a real value (one that passes the requirement's valueRule), 'wrong' the further fraction that holds a placeholder such as TBD (it does not count as filled), and the rest are blank. Fill 'done' types first, then 'partial', and leave 'empty' types blank or wrong; for a type-scope parameter round to whole types. A two-parameter requirement (Insulation Type + Insulation Thickness) lists both names, with value pairs in the same order. 'notCheckable' lists what the plan asks that no single Revit parameter can answer; nothing needs to be filled for it. 'expected' is the score this profile should give, by the score rule of requirements.json.",
+ "date": "2026-12-27",
+ "plan": "Harbour Street Walk-up (made-up project)",
+ "planFingerprint": "FC5B1E0F996F",
+ "elementTypes": [
+  {
+   "elementType": "light_fixture",
+   "name": "Light fixtures",
+   "revitCategory": "Lighting Fixtures",
+   "revitCategoryId": "OST_LightingFixtures",
+   "firm": "ELEC",
+   "lod": {
+    "prelim100": "200",
+    "final50": "200",
+    "final90": "200",
+    "final100": "200"
+   },
+   "types": [
+    {
+     "type": "L1 - LED downlight 150 dia.",
+     "weight": 35,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "L2 - LED surface corridor fixture 1200",
+     "weight": 15,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "L3 - Exit sign, LED, battery",
+     "weight": 8,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "L4 - Emergency battery unit, twin head",
+     "weight": 6,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "Generic",
+     "weight": 36,
+     "state": "empty",
+     "note": "Imported with the architect's reflected ceiling plan"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 0.64,
+     "values": [
+      "L1 - LED downlight 150 dia.",
+      "L2 - LED surface corridor fixture 1200",
+      "L3 - Exit sign, LED, battery",
+      "L4 - Emergency battery unit, twin head"
+     ],
+     "scope": "type",
+     "wrong": 0.36,
+     "wrongValue": "Generic"
+    },
+    "OB_Luminaire_EmergencyLightingType": {
+     "share": 0.14,
+     "values": [
+      "EMERGENCYEXITLIGHT",
+      "SAFETYLIGHT"
+     ],
+     "scope": "type"
+    }
+   },
+   "notCheckable": [],
+   "expected": {
+    "prelim100": 39,
+    "final50": 39,
+    "final90": 39,
+    "final100": 39
+   }
+  },
+  {
+   "elementType": "door",
+   "name": "Doors",
+   "revitCategory": "Doors",
+   "revitCategoryId": "OST_Doors",
+   "firm": "ARCH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "D1 - Suite entry 915x2134, solid core, 20 min",
+     "weight": 14,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "D2 - Interior flat door 813x2032, hollow core",
+     "weight": 52,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "D3 - Exit stair door 915x2134, hollow metal, 45 min",
+     "weight": 8,
+     "state": "partial",
+     "note": "Rating typed, hardware not chosen"
+    },
+    {
+     "type": "D4 - Service room door 915x2134, hollow metal",
+     "weight": 8,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "D5 - Cafe and shop entrance, aluminium, glazed",
+     "weight": 4,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "D6 - Closet bifold 1220x2032",
+     "weight": 12,
+     "state": "empty",
+     "note": "Family swapped in last week"
+    },
+    {
+     "type": "Standard",
+     "weight": 2,
+     "state": "empty",
+     "note": "Placeholder type name on two basement doors"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 0.98,
+     "values": [
+      "D1 - Suite entry 915x2134, solid core, 20 min",
+      "D2 - Interior flat door 813x2032, hollow core",
+      "D3 - Exit stair door 915x2134, hollow metal, 45 min",
+      "D4 - Service room door 915x2134, hollow metal",
+      "D5 - Cafe and shop entrance, aluminium, glazed",
+      "D6 - Closet bifold 1220x2032"
+     ],
+     "scope": "type",
+     "wrong": 0.02,
+     "wrongValue": "Standard"
+    },
+    "OB_Door_WidthClear": {
+     "share": 0.52,
+     "values": [
+      "850",
+      "760",
+      "865"
+     ],
+     "scope": "instance"
+    },
+    "Width": {
+     "share": 1.0,
+     "values": [
+      "915",
+      "813",
+      "1220"
+     ],
+     "scope": "type"
+    },
+    "Height": {
+     "share": 1.0,
+     "values": [
+      "2134",
+      "2032"
+     ],
+     "scope": "type"
+    },
+    "Mark": {
+     "share": 0.8,
+     "values": [
+      "001",
+      "002",
+      "101",
+      "101A",
+      "201",
+      "201A",
+      "301",
+      "ST1-1",
+      "ST2-3"
+     ],
+     "scope": "instance"
+    },
+    "OB_Door_BarrierFree": {
+     "share": 0.14,
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "scope": "type"
+    },
+    "OB_Door_FireExit": {
+     "share": 0.08,
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "scope": "instance"
+    },
+    "OB_Closure_FireProtectionRating_min": {
+     "share": 0.14,
+     "values": [
+      "20",
+      "45",
+      "0"
+     ],
+     "scope": "type",
+     "wrong": 0.08,
+     "wrongValue": "TBD"
+    },
+    "OB_Door_GlazingArea": {
+     "share": 0.04,
+     "values": [
+      "0.45",
+      "1.60",
+      "0.00"
+     ],
+     "scope": "type",
+     "wrong": 0.7,
+     "wrongValue": "TBD"
+    },
+    "Function": {
+     "share": 1.0,
+     "values": [
+      "Interior",
+      "Exterior"
+     ],
+     "scope": "type"
+    },
+    "OB_Door_OperationType": {
+     "share": 0.66,
+     "values": [
+      "SINGLE_SWING_LEFT",
+      "SINGLE_SWING_RIGHT",
+      "DOUBLE_DOOR_SINGLE_SWING",
+      "FOLDING_TO_LEFT"
+     ],
+     "scope": "type"
+    },
+    "HS_KeyingGroup": {
+     "share": 0,
+     "values": [
+      "Suite",
+      "Common",
+      "Service",
+      "Cafe",
+      "Shop"
+     ],
+     "scope": "instance"
+    },
+    "Type Mark": {
+     "share": 0.86,
+     "values": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+     ],
+     "scope": "type"
+    },
+    "OB_Door_HardwareSet": {
+     "share": 0.14,
+     "values": [
+      "HW-01",
+      "HW-02"
+     ],
+     "scope": "type",
+     "wrong": 0.08,
+     "wrongValue": "TBD"
+    },
+    "OB_Door_LeafMaterial": {
+     "share": 0.52,
+     "values": [
+      "Solid core wood",
+      "Hollow core wood",
+      "Hollow metal",
+      "Aluminium and glass"
+     ],
+     "scope": "type"
+    }
+   },
+   "notCheckable": [],
+   "expected": {
+    "prelim100": 88,
+    "final50": 53,
+    "final90": 53,
+    "final100": 53
+   }
+  },
+  {
+   "elementType": "wall_interior",
+   "name": "Interior walls / partitions",
+   "revitCategory": "Walls - Function = Interior",
+   "revitCategoryId": "OST_Walls",
+   "firm": "ARCH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "P1 - 38x89 stud, 13 GWB each side",
+     "weight": 40,
+     "state": "done",
+     "note": "Partitions inside the flats"
+    },
+    {
+     "type": "P2 - 38x140 stud, plumbing wall",
+     "weight": 10,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "S1 - Suite separation, double stud, 2x16 Type X each side",
+     "weight": 22,
+     "state": "done",
+     "note": "Between flats; the assembly the fire and sound ratings depend on"
+    },
+    {
+     "type": "S2 - Corridor wall, 38x140 stud, 16 Type X + resilient channel",
+     "weight": 18,
+     "state": "partial",
+     "note": "Rating waits for the fire separation plan"
+    },
+    {
+     "type": "S3 - Exit stair shaft wall",
+     "weight": 6,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "Interior - 140 partition (temp)",
+     "weight": 4,
+     "state": "empty",
+     "note": "Left over from concept; to be replaced"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "P1 - 38x89 stud, 13 GWB each side",
+      "P2 - 38x140 stud, plumbing wall",
+      "S1 - Suite separation, double stud, 2x16 Type X each side",
+      "S2 - Corridor wall, 38x140 stud, 16 Type X + resilient channel",
+      "S3 - Exit stair shaft wall",
+      "Interior - 140 partition (temp)"
+     ],
+     "scope": "type"
+    },
+    "Area": {
+     "share": 1.0,
+     "values": [
+      "7.2",
+      "11.6",
+      "18.4",
+      "31.2"
+     ],
+     "scope": "instance"
+    },
+    "Width": {
+     "share": 1.0,
+     "values": [
+      "114",
+      "165",
+      "254",
+      "318",
+      "250",
+      "200"
+     ],
+     "scope": "type"
+    },
+    "OB_Assembly_FireCompartmentBoundary": {
+     "share": 0,
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "scope": "type"
+    },
+    "OB_Element_FireResistanceRating_min": {
+     "share": 0.22,
+     "values": [
+      "45",
+      "60",
+      "0"
+     ],
+     "scope": "type",
+     "wrong": 0.24,
+     "wrongValue": "TBD"
+    },
+    "OB_Wall_FramingSpacing": {
+     "share": 0.4,
+     "values": [
+      "400",
+      "600"
+     ],
+     "scope": "type"
+    },
+    "OB_Wall_GypsumType": {
+     "share": 0.22,
+     "values": [
+      "Type X",
+      "Regular",
+      "Moisture resistant"
+     ],
+     "scope": "type"
+    },
+    "Structural Usage": {
+     "share": 1.0,
+     "values": [
+      "Non-bearing",
+      "Bearing",
+      "Shear"
+     ],
+     "scope": "instance"
+    },
+    "OB_Assembly_STC": {
+     "share": 0.22,
+     "values": [
+      "50",
+      "55",
+      "34"
+     ],
+     "scope": "type"
+    },
+    "Type Mark": {
+     "share": 0.72,
+     "values": [
+      "P1",
+      "P2",
+      "S1",
+      "S2",
+      "S3"
+     ],
+     "scope": "type",
+     "wrong": 0.04,
+     "wrongValue": "TBD"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 0.94,
+     "values": [
+      "Softwood, Lumber",
+      "Gypsum Wall Board - Type X"
+     ],
+     "scope": "type",
+     "wrong": 0.04,
+     "wrongValue": "<By Category>"
+    }
+   },
+   "notCheckable": [
+    "Layer build-up",
+    "Material grade / strength"
+   ],
+   "expected": {
+    "prelim100": 98,
+    "final50": 56,
+    "final90": 61,
+    "final100": 61
+   },
+   "where": {
+    "Function": "Interior"
+   }
+  },
+  {
+   "elementType": "wall_exterior",
+   "name": "Exterior walls",
+   "revitCategory": "Walls - Function = Exterior",
+   "revitCategoryId": "OST_Walls",
+   "firm": "ARCH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "E1 - Fibre cement on 38x140 stud, 2nd and 3rd floor",
+     "weight": 55,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "E2 - Brick veneer on 38x140 stud, ground floor",
+     "weight": 30,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "E3 - Parapet wall",
+     "weight": 15,
+     "state": "empty",
+     "note": "Added in December"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "E1 - Fibre cement on 38x140 stud, 2nd and 3rd floor",
+      "E2 - Brick veneer on 38x140 stud, ground floor",
+      "E3 - Parapet wall"
+     ],
+     "scope": "type"
+    },
+    "Function": {
+     "share": 1.0,
+     "values": [
+      "Interior",
+      "Exterior"
+     ],
+     "scope": "type"
+    },
+    "Area": {
+     "share": 1.0,
+     "values": [
+      "7.2",
+      "11.6",
+      "18.4",
+      "31.2"
+     ],
+     "scope": "instance"
+    },
+    "Width": {
+     "share": 1.0,
+     "values": [
+      "114",
+      "165",
+      "254",
+      "318",
+      "250",
+      "200"
+     ],
+     "scope": "type"
+    },
+    "OB_Assembly_CombustibleConstruction": {
+     "share": 0,
+     "values": [
+      "Yes"
+     ],
+     "scope": "type"
+    },
+    "OB_Element_FireResistanceRating_min": {
+     "share": 0,
+     "values": [
+      "45",
+      "0"
+     ],
+     "scope": "type",
+     "wrong": 0.3,
+     "wrongValue": "TBD"
+    },
+    "OB_Wall_FramingSpacing": {
+     "share": 0.3,
+     "values": [
+      "400"
+     ],
+     "scope": "type"
+    },
+    "OB_Wall_GypsumType": {
+     "share": 0,
+     "values": [
+      "Type X",
+      "Regular"
+     ],
+     "scope": "type"
+    },
+    "Structural Usage": {
+     "share": 1.0,
+     "values": [
+      "Bearing",
+      "Shear"
+     ],
+     "scope": "instance"
+    },
+    "Type Mark": {
+     "share": 0.55,
+     "values": [
+      "E1",
+      "E2"
+     ],
+     "scope": "type"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 0.55,
+     "values": [
+      "Softwood, Lumber",
+      "Fibre Cement Siding",
+      "Brick, Common"
+     ],
+     "scope": "type",
+     "wrong": 0.45,
+     "wrongValue": "<By Category>"
+    }
+   },
+   "notCheckable": [
+    "Layer build-up",
+    "Material grade / strength"
+   ],
+   "expected": {
+    "prelim100": 91,
+    "final50": 59,
+    "final90": 58,
+    "final100": 58
+   },
+   "where": {
+    "Function": "Exterior"
+   }
+  },
+  {
+   "elementType": "air_terminal",
+   "name": "Air terminals (diffusers, grilles, registers)",
+   "revitCategory": "Air Terminals",
+   "revitCategoryId": "OST_DuctTerminal",
+   "firm": "MECH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "Supply Diffuser - 300x300 ceiling",
+     "weight": 40,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "Return Grille - 600x300",
+     "weight": 20,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "Exhaust Grille - Bathroom 150 dia.",
+     "weight": 15,
+     "state": "empty",
+     "note": ""
+    },
+    {
+     "type": "Standard",
+     "weight": 15,
+     "state": "empty",
+     "note": "Default grille type, to be replaced"
+    },
+    {
+     "type": "Kitchen Exhaust Hood Connection",
+     "weight": 10,
+     "state": "empty",
+     "note": "Cafe kitchen; waits for the kitchen consultant"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 0.85,
+     "values": [
+      "Supply Diffuser - 300x300 ceiling",
+      "Return Grille - 600x300",
+      "Exhaust Grille - Bathroom 150 dia.",
+      "Kitchen Exhaust Hood Connection"
+     ],
+     "scope": "type",
+     "wrong": 0.15,
+     "wrongValue": "Standard"
+    },
+    "System Classification": {
+     "share": 0.2,
+     "values": [
+      "Supply Air",
+      "Return Air",
+      "Exhaust Air"
+     ],
+     "scope": "instance"
+    },
+    "OB_Element_MountingType": {
+     "share": 0,
+     "values": [
+      "FLATFLUSH",
+      "SURFACE",
+      "LAYIN"
+     ],
+     "scope": "type",
+     "wrong": 0.3,
+     "wrongValue": "TBD"
+    },
+    "Type Mark": {
+     "share": 0.1,
+     "values": [
+      "SD-1",
+      "RG-1"
+     ],
+     "scope": "type",
+     "wrong": 0.5,
+     "wrongValue": "TBD"
+    }
+   },
+   "notCheckable": [
+    "Neck / connection size"
+   ],
+   "expected": {
+    "prelim100": 52,
+    "final50": 35,
+    "final90": 29,
+    "final100": 29
+   }
+  },
+  {
+   "elementType": "ahu",
+   "name": "Mechanical equipment - air handling unit",
+   "revitCategory": "Mechanical Equipment",
+   "revitCategoryId": "OST_MechanicalEquipment",
+   "firm": "MECH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "RTU-1 - Packaged rooftop unit, 10 ton, gas heat",
+     "weight": 10,
+     "state": "done",
+     "note": "Serves the cafe and shop"
+    },
+    {
+     "type": "RTU-2 - Packaged rooftop unit, 7.5 ton, corridor make-up air",
+     "weight": 10,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "CU - Condensing unit, 2 ton",
+     "weight": 25,
+     "state": "empty",
+     "note": "One per pair of flats; has no supply airflow of its own"
+    },
+    {
+     "type": "ERV - Energy recovery ventilator, in-suite",
+     "weight": 45,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "EF - Exhaust fan, basement",
+     "weight": 10,
+     "state": "empty",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "RTU-1 - Packaged rooftop unit, 10 ton, gas heat",
+      "RTU-2 - Packaged rooftop unit, 7.5 ton, corridor make-up air",
+      "CU - Condensing unit, 2 ton",
+      "ERV - Energy recovery ventilator, in-suite",
+      "EF - Exhaust fan, basement"
+     ],
+     "scope": "type"
+    },
+    "OB_AirHandler_AirflowSupplyDesign": {
+     "share": 0.2,
+     "values": [
+      "1890",
+      "1420",
+      "60"
+     ],
+     "scope": "type",
+     "wrong": 0.1,
+     "wrongValue": "TBD"
+    },
+    "OB_AirHandler_AirflowOutdoorMin": {
+     "share": 0.1,
+     "values": [
+      "470",
+      "1420",
+      "60"
+     ],
+     "scope": "type"
+    },
+    "HS_Serves": {
+     "share": 0,
+     "values": [
+      "Cafe and shop",
+      "Corridors",
+      "Flat 201",
+      "Flats 301 and 302"
+     ],
+     "scope": "instance"
+    },
+    "Type Mark": {
+     "share": 0.2,
+     "values": [
+      "RTU",
+      "ERV"
+     ],
+     "scope": "type"
+    },
+    "Mark": {
+     "share": 0.2,
+     "values": [
+      "RTU-1",
+      "RTU-2",
+      "ERV-201",
+      "ERV-302"
+     ],
+     "scope": "instance",
+     "wrong": 0.1,
+     "wrongValue": "TBD"
+    },
+    "Manufacturer": {
+     "share": 0.2,
+     "values": [
+      "Basis of design: packaged gas/electric rooftop unit"
+     ],
+     "scope": "type",
+     "wrong": 0.25,
+     "wrongValue": "TBD"
+    },
+    "Model": {
+     "share": 0.2,
+     "values": [
+      "10 ton, 2 stage",
+      "7.5 ton, 100% outdoor air"
+     ],
+     "scope": "type",
+     "wrong": 0.25,
+     "wrongValue": "TBD"
+    }
+   },
+   "notCheckable": [
+    "Electrical supply (V / phase)"
+   ],
+   "expected": {
+    "prelim100": 60,
+    "final50": 32,
+    "final90": 30,
+    "final100": 26
+   }
+  },
+  {
+   "elementType": "structural_column",
+   "name": "Structural columns",
+   "revitCategory": "Structural Columns",
+   "revitCategoryId": "OST_StructuralColumns",
+   "firm": "STRUCT",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "HSS 152x152x9.5",
+     "weight": 70,
+     "state": "done",
+     "note": "Ground floor columns in the cafe and shop"
+    },
+    {
+     "type": "W200x46",
+     "weight": 20,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "Wood post 140x140 SPF",
+     "weight": 10,
+     "state": "partial",
+     "note": "Basement locker room"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "HSS 152x152x9.5",
+      "W200x46",
+      "Wood post 140x140 SPF"
+     ],
+     "scope": "type"
+    },
+    "Length": {
+     "share": 1.0,
+     "values": [
+      "3450",
+      "2850"
+     ],
+     "scope": "instance"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 1,
+     "values": [
+      "Steel CSA G40.21 350W",
+      "Softwood, Lumber SPF No.2"
+     ],
+     "scope": "type"
+    },
+    "OB_Element_FireResistanceRating_min": {
+     "share": 0.3,
+     "values": [
+      "45",
+      "60"
+     ],
+     "scope": "type"
+    }
+   },
+   "notCheckable": [
+    "Load bearing",
+    "Section / profile",
+    "Material grade / strength"
+   ],
+   "expected": {
+    "prelim100": 100,
+    "final50": 82,
+    "final90": 82,
+    "final100": 82
+   }
+  },
+  {
+   "elementType": "plumbing_fixture",
+   "name": "Plumbing fixtures",
+   "revitCategory": "Plumbing Fixtures",
+   "revitCategoryId": "OST_PlumbingFixtures",
+   "firm": "MECH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "WC-1 - Floor-mounted toilet, 4.8 L",
+     "weight": 22,
+     "state": "partial",
+     "note": "Taken over from the architect in December"
+    },
+    {
+     "type": "LAV-1 - Vanity lavatory",
+     "weight": 22,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "KS-1 - Kitchen sink, double bowl",
+     "weight": 14,
+     "state": "empty",
+     "note": ""
+    },
+    {
+     "type": "TUB-1 - Bathtub with shower 1525",
+     "weight": 16,
+     "state": "empty",
+     "note": ""
+    },
+    {
+     "type": "Standard",
+     "weight": 18,
+     "state": "empty",
+     "note": "Architect's placeholder fixtures, not yet replaced"
+    },
+    {
+     "type": "WC-2 - Barrier-free toilet, cafe washroom",
+     "weight": 2,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "LT-1 - Laundry tub",
+     "weight": 6,
+     "state": "empty",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 0.82,
+     "values": [
+      "WC-1 - Floor-mounted toilet, 4.8 L",
+      "LAV-1 - Vanity lavatory",
+      "KS-1 - Kitchen sink, double bowl",
+      "TUB-1 - Bathtub with shower 1525",
+      "WC-2 - Barrier-free toilet, cafe washroom",
+      "LT-1 - Laundry tub"
+     ],
+     "scope": "type",
+     "wrong": 0.18,
+     "wrongValue": "Standard"
+    },
+    "OB_PlumbingFixture_BarrierFree": {
+     "share": 0.02,
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "scope": "type"
+    },
+    "OB_PlumbingFixture_FlowRate": {
+     "share": 0.02,
+     "values": [
+      "5.7",
+      "8.3",
+      "4.8"
+     ],
+     "scope": "type",
+     "wrong": 0.2,
+     "wrongValue": "TBD"
+    },
+    "OB_PlumbingFixture_FlushVolume": {
+     "share": 0.02,
+     "values": [
+      "4.8",
+      "4.1"
+     ],
+     "scope": "type",
+     "wrong": 0.1,
+     "wrongValue": "TBD"
+    },
+    "Type Mark": {
+     "share": 0.24,
+     "values": [
+      "WC-1",
+      "LAV-1",
+      "WC-2"
+     ],
+     "scope": "type",
+     "wrong": 0.18,
+     "wrongValue": "TBD"
+    }
+   },
+   "notCheckable": [
+    "Fixture units (DFU / WSFU)",
+    "Mounting / rim height"
+   ],
+   "expected": {
+    "prelim100": 82,
+    "final50": 22,
+    "final90": 22,
+    "final100": 22
+   }
+  },
+  {
+   "elementType": "footing",
+   "name": "Foundations - footings and pile caps",
+   "revitCategory": "Structural Foundations",
+   "revitCategoryId": "OST_StructuralFoundation",
+   "firm": "STRUCT",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "F1 - Strip footing 600x250",
+     "weight": 55,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "F2 - Pad footing 1500x1500x400",
+     "weight": 30,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "F3 - Pad footing 1200x1200x350",
+     "weight": 15,
+     "state": "done",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "F1 - Strip footing 600x250",
+      "F2 - Pad footing 1500x1500x400",
+      "F3 - Pad footing 1200x1200x350"
+     ],
+     "scope": "type"
+    },
+    "Length": {
+     "share": 1.0,
+     "values": [
+      "1500",
+      "1200",
+      "26000"
+     ],
+     "scope": "type"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 1,
+     "values": [
+      "Concrete, Cast-in-Place 25 MPa"
+     ],
+     "scope": "type"
+    },
+    "Foundation Thickness": {
+     "share": 1.0,
+     "values": [
+      "250",
+      "400",
+      "350"
+     ],
+     "scope": "type"
+    },
+    "Width": {
+     "share": 1.0,
+     "values": [
+      "600",
+      "1500",
+      "1200"
+     ],
+     "scope": "type"
+    },
+    "Mark": {
+     "share": 0.3,
+     "values": [
+      "F1-01",
+      "F2-03",
+      "F3-02"
+     ],
+     "scope": "instance"
+    },
+    "Elevation at Bottom": {
+     "share": 1.0,
+     "values": [
+      "-3.650",
+      "-3.800"
+     ],
+     "scope": "instance"
+    },
+    "OB_Concrete_ExposureClass": {
+     "share": 0.7,
+     "values": [
+      "F-2",
+      "N (not exposed)"
+     ],
+     "scope": "type"
+    },
+    "OB_Footing_DepthFrostProtection": {
+     "share": 0.3,
+     "values": [
+      "1200"
+     ],
+     "scope": "instance"
+    },
+    "Volume": {
+     "share": 1.0,
+     "values": [
+      "0.90",
+      "0.50",
+      "3.9"
+     ],
+     "scope": "instance"
+    }
+   },
+   "notCheckable": [
+    "Load bearing",
+    "Material grade / strength"
+   ],
+   "expected": {
+    "prelim100": 100,
+    "final50": 81,
+    "final90": 83,
+    "final100": 83
+   }
+  },
+  {
+   "elementType": "retaining_wall",
+   "name": "Foundation and retaining walls",
+   "revitCategory": "Walls",
+   "revitCategoryId": "OST_Walls",
+   "firm": "STRUCT",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "FW1 - 250 concrete foundation wall",
+     "weight": 80,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "FW2 - 200 concrete wall at the water entry pit",
+     "weight": 20,
+     "state": "partial",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "FW1 - 250 concrete foundation wall",
+      "FW2 - 200 concrete wall at the water entry pit"
+     ],
+     "scope": "type"
+    },
+    "Length": {
+     "share": 1.0,
+     "values": [
+      "26.0",
+      "16.0",
+      "3.2"
+     ],
+     "scope": "instance"
+    },
+    "Unconnected Height": {
+     "share": 1.0,
+     "values": [
+      "3000",
+      "2400"
+     ],
+     "scope": "instance"
+    },
+    "Mark": {
+     "share": 0.6,
+     "values": [
+      "FW1-N",
+      "FW1-S",
+      "FW1-E",
+      "FW1-W",
+      "FW2-1"
+     ],
+     "scope": "instance"
+    },
+    "OB_Concrete_ExposureClass": {
+     "share": 0.4,
+     "values": [
+      "F-2"
+     ],
+     "scope": "type"
+    },
+    "Structural Usage": {
+     "share": 1.0,
+     "values": [
+      "Bearing"
+     ],
+     "scope": "instance"
+    },
+    "Volume": {
+     "share": 1.0,
+     "values": [
+      "19.5",
+      "12.0"
+     ],
+     "scope": "instance"
+    },
+    "Width": {
+     "share": 1.0,
+     "values": [
+      "114",
+      "165",
+      "254",
+      "318",
+      "250",
+      "200"
+     ],
+     "scope": "type"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 1,
+     "values": [
+      "Concrete, Cast-in-Place 30 MPa"
+     ],
+     "scope": "type"
+    },
+    "OB_Element_FireResistanceRating_min": {
+     "share": 0.2,
+     "values": [
+      "60",
+      "120"
+     ],
+     "scope": "type"
+    }
+   },
+   "notCheckable": [
+    "Material grade / strength"
+   ],
+   "expected": {
+    "prelim100": 100,
+    "final50": 74,
+    "final90": 82,
+    "final100": 82
+   },
+   "where": {
+    "Function": "Foundation"
+   }
+  },
+  {
+   "elementType": "slab",
+   "name": "Floors and structural slabs",
+   "revitCategory": "Floors",
+   "revitCategoryId": "OST_Floors",
+   "firm": "STRUCT",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "SOG - 125 slab on grade",
+     "weight": 20,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "FL1 - Wood I-joist floor 302, 16 OSB, 38 topping",
+     "weight": 65,
+     "state": "partial",
+     "note": "Structure done; sound and fire values wait for the architect"
+    },
+    {
+     "type": "FL2 - Steel deck 38 + 90 concrete, ground floor over cafe",
+     "weight": 15,
+     "state": "partial",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "SOG - 125 slab on grade",
+      "FL1 - Wood I-joist floor 302, 16 OSB, 38 topping",
+      "FL2 - Steel deck 38 + 90 concrete, ground floor over cafe"
+     ],
+     "scope": "type"
+    },
+    "Area": {
+     "share": 1.0,
+     "values": [
+      "416.0",
+      "398.2",
+      "124.8"
+     ],
+     "scope": "instance"
+    },
+    "Default Thickness": {
+     "share": 1.0,
+     "values": [
+      "125",
+      "356",
+      "128"
+     ],
+     "scope": "type"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 1,
+     "values": [
+      "Concrete, Cast-in-Place 25 MPa",
+      "Wood I-Joist",
+      "Concrete on Steel Deck 30 MPa"
+     ],
+     "scope": "type"
+    },
+    "OB_Assembly_FireCompartmentBoundary": {
+     "share": 0,
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "scope": "type"
+    },
+    "OB_Element_FireResistanceRating_min": {
+     "share": 0,
+     "values": [
+      "45",
+      "0"
+     ],
+     "scope": "type",
+     "wrong": 0.2,
+     "wrongValue": "TBD"
+    },
+    "OB_Floor_FramingSpacing": {
+     "share": 0.65,
+     "values": [
+      "400"
+     ],
+     "scope": "type"
+    },
+    "OB_Floor_GypsumType": {
+     "share": 0,
+     "values": [
+      "Type X",
+      "Type C"
+     ],
+     "scope": "type"
+    },
+    "OB_Assembly_STC": {
+     "share": 0,
+     "values": [
+      "50",
+      "55"
+     ],
+     "scope": "type"
+    },
+    "Volume": {
+     "share": 1.0,
+     "values": [
+      "52.0",
+      "37.4"
+     ],
+     "scope": "instance"
+    }
+   },
+   "notCheckable": [
+    "Load bearing",
+    "Material grade / strength",
+    "Layer build-up"
+   ],
+   "expected": {
+    "prelim100": 100,
+    "final50": 52,
+    "final90": 56,
+    "final100": 56
+   },
+   "otherRevitCategories": [
+    "Structural Foundations - foundation slabs"
+   ]
+  },
+  {
+   "elementType": "roof",
+   "name": "Roofs",
+   "revitCategory": "Roofs",
+   "revitCategoryId": "OST_Roofs",
+   "firm": "ARCH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "R1 - Flat roof, 2-ply SBS on tapered insulation, wood I-joists",
+     "weight": 90,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "R2 - Entrance canopy",
+     "weight": 10,
+     "state": "empty",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "R1 - Flat roof, 2-ply SBS on tapered insulation, wood I-joists",
+      "R2 - Entrance canopy"
+     ],
+     "scope": "type"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 0.9,
+     "values": [
+      "Wood I-Joist",
+      "SBS Modified Bitumen Membrane"
+     ],
+     "scope": "type",
+     "wrong": 0.1,
+     "wrongValue": "<By Category>"
+    },
+    "Area": {
+     "share": 1.0,
+     "values": [
+      "398.6",
+      "14.2"
+     ],
+     "scope": "instance"
+    },
+    "OB_Element_FireResistanceRating_min": {
+     "share": 0,
+     "values": [
+      "0",
+      "45"
+     ],
+     "scope": "type"
+    },
+    "OB_Roof_FramingSpacing": {
+     "share": 0,
+     "values": [
+      "400"
+     ],
+     "scope": "type"
+    },
+    "Slope": {
+     "share": 0.9,
+     "values": [
+      "2",
+      "2.0"
+     ],
+     "scope": "instance"
+    },
+    "OB_Roof_MembraneSystem": {
+     "share": 0,
+     "values": [
+      "2-ply SBS modified bitumen"
+     ],
+     "scope": "type"
+    }
+   },
+   "notCheckable": [
+    "Load bearing",
+    "Layer build-up"
+   ],
+   "expected": {
+    "prelim100": 97,
+    "final50": 63,
+    "final90": 54,
+    "final100": 54
+   }
+  },
+  {
+   "elementType": "beam",
+   "name": "Beams and girders (building)",
+   "revitCategory": "Structural Framing",
+   "revitCategoryId": "OST_StructuralFraming",
+   "firm": "STRUCT",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "W310x39",
+     "weight": 45,
+     "state": "done",
+     "note": "Ground floor transfer beams"
+    },
+    {
+     "type": "W250x33",
+     "weight": 25,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "LVL 3-45x302",
+     "weight": 20,
+     "state": "partial",
+     "note": "Fire protection not decided"
+    },
+    {
+     "type": "Glulam 130x342",
+     "weight": 10,
+     "state": "partial",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "W310x39",
+      "W250x33",
+      "LVL 3-45x302",
+      "Glulam 130x342"
+     ],
+     "scope": "type"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 1,
+     "values": [
+      "Steel CSA G40.21 350W",
+      "LVL 2.0E",
+      "Glulam 24f-E"
+     ],
+     "scope": "type"
+    },
+    "OB_Beam_FireProtection": {
+     "share": 0.45,
+     "values": [
+      "Gypsum board encasement, 45 min",
+      "Intumescent coating, 45 min"
+     ],
+     "scope": "type"
+    },
+    "OB_Element_FireResistanceRating_min": {
+     "share": 0.45,
+     "values": [
+      "45",
+      "60"
+     ],
+     "scope": "type"
+    }
+   },
+   "notCheckable": [
+    "Length",
+    "Section / profile",
+    "Load bearing",
+    "Material grade / strength"
+   ],
+   "expected": {
+    "prelim100": 100,
+    "final50": 72,
+    "final90": 72,
+    "final100": 72
+   }
+  },
+  {
+   "elementType": "window",
+   "name": "Windows and skylights",
+   "revitCategory": "Windows",
+   "revitCategoryId": "OST_Windows",
+   "firm": "ARCH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "W1 - Bedroom casement 900x1500",
+     "weight": 34,
+     "state": "partial",
+     "note": "Sizes final; clear opening not worked out"
+    },
+    {
+     "type": "W2 - Living room fixed + awning 1800x1500",
+     "weight": 30,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "W3 - Cafe and shop fixed 2400x2400",
+     "weight": 10,
+     "state": "done",
+     "note": "Finished for the storefront pricing"
+    },
+    {
+     "type": "W4 - Stair window 900x1200, fixed",
+     "weight": 8,
+     "state": "empty",
+     "note": ""
+    },
+    {
+     "type": "W5 - Bathroom awning 600x600",
+     "weight": 18,
+     "state": "empty",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "W1 - Bedroom casement 900x1500",
+      "W2 - Living room fixed + awning 1800x1500",
+      "W3 - Cafe and shop fixed 2400x2400",
+      "W4 - Stair window 900x1200, fixed",
+      "W5 - Bathroom awning 600x600"
+     ],
+     "scope": "type"
+    },
+    "OB_Window_OpeningClearArea": {
+     "share": 0.1,
+     "values": [
+      "0.41",
+      "5.76"
+     ],
+     "scope": "type"
+    },
+    "OB_Window_OpeningClearDimensionMin": {
+     "share": 0.1,
+     "values": [
+      "460",
+      "2400"
+     ],
+     "scope": "type"
+    },
+    "OB_Window_Egress": {
+     "share": 0.1,
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "scope": "instance"
+    },
+    "Height": {
+     "share": 1.0,
+     "values": [
+      "1500",
+      "2400",
+      "1200",
+      "600"
+     ],
+     "scope": "type"
+    },
+    "Width": {
+     "share": 1.0,
+     "values": [
+      "900",
+      "1800",
+      "2400",
+      "600"
+     ],
+     "scope": "type"
+    },
+    "OB_Closure_FireProtectionRating_min": {
+     "share": 0.1,
+     "values": [
+      "0"
+     ],
+     "scope": "type"
+    },
+    "OB_Window_OperationPartitioning": {
+     "share": 0.44,
+     "values": [
+      "SINGLE_PANEL",
+      "DOUBLE_PANEL_HORIZONTAL"
+     ],
+     "scope": "type"
+    },
+    "OB_Fenestration_PerformanceClass": {
+     "share": 0.1,
+     "values": [
+      "R-PG40",
+      "CW-PG50"
+     ],
+     "scope": "type",
+     "wrong": 0.3,
+     "wrongValue": "TBD"
+    },
+    "Sill Height": {
+     "share": 1.0,
+     "values": [
+      "900",
+      "450",
+      "1200",
+      "1500"
+     ],
+     "scope": "instance"
+    },
+    "Type Mark": {
+     "share": 0.44,
+     "values": [
+      "W1",
+      "W2",
+      "W3"
+     ],
+     "scope": "type"
+    },
+    "OB_Fenestration_GlazingMakeUp": {
+     "share": 0.1,
+     "values": [
+      "4 low-e / 13 argon / 4 clear",
+      "6 low-e / 13 argon / 6 tempered"
+     ],
+     "scope": "type",
+     "wrong": 0.64,
+     "wrongValue": "TBD"
+    }
+   },
+   "notCheckable": [],
+   "expected": {
+    "prelim100": 55,
+    "final50": 49,
+    "final90": 46,
+    "final100": 46
+   }
+  },
+  {
+   "elementType": "stair",
+   "name": "Stairs",
+   "revitCategory": "Stairs",
+   "revitCategoryId": "OST_Stairs",
+   "firm": "ARCH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "ST1 - Exit stair, wood stringers, 1100 wide",
+     "weight": 100,
+     "state": "done",
+     "note": "Both exit stairs; checked by the code consultant in November"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "ST1 - Exit stair, wood stringers, 1100 wide"
+     ],
+     "scope": "type"
+    },
+    "Mark": {
+     "share": 1,
+     "values": [
+      "ST1",
+      "ST2"
+     ],
+     "scope": "instance"
+    },
+    "OB_Element_FireResistanceRating_min": {
+     "share": 1,
+     "values": [
+      "45"
+     ],
+     "scope": "type"
+    },
+    "OB_Stair_Headroom": {
+     "share": 1,
+     "values": [
+      "2050",
+      "2100"
+     ],
+     "scope": "instance"
+    },
+    "Actual Number of Risers": {
+     "share": 1.0,
+     "values": [
+      "17",
+      "20"
+     ],
+     "scope": "instance"
+    },
+    "OB_Stair_PartOfExit": {
+     "share": 1,
+     "values": [
+      "Yes"
+     ],
+     "scope": "instance"
+    },
+    "Actual Riser Height": {
+     "share": 1.0,
+     "values": [
+      "176",
+      "180"
+     ],
+     "scope": "instance"
+    },
+    "Actual Tread Depth": {
+     "share": 1.0,
+     "values": [
+      "280"
+     ],
+     "scope": "instance"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 1,
+     "values": [
+      "Softwood, Lumber"
+     ],
+     "scope": "type"
+    }
+   },
+   "notCheckable": [
+    "Clear width",
+    "Load bearing"
+   ],
+   "expected": {
+    "prelim100": 100,
+    "final50": 100,
+    "final90": 100,
+    "final100": 100
+   },
+   "otherRevitCategories": [
+    "Runs",
+    "Landings"
+   ]
+  },
+  {
+   "elementType": "railing",
+   "name": "Railings, guards and handrails",
+   "revitCategory": "Railings",
+   "revitCategoryId": "OST_StairsRailing",
+   "firm": "ARCH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "200",
+    "final90": "200",
+    "final100": "200"
+   },
+   "types": [
+    {
+     "type": "G1 - Stair guard 1070 with handrail 915",
+     "weight": 60,
+     "state": "partial",
+     "note": "Height set; the infill opening is not typed in"
+    },
+    {
+     "type": "G2 - Roof hatch guard 1070",
+     "weight": 10,
+     "state": "partial",
+     "note": ""
+    },
+    {
+     "type": "H1 - Wall handrail 915",
+     "weight": 30,
+     "state": "done",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "G1 - Stair guard 1070 with handrail 915",
+      "G2 - Roof hatch guard 1070",
+      "H1 - Wall handrail 915"
+     ],
+     "scope": "type"
+    },
+    "Railing Height": {
+     "share": 1.0,
+     "values": [
+      "1070",
+      "915"
+     ],
+     "scope": "type"
+    },
+    "OB_Guard_InfillOpeningMax": {
+     "share": 0,
+     "values": [
+      "100"
+     ],
+     "scope": "type"
+    },
+    "Length": {
+     "share": 1.0,
+     "values": [
+      "4.8",
+      "6.2",
+      "14.6"
+     ],
+     "scope": "instance"
+    }
+   },
+   "notCheckable": [],
+   "expected": {
+    "prelim100": 75,
+    "final50": 75,
+    "final90": 75,
+    "final100": 75
+   }
+  },
+  {
+   "elementType": "duct",
+   "name": "Ducts and duct fittings",
+   "revitCategory": "Ducts",
+   "revitCategoryId": "OST_DuctCurves",
+   "firm": "MECH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "Rectangular Duct - Galvanized, mitered elbows",
+     "weight": 35,
+     "state": "partial",
+     "note": "Main runs from the rooftop units, sized"
+    },
+    {
+     "type": "Round Duct - Galvanized, taps",
+     "weight": 50,
+     "state": "partial",
+     "note": "Branches to the flats, many still at the default 250 dia."
+    },
+    {
+     "type": "Flex Duct Round - Insulated",
+     "weight": 15,
+     "state": "empty",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "Rectangular Duct - Galvanized, mitered elbows",
+      "Round Duct - Galvanized, taps",
+      "Flex Duct Round - Insulated"
+     ],
+     "scope": "type"
+    },
+    "OB_Duct_SectionShape": {
+     "share": 0.2,
+     "values": [
+      "RECTANGULAR",
+      "ROUND"
+     ],
+     "scope": "type"
+    },
+    "Size": {
+     "share": 1.0,
+     "values": [
+      "600x400",
+      "400x300",
+      "250ø",
+      "150ø"
+     ],
+     "scope": "instance"
+    },
+    "System Name": {
+     "share": 0.2,
+     "values": [
+      "RTU-1 Supply",
+      "RTU-1 Return",
+      "RTU-2 Supply",
+      "ERV-201 Exhaust"
+     ],
+     "scope": "instance"
+    },
+    "Insulation Type": {
+     "share": 0.3,
+     "values": [
+      "Fiberglass duct wrap, FSK",
+      "Fiberglass duct wrap, FSK"
+     ],
+     "scope": "instance",
+     "pairedWith": [
+      "Insulation Thickness"
+     ],
+     "note": "Both blank = no insulation, left out of the count. Elements with the type but no thickness count as missing."
+    },
+    "Insulation Thickness": {
+     "share": 0.05,
+     "values": [
+      "25",
+      "50"
+     ],
+     "scope": "instance",
+     "pairedWith": [
+      "Insulation Type"
+     ],
+     "note": "Both blank = no insulation, left out of the count. Elements with the type but no thickness count as missing."
+    },
+    "Length": {
+     "share": 1.0,
+     "values": [
+      "0.8",
+      "2.4",
+      "6.1",
+      "12.4"
+     ],
+     "scope": "instance"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 0.2,
+     "values": [
+      "Galvanized Steel"
+     ],
+     "scope": "type",
+     "wrong": 0.6,
+     "wrongValue": "<By Category>"
+    }
+   },
+   "notCheckable": [],
+   "expected": {
+    "prelim100": 60,
+    "final50": 51,
+    "final90": 54,
+    "final100": 54
+   },
+   "otherRevitCategories": [
+    "Flex Ducts",
+    "Duct Fittings"
+   ]
+  },
+  {
+   "elementType": "pipe",
+   "name": "Pipes and pipe fittings",
+   "revitCategory": "Pipes",
+   "revitCategoryId": "OST_PipeCurves",
+   "firm": "MECH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "Copper - Type L, domestic water",
+     "weight": 45,
+     "state": "partial",
+     "note": "Mains in the basement only"
+    },
+    {
+     "type": "PVC - DWV, sanitary",
+     "weight": 45,
+     "state": "partial",
+     "note": "Stacks placed, no slopes"
+    },
+    {
+     "type": "Steel - Schedule 40, gas",
+     "weight": 10,
+     "state": "empty",
+     "note": ""
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "Copper - Type L, domestic water",
+      "PVC - DWV, sanitary",
+      "Steel - Schedule 40, gas"
+     ],
+     "scope": "type"
+    },
+    "System Name": {
+     "share": 0.2,
+     "values": [
+      "Domestic Cold Water 1",
+      "Domestic Hot Water 1",
+      "Sanitary 1"
+     ],
+     "scope": "instance"
+    },
+    "Insulation Type": {
+     "share": 0,
+     "values": [
+      "Fiberglass pipe insulation, ASJ"
+     ],
+     "scope": "instance",
+     "pairedWith": [
+      "Insulation Thickness"
+     ],
+     "note": "Both blank = no insulation, left out of the count. Elements with the type but no thickness count as missing."
+    },
+    "Insulation Thickness": {
+     "share": 0,
+     "values": [
+      "25"
+     ],
+     "scope": "instance",
+     "pairedWith": [
+      "Insulation Type"
+     ],
+     "note": "Both blank = no insulation, left out of the count. Elements with the type but no thickness count as missing."
+    },
+    "Slope": {
+     "share": 0,
+     "values": [
+      "2",
+      "1"
+     ],
+     "scope": "instance"
+    },
+    "Length": {
+     "share": 1.0,
+     "values": [
+      "0.8",
+      "2.4",
+      "6.1",
+      "12.4"
+     ],
+     "scope": "instance"
+    },
+    "Material / Structural Material / compound structure": {
+     "share": 0.45,
+     "values": [
+      "Copper",
+      "PVC",
+      "Carbon Steel"
+     ],
+     "scope": "type",
+     "wrong": 0.3,
+     "wrongValue": "<By Category>"
+    }
+   },
+   "notCheckable": [
+    "Nominal size"
+   ],
+   "expected": {
+    "prelim100": 60,
+    "final50": 40,
+    "final90": 53,
+    "final100": 53
+   },
+   "otherRevitCategories": [
+    "Flex Pipes",
+    "Pipe Fittings"
+   ]
+  },
+  {
+   "elementType": "water_heater",
+   "name": "Domestic water heaters",
+   "revitCategory": "Plumbing Equipment - newer Revit versions",
+   "revitCategoryId": "OST_PlumbingEquipment",
+   "firm": "MECH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "DWH-1 - Gas water heater, 380 L, condensing",
+     "weight": 67,
+     "state": "done",
+     "note": "Two units serving the flats"
+    },
+    {
+     "type": "DWH-2 - Electric water heater, 150 L",
+     "weight": 33,
+     "state": "partial",
+     "note": "Cafe"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "DWH-1 - Gas water heater, 380 L, condensing",
+      "DWH-2 - Electric water heater, 150 L"
+     ],
+     "scope": "type"
+    },
+    "OB_WaterHeater_CapacityStorage": {
+     "share": 0.67,
+     "values": [
+      "380",
+      "150"
+     ],
+     "scope": "type",
+     "wrong": 0.33,
+     "wrongValue": "TBD"
+    },
+    "OB_Equipment_InputRating": {
+     "share": 0.33,
+     "values": [
+      "58",
+      "4.5"
+     ],
+     "scope": "type"
+    },
+    "System Name": {
+     "share": 0,
+     "values": [
+      "Domestic Hot Water 1"
+     ],
+     "scope": "instance"
+    },
+    "Type Mark": {
+     "share": 1,
+     "values": [
+      "DWH-1",
+      "DWH-2"
+     ],
+     "scope": "type"
+    },
+    "Mark": {
+     "share": 0.67,
+     "values": [
+      "DWH-1A",
+      "DWH-1B",
+      "DWH-2"
+     ],
+     "scope": "instance"
+    },
+    "Manufacturer": {
+     "share": 0.67,
+     "values": [
+      "Basis of design: condensing gas storage heater"
+     ],
+     "scope": "type",
+     "wrong": 0.33,
+     "wrongValue": "TBD"
+    },
+    "Model": {
+     "share": 0.67,
+     "values": [
+      "380 L, 58 kW input"
+     ],
+     "scope": "type"
+    }
+   },
+   "notCheckable": [],
+   "expected": {
+    "prelim100": 84,
+    "final50": 50,
+    "final90": 60,
+    "final100": 63
+   },
+   "otherRevitCategories": [
+    "Mechanical Equipment"
+   ]
+  },
+  {
+   "elementType": "fire_alarm_device",
+   "name": "Fire alarm devices",
+   "revitCategory": "Fire Alarm Devices",
+   "revitCategoryId": "OST_FireAlarmDevices",
+   "firm": "ELEC",
+   "lod": {
+    "prelim100": "200",
+    "final50": "200",
+    "final90": "200",
+    "final100": "200"
+   },
+   "types": [
+    {
+     "type": "SA - Smoke alarm, hardwired with battery backup",
+     "weight": 50,
+     "state": "partial",
+     "note": "Placed in every bedroom and hallway; data not started"
+    },
+    {
+     "type": "Smoke Alarm (temporary type)",
+     "weight": 50,
+     "state": "empty",
+     "note": "Combined smoke and CO alarms, still on the family's default type name"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 0.5,
+     "values": [
+      "SA - Smoke alarm, hardwired with battery backup"
+     ],
+     "scope": "type",
+     "wrong": 0.5,
+     "wrongValue": "Smoke Alarm (temporary type)"
+    },
+    "OB_SmokeAlarm_Interconnected": {
+     "share": 0,
+     "values": [
+      "Yes"
+     ],
+     "scope": "instance"
+    }
+   },
+   "notCheckable": [],
+   "expected": {
+    "prelim100": 25,
+    "final50": 25,
+    "final90": 25,
+    "final100": 25
+   }
+  },
+  {
+   "elementType": "distribution_board",
+   "name": "Switchboards and panelboards",
+   "revitCategory": "Electrical Equipment",
+   "revitCategoryId": "OST_ElectricalEquipment",
+   "firm": "ELEC",
+   "lod": {
+    "prelim100": "200",
+    "final50": "300",
+    "final90": "300",
+    "final100": "300"
+   },
+   "types": [
+    {
+     "type": "MDP - Main distribution panel 600 A 120/208 V",
+     "weight": 8,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "HP - House panel 200 A",
+     "weight": 8,
+     "state": "done",
+     "note": ""
+    },
+    {
+     "type": "SP - Suite panel 100 A, 24 circuits",
+     "weight": 76,
+     "state": "done",
+     "note": "One per flat, copied from the engineer's schedule"
+    },
+    {
+     "type": "CP - Cafe panel 225 A",
+     "weight": 8,
+     "state": "partial",
+     "note": "Waits for the kitchen equipment list"
+    }
+   ],
+   "fill": {
+    "Type Name": {
+     "share": 1.0,
+     "values": [
+      "MDP - Main distribution panel 600 A 120/208 V",
+      "HP - House panel 200 A",
+      "SP - Suite panel 100 A, 24 circuits",
+      "CP - Cafe panel 225 A"
+     ],
+     "scope": "type"
+    },
+    "Mains": {
+     "share": 1,
+     "values": [
+      "600",
+      "200",
+      "100",
+      "225"
+     ],
+     "scope": "type"
+    },
+    "Enclosure": {
+     "share": 0.92,
+     "values": [
+      "Smoke Alarm (temporary type)",
+      "Type 3R"
+     ],
+     "scope": "type"
+    },
+    "Mounting": {
+     "share": 1.0,
+     "values": [
+      "Surface",
+      "Recessed"
+     ],
+     "scope": "instance"
+    },
+    "Short Circuit Rating": {
+     "share": 0.92,
+     "values": [
+      "22 kA",
+      "10 kA",
+      "42 kA"
+     ],
+     "scope": "type"
+    },
+    "Type Mark": {
+     "share": 1,
+     "values": [
+      "MDP",
+      "HP",
+      "SP",
+      "CP"
+     ],
+     "scope": "type"
+    },
+    "MCB Rating": {
+     "share": 0.92,
+     "values": [
+      "600",
+      "200",
+      "100",
+      "225"
+     ],
+     "scope": "type"
+    },
+    "Max #1 Pole Breakers": {
+     "share": 0.92,
+     "values": [
+      "24",
+      "42"
+     ],
+     "scope": "type"
+    },
+    "Mark": {
+     "share": 1,
+     "values": [
+      "MDP",
+      "HP",
+      "SP-101",
+      "SP-201",
+      "SP-304",
+      "CP"
+     ],
+     "scope": "instance"
+    }
+   },
+   "notCheckable": [
+    "Rated voltage"
+   ],
+   "expected": {
+    "prelim100": 100,
+    "final50": 97,
+    "final90": 96,
+    "final100": 96
+   }
+  },
+  {
+   "elementType": "space",
+   "name": "Rooms and spaces",
+   "revitCategory": "Rooms",
+   "revitCategoryId": "OST_Rooms",
+   "firm": "ARCH",
+   "lod": {
+    "prelim100": "200",
+    "final50": "200",
+    "final90": "200",
+    "final100": "200"
+   },
+   "types": [
+    {
+     "type": "Room",
+     "weight": 100,
+     "state": "partial",
+     "note": "Rooms have no types; every room carries its own values"
+    }
+   ],
+   "fill": {
+    "OB_Code_MajorOccupancy": {
+     "share": 0.3,
+     "values": [
+      "Group C",
+      "Group E",
+      "A-2"
+     ],
+     "scope": "instance"
+    },
+    "OB_Room_Use": {
+     "share": 0.45,
+     "values": [
+      "Bedroom",
+      "Bathroom",
+      "Kitchen",
+      "Living",
+      "Hallway",
+      "Closet",
+      "Public corridor",
+      "Exit stair",
+      "Storage",
+      "Laundry",
+      "Mechanical",
+      "Dining",
+      "Other"
+     ],
+     "scope": "instance",
+     "wrong": 0.1,
+     "wrongValue": "TBD"
+    },
+    "OB_Room_Sleeping": {
+     "share": 0.2,
+     "values": [
+      "Yes",
+      "No"
+     ],
+     "scope": "instance"
+    },
+    "OB_Room_Suite": {
+     "share": 0.6,
+     "values": [
+      "101",
+      "102",
+      "201",
+      "202",
+      "203",
+      "204",
+      "301",
+      "302",
+      "303",
+      "304",
+      "CAFE",
+      "SHOP",
+      "COMMON"
+     ],
+     "scope": "instance"
+    },
+    "Name": {
+     "share": 1,
+     "values": [
+      "Bedroom 1",
+      "Living room",
+      "Kitchen",
+      "Bathroom",
+      "Corridor",
+      "Bicycle room",
+      "Storage lockers",
+      "Laundry",
+      "Mechanical room",
+      "Electrical room",
+      "Water entry",
+      "Cafe",
+      "Cafe kitchen",
+      "Washroom",
+      "Shop",
+      "Entrance lobby",
+      "Exit stair 1"
+     ],
+     "scope": "instance"
+    },
+    "Number": {
+     "share": 1,
+     "values": [
+      "B01",
+      "B06",
+      "101",
+      "104",
+      "201-1",
+      "201-4",
+      "304-3",
+      "ST1"
+     ],
+     "scope": "instance"
+    },
+    "HS_Tenancy": {
+     "share": 0,
+     "values": [
+      "Residential",
+      "Cafe",
+      "Shop",
+      "Common",
+      "Service"
+     ],
+     "scope": "instance"
+    }
+   },
+   "notCheckable": [],
+   "expected": {
+    "prelim100": 51,
+    "final50": 51,
+    "final90": 51,
+    "final100": 51
+   },
+   "otherRevitCategories": [
+    "Spaces",
+    "Areas"
+   ]
+  }
+ ],
+ "expectedByFirm": {
+  "ARCH": {
+   "prelim100": 82,
+   "final50": 63,
+   "final90": 62,
+   "final100": 62,
+   "elementTypes": [
+    "door",
+    "wall_interior",
+    "wall_exterior",
+    "roof",
+    "window",
+    "stair",
+    "railing",
+    "space"
+   ]
+  },
+  "STRUCT": {
+   "prelim100": 100,
+   "final50": 72,
+   "final90": 75,
+   "final100": 75,
+   "elementTypes": [
+    "structural_column",
+    "footing",
+    "retaining_wall",
+    "slab",
+    "beam"
+   ]
+  },
+  "MECH": {
+   "prelim100": 66,
+   "final50": 38,
+   "final90": 41,
+   "final100": 41,
+   "elementTypes": [
+    "air_terminal",
+    "ahu",
+    "plumbing_fixture",
+    "duct",
+    "pipe",
+    "water_heater"
+   ]
+  },
+  "ELEC": {
+   "prelim100": 55,
+   "final50": 54,
+   "final90": 53,
+   "final100": 53,
+   "elementTypes": [
+    "light_fixture",
+    "fire_alarm_device",
+    "distribution_board"
+   ]
+  }
+ },
+ "expectedOverall": {
+  "prelim100": 78,
+  "final50": 57,
+  "final90": 58,
+  "final100": 58
+ },
+ "story": [
+  "STRUCT is ahead: columns, beams, footings and foundation walls are nearly finished; the floors lag, because their sound and fire values wait for the architect's assemblies.",
+  "ARCH is in the middle: stairs, guards and the suite walls are done, doors are half way, windows have sizes but almost none of the egress and rating values.",
+  "MECH is behind: it started late, took over the architect's placeholder plumbing fixtures in December, and has data only on the two rooftop units and the gas water heaters.",
+  "ELEC is uneven: the panels are complete from the engineer's schedule and carry the firm over 50; a third of the light fixtures are still Generic, and no smoke alarm says whether it is interconnected.",
+  "Empty almost everywhere: fire-resistance and fire-protection ratings and the fire compartment boundary (they wait for the fire separation plan), gypsum type, STC on floors, pipe insulation, and the three owner parameters added after preliminary design (HS_Tenancy, HS_KeyingGroup, HS_Serves)."
+ ]
+}

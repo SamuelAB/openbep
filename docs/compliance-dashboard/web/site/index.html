@@ -1,30 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Sample house compliance</title>
+<title>Compliance validator</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var t=localStorage.getItem('openbep-compliance-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../../../assets/fonts/fonts.css?v=78f818a0">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vim-web@1.0.0-beta.2/dist/style.css">
+<link href="view.css" rel="stylesheet">
 <link href="app.css" rel="stylesheet">
 </head><body>
-<header><h1 id="name">Compliance</h1><p id="sub"></p></header>
-<main>
+<header>
+  <div id="title"><h1 id="name">Compliance</h1><p id="sub"></p></div>
+  <div id="tools">
+    <div id="show" role="group" aria-label="Views"><button type="button" data-show="both">3D and plan</button><button type="button" data-show="3d">3D</button><button type="button" data-show="plan">Plan</button></div>
+    <button type="button" id="theme"></button>
+  </div>
+</header>
+<main data-show="both">
   <div id="views">
-  <section id="stage" aria-label="3D model">
-    <div id="vim"></div>
-    <div id="load"><p id="loadText">Loading the model</p><progress id="loadBar" max="100" value="0"></progress></div>
-    <div id="over"><div id="legend"></div>
-    <div id="scope" hidden><span id="scopeText"></span><button type="button" id="clear">Show the whole building</button></div></div>
-  </section>
-  <section id="plan" aria-label="Floor plan"><p>Floor plan: coming later</p></section>
+    <section id="stage" aria-label="3D model">
+      <div id="vim"></div>
+      <button type="button" id="solid" aria-pressed="false" hidden>Solid</button>
+      <div id="load"><p id="loadText">Loading the model</p><progress id="loadBar" max="100" value="0"></progress></div>
+    </section>
+    <section id="plan" aria-label="Floor plan"></section>
+    <div id="over"><div id="legend" aria-label="Colours"></div><div id="scope" hidden></div></div>
   </div>
   <aside>
     <div id="tabs" role="tablist" aria-label="Which check"></div>
-    <div id="panel" role="tabpanel"></div>
+    <div id="panel" role="tabpanel" tabindex="-1"></div>
   </aside>
   <nav id="milestones" aria-label="Milestones"></nav>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script>window.process=window.process||{env:{NODE_ENV:'production'}};React.jsx=React.jsxs=(t,p,k)=>React.createElement(t,k===undefined?p:Object.assign({},p,{key:k}));</script>
+<script>window.process=window.process||{env:{NODE_ENV:'production'}};if(window.React)React.jsx=React.jsxs=(t,p,k)=>React.createElement(t,k===undefined?p:Object.assign({},p,{key:k}));</script>
 <script src="https://cdn.jsdelivr.net/npm/vim-web@1.0.0-beta.2/dist/vim-web.iife.js"></script>
+<script src="floor-plan.js"></script>
+<script src="view.js"></script>
 <script src="app.js"></script>
 </body></html>

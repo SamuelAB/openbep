@@ -1,8 +1,12 @@
 // Runs both checks on one .vim and writes site/data.json for the dashboard. Any Revit-exported .vim can be swapped in.
 // node build.cjs <vim> <requirements.json> <openbep root> <openbuildingcode root> <building name> <plan name> [organized levels.json]
+//   OUT=<folder>        where data.json goes (site/ when left out)
+//   FIRMS=<firms.json>  who models what: the format is described in vim-flex/ComplianceDashboard/firms.js
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const OL = require('./organized-levels.js');
+const OL = require('./organized-levels.js'), FW = require('../../../vim-flex/ComplianceDashboard/firms.js');
+const OUT = process.env.OUT || path.join(__dirname, 'site'), FIRMS = process.env.FIRMS ? JSON.parse(fs.readFileSync(process.env.FIRMS)) : null;
+if (FIRMS && FW.problem(FIRMS)) throw new Error(FW.problem(FIRMS));
 const [vim, reqFile, OB, BC, building, planName, orgFile] = process.argv.slice(2);
 const T = path.join(OB, 'compliance/tools/');
 const { snapshotTables, measureRules, ruleList, versionStates } = require(T + 'snapshots_to_series.js');
@@ -75,10 +79,11 @@ const W = path.join(BC, 'tools/vimflex/BuildingCodeCheck/'), V = require(W + 'vi
   const storyFlags = []; cols.pEl.forEach((e, i) => { if (cols.lvEl.includes(e) && cols.dName[cols.pDesc[i]] === 'Building Story') storyFlags.push([cols.elName[e], cols.pVal[i]]); });
 
   const names = {}, cats = {}; cols.fiEl.forEach(e => { const id = eid(e); if (id > 0 && !els.has(id)) { names[id] = cols.elName[e] || cols.elName[cols.ftEl[cols.fiType[cols.fiEl.indexOf(e)]]] || ''; cats[id] = cols.catName[cols.elCat[e]] || ''; } });
-  const elements = [...els.values()].map(e => [e.id, S(e.category), S(e.family), S(e.type), S(e.level)]);
-  fs.writeFileSync(path.join(__dirname, 'site/data.json'), JSON.stringify({ building, organized: O ? { missing: org.missing } : null, floors: org.floors, notChecked: Object.values(nc).filter(o => Object.keys(o.n).length), modelBytes: b.length, plan: planName, planVersion: F.formatVersion, exported: snap.exported, revit: snap.document.revitVersion, reqs, strings, elements, names, cats, milestones, sets: sets.map(s => s.rows),
+  const firmOf = e => FW.firmOf(FIRMS, e);
+  const elements = [...els.values()].map(e => [e.id, S(e.category), S(e.family), S(e.type), S(e.level), ...(FIRMS ? [firmOf(e)] : [])]);
+  fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify({ building, ...(FIRMS ? { firms: FIRMS.firms } : {}), organized: O ? { missing: org.missing } : null, floors: org.floors, notChecked: Object.values(nc).filter(o => Object.keys(o.n).length), modelBytes: b.length, plan: planName, planVersion: F.formatVersion, exported: snap.exported, revit: snap.document.revitVersion, reqs, strings, elements, names, cats, milestones, sets: sets.map(s => s.rows),
     code: { name: R.place.name, engine: R.engine.version, rules, results, parts, facts: fl, warnings: o.parsed.warnings } }));
   console.log(milestones.map(m => m.date + ' ' + JSON.stringify(m.lod)).join('\n'));
-  console.log(milestones.map(m => `${m.id} ${m.met}/${m.required} set${m.set}`).join('  '), '\ncode', n, 'elements', elements.length, 'bytes', fs.statSync(path.join(__dirname, 'site/data.json')).size);
+  console.log(milestones.map(m => `${m.id} ${m.met}/${m.required} set${m.set}`).join('  '), '\ncode', n, 'elements', elements.length, 'bytes', fs.statSync(path.join(OUT, 'data.json')).size);
   console.log('Building Story:', JSON.stringify(storyFlags)); console.log('facts', JSON.stringify(fl)); console.log(milestones[2].rules);
 })().catch(e => { console.error(e); process.exit(1); });

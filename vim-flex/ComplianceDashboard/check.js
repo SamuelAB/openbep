@@ -14,7 +14,7 @@ export function readRequirementFile(text) {
   return { F };
 }
 
-export async function check({ F, O, q, path, fileName, say }) {
+export async function check({ F, O, W, q, path, fileName, say }) {
   const { norm, elementStates } = window.OpenbepReqeval, { readPlan } = window.OpenbepReadPlan, { snapshotTables, measureRules, ruleList } = window.OpenbepSeries, AH = window.OpenbepAutoHeader;
   say("Reading the model"); await pause();
   const links = await openFile(q, path);
@@ -64,8 +64,8 @@ export async function check({ F, O, q, path, fileName, say }) {
   const names = {}, cats = {}, rev = {};
   const inCode = new Set((code.results || []).flatMap((r) => r.ids || [])); // a stair's runs may have no shape of their own
   for (const e of T.element) if (drawn.has(e.index) || els.has(e.index) || inCode.has(e.index)) { rev[e.index] = val(e.revitId); if (!els.has(e.index)) { names[e.index] = e.name || ""; cats[e.index] = (T.category[e.categoryIndex] || {}).name || ""; } }
-  return { tables: T, links, plan: F.plan.name, organized: O ? { missing: org.missing } : null, floors, notChecked: Object.values(nc).filter((o) => Object.keys(o.n).length), reqs, strings, names, cats, rev, milestones, sets, code, linked: snaps.length,
-    elements: [...els.values()].map((e) => [e.id, S(e.category), S(e.family), S(e.type), S(e.level)]) };
+  return { tables: T, links, plan: F.plan.name, ...(W ? { firms: W.firms } : {}), organized: O ? { missing: org.missing } : null, floors, notChecked: Object.values(nc).filter((o) => Object.keys(o.n).length), reqs, strings, names, cats, rev, milestones, sets, code, linked: snaps.length,
+    elements: [...els.values()].map((e) => [e.id, S(e.category), S(e.family), S(e.type), S(e.level), ...(W ? [window.OpenbepFirms.firmOf(W, e)] : [])]) };
 }
 const val = (v) => (typeof v === "bigint" ? Number(v) : v);
 

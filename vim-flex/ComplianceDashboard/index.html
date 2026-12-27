@@ -1,19 +1,20 @@
 <!doctype html>
 <!-- Compliance: open a model, open the requirement file the BEP Builder saves, see the results on the model. -->
 <html><head><meta charset="utf-8"><title>Compliance</title>
-<link rel="stylesheet" href="vimflex://shell/ds.css"><link href="app.css" rel="stylesheet">
+<link rel="stylesheet" href="vimflex://shell/ds.css"><link href="view.css" rel="stylesheet"><link href="app.css" rel="stylesheet">
 </head><body class="ds-root">
-<section id="plan" aria-label="Floor plan"><p>Floor plan: coming later</p></section>
-<div id="stripPane"><div id="strip" hidden><nav id="milestones" aria-label="Milestones"></nav></div></div>
+<section id="plan" aria-label="Floor plan"></section>
+<div id="stripPane"><nav id="milestones" aria-label="Milestones"></nav></div>
 <aside id="sidePane">
   <div id="head"><span id="planName"></span><span id="openHost"></span></div>
   <p id="note" hidden></p>
   <div id="start"><p id="startText"></p></div><p id="busy" hidden></p>
   <div id="side" hidden><div id="tabs" role="tablist" aria-label="Which check"></div>
-    <div id="over" hidden><div id="legend"></div><div id="scope" hidden><span id="scopeText"></span><button type="button" id="clear">Show the whole building</button></div></div>
-    <div id="panel" role="tabpanel"></div></div>
+    <div id="over"><div id="legend" aria-label="Colours"></div><div id="scope" hidden></div></div>
+    <div id="panel" role="tabpanel" tabindex="-1"></div></div>
 </aside>
 <script src="engine/reqeval.js"></script><script src="engine/snapshots_to_series.js"></script><script src="engine/read_plan.js"></script><script src="engine/auto_header.js"></script><script src="engine/vim_snapshot.js"></script>
-<script src="organized-levels.js"></script><script src="sha256.js"></script><script src="engine/code-data.js"></script><script src="engine/code-facts.js"></script><script src="engine/code-engine.js"></script><script src="engine/code-vim.js"></script><script src="engine/code-presence.js"></script><script src="engine/code-paramquality.js"></script><script src="engine/code-core.js"></script>
+<script src="organized-levels.js"></script><script src="firms.js"></script><script src="sha256.js"></script><script src="engine/code-data.js"></script><script src="engine/code-facts.js"></script><script src="engine/code-engine.js"></script><script src="engine/code-vim.js"></script><script src="engine/code-presence.js"></script><script src="engine/code-paramquality.js"></script><script src="engine/code-core.js"></script>
+<script src="floor-plan.js"></script><script src="view.js"></script>
 <script type="module" src="app.js"></script>
 </body></html>

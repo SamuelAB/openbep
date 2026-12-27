@@ -1,49 +1,17 @@
-/* Layout only. Colours, type and corners come from the design system's tokens. */
-body{--panel:var(--stage-900);--raise:var(--stage-800);--line:var(--hairline);--ink:var(--text-100);--mid:var(--text-200);--low:var(--text-300);--cyan:var(--vim-cyan);--none:var(--text-400);--ghost:var(--text-400);--sel:var(--vim-cyan-tint);font:var(--ds-fs-body)/1.45 var(--font-body);color:var(--ink)}
+/* The VIM Flex host of the compliance validator: layout, and the design system's tokens under the names view.css asks for. */
+body{--panel:var(--stage-900);--raise:var(--stage-800);--line:var(--hairline);--ink:var(--text-100);--mid:var(--text-200);--low:var(--text-300);--cyan:var(--vim-cyan);--sel:var(--vim-cyan-tint);--bar:var(--text-300);
+ --st-met:#46b47e;--st-rest:#7c889c;--st-near:#efcb52;--st-mid:#e8903a;--st-far:#cf5325;--st-none:#6b788c;--st-fail:#e5484d;--st-info:#e9a23b;--st-pass:#46b47e;--st-hand:#9c8cd9;
+ --pl-ink:var(--text-200);--pl-fill:var(--text-400);--pl-room:var(--stage-800);
+ font:var(--ds-fs-body)/1.45 var(--font-body);color:var(--ink)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-#sidePane,#side,#stripPane{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--panel)}#side{flex:1}
-#sidePane :where(button:not(.ds-btn)),#stripPane :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer}
-#sidePane :focus-visible,#stripPane :focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
-h1,h2,h3,p{margin:0}
-#head{display:flex;align-items:center;gap:var(--ds-space-3);padding:var(--ds-space-3) 18px;border-bottom:1px solid var(--line)}#planName{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sidePane,#side{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--panel)}#side{flex:1}
+#stripPane{height:100%;background:var(--panel);border-top:1px solid var(--line);overflow:auto}
+#plan{height:100%;overflow:hidden}
+#note,#start p,#busy{margin:0}
+#head{display:flex;align-items:center;gap:var(--ds-space-3);padding:var(--ds-space-3) 18px;border-bottom:1px solid var(--line)}#planName{flex:1;font-weight:600;overflow-wrap:anywhere}
 #note{padding:var(--ds-space-3) 18px;border-bottom:1px solid var(--line)}#note.bad{color:var(--bad)}#note.warn{color:var(--warn)}
 #start,#busy{padding:var(--ds-space-4) 18px;color:var(--mid)}
-#over{padding:var(--ds-space-3) 18px;border-bottom:1px solid var(--line);display:grid;gap:var(--ds-space-2)}
-#legend{display:grid;gap:3px;font-size:var(--ds-fs-label)}#legend b{font-weight:500;font-variant-numeric:tabular-nums;margin-inline-start:auto}#legend div{display:flex;align-items:center;gap:8px}i.k{width:11px;height:11px;flex:none;background:var(--c)}
-#scope{display:flex;gap:var(--ds-space-3);justify-content:space-between}#scopeText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#scope #clear{color:var(--cyan);font-weight:500;white-space:nowrap}
-#plan{position:relative;height:100%;background:var(--panel);overflow:hidden}
-#plan p{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mid)}
-#strip{height:100%}
-#tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
-#sidePane #tabs button{padding:14px 18px 12px;border-bottom:3px solid transparent;color:var(--mid)}
-#tabs button+button{border-inline-start:1px solid var(--line)}
-#sidePane #tabs button[aria-selected=true]{border-bottom-color:var(--cyan);background:var(--raise);color:var(--ink)}
-#tabs strong{display:block;font-size:24px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0;color:var(--ink)}
-#tabs small{font-size:var(--ds-fs-label);color:var(--low)}
-#panel{overflow-y:auto;flex:1;padding:16px 18px 28px}
-.meter{position:relative;height:10px;background:var(--raise);border:1px solid var(--line);margin:22px 0 8px}
-.meter span{display:block;height:100%;background:var(--c)}
-.meter em{position:absolute;top:-20px;bottom:-4px;border-inline-start:2px solid var(--ink);font-style:normal;font-size:var(--ds-fs-label);line-height:14px;padding-inline-start:5px;white-space:nowrap}.meter em.r{border-inline-start:0;border-inline-end:2px solid var(--ink);padding:0 5px 0 0}
-.lead{color:var(--mid)}
-.seg{display:flex;border:1px solid var(--line);border-radius:var(--ds-radius-btn);margin:16px 0 10px;overflow:hidden}
-#sidePane .seg button{flex:1;padding:7px 6px;text-align:center;color:var(--mid)}.seg button+button{border-inline-start:1px solid var(--line)}
-#sidePane .seg button[aria-pressed=true]{background:var(--sel);color:var(--ink);font-weight:500}
-.seg b{display:block;font-size:var(--ds-fs-title);font-variant-numeric:tabular-nums;color:var(--c,inherit)}
-#sidePane .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:8px 0;border-bottom:1px solid var(--line)}
-#sidePane button.row:hover{background:var(--raise)}#sidePane .row[aria-pressed=true],#sidePane .row[aria-expanded=true]{background:var(--sel);padding-inline:8px;margin-inline:-8px;width:calc(100% + 16px)}
-.row span{display:block}.row small{display:block;color:var(--low);font-size:var(--ds-fs-label)}
-.num{min-width:62px;padding:4px 8px;text-align:end;font-weight:500;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--c) var(--a,22%),transparent)}
-.word{color:var(--c);font-weight:500;text-align:end}
-.rule{padding:10px 0 12px;border-bottom:1px solid var(--line)}.rule p{color:var(--mid);margin-bottom:6px}.rule .art{color:var(--low);font-size:var(--ds-fs-label)}
-#sidePane .part{display:block;width:100%;padding:7px 10px;border-inline-start:3px solid var(--c);background:var(--raise);margin-top:5px}
-#sidePane .part:hover,#sidePane .part[aria-pressed=true]{background:var(--sel)}.part small{display:block;color:var(--mid);font-size:var(--ds-fs-label)}
-h2{font-size:var(--ds-fs-title);margin-bottom:2px}h3{font-size:var(--ds-fs-body);margin:20px 0 4px}
-#sidePane .back{color:var(--cyan);font-weight:500;margin-bottom:12px}#sidePane .more{color:var(--cyan);font-weight:500;padding:10px 0}
-.empty{color:var(--low);padding:10px 0}
-#milestones{display:grid;height:100%;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line)}
-#stripPane #milestones button{padding:10px 14px 12px;border-top:3px solid transparent;color:var(--mid)}#milestones button+button{border-inline-start:1px solid var(--line)}
-#stripPane #milestones button[aria-pressed=true]{border-top-color:var(--cyan);background:var(--raise);color:var(--ink)}
-#milestones span{display:block;font-size:var(--ds-fs-label)}#milestones b{font-size:var(--ds-fs-title);font-variant-numeric:tabular-nums;color:var(--c)}#milestones small{font-size:var(--ds-fs-label);color:var(--low);margin-inline-start:6px}#milestones .d{color:var(--low)}#milestones .lod{float:right;font-weight:500;color:var(--cyan)}
-.lods{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n,5),minmax(0,50px));gap:2px;font-size:var(--ds-fs-label);align-items:stretch}#sidePane .lods>*{padding:6px 4px}#sidePane .lods .h{color:var(--low);text-align:center;font-size:var(--ds-fs-label);line-height:1.25;padding:4px 0;border-bottom:1px solid var(--line)}.lods .h[aria-pressed=true]{color:var(--ink);border-bottom:2px solid var(--cyan)}#sidePane .lods .c{text-align:center;background:color-mix(in srgb,var(--c) 20%,transparent);font-variant-numeric:tabular-nums;font-weight:500;line-height:1.25}.lods .c small{display:block;font-weight:400;color:var(--mid);font-size:var(--ds-fs-label)}.lods .c[aria-pressed=true]{outline:2px solid var(--cyan);outline-offset:-2px}
-.num,.seg b,#tabs strong,#milestones b,#legend b{font-family:var(--font-mono)}
-#over:not(:has(>:not([hidden]))){display:none}
+#panel{overflow-y:auto;flex:1}
+#over{padding:10px 18px;border-bottom:1px solid var(--line);display:grid;gap:8px}#over:not(:has(>:not([hidden]))){display:none}
+#legend{display:grid;grid-template-columns:auto auto;gap:0 20px}#legend p{grid-column:1/-1}
+#scope{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}#scopeText{overflow-wrap:anywhere}
