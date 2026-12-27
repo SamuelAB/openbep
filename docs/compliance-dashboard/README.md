@@ -71,7 +71,7 @@ The dashboard only reads the result. It does not work out which level an element
 
 The requirement file does not say which firm models which element. A firms file does. Open it in VIM Flex with the same button as the plan. The first line that fits an element decides; `type` is optional and matches the start of the type name (see `vim-flex/ComplianceDashboard/firms.js`). An example is [harbour-street/firms.json](harbour-street/firms.json).
 
-With it, every score splits by firm, and the project is on target only when all its firms are.
+With it, every score splits by firm, and the project is on target only when all its firms are and nothing due at a past milestone is still missing.
 
 ## Known limits
 

@@ -1,7 +1,7 @@
 /* ComplianceView: the panel, the milestone timeline, the floor plan, the legend. Shared by the web page and VIM Flex.
    Variables only. The host defines:
      --panel --raise --line --ink --mid --low --cyan --sel --bar
-     --st-met --st-near --st-mid --st-far --st-none --st-fail --st-info --st-pass --st-hand
+     --st-late --st-met --st-near --st-mid --st-far --st-none --st-fail --st-info --st-pass --st-hand
      --st-rest --pl-ink --pl-fill --pl-room
    Rules of the look: flat fills, hairlines, 4 px corners, no shadows. Text is in ink colours only.
    A state is a small shape and words. The hairline under a row is its progress bar; the tick on it is the target. */
@@ -13,10 +13,10 @@
 
 /* shapes and state colours */
 .cv-mk{width:12px;height:12px;flex:none;fill:currentColor;color:var(--low)}
-.cv-c-met,.cv-c-pass{color:var(--st-met)}.cv-c-near{color:var(--st-near)}.cv-c-mid{color:var(--st-mid)}.cv-c-far{color:var(--st-far)}.cv-c-none{color:var(--low)}
+.cv-c-late{color:var(--st-late)}.cv-c-met,.cv-c-pass{color:var(--st-met)}.cv-c-near{color:var(--st-near)}.cv-c-mid{color:var(--st-mid)}.cv-c-far{color:var(--st-far)}.cv-c-none{color:var(--low)}
 .cv-c-fail{color:var(--st-fail)}.cv-c-info{color:var(--st-info)}.cv-c-pass{color:var(--st-pass)}.cv-c-hand{color:var(--st-hand)}
 .cv-b-met{background:var(--st-met)}.cv-b-near{background:var(--st-near)}.cv-b-mid{background:var(--st-mid)}.cv-b-far{background:var(--st-far)}.cv-b-none{background:var(--st-none)}
-.cv-p-met{background:var(--st-rest)}.cv-p-near{background:var(--st-near)}.cv-p-mid{background:var(--st-mid)}.cv-p-far{background:var(--st-far)}.cv-p-none{background:var(--st-none)}.cv-p-fail{background:var(--st-fail)}.cv-p-info{background:var(--st-info)}.cv-p-pass{background:var(--st-pass)}.cv-p-hand{background:var(--st-hand)}
+.cv-p-late{background:var(--st-late)}.cv-p-met{background:var(--st-rest)}.cv-p-near{background:var(--st-near)}.cv-p-mid{background:var(--st-mid)}.cv-p-far{background:var(--st-far)}.cv-p-none{background:var(--st-none)}.cv-p-fail{background:var(--st-fail)}.cv-p-info{background:var(--st-info)}.cv-p-pass{background:var(--st-pass)}.cv-p-hand{background:var(--st-hand)}
 .cv-b-fail{background:var(--st-fail)}.cv-b-info{background:var(--st-info)}.cv-b-pass{background:var(--st-pass)}.cv-b-hand{background:var(--st-hand)}
 
 /* the hairline that is a progress bar */
@@ -41,7 +41,7 @@
 #panel h2{font-size:18px;line-height:1.3;font-weight:700}
 #panel h3{font-size:14px;font-weight:700;margin:26px 0 2px}
 .cv-kick{color:var(--mid);font-size:13px;margin-top:2px}.cv-kick+h2{margin-top:2px}
-.cv-late{font-weight:500;color:var(--ink);white-space:nowrap}.cv-late .cv-mk{margin-inline-end:4px;vertical-align:-1px}
+.cv-block{display:block}.cv-say .cv-mk{margin-inline-end:7px;vertical-align:0}.cv-gap{margin:8px 0 10px}.cv-late{font-weight:500;color:var(--ink);white-space:nowrap}.cv-late .cv-mk{margin-inline-end:4px;vertical-align:-1px}
 .cv-say{font-size:17px;line-height:1.35;margin-top:14px;color:var(--ink)}.cv-say b{font-weight:700}
 .cv-meter{position:relative;height:26px;margin:2px 0 8px}
 .cv-meter .cv-bar{height:4px;bottom:0}.cv-meter .cv-bar::after{height:14px}
@@ -135,11 +135,11 @@ button.cv-part:hover{background:var(--raise)}.cv-part[aria-pressed=true]{backgro
 .cv-pview{position:relative;flex:1;min-height:0;overflow:hidden}
 .cv-svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}.cv-svg.cv-grab{cursor:grabbing}
 .cv-world path{vector-effect:non-scaling-stroke;cursor:pointer}
-.cv-st-met{--c:var(--st-rest)}.cv-st-near{--c:var(--st-near)}.cv-st-mid{--c:var(--st-mid)}.cv-st-far{--c:var(--st-far)}.cv-st-none{--c:var(--st-none)}
+.cv-st-late{--c:var(--st-late)}.cv-st-met{--c:var(--st-rest)}.cv-st-near{--c:var(--st-near)}.cv-st-mid{--c:var(--st-mid)}.cv-st-far{--c:var(--st-far)}.cv-st-none{--c:var(--st-none)}
 .cv-st-fail{--c:var(--st-fail)}.cv-st-info{--c:var(--st-info)}.cv-st-pass{--c:var(--st-pass)}.cv-st-hand{--c:var(--st-hand)}
 .cv-room{fill:var(--pl-room);stroke:var(--line);stroke-width:1}
 .cv-hl{stroke:var(--c);stroke-width:1.25;fill:none}
-.cv-room.cv-st-near{fill:url(#cv-h-near)}.cv-room.cv-st-mid{fill:url(#cv-h-mid)}.cv-room.cv-st-far{fill:url(#cv-h-far)}.cv-room.cv-st-none{fill:url(#cv-h-none)}.cv-room.cv-st-fail{fill:url(#cv-h-fail)}.cv-room.cv-st-info{fill:url(#cv-h-info)}.cv-room.cv-st-pass{fill:url(#cv-h-pass)}.cv-room.cv-st-hand{fill:url(#cv-h-hand)}
+.cv-room.cv-st-late{fill:url(#cv-h-late)}.cv-room.cv-st-near{fill:url(#cv-h-near)}.cv-room.cv-st-mid{fill:url(#cv-h-mid)}.cv-room.cv-st-far{fill:url(#cv-h-far)}.cv-room.cv-st-none{fill:url(#cv-h-none)}.cv-room.cv-st-fail{fill:url(#cv-h-fail)}.cv-room.cv-st-info{fill:url(#cv-h-info)}.cv-room.cv-st-pass{fill:url(#cv-h-pass)}.cv-room.cv-st-hand{fill:url(#cv-h-hand)}
 .cv-room[class*=cv-st-]{fill-opacity:.6}.cv-room.cv-st-met{fill-opacity:1}
 .cv-cut{fill:var(--pl-fill);stroke:var(--pl-ink);stroke-width:1}
 .cv-cut[class*=cv-st-]{fill:var(--c)}.cv-cut.cv-st-met{fill:var(--pl-fill)}
@@ -185,7 +185,7 @@ button.cv-part:hover{background:var(--raise)}.cv-part[aria-pressed=true]{backgro
 .cv-gh{grid-row:2;align-items:flex-end;padding-bottom:12px;font-weight:400;color:var(--mid)}
 #milestones>button.cv-fc,.cv-fc{position:relative;display:flex;flex-direction:row;align-items:center;gap:6px;padding:3px 16px 6px;min-height:23px;font-size:12px;color:var(--mid)}
 #milestones .cv-fc.cv-on{background:var(--sel)}#milestones .cv-fc[aria-pressed=true]{outline:2px solid var(--cyan);outline-offset:-2px}#milestones>.cv-fc:hover{background:var(--raise)}
-.cv-fc .cv-mk{width:9px;height:9px}.cv-fc b{font-weight:400}.cv-fc.cv-hot b,.cv-fc.cv-on b{font-weight:700;color:var(--ink)}
+.cv-fc small{margin-inline-start:auto;font-size:12px;color:var(--mid);white-space:nowrap}.cv-fc .cv-mk{width:9px;height:9px}.cv-fc b{font-weight:400}.cv-fc.cv-hot b,.cv-fc.cv-on b{font-weight:700;color:var(--ink)}
 #milestones .cv-fc .cv-bar{bottom:1px}#milestones .cv-fc .cv-bar::after{height:6px}
 
 /* stacked: a phone */

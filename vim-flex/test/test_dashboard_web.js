@@ -19,7 +19,7 @@ const srv = http.createServer((q, s) => {
     for (const [name, vp] of [['desktop', { width: 1280, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
       for (const project of ['', 'harbour-street']) {
         const what = name + ', ' + (project || 'sample house'), p = await b.newPage({ viewport: vp }), errs = [];
-        p.setDefaultTimeout(15000);
+        p.setDefaultTimeout(15000); await p.clock.setFixedTime('2026-12-27T12:00:00');
         p.on('pageerror', e => errs.push(e.message));
         await p.route(/^https:/, r => r.abort());
         await p.goto(`http://127.0.0.1:${srv.address().port}/docs/compliance-dashboard/web/site/${project ? '?project=' + project : ''}`);
@@ -34,9 +34,19 @@ const srv = http.createServer((q, s) => {
         await p.waitForSelector('#plan .cv-room', { state: 'attached' });
         assert.match(await text('#plan .cv-levels [aria-pressed="true"]'), /Ground/, what + ': opens on the ground floor');
         if (project) {
-          assert.match(await text('#panel'), /2 of 4 firms are under the 50 % target/, 'a project is not on target while a firm is short');
-          assert.match(await text('#panel'), /values due at Preliminary design 100% \(Dec 11\) are still missing/);
-          if (name === 'desktop') { await p.click('#milestones [data-kind="firm"][data-pick="MECH"][data-ms="1"]'); assert.match(await text('#panel h2'), /MECH, Mechanical engineer/); await p.click('#panel [data-back]'); }
+          // Values due at a past milestone and still missing are late, and keep the next one from being met.
+          const S0 = D.sets[D.milestones[0].set], n = Object.values(S0).flat().filter(x => x[1] !== 1).length;
+          assert.match(await text('#panel'), /Every firm is late/);
+          assert.match(await text('#panel'), new RegExp(n.toLocaleString('en-CA') + ' values due at Preliminary design 100% \\(Dec 11\\) are still missing.*Final design 50% is not met until they are filled'));
+          assert.match(await text('#tabs'), new RegExp(n.toLocaleString('en-CA') + ' values late'));
+          const again = async change => { const d = JSON.parse(JSON.stringify(D)); change(d); await p.route(/harbour-street\/data\.json/, r => r.fulfill({ json: d })); await p.reload(); await p.waitForSelector('#plan .cv-room', { state: 'attached' });
+            const t = [await text('#panel'), await text('#tabs'), await text('#legend'), await text('#milestones')]; await p.unroute(/harbour-street\/data\.json/); return t; };
+          let w = await again(d => { d.today = '2026-12-01'; }); assert.ok(!/late/i.test(w.join()), 'nothing is late before its date');
+          const key = x => D.reqs[x[0]].param || D.reqs[x[0]].label, late = {}; for (const [id, r] of Object.entries(S0)) late[id] = new Set(r.filter(x => x[1] !== 1).map(key));
+          w = await again(d => { for (const i of [0, 1]) { const m = d.milestones[i]; m.met = 0; for (const [id, r] of Object.entries(d.sets[m.set])) for (const x of r) { if (late[id] && late[id].has(key(x))) x[1] = 1; if (x[1] === 1) m.met++; } } });
+          assert.ok(!/late/i.test(w.join()), 'nothing is late once it is filled'); assert.match(w[0], /The 50 % target is met/, 'then the next milestone can be met');
+          await p.reload(); await p.waitForSelector('#plan .cv-room', { state: 'attached' });
+          if (name === 'desktop') { await p.click('#milestones [data-kind="firm"][data-pick="MECH"][data-ms="1"]'); assert.match(await text('#panel h2'), /MECH, Mechanical engineer/); assert.match(await text('#panel'), /356 values are late/); await p.click('#panel [data-back]'); }
           await p.click('#panel [data-by="level"]');
           assert.strictEqual(await p.$$eval('.cv-section .cv-n', l => l.map(x => x.textContent).join()), 'Roof,Third floor,Second floor,Ground floor,Basement', 'levels stacked as built');
         }

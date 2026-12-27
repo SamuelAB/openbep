@@ -39,7 +39,7 @@ const FLEX = `(() => { const log = window.__log = { colors: [], sel: [], vis: []
     s.writeHead(200, { 'content-type': /\.js$/.test(f) ? 'text/javascript' : /\.css$/.test(f) ? 'text/css' : 'application/octet-stream' }); s.end(fs.readFileSync(f)); }).listen(0);
   const b = await chromium.launch();
   try {
-    const p = await b.newPage({ viewport: { width: 1140, height: 900 } }), errs = []; p.setDefaultTimeout(15000); p.on('pageerror', e => errs.push(e.message));
+    const p = await b.newPage({ viewport: { width: 1140, height: 900 } }), errs = []; p.setDefaultTimeout(15000); await p.clock.setFixedTime('2026-12-27T12:00:00'); p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(w => { window.__firms = w; window.__path = 'C:/m/requirements.json'; }, W);
     await p.goto(`http://127.0.0.1:${srv.address().port}/`);
     const text = async s => (await p.textContent(s)).replace(/\s+/g, ' '), log = () => p.evaluate(() => window.__log);
@@ -48,10 +48,10 @@ const FLEX = `(() => { const log = window.__log = { colors: [], sel: [], vis: []
     assert.strictEqual(await p.evaluate(() => window.__key), 'index', 'in VIM Flex an element is its index');
     assert.match(await text('#tabs'), /BIM Execution Plan[\d.]+ %/); assert.ok(!await p.$('#milestones [data-kind="firm"]'), 'no firm rows without a firms file');
     let L = await log(); const met = L.colors.at(-1).find(g => g.color[3] < 255);
-    assert.ok(met && met.elements.length > 500 && L.colors.at(-1).length === 4, 'what meets the target is see-through, the three steps short of it are not'); assert.strictEqual(L.vis.at(-1), 'all');
+    assert.ok(met && met.elements.length > 200 && L.colors.at(-1).some(g => g.color.join() === '214,79,192,255'), 'what meets the target is see-through; what is late and the steps short of the target are not'); assert.strictEqual(L.vis.at(-1), 'all');
     // the firms file adds who
     await p.evaluate(() => { window.__path = 'C:/m/firms.json'; }); await p.click('.ds-btn'); await p.waitForSelector('#milestones [data-kind="firm"]');
-    assert.match(await text('#panel'), /2 of 4 firms are under/);
+    assert.match(await text('#panel'), /Every firm is late/);
     await p.click('#milestones [data-pick="MECH"][data-ms="1"]'); await p.waitForTimeout(550); L = await log(); assert.strictEqual(L.vis.at(-1), 355, 'the firm\'s elements are isolated'); assert.ok(L.frames > 0);
     // a click in 3D opens the element, a click beside it goes back
     await p.evaluate(() => window.__on.pick({ element: 100105, viewportId: 'vp0' })); assert.match(await text('#panel'), /Revit ID ?100105/); L = await log(); assert.deepStrictEqual(L.sel.at(-1), [100105]);

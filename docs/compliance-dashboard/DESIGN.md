@@ -19,17 +19,18 @@
 A plan asks for more at each milestone, so one score means nothing without a date.
 
 - The strip shows each milestone: name, date, share filled, target. The page opens on the next one due.
-- With a firms file, the strip has one row per firm. The headline says how many firms are under the target: a project is on target only when all its firms are, whatever the average.
-- Values due at an earlier milestone and still missing are said on the first page.
+- With a firms file, the strip has one row per firm. The headline says how many firms are late or under the target: a project is on target only when all its firms are, whatever the average.
+- **Late values.** A value asked at a past milestone that its firm has not met, and still missing, is late. It stays late at every later milestone, and none of them is met until it is filled, even when the share filled is over the target. The share itself does not change.
+- Late comes first everywhere: in the headline, in the firm rows, at the top of every list, and in a colour of its own.
 - **Timeline** is the first list: one row per category, one column per milestone. Each cell has the LOD asked for and the share filled today. A click opens that category at that milestone.
 - An element's own page starts with **Over time**: values filled of values asked for, at each milestone.
 - Final design has three steps: 50 % asks what code review, energy and coordination need. 90 % adds cost and quantities. 100 % adds the chosen products, finishes and operation.
 
 ## Colours
 
-- An element that meets the target has no colour: grey on the plan, see-through in 3D. Only what needs work is coloured: yellow is close, orange is halfway, red is far.
+- An element that meets the target has no colour: grey on the plan, see-through in 3D. Only what needs work is coloured: yellow is close, orange is halfway, red is far. Purple is late, the worst state: a value due at a past milestone is missing, however full the rest of the element is.
 - Green is only used for a firm or a check that passes.
-- In one parameter: grey filled, orange missing.
+- In one parameter: grey filled, orange missing, purple missing and late.
 - Building code: red failed, yellow needs information, green passed, grey check by hand.
 - The legend always shows the words and the counts. Colour is never the only sign.
 - The same colour is used in 3D, in the lists and on the floor plan.

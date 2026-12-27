@@ -39,13 +39,14 @@
 //   CSS: view.css uses variables only. The host defines
 //     --panel --raise --line --ink --mid --low --cyan --sel --bar          surfaces, hairline, three inks, accent, selected fill, bar fill
 //     --st-met --st-near --st-mid --st-far --st-none                       share of required values: target met, then three steps short of it, nothing asked
+//     --st-late                                                             a value due at a past milestone is still missing: the worst state
 //     --st-rest                                                            what meets the target, in 3D and on the plan: neutral
 //     --st-fail --st-info --st-pass --st-hand                              building code results
 //     --pl-ink --pl-fill --pl-room                                         floor plan line, cut fill, room fill
 //   Stacked layout (phone) starts at 900 px, the same breakpoint the web page uses.
 (function (root) {
 'use strict';
-const STATES = ['met', 'near', 'mid', 'far', 'none', 'fail', 'info', 'pass', 'hand'];
+const STATES = ['late', 'met', 'near', 'mid', 'far', 'none', 'fail', 'info', 'pass', 'hand'];
 const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fmt = n => Number(n).toLocaleString('en-CA');
 // Long Revit parameter names may break after an underscore or before a capital, never in the middle of a word.
@@ -72,7 +73,7 @@ const SHAPE = {
   late: '<path d="M6 1.2l5 9.3H1z"/>',
 };
 const mark = (shape, state) => `<svg class="cv-mk cv-c-${state}" viewBox="0 0 12 12" aria-hidden="true">${SHAPE[shape]}</svg>`;
-const shareMark = t => mark(t === 'met' ? 'full' : t === 'none' ? 'dash' : 'half', t);
+const shareMark = t => mark(t === 'late' ? 'late' : t === 'met' ? 'full' : t === 'none' ? 'dash' : 'half', t);
 const STATUS = { fail: ['fail', 'Failed', 'cross'], 'missing-info': ['info', 'Needs information', 'diamond'], pass: ['pass', 'Passed', 'check'], 'not-automated': ['hand', 'Check by hand', 'square'] };
 const RANK = ['fail', 'missing-info', 'not-automated', 'pass'];
 const PARAM = { guard_gap: 'OB_Guard_InfillOpeningMax', headroom: 'OB_Stair_Headroom', storey_has_bedrooms: 'OB_Room_Sleeping or OB_Room_Use' };
@@ -82,7 +83,7 @@ const KIND = { category: 'Category', level: 'Level', firm: 'Firm', param: 'Param
 function mount(host) {
   const q = s => document.querySelector(s), els = host.els || {};
   const U = { tabs: els.tabs || q('#tabs'), panel: els.panel || q('#panel'), strip: els.strip || q('#milestones'), plan: els.plan || q('#plan'), legend: els.legend || q('#legend'), scope: els.scope || q('#scope') };
-  let D = null, E = new Map(), byId = new Map(), mode = host.start && host.start.mode === 'code' ? 'code' : 'bep', ms = 0, by = 'next', status = 'missing-info';
+  let D = null, late = [], E = new Map(), byId = new Map(), mode = host.start && host.start.mode === 'code' ? 'code' : 'bep', ms = 0, by = 'next', status = 'missing-info';
   let pick = null, open = null, el = null, limit = 20, frameKey = '', today = 0, copies = new Map(), focusNext = '', types = new Set();
   const plan = makePlan(U.plan, id => api.select(id), k => nameOf(k));
 
@@ -104,28 +105,47 @@ function mount(host) {
   function agg(kind, ids, rows) {
     const g = new Map(), get = rows || rowsOf;
     for (const id of ids || E.keys()) { const e = E.get(id); if (!e) continue;
-      for (const x of get(id)) { const k = kind === 'param' ? P(x) : keyOf(kind, e); let o = g.get(k); if (!o) g.set(k, o = { k, met: 0, req: 0, ids: new Set(), miss: new Set() }); o.req++; o.ids.add(id); if (x[1] === 1) o.met++; else o.miss.add(id); } }
-    return [...g.values()].sort((a, b) => (b.req - b.met) - (a.req - a.met) || (a.k < b.k ? -1 : 1));
+      for (const x of get(id)) { const k = kind === 'param' ? P(x) : keyOf(kind, e); let o = g.get(k); if (!o) g.set(k, o = { k, met: 0, req: 0, ids: new Set(), miss: new Set() }); o.req++; o.ids.add(id); if (x[1] === 1) o.met++; else o.miss.add(id); }
+      if (!rows) for (const [k0, w] of lateAt(ms).of.get(id) || []) { const k = kind === 'param' ? k0 : keyOf(kind, e); let o = g.get(k); if (!o) g.set(k, o = { k, met: 0, req: 0, ids: new Set(), miss: new Set() }); o.late = (o.late || 0) + w.n; o.ids.add(id); o.miss.add(id); } }
+    return [...g.values()].sort((a, b) => (b.late || 0) - (a.late || 0) || (b.req - b.met) - (a.req - a.met) || (a.k < b.k ? -1 : 1));
   }
   // Share filled per firm at every milestone, counted once per data set: [met, required]
   let score = null;
   const scores = () => score || (score = D.milestones.map(m => { const o = {}, set = D.sets[m.set] || {}; for (const [id, e] of E) { const f = firmOf(e), r = set[id]; if (!f || !r) continue; const c = o[f.code] = o[f.code] || [0, 0]; for (const x of r) { c[1]++; if (x[1] === 1) c[0]++; } } return o; }));
-  // A milestone is met when every firm meets it: one firm's surplus does not cover another's gap.
+  // Late: a value asked at a past milestone that its firm has not met, and still missing. It stays late at every milestone
+  // after that one, and none of them is met until it is filled, whatever the share filled.
+  // lateAt(i).of: element id -> Map(parameter -> { n: values, at: the milestone it was due at, x: its row there })
+  function lateAt(i) { if (late[i]) return late[i];
+    const of = new Map(), firm = {}, due = new Map(); let n = 0;
+    for (let j = 0; j <= i; j++) { const m = D.milestones[j]; if (!m.date || dayNum(m.date) >= today || !m.required) continue;
+      const set = D.sets[m.set] || {}, sum = {}, code = id => firms() ? (firmOf(E.get(id)) || {}).code || '' : '';
+      for (const id of E.keys()) for (const x of set[id] || []) { const c = sum[code(id)] = sum[code(id)] || [0, 0]; c[1]++; if (x[1] === 1) c[0]++; }
+      for (const id of E.keys()) { const c = code(id); if (!set[id] || !short(...sum[c], m.target)) continue;
+        const own = new Map(); for (const x of set[id]) if (x[1] !== 1) { const o = own.get(P(x)); if (o) o.n++; else own.set(P(x), { n: 1, at: j, x }); }
+        for (const [k, w] of own) { let o = of.get(id); if (!o) of.set(id, o = new Map()); if (o.has(k)) continue; o.set(k, w); n += w.n; firm[c] = (firm[c] || 0) + w.n; due.set(j, (due.get(j) || 0) + w.n); } } }
+    return late[i] = { of, firm, due, n }; }
+  const lateOn = (id, i = ms) => { let n = 0; for (const w of (lateAt(i).of.get(id) || new Map()).values()) n += w.n; return n; };
+  const isLate = (id, p) => { const o = lateAt(ms).of.get(id); return !!o && (p == null || o.has(p)); };
+  // What the element is asked for now, and what is late and no longer asked for.
+  const rowsAnd = id => { const r = rowsOf(id), o = lateAt(ms).of.get(id); return o ? r.concat([...o].filter(([k]) => !r.some(x => P(x) === k)).map(([, w]) => w.x)) : r; };
+  const dueWords = i => esc(D.milestones[i].name) + ' (' + day(D.milestones[i].date).replace(/, \d+$/, '') + ')';
+  const toneOf = (g, t) => g.late ? 'late' : tone(g.met, g.req, t);
+  // A milestone is met when nothing is late and every firm meets it: one firm's surplus does not cover another's gap.
   const firmsShort = i => firms() ? firms().map(f => { const [a, b] = scores()[i][f.code] || [0, 0]; return { f, s: short(a, b, D.milestones[i].target) }; }).filter(x => x.s).sort((a, b) => b.s - a.s) : [];
-  const metAll = i => { const m = D.milestones[i]; return !!m.required && tone(m.met, m.required, m.target) === 'met' && !firmsShort(i).length; };
+  const metAll = i => { const m = D.milestones[i]; return !!m.required && tone(m.met, m.required, m.target) === 'met' && !lateAt(i).n && !firmsShort(i).length; };
   const labels = new Map(), labelOf = p => { if (!labels.has(p)) { const q = D.reqs.find(x => x.param === p && x.label !== p); labels.set(p, q ? q.label : ''); } return labels.get(p); };
-  const inGroup = (id, p) => { if (p.kind === 'param') return rowsOf(id).some(x => P(x) === p.key); const e = E.get(id); return !!e && keyOf(p.kind, e) === p.key; };
+  const inGroup = (id, p) => { if (p.kind === 'param') return rowsAnd(id).some(x => P(x) === p.key); const e = E.get(id); return !!e && keyOf(p.kind, e) === p.key; };
   function inPick(id) {
     if (!pick) return true;
     if (pick.ids) return pick.ids.has(id);
     if (pick.firm && (firmOf(E.get(id)) || {}).code !== pick.firm) return false;
-    return inGroup(id, pick) && (!pick.param || rowsOf(id).some(x => P(x) === pick.param));
+    return inGroup(id, pick) && (!pick.param || rowsAnd(id).some(x => P(x) === pick.param));
   }
   const oneParam = () => pick && !pick.ids ? pick.kind === 'param' ? pick.key : pick.param : null;
   function stateOf(id) {                                                 // the state of one element in the plan tab
     const p = oneParam();
-    if (p) { const x = rowsOf(id).filter(x => P(x) === p); return x.length ? x.every(r => r[1] === 1) ? 'met' : 'mid' : 'none'; }
-    const [a, b] = tally(id); return tone(a, b, M().target);
+    if (p) { if (isLate(id, p)) return 'late'; const x = rowsOf(id).filter(x => P(x) === p); return x.length ? x.every(r => r[1] === 1) ? 'met' : 'mid' : 'none'; }
+    if (isLate(id)) return 'late'; const [a, b] = tally(id); return tone(a, b, M().target);
   }
   const partIds = (key, r) => { const p = D.code.parts[key]; return p.kind === 'storey' ? [...E.keys()].filter(i => S(E.get(i)[4]) === p.label) : ((D.code.results || []).find(x => x.e === key && x.r === r && x.ids) || p).ids; };
   function indexCode() { byId = new Map(); if (D.code.skipped) return;
@@ -150,36 +170,46 @@ function mount(host) {
     return d > 0 ? ['in ' + span(d), false] : d === 0 ? ['due today', false] : ok ? ['target met', false] : [span(-d) + ' late', true];
   }
 
+  // Late values that the milestone on screen asks for too: filling them moves its share.
+  const lateNow = ids => { let n = 0; for (const id of ids) if (isLate(id)) for (const x of rowsOf(id)) if (x[1] !== 1 && isLate(id, P(x))) n++; return n; };
+
   /* ---------- pieces */
   // The hairline under a row is its progress bar; the tick is the target.
   const bar = (met, req, t, plain) => `<i class="cv-bar${!plain && req && t != null && 100 * met / req >= t ? ' cv-met' : ''}" style="--p:${req ? (100 * met / req).toFixed(2) : 0}${t != null ? ';--t:' + t : ''}"${t == null ? ' data-plain' : ''}></i>`;
-  const stateWords = (met, req, t) => { const s = short(met, req, t); return s ? fmt(s) + ' to fill' : ''; };
+  const stateWords = (met, req, t, l) => { if (l) return fmt(l) + ' late'; const s = short(met, req, t); return s ? fmt(s) + ' to fill' : ''; };
   const copyBtn = (ids, what) => { const l = [...ids].map(i => host.idOf(i)).filter(Boolean); if (!l.length) return ''; const k = 'c' + copies.size; copies.set(k, l);
     return `<p class="cv-copy"><button type="button" class="cv-btn" data-copy="${k}">Copy ${many(l.length, 'Revit ID')}</button><span>${esc(what)}. Paste into Select by ID in Revit.</span></p>`; };
   const more = n => n > limit ? `<button type="button" class="cv-more" data-more>Show ${fmt(Math.min(200, n - limit))} more of ${fmt(n)}</button>` : '';
   const sub = (e, withCat) => [withCat ? S(e[1]) : '', S(e[3]) ? S(e[2]) : '', (firmOf(e) || {}).code, idText(e[0])].filter(Boolean).map(esc).join(', ');
-  function projectHeadline() { const m = M(), t = m.target, bad = firmsShort(ms), s = short(m.met, m.required, t), n = Object.keys(D.sets[m.set]).length;
-    const owed = D.milestones.map((x, i) => [x, i]).filter(([x, i]) => i !== ms && x.date && dayNum(x.date) < today && !metAll(i) && x.required).map(([x, i]) => { const k = firms() ? firmsShort(i).reduce((a, y) => a + y.s, 0) || short(x.met, x.required, x.target) : short(x.met, x.required, x.target);
-      return `<button type="button" class="cv-owed" data-ms="${i}">${mark('late', 'far')}<span>${many(k, 'value')} due at ${esc(x.name)} (${day(x.date).replace(/, \d+$/, '')}) ${k === 1 ? 'is' : 'are'} still missing</span></button>`; }).join('');
-    if (!bad.length) return headline(m.met, m.required, t, n) + owed;
-    return `<p class="cv-say"><b>${bad.length === firms().length ? `Every firm is` : `${bad.length} of ${firms().length} firms ${bad.length === 1 ? 'is' : 'are'}`}</b> under the ${t}&nbsp;% target</p>
-    <div class="cv-meter">${bar(m.met, m.required, t, true)}<span class="cv-tick${t > 70 ? ' cv-r' : ''}" style="--t:${t}">target ${t}&nbsp;%</span></div>
-    <p class="cv-lead">All firms together: ${fmt(m.met)} of ${fmt(m.required)} values filled on ${many(n, 'element')}, ${s ? fmt(s) + ' short' : 'over the target'}.</p>` + owed; }
-  function headline(met, req, t, n) {
+  // The milestones that late values were due at. A click goes there.
+  const owed = () => [...lateAt(ms).due].map(([i, k]) => i === ms ? '' : `<button type="button" class="cv-owed" data-ms="${i}">${mark('late', 'late')}<span>${many(k, 'value')} due at ${dueWords(i)} ${k === 1 ? 'is' : 'are'} still missing</span></button>`).join('');
+  const meter = (met, req, t, plain) => `<div class="cv-meter">${bar(met, req, t, plain)}<span class="cv-tick${t > 70 ? ' cv-r' : ''}" style="--t:${t}">target ${t}&nbsp;%</span></div>`;
+  function projectHeadline() { const m = M(), t = m.target, L = lateAt(ms), bad = firmsShort(ms), s = short(m.met, m.required, t), n = Object.keys(D.sets[m.set]).length, F = firms();
+    const lf = F ? F.filter(f => L.firm[f.code]) : [], under = bad.filter(x => !L.firm[x.f.code]);
+    const firmsAre = (l, w) => `<b>${l === F.length ? 'Every firm is' : `${l} of ${F.length} firms ${l === 1 ? 'is' : 'are'}`}${w}</b>`;
+    if (!L.n && !bad.length) return headline(m.met, m.required, t, n);
+    const past = L.due.has(ms), all = `${F ? 'All firms together: ' : ''}${fmt(m.met)} of ${fmt(m.required)} values filled on ${many(n, 'element')}${F ? `, ${s ? fmt(s) + ' short' : 'over the target'}` : ''}.`;
+    return `<p class="cv-say">${L.n ? mark('late', 'late') + (lf.length ? firmsAre(lf.length, ' late') + (under.length ? `, ${under.length} more under the ${t}&nbsp;% target` : '') : `<b>${many(L.n, 'value')} ${L.n === 1 ? 'is' : 'are'} late</b>`) : firmsAre(bad.length, '') + ` under the ${t}&nbsp;% target`}</p>` +
+      (L.n && !past ? owed() + `<p class="cv-lead cv-gap">${esc(m.name)} is not met until they are filled.</p>` : '') + meter(m.met, m.required, t, true) + `<p class="cv-lead">${all}</p>` + (L.n && past ? owed() : ''); }
+  function headline(met, req, t, n, lateN, lateNow) {                      // lateNow: the late values this milestone asks for too
+    if (lateN) { const s = Math.max(0, short(met, req, t) - lateNow);
+      return `<p class="cv-say">${mark('late', 'late')}<b>${many(lateN, 'value')} ${lateN === 1 ? 'is' : 'are'} late</b>${s ? `, then ${many(s, 'more value')} to reach the ${t}&nbsp;% target` : ''}</p>` + (req ? meter(met, req, t, true) : '') +
+        `<p class="cv-lead">${req ? `${fmt(met)} of ${fmt(req)} values filled on ${many(n, 'element')}. ` : ''}The late ones come first: the target is not met until they are filled.</p>`; }
     if (!req) return '<p class="cv-say">Nothing is required here at this milestone.</p>';
     const s = short(met, req, t), gap = req - met;
     return `<p class="cv-say">${s ? `<b>${many(s, 'more value')}</b> to reach the ${t}&nbsp;% target` : `<b>The ${t}&nbsp;% target is met</b>${gap ? '' : '. Every value is filled'}`}</p>
-    <div class="cv-meter">${bar(met, req, t)}<span class="cv-tick${t > 70 ? ' cv-r' : ''}" style="--t:${t}">target ${t}&nbsp;%</span></div>
+    ${meter(met, req, t)}
     <p class="cv-lead">${fmt(met)} of ${fmt(req)} values filled on ${many(n, 'element')}.${!s && gap ? ' ' + fmt(gap) + ' still missing.' : ''}</p>`;
   }
-  function groupRow(kind, g, t) { const tn = tone(g.met, g.req, t);
-    return `<button type="button" class="cv-row" data-pick="${esc(g.k)}" data-kind="${kind}">${shareMark(tn)}<span class="cv-t">${esc(titleOf(kind, g.k))}<small>${fmt(g.met)} of ${fmt(g.req)} filled</small></span><span class="cv-v">${pct(g.met, g.req)}&nbsp;%<small>${stateWords(g.met, g.req, t)}</small></span>${bar(g.met, g.req, t)}</button>`; }
+  function groupRow(kind, g, t) { const tn = toneOf(g, t);
+    return `<button type="button" class="cv-row" data-pick="${esc(g.k)}" data-kind="${kind}">${shareMark(tn)}<span class="cv-t">${esc(titleOf(kind, g.k))}<small>${fmt(g.met)} of ${fmt(g.req)} filled</small></span><span class="cv-v">${pct(g.met, g.req)}&nbsp;%<small>${stateWords(g.met, g.req, t, g.late)}</small></span>${bar(g.met, g.req, t, !!g.late)}</button>`; }
   function paramRow(g, attr, extra) { const cats = new Set(), fs = new Set(); for (const i of g.ids) { const e = E.get(i); cats.add(S(e[1])); const f = firmOf(e); if (f) fs.add(f.code); }
     const where = [cats.size > 2 ? cats.size + ' categories' : [...cats].join(', '), fs.size > 2 ? fs.size + ' firms' : [...fs].join(', ')].filter(Boolean).join(', ');
-    return `<button type="button" class="cv-row" ${attr}>${mark(g.met ? 'half' : 'ring', 'none')}<span class="cv-t">${esc(labelOf(g.k)) || brk(g.k)}<small>${labelOf(g.k) ? `<code>${brk(g.k)}</code>` : ''}${fmt(g.met)} of ${fmt(g.req)} filled${extra && where ? ', ' + esc(where) : ''}</small></span><span class="cv-v">${fmt(g.req - g.met)}</span>${bar(g.met, g.req, null)}</button>`; }
+    return `<button type="button" class="cv-row" ${attr}>${g.late ? mark('late', 'late') : mark(g.met ? 'half' : 'ring', 'none')}<span class="cv-t">${esc(labelOf(g.k)) || brk(g.k)}<small>${labelOf(g.k) ? `<code>${brk(g.k)}</code>` : ''}${g.req ? `${fmt(g.met)} of ${fmt(g.req)} filled` : 'Not asked at this milestone'}${extra && where ? ', ' + esc(where) : ''}</small></span><span class="cv-v">${fmt(Math.max(g.req - g.met, g.late || 0))}${g.late ? `<small>${fmt(g.late)} late</small>` : ''}</span>${bar(g.met, g.req, null)}</button>`; }
   // Each missing value belongs to one parameter, so the largest gaps first is the shortest list that reaches the target.
-  const shortFirst = (l, t) => l.map(g => (g.s = short(g.met, g.req, t), g)).sort((a, b) => b.s - a.s || (b.req - b.met) - (a.req - a.met));
-  function shortest(list, s) { let sum = 0; const out = []; for (const g of list) { if (sum >= s || g.req === g.met) break; out.push(g); sum += g.req - g.met; } return [out, sum]; }
+  const shortFirst = (l, t) => l.map(g => (g.s = short(g.met, g.req, t), g)).sort((a, b) => (b.late || 0) - (a.late || 0) || b.s - a.s || (b.req - b.met) - (a.req - a.met));
+  // What is late is always part of it.
+  function shortest(list, s) { let sum = 0; const out = []; for (const g of list) { if (!g.late && (sum >= s || g.req === g.met)) break; out.push(g); sum += g.req - g.met; } return [out, sum]; }
   // Elements of one type are one line; it opens into the elements. A type with one element is that element.
   function byType(list, one, many_, tag) { const g = new Map(); for (const x of list) { const e = E.get(x[0]), k = tag + '|' + S(e[1]) + '|' + nameOf(x[0]); if (!g.has(k)) g.set(k, []); g.get(k).push(x); }
     const G = [...g].map(([k, l]) => ({ k, l })), cut = G.slice(0, limit);
@@ -187,18 +217,18 @@ function mount(host) {
       return `<button type="button" class="cv-row${tag === 'el' ? '' : ' cv-two'}" data-type="${esc(k)}" aria-expanded="${on}">${many_(l, l[0][0])}</button>` + (on ? `<div class="cv-in">${l.slice(0, 200).map(x => one(x, false)).join('')}${l.length > 200 ? `<p class="cv-empty">The first 200 of ${fmt(l.length)}.</p>` : ''}</div>` : ''); }).join('') + more(G.length); }
   const levelsOf = l => { const v = [...new Set(l.map(x => S(E.get(x[0])[4])))].filter(Boolean).sort((a, b) => floorIndex(a) - floorIndex(b)); return v.length > 2 ? v.length + ' levels' : v.join(', '); };
   const place = (i, alone, cat) => { const e = E.get(i); return alone ? sub(e, cat) : [S(e[4]), idText(i)].filter(Boolean).map(esc).join(', '); };
-  function elementRows(ids) { const t = M().target, list = [...ids].map(i => { const [a, b] = tally(i); return [i, a, b]; }).filter(x => x[2]).sort((a, b) => a[1] / a[2] - b[1] / b[2] || a[0] - b[0]);
-    return byType(list, ([i, a, b], alone) => `<button type="button" class="cv-row" data-el="${i}">${shareMark(tone(a, b, t))}<span class="cv-t">${alone ? esc(nameOf(i)) : place(i, false)}${alone ? `<small>${place(i, true)}</small>` : ''}</span><span class="cv-v">${a} of ${b}</span>${bar(a, b, t)}</button>`,
-      (l, i) => { let a = 0, b = 0; for (const x of l) { a += x[1]; b += x[2]; } return `${shareMark(tone(a, b, t))}<span class="cv-t">${esc(nameOf(i))}<small>${many(l.length, 'element')}, ${esc(levelsOf(l))}</small></span><span class="cv-v">${pct(a, b)}&nbsp;%</span>${bar(a, b, t)}`; }, 'el'); }
-  function valueRows(ids, param) { const list = [...ids].map(i => [i, rowsOf(i).find(x => P(x) === param)]).filter(x => x[1]).sort((a, b) => a[1][1] % 2 - b[1][1] % 2 || a[0] - b[0]), miss = list.filter(x => x[1][1] !== 1), ok = list.filter(x => x[1][1] === 1);
+  function elementRows(ids) { const t = M().target, list = [...ids].map(i => { const [a, b] = tally(i); return [i, a, b, lateOn(i)]; }).filter(x => x[2] || x[3]).sort((a, b) => !!b[3] - !!a[3] || a[1] / a[2] - b[1] / b[2] || a[0] - b[0]);
+    return byType(list, ([i, a, b, z], alone) => `<button type="button" class="cv-row" data-el="${i}">${shareMark(z ? 'late' : tone(a, b, t))}<span class="cv-t">${alone ? esc(nameOf(i)) : place(i, false)}${alone ? `<small>${place(i, true)}</small>` : ''}</span><span class="cv-v">${a} of ${b}${z ? `<small>${z} late</small>` : ''}</span>${bar(a, b, t, !!z)}</button>`,
+      (l, i) => { let a = 0, b = 0, z = 0; for (const x of l) { a += x[1]; b += x[2]; z += x[3]; } return `${shareMark(z ? 'late' : tone(a, b, t))}<span class="cv-t">${esc(nameOf(i))}<small>${many(l.length, 'element')}, ${esc(levelsOf(l))}</small></span><span class="cv-v">${pct(a, b)}&nbsp;%${z ? `<small>${fmt(z)} late</small>` : ''}</span>${bar(a, b, t, !!z)}`; }, 'el'); }
+  function valueRows(ids, param) { const list = [...ids].map(i => [i, rowsAnd(i).find(x => P(x) === param)]).filter(x => x[1]).sort((a, b) => a[1][1] % 2 - b[1][1] % 2 || a[0] - b[0]), missing = list.filter(x => x[1][1] !== 1), over = missing.filter(x => isLate(x[0], param)), miss = missing.filter(x => !isLate(x[0], param)), ok = list.filter(x => x[1][1] === 1);
     const v = x => x[1] === 1 ? esc(S(x[2])) : x[1] === 2 ? esc(say(x)) : '';
     const rows = (l, tag) => byType(l, ([i, x], alone) => `<button type="button" class="cv-row cv-two" data-el="${i}"><span class="cv-t">${alone ? esc(nameOf(i)) : place(i, false)}${alone ? `<small>${place(i, true, true)}</small>` : ''}</span><span class="cv-v cv-w${x[1] === 1 ? ' cv-quiet' : ''}">${v(x)}</span></button>`,
       (l, i) => { const w = [...new Set(l.map(x => v(x[1])))]; return `<span class="cv-t">${esc(nameOf(i))}<small>${esc(S(E.get(i)[1]))}, ${many(l.length, 'element')}, ${esc(levelsOf(l))}</small></span><span class="cv-v cv-w cv-quiet">${w.length === 1 ? w[0] : w.includes('') ? w.filter(Boolean).join(', ') + ' on some' : w.length + ' values'}</span>`; }, tag);
-    return (miss.length ? `<h3>${mark('ring', 'far')} Missing on ${many(miss.length, 'element')}</h3>` + rows(miss, 'miss') : '') + (ok.length ? `<h3>${mark('full', 'met')} Filled on ${many(ok.length, 'element')}</h3>` + rows(ok, 'ok') : ''); }
+    return (over.length ? `<h3>${mark('late', 'late')} Late on ${many(over.length, 'element')}</h3>` + rows(over, 'late') : '') + (miss.length ? `<h3>${mark('ring', 'far')} Missing on ${many(miss.length, 'element')}</h3>` + rows(miss, 'miss') : '') + (ok.length ? `<h3>${mark('full', 'met')} Filled on ${many(ok.length, 'element')}</h3>` + rows(ok, 'ok') : ''); }
 
   /* ---------- tabs */
   function tabs() { const m = M(), n = tallyCode(), off = D.code.skipped, all = (D.code.results || []).length, s = short(m.met, m.required, m.target);
-    U.tabs.innerHTML = `<button type="button" role="tab" data-mode="bep" aria-selected="${mode === 'bep'}"><span class="cv-lab">BIM Execution Plan</span><strong>${m.required ? pct(m.met, m.required) + '&nbsp;%' : 'None'}</strong><small>${m.required ? 'of ' + fmt(m.required) + ' values asked for at ' + esc(m.name) : 'Nothing is required at this milestone'}</small>${m.required ? bar(m.met, m.required, m.target, !metAll(ms)) : ''}</button>
+    U.tabs.innerHTML = `<button type="button" role="tab" data-mode="bep" aria-selected="${mode === 'bep'}"><span class="cv-lab">BIM Execution Plan</span><strong>${m.required ? pct(m.met, m.required) + '&nbsp;%' : 'None'}</strong><small>${m.required ? 'of ' + fmt(m.required) + ' values asked for at ' + esc(m.name) + (lateAt(ms).n ? `<b class="cv-late cv-block">${mark('late', 'late')}${many(lateAt(ms).n, 'value')} late</b>` : '') : 'Nothing is required at this milestone'}</small>${m.required ? bar(m.met, m.required, m.target, !metAll(ms)) : ''}</button>
     <button type="button" role="tab" data-mode="code" aria-selected="${mode === 'code'}"><span class="cv-lab">Building code</span>${off ? '<strong>Not run</strong><small>Model over the size limit</small>' : `<strong>${n.fail ? mark('cross', 'fail') + fmt(n.fail) + ' failed' : n['missing-info'] ? fmt(n['missing-info']) + ' undecided' : 'None failed'}</strong><small>${n.fail || !n['missing-info'] ? `${fmt(n['missing-info'] || 0)} of ${fmt(all)} checks need information first` : `of ${fmt(all)} checks, for lack of information. None failed so far`}</small><i class="cv-stack" aria-hidden="true">${RANK.map(k => n[k] ? `<i class="cv-b-${STATUS[k][0]}" style="flex:${n[k]}"></i>` : '').join('')}</i>`}</button>`; }
 
   /* ---------- BIM Execution Plan panel */
@@ -207,24 +237,26 @@ function mount(host) {
     const groupBlock = (kind, title, cap) => { const l = shortFirst(agg(kind), t);
       return `<h3>${title}</h3>` + l.slice(0, cap).map(g => groupRow(kind, g, t)).join('') + (l.length > cap ? `<button type="button" class="cv-more" data-by="${kind}">Show all ${l.length} in the ${KIND[kind]} list</button>` : ''); };
     let h = firms() ? groupBlock('firm', 'Who has values to fill', 12) : '';
-    if (s) { const show = list.slice(0, 8);
-      h += t === 100 ? '<h3>Everything still to fill, largest first</h3>' + show.map(g => paramRow(g, `data-pick="${esc(g.k)}" data-kind="param"`, true)).join('') + (list.length > show.length ? `<button type="button" class="cv-more" data-by="param">Show all ${list.length} in the Parameter list</button>` : '') : `<h3>Shortest way to the target</h3><p class="cv-lead">${list.length === 1 ? 'Filling this one parameter' : 'Filling these ' + list.length + ' parameters'} on every element that asks for ${list.length === 1 ? 'it' : 'them'} adds ${many(sum, 'value')}. ${fmt(s)} ${s === 1 ? 'is' : 'are'} needed.</p>` +
-        show.map(g => paramRow(g, `data-pick="${esc(g.k)}" data-kind="param"`, true)).join('') + (list.length > show.length ? `<button type="button" class="cv-more" data-by="param">Show all ${list.length} in the Parameter list</button>` : '');
-    } else if (m.met < m.required) h += `<h3>Largest gaps, in values missing</h3>` + P_.filter(g => g.met < g.req).slice(0, 5).map(g => paramRow(g, `data-pick="${esc(g.k)}" data-kind="param"`, true)).join('');
+    const lines = l => l.slice(0, 8).map(g => paramRow(g, `data-pick="${esc(g.k)}" data-kind="param"`, true)).join('') + (l.length > 8 ? `<button type="button" class="cv-more" data-by="param">Show all ${l.length} in the Parameter list</button>` : '');
+    const Z = lateAt(ms), over = P_.filter(g => g.late);
+    if (Z.n) { const now = lateNow(E.keys()), rest = Math.max(0, s - now);
+      h += `<h3>${Z.due.has(ms) ? 'Late' : 'Late, so first'}</h3><p class="cv-lead">${many(Z.n, 'value')} in ${many(over.length, 'parameter')}.${Z.due.has(ms) ? '' : rest ? ` After them, ${many(rest, 'more value')} to reach the ${t}&nbsp;% target.` : ` Filling them also reaches the ${t}&nbsp;% target.`}</p>` + lines(over); }
+    else if (s) h += t === 100 ? '<h3>Everything still to fill, largest first</h3>' + lines(list) : `<h3>Shortest way to the target</h3><p class="cv-lead">${list.length === 1 ? 'Filling this one parameter' : 'Filling these ' + list.length + ' parameters'} on every element that asks for ${list.length === 1 ? 'it' : 'them'} adds ${many(sum, 'value')}. ${fmt(s)} ${s === 1 ? 'is' : 'are'} needed.</p>` + lines(list);
+    else if (m.met < m.required) h += `<h3>Largest gaps, in values missing</h3>` + P_.filter(g => g.met < g.req).slice(0, 5).map(g => paramRow(g, `data-pick="${esc(g.k)}" data-kind="param"`, true)).join('');
     return h + groupBlock('category', 'Where the gaps are', 5);
   }
-  function matrix() { const cats = [...new Set(D.elements.map(e => S(e[1])))].map(c => ({ c, cells: D.milestones.map(() => [0, 0]) }));
-    const at = new Map(cats.map(o => [o.c, o])); D.milestones.forEach((m, i) => { const set = D.sets[m.set]; for (const [id, e] of E) { const r = set[id]; if (!r) continue; const o = at.get(S(e[1])).cells[i]; for (const x of r) { o[1]++; if (x[1] === 1) o[0]++; } } });
+  function matrix() { const cats = [...new Set(D.elements.map(e => S(e[1])))].map(c => ({ c, cells: D.milestones.map(() => [0, 0, 0]) }));
+    const at = new Map(cats.map(o => [o.c, o])); D.milestones.forEach((m, i) => { const set = D.sets[m.set]; for (const [id, e] of E) { const r = set[id]; if (!r) continue; const o = at.get(S(e[1])).cells[i]; o[2] += lateOn(id, i); for (const x of r) { o[1]++; if (x[1] === 1) o[0]++; } } });
     cats.sort((a, b) => b.cells[ms][1] - a.cells[ms][1] || (a.c < b.c ? -1 : 1));
     return `<p class="cv-lead">One row per category, one column per milestone: the share filled today and the LOD asked for. The tick is the target.</p><div class="cv-matrix" style="--n:${D.milestones.length}"><span class="cv-h"></span>${D.milestones.map((m, i) => `<button type="button" class="cv-h" data-ms="${i}" aria-pressed="${i === ms}">${esc(m.name.replace(/ design| information/, '').replace('Preliminary', 'Prelim.'))}</button>`).join('')}
-    ${cats.map(({ c, cells }) => `<span class="cv-n">${esc(c)}</span>` + cells.map(([a, b], i) => { const m = D.milestones[i], ok = b && tone(a, b, m.target) === 'met';
-      return b ? `<button type="button" class="cv-cell${i === ms ? ' cv-on' : ''}" data-ms="${i}" data-pick="${esc(c)}" data-kind="category" aria-label="${esc(c)}, ${esc(m.name)}, LOD ${lodOf(m, c)}, ${pct(a, b)} % filled, ${ok ? 'target met' : 'under the ' + m.target + ' % target'}"><b>${ok ? mark('full', 'met') : ''}<span>${Math.floor(100 * a / b)}&nbsp;%</span></b><small>LOD ${lodOf(m, c)}</small>${bar(a, b, m.target)}</button>` : `<span class="cv-cell cv-void${i === ms ? ' cv-on' : ''}" aria-label="${esc(c)}, ${esc(m.name)}: nothing required">none</span>`; }).join('')).join('')}</div>`; }
+    ${cats.map(({ c, cells }) => `<span class="cv-n">${esc(c)}</span>` + cells.map(([a, b, z], i) => { const m = D.milestones[i], ok = b && !z && tone(a, b, m.target) === 'met', hot = z && (i === ms || dayNum(m.date || '9999-01-01') < today);
+      return b ? `<button type="button" class="cv-cell${i === ms ? ' cv-on' : ''}" data-ms="${i}" data-pick="${esc(c)}" data-kind="category" aria-label="${esc(c)}, ${esc(m.name)}, LOD ${lodOf(m, c)}, ${pct(a, b)} % filled, ${z ? z + ' late' : ok ? 'target met' : 'under the ' + m.target + ' % target'}"><b>${hot ? mark('late', 'late') : ok ? mark('full', 'met') : ''}<span>${Math.floor(100 * a / b)}&nbsp;%</span></b><small>LOD ${lodOf(m, c)}</small>${bar(a, b, m.target, !!z)}</button>` : `<span class="cv-cell cv-void${i === ms ? ' cv-on' : ''}" aria-label="${esc(c)}, ${esc(m.name)}: nothing required">none</span>`; }).join('')).join('')}</div>`; }
   // Levels as the building stacks them, firms across: who is behind on which floor.
   function section() { const m = M(), t = m.target, F = firms(), L = agg('level').sort((a, b) => floorIndex(b.k) - floorIndex(a.k)), sum = new Map();
-    for (const [id, e] of E) { const f = firmOf(e); if (!f) continue; const k = S(e[4]) + '|' + f.code; let c = sum.get(k); if (!c) sum.set(k, c = [0, 0]); for (const x of rowsOf(id)) { c[1]++; if (x[1] === 1) c[0]++; } }
-    const cell = (a, b, l, f) => { const s = short(a, b, t), who = f ? f.code : 'All firms'; return b ? `<button type="button" class="cv-sc${s ? '' : ' cv-ok'}" data-pick="${esc(l)}" data-kind="level"${f ? ` data-firm="${esc(f.code)}"` : ''} aria-label="${esc(who)}, ${esc(l || 'No level')}: ${pct(a, b)} % filled${s ? ', ' + s + ' to fill' : ', target met'}">${mark(s ? 'half' : 'full', tone(a, b, t))}<b>${pct(a, b)}</b>${bar(a, b, t)}</button>` : '<span class="cv-sc cv-none"></span>'; };
-    return `<p class="cv-lead">Per cent filled, firm by level. The tick is the target.</p><div class="cv-section" style="--n:${F.length + 1}"><span class="cv-h"></span>${F.map(f => `<span class="cv-h">${esc(f.code)}</span>`).join('')}<span class="cv-h">All</span>` +
-      L.map(g => `<span class="cv-n">${esc(g.k || 'No level')}</span>` + F.map(f => cell(...(sum.get(g.k + '|' + f.code) || [0, 0]), g.k, f)).join('') + cell(g.met, g.req, g.k)).join('') + '</div>'; }
+    for (const [id, e] of E) { const f = firmOf(e); if (!f) continue; const k = S(e[4]) + '|' + f.code; let c = sum.get(k); if (!c) sum.set(k, c = [0, 0, 0]); c[2] += lateOn(id); for (const x of rowsOf(id)) { c[1]++; if (x[1] === 1) c[0]++; } }
+    const cell = (a, b, z, l, f) => { const s = short(a, b, t), who = f ? f.code : 'All firms'; return b ? `<button type="button" class="cv-sc${s || z ? '' : ' cv-ok'}" data-pick="${esc(l)}" data-kind="level"${f ? ` data-firm="${esc(f.code)}"` : ''} aria-label="${esc(who)}, ${esc(l || 'No level')}: ${pct(a, b)} % filled${z ? ', ' + z + ' late' : s ? ', ' + s + ' to fill' : ', target met'}">${shareMark(z ? 'late' : tone(a, b, t))}<b>${pct(a, b)}</b>${bar(a, b, t, !!z)}</button>` : '<span class="cv-sc cv-none"></span>'; };
+    return `<p class="cv-lead">Per cent filled, firm by level. The tick is the target, a triangle means late values.</p><div class="cv-section" style="--n:${F.length + 1}"><span class="cv-h"></span>${F.map(f => `<span class="cv-h">${esc(f.code)}</span>`).join('')}<span class="cv-h">All</span>` +
+      L.map(g => `<span class="cv-n">${esc(g.k || 'No level')}</span>` + F.map(f => cell(...(sum.get(g.k + '|' + f.code) || [0, 0, 0]), g.k, f)).join('') + cell(g.met, g.req, g.late, g.k)).join('') + '</div>'; }
   function rules() { const m = M(), r = m.rules || [], n = r.filter(x => x.pass).length, u = r.filter(x => x.pass === null).length;
     return `<p class="cv-lead">${n} of ${many(r.length, 'model rule')} pass${u ? ', ' + u + ' not measured' : ''}.</p>` + r.map((r, i) => { const k = r.pass === null ? ['dash', 'none', 'Not measured'] : r.pass ? ['check', 'pass', 'Pass'] : ['cross', 'fail', 'Fail'], b = r.ids && r.ids.length && !r.pass;
       return `<${b ? 'button type="button" data-rule="' + i + '" aria-pressed="' + !!(pick && pick.rule === i) + '"' : 'div'} class="cv-row">${mark(k[0], k[1])}<span class="cv-t">${esc(r.label)}<small>${r.pass === null ? esc(r.why) : fmt(r.value) + (r.unit ? ' ' + r.unit : '') + ', ' + esc(r.limit)}</small></span><span class="cv-v cv-w">${k[2]}</span></${b ? 'button' : 'div'}>` + (b && pick && pick.rule === i ? copyBtn(r.ids, 'The elements that break this rule') : ''); }).join(''); }
@@ -237,21 +269,21 @@ function mount(host) {
     return `<nav class="cv-trail" aria-label="Where you are">${l.map((t, i) => i === l.length - 1 ? `<span aria-current="page">${esc(t)}</span>` : `<button type="button" ${i === l.length - 2 ? 'data-back' : i ? 'data-up' : 'data-clear'}>${esc(t)}</button><i aria-hidden="true">/</i>`).join('')}</nav>`; }
   function groupPage() { const m = M(), t = m.target, g = agg(pick.kind, pick.firm ? [...E.keys()].filter(i => (firmOf(E.get(i)) || {}).code === pick.firm) : null).find(g => g.k === pick.key);
     let h = trail();
-    if (pick.param) { const ids = g ? [...g.ids].filter(i => rowsOf(i).some(x => P(x) === pick.param)) : [], pg = agg('param', ids).find(x => x.k === pick.param);
+    if (pick.param) { const ids = g ? [...g.ids].filter(i => rowsAnd(i).some(x => P(x) === pick.param)) : [], pg = agg('param', ids).find(x => x.k === pick.param);
       h += `<h2>${labelOf(pick.param) ? esc(labelOf(pick.param)) + `<code>${brk(pick.param)}</code>` : brk(pick.param)}</h2><p class="cv-kick">in ${esc(pickTitle(pick))}</p>`;
       if (!pg) return h + '<p class="cv-empty">Nothing is required here at this milestone.</p>';
-      return h + `<p class="cv-lead">${fmt(pg.met)} of ${fmt(pg.req)} filled.</p>` + copyBtn(pg.miss, `The ${many(pg.miss.size, 'element')} with this value missing`) + valueRows(ids, pick.param); }
+      return h + `<p class="cv-lead">${fmt(pg.met)} of ${fmt(pg.req)} filled${pg.late ? `, <b>${fmt(pg.late)} late</b>` : ''}.</p>` + copyBtn(pg.miss, `The ${many(pg.miss.size, 'element')} with this value missing`) + valueRows(ids, pick.param); }
     h += `<h2>${pick.kind === 'param' ? (labelOf(pick.key) ? esc(labelOf(pick.key)) + `<code>${brk(pick.key)}</code>` : brk(pick.key)) : esc(pickTitle(pick))}</h2>`;
     if (!g) return h + '<p class="cv-empty">Nothing is required here at this milestone.</p>';
     if (pick.kind === 'param') { const cats = agg('category', g.ids, id => rowsOf(id).filter(x => P(x) === pick.key));
       return h + `<p class="cv-lead">${fmt(g.met)} of ${fmt(g.req)} filled.</p>` + (cats.length > 1 ? cats.map(c => `<div class="cv-row cv-two cv-slim"><span class="cv-t">${esc(c.k)}</span><span class="cv-v">${fmt(c.met)} of ${fmt(c.req)}</span>${bar(c.met, c.req, null)}</div>`).join('') : '') + copyBtn(g.miss, `The ${many(g.miss.size, 'element')} with this value missing`) + valueRows(g.ids, pick.key); }
-    const ps = agg('param', g.ids).filter(x => x.met < x.req), s = short(g.met, g.req, t), cut = s ? shortest(ps, s)[0].length : 0;
-    h += headline(g.met, g.req, t, g.ids.size) + copyBtn(g.miss, `The ${many(g.miss.size, 'element')} with a value missing`) + `<h3>Values missing, by parameter</h3>` +
+    const ps = agg('param', g.ids).filter(x => x.met < x.req || x.late), s = short(g.met, g.req, t), cut = s ? shortest(ps, s)[0].length : 0;
+    h += headline(g.met, g.req, t, g.ids.size, g.late, lateNow(g.ids)) + (g.late ? (l => copyBtn(l, `The ${many(l.length, 'element')} with a late value`))([...g.ids].filter(i => isLate(i))) : '') + copyBtn(g.miss, `The ${many(g.miss.size, 'element')} with a value missing`) + `<h3>Values missing, by parameter</h3>` +
       (ps.map((x, i) => paramRow(x, `data-sub="${esc(x.k)}"`, false) + (cut && i === cut - 1 && cut < ps.length ? `<p class="cv-cut">The ${cut === 1 ? 'parameter' : cut + ' parameters'} above ${cut === 1 ? 'reaches' : 'reach'} the ${t}&nbsp;% target here</p>` : '')).join('') || '<p class="cv-empty">Everything is filled.</p>');
     return h + `<h3>Elements</h3>` + elementRows(g.ids); }
   function bepPanel() { const m = M(), w = when(m);
     if (pick && !pick.ids) return groupPage();
-    let h = `<h2>${esc(m.name)}</h2><p class="cv-kick">${[m.date ? 'Due ' + day(m.date) + (w[0] ? ', ' + (w[1] ? '<b class="cv-late">' + mark('late', 'far') + w[0] + '</b>' : w[0]) : '') : '', lodOf(m) ? 'LOD ' + lodOf(m) : ''].filter(Boolean).join('. ')}</p>` +
+    let h = `<h2>${esc(m.name)}</h2><p class="cv-kick">${[m.date ? 'Due ' + day(m.date) + (w[0] ? ', ' + (w[1] ? '<b class="cv-late">' + mark('late', 'late') + w[0] + '</b>' : w[0]) : '') : '', lodOf(m) ? 'LOD ' + lodOf(m) : ''].filter(Boolean).join('. ')}</p>` +
       (m.required ? projectHeadline() : '<p class="cv-lead">Nothing is required of this model at this milestone.</p>');
     h += `<div class="cv-seg" role="group" aria-label="List by">${BY.map(([k, t]) => `<button type="button" data-by="${k}" aria-pressed="${by === k}">${t}</button>`).join('')}</div>`;
     if (by === 'next') return h + overview();
@@ -261,7 +293,7 @@ function mount(host) {
     if (by === 'category') l = shortFirst(l, m.target);
     if (by === 'level' && firms()) return h + levelNote() + section();
     if (by === 'level') l = l.slice().sort((a, b) => floorIndex(b.k) - floorIndex(a.k));
-    if (by === 'param') { l = l.filter(g => g.met < g.req).concat(l.filter(g => g.met === g.req)); cut = s ? shortest(l, s)[0].length : 0; }
+    if (by === 'param') { l = l.filter(g => g.late || g.met < g.req).concat(l.filter(g => !g.late && g.met === g.req)); cut = s ? shortest(l, s)[0].length : 0; }
     return h + (by === 'level' ? levelNote() : '') + l.map((g, i) => by === 'param' ? paramRow(g, `data-pick="${esc(g.k)}" data-kind="param"`, true) + (cut && i === cut - 1 && cut < l.length ? `<p class="cv-cut">The ${cut === 1 ? 'parameter' : cut + ' parameters'} above ${cut === 1 ? 'reaches' : 'reach'} the ${m.target}&nbsp;% target</p>` : '') : groupRow(by, g, m.target)).join('') + (by === 'param' ? notCounted(m) : ''); }
 
   /* ---------- building code panel */
@@ -285,13 +317,14 @@ function mount(host) {
     return h; }
 
   /* ---------- one element */
-  function elementPanel() { const e = E.get(el), r = rowsOf(el), c = (byId.get(el) || []).slice().sort((a, b) => RANK.indexOf(a.s) - RANK.indexOf(b.s)), [a, b] = tally(el), f = firmOf(e), id = host.idOf(el);
+  function elementPanel() { const e = E.get(el), r = e ? rowsAnd(el) : [], c = (byId.get(el) || []).slice().sort((a, b) => RANK.indexOf(a.s) - RANK.indexOf(b.s)), [a, b] = tally(el), f = firmOf(e), id = host.idOf(el);
     const facts_ = e ? [['Category', S(e[1])], ['Type', S(e[3]) ? S(e[2]) : ''], ['Level', S(e[4])], ['Firm', f ? f.code + (f.name ? ', ' + f.name : '') : '']] : [['Category', D.cats && D.cats[el] || '']];
     let h = trail() + `<h2>${esc(nameOf(el) || 'Element')}</h2>
     <dl class="cv-facts">${facts_.filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}${id ? `<div><dt>Revit ID</dt><dd>${esc(id)}</dd></div>` : ''}</dl>` + (id ? copyBtn([el], 'This element') : '');
-    const B = `<h3>BIM Execution Plan${b ? `: ${a} of ${b} values filled` : ''}</h3>` + (b ? r.slice().sort((x, y) => x[1] % 2 - y[1] % 2).map(x => `<div class="cv-row">${mark(x[1] === 1 ? 'full' : x[1] === 2 ? 'cross' : 'ring', x[1] === 1 ? 'met' : 'far')}<span class="cv-t cv-code">${brk(P(x))}</span><span class="cv-v cv-w${x[1] === 1 ? ' cv-quiet' : ''}">${esc(say(x))}</span></div>`).join('') : '<p class="cv-empty">The plan asks nothing of this element.</p>');
+    const Z0 = mode === 'bep' && lateOn(el), over = e && lateAt(ms).of.get(el) || new Map(); if (Z0) h += `<p class="cv-say">${mark('late', 'late')}<b>${many(Z0, 'value')} ${Z0 === 1 ? 'is' : 'are'} late</b></p>`;
+    const B = `<h3>BIM Execution Plan${b ? `: ${a} of ${b} values filled` : ''}</h3>` + (r.length ? r.slice().sort((x, y) => x[1] % 2 - y[1] % 2 || over.has(P(y)) - over.has(P(x))).map(x => `<div class="cv-row">${over.has(P(x)) ? mark('late', 'late') : mark(x[1] === 1 ? 'full' : x[1] === 2 ? 'cross' : 'ring', x[1] === 1 ? 'met' : 'far')}<span class="cv-t cv-code">${brk(P(x))}${over.has(P(x)) ? `<small>Was due at ${dueWords(over.get(P(x)).at)}</small>` : ''}</span><span class="cv-v cv-w${x[1] === 1 ? ' cv-quiet' : ''}">${esc(say(x))}</span></div>`).join('') : '<p class="cv-empty">The plan asks nothing of this element.</p>');
     const Z = `<h3>Over time</h3>` + D.milestones.map((m, i) => { const q = D.sets[m.set][el] || [], n = q.filter(x => x[1] === 1).length;
-      return q.length ? `<button type="button" class="cv-row" data-elms="${i}" aria-pressed="${i === ms}">${m.date && dayNum(m.date) > today && i !== ms ? mark(n === q.length ? 'full' : 'ring', n === q.length ? 'met' : 'none') : shareMark(tone(n, q.length, m.target))}<span class="cv-t">${esc(m.name)}<small>${[m.date ? day(m.date) : '', e && lodOf(m, S(e[1])) ? 'LOD ' + lodOf(m, S(e[1])) : ''].filter(Boolean).join(', ')}</small></span><span class="cv-v">${n} of ${q.length}<small>${q.length > n ? q.length - n + ' missing' : ''}</small></span>${bar(n, q.length, null)}</button>` : ''; }).join('');
+      return q.length ? `<button type="button" class="cv-row" data-elms="${i}" aria-pressed="${i === ms}">${lateOn(el, i) && (i === ms || dayNum(m.date || '9999-01-01') < today) ? mark('late', 'late') : m.date && dayNum(m.date) > today && i !== ms ? mark(n === q.length ? 'full' : 'ring', n === q.length ? 'met' : 'none') : shareMark(tone(n, q.length, m.target))}<span class="cv-t">${esc(m.name)}<small>${[m.date ? day(m.date) : '', e && lodOf(m, S(e[1])) ? 'LOD ' + lodOf(m, S(e[1])) : ''].filter(Boolean).join(', ')}</small></span><span class="cv-v">${n} of ${q.length}<small>${q.length > n ? q.length - n + ' missing' : ''}</small></span>${bar(n, q.length, null)}</button>` : ''; }).join('');
     const K = `<h3>Building code${c.length ? ': ' + many(c.length, 'check') : ''}</h3>` + (c.map(x => `<div class="cv-part">${mark(STATUS[x.s][2], STATUS[x.s][0])}${esc(D.code.rules[x.r].title)}: ${STATUS[x.s][1].toLowerCase()}<small>${esc(why(x))}</small></div>`).join('') || `<p class="cv-empty">${D.code.skipped ? 'The code check was not run on this model.' : 'No automated code rule applies to this element.'}</p>`);
     return h + (mode === 'code' ? K + (b ? Z : '') + B : (b ? Z : '') + B + K); }
 
@@ -306,9 +339,9 @@ function mount(host) {
     U.strip.style.setProperty('--n', n);
     U.strip.innerHTML = (hasDates ? `<div class="cv-rail" aria-hidden="true"><i style="width:calc(${pos}% + ${at < 0 ? 6 : 21}px)"></i><span class="${pos > 80 ? 'cv-left' : ''}" style="left:calc(${pos}% + ${at < 0 ? 6 : 21}px)">${nowText}</span></div>` : '') +
       D.milestones.map((m, i) => { const w = when(m), past = dates[i] != null && dates[i] <= today, ok = metAll(i);
-        return (hasDates && i === at + 1 ? `<p class="cv-today">${nowText}</p>` : '') + `<button type="button" data-ms="${i}" aria-pressed="${i === ms}" class="${past ? 'cv-past' : ''}"><i class="cv-node" aria-hidden="true"></i><span class="cv-name">${esc(m.name)}</span>${m.date ? `<span class="cv-when">${firms() ? day(m.date).replace(/, \d+$/, dayNum(m.date) - today > 300 ? '$&' : '') : day(m.date)}, ${w[1] ? `<b class="cv-late">${mark('late', 'far')}${w[0]}</b>` : `<b>${w[0]}</b>`}</span>` : ''}${lodOf(m) && !firms() ? `<span class="cv-lod">LOD ${lodOf(m)}</span>` : ''}${m.required ? `<span class="cv-num">${ok ? mark('full', 'met') : ''}<b>${pct(m.met, m.required)}&nbsp;%</b> target&nbsp;${m.target}&nbsp;%</span>${bar(m.met, m.required, m.target, !ok)}` : '<span class="cv-num">Nothing required</span>'}</button>`; }).join('') + (hasDates && at === n - 1 ? `<p class="cv-today">${nowText}</p>` : '');
-    if (firms()) U.strip.insertAdjacentHTML('beforeend', `<span class="cv-gut cv-gh">% filled</span>` + firms().map((f, j) => `<span class="cv-gut" style="grid-row:${j + 3}" title="${esc(f.name || f.code)}">${esc(f.code)}</span>` + D.milestones.map((m, i) => { const [a, b] = scores()[i][f.code] || [0, 0], s = short(a, b, m.target), late = s && dates[i] != null && dates[i] < today;
-      return b ? `<button type="button" class="cv-fc${i === ms ? ' cv-on' : ''}${late ? ' cv-hot' : ''}" style="grid-row:${j + 3};grid-column:${i + 2}" data-ms="${i}" data-pick="${esc(f.code)}" data-kind="firm" aria-pressed="${i === ms && !!pick && pick.kind === 'firm' && pick.key === f.code}" aria-label="${esc(f.code)}, ${esc(m.name)}: ${pct(a, b)} % filled${s ? ', ' + s + ' to fill' : ', target met'}">${mark(s ? late ? 'late' : 'half' : 'full', s ? late ? 'far' : dates[i] > today && i !== ms ? 'none' : tone(a, b, m.target) : 'met')}<b>${pct(a, b)}</b>${bar(a, b, m.target)}</button>` : `<span class="cv-fc${i === ms ? ' cv-on' : ''}" style="grid-row:${j + 3};grid-column:${i + 2}"></span>`; }).join('')).join('')); }
+        return (hasDates && i === at + 1 ? `<p class="cv-today">${nowText}</p>` : '') + `<button type="button" data-ms="${i}" aria-pressed="${i === ms}" class="${past ? 'cv-past' : ''}"><i class="cv-node" aria-hidden="true"></i><span class="cv-name">${esc(m.name)}</span>${m.date ? `<span class="cv-when">${firms() ? day(m.date).replace(/, \d+$/, dayNum(m.date) - today > 300 ? '$&' : '') : day(m.date)}, ${w[1] ? `<b class="cv-late">${mark('late', 'late')}${w[0]}</b>` : `<b>${w[0]}</b>`}</span>` : ''}${lodOf(m) && !firms() ? `<span class="cv-lod">LOD ${lodOf(m)}</span>` : ''}${m.required ? `<span class="cv-num">${ok ? mark('full', 'met') : ''}<b>${pct(m.met, m.required)}&nbsp;%</b> target&nbsp;${m.target}&nbsp;%</span>${bar(m.met, m.required, m.target, !ok)}` : '<span class="cv-num">Nothing required</span>'}</button>`; }).join('') + (hasDates && at === n - 1 ? `<p class="cv-today">${nowText}</p>` : '');
+    if (firms()) U.strip.insertAdjacentHTML('beforeend', `<span class="cv-gut cv-gh">% filled</span>` + firms().map((f, j) => `<span class="cv-gut" style="grid-row:${j + 3}" title="${esc(f.name || f.code)}">${esc(f.code)}</span>` + D.milestones.map((m, i) => { const [a, b] = scores()[i][f.code] || [0, 0], s = short(a, b, m.target), z = lateAt(i).firm[f.code] || 0, late = z && (i === ms || dates[i] != null && dates[i] < today);
+      return b ? `<button type="button" class="cv-fc${i === ms ? ' cv-on' : ''}${late ? ' cv-hot' : ''}" style="grid-row:${j + 3};grid-column:${i + 2}" data-ms="${i}" data-pick="${esc(f.code)}" data-kind="firm" aria-pressed="${i === ms && !!pick && pick.kind === 'firm' && pick.key === f.code}" aria-label="${esc(f.code)}, ${esc(m.name)}: ${pct(a, b)} % filled${z ? ', ' + z + ' late' : s ? ', ' + s + ' to fill' : ', target met'}">${late ? mark('late', 'late') : mark(s || z ? 'half' : 'full', s || z ? dates[i] > today && i !== ms ? 'none' : tone(a, b, m.target) : 'met')}<b>${pct(a, b)}</b>${late ? `<small>${fmt(z)} late</small>` : ''}${bar(a, b, m.target, !!z)}</button>` : `<span class="cv-fc${i === ms ? ' cv-on' : ''}" style="grid-row:${j + 3};grid-column:${i + 2}"></span>`; }).join('')).join('')); }
 
   /* ---------- legend, scope, and what the 3D view and the plan must show */
   function paint() { const count = {}; let col;
@@ -330,7 +363,7 @@ function mount(host) {
       U.scope.hidden = !pick && el == null; U.scope.innerHTML = `<span id="scopeText">${esc(txt)}</span><button type="button" id="clear" data-clear>Show the whole building</button>`; }
     if (!U.legend) return; U.legend.hidden = !!off; if (off) return;
     const f = v => String(+(+v).toFixed(1));
-    if (mode === 'bep') rows = oneParam() ? [['mid', 'Missing'], ['met', 'Filled']] : [['far', `Far: under ${f(.5 * t)} % filled`], ['mid', `Halfway: ${f(.5 * t)} % and up`], ['near', `Close: ${f(.75 * t)} % and up`], ['met', `At the ${t} % target or over`]];
+    if (mode === 'bep') rows = (n.late ? [['late', oneParam() ? 'Missing and late' : 'Late: due at a past milestone']] : []).concat(oneParam() ? [['mid', 'Missing'], ['met', 'Filled']] : [['far', `Far: under ${f(.5 * t)} % filled`], ['mid', `Halfway: ${f(.5 * t)} % and up`], ['near', `Close: ${f(.75 * t)} % and up`], ['met', `At the ${t} % target or over`]]);
     else rows = [[STATUS[status][0], { fail: 'Elements in a failed check', 'missing-info': 'Elements that need information', pass: 'Elements in a passed check', 'not-automated': 'Elements to check by hand' }[status]]];
     if (mode === 'bep' && n.none) rows.push(['none', oneParam() ? 'Not asked' : 'Nothing asked']);
     U.legend.innerHTML = `<p>${mode === 'bep' ? oneParam() ? 'One parameter' : 'Values filled, per element' : 'Building code'}</p>` + rows.map(([c, x]) => `<div class="${n[c] ? '' : 'cv-zero'}"><i class="cv-k cv-p-${c}"></i>${x}<b>${fmt(n[c] || 0)}</b></div>`).join(''); }
@@ -376,7 +409,7 @@ function mount(host) {
   if (U.tabs) U.tabs.addEventListener('keydown', ev => { if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight' || !D) return; const o = U.tabs.querySelector(`[data-mode="${mode === 'bep' ? 'code' : 'bep'}"]`); if (o) { ev.preventDefault(); act(o, U.tabs); } });
 
   const api = {
-    setData(d, plans) { D = d || null; el = pick = open = null; frameKey = ''; limit = 20; by = 'next'; score = null; labels.clear(); types.clear();
+    setData(d, plans) { D = d || null; el = pick = open = null; frameKey = ''; limit = 20; by = 'next'; score = null; late = []; labels.clear(); types.clear();
       plan.set(D ? plans : plans || null, true);
       if (!D) { for (const k of ['tabs', 'panel', 'strip', 'legend']) if (U[k]) U[k].innerHTML = ''; if (U.scope) U.scope.hidden = true; return; }
       E = new Map(D.elements.map(e => [e[0], e])); indexCode();
