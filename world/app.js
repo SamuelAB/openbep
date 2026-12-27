@@ -20,6 +20,14 @@ let who = 0, feats = [];
 const filterFor = w => ['all', ['<=', ['get', 'rank'], w], ['!=', ['get', 'detail'], 'MASS']];
 
 map.on('load', async () => {
+  // Real ground: open elevation tiles (Mapterhorn, terrarium encoding), as 3D terrain plus hill shading.
+  map.addSource('dem', { type: 'raster-dem', tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium', maxzoom: 14,
+    attribution: '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>' });
+  map.addSource('dem-shade', { type: 'raster-dem', tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium', maxzoom: 14 });
+  const firstSymbol = map.getStyle().layers.find(l => l.type === 'symbol')?.id;
+  map.addLayer({ id: 'hills', type: 'hillshade', source: 'dem-shade', paint: { 'hillshade-exaggeration': 0.5, 'hillshade-shadow-color': '#5b6158' } }, firstSymbol);
+  map.setTerrain({ source: 'dem', exaggeration: 1 });
+  map.setSky?.({ 'sky-color': '#cfe3f3', 'horizon-color': '#eef3f6', 'sky-horizon-blend': 0.6 });
   // Neighbouring buildings stay as quiet context.
   if (map.getLayer('building-3d')) map.setPaintProperty('building-3d', 'fill-extrusion-opacity', 0.35);
   const data = await (await fetch('data/mtl-bibliotheque-saint-michel.geojson')).json();
@@ -38,6 +46,7 @@ map.on('load', async () => {
   map.addLayer({ id: 'roof', type: 'fill-extrusion', source: 'bldg', filter: ['all', filterFor(0), ['==', ['get', 'category'], 'Roofs']],
     paint: { 'fill-extrusion-color': COLORS[0], 'fill-extrusion-height': ['get', 'height'], 'fill-extrusion-base': ['get', 'base'], 'fill-extrusion-opacity': 0.3 } });
   show(0);
+  map.once('idle', ground);
   if (phone) map.setPadding({ bottom: document.getElementById('panel').offsetHeight });
   map.on('click', ['parts', 'shell', 'glass', 'roof'], e => {
     const p = e.features[0].properties;
@@ -71,4 +80,19 @@ hide.addEventListener('click', () => {
   const closed = panel.classList.toggle('closed');
   hide.textContent = closed ? 'Show panel' : 'Hide panel';
   hide.setAttribute('aria-expanded', String(!closed));
+});
+
+// Ground height under the building, read from the terrain.
+function ground() {
+  const h = map.queryTerrainElevation?.([-73.60195, 45.5623]);
+  const el = document.getElementById('ground');
+  if (el && h != null) el.textContent = `Ground here: about ${Math.round(h / map.getTerrain().exaggeration)} m above sea level. The map uses real elevations, so the building sits on the ground at its true height.`;
+}
+const HOME = { center: [-73.60195, 45.5623], zoom: phone ? 18.1 : 18.7, pitch: 60, bearing: -25 };
+const HILLS = { center: [-73.596, 45.545], zoom: phone ? 12.6 : 13.4, pitch: 72, bearing: 192 };
+let wide = false;
+document.getElementById('view').addEventListener('click', e => {
+  wide = !wide;
+  map.flyTo({ ...(wide ? HILLS : HOME), duration: 2500, essential: true });
+  e.currentTarget.textContent = wide ? 'Back to the building' : 'Zoom out to the hills';
 });
