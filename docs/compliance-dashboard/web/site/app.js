@@ -91,7 +91,7 @@ function elementPanel(){const e=E.get(el),r=rowsOf(el),c=(byId.get(el)||[]).slic
   const K=`<h3>Building code${c.length?': '+many(c.length,'check'):''}</h3>`+(c.map(x=>`<div class="part" style="--c:var(--${STATUS[x.s][0]})">${esc(D.code.rules[x.r].title)}: ${STATUS[x.s][1].toLowerCase()}<small>${esc(why(x))}</small></div>`).join('')||'<p class="empty">No automated code rule applies to this element.</p>');
   return h+(mode==='code'?K+(b?Z:'')+B:(b?Z:'')+B+K)}
 const el3d=i=>{const e=E.get(i);return e?S(e[3]):D.names[i]||''};
-function strip(){$('#milestones').innerHTML=D.milestones.map((m,i)=>`<button type="button" data-ms="${i}" aria-pressed="${i===ms}" style="--c:var(--${m.met/m.required*100>=m.target?'good':'ink'})"><span>${esc(m.name)}</span>${m.date?`<span class="d">${day(m.date)} <i class="lod" style="font-style:normal">LOD ${lodOf(m)}</i></span>`:''}<b>${pct(m.met,m.required)} %</b><small>target ${m.target} %</small></button>`).join('')}
+function strip(){$('#milestones').innerHTML=D.milestones.map((m,i)=>`<button type="button" data-ms="${i}" aria-pressed="${i===ms}" style="--c:var(--${m.met/m.required*100>=m.target?'good':'ink'})"><span>${esc(m.name)}</span>${m.date?`<span class="d">${day(m.date)} <i class="lod" style="font-style:normal">LOD ${lodOf(m)}</i></span>`:''}<b>${pct(m.met,m.required)}&nbsp;%</b><small>target&nbsp;${m.target}&nbsp;%</small></button>`).join('')}
 function draw(){tabs();strip();$('#panel').innerHTML=el!=null?elementPanel():mode==='bep'?bepPanel():codePanel();
   $('#scope').hidden=!pick&&el==null;$('#scopeText').textContent=el!=null?(el3d(el)||'Element')+', ID '+el:pick?pick.name||pick.key||'No level':'';paint()}
 
