@@ -8,7 +8,7 @@
 <meta name="description" content="Pilot of OpenBEP's shared model of the city: one Montreal building, its public layer, and what fire and police, the city and the owner would see.">
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=78f818a0">
 <link rel="stylesheet" href="vendor/maplibre-gl.css?v=f93fe18e">
-<link rel="stylesheet" href="style.css?v=e5333447">
+<link rel="stylesheet" href="style.css?v=386cad79">
 <script src="../assets/langlinks.js" defer></script>
 </head>
 <body>
@@ -25,17 +25,18 @@
   </fieldset>
   <p id="count" aria-live="polite"></p>
   <p id="ground" class="note"></p>
-  <button id="view" type="button">Zoom out to the hills</button>
+  <div class="btns"><button id="view" type="button">Zoom out to the hills</button> <button id="mode" type="button" aria-pressed="true">Plain map</button></div>
   <details>
     <summary>How it works</summary>
     <ul>
       <li>The colour shows the widest group allowed to see a part (<code>OB_Element_ShareAudience</code>). Each group also sees what the groups above it see.</li>
       <li>Grey block: the building's simple volume, which everyone sees. Parts marked "shape only" carry no data; click a part to see what its group gets (<code>OB_Element_ShareDetail</code>).</li>
+      <li>The ground is real: elevations, a recent aerial photo, the neighbouring buildings and the City's 2,834 public trees nearby (species and trunk size from the City; height estimated from the trunk). This is the context a new BIM project should open with, before anyone models a wall.</li>
       <li>In real use, only the public layer would be published. Restricted layers stay with the owner. This building's are shown here only because the renovation and its interior are made up.</li>
       <li>This is an early concept. The two codes are real OpenBEP parameters: see them on the <a href="../parameters/?q=Share">parameters page</a> and the long-term idea on <a href="../one-model/">One shared model of the world</a>.</li>
     </ul>
   </details>
-  <p class="note">Fictional renovation from the <a href="../montreal/">OpenBEP Montreal case study</a>; the City plans no such work and the interior is invented. Download the <a href="data/mtl-bibliotheque-saint-michel-public.city.json">public layer</a> (CityJSON 2.0). Building outline from OpenStreetMap (© OpenStreetMap contributors, ODbL); base map by OpenFreeMap; ground elevations by Mapterhorn.</p>
+  <p class="note">Fictional renovation from the <a href="../montreal/">OpenBEP Montreal case study</a>; the City plans no such work and the interior is invented. Download the <a href="data/mtl-bibliotheque-saint-michel-public.city.json">public layer</a> (CityJSON 2.0). Building outline from OpenStreetMap (© OpenStreetMap contributors, ODbL); base map by OpenFreeMap; ground elevations by Mapterhorn; aerial photos © Gouvernement du Québec; trees from the Ville de Montréal (CC BY 4.0).</p>
   <button id="hide" type="button" aria-expanded="true">Hide panel</button>
 </aside>
 <script type="module" src="app.js"></script>
