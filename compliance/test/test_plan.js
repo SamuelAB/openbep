@@ -28,6 +28,7 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
       const p = await b.newPage({ viewport: { width, height: 900 } }), errs = []; p.on('pageerror', e => errs.push(e.message));
       await p.goto(at + '#walkup/2027-06-18/final50'); await p.waitForSelector('.ds-plan');
       ok(/^37\.9/.test(await p.innerText('#pd-figs .ds-fig b')), 'the first figure is the share filled');
+      ok(await p.evaluate(() => getComputedStyle(document.querySelector('.ob-site .ob-links') || document.body).display === 'flex' || innerWidth < 700), 'the site menu that langlinks.js adds is styled');
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + ' px: nothing sticks out sideways');
       await p.click('#pd-strip button:first-child'); ok(/2027-04-23\/final50$/.test(p.url()), 'the link follows the version');
       for (const by of ['param', 'check', 'type']) { await p.click(`[data-b=${by}]`); ok(await p.locator('#pd-grid tbody tr').count() > 5, 'grouped by ' + by); }
