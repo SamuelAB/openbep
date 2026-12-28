@@ -2,6 +2,44 @@
  "about": "The projects compliance/plan/ shows. changes: what was done to the model in each version. oldNames: names the test models still carry, and the OpenBEP name each became (from openbuildingcode assets/vim.js).",
  "projects": [
   {
+   "id": "harbour",
+   "name": "Harbour Street Walk-up",
+   "address": "Harbour Street Walk-up",
+   "fiction": "Made-up project: a shop, a cafe and flats, with four firms who each fill their own model.",
+   "history": "docs/compliance-dashboard/web/site/harbour-street/data.json",
+   "model3d": "docs/compliance-dashboard/web/site/harbour-street/model.vim",
+   "requirements": "docs/compliance-dashboard/harbour-street/requirements.json",
+   "firms": [
+    "Architect",
+    "Structural engineer",
+    "Mechanical engineer",
+    "Electrical engineer"
+   ],
+   "code": "https://openbep.com/compliance/vim-flex/",
+   "expect": [
+    {
+     "what": "light_fixture",
+     "label": "Light",
+     "rooms": "."
+    },
+    {
+     "what": "air_terminal",
+     "label": "Air terminal",
+     "rooms": "bedroom|living|bath|washroom|corridor|shop|cafe|kitchen|lobby"
+    },
+    {
+     "what": "plumbing_fixture",
+     "label": "Plumbing",
+     "rooms": "bath|washroom|kitchen|laundry"
+    },
+    {
+     "what": "fire_alarm_device",
+     "label": "Smoke or fire alarm",
+     "rooms": "bedroom|corridor|hall|stair"
+    }
+   ]
+  },
+  {
    "id": "walkup",
    "model": "mtl_walkup",
    "name": "Eight-home walk-up",
@@ -14,7 +52,50 @@
     "V4": "No change to the building. More plan values filled in.",
     "V5": "The whole building moved 0.4 m toward the street, and the closet on the Level 3 landing removed."
    },
-   "code": "https://openbuildingcode.ca/dashboard#walkup"
+   "code": "https://openbuildingcode.ca/dashboard#walkup",
+   "firms": [
+    "Architect",
+    "Structural engineer",
+    "Mechanical and electrical engineer",
+    "Civil engineer"
+   ],
+   "firmsNote": "The plan gives each discipline to a firm. This test model was drawn by one person, so the split shows whose parts they would be.",
+   "owner": {
+    "door": 0,
+    "wall_interior": 0,
+    "wall_exterior": 0,
+    "roof": 0,
+    "window": 0,
+    "ceiling": 0,
+    "stair": 0,
+    "railing": 0,
+    "furniture_casework": 0,
+    "space": 0,
+    "slab": 1,
+    "light_fixture": 2,
+    "plumbing_fixture": 2,
+    "water_heater": 2,
+    "fire_alarm_device": 2,
+    "distribution_board": 2,
+    "site_terrain": 3
+   },
+   "expect": [
+    {
+     "what": "light_fixture",
+     "label": "Light",
+     "rooms": "."
+    },
+    {
+     "what": "plumbing_fixture",
+     "label": "Plumbing",
+     "rooms": "bath|washroom|wc|kitchen|laundry"
+    },
+    {
+     "what": "fire_alarm_device",
+     "label": "Smoke alarm",
+     "rooms": "bedroom|corridor|hall"
+    }
+   ]
   },
   {
    "id": "triplex",
@@ -29,7 +110,50 @@
     "V4": "A smoke alarm added in the Level 2 double bedroom, and the guard openings reduced to 95 mm.",
     "V5": "Each double bedroom gets a window onto a new light well, the Level 3 Bedroom 2 window is enlarged, and the last smoke alarm is linked."
    },
-   "code": "https://openbuildingcode.ca/dashboard#triplex"
+   "code": "https://openbuildingcode.ca/dashboard#triplex",
+   "firms": [
+    "Architect",
+    "Structural engineer",
+    "Mechanical and electrical engineer",
+    "Civil engineer"
+   ],
+   "firmsNote": "The plan gives each discipline to a firm. This test model was drawn by one person, so the split shows whose parts they would be.",
+   "owner": {
+    "door": 0,
+    "wall_interior": 0,
+    "wall_exterior": 0,
+    "roof": 0,
+    "window": 0,
+    "ceiling": 0,
+    "stair": 0,
+    "railing": 0,
+    "furniture_casework": 0,
+    "space": 0,
+    "slab": 1,
+    "light_fixture": 2,
+    "plumbing_fixture": 2,
+    "water_heater": 2,
+    "fire_alarm_device": 2,
+    "distribution_board": 2,
+    "site_terrain": 3
+   },
+   "expect": [
+    {
+     "what": "light_fixture",
+     "label": "Light",
+     "rooms": "."
+    },
+    {
+     "what": "plumbing_fixture",
+     "label": "Plumbing",
+     "rooms": "bath|washroom|wc|kitchen|laundry"
+    },
+    {
+     "what": "fire_alarm_device",
+     "label": "Smoke alarm",
+     "rooms": "bedroom|corridor|hall"
+    }
+   ]
   }
  ],
  "oldNames": [
