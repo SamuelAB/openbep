@@ -59,6 +59,8 @@ jobs:
         run: node compliance/test/test_plan.js
       - name: Check your own model (.vim and snapshot files to the dashboard)
         run: node compliance/test/test_check.js
+      - name: Required rooms, Builder to check
+        run: node compliance/test/test_rooms.js
       - name: OpenBEP workflow for VIM Flex
         run: node vim-flex/test/test_flex.js
       - name: Compliance dashboard for VIM Flex (shared copies, web page, workflow page)

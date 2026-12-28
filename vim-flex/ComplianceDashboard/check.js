@@ -15,7 +15,7 @@ export function readRequirementFile(text) {
 }
 
 export async function check({ F, O, W, q, path, fileName, say }) {
-  const { norm, elementStates } = window.OpenbepReqeval, { readPlan } = window.OpenbepReadPlan, { snapshotTables, measureRules, ruleList } = window.OpenbepSeries, AH = window.OpenbepAutoHeader;
+  const { norm, elementStates } = window.OpenbepReqeval, { readPlan } = window.OpenbepReadPlan, { snapshotTables, measureRules, ruleList } = window.OpenbepSeries, AH = window.OpenbepAutoHeader, { roomCheck } = window.OpenbepRooms;
   say("Reading the model"); await pause();
   const links = await openFile(q, path);
   const { T, doc, drawn, count } = await readTables(q, F, norm, readPlan, say, links);
@@ -56,7 +56,7 @@ export async function check({ F, O, W, q, path, fileName, say }) {
       return { label: r.label, value: res[r.id].value, unit: r.unit, limit: r.limitText, pass: cad || ws ? null : res[r.id].pass, why: cad ? "A .vim file does not list imported CAD." : ws ? "This model is not workshared." : "",
         ids: r.id === "no-identical-instances" ? snaps.flatMap((s) => s.model.identicalInstances) : r.id === "elements-on-level" ? snaps.flatMap((s) => s.elements).filter((e) => !e.level).map((e) => e.id) : [] }; });
     sets.push(Object.fromEntries(at));
-    milestones.push({ id: m.id, name: m.name, date: m.date || null, lod, target: m.targetPercent, met, required, set: sets.length - 1, rules });
+    milestones.push({ id: m.id, name: m.name, date: m.date || null, lod, target: m.targetPercent, met, required, set: sets.length - 1, rules, ...(F.requiredRooms ? { rooms: withFirms(roomCheck(F, snaps, m.id), W) } : {}) });
   }
   if (!els.size) throw plain("The plan asks nothing of the elements in this model.");
 
@@ -67,6 +67,8 @@ export async function check({ F, O, W, q, path, fileName, say }) {
   return { tables: T, links, plan: F.plan.name, ...(W ? { firms: W.firms } : {}), organized: O ? { missing: org.missing } : null, floors, notChecked: Object.values(nc).filter((o) => Object.keys(o.n).length), reqs, strings, names, cats, rev, milestones, sets, code, linked: snaps.length,
     elements: [...els.values()].map((e) => [e.id, S(e.category), S(e.family), S(e.type), S(e.level), ...(W ? [window.OpenbepFirms.firmOf(W, e)] : [])]) };
 }
+// who models the rooms, and each thing the plan asks for in them
+const withFirms = (R, W) => { if (R && W) { const of = (category) => window.OpenbepFirms.firmOf(W, { category, family: "", type: "" }); R.firm = of("Rooms"); for (const c of Object.values(R.contents || {})) c.firm = of(c.category); } return R; };
 const val = (v) => (typeof v === "bigint" ? Number(v) : v);
 
 async function codeCheck(q, org, fileName, say, links) {

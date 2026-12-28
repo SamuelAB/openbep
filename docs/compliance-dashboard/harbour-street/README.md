@@ -6,6 +6,7 @@ A made-up project for the compliance dashboard: a four-storey building with a ba
 |---|---|
 | `harbour-street.openbep.json` | The BIM execution plan. [Open it in the BEP Builder](https://openbep.com/app/bep-builder.html?plan=/docs/compliance-dashboard/harbour-street/harbour-street.openbep.json) |
 | `requirements.json` | The requirement file the Builder saves from it |
+| `required-rooms.csv` | The 93 rooms the plan requires, as imported into the Builder. One, the garbage room, is missing from the model on purpose |
 | `firms.json` | Which firm models what |
 | `make_building.py`, `profile.json` | The script that writes the building, and how full each firm's values are |
 | `make_versions.py` | The script that writes eight earlier versions, each firm at its own pace |

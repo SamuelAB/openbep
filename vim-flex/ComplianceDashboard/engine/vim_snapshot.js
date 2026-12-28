@@ -4,11 +4,11 @@
 // plan (compliance/tools/read_plan.js), so both paths ask for the same names.
 //
 // Library: const { vimSnapshots } = require('./vim_snapshot.js')    (browser: self.OpenbepVim, after reqeval.js,
-//          snapshots_to_series.js and read_plan.js)
+//          snapshots_to_series.js, read_plan.js and room_check.js)
 //   vimSnapshots(doc, F, opt) -> Promise<[snapshot]>, one per Revit document in the file (a .vim can hold linked models)
 //     doc  a VimDocument from the vim-format package (MIT, github.com/vimaec/vim-format): anything with
 //          doc.<table>.getAll() for element, category, workset, level, parameterDescriptor, parameter, bimDocument,
-//          familyInstance, familyType, family, view, warning, elementInWarning, grid, materialInElement, material
+//          familyInstance, familyType, family, room, view, warning, elementInWarning, grid, materialInElement, material
 //     F    the plan's requirement file (openbep-requirements)
 //     opt  { exported: ISO date and time, role: title -> role code, file: the .vim file name }
 // Command: node compliance/tools/vim_snapshot.js <file.vim> <requirements.json> <ROLE> <out.json> [exported ISO date]
@@ -21,6 +21,7 @@
 const NODE = typeof module !== 'undefined' && !!module.exports;
 const { norm } = NODE ? require('./reqeval.js') : self.OpenbepReqeval;
 const { readPlan } = NODE ? require('./read_plan.js') : self.OpenbepReadPlan;
+const { roomFacts } = NODE ? require('./room_check.js') : self.OpenbepRooms;
 
 const FT_MM = 304.8;   // Revit stores lengths in feet; the snapshot uses mm
 // A .vim stores a parameter as "raw|shown" when the two differ (yes/no "0|No", a scale "96| 1/8\" = 1'-0\""),
@@ -29,7 +30,7 @@ const STRING = 3;      // Revit StorageType.String
 function shown(v, storage) { if (v == null) return ''; v = String(v); if (storage === STRING) return v; const i = v.indexOf('|'); return i < 0 ? v : v.slice(i + 1).trim(); }
 
 async function tables(doc) {
-  const names = ['element', 'category', 'workset', 'level', 'parameterDescriptor', 'parameter', 'bimDocument', 'familyInstance', 'familyType', 'family', 'view', 'warning', 'elementInWarning', 'grid', 'materialInElement', 'material'];
+  const names = ['element', 'category', 'workset', 'level', 'parameterDescriptor', 'parameter', 'bimDocument', 'familyInstance', 'familyType', 'family', 'room', 'view', 'warning', 'elementInWarning', 'grid', 'materialInElement', 'material'];
   const out = {};
   await Promise.all(names.map(async n => { out[n] = doc[n] ? (await doc[n].getAll()) || [] : []; }));
   return out;
@@ -105,15 +106,16 @@ async function vimSnapshots(doc, F, opt = {}) {
   const seen = new Set();
   for (const x of docs.slice().sort((a, b) => b.elements.length - a.elements.length)) x.elements = x.elements.filter(e => !e.uniqueId || (!seen.has(e.uniqueId) && seen.add(e.uniqueId)));
 
+  const rooms = roomFacts(T, F);   // empty unless the plan lists the required rooms
   const plan = { name: F.plan.name, fingerprint: F.plan.fingerprint };
-  return docs.filter(x => x.elements.length).map(x => ({
+  return docs.filter(x => x.elements.length || rooms.has(x.i)).map(x => ({
     format: 'openbep-model-snapshot', formatVersion: '0.1',
     document: { title: x.d.title || opt.file || 'model', role: (opt.role && opt.role(x.d.title || '')) || '', workshared: !!x.d.isWorkshared,
       revitVersion: String(x.d.version || '').replace(/^\D*/, '') || '', ...(x.d.isLinked ? { linked: true } : {}) },
     plan, exported: opt.exported || new Date().toISOString(), trigger: 'manual',
     addin: 'openbep.com/compliance/check/ (read from a .vim file)',
     source: { format: 'vim', ...(opt.file ? { file: opt.file } : {}), notMeasured: ['importedCad'] },
-    model: x.model, elements: x.elements,
+    model: x.model, ...(rooms.size ? { rooms: rooms.get(x.i) || { list: [], contents: {} } } : {}), elements: x.elements,
   }));
 }
 

@@ -60,6 +60,9 @@ model             facts about the whole model, used by the model rules:
   views3d[]         names of the 3D views
   inPlaceFamilies   number of in-place families
   importedCad       number of imported (not linked) CAD instances
+rooms             optional, only when the requirement file has requiredRooms (a .vim gives it; the add-in does not write it yet):
+  list[]            { id, name (without the number), number, level, area in m2 or null, contents: { element type: how many } }
+  contents          { element type: { total, inRoom } }: how many the document holds, and how many of them say their room
 elements[]        one per model element of a category that any element type of the plan names:
   id              Revit element id (with document title, the key that matches an element between exports)
   uniqueId        Revit UniqueId

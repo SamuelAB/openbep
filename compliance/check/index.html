@@ -206,6 +206,7 @@ td input.role.need{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
 <script src="../tools/reqeval.js"></script>
 <script src="../tools/snapshots_to_series.js"></script>
 <script src="../tools/read_plan.js"></script>
+<script src="../tools/room_check.js"></script>
 <script src="../tools/vim_snapshot.js"></script>
 <script src="../tools/auto_header.js"></script>
 <script src="../series.js"></script>
@@ -332,10 +333,10 @@ $('#runBtn').onclick=async()=>{const F=S.F,ok=S.files.filter(x=>x.state==='ok');
     const elements=self.OpenbepSeries.buildElements(F,H,last,ms.requirements||ms.id,{model:{name:vimItem?vimItem.x.name:last.snapshots.map(s=>s.document.title).join(', '),format:'vim',...(vimItem?{url:'local',local:true,sizeMB:Math.round(vimItem.buf.byteLength/1048576)}:{}),workshared:last.snapshots.some(s=>s.document.workshared)},version:{label:last.label,date:day(last.created)}});
     elements.note=series.note;
     await self.openbepCheckStore.put({series,elements,vim:vimItem?{name:vimItem.x.name,buffer:vimItem.buf}:null,snapshots:items.flatMap(i=>i.snaps.map(s=>({name:i.x.name,snap:s}))),made:new Date().toISOString()});
-    S.result={series,items,elements};showResult(series,errs,!!vimItem,items,elements)}
+    S.result={series,items,elements};showResult(series,errs,!!vimItem,items,elements,roomsHtml(last.items,ms.requirements||ms.id))}
   catch(e){status(`<div class="err" role="alert"><b>The check could not run.</b><ul><li>${esc(e.message||e)}</li>${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`)}
   finally{ready()}};
-function showResult(series,errs,has3d,items,elements){const v=[...series.versions].reverse().find(x=>x.state==='checked'),ms=series.plan.milestones.find(m=>m.id===(v&&v.milestone));
+function showResult(series,errs,has3d,items,elements,rooms){const v=[...series.versions].reverse().find(x=>x.state==='checked'),ms=series.plan.milestones.find(m=>m.id===(v&&v.milestone));
   const cards=v?Object.entries(v.byRole).map(([c,r])=>{const p=r.required?100*r.met/r.required:100,w=r.required?100*r.wrong/r.required:0,rl=series.plan.roles.find(x=>x.code===c)||{};
     return `<div class="f"><div class="c"><span data-notr>${esc(c)}</span>${rl.firm?` <span class="note" data-notr>${esc(rl.firm)}</span>`:''}</div><div class="p">${p.toFixed(1)} %</div><div class="bar" aria-hidden="true"><i style="width:${p}%;background:var(--st-ok)"></i><i style="width:${w}%;background:var(--st-part)"></i></div>
       <div class="note">${fmt(r.met)} of ${fmt(r.required)} required values filled${r.wrong?`, ${fmt(r.wrong)} with a placeholder`:''} · ${fmt(r.elements)} elements</div></div>`}).join(''):'';
@@ -343,7 +344,7 @@ function showResult(series,errs,has3d,items,elements){const v=[...series.version
     return `<li><span aria-hidden="true">${mk}</span> <span>${esc(r.label)}:</span> <span class="num">${esc(x.value)}${esc(r.unit||'')}</span> (<span>${esc(r.limitText)}</span>)${x.pass&&!met?` <span class="note">${esc('not required yet')}</span>`:''}</li>`}).join(''):'';
   status(`<div class="ok" role="status"><b>Checked.</b> <span>${fmt(series.versions.length)} version${series.versions.length>1?'s':''}</span>, <span>${fmt(items.length)} file${items.length>1?'s':''}</span>. ${ms?`<span>Requirements applied:</span> <b>${esc(ms.name)}</b>.`:''}</div>
     ${errs.length?`<div class="err"><b>Read with warnings</b><ul>${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-    <div class="res">${cards}</div>${rules?`<p class="note" style="margin:12px 0 0">Model rules the plan switches on:</p><ul class="note" style="margin:4px 0 0">${rules}</ul>`:''}
+    <div class="res">${cards}</div>${rules?`<p class="note" style="margin:12px 0 0">Model rules the plan switches on:</p><ul class="note" style="margin:4px 0 0">${rules}</ul>`:''}${rooms||''}
     <div class="go"><a class="btn pri" href="../?local=1">Open the compliance dashboard</a><a class="btn" href="../model/?local=1">${has3d?'See where in the model, in 3D':'See where in the model'}</a>
       <button class="btn" type="button" id="dlFlex">Results for VIM Flex</button><button class="btn" type="button" id="dlCsv">Table for Excel or Power BI</button><button class="btn" type="button" id="dlSeries">Download the results (series file)</button>${items.some(i=>i.x.kind==='vim')?'<button class="btn" type="button" id="dlSnaps">Download the snapshots read from the .vim files</button>':''}</div>
     ${has3d?'':'<p class="note">No .vim file in the latest version, so the model page shows the lists without a 3D view. Add the .vim of the same export to see it in 3D.</p>'}`);
@@ -352,6 +353,21 @@ function showResult(series,errs,has3d,items,elements){const v=[...series.version
   $('#dlFlex').onclick=()=>save(base+'.json',elements);
   $('#dlCsv').onclick=()=>saveText(base+'.csv',self.OpenbepFlex.toCsv(elements),'text/csv');
   const d=$('#dlSnaps');if(d) d.onclick=()=>items.filter(i=>i.x.kind==='vim').forEach(i=>i.snaps.forEach(s=>save(`${s.document.title}__${day(s.exported)}__${s.document.role}.snapshot.json`,s)))}
+// The plan's list of required rooms, against the latest version's files.
+function roomsHtml(items,mid){const F=S.F;if(!F.requiredRooms) return '';const R=self.OpenbepRooms.roomCheck(F,items.flatMap(i=>i.snaps),mid),li=(t,rows)=>rows.length?`<p class="note" style="margin:8px 0 0"><b>${t}</b></p><ul class="note" style="margin:2px 0 0">${rows.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+  const nm=(...a)=>tk(a.filter(Boolean).join(', ')),note=t=>`<li>${t}</li>`,head='<h3 style="margin:16px 0 4px">Required rooms</h3>';
+  if(R.state==='not-read') return head+'<p class="note">The files hold no rooms. Snapshot files from the Revit add-in do not carry them yet: use a .vim file to check the required rooms.</p>';
+  if(R.state==='no-rooms') return head+'<p class="note">None of the files holds rooms, so the required rooms were not checked.</p>';
+  const all=R.lines.flatMap(l=>l.rooms.map(r=>({l,r}))),notes=[];
+  Object.values(R.contents).forEach(c=>{if(c.state==='silent') notes.push(`<span>${esc(c.name)}</span>: <span>the model does not say which room each one is in, so they were not checked.</span>`);else if(c.state==='none') notes.push(`<span>${esc(c.name)}</span>: <span>none in these files.</span>`);else if(c.inRoom<c.total) notes.push(`<span>${esc(c.name)}</span>: <span>${fmt(c.total-c.inRoom)} of ${fmt(c.total)} are in no room, so they count for none.</span>`)});
+  if(!R.areas) notes.push('The model gives no room areas, so minimum areas were not checked.');
+  if(all.some(x=>x.r.noArea)) notes.push(`Rooms with no area, because walls do not enclose them: ${fmt(all.filter(x=>x.r.noArea).length)}`);
+  if(R.unknownLevels.length) notes.push(`<span>Levels named in the plan but not in the model:</span> ${tk(R.unknownLevels.join(', '))}`);
+  if(R.extra.length) notes.push(`Rooms in the model but not on the list: ${fmt(R.extra.length)}`);
+  return head+`<p><b>${fmt(R.found)} of ${fmt(R.required)} required rooms found</b></p>`+li('Missing from the model',R.lines.filter(l=>l.missing).map(l=>`${nm(l.number,l.name,l.level)}${l.count>1?`: <span>${fmt(l.missing)} of ${fmt(l.count)}</span>`:''}`))
+    +li('Too small',all.filter(x=>x.r.small).map(x=>`${nm(x.r.number,x.r.name,x.r.level)}: <span>${esc(x.r.area)} m², at least ${esc(x.l.areaMin)} m²</span>`))
+    +Object.entries(R.contents).map(([id,c])=>{const l=all.filter(x=>(x.r.short||[]).some(s=>s.type===id));return l.length?`<details class="note" style="margin:8px 0 0"><summary><b>${esc(c.name)}</b>: <span>rooms with too few: ${fmt(l.length)}</span></summary><ul style="margin:2px 0 0">${l.map(x=>{const s=x.r.short.find(s=>s.type===id);return `<li>${nm(x.r.number,x.r.name,x.r.level)}: <span>${s.has} of ${s.min}</span></li>`}).join('')}</ul></details>`:''}).join('')
+    +(notes.length?`<ul class="note" style="margin:8px 0 0">${notes.map(note).join('')}</ul>`:'')}
 function save(name,obj){saveText(name,JSON.stringify(obj,null,1),'application/json')}
 function saveText(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name.replace(/[\\/:*?"<>|]/g,'_');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 

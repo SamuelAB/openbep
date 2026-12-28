@@ -7,7 +7,7 @@
 // The building code files (engine/code-*.js) come from Open Building Code and are copied from there, not here.
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
-const root = path.resolve(__dirname, '..', '..'), FILES = ['reqeval.js', 'snapshots_to_series.js', 'read_plan.js', 'auto_header.js', 'vim_snapshot.js'];
+const root = path.resolve(__dirname, '..', '..'), FILES = ['reqeval.js', 'snapshots_to_series.js', 'read_plan.js', 'auto_header.js', 'room_check.js', 'vim_snapshot.js'];
 const COPIES = [...FILES.map(f => ['compliance/tools/' + f, 'vim-flex/ComplianceDashboard/engine/' + f]),
   ...['view.js', 'view.css', 'floor-plan.js'].map(f => ['vim-flex/ComplianceDashboard/' + f, 'docs/compliance-dashboard/web/site/' + f])];
 const check = process.argv.includes('--check'); let bad = 0;

@@ -172,7 +172,7 @@ if (require.main === module) (async () => {
 
     const school = await exportFile();
     assert.strictEqual(school.format, 'openbep-requirements');
-    assert.strictEqual(school.formatVersion, '1.8');
+    assert.strictEqual(school.formatVersion, '1.9');
     // Format 1.8: each milestone carries its stage and its date from the plan; the plan carries its last released version.
     {
       const st = JSON.parse(await page.evaluate(() => localStorage.getItem('canbim-bep-builder-v4')));

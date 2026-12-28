@@ -34,7 +34,15 @@ const srv = http.createServer((q, s) => {
         // The plans are cut from the model in the page: the ground floor first, with its rooms.
         await p.waitForSelector('#plan .cv-room', { state: 'attached' });
         assert.match(await text('#plan .cv-levels [aria-pressed="true"]'), /Ground/, what + ': opens on the ground floor');
+        assert.strictEqual(await p.$$eval('#panel [data-by="rooms"]', l => l.length), project ? 1 : 0, what + ': a Rooms list only when the plan lists rooms');
         if (project) {
+          // Required rooms: the garbage room nobody modelled, and from Final design 90% the bedroom without a fire alarm device.
+          await p.click('#panel [data-by="rooms"]'); let R = await text('#panel'); assert.match(R, /92 of 93 required rooms found/); assert.match(R, /Missing from the model ARCH ?Garbage room/); assert.ok(!/Short of/.test(R)); assert.match(R, /no room areas/);
+          const ms0 = await p.$eval('#milestones [data-ms][aria-pressed="true"]', e => e.dataset.ms); await p.click('#milestones > [data-ms="2"]:not([data-kind])');
+          R = await text('#panel'); assert.match(R, /Short of fire alarm devices ELEC ?204-3 Bedroom 1/); if (process.env.SHOT_ROOMS) await p.locator('#panel').screenshot({ path: process.env.SHOT_ROOMS + name + '.png' });
+          await p.click('#panel .cv-row[data-el]'); assert.match(await text('#panel h2'), /Room|Bedroom/); await p.click('#panel [data-back]'); assert.match(await text('#panel'), /required rooms found/);
+          await p.click('#history [data-v="0"]'); assert.match(await text('#panel'), /latest version only/); await p.click(`#history [data-v="${D.versions.length - 1}"]`);
+          await p.click('#panel [data-by="next"]'); await p.click(`#milestones > [data-ms="${ms0}"]:not([data-kind])`);
           // Versions: the chart opens on the latest, every count matches what was stored, and a step moves every part of the page.
           const V = D.versions, n1 = V.length, at = async () => (await p.textContent('#history .cv-hread')).replace(/\s+/g, ' ');
           assert.strictEqual(await p.$$eval('#history [data-v]', l => l.length), n1); assert.match(await at(), new RegExp('Latest of ' + n1 + ' versions'));
