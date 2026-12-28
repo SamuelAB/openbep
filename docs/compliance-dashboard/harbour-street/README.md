@@ -8,6 +8,7 @@ A made-up project for the compliance dashboard: a four-storey building with a ba
 | `requirements.json` | The requirement file the Builder saves from it |
 | `firms.json` | Which firm models what |
 | `make_building.py`, `profile.json` | The script that writes the building, and how full each firm's values are |
+| `make_versions.py` | The script that writes eight earlier versions, each firm at its own pace |
 | `json2vim/` | Writes the building as a `.vim` file (from Open Building Code's `tools/ifc2vim`, MIT; needs .NET) |
 
-To rebuild, from this folder: `python3 make_building.py profile.json /tmp/building.json`, then json2vim (`building.json`, `model.vim`, document title), then `../web/build.cjs` with `OUT=site/harbour-street FIRMS=<firms.json>`.
+To rebuild, from this folder: `python3 make_building.py profile.json /tmp/building.json`, then json2vim (`building.json`, `model.vim`, document title), then `../web/build.cjs` with `OUT=site/harbour-street FIRMS=<firms.json>`. For the versions: `make_versions.py`, then json2vim and `build.cjs` on each file, then `../web/history.cjs` (described in the [dashboard's README](../README.md)).

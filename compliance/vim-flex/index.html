@@ -63,9 +63,9 @@ section.s>h2{font-size:22px;letter-spacing:-.005em}section.s>p{margin:6px 0 0;ma
 .pick button:first-child{border-radius:3px 0 0 3px}.pick button:last-child{border-radius:0 3px 3px 0}
 .pick button[aria-pressed=true]{background:var(--accent-soft);font-weight:500}
 .demo .what{font-size:13px;color:var(--muted)}
-.demo iframe{display:block;width:100%;height:min(860px,90vh);border:0}
+.demo iframe{display:block;width:100%;height:min(960px,94vh);border:0}
 .demo .phone{display:none}.demo .phone img{display:block;width:100%;height:auto}
-.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 28px;margin:18px 0 0;padding:0;list-style:none;counter-reset:t}
+.try{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 24px;margin:18px 0 0;padding:0;list-style:none;counter-reset:t}
 .try li{counter-increment:t;position:relative;padding-left:34px;font-size:14px;color:var(--muted)}.try b{display:block;color:var(--ink)}
 .try li::before{content:counter(t);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:13px;display:grid;place-items:center}
 .feat{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px 32px;align-items:center;margin-top:28px}
@@ -128,6 +128,7 @@ dl.own div{padding:12px 0;border-top:1px solid var(--line2)}dl.own dt{font-weigh
   <ol class="try">
     <li><b>Click MECH, the mechanical engineer</b>Their elements stay, the rest of the building turns to glass.</li>
     <li><b>Click a value that is late</b>The list, the 3D view and the floor plan show the same elements.</li>
+    <li><b>Press play on the chart</b>The model goes through its nine versions, from September to today.</li>
     <li><b>Copy the Revit IDs</b>Paste them into Select by ID in Revit and fill the values.</li>
   </ol>
 
@@ -142,12 +143,16 @@ dl.own div{padding:12px 0;border-top:1px solid var(--line2)}dl.own dt{font-weigh
       <div><h3>What is missing, and where?</h3><p>Here, 174 ducts, pipes and machines do not say which system they serve. They are lit in 3D and on the plan, grouped by type, with their Revit IDs ready to copy.</p></div>
     </div>
     <div class="feat">
+      <a href="../../docs/compliance-dashboard/pictures/6-versions.webp"><img src="../../docs/compliance-dashboard/pictures/6-versions.webp" alt="The version of October 30: the model in 3D as it was then, above a chart of the values filled in nine versions, one line per firm" loading="lazy" width="1049" height="689"></a>
+      <div><h3>Is it getting better?</h3><p>Keep each export of the model and the screen draws the values filled over time, one line per firm. Step to any version: the 3D view, the floor plan and the lists go back to that day. It also lists what was filled since the version before, and what was emptied. For now this works in the browser, not in VIM Flex.</p></div>
+    </div>
+    <div class="feat flip">
       <a href="../../docs/compliance-dashboard/pictures/3-code.webp"><img src="../../docs/compliance-dashboard/pictures/3-code.webp" alt="Building code: one failed check, a bedroom with no smoke alarm, hatched in red on the floor plan" loading="lazy" width="1000" height="630"></a>
       <div><h3>Does it meet the building code?</h3><p>The same model against the National Building Code of Canada 2020, Part 9. A second-floor bedroom has no smoke alarm, and the plan shows which one. When the model does not say enough to decide, the check says what to fill in.</p></div>
     </div>
     <div class="gal">
-      <figure><a href="../../docs/compliance-dashboard/pictures/4-level.webp"><img src="../../docs/compliance-dashboard/pictures/4-level.webp" alt="Each firm on each floor, in per cent filled" loading="lazy" width="1500" height="900"></a><figcaption>Each firm on each floor</figcaption></figure>
-      <figure><a href="../../docs/compliance-dashboard/pictures/5-dark.webp"><img src="../../docs/compliance-dashboard/pictures/5-dark.webp" alt="The same screen in the dark theme" loading="lazy" width="1500" height="900"></a><figcaption>In VIM Flex's dark colours</figcaption></figure>
+      <figure><a href="../../docs/compliance-dashboard/pictures/4-level.webp"><img src="../../docs/compliance-dashboard/pictures/4-level.webp" alt="Each firm on each floor, in per cent filled" loading="lazy" width="1500" height="960"></a><figcaption>Each firm on each floor</figcaption></figure>
+      <figure><a href="../../docs/compliance-dashboard/pictures/5-dark.webp"><img src="../../docs/compliance-dashboard/pictures/5-dark.webp" alt="The same screen in the dark theme" loading="lazy" width="1500" height="960"></a><figcaption>In VIM Flex's dark colours</figcaption></figure>
       <figure><a href="../../docs/compliance-dashboard/pictures/phone.webp"><img src="../../docs/compliance-dashboard/pictures/phone.webp" alt="The dashboard on a phone" loading="lazy" width="780" height="1688"></a><figcaption>On a phone</figcaption></figure>
     </div>
     <p class="note" style="margin-top:14px">An element that meets the target is grey or see-through, so only what needs work has a colour: yellow is close, orange is halfway, red is far. Purple is late, the worst. The words and the counts are always next to the colours.</p>

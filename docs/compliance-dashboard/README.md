@@ -26,6 +26,7 @@ Two made-up projects are in the web page: **Harbour Street Walk-up**, a four-sto
 | [3-code.webp](pictures/3-code.webp) | Building code: one failed check |
 | [4-level.webp](pictures/4-level.webp) | Each firm on each floor |
 | [5-dark.webp](pictures/5-dark.webp) | Dark theme |
+| [6-versions.webp](pictures/6-versions.webp) | An earlier version of the model, and the chart to step through |
 | [phone.webp](pictures/phone.webp) | On a phone |
 
 ## Shared files
@@ -43,6 +44,16 @@ node build.cjs site/model.vim <requirement file.json> <openbep folder> <openbuil
 ```
 
 `OUT=site/<folder>` writes a project of its own, opened with `?project=<folder>`. `FIRMS=<firms.json>` adds the firms.
+
+### Several versions of the same model
+
+Export the model again from time to time and keep each `.vim`. Run `build.cjs` on each file with the same requirement file and firms file, each into its own `OUT` folder (`EXPORTED=2026-10-30T16:00:00Z` gives the export date when the file's own date is not it). Then, from the `web` folder:
+
+```
+node history.cjs <latest data.json> <earlier data.json> [more earlier ones ...]
+```
+
+The page then shows a chart of the values filled over time. A step or the play button takes the 3D view, the floor plan, the milestones and the lists to that version, and the **Versions** list says what was filled, what was emptied and by which firm. The 3D view keeps the latest file's shapes and leaves out what an earlier version did not have yet.
 
 `example-plan.openbep.json` is the sample house's plan. Open it in the Builder and save its requirement file on the last step.
 
@@ -75,7 +86,8 @@ With it, every score splits by firm, and the project is on target only when all 
 
 ## Known limits
 
-- One model at a time.
+- One model at a time. Several versions of it work on the web page, not in VIM Flex yet.
+- For an earlier version, the building code tab keeps the counts, not the list of checks. An element deleted since then still counts in its version, but the 3D view and the floor plan, which come from the latest file, cannot show it.
 - The building code check runs on models of up to 20,000 elements. Part 9 is for houses and small buildings.
 - Rules that no single Revit parameter can answer are listed as "Asked for, not counted". They do not lower the score.
 - The building code reader knows Revit's English parameter names only.

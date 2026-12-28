@@ -99,7 +99,7 @@ button.cv-part:hover{background:var(--raise)}.cv-part[aria-pressed=true]{backgro
 #milestones{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(150px,1fr));grid-template-rows:24px auto;overflow-x:auto}
 .cv-rail{grid-column:1/-1;grid-row:1;position:relative}
 .cv-rail::before,.cv-rail i{content:'';position:absolute;left:0;top:16px;height:2px}.cv-rail::before{right:0;background:var(--line)}.cv-rail i{background:var(--mid)}
-.cv-rail span{position:absolute;top:3px;height:21px;padding:0 0 0 6px;border-inline-start:2px solid var(--ink);font-size:12px;line-height:12px;font-weight:500;color:var(--ink);white-space:nowrap}
+.cv-rail span{position:absolute;top:0;height:24px;padding:0 0 0 6px;border-inline-start:2px solid var(--ink);font-size:12px;line-height:12px;font-weight:500;color:var(--ink);white-space:nowrap}
 .cv-rail span.cv-left{transform:translateX(-100%);padding:0 6px 0 0;border-inline-start:0;border-inline-end:2px solid var(--ink)}
 .cv-today{display:none}
 #milestones>button{grid-row:2;position:relative;display:flex;flex-direction:column;gap:1px;padding:8px 8px 22px 16px;color:var(--mid);font-size:13px}
@@ -203,3 +203,30 @@ button.cv-part:hover{background:var(--raise)}.cv-part[aria-pressed=true]{backgro
 .cv-noover .cv-over,.cv-noover .cv-dot{display:none}
 .cv-tools{position:absolute;right:10px;bottom:10px;z-index:1;display:flex;gap:10px}.cv-noplan .cv-tools{display:none}.cv-over-btn[hidden]{display:none}.cv-over-btn:disabled{cursor:default}
 .cv-only .cv-over.cv-ghost,.cv-only .cv-dot.cv-ghost{display:none}
+
+/* the versions of the model, as a chart to step through */
+#history{display:grid;grid-template-columns:206px minmax(0,1fr);background:var(--panel);border-top:1px solid var(--line);font-size:13px;color:var(--mid)}
+#history[hidden]{display:none}
+.cv-hread{padding:10px 8px 10px 16px;display:grid;align-content:start;gap:2px;font-size:13px}
+.cv-hread p{margin:0}.cv-hv b,.cv-hs b{color:var(--ink);font-weight:700}.cv-hv span{display:block}.cv-hs{margin-top:3px!important}
+.cv-hbtn{display:flex;gap:4px;margin-bottom:6px}
+.cv-hbtn button{display:grid;place-items:center;width:32px;height:28px;padding:0;background:none;border:1px solid var(--line);border-radius:4px;color:var(--mid);cursor:pointer}
+.cv-hbtn button:hover:not(:disabled){background:var(--raise);color:var(--ink)}.cv-hbtn button:disabled{opacity:.4;cursor:default}
+.cv-hbtn [data-play]{background:var(--cyan);border-color:var(--cyan);color:var(--panel)}.cv-hbtn [data-play]:hover{background:var(--cyan)!important;color:var(--panel)!important}
+.cv-hbtn svg{width:12px;height:12px;fill:currentColor}
+#history :focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.cv-hplot{position:relative;height:122px;overflow:hidden}.cv-hplot svg{position:absolute;left:0;top:0;display:block}
+.cv-hplot>svg{pointer-events:none;z-index:1}.cv-hplot text{font-size:12px;fill:var(--mid)}.cv-hplot .cv-hb{fill:var(--ink);font-weight:700}
+.cv-hplot>svg path{fill:none}.cv-hg{stroke:var(--line)}.cv-ht{stroke:var(--low);stroke-dasharray:4 4}.cv-hd{stroke:var(--ink);stroke-width:1.5}.cv-hplot .cv-hx{font-size:12px;fill:var(--ink)}
+.cv-hf{stroke:var(--low);stroke-width:1;opacity:.75}.cv-hl1{stroke:var(--ink);stroke-width:2.25;stroke-linejoin:round}
+.cv-ho{fill:var(--panel);stroke:var(--ink);stroke-width:1.75}.cv-hon{fill:var(--cyan);stroke:var(--panel);stroke-width:2}.cv-hc{stroke:var(--cyan);stroke-width:1.25}
+.cv-hplot button{position:absolute;top:0;bottom:0;padding:0;border:0;background:none;color:var(--mid);font:inherit;font-size:12px;cursor:pointer}
+.cv-hplot button:hover{background:var(--raise)}.cv-hplot button[aria-pressed=true]{color:var(--ink);font-weight:500;background:var(--sel)}
+.cv-hplot button span{position:absolute;top:86px;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.3}
+.cv-hplot button small{display:block;font-size:12px;font-weight:500;color:var(--ink)}.cv-hplot button .cv-mk{width:9px;height:9px;position:static;display:inline-block;margin-inline-end:3px}
+.cv-spark{width:64px;height:22px;margin-top:3px}.cv-spark path{fill:none;stroke:var(--bar);stroke-width:1.5}.cv-spark circle{fill:var(--cyan)}
+.cv-p-gone{background:none;border:1px dashed var(--low)}.cv-world .cv-gone{display:none}
+@media(max-width:900px){#history{grid-template-columns:minmax(0,1fr);border-top:0;border-bottom:1px solid var(--line)}
+ .cv-hread{grid-template-columns:auto minmax(0,1fr);column-gap:14px;padding:10px 16px 4px}.cv-hbtn{grid-row:1/3;margin:0;align-self:center}.cv-hbtn button{width:40px;height:40px}.cv-hv span{display:inline;margin-inline-start:6px}.cv-hs{margin:0!important}}
+/* one element clicked in 3D or on the plan: on a wide screen the panel beside it says it all */
+@media(min-width:901px){#scope.cv-only-el{display:none}}

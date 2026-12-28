@@ -60,14 +60,15 @@ async function levelUnits() {
     assert.strictEqual(await p.evaluate(() => window.__key), 'index', 'in VIM Flex an element is its index');
     assert.match(await text('#tabs'), /BIM Execution Plan[\d.]+ %/); assert.ok(!await p.$('#milestones [data-kind="firm"]'), 'no firm rows without a firms file');
     let L = await log(); const met = L.colors.at(-1).find(g => g.color[3] < 255);
-    assert.ok(met && met.elements.length > 200 && L.colors.at(-1).some(g => g.color.join() === '214,79,192,255'), 'what meets the target is see-through; what is late and the steps short of the target are not'); assert.strictEqual(L.vis.at(-1), 'all');
+    assert.ok(met && met.elements.length > 200 && L.colors.at(-1).some(g => g.color.join() === '199,102,174,255'), 'what meets the target is see-through; what is late and the steps short of the target are not'); assert.strictEqual(L.vis.at(-1), 'all');
     assert.ok(L.frames > 0, 'the building is framed when the results open');
     // the firms file adds who
     await p.evaluate(() => { window.__path = 'C:/m/firms.json'; }); await p.click('.ds-btn'); await p.waitForSelector('#milestones [data-kind="firm"]');
     assert.match(await text('#panel'), /Every firm is late/);
     await p.click('#milestones [data-pick="MECH"][data-ms="1"]'); await p.waitForTimeout(550); L = await log(); assert.strictEqual(L.vis.at(-1), 355, 'the firm\'s elements are isolated'); assert.ok(L.frames > 0);
-    // a click in 3D opens the element, a click beside it goes back
-    await p.evaluate(() => window.__on.pick({ element: 100105, viewportId: 'vp0' })); assert.match(await text('#panel'), /Revit ID ?100105/); L = await log(); assert.deepStrictEqual(L.sel.at(-1), [100105]);
+    // a click in 3D opens the element, a click beside it goes back; neither moves the camera, hides anything or changes a colour
+    const f0 = L.frames, c0 = JSON.stringify(L.colors.at(-1)); await p.evaluate(() => window.__on.pick({ element: 100105, viewportId: 'vp0' })); assert.match(await text('#panel'), /Revit ID ?100105/);
+    await p.waitForTimeout(550); L = await log(); assert.deepStrictEqual(L.sel.at(-1), [100105]); assert.strictEqual(L.vis.at(-1), 355); assert.strictEqual(L.frames, f0); assert.strictEqual(JSON.stringify(L.colors.at(-1)), c0);
     await p.evaluate(() => window.__on.miss()); assert.match(await text('#panel h2'), /MECH/);
     await p.click('#clear'); await p.waitForTimeout(550); L = await log(); assert.strictEqual(L.vis.at(-1), 'all');
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });

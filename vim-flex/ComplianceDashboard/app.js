@@ -16,12 +16,13 @@ const at={viewportId:VP},G={viewportId:VP,group:'compliance',priority:10};let D=
 const RGBA=(state,el)=>{const n=parseInt(view.color(state).slice(1),16);return[n>>16,n>>8&255,n&255,state==='met'&&!el?70:255]};   // what meets the target is see-through, so what is short shows
 async function look(L){const j=++job,by=new Map();for(const[id,c]of L.colors){if(!by.has(c)) by.set(c,[]);by.get(c).push(id)}
   try{
-    await VimFlex.scene.colors.set([...by].map(([c,l])=>({color:RGBA(c,!L.whole),elements:l})),G);if(j!==job||!L.frame) return;
+    await VimFlex.scene.colors.set([...by].map(([c,l])=>({color:RGBA(c,!L.whole),elements:l})),G);if(j!==job) return;
     if(L.el!=null) await VimFlex.scene.selection.setElements({viewportId:VP,elements:[L.el],gesture:'replace'});else await VimFlex.scene.selection.clear(at)
     if(j!==job) return;
     // the selection makes the host isolate on its own a moment later, so what is shown is written after it, and once more
     const show=()=>L.whole?VimFlex.scene.visibility.showAll(at):VimFlex.scene.visibility.set({isolated:L.shown},at);
     await show();setTimeout(()=>{if(j===job) show().catch(()=>{})},450);
+    if(!L.frame) return;                                                      // a click in 3D or on the plan moves nothing
     if(L.whole) await VimFlex.scene.camera.frame(at);else if(L.shown.length) await VimFlex.scene.camera.frameElements(L.shown,at)
   }catch(x){note('The 3D view could not follow this selection.','warn');console.error(x)}}
 const view=window.ComplianceView.mount({look:L=>void look(L),idOf:i=>D&&D.rev[i]?String(D.rev[i]):'',levelsNote:true});

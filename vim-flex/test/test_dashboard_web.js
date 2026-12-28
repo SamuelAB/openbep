@@ -26,6 +26,7 @@ const srv = http.createServer((q, s) => {
         await p.waitForFunction(() => document.querySelector('#tabs') && /BIM Execution Plan/.test(document.querySelector('#tabs').textContent));
         const D = JSON.parse(fs.readFileSync(path.join(dir, project, 'data.json'), 'utf8')), text = async s => (await p.textContent(s)).replace(/\s+/g, ' ');
         const tabs = await text('#tabs');
+        if (!project) assert.ok(await p.$eval('#history', e => e.hidden), what + ': one version, so no chart');
         assert.match(tabs, /BIM Execution Plan[\d.]+ %/, what + ': the plan tab shows a share');
         assert.match(tabs, /Building code([\d,]+ (failed|undecided)|None failed)/, what + ': the code tab shows a count');
         assert.match(await text('#panel'), /values filled on [\d,]+ elements/);
@@ -34,6 +35,28 @@ const srv = http.createServer((q, s) => {
         await p.waitForSelector('#plan .cv-room', { state: 'attached' });
         assert.match(await text('#plan .cv-levels [aria-pressed="true"]'), /Ground/, what + ': opens on the ground floor');
         if (project) {
+          // Versions: the chart opens on the latest, every count matches what was stored, and a step moves every part of the page.
+          const V = D.versions, n1 = V.length, at = async () => (await p.textContent('#history .cv-hread')).replace(/\s+/g, ' ');
+          assert.strictEqual(await p.$$eval('#history [data-v]', l => l.length), n1); assert.match(await at(), new RegExp('Latest of ' + n1 + ' versions'));
+          const latest = await text('#tabs');
+          for (const i of [3, 0]) { await p.click(`#history [data-v="${i}"]`); const [a, b] = V[i].counts[1], w = await text('#tabs');
+            assert.match(await at(), new RegExp(`Version ${i + 1} of ${n1}`)); assert.ok(w.includes((100 * a / b).toFixed(1)) && w.includes('of ' + b.toLocaleString('en-CA') + ' values'), what + ': version ' + (i + 1) + ' shows its own share');
+            assert.ok(w.includes((V[i].code.fail || 0) + ' failed'), 'and its own code count'); assert.ok(!/late/.test(w), 'nothing was late before the first milestone');
+            assert.strictEqual(await p.$eval('#sub', e => /September|October/.test(e.textContent)), true); }
+          assert.ok(await p.$$eval('#plan .cv-gone', l => l.length) > 0, 'what the first version did not have is off the floor plan');
+          assert.ok((await text('#legend')).includes('Not modelled yet, so not shown' + V[0].gone.length.toLocaleString('en-CA')));
+          await p.click('[data-mode="code"]'); assert.match(await text('#panel'), /Only the counts are kept/); await p.click('#panel [data-latest]'); await p.click('[data-mode="bep"]');
+          assert.strictEqual(await text('#tabs'), latest, 'back to the latest version, nothing changed'); assert.strictEqual(await p.$$eval('#plan .cv-gone', l => l.length), 0);
+          await p.click('#history [data-v="4"]'); await p.click('#panel [data-by="versions"]'); assert.match(await text('#panel'), /emptied since Oct 30.*Emptied since then/);
+          await p.click('#panel [data-diff="0"]'); assert.strictEqual(await p.getAttribute('#panel [data-diff="0"]', 'aria-pressed'), 'true'); await p.click('#scope [data-clear]');
+          await p.click('#panel [data-by="next"]'); await p.click('#history [data-v="' + (n1 - 1) + '"]');
+          // A click on the plan outlines the element and leaves every colour as it was; opened from a list, it stands alone.
+          if (name === 'desktop') { const look = () => p.$$eval('#plan .cv-world path', l => l.map(e => e.dataset.k + ' ' + e.getAttribute('class').replace(' cv-sel', '')).sort().join());
+            const before = await look(), k = await p.$eval('#plan .cv-cut', e => e.dataset.k); await p.$eval(`#plan [data-k="${k}"]`, e => { const o = { bubbles: true, pointerId: 1 }, s = e.ownerSVGElement; s.setPointerCapture = () => {}; e.dispatchEvent(new PointerEvent('pointerdown', o)); e.dispatchEvent(new PointerEvent('pointerup', o)); });
+            assert.strictEqual(await p.$eval('#plan .cv-sel', e => e.dataset.k), k); assert.strictEqual(await look(), before, 'a click changes no colour'); await p.click('#panel [data-back]'); }
+          // Light unless someone asks for dark, also on a phone in dark mode.
+          await p.emulateMedia({ colorScheme: 'dark' }); const bg = () => p.evaluate(() => getComputedStyle(document.querySelector('header')).backgroundColor); assert.strictEqual(await bg(), 'rgb(255, 255, 255)');
+          await p.click('#theme'); assert.notStrictEqual(await bg(), 'rgb(255, 255, 255)'); await p.click('#theme');
           // Values due at a past milestone and still missing are late, and keep the next one from being met.
           const S0 = D.sets[D.milestones[0].set], n = Object.values(S0).flat().filter(x => x[1] !== 1).length;
           assert.match(await text('#panel'), /Every firm is late/);
@@ -72,7 +95,7 @@ const srv = http.createServer((q, s) => {
       // The page that presents it, openbep.com/compliance/vim-flex/: the live demo on a wide screen, its picture on a phone.
       await p.goto(`http://127.0.0.1:${srv.address().port}/compliance/vim-flex/`);
       const shown = await p.evaluate(() => [getComputedStyle(document.querySelector('.demo iframe')).display, getComputedStyle(document.querySelector('.demo .phone')).display, document.querySelectorAll('.feat img, .gal img').length]);
-      assert.deepStrictEqual(shown, name === 'phone' ? ['none', 'block', 6] : ['block', 'none', 6], name + ': demo or picture, and the six pictures');
+      assert.deepStrictEqual(shown, name === 'phone' ? ['none', 'block', 7] : ['block', 'none', 7], name + ': demo or picture, and the seven pictures');
       for (const src of await p.$$eval('.feat img, .gal img, .demo img', l => l.map(i => i.getAttribute('src')))) assert.ok(fs.existsSync(path.join(repo, 'compliance/vim-flex', src)), 'picture exists: ' + src);
       for (const href of await p.$$eval('.acts a', l => l.map(a => decodeURIComponent(a.getAttribute('href')).replace(/^.*[?&]plan=\/([^&]*).*$/, '../../$1')))) assert.ok(fs.existsSync(path.join(repo, 'compliance/vim-flex', href)), 'file exists: ' + href);
       if (name === 'desktop') { await p.click('.pick button >> nth=1'); assert.ok(!/project=/.test(await p.getAttribute('.demo iframe', 'src')), 'the switch opens the small house'); }

@@ -161,6 +161,7 @@ class IfcToVimStore : ObjectModelStore
         var type = e.GetProperty("type").GetString();
         var el = NewElement(isRoom && longName != "" ? longName : name, family, type, cat, level, room);
         el.UniqueId = e.GetProperty("guid").GetString();
+        if (e.TryGetProperty("id", out var fixedId)) el.Id = fixedId.GetInt64();   // the same element keeps its ID from one version to the next
 
         foreach (var p in e.GetProperty("props").EnumerateObject())
         {

@@ -8,16 +8,20 @@
 //     #tabs  #panel  #milestones  #plan  #legend  #scope        The view fills them and listens for clicks inside them only.
 //
 //   host = {
-//     look({ colors, shown, whole, el, first, frame }),   REQUIRED. Called after every change. Make the 3D view match:
+//     look({ colors, shown, whole, el, focus, first, frame, gone }),   REQUIRED. Called after every change. Make the 3D view match:
 //         colors : Map(element id -> state)   state is one of ComplianceView.STATES. Paint these; leave every other element its own colour.
 //         shown  : [element id]               the elements in scope. When `whole` is false, show only these (isolate or ghost the rest).
 //         whole  : boolean                    true: show the whole building.
-//         el     : element id or null         the one selected element (it is also the only id in `shown`).
+//         el     : element id or null         the one selected element. Outline it; it keeps the colour of its state.
+//         focus  : boolean                    true: it was opened from a list, so it is also the only id in `shown`.
+//                                             false: it was clicked in 3D or on the plan, so everything around it stays as it was.
+//         gone   : Set of ids or null         elements that the version on screen does not have yet (see D.versions).
 //         first  : boolean                    true on the first call after setData: frame without a camera move.
 //         frame  : boolean                    true when the scope changed and the camera should go to `shown` (or to everything when `whole`).
 //     idOf(id) -> string,                     REQUIRED. The Revit element ID as text, or '' when the element has none.
 //     start: { mode: 'bep' | 'code' },        optional. Tab to open on.
 //     changed(state),                         optional. Called after each draw with { mode, ms, by, el, pick }.
+//     The page may also hold #history (host.els.history): the versions of the model, as a chart to step through. Left empty without D.versions.
 //     levelsNote: boolean,                    optional. true: the Level list and the code tab say which levels are used (D.organized). VIM Flex sets it.
 //     today: 'YYYY-MM-DD',                    optional. Overrides the clock (D.today does the same).
 //   }
@@ -29,12 +33,14 @@
 //     clear(),             back to the whole building.
 //     redraw(),            draw again and call look again, for example after a theme change.
 //     color(state),        the CSS colour of a state, read from the --st-* variables, as '#rrggbb'. 'met' gives --st-rest: colour means work to do, so what meets the target stays neutral. Use it for the 3D colours so 3D and plan match.
-//     state()              { mode, ms, by, el, pick }
+//     state()              { mode, ms, by, el, focus, pick, version }     version: { i, n, exported, file } or null
 //   }
 //
 //   D, beyond what the page had before:
 //     D.firms = [{ code, name }]              optional. Then each D.elements row may carry a sixth item: the index of its firm.
 //     D.code.skipped (text), D.organized, D.code.place          as VIM Flex writes them. D.floors may be names or { name } objects.
+//
+//     D.versions = [...]                      optional. Earlier files of the same model, oldest first (see versionOf at the end of this file).
 //
 //   CSS: view.css uses variables only. The host defines
 //     --panel --raise --line --ink --mid --low --cyan --sel --bar          surfaces, hairline, three inks, accent, selected fill, bar fill
@@ -77,14 +83,15 @@ const shareMark = t => mark(t === 'late' ? 'late' : t === 'met' ? 'full' : t ===
 const STATUS = { fail: ['fail', 'Failed', 'cross'], 'missing-info': ['info', 'Needs information', 'diamond'], pass: ['pass', 'Passed', 'check'], 'not-automated': ['hand', 'Check by hand', 'square'] };
 const RANK = ['fail', 'missing-info', 'not-automated', 'pass'];
 const PARAM = { guard_gap: 'OB_Guard_InfillOpeningMax', headroom: 'OB_Stair_Headroom', storey_has_bedrooms: 'OB_Room_Sleeping or OB_Room_Use' };
-const BY = [['next', 'Overview'], ['category', 'Category'], ['level', 'Level'], ['param', 'Parameter'], ['time', 'Timeline'], ['rules', 'Rules']];
+const BY = [['next', 'Overview'], ['category', 'Category'], ['level', 'Level'], ['param', 'Parameter'], ['time', 'Milestones'], ['rules', 'Rules'], ['versions', 'Versions']];
 const KIND = { category: 'Category', level: 'Level', firm: 'Firm', param: 'Parameter' };
 
 function mount(host) {
   const q = s => document.querySelector(s), els = host.els || {};
-  const U = { tabs: els.tabs || q('#tabs'), panel: els.panel || q('#panel'), strip: els.strip || q('#milestones'), plan: els.plan || q('#plan'), legend: els.legend || q('#legend'), scope: els.scope || q('#scope') };
+  const U = { tabs: els.tabs || q('#tabs'), panel: els.panel || q('#panel'), strip: els.strip || q('#milestones'), plan: els.plan || q('#plan'), legend: els.legend || q('#legend'), scope: els.scope || q('#scope'), hist: els.history || q('#history') };
   let D = null, late = [], E = new Map(), byId = new Map(), mode = host.start && host.start.mode === 'code' ? 'code' : 'bep', ms = 0, by = 'next', status = 'missing-info';
   let pick = null, open = null, el = null, limit = 20, frameKey = '', today = 0, copies = new Map(), focusNext = '', types = new Set();
+  let base = null, vi = 0, now = 0, inPlace = false, series = null, playing = 0, diffs = [];      // base: what setData gave; D: the version on screen
   const plan = makePlan(U.plan, id => api.select(id), k => nameOf(k));
 
   /* ---------- data */
@@ -148,12 +155,63 @@ function mount(host) {
     if (isLate(id)) return 'late'; const [a, b] = tally(id); return tone(a, b, M().target);
   }
   const partIds = (key, r) => { const p = D.code.parts[key]; return p.kind === 'storey' ? [...E.keys()].filter(i => S(E.get(i)[4]) === p.label) : ((D.code.results || []).find(x => x.e === key && x.r === r && x.ids) || p).ids; };
-  function indexCode() { byId = new Map(); if (D.code.skipped) return;
+  function indexCode() { byId = new Map(); if (D.code.skipped || !D.code.results) return;
     for (const x of D.code.results) { const p = D.code.parts[x.e]; if (p.kind === 'storey' || p.kind === 'home') continue; for (const i of x.ids || p.ids) { if (i < 0) continue; if (!byId.has(i)) byId.set(i, []); byId.get(i).push(x); } } }
-  const tallyCode = () => { const n = {}; (D.code.results || []).forEach(x => n[x.s] = (n[x.s] || 0) + 1); return n; };
+  const tallyCode = () => { if (D.codeCount) return D.codeCount; const n = {}; (D.code.results || []).forEach(x => n[x.s] = (n[x.s] || 0) + 1); return n; };
   function facts() { const F = new Map();
     D.code.results.forEach((x, i) => { if (x.s === 'missing-info') for (const k of x.m) { if (!F.has(k)) F.set(k, { k, t: D.code.facts[k], p: PARAM[k] || '', n: new Set(), ids: new Set() }); const f = F.get(k); f.n.add(i); const p = D.code.parts[x.e]; if (p.kind !== 'storey' && p.kind !== 'home') for (const id of x.ids || p.ids) if (id >= 0) f.ids.add(id); } });
     return [...F.values()].sort((a, b) => b.n.size - a.n.size); }
+
+  /* ---------- versions of the model */
+  const versions = () => base && base.versions && base.versions.length > 1 ? base.versions : null, isOld = () => !!versions() && vi < versions().length - 1;
+  function use(i) { vi = i; D = versionOf(base, i); E = new Map(D.elements.map(e => [e[0], e])); score = null; late = []; today = isOld() ? dayNum(base.versions[i].exported) : now; }
+  // What the chart draws: per version and milestone, the share filled, the late values, and each firm's part.
+  function history_() { if (series || !versions()) return series; const at = vi;
+    series = versions().map((v, i) => { use(i); return D.milestones.map((m, j) => ({ met: m.met, req: m.required, late: lateAt(j).n, firm: firms() ? scores()[j] : {}, firmLate: lateAt(j).firm })); }); use(at); return series; }
+  function toVersion(i) { if (i === vi) return; use(i); if (pick && pick.diff) pick = null; if (el != null && !E.has(el)) el = null; draw(); }
+  function stop() { clearInterval(playing); playing = 0; }
+  function play() { if (playing) { stop(); return hist(); } if (!isOld()) toVersion(0); playing = setInterval(() => { if (!isOld()) { stop(); return hist(); } toVersion(vi + 1); if (!isOld()) { stop(); hist(); } }, 1100); hist(); }
+  const sd = d => new Date(String(d).slice(0, 10) + 'T12:00').toLocaleDateString('en-CA', { day: 'numeric', month: 'short' });
+  const share = c => c && c[1] ? 100 * c[0] / c[1] : null, signed = x => (x > 0 ? '+' : x < 0 ? '\u2212' : '') + Math.abs(x).toFixed(1);
+  function hist() { const box = U.hist; if (!box) return; const V = versions(); box.hidden = !V; if (!V) { box.innerHTML = ''; return; }
+    const H = history_(), n = V.length, m = M(), firm = pick && (pick.kind === 'firm' ? pick.key : pick.firm) || '', of = (i, f) => f ? share(H[i][ms].firm[f]) : share([H[i][ms].met, H[i][ms].req]);
+    const cur = of(vi, firm), was = vi ? of(vi - 1, firm) : null, d = cur != null && was != null ? cur - was : null, L = H[vi][ms];
+    if (!box.firstChild) box.innerHTML = '<div class="cv-hread"></div><div class="cv-hplot"></div>';
+    const ico = p => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${p}"/></svg>`;
+    box.firstChild.innerHTML = `<div class="cv-hbtn" role="group" aria-label="Step through the versions"><button type="button" data-play aria-label="${playing ? 'Stop' : 'Play all versions'}" title="${playing ? 'Stop' : 'Play all versions'}">${ico(playing ? 'M2 2h8v8H2z' : 'M3 1l8 5-8 5z')}</button><button type="button" data-step="-1" aria-label="Earlier version" title="Earlier version"${vi ? '' : ' disabled'}>${ico('M8.5 1.5L4 6l4.5 4.5L7 12 1 6l6-6z')}</button><button type="button" data-step="1" aria-label="Later version" title="Later version"${isOld() ? '' : ' disabled'}>${ico('M3.5 1.5L8 6l-4.5 4.5L5 12l6-6-6-6z')}</button></div>
+      <p class="cv-hv"><b>${isOld() ? 'Version ' + (vi + 1) + ' of ' + n : 'Latest of ' + n + ' versions'}</b><span>${day(V[vi].exported.slice(0, 10))}</span></p>
+      <p class="cv-hs">${cur == null ? (firm ? esc(firm) + ' has nothing in this version' : 'Nothing required') : `<b>${pct(...(firm ? L.firm[firm] : [L.met, L.req]))}&nbsp;%</b> filled${firm ? ' by ' + esc(firm) : ''}${d == null ? '' : `, ${Math.abs(d) < .05 ? 'no change' : signed(d)} since ${sd(V[vi - 1].exported)}`}`}</p>`;
+    const P_ = box.lastChild, W = Math.max(P_.clientWidth || 600, 280), F = firms() ? firms().map(f => f.code) : [], right = 62, left = 26, top = 14, h = 66, low = top + h;
+    const x0 = dayNum(V[0].exported), x1 = dayNum(V[n - 1].exported), X = t => left + (t - x0) / Math.max(1, x1 - x0) * (W - left - right), xs = V.map(v => X(dayNum(v.exported)));
+    const all = V.flatMap((v, i) => ['', ...F].map(f => of(i, f))).filter(x => x != null), max = Math.min(100, Math.ceil((Math.max(m.target || 0, ...all) + 4) / 10) * 10), Y = p => low - p / max * h;
+    const path = f => { let o = '', pen = false; V.forEach((v, i) => { const p = of(i, f); if (p == null) { pen = false; return; } o += (pen ? 'L' : 'M') + xs[i].toFixed(1) + ' ' + Y(p).toFixed(1); pen = true; }); return o; };
+    // names at the right end, pushed apart so that none covers another
+    const ends = ['', ...F].map(f => ({ f, p: of(n - 1, f) })).filter(e => e.p != null).map(e => ({ ...e, y: Y(e.p) })).sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 13); const over = ends.length ? ends[ends.length - 1].y - (low + 6) : 0; if (over > 0) for (let i = ends.length - 1, y = low + 6; i >= 0; i--, y -= 13) ends[i].y = Math.min(ends[i].y, y);
+    const due = D.milestones.filter(k => k.date && dayNum(k.date) > x0 && dayNum(k.date) <= x1), gap = Math.max(1, Math.ceil(44 / ((W - left - right) / Math.max(1, n - 1))));
+    P_.innerHTML = `<svg width="${W}" height="${low + 6}" aria-hidden="true"><path class="cv-hg" d="M${left} ${low}H${W - right}"/>${m.target ? `<path class="cv-ht" d="M${left} ${Y(m.target).toFixed(1)}H${W - right}"/>` : ''}
+      ${due.map(k => `<path class="cv-hd" d="M${X(dayNum(k.date)).toFixed(1)} ${top - 8}V${low}"/><text class="cv-hx" text-anchor="end" x="${(X(dayNum(k.date)) - 5).toFixed(1)}" y="${top - 1}">${esc(k.name)} due</text>`).join('')}
+      ${['', ...F].filter(f => f !== firm).map(f => `<path class="cv-hf" d="${path(f)}"/>`).join('')}<path class="cv-hc" d="M${xs[vi].toFixed(1)} ${top}V${low}"/><path class="cv-hl1" d="${path(firm)}"/>
+      ${V.map((v, i) => { const p = of(i, firm); return p == null ? '' : `<circle class="${i === vi ? 'cv-hon' : 'cv-ho'}" cx="${xs[i].toFixed(1)}" cy="${Y(p).toFixed(1)}" r="${i === vi ? 5.5 : 3}"/>`; }).join('')}
+      ${ends.map(e => `<text class="${e.f === firm ? 'cv-hb' : ''}" x="${W - right + 9}" y="${(e.y + 4).toFixed(1)}">${e.f ? esc(e.f) : 'All'}</text>`).join('')}
+      <text text-anchor="end" x="${left - 5}" y="${low + 3}">0</text>${m.target ? `<text text-anchor="end" x="${left - 5}" y="${(Y(m.target) + 4).toFixed(1)}">${m.target}</text>` : ''}</svg>` +
+      V.map((v, i) => { const a = i ? (xs[i - 1] + xs[i]) / 2 : 0, b = i < n - 1 ? (xs[i] + xs[i + 1]) / 2 : W - right + 6, z = firm ? H[i][ms].firmLate[firm] || 0 : H[i][ms].late, p = of(i, firm);
+        return `<button type="button" data-v="${i}" aria-pressed="${i === vi}" style="left:${a.toFixed(1)}px;width:${(b - a).toFixed(1)}px" aria-label="${day(v.exported.slice(0, 10))}: ${p == null ? 'nothing' : p.toFixed(1) + ' %'} filled${z ? ', ' + fmt(z) + ' late' : ''}" title="${esc(v.file || '')}"><span style="left:${(xs[i] - a).toFixed(1)}px">${i === vi || (n - 1 - i) % gap === 0 && Math.abs(i - vi) >= gap ? sd(v.exported) : ''}${z && (i === vi || gap === 1) ? `<small>${mark('late', 'late')}${fmt(z)}</small>` : ''}</span></button>`; }).join(''); }
+  // The Versions list: what changed since the version before.
+  function versionsPanel() { const V = versions(), H = history_(); diffs = [];
+    const spark = f => { const p = V.map((v, i) => share(H[i][ms].firm[f])), top = Math.max(1, ...p.filter(x => x != null)); let o = '', pen = false; p.forEach((x, i) => { if (x == null) { pen = false; return; } o += (pen ? 'L' : 'M') + (2 + i / Math.max(1, V.length - 1) * 60).toFixed(1) + ' ' + (20 - x / top * 17).toFixed(1); pen = true; });
+      return `<svg class="cv-spark" viewBox="0 0 64 22" aria-hidden="true"><path d="${o}"/>${p[vi] == null ? '' : `<circle cx="${(2 + vi / Math.max(1, V.length - 1) * 60).toFixed(1)}" cy="${(20 - p[vi] / top * 17).toFixed(1)}" r="2.5"/>`}</svg>`; };
+    if (!vi) return `<p class="cv-empty">This is the first version, so there is nothing to compare it with.</p><h3>Each firm so far</h3>` + (firms() || []).map(f => `<div class="cv-row cv-vs">${spark(f.code)}<span class="cv-t">${esc(titleOf('firm', f.code))}</span><span class="cv-v">${H[0][ms].firm[f.code] ? pct(...H[0][ms].firm[f.code]) + '&nbsp;%' : 'Not started'}</span></div>`).join('');
+    const B = versionOf(base, vi - 1), setB = B.sets[B.milestones[ms].set], hadB = new Set(B.elements.map(e => e[0])), fresh = [...E.keys()].filter(i => !hadB.has(i)), left = B.elements.filter(e => !E.has(e[0])).length;
+    const filled = new Map(), emptied = new Map(), perFirm = {}; let nf = 0, ne = 0;
+    const add = (g, p, id) => { if (!g.has(p)) g.set(p, []); g.get(p).push(id); };
+    for (const [id, e] of E) { const a = new Set((setB[id] || []).filter(x => x[1] === 1).map(P)), all = new Set(), c = (firmOf(e) || {}).code || '', t = perFirm[c] = perFirm[c] || [0, 0];
+      for (const x of rowsOf(id)) { const p = P(x); if (all.has(p)) continue; all.add(p); if (x[1] === 1 && !a.has(p)) { add(filled, p, id); nf++; t[0]++; } else if (x[1] !== 1 && a.has(p)) { add(emptied, p, id); ne++; t[1]++; } } }
+    const list = (g, word) => [...g].sort((a, b) => b[1].length - a[1].length).slice(0, 8).map(([p, l]) => { const k = diffs.push({ name: (labelOf(p) || p) + ', ' + word, ids: new Set(l) }) - 1, fs = [...new Set(l.map(i => (firmOf(E.get(i)) || {}).code).filter(Boolean))].join(', '), on = pick && pick.diff && pick.name === diffs[k].name;
+      return `<button type="button" class="cv-row cv-two" data-diff="${k}" aria-pressed="${!!on}"><span class="cv-t">${esc(labelOf(p)) || brk(p)}<small>${fs || '&nbsp;'}</small></span><span class="cv-v">${fmt(l.length)}</span></button>`; }).join('');
+    return `<p class="cv-say"><b>${many(nf, 'value')} filled</b>${ne ? ` and ${fmt(ne)} emptied` : ''} since ${sd(V[vi - 1].exported)}</p><p class="cv-lead">${[fresh.length ? many(fresh.length, 'new element') : 'No new elements', left ? fmt(left) + ' removed' : ''].filter(Boolean).join(', ')}. Counted for ${esc(M().name)}.</p>` +
+      (firms() ? '<h3>Each firm</h3>' + firms().map(f => { const a = share(H[vi - 1][ms].firm[f.code]), c = H[vi][ms].firm[f.code], b = share(c), t = perFirm[f.code] || [0, 0];
+        return `<button type="button" class="cv-row cv-vs" data-pick="${esc(f.code)}" data-kind="firm">${spark(f.code)}<span class="cv-t">${esc(titleOf('firm', f.code))}<small>${fmt(t[0])} filled${t[1] ? ', ' + fmt(t[1]) + ' emptied' : ''}</small></span><span class="cv-v">${b == null ? 'Not started' : pct(...c) + '&nbsp;%'}<small>${b == null ? '' : a == null ? 'new' : Math.abs(b - a) < .05 ? 'no change' : signed(b - a)}</small></span></button>`; }).join('') : '') +
+      (ne ? `<h3>${mark('cross', 'fail')} Emptied since then</h3><p class="cv-lead">These values were there before. Often an element was drawn again or a family was loaded again.</p>` + list(emptied, 'emptied') : '') + (nf ? '<h3>Filled since then</h3>' + list(filled, 'filled') : ''); }
 
   /* ---------- words */
   const val = (v, u) => v === true ? 'yes' : v === false ? 'no' : v == null ? 'not known' : typeof v === 'object' ? Object.values(v).join(' to ') : (typeof v === 'number' ? fmt(v) : v) + (u && !/alarms|storeys/.test(u) ? ' ' + u : '');
@@ -227,7 +285,7 @@ function mount(host) {
     return (over.length ? `<h3>${mark('late', 'late')} Late on ${many(over.length, 'element')}</h3>` + rows(over, 'late') : '') + (miss.length ? `<h3>${mark('ring', 'far')} Missing on ${many(miss.length, 'element')}</h3>` + rows(miss, 'miss') : '') + (ok.length ? `<h3>${mark('full', 'met')} Filled on ${many(ok.length, 'element')}</h3>` + rows(ok, 'ok') : ''); }
 
   /* ---------- tabs */
-  function tabs() { const m = M(), n = tallyCode(), off = D.code.skipped, all = (D.code.results || []).length, s = short(m.met, m.required, m.target);
+  function tabs() { const m = M(), n = tallyCode(), off = D.code.skipped, all = Object.values(n).reduce((a, b) => a + b, 0), s = short(m.met, m.required, m.target);
     U.tabs.innerHTML = `<button type="button" role="tab" data-mode="bep" aria-selected="${mode === 'bep'}"><span class="cv-lab">BIM Execution Plan</span><strong>${m.required ? pct(m.met, m.required) + '&nbsp;%' : 'None'}</strong><small>${m.required ? 'of ' + fmt(m.required) + ' values asked for at ' + esc(m.name) + (lateAt(ms).n ? `<b class="cv-late cv-block">${mark('late', 'late')}${many(lateAt(ms).n, 'value')} late</b>` : '') : 'Nothing is required at this milestone'}</small>${m.required ? bar(m.met, m.required, m.target, !metAll(ms)) : ''}</button>
     <button type="button" role="tab" data-mode="code" aria-selected="${mode === 'code'}"><span class="cv-lab">Building code</span>${off ? '<strong>Not run</strong><small>Model over the size limit</small>' : `<strong>${n.fail ? mark('cross', 'fail') + fmt(n.fail) + ' failed' : n['missing-info'] ? fmt(n['missing-info']) + ' undecided' : 'None failed'}</strong><small>${n.fail || !n['missing-info'] ? `${fmt(n['missing-info'] || 0)} of ${fmt(all)} checks need information first` : `of ${fmt(all)} checks, for lack of information. None failed so far`}</small><i class="cv-stack" aria-hidden="true">${RANK.map(k => n[k] ? `<i class="cv-b-${STATUS[k][0]}" style="flex:${n[k]}"></i>` : '').join('')}</i>`}</button>`; }
 
@@ -285,10 +343,11 @@ function mount(host) {
     if (pick && !pick.ids) return groupPage();
     let h = `<h2>${esc(m.name)}</h2><p class="cv-kick">${[m.date ? 'Due ' + day(m.date) + (w[0] ? ', ' + (w[1] ? '<b class="cv-late">' + mark('late', 'late') + w[0] + '</b>' : w[0]) : '') : '', lodOf(m) ? 'LOD ' + lodOf(m) : ''].filter(Boolean).join('. ')}</p>` +
       (m.required ? projectHeadline() : '<p class="cv-lead">Nothing is required of this model at this milestone.</p>');
-    h += `<div class="cv-seg" role="group" aria-label="List by">${BY.map(([k, t]) => `<button type="button" data-by="${k}" aria-pressed="${by === k}">${t}</button>`).join('')}</div>`;
+    h += `<div class="cv-seg" role="group" aria-label="List by">${BY.filter(([k]) => k !== 'versions' || versions()).map(([k, t]) => `<button type="button" data-by="${k}" aria-pressed="${by === k}">${t}</button>`).join('')}</div>`;
     if (by === 'next') return h + overview();
     if (by === 'time') return h + matrix();
     if (by === 'rules') return h + rules();
+    if (by === 'versions') return h + versionsPanel();
     let l = agg(by), cut = 0; const s = short(m.met, m.required, m.target);
     if (by === 'category') l = shortFirst(l, m.target);
     if (by === 'level' && firms()) return h + levelNote() + section();
@@ -300,6 +359,7 @@ function mount(host) {
   function codePanel() { const title = `<h2>National Building Code of Canada 2020, Part 9</h2>`;
     if (D.code.skipped) return title + `<p class="cv-empty">${esc(D.code.skipped)}</p>`;
     const n = tallyCode(), c = STATUS[status];
+    if (D.codeCount) return title + `<p class="cv-kick">In the version of ${day(D.exported.slice(0, 10))}</p>` + (Object.keys(n).length ? RANK.filter(k => n[k]).map(k => `<div class="cv-row">${mark(STATUS[k][2], STATUS[k][0])}<span class="cv-t">${STATUS[k][1]}</span><span class="cv-v">${fmt(n[k])}</span></div>`).join('') : '<p class="cv-empty">The code check was not run on this version.</p>') + `<p class="cv-empty">Only the counts are kept for an earlier version. The latest one lists every check.</p><p><button type="button" class="cv-btn" data-latest>Go to the latest version</button></p>`;
     let h = title + `<p class="cv-kick">Houses and small buildings. ${esc(D.code.place || 'No local changes applied')}.</p>
     <div class="cv-seg cv-status" role="group" aria-label="Result">${Object.entries(STATUS).filter(([s]) => n[s]).map(([s, [k, t, sh]]) => `<button type="button" data-status="${s}" aria-pressed="${status === s}"><b>${mark(sh, k)}${n[s]}</b>${t}</button>`).join('')}</div>`;
     const g = new Map(); for (const x of D.code.results) if (x.s === status) { if (!g.has(x.r)) g.set(x.r, []); g.get(x.r).push(x); }
@@ -317,7 +377,7 @@ function mount(host) {
     return h; }
 
   /* ---------- one element */
-  function elementPanel() { const e = E.get(el), r = e ? rowsAnd(el) : [], c = (byId.get(el) || []).slice().sort((a, b) => RANK.indexOf(a.s) - RANK.indexOf(b.s)), [a, b] = tally(el), f = firmOf(e), id = host.idOf(el);
+  function elementPanel() { const e = E.get(el), r = e ? rowsAnd(el) : [], c = (D.codeCount ? [] : byId.get(el) || []).slice().sort((a, b) => RANK.indexOf(a.s) - RANK.indexOf(b.s)), [a, b] = tally(el), f = firmOf(e), id = host.idOf(el);
     const facts_ = e ? [['Category', S(e[1])], ['Type', S(e[3]) ? S(e[2]) : ''], ['Level', S(e[4])], ['Firm', f ? f.code + (f.name ? ', ' + f.name : '') : '']] : [['Category', D.cats && D.cats[el] || '']];
     let h = trail() + `<h2>${esc(nameOf(el) || 'Element')}</h2>
     <dl class="cv-facts">${facts_.filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}${id ? `<div><dt>Revit ID</dt><dd>${esc(id)}</dd></div>` : ''}</dl>` + (id ? copyBtn([el], 'This element') : '');
@@ -325,7 +385,7 @@ function mount(host) {
     const B = `<h3>BIM Execution Plan${b ? `: ${a} of ${b} values filled` : ''}</h3>` + (r.length ? r.slice().sort((x, y) => x[1] % 2 - y[1] % 2 || over.has(P(y)) - over.has(P(x))).map(x => `<div class="cv-row">${over.has(P(x)) ? mark('late', 'late') : mark(x[1] === 1 ? 'full' : x[1] === 2 ? 'cross' : 'ring', x[1] === 1 ? 'met' : 'far')}<span class="cv-t cv-code">${brk(P(x))}${over.has(P(x)) ? `<small>Was due at ${dueWords(over.get(P(x)).at)}</small>` : ''}</span><span class="cv-v cv-w${x[1] === 1 ? ' cv-quiet' : ''}">${esc(say(x))}</span></div>`).join('') : '<p class="cv-empty">The plan asks nothing of this element.</p>');
     const Z = `<h3>Over time</h3>` + D.milestones.map((m, i) => { const q = D.sets[m.set][el] || [], n = q.filter(x => x[1] === 1).length;
       return q.length ? `<button type="button" class="cv-row" data-elms="${i}" aria-pressed="${i === ms}">${lateOn(el, i) && (i === ms || dayNum(m.date || '9999-01-01') < today) ? mark('late', 'late') : m.date && dayNum(m.date) > today && i !== ms ? mark(n === q.length ? 'full' : 'ring', n === q.length ? 'met' : 'none') : shareMark(tone(n, q.length, m.target))}<span class="cv-t">${esc(m.name)}<small>${[m.date ? day(m.date) : '', e && lodOf(m, S(e[1])) ? 'LOD ' + lodOf(m, S(e[1])) : ''].filter(Boolean).join(', ')}</small></span><span class="cv-v">${n} of ${q.length}<small>${q.length > n ? q.length - n + ' missing' : ''}</small></span>${bar(n, q.length, null)}</button>` : ''; }).join('');
-    const K = `<h3>Building code${c.length ? ': ' + many(c.length, 'check') : ''}</h3>` + (c.map(x => `<div class="cv-part">${mark(STATUS[x.s][2], STATUS[x.s][0])}${esc(D.code.rules[x.r].title)}: ${STATUS[x.s][1].toLowerCase()}<small>${esc(why(x))}</small></div>`).join('') || `<p class="cv-empty">${D.code.skipped ? 'The code check was not run on this model.' : 'No automated code rule applies to this element.'}</p>`);
+    const K = `<h3>Building code${c.length ? ': ' + many(c.length, 'check') : ''}</h3>` + (c.map(x => `<div class="cv-part">${mark(STATUS[x.s][2], STATUS[x.s][0])}${esc(D.code.rules[x.r].title)}: ${STATUS[x.s][1].toLowerCase()}<small>${esc(why(x))}</small></div>`).join('') || `<p class="cv-empty">${D.codeCount ? 'Shown for the latest version only.' : D.code.skipped ? 'The code check was not run on this model.' : 'No automated code rule applies to this element.'}</p>`);
     return h + (mode === 'code' ? K + (b ? Z : '') + B : (b ? Z : '') + B + K); }
 
   /* ---------- the milestones, as a timeline */
@@ -334,7 +394,7 @@ function mount(host) {
     let at = -1, frac = 0;                                               // today sits between milestone `at` and the next one
     for (let i = 0; i < n; i++) if (dates[i] != null && dates[i] <= today) at = i;
     const nx = dates.findIndex((d, i) => i > at && d != null); if (at >= 0 && nx > 0) frac = (nx - at) * (today - dates[at]) / (dates[nx] - dates[at]); else if (at >= 0) frac = .5;
-    const pos = at < 0 ? 0 : (at + frac) / n * 100, nowText = 'Today, ' + new Date(today * 864e5).toLocaleDateString('en-CA', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const pos = at < 0 ? 0 : (at + frac) / n * 100, nowText = (isOld() ? 'This version, ' : 'Today, ') + new Date(today * 864e5).toLocaleDateString('en-CA', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     const hasDates = dates.some(d => d != null);
     U.strip.style.setProperty('--n', n);
     U.strip.innerHTML = (hasDates ? `<div class="cv-rail" aria-hidden="true"><i style="width:calc(${pos}% + ${at < 0 ? 6 : 21}px)"></i><span class="${pos > 80 ? 'cv-left' : ''}" style="left:calc(${pos}% + ${at < 0 ? 6 : 21}px)">${nowText}</span></div>` : '') +
@@ -346,30 +406,33 @@ function mount(host) {
   /* ---------- legend, scope, and what the 3D view and the plan must show */
   function paint() { const count = {}; let col;
     if (mode === 'bep') col = stateOf;
+    else if (D.codeCount) col = () => 'none';
     else col = id => { if (pick && pick.part) return STATUS[status][0]; const l = (byId.get(id) || []).filter(x => x.s === status && (open == null || x.r === open)); return l.length ? STATUS[status][0] : 'none'; };
-    const on = id => el != null ? id === el : !inPick(id) ? false : mode === 'bep' ? true : pick ? true : col(id) !== 'none';
-    const base = new Set(mode === 'bep' ? E.keys() : byId.keys()); if (pick && pick.ids) for (const i of pick.ids) base.add(i); if (el != null) base.add(el);
+    const focus = el != null && !inPlace;
+    const on = id => focus ? id === el : !inPick(id) ? false : mode === 'bep' ? true : pick ? true : col(id) !== 'none';
+    const ids = new Set(mode === 'bep' ? E.keys() : D.codeCount ? [] : byId.keys()); if (pick && pick.ids) for (const i of pick.ids) ids.add(i); if (focus) ids.add(el);
     const colors = new Map(), shown = [];
-    for (const id of base) if (on(id)) { const c = col(id); count[c] = (count[c] || 0) + 1; shown.push(id); if (c !== 'none' || mode === 'bep') colors.set(id, c); }
-    const whole = el == null && !pick && (mode === 'bep' || !shown.length);
-    const key = [mode, el, pick && [pick.kind, pick.key, pick.firm, pick.param, pick.part, pick.rule, pick.name].join(':'), mode === 'code' ? status + ':' + open : ''].join('|'), frame = key !== frameKey, first = !frameKey; frameKey = key;
+    for (const id of ids) if (on(id)) { const c = col(id); count[c] = (count[c] || 0) + 1; shown.push(id); if (c !== 'none' || mode === 'bep') colors.set(id, c); }
+    const whole = !focus && !pick && (mode === 'bep' || !shown.length);
+    const key = [mode, focus ? el : '', pick && [pick.kind, pick.key, pick.firm, pick.param, pick.part, pick.rule, pick.name].join(':'), mode === 'code' ? status + ':' + open : ''].join('|'), frame = key !== frameKey, first = !frameKey; frameKey = key;
     legend(count);
-    const L = { colors, shown, whole, el, first, frame };
+    const L = { colors, shown, whole, el, focus, first, frame, gone: D.gone || null };
     try { host.look(L); } catch (x) { console.error(x); }
     plan.paint(L);
   }
-  function legend(n) { const t = M().target, off = el != null || mode === 'code' && D.code.skipped || mode === 'bep' && !M().required; let rows;
+  function legend(n) { const t = M().target, off = el != null && !inPlace || mode === 'code' && (D.code.skipped || D.codeCount) || mode === 'bep' && !M().required; let rows;
     if (U.scope) { const txt = el != null ? [nameOf(el) || 'Element', idText(el)].filter(Boolean).join(', ') : pick ? pick.name || (pick.param ? (labelOf(pick.param) || pick.param) + ' in ' : '') + pickTitle(pick) : '';
-      U.scope.hidden = !pick && el == null; U.scope.innerHTML = `<span id="scopeText">${esc(txt)}</span><button type="button" id="clear" data-clear>Show the whole building</button>`; }
+      U.scope.hidden = !pick && el == null; U.scope.classList.toggle('cv-only-el', el != null && inPlace && !pick); U.scope.innerHTML = `<span id="scopeText">${esc(txt)}</span><button type="button" id="clear" data-clear${el != null && inPlace ? '="el"' : ''}>${el != null && inPlace ? 'Clear the selection' : 'Show the whole building'}</button>`; }
     if (!U.legend) return; U.legend.hidden = !!off; if (off) return;
     const f = v => String(+(+v).toFixed(1));
     if (mode === 'bep') rows = (n.late ? [['late', oneParam() ? 'Missing and late' : 'Late: due at a past milestone']] : []).concat(oneParam() ? [['mid', 'Missing'], ['met', 'Filled']] : [['far', `Far: under ${f(.5 * t)} % filled`], ['mid', `Halfway: ${f(.5 * t)} % and up`], ['near', `Close: ${f(.75 * t)} % and up`], ['met', `At the ${t} % target or over`]]);
     else rows = [[STATUS[status][0], { fail: 'Elements in a failed check', 'missing-info': 'Elements that need information', pass: 'Elements in a passed check', 'not-automated': 'Elements to check by hand' }[status]]];
+    if (D.gone && D.gone.size) { rows.push(['gone', 'Not modelled yet, so not shown']); n.gone = D.gone.size; }
     if (mode === 'bep' && n.none) rows.push(['none', oneParam() ? 'Not asked' : 'Nothing asked']);
     U.legend.innerHTML = `<p>${mode === 'bep' ? oneParam() ? 'One parameter' : 'Values filled, per element' : 'Building code'}</p>` + rows.map(([c, x]) => `<div class="${n[c] ? '' : 'cv-zero'}"><i class="cv-k cv-p-${c}"></i>${x}<b>${fmt(n[c] || 0)}</b></div>`).join(''); }
 
   let shownMs = -1;
-  function draw() { if (!D) return; copies = new Map(); tabs(); strip();
+  function draw() { if (!D) return; copies = new Map(); tabs(); strip(); hist();
     U.panel.innerHTML = el != null ? elementPanel() : mode === 'bep' ? bepPanel() : codePanel();
     paint();
     if (shownMs !== ms) { shownMs = ms; const b = U.strip.querySelector('[aria-pressed="true"]'); const g = U.strip.querySelector('.cv-gut')?.offsetWidth || 0; if (b && (b.offsetLeft - g < U.strip.scrollLeft || b.offsetLeft + b.offsetWidth > U.strip.scrollLeft + U.strip.clientWidth)) U.strip.scrollLeft = b.offsetLeft - 12 - g; }
@@ -380,6 +443,9 @@ function mount(host) {
   const idOfEl = e => e.id ? '#' + e.id : '';
   function act(t, box) { const d = t.dataset, here = idOfEl(box); let top = true;
     if (d.copy != null) return void copy(t);
+    if (d.play != null) return play();
+    stop();
+    if (d.v != null || d.step || d.latest != null) { toVersion(d.v != null ? +d.v : d.step ? vi + +d.step : versions().length - 1); hist(); const f = document.querySelector(d.step ? `${here} [data-step="${d.step}"]:not(:disabled), ${here} [data-play]` : d.v != null ? `${here} [data-v="${vi}"]` : `${idOfEl(U.tabs)} [aria-selected="true"]`); if (f) f.focus({ preventScroll: true }); return; }
     if (d.mode) { if (d.mode !== mode) { mode = d.mode; pick = null; } focusNext = `${here} [data-mode="${mode}"]`; }
     else if (d.ms != null) { ms = +d.ms; el = null; if (mode !== 'bep') { mode = 'bep'; pick = null; } if (d.kind) { pick = { kind: d.kind, key: d.pick }; limit = 20; focusNext = `${idOfEl(U.panel)} [data-back]`; } else { top = false; focusNext = `${here} [data-ms="${ms}"]`; } }
     else if (d.fact) { const f = facts().find(f => f.k === d.fact), same = pick && pick.part === 'fact:' + f.k; el = null; pick = same || !f.ids.size ? null : { part: 'fact:' + f.k, name: f.t, ids: f.ids }; top = false; focusNext = `${here} [data-fact="${d.fact}"]`; }
@@ -391,12 +457,13 @@ function mount(host) {
     else if (d.status) { status = d.status; open = null; pick = null; top = false; focusNext = `${here} [data-status="${status}"]`; }
     else if (d.open != null) { open = open === +d.open ? null : +d.open; pick = null; top = false; focusNext = `${here} [data-open="${d.open}"]`; }
     else if (d.part != null) { const p = D.code.parts[d.part]; pick = pick && pick.part === d.part || p.kind === 'home' ? null : { ids: new Set(partIds(d.part, open).filter(i => i >= 0)), part: d.part, name: p.label }; top = false; focusNext = `${here} [data-part="${d.part}"]`; }
-    else if (d.el != null) { el = +d.el; focusNext = `${here} [data-back]`; }
+    else if (d.diff != null) { const x = diffs[+d.diff], was = pick && pick.diff && pick.name === x.name; el = null; pick = was ? null : { ids: x.ids, name: x.name, diff: true }; top = false; focusNext = `${here} [data-diff="${d.diff}"]`; }
+    else if (d.el != null) { inPlace = false; el = +d.el; focusNext = `${here} [data-back]`; }
     else if (d.back != null) { if (el != null) el = null; else if (pick && pick.param) pick = { kind: pick.kind, key: pick.key, firm: pick.firm }; else pick = null; top = false; focusNext = `${here} .cv-back, ${here} .cv-seg [aria-pressed="true"]`; }
     else if (d.up != null) { el = null; pick = { kind: pick.kind, key: pick.key, firm: pick.firm }; top = false; }
     else if (d.type != null) { types.has(d.type) ? types.delete(d.type) : types.add(d.type); top = false; focusNext = `${here} [data-type="${CSS.escape(d.type)}"]`; }
     else if (d.more != null) { limit += 200; top = false; }
-    else if (d.clear != null) { el = null; pick = null; top = false; }
+    else if (d.clear != null) { el = null; if (d.clear !== 'el') pick = null; top = false; }
     else return;
     draw(); if (top) toTop(); }
   // On a phone the panel is part of the page, so the page scrolls to it.
@@ -404,26 +471,29 @@ function mount(host) {
   async function copy(t) { const l = copies.get(t.dataset.copy) || [], text = l.join(';'); let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch (x) { const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { ok = document.execCommand('copy'); } catch (y) {} a.remove(); t.focus(); }
     t.textContent = ok ? `Copied ${many(l.length, 'Revit ID')}` : 'Could not copy. Select the text: ' + text; t.setAttribute('aria-live', 'polite'); }
-  for (const box of [U.tabs, U.panel, U.strip, U.scope, U.legend]) if (box) box.addEventListener('click', ev => { const t = ev.target.closest('button'); if (t && D && box.contains(t)) act(t, box); });
+  for (const box of [U.tabs, U.panel, U.strip, U.scope, U.legend, U.hist]) if (box) box.addEventListener('click', ev => { const t = ev.target.closest('button'); if (t && D && box.contains(t)) act(t, box); });
   // Left and right move between the two tabs, as a tab list should.
   if (U.tabs) U.tabs.addEventListener('keydown', ev => { if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight' || !D) return; const o = U.tabs.querySelector(`[data-mode="${mode === 'bep' ? 'code' : 'bep'}"]`); if (o) { ev.preventDefault(); act(o, U.tabs); } });
 
+  if (U.hist) { U.hist.addEventListener('keydown', ev => { const k = { ArrowLeft: -1, ArrowRight: 1 }[ev.key], t = ev.target.closest('[data-v]'); if (!k || !t || !versions()) return; ev.preventDefault(); const f = U.hist.querySelector(`[data-v="${vi + k}"]`); if (f) act(f, U.hist); });
+    if (typeof ResizeObserver !== 'undefined') { let w = 0; new ResizeObserver(() => { if (D && U.hist.clientWidth !== w) { w = U.hist.clientWidth; hist(); } }).observe(U.hist); } }
+
   const api = {
-    setData(d, plans) { D = d || null; el = pick = open = null; frameKey = ''; limit = 20; by = 'next'; score = null; late = []; labels.clear(); types.clear();
+    setData(d, plans) { stop(); D = base = d || null; vi = d && d.versions ? d.versions.length - 1 : 0; series = null; inPlace = false; el = pick = open = null; frameKey = ''; limit = 20; by = 'next'; score = null; late = []; labels.clear(); types.clear();
       plan.set(D ? plans : plans || null, true);
-      if (!D) { for (const k of ['tabs', 'panel', 'strip', 'legend']) if (U[k]) U[k].innerHTML = ''; if (U.scope) U.scope.hidden = true; return; }
+      if (!D) { for (const k of ['tabs', 'panel', 'strip', 'legend', 'hist']) if (U[k]) U[k].innerHTML = ''; if (U.scope) U.scope.hidden = true; return; }
       E = new Map(D.elements.map(e => [e[0], e])); indexCode();
-      const now = host.today || D.today || new Date().toLocaleDateString('en-CA'); today = dayNum(now);
+      const day0 = host.today || D.today || new Date().toLocaleDateString('en-CA'); today = now = dayNum(day0);
       if (D.code.results) status = ['fail', 'missing-info', 'not-automated'].find(k => D.code.results.some(x => x.s === k)) || 'pass';
       const nx = D.milestones.findIndex(m => m.date && dayNum(m.date) >= today); ms = nx < 0 ? D.milestones.some(m => m.date) ? D.milestones.length - 1 : 0 : nx;
       draw(); },
     setPlans(plans) { plan.set(plans); },
-    select(id) { if (!D || id === el) return; el = id == null ? null : id; draw(); U.panel.scrollTop = 0; },
+    select(id) { if (!D || id === el) return; stop(); el = id == null ? null : id; inPlace = el != null; draw(); U.panel.scrollTop = 0; },   // a click in 3D or on the plan: nothing else moves or changes colour
     clear() { if (!D) return; el = null; pick = null; draw(); },
     redraw() { if (D) draw(); },
     color(state) { const v = getComputedStyle(U.panel).getPropertyValue(state === 'met' ? '--st-rest' : '--st-' + state).trim(); if (/^#[0-9a-f]{6}$/i.test(v)) return v;
       const c = document.createElement('canvas').getContext('2d'); c.fillStyle = v || '#888'; const s = c.fillStyle; return /^#/.test(s) ? s : '#888888'; },
-    state: () => ({ mode, ms, by, el, pick: pick && { kind: pick.kind, key: pick.key, param: pick.param, part: pick.part, rule: pick.rule } }),
+    state: () => ({ mode, ms, by, el, focus: el != null && !inPlace, version: versions() ? { i: vi, n: base.versions.length, exported: base.versions[vi].exported, file: base.versions[vi].file } : null, pick: pick && { kind: pick.kind, key: pick.key, param: pick.param, part: pick.part, rule: pick.rule } }),
   };
   return api;
 }
@@ -485,14 +555,15 @@ function makePlan(box, onPick, nameOf) {
   function paint(L) { last = L; if (!P) return;
     const shown = new Set(L.shown); let want = fi, zoomTo = null; note.textContent = '';
     if (L.frame) {
-      if (L.el != null) { if (!keys[fi].has(L.el)) { const i = keys.findIndex(s => s.has(L.el)); if (i < 0) note.textContent = `${nameOf(L.el) || 'This element'} is on no floor plan: no level cuts through it.`; else want = i; } zoomTo = L.el; }
+      if (L.focus) { if (!keys[fi].has(L.el)) { const i = keys.findIndex(s => s.has(L.el)); if (i < 0) note.textContent = `${nameOf(L.el) || 'This element'} is on no floor plan: no level cuts through it.`; else want = i; } zoomTo = L.el; }
       else if (!L.whole) { const n = counts(L); if (!n[fi]) { const best = n.indexOf(Math.max(...n)); if (n[best]) want = best; else if (L.shown.length) note.textContent = 'None of these elements is on a floor plan.'; } }
     }
-    if (!note.textContent && !L.whole && L.el == null) { const off = L.shown.filter(id => !keys.some(s => s.has(id))).length; if (off) note.textContent = `${many(off, 'element')} on no floor plan: no level cuts through ${off === 1 ? 'it' : 'them'}.`; }
+    if (!note.textContent && !L.whole && !L.focus) { const off = L.shown.filter(id => !keys.some(s => s.has(id))).length; if (off) note.textContent = `${many(off, 'element')} on no floor plan: no level cuts through ${off === 1 ? 'it' : 'them'}.`; }
     if (!note.textContent && P.units && P.units !== 1) note.textContent = 'This file gives its level heights in the wrong unit. The floor plans use heights corrected from the elements on each level.';
     if (want !== fi) { floor(want); moved = false; }
     levelBar(L); showOver();
-    for (const [k, list] of nodes) { const st = L.colors.get(k), cls = (st ? ' cv-st-' + st : '') + (!L.whole && !shown.has(k) ? ' cv-ghost' : '') + (k === L.el ? ' cv-sel' : '');
+    const gone = L.gone || new Set();
+    for (const [k, list] of nodes) { const st = L.colors.get(k), cls = (st ? ' cv-st-' + st : '') + (!L.whole && !shown.has(k) ? ' cv-ghost' : '') + (k === L.el ? ' cv-sel' : '') + (gone.has(k) ? ' cv-gone' : '');
       for (const p of list) { p.setAttribute('class', p._base + cls); if (k === L.el) p.parentNode.appendChild(p); } }
     if (L.frame) { const b = zoomTo != null && boxOfKey(zoomTo);
       if (b) { const f = P.floors[fi].box, m = Math.max(b[2], b[3], Math.min(10, Math.max(f[2], f[3]))), c = [b[0] + b[2] / 2, b[1] + b[3] / 2]; moved = true; go(target([c[0] - m / 2, c[1] - m / 2, m, m], 40), true); }
@@ -521,5 +592,21 @@ function makePlan(box, onPick, nameOf) {
   return { set, paint };
 }
 
-root.ComplianceView = { mount, STATES };
+/* ---------- versions: an earlier file of the same model, put back together from what differs from the latest one.
+   D.versions (oldest first, the latest last) is written by docs/compliance-dashboard/web/history.cjs. */
+function versionOf(D, i) {
+  const v = D.versions && D.versions[i]; if (!v || !v.counts) return D;
+  const gone = new Set(v.gone), els = new Map(D.elements.filter(e => !gone.has(e[0])).map(e => [e[0], e]));
+  for (const [id, r] of Object.entries(v.els)) els.set(+id, [+id, ...r]);
+  const sets = D.milestones.map((m, j) => { const o = {}, now = D.sets[m.set];
+    for (const id of els.keys()) { const full = v.full[id];
+      if (full) { let k = j; while (full[k] === 0) k--; if (full[k].length) o[id] = full[k]; continue; }
+      const r = now[id]; if (!r) continue; const w = v.rows[id]; if (!w) { o[id] = r; continue; }
+      const by = new Map(w.map(x => [x[0], x])); o[id] = r.map(x => by.get(x[0]) || x); }
+    return o; });
+  return Object.assign({}, D, { exported: v.exported, elements: [...els.values()], sets, gone, codeCount: v.code || {},
+    milestones: D.milestones.map((m, j) => Object.assign({}, m, { set: j, met: v.counts[j][0], required: v.counts[j][1], rules: m.rules.map((r, k) => Object.assign({}, r, { value: v.rules[j][k][0], pass: v.rules[j][k][1], ids: v.rules[j][k][2] })) })) });
+}
+
+root.ComplianceView = { mount, STATES, versionOf };
 })(typeof window !== 'undefined' ? window : globalThis);
