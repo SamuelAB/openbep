@@ -34,6 +34,9 @@
 //
 //   D, beyond what the page had before:
 //     D.firms = [{ code, name }]              optional. Then each D.elements row may carry a sixth item: the index of its firm.
+//     D.code.todo = [{ fact, text, param, hand, own }]   what to do, from the building code check (engine/code-advice.js); each D.code.results row lists its
+//                                             own in `a`, by index. hand: the check cannot read the fact from the model, so no parameter will decide it.
+//                                             own: such an item has its own text to show.
 //     D.code.skipped (text), D.organized, D.code.place          as VIM Flex writes them. D.floors may be names or { name } objects.
 //
 //   CSS: view.css uses variables only. The host defines
@@ -76,7 +79,6 @@ const mark = (shape, state) => `<svg class="cv-mk cv-c-${state}" viewBox="0 0 12
 const shareMark = t => mark(t === 'late' ? 'late' : t === 'met' ? 'full' : t === 'none' ? 'dash' : 'half', t);
 const STATUS = { fail: ['fail', 'Failed', 'cross'], 'missing-info': ['info', 'Needs information', 'diamond'], pass: ['pass', 'Passed', 'check'], 'not-automated': ['hand', 'Check by hand', 'square'] };
 const RANK = ['fail', 'missing-info', 'not-automated', 'pass'];
-const PARAM = { guard_gap: 'OB_Guard_InfillOpeningMax', headroom: 'OB_Stair_Headroom', storey_has_bedrooms: 'OB_Room_Sleeping or OB_Room_Use' };
 const BY = [['next', 'Overview'], ['category', 'Category'], ['level', 'Level'], ['param', 'Parameter'], ['time', 'Timeline'], ['rules', 'Rules']];
 const KIND = { category: 'Category', level: 'Level', firm: 'Firm', param: 'Parameter' };
 
@@ -84,7 +86,7 @@ function mount(host) {
   const q = s => document.querySelector(s), els = host.els || {};
   const U = { tabs: els.tabs || q('#tabs'), panel: els.panel || q('#panel'), strip: els.strip || q('#milestones'), plan: els.plan || q('#plan'), legend: els.legend || q('#legend'), scope: els.scope || q('#scope') };
   let D = null, late = [], E = new Map(), byId = new Map(), mode = host.start && host.start.mode === 'code' ? 'code' : 'bep', ms = 0, by = 'next', status = 'missing-info';
-  let pick = null, open = null, el = null, limit = 20, frameKey = '', today = 0, copies = new Map(), focusNext = '', types = new Set();
+  let pick = null, open = null, el = null, factOpen = '', limit = 20, frameKey = '', today = 0, copies = new Map(), focusNext = '', types = new Set();
   const plan = makePlan(U.plan, id => api.select(id), k => nameOf(k));
 
   /* ---------- data */
@@ -151,14 +153,20 @@ function mount(host) {
   function indexCode() { byId = new Map(); if (D.code.skipped) return;
     for (const x of D.code.results) { const p = D.code.parts[x.e]; if (p.kind === 'storey' || p.kind === 'home') continue; for (const i of x.ids || p.ids) { if (i < 0) continue; if (!byId.has(i)) byId.set(i, []); byId.get(i).push(x); } } }
   const tallyCode = () => { const n = {}; (D.code.results || []).forEach(x => n[x.s] = (n[x.s] || 0) + 1); return n; };
+  const todoOf = x => (x.a || []).map(i => D.code.todo[i]);
+  // What to do about some results: each piece of advice once, then in one line what has to be checked by hand. `only`: for one fact.
+  function fix(list, only) { const n = new Map(), all = list.length; for (const x of list) for (const a of todoOf(x)) if (!only || a.fact === only) n.set(a, (n.get(a) || 0) + 1);
+    if (!n.size) return ''; const fill = [...n].filter(([a]) => !a.hand || a.own), hand = [...n.keys()].filter(a => a.hand && !a.own);
+    return `<div class="cv-fix"><b>What to do</b>${fill.map(([a, k]) => `<p>${only && fill.length > 1 ? `<i>${fmt(k)} of ${many(all, 'check')}.</i> ` : ''}${brk(a.text)}</p>`).join('')}${hand.length ? `<p>Check by hand: ${esc(hand.map(a => lower(D.code.facts[a.fact])).join('; '))}. The check cannot read ${hand.length === 1 ? 'this' : 'these'} from the model yet, so no parameter will decide ${hand.length === 1 ? 'it' : 'them'}.</p>` : ''}</div>`; }
   function facts() { const F = new Map();
-    D.code.results.forEach((x, i) => { if (x.s === 'missing-info') for (const k of x.m) { if (!F.has(k)) F.set(k, { k, t: D.code.facts[k], p: PARAM[k] || '', n: new Set(), ids: new Set() }); const f = F.get(k); f.n.add(i); const p = D.code.parts[x.e]; if (p.kind !== 'storey' && p.kind !== 'home') for (const id of x.ids || p.ids) if (id >= 0) f.ids.add(id); } });
+    D.code.results.forEach((x, i) => { if (x.s === 'missing-info') for (const k of x.m) { if (!F.has(k)) F.set(k, { k, t: D.code.facts[k], p: '', hand: false, l: [], n: new Set(), ids: new Set() }); const f = F.get(k), a = todoOf(x).find(a => a.fact === k); f.n.add(i); f.l.push(x); if (a) { f.p = f.p || a.param; f.hand = a.hand; } const p = D.code.parts[x.e]; if (p.kind !== 'storey' && p.kind !== 'home') for (const id of x.ids || p.ids) if (id >= 0) f.ids.add(id); } });
     return [...F.values()].sort((a, b) => b.n.size - a.n.size); }
 
   /* ---------- words */
   const val = (v, u) => v === true ? 'yes' : v === false ? 'no' : v == null ? 'not known' : typeof v === 'object' ? Object.values(v).join(' to ') : (typeof v === 'number' ? fmt(v) : v) + (u && !/alarms|storeys/.test(u) ? ' ' + u : '');
+  const lower = t => String(t).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
   const need = { min: 'needs at least', max: 'needs at most', equals: 'needs' };
-  const line = c => c[1] === 'equals' && c[2] === true && c[3] === false ? `Not so in this model: ${D.code.facts[c[0]].replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase())}` : `${D.code.facts[c[0]]}: ${val(c[3], c[4])}, ${need[c[1]] || 'needs'} ${val(c[2], c[4])}`;
+  const line = c => c[1] === 'equals' && c[2] === true && c[3] === false ? `The code asks for this, and the model does not show it: ${lower(D.code.facts[c[0]])}` : `${D.code.facts[c[0]]}: ${val(c[3], c[4])}, ${need[c[1]] || 'needs'} ${val(c[2], c[4])}`;
   function why(x) {
     if (x.s === 'missing-info') return 'Missing: ' + x.m.map(f => D.code.facts[f].toLowerCase()).join('; ');
     if (x.s === 'not-automated') return 'A person has to look at this one.';
@@ -303,13 +311,15 @@ function mount(host) {
     let h = title + `<p class="cv-kick">Houses and small buildings. ${esc(D.code.place || 'No local changes applied')}.</p>
     <div class="cv-seg cv-status" role="group" aria-label="Result">${Object.entries(STATUS).filter(([s]) => n[s]).map(([s, [k, t, sh]]) => `<button type="button" data-status="${s}" aria-pressed="${status === s}"><b>${mark(sh, k)}${n[s]}</b>${t}</button>`).join('')}</div>`;
     const g = new Map(); for (const x of D.code.results) if (x.s === status) { if (!g.has(x.r)) g.set(x.r, []); g.get(x.r).push(x); }
-    if (status === 'missing-info') { const F = facts();
-      h += `<p class="cv-say"><b>${many(F.length, 'thing')} to fill in the model</b> and ${many(n[status] || 0, 'check')} can be decided</p><p class="cv-lead">The number is the checks that wait on it. One check can wait on several.</p>` +
-        F.map(f => { const on = !!pick && pick.part === 'fact:' + f.k; return `<button type="button" class="cv-row cv-two" data-fact="${f.k}" aria-pressed="${on}"><span class="cv-t">${esc(f.t)}<small>${[f.p, f.ids.size ? many(f.ids.size, 'element') : 'Whole building'].filter(Boolean).map(esc).join(', ')}</small></span><span class="cv-v">${fmt(f.n.size)}</span></button>` + (on ? copyBtn(f.ids, 'The elements that need this') : ''); }).join('') + '<h3>By rule</h3>'; }
+    if (status === 'missing-info') { const F = facts(), fill = F.filter(f => !f.hand), hand = F.filter(f => f.hand), free = D.code.results.filter(x => x.s === status && !todoOf(x).some(a => a.hand)).length, wait = n[status] || 0;
+      const row = f => { const on = factOpen === f.k; return `<button type="button" class="cv-row cv-two" data-fact="${f.k}" aria-expanded="${on}"><span class="cv-t">${esc(f.t)}<small>${[f.p && brk(f.p), f.ids.size ? many(f.ids.size, 'element') : 'Whole building'].filter(Boolean).join(', ')}</small></span><span class="cv-v">${fmt(f.n.size)}</span></button>` + (on ? fix(f.l, f.k) + copyBtn(f.ids, 'The elements that need this') : ''); };
+      h += (fill.length ? `<p class="cv-say"><b>${many(fill.length, 'thing')} to fill in the model</b>${free ? ` and ${many(free, 'check')} can be decided` : ''}</p>` : '<p class="cv-say">Nothing more to fill in the model</p>') +
+        `<p class="cv-lead">The number is the checks that wait on it. One check can wait on several.${wait > free ? ` The other ${many(wait - free, 'check')} also ${wait - free === 1 ? 'needs' : 'need'} something looked at by hand.` : ''}</p>` + fill.map(row).join('') +
+        (hand.length ? `<h3>To check by hand</h3><p class="cv-lead">The check cannot read these from the model yet.</p>` + hand.map(row).join('') : '') + '<h3>By rule</h3>'; }
     for (const [r, list] of [...g].sort((a, b) => b[1].length - a[1].length)) { const R = D.code.rules[r], on = open === r;
       h += `<button type="button" class="cv-row cv-two" data-open="${r}" aria-expanded="${on}"><span class="cv-t">${esc(R.title)}<small>${esc(R.article)}</small></span><span class="cv-v">${list.length}</span></button>`;
       if (on) h += `<div class="cv-rule"><p>${esc(R.plain)}</p>${list.slice(0, limit).map(x => { const p = D.code.parts[x.e], it = !!pick && pick.part === x.e;
-        return `<button type="button" class="cv-part" data-part="${esc(x.e)}" aria-pressed="${it}">${esc(p.kind === 'home' ? 'Whole building' : p.kind === 'storey' ? (/^level\b/i.test(p.label) ? '' : 'Level ') + p.label : [p.label, idText(+x.e.slice(4))].filter(Boolean).join(', '))}<small>${esc(why(x))}</small></button>`; }).join('')}${more(list.length)}</div>`; }
+        return `<button type="button" class="cv-part" data-part="${esc(x.e)}" aria-pressed="${it}">${esc(p.kind === 'home' ? 'Whole building' : p.kind === 'storey' ? (/^level\b/i.test(p.label) ? '' : 'Level ') + p.label : [p.label, idText(+x.e.slice(4))].filter(Boolean).join(', '))}<small>${esc(why(x))}</small></button>${x.s === 'fail' || it || list.length === 1 ? fix([x]) : ''}`; }).join('')}${more(list.length)}</div>`; }
     h += levelNote();
     if (status === 'missing-info' && D.code.warnings && D.code.warnings.length) { const W = new Map();       // the same sentence about nine rooms is one line
       for (const w of D.code.warnings) { const [, a, b] = w.match(/^([^:]{1,60}): (.+)$/) || [0, '', w]; if (!W.has(b)) W.set(b, []); if (a) W.get(b).push(a); }
@@ -325,7 +335,7 @@ function mount(host) {
     const B = `<h3>BIM Execution Plan${b ? `: ${a} of ${b} values filled` : ''}</h3>` + (r.length ? r.slice().sort((x, y) => x[1] % 2 - y[1] % 2 || over.has(P(y)) - over.has(P(x))).map(x => `<div class="cv-row">${over.has(P(x)) ? mark('late', 'late') : mark(x[1] === 1 ? 'full' : x[1] === 2 ? 'cross' : 'ring', x[1] === 1 ? 'met' : 'far')}<span class="cv-t cv-code">${brk(P(x))}${over.has(P(x)) ? `<small>Was due at ${dueWords(over.get(P(x)).at)}</small>` : ''}</span><span class="cv-v cv-w${x[1] === 1 ? ' cv-quiet' : ''}">${esc(say(x))}</span></div>`).join('') : '<p class="cv-empty">The plan asks nothing of this element.</p>');
     const Z = `<h3>Over time</h3>` + D.milestones.map((m, i) => { const q = D.sets[m.set][el] || [], n = q.filter(x => x[1] === 1).length;
       return q.length ? `<button type="button" class="cv-row" data-elms="${i}" aria-pressed="${i === ms}">${lateOn(el, i) && (i === ms || dayNum(m.date || '9999-01-01') < today) ? mark('late', 'late') : m.date && dayNum(m.date) > today && i !== ms ? mark(n === q.length ? 'full' : 'ring', n === q.length ? 'met' : 'none') : shareMark(tone(n, q.length, m.target))}<span class="cv-t">${esc(m.name)}<small>${[m.date ? day(m.date) : '', e && lodOf(m, S(e[1])) ? 'LOD ' + lodOf(m, S(e[1])) : ''].filter(Boolean).join(', ')}</small></span><span class="cv-v">${n} of ${q.length}<small>${q.length > n ? q.length - n + ' missing' : ''}</small></span>${bar(n, q.length, null)}</button>` : ''; }).join('');
-    const K = `<h3>Building code${c.length ? ': ' + many(c.length, 'check') : ''}</h3>` + (c.map(x => `<div class="cv-part">${mark(STATUS[x.s][2], STATUS[x.s][0])}${esc(D.code.rules[x.r].title)}: ${STATUS[x.s][1].toLowerCase()}<small>${esc(why(x))}</small></div>`).join('') || `<p class="cv-empty">${D.code.skipped ? 'The code check was not run on this model.' : 'No automated code rule applies to this element.'}</p>`);
+    const K = `<h3>Building code${c.length ? ': ' + many(c.length, 'check') : ''}</h3>` + (c.map(x => `<div class="cv-part">${mark(STATUS[x.s][2], STATUS[x.s][0])}${esc(D.code.rules[x.r].title)}: ${STATUS[x.s][1].toLowerCase()}<small>${esc(why(x))}</small></div>`).join('') || `<p class="cv-empty">${D.code.skipped ? 'The code check was not run on this model.' : 'No automated code rule applies to this element.'}</p>`) + fix(c);
     return h + (mode === 'code' ? K + (b ? Z : '') + B : (b ? Z : '') + B + K); }
 
   /* ---------- the milestones, as a timeline */
@@ -382,7 +392,7 @@ function mount(host) {
     if (d.copy != null) return void copy(t);
     if (d.mode) { if (d.mode !== mode) { mode = d.mode; pick = null; } focusNext = `${here} [data-mode="${mode}"]`; }
     else if (d.ms != null) { ms = +d.ms; el = null; if (mode !== 'bep') { mode = 'bep'; pick = null; } if (d.kind) { pick = { kind: d.kind, key: d.pick }; limit = 20; focusNext = `${idOfEl(U.panel)} [data-back]`; } else { top = false; focusNext = `${here} [data-ms="${ms}"]`; } }
-    else if (d.fact) { const f = facts().find(f => f.k === d.fact), same = pick && pick.part === 'fact:' + f.k; el = null; pick = same || !f.ids.size ? null : { part: 'fact:' + f.k, name: f.t, ids: f.ids }; top = false; focusNext = `${here} [data-fact="${d.fact}"]`; }
+    else if (d.fact) { const f = facts().find(f => f.k === d.fact), same = factOpen === f.k; el = null; pick = (factOpen = same ? '' : f.k) === '' || !f.ids.size ? null : { part: 'fact:' + f.k, name: f.t, ids: f.ids }; top = false; focusNext = `${here} [data-fact="${d.fact}"]`; }
     else if (d.elms != null) { ms = +d.elms; top = false; focusNext = `${here} [data-elms="${ms}"]`; }
     else if (d.by) { by = d.by; pick = null; limit = 20; top = t.classList.contains('cv-more'); focusNext = `${here} [data-by="${by}"]`; }
     else if (d.sub != null) { pick = { kind: pick.kind, key: pick.key, firm: pick.firm, param: d.sub }; limit = 20; focusNext = `${here} [data-back]`; }
@@ -398,6 +408,7 @@ function mount(host) {
     else if (d.more != null) { limit += 200; top = false; }
     else if (d.clear != null) { el = null; pick = null; top = false; }
     else return;
+    if (!d.fact && !(pick && pick.part === 'fact:' + factOpen)) factOpen = '';
     draw(); if (top) toTop(); }
   // On a phone the panel is part of the page, so the page scrolls to it.
   const toTop = () => { U.panel.scrollTop = 0; if (U.panel.scrollHeight <= U.panel.clientHeight + 1 && matchMedia('(max-width:900px)').matches && (el != null || pick)) U.panel.scrollIntoView({ block: 'start' }); };
@@ -409,7 +420,7 @@ function mount(host) {
   if (U.tabs) U.tabs.addEventListener('keydown', ev => { if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight' || !D) return; const o = U.tabs.querySelector(`[data-mode="${mode === 'bep' ? 'code' : 'bep'}"]`); if (o) { ev.preventDefault(); act(o, U.tabs); } });
 
   const api = {
-    setData(d, plans) { D = d || null; el = pick = open = null; frameKey = ''; limit = 20; by = 'next'; score = null; late = []; labels.clear(); types.clear();
+    setData(d, plans) { D = d || null; el = pick = open = null; factOpen = ''; frameKey = ''; limit = 20; by = 'next'; score = null; late = []; labels.clear(); types.clear();
       plan.set(D ? plans : plans || null, true);
       if (!D) { for (const k of ['tabs', 'panel', 'strip', 'legend']) if (U[k]) U[k].innerHTML = ''; if (U.scope) U.scope.hidden = true; return; }
       E = new Map(D.elements.map(e => [e[0], e])); indexCode();
