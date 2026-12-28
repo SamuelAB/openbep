@@ -70,6 +70,9 @@ async function levelUnits() {
     const f0 = L.frames, c0 = JSON.stringify(L.colors.at(-1)); await p.evaluate(() => window.__on.pick({ element: 100105, viewportId: 'vp0' })); assert.match(await text('#panel'), /Revit ID ?100105/);
     await p.waitForTimeout(550); L = await log(); assert.deepStrictEqual(L.sel.at(-1), [100105]); assert.strictEqual(L.vis.at(-1), 355); assert.strictEqual(L.frames, f0); assert.strictEqual(JSON.stringify(L.colors.at(-1)), c0);
     await p.evaluate(() => window.__on.miss()); assert.match(await text('#panel h2'), /MECH/);
+    // the building code tab says what to do about a failed check
+    await p.click('#tabs [data-mode="code"]'); await p.click('#panel [data-open]'); assert.match(await text('#panel .cv-fix'), /Place a smoke alarm/); if (process.env.SHOT_CODE) await p.screenshot({ path: process.env.SHOT_CODE });
+    await p.click('#tabs [data-mode="bep"]'); await p.click('#milestones [data-pick="MECH"][data-ms="1"]');
     await p.click('#clear'); await p.waitForTimeout(550); L = await log(); assert.strictEqual(L.vis.at(-1), 'all');
     if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
     await p.evaluate(() => window.__shell.onModelEmpty()); assert.match(await text('#start'), /Open a model first/); assert.strictEqual(await text('#milestones'), '');

@@ -85,6 +85,14 @@ const srv = http.createServer((q, s) => {
         await p.click('#panel [data-back]');
         assert.match(await text('#panel'), /National Building Code of Canada 2020, Part 9/);
         if (project) assert.match(await text('#panel'), /A smoke alarm in every bedroom/, 'the bedroom left without an alarm is found');
+        // What to do: on a failed check, on a missing fact, and apart when the check cannot read the fact at all.
+        if (project) { await p.click('#panel [data-open]'); assert.match(await text('#panel .cv-fix'), /What to do ?Place a smoke alarm .* in this bedroom/); }
+        if (await p.$('#panel [data-status="missing-info"][aria-pressed="false"]')) await p.click('#panel [data-status="missing-info"]');
+        await p.click('#panel [data-fact="hallway_width"]'); assert.match(await text('#panel .cv-fix'), /What to do ?Fill in OB_Room_WidthClear on the room/);
+        assert.strictEqual(await p.$$eval('#panel .cv-fix', l => l.length), 1, what + ': one fact open at a time');
+        await p.click('#panel [data-fact="ceiling_height"]'); assert.match(await text('#panel .cv-fix'), /Check by hand: ceiling height\. The check cannot read this/);
+        const free = D.code.results.filter(x => x.s === 'missing-info' && !x.a.some(i => D.code.todo[i].hand)).length, fill = new Set(D.code.results.filter(x => x.s === 'missing-info').flatMap(x => x.a).map(i => D.code.todo[i]).filter(t => !t.hand).map(t => t.fact)).size;
+        assert.match(await text('#panel .cv-say'), new RegExp(`^${fill} things? to fill in the model and ${free} checks? can be decided$`), what + ': checks that wait on something no parameter gives are not promised');
         const w = await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
         assert.ok(w[0] <= w[1] + 1, `${what}: page wider than the screen (${w[0]} > ${w[1]})`);
         assert.deepStrictEqual(errs.filter(e => !/React is not defined/.test(e)), [], what + ': no page error besides the blocked viewer');

@@ -14,7 +14,7 @@ const { snapshotTables, measureRules, ruleList, versionStates } = require(T + 's
 const { elementStates } = require(T + 'reqeval.js'), AH = require(T + 'auto_header.js');
 global.self = global; global.window = global; if (!global.crypto) global.crypto = crypto.webcrypto;
 require(path.join(BC, 'assets/vendor/vim-format.js'));
-const W = path.join(BC, 'tools/vimflex/BuildingCodeCheck/'), V = require(W + 'vim.js'), EN = require(W + 'engine.js'), P = require(W + 'presence.js'), C = require(W + 'core.js'), Q = require(W + 'paramquality.js'); require(W + 'data.js');
+const W = path.join(BC, 'tools/vimflex/BuildingCodeCheck/'), V = require(W + 'vim.js'), EN = require(W + 'engine.js'), P = require(W + 'presence.js'), C = require(W + 'core.js'), Q = require(W + 'paramquality.js'), A = require(W + 'advice.js'); require(W + 'data.js');
 (async () => {
   const b = fs.readFileSync(vim), VF = global.VimFormat;
   const doc = await VF.VimDocument.createFromBfast(new VF.BFast({ buffer: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }));
@@ -60,17 +60,18 @@ const W = path.join(BC, 'tools/vimflex/BuildingCodeCheck/'), V = require(W + 'vi
   }
 
   // --- Building code
-  const o = await C.run(cols, path.basename(vim), { OBCVim: V, OBCEngine: EN, OBCPresence: P, OBCQuality: Q, data: global.OBC_DATA }), R = o.report;
   const facts = JSON.parse(fs.readFileSync(path.join(BC, 'data/code/facts.json')));
+  const labels = Object.fromEntries(Object.entries(facts.facts).map(([k, f]) => [k, f.label]));
+  const o = await C.run(cols, path.basename(vim), { OBCVim: V, OBCEngine: EN, OBCPresence: P, OBCQuality: Q, OBCAdvice: A, labels, data: global.OBC_DATA }), R = o.report;
   const ruleIx = new Map(), rules = [], parts = {};
   const eid = i => Number(cols.elId[i]);
   for (const e of R.elements) { const p = (o.parsed.parts[e.id] || []).map(eid); const own = Number(e.id.replace('vim-', '')); parts[e.id] = { label: e.label, kind: e.kind, ids: [...new Set([...(isFinite(own) && e.kind !== 'storey' ? [own] : []), ...p])] }; }
   const results = [];
-  for (const x of R.results) { if (x.status === 'not-applicable') continue;
+  R.results.forEach((x, n) => { if (x.status === 'not-applicable') return;
     if (!ruleIx.has(x.rule)) { ruleIx.set(x.rule, rules.length); rules.push({ id: x.rule, title: x.title, plain: x.plain, article: x.source.code + ', ' + x.source.provision }); }
     const catOf = i => cols.catName[cols.elCat[i]], railRule = /guard|handrail|drop/.test([...(x.checks || []).map(c => c.fact), ...(x.missing || [])].join() + x.rule);
     const el = R.elements.find(e => e.id === x.element), only = el.kind === 'stair' && !railRule ? (o.parsed.parts[x.element] || []).filter(i => catOf(i) !== 'Railings').map(eid) : null;
-    results.push({ ...(only ? { ids: only } : {}), r: ruleIx.get(x.rule), e: x.element, s: x.status, c: (x.checks || []).map(c => [c.fact, c.test, c.required, c.actual, c.unit || '', c.ok ? 1 : 0]), m: x.missing || [] }); }
+    results.push({ ...(only ? { ids: only } : {}), r: ruleIx.get(x.rule), e: x.element, s: x.status, c: (x.checks || []).map(c => [c.fact, c.test, c.required, c.actual, c.unit || '', c.ok ? 1 : 0]), m: x.missing || [], a: o.advice.of[n] }); });
   console.log('code', JSON.stringify(R.summary));
   const n = {}; for (const x of results) n[x.s] = (n[x.s] || 0) + 1;
   for (const s of ['pass', 'fail', 'missing-info', 'not-automated']) if ((n[s] || 0) !== (R.summary[s] || 0)) throw new Error('code count ' + s);
@@ -83,7 +84,7 @@ const W = path.join(BC, 'tools/vimflex/BuildingCodeCheck/'), V = require(W + 'vi
   const firmOf = e => FW.firmOf(FIRMS, e);
   const elements = [...els.values()].map(e => [e.id, S(e.category), S(e.family), S(e.type), S(e.level), ...(FIRMS ? [firmOf(e)] : [])]);
   fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify({ building, file: path.basename(vim), ...(FIRMS ? { firms: FIRMS.firms } : {}), organized: O ? { missing: org.missing } : null, floors: org.floors, notChecked: Object.values(nc).filter(o => Object.keys(o.n).length), modelBytes: b.length, plan: planName, planVersion: F.formatVersion, exported: snap.exported, revit: snap.document.revitVersion, reqs, strings, elements, names, cats, milestones, sets: sets.map(s => s.rows),
-    code: { name: R.place.name, engine: R.engine.version, rules, results, parts, facts: fl, warnings: o.parsed.warnings } }));
+    code: { name: R.place.name, engine: R.engine.version, rules, results, parts, facts: fl, todo: o.advice.items, warnings: o.parsed.warnings } }));
   console.log(milestones.map(m => m.date + ' ' + JSON.stringify(m.lod)).join('\n'));
   console.log(milestones.map(m => `${m.id} ${m.met}/${m.required} set${m.set}`).join('  '), '\ncode', n, 'elements', elements.length, 'bytes', fs.statSync(path.join(OUT, 'data.json')).size);
   console.log('Building Story:', JSON.stringify(storyFlags)); console.log('facts', JSON.stringify(fl)); 
