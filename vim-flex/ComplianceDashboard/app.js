@@ -22,7 +22,7 @@ async function look(L){const j=++job,by=new Map();for(const[id,c]of L.colors){if
     // the selection makes the host isolate on its own a moment later, so what is shown is written after it, and once more
     const show=()=>L.whole?VimFlex.scene.visibility.showAll(at):VimFlex.scene.visibility.set({isolated:L.shown},at);
     await show();setTimeout(()=>{if(j===job) show().catch(()=>{})},450);
-    if(L.whole){if(!L.first) await VimFlex.scene.camera.frame(at)}else if(L.shown.length) await VimFlex.scene.camera.frameElements(L.shown,at)
+    if(L.whole) await VimFlex.scene.camera.frame(at);else if(L.shown.length) await VimFlex.scene.camera.frameElements(L.shown,at)
   }catch(x){note('The 3D view could not follow this selection.','warn');console.error(x)}}
 const view=window.ComplianceView.mount({look:L=>void look(L),idOf:i=>D&&D.rev[i]?String(D.rev[i]):'',levelsNote:true});
 VimFlex.scene.selection.onPick(e=>{if(!D||e.viewportId&&e.viewportId!==VP||e.element==null) return;view.select(e.element)});
