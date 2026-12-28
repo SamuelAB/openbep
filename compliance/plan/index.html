@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenBEP Execution plan dashboard</title>
-<meta name="description" content="How far each dated version of a building model is from its BIM execution plan: values filled against the target of each milestone, late values, every element type and parameter over time, and what to fill first.">
+<meta name="description" content="How far each dated version of a building model is from its BIM execution plan: what is due next, which firm is behind, which parts have missing or incorrect values, and what looks not modelled yet.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenBEP">
 <meta property="og:title" content="OpenBEP Execution plan dashboard">
@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://openbep.com/compliance/plan/">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css?v=78f818a0">
 <link rel="stylesheet" href="../../assets/icons.css?v=7bc84630">
-<link rel="stylesheet" href="plan.css?v=81af4504">
+<link rel="stylesheet" href="plan.css?v=f5789233">
 <link rel="stylesheet" href="dash.css?v=53aca21d">
 <body>
 <header class="top"><div class="in">
@@ -27,39 +27,63 @@
 </div></header>
 <main class="wrap ds" id="main">
   <h1>Execution plan dashboard</h1>
-  <p class="lede">One model, followed from version to version against its BIM execution plan: how many of the asked values are filled, which are late, and what to fill first to reach the next target.</p>
+  <p class="lede">What the BIM execution plan asks of a building model, and how far each firm is from it: what is due next, who is behind, and which parts to open in Revit.</p>
   <div class="seg-btns" id="pd-projects" role="group" aria-label="Project"></div>
   <p id="pd-msg" role="status">Loading…</p>
   <div id="pd-body" hidden>
     <div id="pd-title"></div>
+    <p id="pd-now" class="pd-now"></p>
     <div class="pd-ms" id="pd-ms" role="group" aria-label="Milestone to measure against"></div>
+    <p class="fine pd-under">Pick a milestone to measure the whole page against it. The mark on each bar is the target.</p>
+
+    <section><h2>Values filled, against the calendar</h2>
+      <div class="ds-card pd-chart"><div id="pd-chart"></div><p class="ds-key" id="pd-chart-key"></p></div></section>
+
+    <h2 class="pd-files">Model files received</h2>
+    <p class="fine">Each date is a new .vim file exported from the models. Pick one to see the page as it was that day.</p>
     <div id="pd-strip"></div>
     <div id="pd-figs" class="ds-figs"></div>
     <p class="fine" id="pd-story"></p>
 
-    <section><h2>Values filled, against the calendar</h2>
-      <p class="fine">Each diamond is the share the plan asks for on that date.</p>
-      <div class="ds-card pd-chart" id="pd-chart"></div></section>
+    <section><h2 id="pd-h-firm">Firms</h2>
+      <p class="fine" id="pd-firm-lead"></p>
+      <p id="pd-filter" class="pd-filter" role="status"></p>
+      <ul class="pd-firms" id="pd-firms"></ul>
+      <p class="fine" id="pd-firm-note"></p></section>
 
-    <section><h2>Where the values are missing</h2>
+    <section id="pd-where"><h2>What is missing, and where</h2>
+      <p class="fine">Pick an element type, then a parameter, down to the family, the type and the Revit ID. The plan follows, and you can start from a part on the plan too.</p>
       <div class="ds-two">
         <div class="ds-card ds-planbox"><div class="ds-levels" id="pd-levels" role="group" aria-label="Level"></div><div id="pd-plan"></div><p class="ds-key" id="pd-key"></p></div>
         <div class="ds-card" id="pd-part"></div>
-      </div></section>
+      </div>
+      <p class="fine">Placeholder: text such as TBD or Default that stands in for a value. Incorrect: a real entry that the plan does not accept, such as a word outside its list or text where a number is needed.</p></section>
 
     <section><h2 id="pd-h-gain">What to fill first</h2>
-      <p class="fine">Parameters with the most missing values first. The mark on each bar is the target.</p>
+      <p class="fine" id="pd-gain-lead"></p>
       <div id="pd-gain"></div></section>
 
-    <section><h2>Every value, version by version</h2>
-      <p class="fine">The share of the asked values that are filled. Open a row to see what it is made of.</p>
+    <section><h2>What looks not modelled yet</h2>
+      <p class="fine">The shares above only count parts that exist. This looks for what is absent.</p>
+      <div id="pd-none" class="pd-none"></div>
+      <div id="pd-rooms"><div class="pd-roomby" id="pd-room-by" role="group" aria-label="What to look for in the rooms"></div>
+      <div class="ds-two">
+        <div class="ds-card"><div class="ds-levels" id="pd-room-levels" role="group" aria-label="Level"></div><div id="pd-room-plan"></div><p class="ds-key"><span><i class="lack"></i>none found in this room</span><span><i class="has"></i>found</span></p></div>
+        <div class="ds-card" id="pd-room-list"></div>
+      </div></div>
+      <h3 class="pd-sub">Number of parts in each file</h3>
+      <p class="fine">A number that stops growing long before the milestone, or stays at none, is worth a call to the firm. The level of detail is what the plan asks by the milestone picked above; whether the shapes themselves are detailed enough is not measured.</p>
+      <div id="pd-count"></div></section>
+
+    <section><h2>Every value, file by file</h2>
+      <p class="fine">The share of the asked values that are filled. Open a row to see what it is made of, or click a share to see the parts behind it.</p>
       <div class="ds-bar"><div class="seg-btns" id="pd-by" role="group" aria-label="Group by"><button type="button" data-b="type">By element type</button><button type="button" data-b="param">By parameter</button><button type="button" data-b="check">By use</button></div>
       <p class="ds-key" id="pd-ramp2"></p></div>
       <div id="pd-grid"></div><p class="fine" id="pd-done"></p></section>
 
+    <section><h2>Is each model file in order?</h2><p class="fine" id="pd-rules-lead"></p><div id="pd-rules" class="pd-rules"></div></section>
     <section><h2>Milestones in the plan</h2><p class="fine" id="pd-old"></p><div id="pd-plan-sum"></div></section>
-    <section><h2>Rules for the model itself</h2><p class="fine">Counted in each version, against the limit set in the plan.</p><div id="pd-rules"></div></section>
-    <p class="fine" style="margin-top:40px">The building code side of the same versions, with the code summary for the address: <a id="pd-code" href="https://openbuildingcode.ca/dashboard">building code dashboard</a>. Plans: <a href="requirements/walkup.json">eight homes</a>, <a href="requirements/triplex.json">three homes</a>, exported from the BEP Builder. A value counts as filled when it fits the plan's own rule for that parameter; “TBD” and “Default” do not.</p>
+    <p class="fine" style="margin-top:40px">The building code side of the same models, with the code summary for the address: <a id="pd-code" href="https://openbuildingcode.ca/dashboard">building code dashboard</a>. Plans of the two Montréal buildings: <a href="requirements/walkup.json">eight homes</a>, <a href="requirements/triplex.json">three homes</a>, exported from the BEP Builder. A value counts as filled when it fits the plan’s own rule for that parameter.</p>
   </div>
 </main>
 <script src="../../assets/langlinks.js" defer></script>
