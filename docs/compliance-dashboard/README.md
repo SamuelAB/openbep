@@ -98,7 +98,7 @@ With it, every score splits by firm, and the project is on target only when all 
 
 ## Where the code comes from
 
-- `engine/reqeval.js`, `snapshots_to_series.js`, `read_plan.js`, `auto_header.js`, `vim_snapshot.js`: copies of OpenBEP's `compliance/tools/`.
+- `engine/reqeval.js`, `snapshots_to_series.js`, `read_plan.js`, `auto_header.js`, `room_check.js`, `vim_snapshot.js`: copies of OpenBEP's `compliance/tools/`.
 - `engine/code-*.js`: copies of Open Building Code's `tools/vimflex/BuildingCodeCheck/`. Code MIT, rules and data CC BY 4.0.
 
 Change those at the source, then copy them again.

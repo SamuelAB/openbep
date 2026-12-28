@@ -28,6 +28,9 @@ export async function openFile(q, path) {
   }
   const lt = file.byName.get("Vim.Level"), ec = lt && lt.columns.find((c) => c.name === "Elevation");
   out.elevation = ec ? Array.from((await readRows(read, lt, 0, lt.rowCount, [ec.raw])).cols[ec.raw]) : [];
+  // room areas as the file has them, in square feet
+  const rt = file.byName.get("Vim.Room"), rc = rt && rt.columns.find((c) => c.name === "Area");
+  out.roomArea = rc ? Array.from((await readRows(read, rt, 0, rt.rowCount, [rc.raw])).cols[rc.raw]) : [];
   return out;
 }
 /** An error whose text is written for the person at the screen; any other error only goes to the console. */
@@ -41,10 +44,11 @@ export async function readTables(q, plan, norm, readPlan, say, links) {
   // level heights as the file has them: Flex's table rounds them
   T.element = placed(await rowsOf(q, 'SELECT "index", id AS revitId, uniqueId, name, familyName, categoryIndex, levelIndex, worksetIndex, bimDocumentIndex FROM Elements ORDER BY "index"'));
   sameRows(T.element.length, links.element.n, "elements");
-  for (const e of T.element) { e.id = e.index; if (e.familyName === "<unknown>") e.familyName = ""; for (const k of ["Category", "Level", "Workset", "BimDocument"]) if (links.element[k]) e[k.toLowerCase().replace("bimdocument", "bimDocument") + "Index"] = links.element[k][e.index]; }
+  for (const e of T.element) { e.id = e.index; if (e.familyName === "<unknown>") e.familyName = ""; for (const k of ["Category", "Level", "Workset", "Room", "BimDocument"]) if (links.element[k]) e[k.toLowerCase().replace("bimdocument", "bimDocument") + "Index"] = links.element[k][e.index]; }
   for (const [k, t] of Object.entries(small)) T[k] = placed(await rowsOf(q, "SELECT * FROM " + t + ' ORDER BY "index"'));
   for (const c of T.category) if (c.builtInCategory && !/^OST_/.test(c.builtInCategory)) c.builtInCategory = "OST_" + c.builtInCategory;
   if (links.elevation.length === T.level.length) T.level.forEach((l, i) => { l.elevation = links.elevation[i]; });
+  if (plan.requiredRooms) { T.room = placed(await rowsOf(q, 'SELECT * FROM Rooms ORDER BY "index"')); if (links.roomArea.length === T.room.length) T.room.forEach((r, i) => { r.area = links.roomArea[i]; }); }
   for (const d of T.bimDocument) { d.isWorkshared = yes(d.isWorkshared); d.isLinked = yes(d.isLinked); }
   for (const f of T.family) f.isInPlace = yes(f.isInPlace);
   for (const g of T.grid) for (const k of ["startPoint", "endPoint"]) for (const a of ["x", "y"]) g[k + "_" + a.toUpperCase()] = g[k + "_" + a];

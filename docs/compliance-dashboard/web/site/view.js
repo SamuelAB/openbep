@@ -43,6 +43,8 @@
 //                                             own: such an item has its own text to show.
 //     D.code.skipped (text), D.organized, D.code.place          as VIM Flex writes them. D.floors may be names or { name } objects.
 //
+//     D.milestones[i].rooms                   optional. The required rooms against the model at that milestone: what roomCheck returns
+//                                             (compliance/tools/room_check.js), with the index of the firm in `firm` and in each contents entry.
 //     D.versions = [...]                      optional. Earlier files of the same model, oldest first (see versionOf at the end of this file).
 //
 //   CSS: view.css uses variables only. The host defines
@@ -85,7 +87,7 @@ const mark = (shape, state) => `<svg class="cv-mk cv-c-${state}" viewBox="0 0 12
 const shareMark = t => mark(t === 'late' ? 'late' : t === 'met' ? 'full' : t === 'none' ? 'dash' : 'half', t);
 const STATUS = { fail: ['fail', 'Failed', 'cross'], 'missing-info': ['info', 'Needs information', 'diamond'], pass: ['pass', 'Passed', 'check'], 'not-automated': ['hand', 'Check by hand', 'square'] };
 const RANK = ['fail', 'missing-info', 'not-automated', 'pass'];
-const BY = [['next', 'Overview'], ['category', 'Category'], ['level', 'Level'], ['param', 'Parameter'], ['time', 'Milestones'], ['rules', 'Rules'], ['versions', 'Versions']];
+const BY = [['next', 'Overview'], ['category', 'Category'], ['level', 'Level'], ['param', 'Parameter'], ['rooms', 'Rooms'], ['time', 'Milestones'], ['rules', 'Rules'], ['versions', 'Versions']];
 const KIND = { category: 'Category', level: 'Level', firm: 'Firm', param: 'Parameter' };
 
 function mount(host) {
@@ -326,6 +328,26 @@ function mount(host) {
   function rules() { const m = M(), r = m.rules || [], n = r.filter(x => x.pass).length, u = r.filter(x => x.pass === null).length;
     return `<p class="cv-lead">${n} of ${many(r.length, 'model rule')} pass${u ? ', ' + u + ' not measured' : ''}.</p>` + r.map((r, i) => { const k = r.pass === null ? ['dash', 'none', 'Not measured'] : r.pass ? ['check', 'pass', 'Pass'] : ['cross', 'fail', 'Fail'], b = r.ids && r.ids.length && !r.pass;
       return `<${b ? 'button type="button" data-rule="' + i + '" aria-pressed="' + !!(pick && pick.rule === i) + '"' : 'div'} class="cv-row">${mark(k[0], k[1])}<span class="cv-t">${esc(r.label)}<small>${r.pass === null ? esc(r.why) : fmt(r.value) + (r.unit ? ' ' + r.unit : '') + ', ' + esc(r.limit)}</small></span><span class="cv-v cv-w">${k[2]}</span></${b ? 'button' : 'div'}>` + (b && pick && pick.rule === i ? copyBtn(r.ids, 'The elements that break this rule') : ''); }).join(''); }
+  // The rooms the plan requires against the rooms in the model (engine/room_check.js), missing rooms first.
+  function roomsPanel() { const R = M().rooms, kind = c => c.name.toLowerCase(), firm = i => { const f = firms(); return f && i != null && f[i] ? f[i].code : ''; };
+    if (R.state === 'not-read') return '<p class="cv-empty">This model file was read without its rooms, so the list of required rooms was not checked.</p>';
+    if (R.state === 'no-rooms') return `<p class="cv-empty">The plan requires ${many(R.required, 'room')}, but this file has no rooms. Open the model that holds them.</p>`;
+    const C = R.contents, all = R.lines.flatMap(l => l.rooms.map(r => ({ l, r }))), line = l => [l.number, l.level].filter(Boolean).join(', ');
+    const row = ({ r }, note, value) => { const t = `<span class="cv-t">${esc([r.number, r.name].filter(Boolean).join(' '))}<small>${esc([r.level, note].filter(Boolean).join(', '))}</small></span><span class="cv-v cv-w">${value}</span>`; return nameOf(r.id) ? `<button type="button" class="cv-row cv-two" data-el="${r.id}">${t}</button>` : `<div class="cv-row cv-two">${t}</div>`; };
+    const by = f => f ? ` <small>${esc(f)}</small>` : '', part = (title, f, rows) => rows.length ? `<h3>${title}${by(f)}</h3>` + rows.join('') : '';
+    let h = `<p class="cv-say"><b>${fmt(R.found)} of ${many(R.required, 'required room')} found</b></p><p class="cv-lead">${R.missing || R.small || R.short ? [R.missing && many(R.missing, 'room') + ' missing', R.small && fmt(R.small) + ' too small', R.short && fmt(R.short) + ' without everything asked for'].filter(Boolean).join(', ') + '.' : 'Every room has what the plan asks for at this milestone.'}</p>`;
+    h += part('Missing from the model', firm(R.firm), R.lines.filter(l => l.missing).map(l => `<div class="cv-row">${mark('ring', 'far')}<span class="cv-t">${esc(l.name)}${line(l) ? `<small>${esc(line(l))}</small>` : ''}</span><span class="cv-v">${l.count > 1 ? `${fmt(l.missing)} of ${fmt(l.count)}` : 'Missing'}</span></div>`));
+    h += part('Too small', firm(R.firm), all.filter(x => x.r.small).map(x => row(x, `at least ${fmt(x.l.areaMin)} m²`, `${fmt(x.r.area)} m²`)));
+    for (const [id, c] of Object.entries(C)) h += part('Short of ' + kind(c), firm(c.firm), all.filter(x => (x.r.short || []).some(s => s.type === id)).map(x => { const s = x.r.short.find(s => s.type === id); return row(x, '', `${fmt(s.has)} of ${fmt(s.min)}`); }));
+    const notes = [];
+    for (const c of Object.values(C)) { if (c.state === 'silent') notes.push(`The model does not say which rooms its ${kind(c)} are in, so they were not checked.`);
+      else if (c.state === 'none') notes.push(`This file has no ${kind(c)}. If another firm models them, open the file that holds them.`);
+      else if (c.inRoom < c.total) notes.push(`${fmt(c.total - c.inRoom)} of ${fmt(c.total)} ${kind(c)} are in no room, so they count for none.`); }
+    if (!R.areas) notes.push('The model gives no room areas, so minimum areas were not checked.');
+    else if (all.some(x => x.r.noArea)) notes.push(`${many(all.filter(x => x.r.noArea).length, 'room')} found without an area. In Revit, a room has none until walls enclose it.`);
+    if (R.unknownLevels.length) notes.push(`The model has no level named ${R.unknownLevels.join(', ')}. Use the same level names in the plan and the model.`);
+    if (R.extra.length) notes.push(`${many(R.extra.length, 'room')} in the model ${R.extra.length === 1 ? 'is' : 'are'} not on the list.`);
+    return h + (notes.length ? '<h3>About this check</h3>' + notes.map(n => `<p class="cv-empty">${esc(n)}</p>`).join('') : ''); }
   function notCounted(m) { const l = (D.notChecked || []).filter(x => x.n[m.id]);
     return l.length ? `<h3>Asked for, not counted</h3><p class="cv-lead">No single Revit parameter holds these, so the check leaves them out.</p>` + l.map(x => `<div class="cv-row">${mark('dash', 'none')}<span class="cv-t">${esc(x.label)}<small>${esc(x.revit ? 'In Revit: ' + x.revit : 'No Revit parameter holds it')}</small></span><span class="cv-v cv-w">${many(x.n[m.id], 'element')}</span></div>`).join('') : ''; }
   // Where you are, from the whole to the part; every step but the last goes back to it.
@@ -351,10 +373,11 @@ function mount(host) {
     if (pick && !pick.ids) return groupPage();
     let h = `<h2>${esc(m.name)}</h2><p class="cv-kick">${[m.date ? 'Due ' + day(m.date) + (w[0] ? ', ' + (w[1] ? '<b class="cv-late">' + mark('late', 'late') + w[0] + '</b>' : w[0]) : '') : '', lodOf(m) ? 'LOD ' + lodOf(m) : ''].filter(Boolean).join('. ')}</p>` +
       (m.required ? projectHeadline() : '<p class="cv-lead">Nothing is required of this model at this milestone.</p>');
-    h += `<div class="cv-seg" role="group" aria-label="List by">${BY.filter(([k]) => k !== 'versions' || versions()).map(([k, t]) => `<button type="button" data-by="${k}" aria-pressed="${by === k}">${t}</button>`).join('')}</div>`;
+    h += `<div class="cv-seg" role="group" aria-label="List by">${BY.filter(([k]) => k === 'versions' ? versions() : k !== 'rooms' || m.rooms).map(([k, t]) => `<button type="button" data-by="${k}" aria-pressed="${by === k}">${t}</button>`).join('')}</div>`;
     if (by === 'next') return h + overview();
     if (by === 'time') return h + matrix();
     if (by === 'rules') return h + rules();
+    if (by === 'rooms' && m.rooms) return h + (isOld() ? '<p class="cv-empty">The rooms are checked in the latest version only.</p>' : roomsPanel());
     if (by === 'versions') return h + versionsPanel();
     let l = agg(by), cut = 0; const s = short(m.met, m.required, m.target);
     if (by === 'category') l = shortFirst(l, m.target);

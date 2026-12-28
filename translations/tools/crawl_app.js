@@ -44,6 +44,12 @@ await walk();
 // Terrain hand-back: each choice, then the plan text.
 { const g = async i => { await page.locator(`#steps [data-step="${i}"]`).click(); await page.waitForTimeout(150); await openAll(); await page.waitForTimeout(150); };
   for (const l of ['', 'none', 'site', 'changed']) { await g(8); await page.selectOption('#i-tout', l); await page.waitForTimeout(150); await openAll(); await g(13); } }
+// Required rooms: a spreadsheet with a column to choose, one it cannot read, then the list and the plan text.
+{ const g = async i => { await page.locator(`#steps [data-step="${i}"]`).click(); await page.waitForTimeout(150); await openAll(); await page.waitForTimeout(150); };
+  const load = async (name, text) => { await page.setInputFiles('#roomFile', { name, mimeType: 'text/csv', buffer: Buffer.from(text) }); await page.waitForTimeout(250); await openAll(); };
+  await g(9); await load('book.xlsx', 'PK'); await load('empty.csv', 'x'); await load('names.csv', 'RM-1,Level\nOffice,Level 1\n');
+  await load('rooms.csv', 'Room,Level,Area,Lights\nOffice,Level 1,12,2\n,Level 1,9,1\n'); await page.click('#roomImpAdd'); await page.waitForTimeout(150); await openAll();
+  await load('rooms.csv', 'Room\n,\nStore,\n'); await g(13); }
 for (const [k, w, fr] of await page.evaluate(() => window.__canbimStrings())) if (!seen.has(k)) seen.set(k, [w, fr]);
 await page.selectOption('#langSel', 'fr', { force: true });
 await walk();

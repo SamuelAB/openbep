@@ -11,10 +11,11 @@ if (FIRMS && FW.problem(FIRMS)) throw new Error(FW.problem(FIRMS));
 const [vim, reqFile, OB, BC, building, planName, orgFile] = process.argv.slice(2);
 const T = path.join(OB, 'compliance/tools/');
 const { snapshotTables, measureRules, ruleList, versionStates } = require(T + 'snapshots_to_series.js');
-const { elementStates } = require(T + 'reqeval.js'), AH = require(T + 'auto_header.js');
+const { elementStates } = require(T + 'reqeval.js'), AH = require(T + 'auto_header.js'), { roomCheck } = require(T + 'room_check.js');
 global.self = global; global.window = global; if (!global.crypto) global.crypto = crypto.webcrypto;
 require(path.join(BC, 'assets/vendor/vim-format.js'));
 const W = path.join(BC, 'tools/vimflex/BuildingCodeCheck/'), V = require(W + 'vim.js'), EN = require(W + 'engine.js'), P = require(W + 'presence.js'), C = require(W + 'core.js'), Q = require(W + 'paramquality.js'), A = require(W + 'advice.js'); require(W + 'data.js');
+const withFirms = R => { if (R && FIRMS) { const of = category => FW.firmOf(FIRMS, { category, family: '', type: '' }); R.firm = of('Rooms'); for (const c of Object.values(R.contents || {})) c.firm = of(c.category); } return R; };
 (async () => {
   const b = fs.readFileSync(vim), VF = global.VimFormat;
   const doc = await VF.VimDocument.createFromBfast(new VF.BFast({ buffer: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }));
@@ -56,7 +57,7 @@ const W = path.join(BC, 'tools/vimflex/BuildingCodeCheck/'), V = require(W + 'vi
       ids: r.id === 'no-identical-instances' ? snap.model.identicalInstances : r.id === 'elements-on-level' ? snap.elements.filter(e => e.level !== undefined && !e.level).map(e => e.id) : [] }));
     const key = JSON.stringify([...rows]); let si = sets.findIndex(s => s.key === key); if (si < 0) { si = sets.length; sets.push({ key, rows: Object.fromEntries(rows) }); }
     const chk = versionStates(F, [snap], m.id).filter(x => x.state !== 'none'); if (chk.length !== required + skipped) throw new Error('count mismatch ' + m.id);
-    milestones.push({ id: m.id, name: m.name, date: m.date || null, lod, target: m.targetPercent, met, required, set: si, rules });
+    milestones.push({ id: m.id, name: m.name, date: m.date || null, lod, target: m.targetPercent, met, required, set: si, rules, ...(F.requiredRooms ? { rooms: withFirms(roomCheck(F, [snap], m.id)) } : {}) });
   }
 
   // --- Building code
