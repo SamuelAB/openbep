@@ -34,8 +34,9 @@
 //
 //   D, beyond what the page had before:
 //     D.firms = [{ code, name }]              optional. Then each D.elements row may carry a sixth item: the index of its firm.
-//     D.code.todo = [{ fact, text, param, hand }]   what to do, from the building code check (engine/code-advice.js); each D.code.results row lists its
+//     D.code.todo = [{ fact, text, param, hand, own }]   what to do, from the building code check (engine/code-advice.js); each D.code.results row lists its
 //                                             own in `a`, by index. hand: the check cannot read the fact from the model, so no parameter will decide it.
+//                                             own: such an item has its own text to show.
 //     D.code.skipped (text), D.organized, D.code.place          as VIM Flex writes them. D.floors may be names or { name } objects.
 //
 //   CSS: view.css uses variables only. The host defines
@@ -155,7 +156,7 @@ function mount(host) {
   const todoOf = x => (x.a || []).map(i => D.code.todo[i]);
   // What to do about some results: each piece of advice once, then in one line what has to be checked by hand. `only`: for one fact.
   function fix(list, only) { const n = new Map(), all = list.length; for (const x of list) for (const a of todoOf(x)) if (!only || a.fact === only) n.set(a, (n.get(a) || 0) + 1);
-    if (!n.size) return ''; const fill = [...n].filter(([a]) => !a.hand), hand = [...n.keys()].filter(a => a.hand);
+    if (!n.size) return ''; const fill = [...n].filter(([a]) => !a.hand || a.own), hand = [...n.keys()].filter(a => a.hand && !a.own);
     return `<div class="cv-fix"><b>What to do</b>${fill.map(([a, k]) => `<p>${only && fill.length > 1 ? `<i>${fmt(k)} of ${many(all, 'check')}.</i> ` : ''}${brk(a.text)}</p>`).join('')}${hand.length ? `<p>Check by hand: ${esc(hand.map(a => lower(D.code.facts[a.fact])).join('; '))}. The check cannot read ${hand.length === 1 ? 'this' : 'these'} from the model yet, so no parameter will decide ${hand.length === 1 ? 'it' : 'them'}.</p>` : ''}</div>`; }
   function facts() { const F = new Map();
     D.code.results.forEach((x, i) => { if (x.s === 'missing-info') for (const k of x.m) { if (!F.has(k)) F.set(k, { k, t: D.code.facts[k], p: '', hand: false, l: [], n: new Set(), ids: new Set() }); const f = F.get(k), a = todoOf(x).find(a => a.fact === k); f.n.add(i); f.l.push(x); if (a) { f.p = f.p || a.param; f.hand = a.hand; } const p = D.code.parts[x.e]; if (p.kind !== 'storey' && p.kind !== 'home') for (const id of x.ids || p.ids) if (id >= 0) f.ids.add(id); } });
@@ -165,7 +166,7 @@ function mount(host) {
   const val = (v, u) => v === true ? 'yes' : v === false ? 'no' : v == null ? 'not known' : typeof v === 'object' ? Object.values(v).join(' to ') : (typeof v === 'number' ? fmt(v) : v) + (u && !/alarms|storeys/.test(u) ? ' ' + u : '');
   const lower = t => String(t).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase());
   const need = { min: 'needs at least', max: 'needs at most', equals: 'needs' };
-  const line = c => c[1] === 'equals' && c[2] === true && c[3] === false ? `Not so in this model: ${lower(D.code.facts[c[0]])}` : `${D.code.facts[c[0]]}: ${val(c[3], c[4])}, ${need[c[1]] || 'needs'} ${val(c[2], c[4])}`;
+  const line = c => c[1] === 'equals' && c[2] === true && c[3] === false ? `The code asks for this, and the model does not show it: ${lower(D.code.facts[c[0]])}` : `${D.code.facts[c[0]]}: ${val(c[3], c[4])}, ${need[c[1]] || 'needs'} ${val(c[2], c[4])}`;
   function why(x) {
     if (x.s === 'missing-info') return 'Missing: ' + x.m.map(f => D.code.facts[f].toLowerCase()).join('; ');
     if (x.s === 'not-automated') return 'A person has to look at this one.';
