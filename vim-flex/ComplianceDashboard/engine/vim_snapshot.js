@@ -100,6 +100,11 @@ async function vimSnapshots(doc, F, opt = {}) {
   for (const v of T.view) if (v.viewType === 'ThreeD') { const e = E[v.elementIndex]; (e ? docOf(e) : docs[0]).model.views3d.push((e && e.name) || String(v.title || '').replace(/^3D View:\s*/, '')); }
   for (const f of T.family) if (f.isInPlace) { const e = E[f.elementIndex]; (e ? docOf(e) : docs[0]).model.inPlaceFamilies++; }
 
+  // Revit 2027's exporter writes a second document that repeats the rooms of the first (same unique ids). An element is
+  // kept once, in the document that holds the most elements, so a room is not counted twice.
+  const seen = new Set();
+  for (const x of docs.slice().sort((a, b) => b.elements.length - a.elements.length)) x.elements = x.elements.filter(e => !e.uniqueId || (!seen.has(e.uniqueId) && seen.add(e.uniqueId)));
+
   const plan = { name: F.plan.name, fingerprint: F.plan.fingerprint };
   return docs.filter(x => x.elements.length).map(x => ({
     format: 'openbep-model-snapshot', formatVersion: '0.1',

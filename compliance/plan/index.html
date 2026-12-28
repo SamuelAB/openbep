@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenBEP Execution plan dashboard</title>
+<meta name="description" content="How far each dated version of a building model is from its BIM execution plan: values filled against the target of each milestone, late values, every element type and parameter over time, and what to fill first.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenBEP">
+<meta property="og:title" content="OpenBEP Execution plan dashboard">
+<meta property="og:url" content="https://openbep.com/compliance/plan/">
+<link rel="canonical" href="https://openbep.com/compliance/plan/">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css?v=78f818a0">
+<link rel="stylesheet" href="plan.css?v=247db090">
+<link rel="stylesheet" href="dash.css?v=53aca21d">
+<body>
+<header class="top"><div class="in">
+  <a class="home" href="../../" title="OpenBEP home">OpenBEP</a>
+  <nav aria-label="OpenBEP pages">
+    <a href="../../">Home</a>
+    <a href="../../app/bep-builder.html">BEP Builder</a>
+    <a href="../">Compliance over time</a>
+    <a href="./" aria-current="page">Execution plan dashboard</a>
+    <a href="../check/">Check your own models</a>
+    <a href="../../names/">Naming standards</a>
+  </nav>
+</div></header>
+<main class="wrap ds" id="main">
+  <h1>Execution plan dashboard</h1>
+  <p class="lede">One model, followed from version to version against its BIM execution plan: how many of the asked values are filled, which are late, and what to fill first to reach the next target.</p>
+  <div class="seg-btns" id="pd-projects" role="group" aria-label="Project"></div>
+  <p id="pd-msg" role="status">Loading…</p>
+  <div id="pd-body" hidden>
+    <div id="pd-title"></div>
+    <div class="pd-ms" id="pd-ms" role="group" aria-label="Milestone to measure against"></div>
+    <div id="pd-strip"></div>
+    <div id="pd-figs" class="ds-figs"></div>
+    <p class="fine" id="pd-story"></p>
+
+    <section><h2>Values filled, against the calendar</h2>
+      <p class="fine">Each diamond is the share the plan asks for on that date.</p>
+      <div class="ds-card pd-chart" id="pd-chart"></div></section>
+
+    <section><h2>Where the values are missing</h2>
+      <div class="ds-two">
+        <div class="ds-card ds-planbox"><div class="ds-levels" id="pd-levels" role="group" aria-label="Level"></div><div id="pd-plan"></div><p class="ds-key" id="pd-key"></p></div>
+        <div class="ds-card" id="pd-part"></div>
+      </div></section>
+
+    <section><h2 id="pd-h-gain">What to fill first</h2>
+      <p class="fine">Parameters with the most missing values first. The mark on each bar is the target.</p>
+      <div id="pd-gain"></div></section>
+
+    <section><h2>Every value, version by version</h2>
+      <p class="fine">The share of the asked values that are filled. Open a row to see what it is made of.</p>
+      <div class="ds-bar"><div class="seg-btns" id="pd-by" role="group" aria-label="Group by"><button type="button" data-b="type">By element type</button><button type="button" data-b="param">By parameter</button><button type="button" data-b="check">By use</button></div>
+      <p class="ds-key" id="pd-ramp2"></p></div>
+      <div id="pd-grid"></div><p class="fine" id="pd-done"></p></section>
+
+    <section><h2>Milestones in the plan</h2><p class="fine" id="pd-old"></p><div id="pd-plan-sum"></div></section>
+    <section><h2>Rules for the model itself</h2><p class="fine">Counted in each version, against the limit set in the plan.</p><div id="pd-rules"></div></section>
+    <p class="fine" style="margin-top:40px">The building code side of the same versions, with the code summary for the address: <a id="pd-code" href="https://openbuildingcode.ca/dashboard">building code dashboard</a>. Plans: <a href="requirements/walkup.json">eight homes</a>, <a href="requirements/triplex.json">three homes</a>, exported from the BEP Builder. A value counts as filled when it fits the plan's own rule for that parameter; “TBD” and “Default” do not.</p>
+  </div>
+</main>
+<script src="../../assets/langlinks.js" defer></script>
+<script src="dash.js"></script>
+<script src="plan.js"></script>
+</body>
+</html>

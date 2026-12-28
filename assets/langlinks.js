@@ -33,6 +33,7 @@
     'compliance/':{q:['en','fr','ja']},
     'compliance/model/':{q:['en','fr','ja']},
     'compliance/check/':{q:['en','fr','ja']},
+    'compliance/plan/':{f:['en']},
     'compliance/vim-flex/':{f:['en']},
     'training/':{f:['en','fr','ja']},
     'one-model/':{f:['en','fr','ja']},
