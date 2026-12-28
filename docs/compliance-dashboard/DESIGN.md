@@ -38,7 +38,9 @@ A plan asks for more at each milestone, so one score means nothing without a dat
 ## Building code tab
 
 - Opens on **Failed** when a check failed, otherwise on **Needs information**.
-- In Needs information, the first list is the missing facts, sorted by how many checks each would decide ("14 things to fill in the model would decide 29 checks"). It names the parameter to fill where there is one.
+- In Needs information, the first list is the missing facts, sorted by how many checks wait on each. It names the parameter to fill in where there is one.
+- Facts that the check cannot read from the model at all are a second list, **To check by hand**. They are never counted as something to fill in, because no parameter would decide them.
+- **What to do** is under every failed check, and under a missing fact, a check or an element once it is opened: what to change in the design, or which parameter to fill in and where. The words come from the check itself (`engine/code-advice.js`), not from the screen.
 - Under it, the same checks by rule, with the article number, the rule in plain words, the measured value and the value needed.
 - A guard rule lights the railing, not the whole stair.
 

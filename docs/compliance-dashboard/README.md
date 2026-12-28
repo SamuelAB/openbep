@@ -79,6 +79,7 @@ With it, every score splits by firm, and the project is on target only when all 
 - The building code check runs on models of up to 20,000 elements. Part 9 is for houses and small buildings.
 - Rules that no single Revit parameter can answer are listed as "Asked for, not counted". They do not lower the score.
 - The building code reader knows Revit's English parameter names only.
+- The building code check cannot read some facts from a `.vim` file yet, such as ceiling heights. They are listed under **To check by hand**.
 - This version was tested against a stand-in for VIM Flex (`vim-flex/test/test_dashboard_flex.js`). The version it comes from ran in VIM Flex 1.5.9.1.
 - Doors are drawn on the floor plan without their swing: the `.vim` file does not say which way they open.
 

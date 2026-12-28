@@ -74,13 +74,13 @@ async function codeCheck(q, org, fileName, say, links) {
   const cols = await readCodeColumns(q, window.OBCFlex, links);
   cols.elLevel = cols.elLevel.map((l, e) => (org.levelOf.has(e) ? org.levelOf.get(e) : l));
   cols.pEl.forEach((e, i) => { if (org.dropped.has(e) && cols.dName[cols.pDesc[i]] === "Building Story") cols.pVal[i] = "0|No"; });
-  const o = await window.OBCFlex.run(cols, fileName, { OBCVim: window.OBCVim, OBCEngine: window.OBCEngine, OBCPresence: window.OBCPresence, OBCQuality: window.OBCQuality, data: window.OBC_DATA }), R = o.report;
+  const o = await window.OBCFlex.run(cols, fileName, { OBCVim: window.OBCVim, OBCEngine: window.OBCEngine, OBCPresence: window.OBCPresence, OBCQuality: window.OBCQuality, OBCAdvice: window.OBCAdvice, labels: window.OBC_FACTS, data: window.OBC_DATA }), R = o.report;
   const parts = {}, ruleIx = new Map(), rules = [], results = [], catOf = (i) => cols.catName[cols.elCat[i]];
   for (const e of R.elements) { const own = Number(e.id.replace("vim-", "")); parts[e.id] = { label: e.label, kind: e.kind, ids: [...new Set([...(isFinite(own) && e.kind !== "storey" ? [own] : []), ...(o.parsed.parts[e.id] || [])])] }; }
-  for (const x of R.results) { if (x.status === "not-applicable") continue;
+  R.results.forEach((x, n) => { if (x.status === "not-applicable") return;
     if (!ruleIx.has(x.rule)) { ruleIx.set(x.rule, rules.length); rules.push({ title: x.title, plain: x.plain, article: x.source.code + ", " + x.source.provision }); }
     const rail = /guard|handrail|drop/.test([...(x.checks || []).map((c) => c.fact), ...(x.missing || [])].join() + x.rule), el = R.elements.find((e) => e.id === x.element);
-    results.push({ ...(el.kind === "stair" && !rail ? { ids: (o.parsed.parts[x.element] || []).filter((i) => catOf(i) !== "Railings") } : {}), r: ruleIx.get(x.rule), e: x.element, s: x.status, c: (x.checks || []).map((c) => [c.fact, c.test, c.required, c.actual, c.unit || "", c.ok ? 1 : 0]), m: x.missing || [] }); }
+    results.push({ ...(el.kind === "stair" && !rail ? { ids: (o.parsed.parts[x.element] || []).filter((i) => catOf(i) !== "Railings") } : {}), r: ruleIx.get(x.rule), e: x.element, s: x.status, c: (x.checks || []).map((c) => [c.fact, c.test, c.required, c.actual, c.unit || "", c.ok ? 1 : 0]), m: x.missing || [], a: o.advice.of[n] }); });
   const facts = {}; for (const x of results) for (const k of [...x.c.map((c) => c[0]), ...x.m]) facts[k] = window.OBC_FACTS[k] || k;
-  return { place: R.place.name, rules, results, parts, facts, warnings: [...o.notes, ...(o.parsed.warnings || [])] };
+  return { place: R.place.name, rules, results, parts, facts, todo: o.advice.items, warnings: [...o.notes, ...(o.parsed.warnings || [])] };
 }
