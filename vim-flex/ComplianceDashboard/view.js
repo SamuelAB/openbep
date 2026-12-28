@@ -500,6 +500,7 @@ function makePlan(box, onPick, nameOf) {
       else if (!L.whole) { const n = counts(L); if (!n[fi]) { const best = n.indexOf(Math.max(...n)); if (n[best]) want = best; else if (L.shown.length) note.textContent = 'None of these elements is on a floor plan.'; } }
     }
     if (!note.textContent && !L.whole && L.el == null) { const off = L.shown.filter(id => !keys.some(s => s.has(id))).length; if (off) note.textContent = `${many(off, 'element')} on no floor plan: no level cuts through ${off === 1 ? 'it' : 'them'}.`; }
+    if (!note.textContent && P.units && P.units !== 1) note.textContent = 'This file gives its level heights in the wrong unit. The floor plans use heights corrected from the elements on each level.';
     if (want !== fi) { floor(want); moved = false; }
     levelBar(L); showOver();
     for (const [k, list] of nodes) { const st = L.colors.get(k), cls = (st ? ' cv-st-' + st : '') + (!L.whole && !shown.has(k) ? ' cv-ghost' : '') + (k === L.el ? ' cv-sel' : '');

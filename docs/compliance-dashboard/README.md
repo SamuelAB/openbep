@@ -80,7 +80,8 @@ With it, every score splits by firm, and the project is on target only when all 
 - Rules that no single Revit parameter can answer are listed as "Asked for, not counted". They do not lower the score.
 - The building code reader knows Revit's English parameter names only.
 - The building code check cannot read some facts from a `.vim` file yet, such as ceiling heights. They are listed under **To check by hand**.
-- This version was tested against a stand-in for VIM Flex (`vim-flex/test/test_dashboard_flex.js`). The version it comes from ran in VIM Flex 1.5.9.1.
+- It was run in VIM Flex 1.5.9.6 on three test buildings (December 2026). Changes since then are tested against a stand-in for VIM Flex (`vim-flex/test/test_dashboard_flex.js`).
+- A `.vim` file holds heights in feet. Some converters write level heights in another unit; the floor plans detect it from the elements on each level, use corrected heights and say so. The rest of the check uses the heights as the file has them.
 - Doors are drawn on the floor plan without their swing: the `.vim` file does not say which way they open.
 
 ## Where the code comes from

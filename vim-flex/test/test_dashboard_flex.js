@@ -6,7 +6,7 @@
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http'), assert = require('node:assert');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..', '..'), dir = path.join(root, 'vim-flex/ComplianceDashboard'), ex = path.join(root, 'docs/compliance-dashboard/web/site/harbour-street');
-const Firms = require(path.join(dir, 'firms.js')), W = JSON.parse(fs.readFileSync(path.join(root, 'docs/compliance-dashboard/harbour-street/firms.json'), 'utf8'));
+const FloorPlan = require(path.join(dir, 'floor-plan.js')), Firms = require(path.join(dir, 'firms.js')), W = JSON.parse(fs.readFileSync(path.join(root, 'docs/compliance-dashboard/harbour-street/firms.json'), 'utf8'));
 assert.strictEqual(Firms.problem(W), '');
 assert.match(Firms.problem({ format: 'x' }), /not a firms file/);
 assert.match(Firms.problem({ ...W, models: [{ category: 'Walls', firm: 'NOBODY' }] }), /a firm it does not list/);
@@ -30,7 +30,19 @@ const FLEX = `(() => { const log = window.__log = { colors: [], sel: [], vis: []
       visibility: { showAll: async () => { log.vis.push('all'); }, set: async o => { log.vis.push(o.isolated.length); } }, camera: { frame: async () => { log.frames++; }, frameElements: async () => { log.frames++; } } } };
   const cut = setInterval(() => { if (!window.FloorPlan) return; clearInterval(cut); const b = FloorPlan.build; FloorPlan.build = o => { window.__key = o.key; return b({ ...o, key: 'id' }); }; }, 1); })();`;
 
+// Level heights in another unit than feet, as some IFC converters write them, still give every floor.
+async function levelUnits() {
+  const raw = fs.readFileSync(path.join(ex, 'model.vim')), build = b => FloorPlan.build({ read: FloorPlan.reader(b), key: 'id' }), copy = () => raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length);
+  const right = await build(copy()), list = p => p.floors.map(f => [f.name, f.shapes.length, f.rooms.length]); assert.strictEqual(right.units, 1); assert.strictEqual(right.floors.length, 5);
+  for (const [unit, k] of [['metres', .3048], ['millimetres', 304.8], ['metres divided by 1,000', .0003048]]) {
+    const b = copy(), read = FloorPlan.reader(b), en = await FloorPlan.dir(read, (await FloorPlan.dir(read, 0)).entities[0]), [at, n] = (await FloorPlan.dir(read, en['Vim.Level'][0]))['double:Elevation'], v = new DataView(b);
+    for (let i = at; i < at + n; i += 8) v.setFloat64(i, v.getFloat64(i, true) * k, true);
+    const p = await build(b); assert.notStrictEqual(p.units, 1); assert.deepStrictEqual(list(p), list(right), 'every floor when the heights are in ' + unit);
+  }
+}
+
 (async () => {
+  await levelUnits();
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace(/vimflex:\/\/shell\//g, '/mock/').replace('<script src="engine/reqeval.js">', '<script src="/mock/flex.js"></script><script src="engine/reqeval.js">');
   const js = t => ['text/javascript', t], fixed = { '/': ['text/html', html], '/mock/flex.js': js(FLEX), '/mock/ds.css': ['text/css', ':root{--stage-900:#0e141e;--stage-800:#161e2b;--hairline:#27324a;--text-100:#f2f5f9;--text-200:#b3bece;--text-300:#8794a8;--text-400:#56647a;--vim-cyan:#3bb0e8;--vim-cyan-tint:#10293a;--ds-fs-body:14px;--ds-space-3:10px;--ds-space-4:16px;--font-body:sans-serif}'], '/mock/components/widgets.js': js(WIDGETS), '/mock/components/ds/ds.js': js(DS), '/check.js': js(CHECK) };
   const srv = http.createServer((q, s) => { let u = q.url.split('?')[0]; if (u === '/app.js') { s.writeHead(200, { 'content-type': 'text/javascript' }); return s.end(fs.readFileSync(path.join(dir, 'app.js'), 'utf8').replace(/vimflex:\/\/shell\//g, '/mock/')); }
@@ -49,6 +61,7 @@ const FLEX = `(() => { const log = window.__log = { colors: [], sel: [], vis: []
     assert.match(await text('#tabs'), /BIM Execution Plan[\d.]+ %/); assert.ok(!await p.$('#milestones [data-kind="firm"]'), 'no firm rows without a firms file');
     let L = await log(); const met = L.colors.at(-1).find(g => g.color[3] < 255);
     assert.ok(met && met.elements.length > 200 && L.colors.at(-1).some(g => g.color.join() === '214,79,192,255'), 'what meets the target is see-through; what is late and the steps short of the target are not'); assert.strictEqual(L.vis.at(-1), 'all');
+    assert.ok(L.frames > 0, 'the building is framed when the results open');
     // the firms file adds who
     await p.evaluate(() => { window.__path = 'C:/m/firms.json'; }); await p.click('.ds-btn'); await p.waitForSelector('#milestones [data-kind="firm"]');
     assert.match(await text('#panel'), /Every firm is late/);

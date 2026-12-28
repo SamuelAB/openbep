@@ -1,7 +1,8 @@
 // Floor plans cut from the model's own geometry: one per level, every line and fill knows its element.
 // Reads the .vim file's bytes through `read([[offset, length], ...]) -> [Uint8Array]`, so the web page (a buffer) and
 // VIM Flex (SQL slices) run the same code. Heights and lengths in the file are feet; the plan is in metres, y up.
-// FloorPlan.build({ read, key: 'id' | 'index', only: [level names] | null, maxBytes }) -> { floors, names, at, tooBig }
+// FloorPlan.build({ read, key: 'id' | 'index', only: [level names] | null, maxBytes }) -> { floors, names, at, tooBig, units }
+// Some converters write level heights in another unit than the geometry; units is then the factor that was applied to them.
 (function (root) {
 'use strict';
 const FT = 0.3048, CUT = 1.2 / FT;                          // a plan is cut 1.2 m above its level
@@ -34,8 +35,9 @@ async function build({ read, key, only, maxBytes }) {
   const z = await col('Vim.Level', 'double:Elevation', Float64Array), lvEl = await col('Vim.Level', 'index:Vim.Element:Element', Int32Array);
   const keyOf = e => key === 'index' ? e : Number(id[e]);
 
+  const lvOf = await col('Vim.Element', 'index:Vim.Level:Level', Int32Array), units = levelUnits();
   // levels, lowest first, one per height
-  let levels = [...z].map((h, i) => ({ name: S(name[lvEl[i]]), z: h })).filter(l => l.name && (!only || only.includes(l.name))).sort((a, c) => a.z - c.z);
+  let levels = [...z].map((h, i) => ({ name: S(name[lvEl[i]]), z: h * units })).filter(l => l.name && (!only || only.includes(l.name))).sort((a, c) => a.z - c.z);
   levels = levels.filter((l, i) => !i || l.z - levels[i - 1].z > .01);
   const floors = levels.map((l, i) => ({ name: l.name, z: l.z, top: i + 1 < levels.length ? levels[i + 1].z : Infinity, shapes: [], rooms: [] }));
 
@@ -69,7 +71,21 @@ async function build({ read, key, only, maxBytes }) {
   keep.forEach((f, i) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const s of [...f.shapes, ...f.rooms]) { if (at[s.k] === undefined) at[s.k] = i; x0 = Math.min(x0, s.box[0]); y0 = Math.min(y0, s.box[1]); x1 = Math.max(x1, s.box[0] + s.box[2]); y1 = Math.max(y1, s.box[1] + s.box[3]); }
     f.box = [x0, y0, x1 - x0, y1 - y0]; });
-  return { floors: keep, names, at };
+  return { floors: keep, names, at, units };
+
+  // Level heights should be feet, like the geometry. What stands on each level says whether they are: only when feet are
+  // clearly wrong and another unit clearly right are the heights converted.
+  function levelUnits() {
+    const feet = new Map();
+    for (let n = 0; n < im.length; n++) { const m = im[n], e = node[n]; if (m < 0 || e < 0 || !(lvOf[e] >= 0) || !/^(walls|rooms|doors|columns|structural columns)$/i.test(S(catName[cat[e]]))) continue;
+      const y = m + 1 < mesh.length ? sub[mesh[m + 1]] : idx.length, t = n * 16; let lo = Infinity;
+      for (let i = sub[mesh[m]]; i < y; i++) { const p = idx[i] * 3; lo = Math.min(lo, pos[p] * tr[t + 2] + pos[p + 1] * tr[t + 6] + pos[p + 2] * tr[t + 10] + tr[t + 14]); }
+      if (lo < Infinity) { if (!feet.has(lvOf[e])) feet.set(lvOf[e], []); feet.get(lvOf[e]).push(lo); } }
+    const at = [...feet].map(([l, v]) => [z[l], v.sort((a, b) => a - b)[v.length >> 1]]); if (at.length < 2) return 1;
+    const off = s => at.reduce((t, [h, lo]) => t + Math.abs(h * s - lo), 0) / at.length, now = off(1);
+    const best = [1 / FT, 1 / 304.8, 1000 / FT].sort((a, b) => off(a) - off(b))[0];          // metres, millimetres, metres divided by 1,000
+    return now > 1.5 && off(best) < Math.min(1, now / 4) ? best : 1;
+  }
 }
 
 /* ---------- geometry. Everything returned is in metres with y flipped, ready for SVG. */
@@ -115,6 +131,6 @@ function hull(P) {
   return [...half(l), ...half(l.slice().reverse())];
 }
 const reader = buffer => async list => list.map(([o, n]) => new Uint8Array(buffer, o, n));   // a .vim already in memory
-root.FloorPlan = { build, reader };
+root.FloorPlan = { build, reader, dir };
 if (typeof module !== 'undefined') module.exports = root.FloorPlan;
 })(typeof window !== 'undefined' ? window : globalThis);
