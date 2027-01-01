@@ -123,6 +123,7 @@ code{{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}}
 </div>
 
 <h2>The AI designer's plan</h2>
+<p><b>Designed by:</b> Claude (Opus 5.5), writing the proposal by hand in a Claude Code session, from the same prompt the live designer sends.</p>
 <p>The designer gets the brief, the lot, the zoning rules in force, and how to write a proposal. It places every room itself. After each round it sees what failed and the design advice, and writes the next proposal.</p>
 <p class="quote"><b>{E(ai_round['label'])}.</b> {E(ai_round.get('why', ''))}</p>
 <figure class="plan"><img src="ai-plans.png" alt="Plans of levels 1 and 2: a family flat on the ground floor, and two flats upstairs reached by a landing along the shared wall" loading="lazy">
@@ -137,7 +138,7 @@ code{{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}}
 {checks_table(ra['final']['results'])}
 
 <h2>The scripted run: how the rules steer</h2>
-<p>Before the AI designer, a small script played its part: a generic first guess, then one repair for each failed rule. It shows what the rules catch on this lot.</p>
+<p><b>Designed by:</b> a small script, not an AI: a fixed first guess and one fixed repair per failed rule. Before the AI designer, a small script played its part: a generic first guess, then one repair for each failed rule. It shows what the rules catch on this lot.</p>
 <figure><img src="script-rounds.png" alt="Four footprints on the lot, one per round, from a three-storey Plateau-style triplex to a two-storey triplex that passes" loading="lazy"><figcaption>One footprint per round.</figcaption></figure>
 {rounds_table(rs['rounds'])}
 
