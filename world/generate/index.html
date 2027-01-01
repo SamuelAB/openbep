@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenBEP world: a building generated from zoning, checked by rules</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Proof of concept: a triplex generated on a real Montreal lot from its zoning, made of real building elements, and checked against zoning, building code, BIM plan and design rules.">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css?v=78f818a0">
+<link rel="stylesheet" href="../../assets/icons.css?v=7bc84630">
+<script src="../../assets/langlinks.js" defer></script>
+<style>
+:root{--ink:#1d2321;--muted:#5b6461;--line:#d6dbd8;--bg:#fff;--soft:#f4f6f5;--pass:#15803d;--fail:#b91c1c;--rev:#b45309;--adv:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--ink:#e8ece9;--muted:#a8b0ad;--line:#38403d;--bg:#161a19;--soft:#1f2523;--pass:#4ade80;--fail:#f87171;--rev:#fbbf24;--adv:#93c5fd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+h1,h2{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;line-height:1.2}
+h1{font-size:30px;margin:0 0 10px} h2{font-size:22px;margin:40px 0 10px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 18px;max-width:780px}
+p,li{max-width:780px} a{color:var(--adv)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.facts div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.facts b{display:block;font-size:20px;font-family:"Archivo",sans-serif}
+.facts span{color:var(--muted);font-size:14px}
+figure{margin:16px 0} figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figure.plan img{max-width:720px;display:block}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media (max-width:760px){.two{grid-template-columns:1fr}}
+.quote{border-left:3px solid var(--line);padding:4px 0 4px 14px;color:var(--ink)}
+.caveat{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--soft)} td ul{margin:0;padding-left:18px}
+td.src{color:var(--muted);min-width:160px}
+details{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:6px 12px}
+summary{cursor:pointer;padding:6px 0;font-size:16px} summary .n{color:var(--muted);font-weight:400;margin-left:6px}
+.st{font-weight:600;white-space:nowrap} .st.pass{color:var(--pass)} .st.fail,.st.unknown{color:var(--fail)} .st.review{color:var(--rev)} .st.advice{color:var(--adv)}
+.note{color:var(--muted);font-size:14px}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+@media (max-width:600px){h1{font-size:24px} .lede{font-size:16px} table,tbody,tr,td{display:block;width:auto} thead{display:none} tr{border-bottom:1px solid var(--line);padding:8px 0} td{border:0;padding:2px 0} td:first-child{font-weight:600} td.src{min-width:0;font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<h1>A building generated from zoning, checked by rules</h1>
+<p class="lede">An AI proposes a triplex on a real Montreal lot. Rules reject what breaks the zoning or the building code, and it tries again until nothing hard fails. The result is made of real building elements (walls, floors, doors, windows, stair, smoke alarms) with OpenBEP parameters, and every value says where it came from.</p>
+
+<div class="facts">
+<div><b>7613-7617, 12e Avenue, Montréal</b><span>Real lot, 249.3 m², Saint-Michel. Fictional project: the 1956 building would be replaced.</span></div>
+<div><b>Zone H03-089</b><span>2 storeys exactly, 9 m, 60 % coverage, front wall 3 to 4.5 m back, no separate basement flat.</span></div>
+<div><b>5 layers of checks</b><span>Model, zoning, building code, BIM plan, design. The first three block; the design layer only advises.</span></div>
+<div><b>1 of 27</b><span>checks ran again after one window changed. The rest were reused, because each rule says what it reads.</span></div>
+</div>
+
+<h2>The AI designer's plan</h2>
+<p>The designer gets the brief, the lot, the zoning rules in force, and how to write a proposal. It places every room itself. After each round it sees what failed and the design advice, and writes the next proposal.</p>
+<p class="quote"><b>Family flat below with kitchen on the sunny side; two upstairs flats reached by one long landing.</b> The rear wall faces north-east and the free side faces south-east, so both get morning sun: the kitchens go there and the living rooms take the street. Each flat is entered through a low, narrow entry before the main room opens up, and every bedroom is at least 5 m back from the front wall. The building stops 18 m deep to keep a backyard.</p>
+<figure class="plan"><img src="ai-plans.png" alt="Plans of levels 1 and 2: a family flat on the ground floor, and two flats upstairs reached by a landing along the shared wall" loading="lazy">
+<figcaption>Plans. Lot outline from the Ville de Montréal open assessment map (CC BY 4.0), not the legal cadastre. Layout generated; sizes assumed.</figcaption></figure>
+<figure><img src="ai-elevations.png" alt="Front and side elevations of the generated triplex" loading="lazy"><figcaption>Elevations, with the 9 m height limit.</figcaption></figure>
+<div class="caveat">
+<p><b>How this run was made.</b> It passed every hard check in round 1. That says less than it seems: no API key was set where it was made, so Claude (Opus 5.5) answered the prompt by hand in the same session that wrote the checks, and it knew them. The real test is a live run, where a model gets only the prompt. The code for that is ready (<code>--designer claude</code>).</p>
+<p><b>What the checks missed, found by looking:</b> flat B's bathroom is 3.2 m², too small for a tub, and flat A's hall and windowless storage waste about 27 m². Those are the next rules to add.</p>
+</div>
+
+<h2>Every check on the AI's plan</h2>
+<details><summary><b>Model</b> <span class="n">5 pass</span></summary>
+<p class="note">Does the proposal make sense as a building: rooms fill each floor without overlapping, each flat has a kitchen, a bathroom, a bedroom and a door in.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Result</th><th>What it found</th><th>Source</th></tr></thead><tbody>
+<tr><td>Rooms fit the building and don&#x27;t overlap</td><td><span class="st pass">Pass</span></td><td>Level 1: rooms cover 100% of the floor</td><td class="src">geometry</td></tr>
+<tr><td>Rooms fit the building and don&#x27;t overlap</td><td><span class="st pass">Pass</span></td><td>Level 2: rooms cover 100% of the floor</td><td class="src">geometry</td></tr>
+<tr><td>Each flat has a kitchen, a bathroom, a bedroom and a door in</td><td><span class="st pass">Pass</span></td><td>flat A: complete</td><td class="src">program</td></tr>
+<tr><td>Each flat has a kitchen, a bathroom, a bedroom and a door in</td><td><span class="st pass">Pass</span></td><td>flat B: complete</td><td class="src">program</td></tr>
+<tr><td>Each flat has a kitchen, a bathroom, a bedroom and a door in</td><td><span class="st pass">Pass</span></td><td>flat C: complete</td><td class="src">program</td></tr>
+</tbody></table></div></details>
+<details open><summary><b>Zoning</b> <span class="n">12 pass, 1 review</span></summary>
+<p class="note">By-law 01-283 of Villeray–Saint-Michel–Parc-Extension, grid H03-089, as in force on 1 January 2027.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Result</th><th>What it found</th><th>Source</th></tr></thead><tbody>
+<tr><td>Use allowed in the zone</td><td><span class="st pass">Pass</span></td><td>3 dwellings = class H.3; allowed H.2, H.3, H.4</td><td class="src">01-283, Annexe C, grille H03-089, usages (tous les niveaux)</td></tr>
+<tr><td>Number of storeys</td><td><span class="st pass">Pass</span></td><td>2 storeys; allowed 2 to 2 (ground floor counts, art. 17)</td><td class="src">01-283, Annexe C, grille H03-089; art. 17</td></tr>
+<tr><td>Height in metres</td><td><span class="st pass">Pass</span></td><td>7.5 m from the sidewalk to the top of the parapet (ground floor assumed 0.6 m above the sidewalk); maximum 9.0 m</td><td class="src">01-283, Annexe C, grille H03-089; art. 16</td></tr>
+<tr><td>Lot coverage</td><td><span class="st pass">Pass</span></td><td>138.0 m² on a 249.3 m² lot = 55%; maximum 60%</td><td class="src">01-283, Annexe C, grille H03-089, taux d&#x27;implantation 0/60 %</td></tr>
+<tr><td>Front setback (3 m to 4.5 m)</td><td><span class="st pass">Pass</span></td><td>nearest point of the building is 3.50 m from the front line; minimum 3.0 m</td><td class="src">01-283, Annexe C, grille H03-089, marge avant principale 3/4,5</td></tr>
+<tr><td>Front setback (3 m to 4.5 m)</td><td><span class="st pass">Pass</span></td><td>farthest point of the front wall is 4.10 m from the front line; maximum 4.5 m (read as: the whole front wall stands within the maximum; check how the borough measures it)</td><td class="src">01-283, Annexe C, grille H03-089, marge avant principale 3/4,5</td></tr>
+<tr><td>Side setback and party wall</td><td><span class="st pass">Pass</span></td><td>1.50 m to the free side line; minimum 1.5 m</td><td class="src">01-283, Annexe C, grille H03-089, marge latérale</td></tr>
+<tr><td>Side setback and party wall</td><td><span class="st pass">Pass</span></td><td>built on the shared line with 7619 12e Avenue (semi-detached, allowed: J-C). Assumes the neighbour&#x27;s wall is on that line too; check on site</td><td class="src">01-283, Annexe C, grille H03-089, mode d&#x27;implantation J-C</td></tr>
+<tr><td>Rear setback</td><td><span class="st pass">Pass</span></td><td>5.32 m to the rear line; minimum 3.0 m</td><td class="src">01-283, Annexe C, grille H03-089, marge arrière</td></tr>
+<tr><td>Nothing but a ground-floor extension below the ground floor</td><td><span class="st pass">Pass</span></td><td>no separate dwelling below the ground floor (no basement)</td><td class="src">01-283, 665.62, 1°</td></tr>
+<tr><td>Openings in the front wall (10 % to 40 %)</td><td><span class="st pass">Pass</span></td><td>8.7 m² of windows and doors in 53.4 m² of front wall = 16%</td><td class="src">01-283, Annexe C, grille H03-089, pourcentage d&#x27;ouvertures 10/40</td></tr>
+<tr><td>Masonry on the front wall (80 % minimum)</td><td><span class="st pass">Pass</span></td><td>front wall brick: 100% of the 44.8 m² of solid wall (read as: share of the wall outside the openings; check the by-law&#x27;s definition)</td><td class="src">01-283, Annexe C, grille H03-089, pourcentage de maçonnerie</td></tr>
+<tr><td>Design review (PIIA)</td><td><span class="st review">Review</span></td><td>a new building here goes to the borough&#x27;s design review (PIIA): a committee decides, no checker can</td><td class="src">RCA23-14001, PIIA généraux</td></tr>
+</tbody></table></div></details>
+<details><summary><b>Building code</b> <span class="n">34 pass</span></summary>
+<p class="note">National Building Code 2015, Part 9, as adopted in Quebec. Article numbers are the NBC&#x27;s.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Result</th><th>What it found</th><th>Source</th></tr></thead><tbody>
+<tr><td>Small building rules apply (Part 9)</td><td><span class="st pass">Pass</span></td><td>2 storeys, 138.0 m² footprint, residential (C): Part 9</td><td class="src">NBC Division A, 1.3.3.3</td></tr>
+<tr><td>Bedroom window big enough to get out</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 3: clear opening 0.62 m², narrowest 560 mm (need 0.35 m² and 380 mm)</td><td class="src">NBC 9.9.10.1</td></tr>
+<tr><td>Bedroom window big enough to get out</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 1: clear opening 0.62 m², narrowest 560 mm (need 0.35 m² and 380 mm)</td><td class="src">NBC 9.9.10.1</td></tr>
+<tr><td>Bedroom window big enough to get out</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 2: clear opening 0.62 m², narrowest 560 mm (need 0.35 m² and 380 mm)</td><td class="src">NBC 9.9.10.1</td></tr>
+<tr><td>Bedroom window big enough to get out</td><td><span class="st pass">Pass</span></td><td>B-Bedroom 1: clear opening 0.62 m², narrowest 560 mm (need 0.35 m² and 380 mm)</td><td class="src">NBC 9.9.10.1</td></tr>
+<tr><td>Bedroom window big enough to get out</td><td><span class="st pass">Pass</span></td><td>C-Bedroom 1: clear opening 0.62 m², narrowest 560 mm (need 0.35 m² and 380 mm)</td><td class="src">NBC 9.9.10.1</td></tr>
+<tr><td>Window glass area for light</td><td><span class="st pass">Pass</span></td><td>A-Living: 4.02 m² of glass for 28.17 m² (need 2.82 m²)</td><td class="src">NBC 9.7.2.3</td></tr>
+<tr><td>Window glass area for light</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 3: 1.34 m² of glass for 11.5 m² (need 0.58 m²)</td><td class="src">NBC 9.7.2.3</td></tr>
+<tr><td>Window glass area for light</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 1: 1.34 m² of glass for 11.9 m² (need 0.60 m²)</td><td class="src">NBC 9.7.2.3</td></tr>
+<tr><td>Window glass area for light</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 2: 2.68 m² of glass for 12.02 m² (need 0.60 m²)</td><td class="src">NBC 9.7.2.3</td></tr>
+<tr><td>Window glass area for light</td><td><span class="st pass">Pass</span></td><td>B-Living: 4.02 m² of glass for 32.03 m² (need 3.20 m²)</td><td class="src">NBC 9.7.2.3</td></tr>
+<tr><td>Window glass area for light</td><td><span class="st pass">Pass</span></td><td>B-Bedroom 1: 1.34 m² of glass for 16.94 m² (need 0.85 m²)</td><td class="src">NBC 9.7.2.3</td></tr>
+<tr><td>Window glass area for light</td><td><span class="st pass">Pass</span></td><td>C-Bedroom 1: 1.34 m² of glass for 11.64 m² (need 0.58 m²)</td><td class="src">NBC 9.7.2.3</td></tr>
+<tr><td>Window glass area for light</td><td><span class="st pass">Pass</span></td><td>C-Kitchen and living: 4.02 m² of glass for 26.73 m² (need 2.67 m²)</td><td class="src">NBC 9.7.2.3</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>flat A, Level 1: has smoke alarm</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>flat B, Level 2: has smoke alarm</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>flat C, Level 2: has smoke alarm</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 3: alarm in the room</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 1: alarm in the room</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>A-Bedroom 2: alarm in the room</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>B-Bedroom 1: alarm in the room</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>C-Bedroom 1: alarm in the room</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Smoke alarms: every storey of each flat, every bedroom, connected</td><td><span class="st pass">Pass</span></td><td>all alarms in each flat are connected</td><td class="src">NBC 9.10.19.3, 9.10.19.5</td></tr>
+<tr><td>Fire separation between flats (45 min)</td><td><span class="st pass">Pass</span></td><td>Level 1-sep-A-COMMON: 45 min</td><td class="src">NBC 9.10.9.14</td></tr>
+<tr><td>Fire separation between flats (45 min)</td><td><span class="st pass">Pass</span></td><td>Level 2-sep-B-C: 45 min</td><td class="src">NBC 9.10.9.14</td></tr>
+<tr><td>Fire separation between flats (45 min)</td><td><span class="st pass">Pass</span></td><td>Level 2-sep-B-COMMON: 45 min</td><td class="src">NBC 9.10.9.14</td></tr>
+<tr><td>Fire separation between flats (45 min)</td><td><span class="st pass">Pass</span></td><td>Level 2-sep-C-COMMON: 45 min</td><td class="src">NBC 9.10.9.14</td></tr>
+<tr><td>Fire separation between flats (45 min)</td><td><span class="st pass">Pass</span></td><td>Floor Level 2: 60 min</td><td class="src">NBC 9.10.9.14</td></tr>
+<tr><td>Sound between flats (STC 50, ASTC 47)</td><td><span class="st pass">Pass</span></td><td>Level 1-sep-A-COMMON: STC 50, ASTC 47</td><td class="src">NBC 9.11.1.1</td></tr>
+<tr><td>Sound between flats (STC 50, ASTC 47)</td><td><span class="st pass">Pass</span></td><td>Level 2-sep-B-C: STC 50, ASTC 47</td><td class="src">NBC 9.11.1.1</td></tr>
+<tr><td>Sound between flats (STC 50, ASTC 47)</td><td><span class="st pass">Pass</span></td><td>Level 2-sep-B-COMMON: STC 50, ASTC 47</td><td class="src">NBC 9.11.1.1</td></tr>
+<tr><td>Sound between flats (STC 50, ASTC 47)</td><td><span class="st pass">Pass</span></td><td>Level 2-sep-C-COMMON: STC 50, ASTC 47</td><td class="src">NBC 9.11.1.1</td></tr>
+<tr><td>Sound between flats (STC 50, ASTC 47)</td><td><span class="st pass">Pass</span></td><td>Floor Level 2: STC 50, ASTC 47</td><td class="src">NBC 9.11.1.1</td></tr>
+<tr><td>Stair rise and run</td><td><span class="st pass">Pass</span></td><td>STAIR-COMMON (shared by flats): rise 176 mm (max 180), run 280 mm (min 280), headroom 2.05 m (min 2.05)</td><td class="src">NBC 9.8.4.1 (Table 9.8.4.1), 9.8.2.2</td></tr>
+</tbody></table></div></details>
+<details><summary><b>BIM plan (LOD 200)</b> <span class="n">1 advice, 27 pass</span></summary>
+<p class="note">The OpenBEP parameters a BIM plan asks for each element type up to LOD 200. Not blocking yet.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Result</th><th>What it found</th><th>Source</th></tr></thead><tbody>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Building_Area filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Building_DwellingUnits filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Building_StoreysAboveGrade filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Code_Applicable filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Code_MajorOccupancy filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Code_Sprinklered filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Site_Municipality filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Site_Region filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_Bylaw filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_HeightMax filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_LotCoverageMax filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_SetbackFront filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_SetbackRear filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_SetbackSide filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_StoreysMax filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_Uses filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Project information: OB_Zoning_Zone filled on all 1</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st advice">Advice</span></td><td>Floors and structural slabs: the plan asks for OB_Concrete_ReinforcementRatio on 2 element(s), but these floors are wood joists. The plan should ask it only of concrete floors</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Rooms and spaces: OB_Code_MajorOccupancy filled on all 24</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Rooms and spaces: OB_Room_Sleeping filled on all 24</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Rooms and spaces: OB_Room_Suite filled on all 24</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Rooms and spaces: OB_Room_Use filled on all 24</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Rooms and spaces: OB_Room_AreaProgram filled on all 24</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Windows and skylights: OB_Window_Egress filled on all 18</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Windows and skylights: OB_Window_OpeningClearArea filled on all 18</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Windows and skylights: OB_Window_OpeningClearDimensionMin filled on all 18</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Doors: OB_Door_WidthClear filled on all 24</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+<tr><td>OpenBEP parameters required at LOD 200</td><td><span class="st pass">Pass</span></td><td>Fire alarm devices: OB_SmokeAlarm_Interconnected filled on all 11</td><td class="src">OpenBEP parameter list (openbep.com/names/), LOD 200</td></tr>
+</tbody></table></div></details>
+<details open><summary><b>Design</b> <span class="n">19 advice</span></summary>
+<p class="note">Advice only, never blocking. Each score stores what it measured, so scores learned from people&#x27;s reactions can replace the published theory later.</p><div class="scroll"><table><thead><tr><th>Check</th><th>Result</th><th>What it found</th><th>Source</th></tr></thead><tbody>
+<tr><td>Morning sun in the kitchen (designer&#x27;s intent)</td><td><span class="st advice">Advice</span></td><td>A-Kitchen: 5.3 h of direct sun before noon at the March equinox through windows facing [122]° (wanted at least 1.0 h: met). Neighbours&#x27; shade not counted</td><td class="src">intent in the proposal; sun: NOAA solar position</td></tr>
+<tr><td>Morning sun in the kitchen (designer&#x27;s intent)</td><td><span class="st advice">Advice</span></td><td>B-Kitchen: 5.3 h of direct sun before noon at the March equinox through windows facing [122]° (wanted at least 1.0 h: met). Neighbours&#x27; shade not counted</td><td class="src">intent in the proposal; sun: NOAA solar position</td></tr>
+<tr><td>Morning sun in the kitchen (designer&#x27;s intent)</td><td><span class="st advice">Advice</span></td><td>C-Kitchen and living: 5.3 h of direct sun before noon at the March equinox through windows facing [32, 122]° (wanted at least 1.0 h: met). Neighbours&#x27; shade not counted</td><td class="src">intent in the proposal; sun: NOAA solar position</td></tr>
+<tr><td>Winter sun in the living rooms</td><td><span class="st advice">Advice</span></td><td>A-Living: 7.2 h of direct sun on 21 December through windows facing [122, 237]° (neighbours&#x27; shade not counted)</td><td class="src">sun: NOAA solar position; measured for every living room</td></tr>
+<tr><td>Winter sun in the living rooms</td><td><span class="st advice">Advice</span></td><td>B-Living: 7.2 h of direct sun on 21 December through windows facing [122, 237]° (neighbours&#x27; shade not counted)</td><td class="src">sun: NOAA solar position; measured for every living room</td></tr>
+<tr><td>Winter sun in the living rooms</td><td><span class="st advice">Advice</span></td><td>C-Kitchen and living: 5.2 h of direct sun on 21 December through windows facing [32, 122]° (neighbours&#x27; shade not counted)</td><td class="src">sun: NOAA solar position; measured for every living room</td></tr>
+<tr><td>Privacy grows from the entry to the bedrooms</td><td><span class="st advice">Advice</span></td><td>flat A: living spaces 2 door(s) from the entry, bedrooms 3 or more: private rooms are deeper, as the pattern asks</td><td class="src">C. Alexander et al., A Pattern Language (1977), 127 Intimacy gradient</td></tr>
+<tr><td>Privacy grows from the entry to the bedrooms</td><td><span class="st advice">Advice</span></td><td>flat B: living spaces 1 door(s) from the entry, bedrooms 1 or more: private rooms are deeper, as the pattern asks</td><td class="src">C. Alexander et al., A Pattern Language (1977), 127 Intimacy gradient</td></tr>
+<tr><td>Privacy grows from the entry to the bedrooms</td><td><span class="st advice">Advice</span></td><td>flat C: living spaces 2 door(s) from the entry, bedrooms 2 or more: private rooms are deeper, as the pattern asks</td><td class="src">C. Alexander et al., A Pattern Language (1977), 127 Intimacy gradient</td></tr>
+<tr><td>Low entry, then the main room opens up</td><td><span class="st advice">Advice</span></td><td>flat A: entry ceiling 2.4 m, living room 2.7 m (ratio 1.13; the living room reads as a release)</td><td class="src">C. Alexander et al., A Pattern Language (1977), 190 Ceiling height variety; J. Meyers-Levy and R. Zhu, J. Consumer Research 34 (2007)</td></tr>
+<tr><td>Low entry, then the main room opens up</td><td><span class="st advice">Advice</span></td><td>flat B: entry ceiling 2.4 m, living room 2.7 m (ratio 1.13; the living room reads as a release)</td><td class="src">C. Alexander et al., A Pattern Language (1977), 190 Ceiling height variety; J. Meyers-Levy and R. Zhu, J. Consumer Research 34 (2007)</td></tr>
+<tr><td>Low entry, then the main room opens up</td><td><span class="st advice">Advice</span></td><td>flat C: entry ceiling 2.4 m, living room 2.7 m (ratio 1.13; the living room reads as a release)</td><td class="src">C. Alexander et al., A Pattern Language (1977), 190 Ceiling height variety; J. Meyers-Levy and R. Zhu, J. Consumer Research 34 (2007)</td></tr>
+<tr><td>Room beside the bed (OpenLayout &#x27;beside&#x27;)</td><td><span class="st advice">Advice</span></td><td>A-Bedroom 3: 0.74 m each side of a queen bed centred in a 3.0 m wide room (both sides open)</td><td class="src">OpenLayout measures (SamuelAB/OpenLayout): open side under 0.6 m doesn&#x27;t count</td></tr>
+<tr><td>Room beside the bed (OpenLayout &#x27;beside&#x27;)</td><td><span class="st advice">Advice</span></td><td>A-Bedroom 1: 0.94 m each side of a queen bed centred in a 3.4 m wide room (both sides open)</td><td class="src">OpenLayout measures (SamuelAB/OpenLayout): open side under 0.6 m doesn&#x27;t count</td></tr>
+<tr><td>Room beside the bed (OpenLayout &#x27;beside&#x27;)</td><td><span class="st advice">Advice</span></td><td>A-Bedroom 2: 0.94 m each side of a queen bed centred in a 3.4 m wide room (both sides open)</td><td class="src">OpenLayout measures (SamuelAB/OpenLayout): open side under 0.6 m doesn&#x27;t count</td></tr>
+<tr><td>Room beside the bed (OpenLayout &#x27;beside&#x27;)</td><td><span class="st advice">Advice</span></td><td>B-Bedroom 1: 1.24 m each side of a queen bed centred in a 4.0 m wide room (both sides open)</td><td class="src">OpenLayout measures (SamuelAB/OpenLayout): open side under 0.6 m doesn&#x27;t count</td></tr>
+<tr><td>Room beside the bed (OpenLayout &#x27;beside&#x27;)</td><td><span class="st advice">Advice</span></td><td>C-Bedroom 1: 0.85 m each side of a queen bed centred in a 3.23 m wide room (both sides open)</td><td class="src">OpenLayout measures (SamuelAB/OpenLayout): open side under 0.6 m doesn&#x27;t count</td></tr>
+<tr><td>Kitchen aisle (OpenLayout &#x27;aisle&#x27;)</td><td><span class="st advice">Advice</span></td><td>A-Kitchen: 2.40 m between counters on both walls (about 1.0 m to 1.2 m is usual for one cook; wider suits an island or a table)</td><td class="src">OpenLayout measures; counters 0.6 m deep on both long walls (ASSUMED)</td></tr>
+<tr><td>Kitchen aisle (OpenLayout &#x27;aisle&#x27;)</td><td><span class="st advice">Advice</span></td><td>B-Kitchen: 1.80 m between counters on both walls (about 1.0 m to 1.2 m is usual for one cook; wider suits an island or a table)</td><td class="src">OpenLayout measures; counters 0.6 m deep on both long walls (ASSUMED)</td></tr>
+</tbody></table></div></details>
+
+<h2>The scripted run: how the rules steer</h2>
+<p>Before the AI designer, a small script played its part: a generic first guess, then one repair for each failed rule. It shows what the rules catch on this lot.</p>
+<figure><img src="script-rounds.png" alt="Four footprints on the lot, one per round, from a three-storey Plateau-style triplex to a two-storey triplex that passes" loading="lazy"><figcaption>One footprint per round.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>Round</th><th>Proposal</th><th>What the checks said</th><th>What changed next</th></tr></thead><tbody>
+<tr><td>1</td><td>Plateau-style triplex: one flat per storey, three storeys, front wall square to the lot</td><td><ul><li>Number of storeys: 3 storeys; allowed 2 to 2 (ground floor counts, art. 17)</li><li>Height in metres: 10.5 m from the sidewalk to the top of the parapet (ground floor assumed 0.6 m above the sidewalk); maximum 9.0 m</li><li>Lot coverage: 154.8 m² on a 249.3 m² lot = 62%; maximum 60%</li><li>Front setback (3 m to 4.5 m): farthest point of the front wall is 5.43 m from the front line; maximum 4.5 m (read as: the whole front wall stands within the maximum; check how the borough measures it)</li><li>Rear setback: 2.42 m to the rear line; minimum 3.0 m</li><li>Bedroom window big enough to get out: A-Bedroom 3: clear opening 0.13 m², narrowest 360 mm (need 0.35 m² and 380 mm)</li><li>Bedroom window big enough to get out: B-Bedroom 3: clear opening 0.13 m², narrowest 360 mm (need 0.35 m² and 380 mm)</li><li>Bedroom window big enough to get out: C-Bedroom 3: clear opening 0.13 m², narrowest 360 mm (need 0.35 m² and 380 mm)</li><li>Window glass area for light: A-Bedroom 3: 0.3 m² of glass for 23.29 m² (need 1.16 m²)</li><li>Window glass area for light: B-Bedroom 3: 0.3 m² of glass for 23.29 m² (need 1.16 m²)</li><li>Window glass area for light: C-Bedroom 3: 0.3 m² of glass for 23.29 m² (need 1.16 m²)</li><li>Stair rise and run: STAIR-Level 2 (shared by flats): rise 200 mm (max 180), run 230 mm (min 280), headroom 2.05 m (min 2.05)</li><li>Stair rise and run: STAIR-Level 3 (shared by flats): rise 200 mm (max 180), run 230 mm (min 280), headroom 2.05 m (min 2.05)</li></ul></td><td><ul><li>two storeys instead of three; third flat moved to the basement, as the existing 1956 building does</li><li>front wall turned parallel to the street, 3.5 m back, so every point of it is between 3 m and 4.5 m</li><li>building depth cut to 19.6 m to keep 60 % coverage and the 3 m rear yard</li><li>shared stair redrawn: 17 risers of 176 mm, 280 mm treads</li><li>side bedroom windows enlarged so a person can get out (0915 x 1830 casement)</li><li>one more window in A-Bedroom 3 for daylight</li><li>one more window in B-Bedroom 3 for daylight</li><li>one more window in C-Bedroom 3 for daylight</li></ul></td></tr>
+<tr><td>2</td><td>Saint-Michel-style triplex: two storeys and a basement flat (like the 1956 building on the lot)</td><td><ul><li>Nothing but a ground-floor extension below the ground floor: flat C is a separate dwelling in the basement: not allowed in this stormwater-basin (cuvette) zone, only an extension of a ground-floor flat</li></ul></td><td><ul><li>no flat in the basement (stormwater-basin zone): one family flat on the ground floor, two flats upstairs</li></ul></td></tr>
+<tr><td>3</td><td>Two storeys, no basement flat: a family flat downstairs, two smaller flats upstairs</td><td><ul><li>Window glass area for light: C-Kitchen and living: 4.02 m² of glass for 42.21 m² (need 4.22 m²)</li></ul></td><td><ul><li>one more window in C-Kitchen and living for daylight</li></ul></td></tr>
+<tr><td>4</td><td>Two storeys, no basement flat: a family flat downstairs, two smaller flats upstairs</td><td>All hard checks pass.</td><td></td></tr>
+</tbody></table></div>
+
+<h2>Where every value comes from</h2>
+<p>Each value is marked <b>measured</b> (from the lot data), <b>source</b> (read from the by-law or the code), <b>derived</b> (computed from the model) or <b>assumed</b> (a choice nobody checked yet). A photo or a brief can't show what is inside a wall, so the model never pretends it knows. The biggest assumptions here: the ground floor 0.6 m above the sidewalk, flat ground, typical window openings, and the neighbour at 7619 built on the shared line.</p>
+
+<h2>Not checked yet</h2>
+<p>Second ways out of the upper flats, the back balcony stair, fire spread to the side lot line, energy, structure, accessibility, plumbing, ventilation, parking and landscaping, and neighbours' shade on the sun scores. The design review (PIIA) is a committee's decision, so it shows as "review".</p>
+
+<p class="note">Early concept from OpenBEP's shared model of the world. The output is in the format of Open Building Code's test buildings, so it can be built in Revit once that work resumes. Lot: Ville de Montréal, Unités d'évaluation foncière (CC BY 4.0). Zoning: by-law 01-283, grid H03-089. Code: NBC 2015 Part 9.</p>
+</main>
+</body>
+</html>
